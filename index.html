@@ -32,6 +32,9 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .sw{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:10px 0;min-height:48px}.sw>span{flex:1;display:flex;flex-direction:column}.card.sw{background:var(--tile);border:var(--bw) solid var(--ln);border-radius:16px;padding:0 14px}.card.sw{padding:12px 14px}
 .k{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative;transition:background .15s}.k::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.k1{background:var(--main)}.k1::after{transform:translateX(20px)}.hc .k{border:2px solid #000}.hc .k::after{top:1px;left:1px;background:#000}.hc .k:not(.k1){background:#fff}
 @media(prefers-reduced-motion:reduce){.r *{transition:none!important}}
+.bt{min-height:50px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);font-weight:600!important}
+#impt{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);color:var(--tx);font:16px/1.4 Geist,sans-serif;resize:none}
+#impm.ok{color:var(--tx);font-weight:600}
 /* overview */
 [hidden]{display:none!important}
 .hm{min-height:100vh;min-height:100svh;padding-top:32px}.hm .g{margin:0 0 auto;padding:0 0 clamp(24px,calc(20vh - 72px),88px)}
@@ -80,11 +83,16 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 <h3>Uhr</h3>
 <button class="sw card" id="clk" role="switch" aria-checked="true"><span><b>Uhr anzeigen</b><small>Aus: Im Spiel siehst du statt der Zeit nur ein Pause-Symbol. Die Zeit läuft trotzdem.</small></span><i class="k k1"></i></button>
 <p class="n">Alles Weitere stellst du im jeweiligen Spiel ein.</p>
+<h3>Alte Bestenlisten</h3>
+<p class="n" style="margin:0 0 12px">Öffne ein altes Spiel, dort die Bestenliste, und tippe auf „In Denkart Games mitnehmen“. Danach hier einfügen, für jedes Spiel einmal.</p>
+<button class="card bt" id="imp">Einfügen</button>
+<textarea class="card" id="impt" rows="3" hidden aria-label="Kopierte Bestenliste" placeholder="Hier gedrückt halten und „Einsetzen“ wählen"></textarea>
+<p class="n" id="impm" role="status"></p>
 </main>
 </div>
 <script>
 {
-const APP_VER='2026-12-22.9';
+const APP_VER='2026-12-22.10';
 const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -124,6 +132,50 @@ $('prefs').addEventListener('click',e=>{
   if(b.dataset.th)theme(b.dataset.th);
   else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');clock(on)}
 });
+// Scores from the old games. Their home screen icons have separate storage, so the scores arrive as copied text:
+// DENKART1{"g":game,"id":storage it comes from,"k":{key:value}}. Lists are merged, nothing here is overwritten or lost.
+const GAMES={sudoku:['Sudoku',/^sd-(hs|n|b)-[\w-]+$/],bruecken:['Brücken',/^hb-(hs|n|b)-[\w-]+$/],wordle:['Wordle',/^wq-(hs|ser)$/],schiffe:['Schiffe versenken',/^sv-((hs|n|b|duel|duel3)-[\w-]+|daily)$/]};
+const js=(t,d)=>{try{const v=JSON.parse(t);return v&&typeof v==='object'?v:d}catch(e){return d}};
+// The games put entries into their pages as HTML, so an entry with markup in it is dropped
+const safe=v=>typeof v==='string'?!/[<>"'&`]/.test(v):v===null||typeof v!=='object'?true:Object.entries(v).every(([k,x])=>safe(k)&&safe(x));
+// Same order as hsAdd in the games: k is the list name
+function order(g,k){
+  if(g==='wordle'){const m=k.split(':');if(m[1]&&m[0]==='zeit')return(a,b)=>b.n-a.n||a.r-b.r;if(!(m[1]&&m[0]==='rueck'))return(a,b)=>a.r-b.r||a.t-b.t}
+  if(g==='schiffe'&&/^duel/.test(k))return(a,b)=>a.s-b.s||a.t-b.t;
+  return(a,b)=>a.t-b.t;
+}
+function lists(g,k,now,old){
+  const seen=new Set(now.map(e=>JSON.stringify(e))),add=(Array.isArray(old)?old:[]).filter(e=>e&&typeof e==='object'&&Number.isFinite(e.t)&&safe(e)&&!seen.has(JSON.stringify(e)));
+  const all=now.concat(add).sort(order(g,k)).slice(0,20);
+  return[all,all.filter(e=>add.includes(e)).length];
+}
+function imp(text){
+  const m=/DENKART1(\{[\s\S]*\})/.exec(text||''),o=m&&js(m[1]),G=o&&Object.hasOwn(GAMES,o.g)&&GAMES[o.g];
+  if(!G||typeof o.id!=='string'||!o.k)return'Das ist keine kopierte Bestenliste. Tippe zuerst im alten Spiel auf „In Denkart Games mitnehmen“.';
+  if(o.id===ls.get('dk-xid'))return G[0]+': Die Bestenliste ist schon da, hier ist nichts zu tun.';
+  // Counters are sums, so remember how much of this storage is already included
+  const done=js(ls.get('dk-imp'),{}),had=done[o.id]||{},put=[];let n=0,sum=0;
+  const plus=(id,now,old)=>{old=Math.max(0,+old||0);const d=Math.max(0,old-(had[id]||0));if(d){had[id]=old;sum+=d}return(+now||0)+d};
+  for(const[k,v]of Object.entries(o.k)){
+    if(!G[1].test(k))continue;
+    const kind=k.split('-')[1],cur=ls.get(k);
+    if(k==='wq-hs'){const a=js(cur,{});for(const[l,x]of Object.entries(js(v,{}))){if(!/^[\w:]+$/.test(l))continue;const q=lists(o.g,l,Array.isArray(a[l])?a[l]:[],x);a[l]=q[0];n+=q[1]}put.push([k,JSON.stringify(a)])}
+    else if(k==='wq-ser'){const a=js(cur,{});for(const[l,x]of Object.entries(js(v,{}))){if(!/^\d+$/.test(l)||!x||!safe(x))continue;const c=a[l];if(!c||String(x.l)>String(c.l)||(x.l===c.l&&+x.n>+c.n))a[l]={l:String(x.l),n:+x.n||0}}put.push([k,JSON.stringify(a)])}
+    else if(k==='sv-daily'){const a=js(cur,{d:{},streak:0,last:''}),b=js(v,{});if(!b.d||!safe(b))continue;if(String(b.last)>String(a.last)||(b.last===a.last&&+b.streak>+a.streak)){a.last=String(b.last);a.streak=+b.streak||0}a.d=Object.assign({},b.d,a.d);put.push([k,JSON.stringify(a)])}
+    else if(kind==='hs'){if(k==='sv-hs-m')continue;const l=k.slice(6),a=js(cur,[]),q=lists(o.g,l,Array.isArray(a)?a:[],js(v,[]));n+=q[1];put.push([k,JSON.stringify(q[0])])}
+    else if(kind==='n')put.push([k,plus(k,cur,v)]);
+    else if(kind==='b'){const x=+v;if(x>0&&(!(+cur)||x<+cur))put.push([k,x])}
+    else{const a=js(cur,{w:0,l:0}),b=js(v,{});put.push([k,JSON.stringify({w:plus(k+'.w',a.w,b.w),l:plus(k+'.l',a.l,b.l)})])}
+  }
+  done[o.id]=had;put.push(['dk-imp',JSON.stringify(done)]);
+  const undo=put.map(([k])=>[k,ls.get(k)]);
+  for(const[k,v]of put){ls.set(k,v);if(ls.get(k)!==String(v)){undo.forEach(([q,x])=>{try{x===null?localStorage.removeItem(q):localStorage.setItem(q,x)}catch(e){}});return'Der Speicher ist voll, es wurde nichts übernommen.'}}
+  $('impm').className='n ok';
+  return G[0]+': '+(n?n+(n===1?' Eintrag':' Einträge')+' übernommen.':sum?'Statistik übernommen.':'Alles war schon da.');
+}
+const say=t=>{$('impm').className='n';const m=imp(t);$('impm').textContent=m;$('impt').hidden=true;$('impt').value=''};
+$('imp').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('impt').hidden=false;$('impt').focus();$('impm').className='n';$('impm').textContent='Füge den kopierten Text in das Feld ein.';return}say(t)};
+$('impt').addEventListener('input',()=>{if($('impt').value.includes('}'))say($('impt').value)});
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
 clock(ls.get('dk-clk')!=='1');
 }
