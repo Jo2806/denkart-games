@@ -361,11 +361,15 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start .dkt{grid-template-columns:13px 13px}#start .dkt i{height:13px}
 /* Gold line with a ring, as in the Denkart Games wordmark: sets the way to the other games apart */
 .dkl{position:relative;flex:none;align-self:stretch;height:2px;margin:18px 1px 0;border-radius:1px;background:var(--gold)}.dkl::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}html.hc .dkl{background:#000}html.hc .dkl::before{border-color:#000}
-#start .dkl+#dkh{margin-top:18px}@media(max-height:720px){.dkl{margin-top:13px}#start .dkl+#dkh{margin-top:13px}}
+/* Without a saved game there is room: more air around the line, which sits in the middle between the two buttons */
+#start{--lg:18px}#start:has(#ct[hidden]){--lg:32px}@media(max-height:720px){#start{--lg:13px}#start:has(#ct[hidden]){--lg:20px}}@media(max-height:600px){#start:has(#ct[hidden]){--lg:13px}}
+#start .dkl{margin-top:var(--lg)}#start .dkl+#dkh{margin-top:var(--lg)}
+#start #sft{justify-content:space-between}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}.cr em{font-style:normal;color:var(--gold)}html.hc .cr,html.hc .cr em{color:#000}
 #start h1 span{color:var(--gold)}
 /* Title on top, controls at the bottom, the example in the free space between, as in the other games */
 #start{display:flex;flex-direction:column;padding:4px 20px 10px}#start>*{flex-shrink:0}#start h1{margin:14px 0 0}#start #demo{margin-top:auto;margin-bottom:auto}#start #demo+.lbl{margin-top:12px}#start.tight{padding:4px 20px 6px}#start h1,#start.tight h1{font-size:40px;margin-top:14px}@media(max-height:720px){#start h1,#start.tight h1{margin-top:6px}}
 #start #md{margin-bottom:18px}#start .main{margin-top:8px}#start.tight #md,#start.tight .df{margin-bottom:12px}
+#start #sft{margin:8px -6px 0 1px}@media(max-height:720px){#start.tight .main{height:46px}#start.tight #dkh{height:54px}}
 </style>
 </head>
 <body>
@@ -385,7 +389,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
   <div class="dkl" aria-hidden="true"></div>
   <a class="main ghost" id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   <div id="sft">
-    <button id="ver" aria-label="Versionsverlauf anzeigen"></button>
+    <span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button>
   </div>
 </section>
 <div id="app" hidden>

@@ -24,7 +24,8 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-clk`: `"1"` hides the clock, anything else shows it
 - All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - On the start screen the gear at the top left (`#xs0`) opens the settings of the game, the trophy at the top right (`#hs0`) the high scores. A game without settings of its own (Wordle) links the gear to `../#einstellungen-<game>`; "back" there returns to the game.
-- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller. A gold line with a ring at the left (`.dkl`, as in the wordmark) sets it apart from the two above.
+- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller. A gold line with a ring at the left (`.dkl`, as in the wordmark) sets it apart from the two above. It sits in the middle between the two buttons, with more air (`--lg`) when no game is saved. The lower buttons keep their place in both cases.
+- The last row of the start screen holds "© 2026 Denkart Games" on the left and the version on the right.
 - The four start screens share one frame: title 40px with a gold second part, example, options in full width with labels on the left, buttons at the bottom.
 - The last entry on the start screen of a game is "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon). It leads to `../`.
 
