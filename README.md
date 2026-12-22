@@ -18,7 +18,7 @@ Each game stays in its own folder and is developed on its own. Brücken, Wordle 
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
 - All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku: `sd-`).
-- The start screen of a game has a house at the top left that leads to `../`.
+- The last entry on the start screen of a game is "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon). It leads to `../`.
 
 ## Start page
 
