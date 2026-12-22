@@ -135,7 +135,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-22.16';
+const APP_VER='2026-12-22.17';
 const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -167,10 +167,16 @@ $('gear').onclick=()=>show('prefs');
 // Android (and Chrome on a computer) offers the installation with an event. Safari does not, so there the button explains the steps.
 // The old single games link here with #hinzu: the steps open by themselves unless the app is already running from its icon.
 let ask=null;
-const IOS=document.documentElement.classList.contains('iostab'),AND=/Android/.test(navigator.userAgent),APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,MOVE=location.hash==='#hinzu';
+// "Seite öffnen" in an old game's home screen app shows this page in a browser view inside that app: navigator.standalone is true there too,
+// and it uses the old icon's storage. #hinzu (kept for the session) or dk-xid, which only the old games write, give it away.
+const ses={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+const MOVE=location.hash==='#hinzu';if(MOVE)ses.set('dk-hinzu','1');
+const OLDAPP=navigator.standalone===true&&(ses.get('dk-hinzu')==='1'||!!ls.get('dk-xid'));
+const IOS=OLDAPP||document.documentElement.classList.contains('iostab'),AND=/Android/.test(navigator.userAgent),APP=!OLDAPP&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
+const COMPASS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" role="img" aria-label="Safari"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></svg>';
 const SHARE='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Teilen" style="vertical-align:-3px"><path d="M12 15V3.5M8 7l4-3.8L16 7M8.5 10.5H6V21h12V10.5h-2.5"/></svg>';
 function guide(){
-  const li=IOS?[['Auf Teilen '+SHARE+' tippen','Nicht zu sehen? Tippe zuerst auf •••.'],['„Zum Home-Bildschirm“ wählen','Dafür eventuell nach unten wischen oder „Mehr anzeigen“ antippen.'],['Auf „Hinzufügen“ tippen',''],['Denkart Games über das neue Symbol starten',MOVE?'Für deine Bestenliste dort auf „Bestenliste einfügen“ tippen.':'']]
+  const li=IOS?[['Auf Teilen '+SHARE+' tippen','Meist unten in der Leiste. Nicht zu sehen? Tippe zuerst auf •••.'],['„Zum Home-Bildschirm“ wählen','Eventuell nach unten wischen oder „Mehr anzeigen“ antippen.'+(OLDAPP?' Fehlt der Eintrag, öffne die Seite mit dem Kompass '+COMPASS+' in Safari und tippe dort auf Teilen.':'')],['Auf „Hinzufügen“ tippen',''],['Denkart Games über das neue Symbol starten',MOVE||OLDAPP?'Für deine Bestenliste dort auf „Bestenliste einfügen“ tippen.':'']]
     :ask?[['Auf „Jetzt installieren“ tippen','und die Frage von Chrome bestätigen.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']]
     :[['Oben rechts auf ⋮ tippen',''],['„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen','Fehlt der Eintrag, wähle zuerst „In Chrome öffnen“.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']];
   $('hzh').textContent=IOS?'Zum Homebildschirm':'App installieren';
@@ -218,6 +224,7 @@ function lists(g,k,now,old){
 function imp(text){
   const m=/DENKART1(\{[\s\S]*\})/.exec(text||''),o=m&&js(m[1]),G=o&&Object.hasOwn(GAMES,o.g)&&GAMES[o.g];
   if(!G||typeof o.id!=='string'||!o.k)return'Das ist keine kopierte Bestenliste. Tippe zuerst im alten Spiel auf „In Denkart Games mitnehmen“.';
+  if(OLDAPP)return'Füge die Bestenliste erst in der App auf dem Homebildschirm ein. Lege dafür Denkart Games dort ab.';
   if(o.id===ls.get('dk-xid'))return G[0]+': Die Bestenliste ist schon da, hier ist nichts zu tun.';
   // Counters are sums, so remember how much of this storage is already included
   const done=js(ls.get('dk-imp'),{}),had=done[o.id]||{},put=[];let n=0,sum=0;
@@ -243,9 +250,9 @@ const say=t=>{$('impm').className='n';const m=imp(t);$('impm').textContent=m;$('
 $('imp').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('impt').hidden=false;$('impt').focus();$('impm').className='n';$('impm').textContent='Füge den kopierten Text in das Feld ein.';return}say(t)};
 $('impt').addEventListener('input',()=>{if($('impt').value.includes('}'))say($('impt').value)});
 // The old single games send players here with their copied scores (four games, so it stays until closed)
-$('mv').hidden=!(navigator.standalone===true&&ls.get('dk-mv')!=='1');
+$('mv').hidden=!(navigator.standalone===true&&!OLDAPP&&ls.get('dk-mv')!=='1');
 $('mvx').onclick=()=>{ls.set('dk-mv','1');$('mv').hidden=true};
-$('mvb').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('mvt').textContent='Das iPhone hat das Einfügen nicht erlaubt. Tippe noch einmal und dann auf „Einsetzen“.';return}$('mvt').textContent=imp(t);$('mvb').textContent='Weitere Bestenliste einfügen'};
+$('mvb').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('mvt').textContent='Das iPhone hat das Einfügen nicht erlaubt. Tippe noch einmal und dann auf „Einsetzen“.';return}$('mvt').textContent=imp(t);$('mvb').textContent='Bestenliste aus weiterem Spiel einfügen'};
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
 clock(ls.get('dk-clk')!=='1');
 
@@ -253,6 +260,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-22.17":[{h:"Anleitung nach dem Umzug",t:"Sie erscheint jetzt auch, wenn du Denkart Games aus einem alten Spiel auf dem iPhone öffnest."},{h:"Klarer Knopf für Bestenlisten",t:"Nach dem ersten Einfügen heißt er „Bestenliste aus weiterem Spiel einfügen“."}],
   "2026-12-22.16":[{h:"Installation erklärt",t:"In Safari und auf Android zeigt die Startseite jetzt, wie du Denkart Games auf den Homebildschirm legst."}],
   "2026-12-22.15":[{h:"Alte Bestenlisten schneller einfügen",t:"In der App auf dem iPhone geht das jetzt direkt auf der Startseite."}],
   "2026-12-22.14":[{h:"„Was ist neu“ mit allen Versionen",t:"Neues ist markiert und aufgeklappt. Frühere Versionen jedes Spiels öffnest du mit einem Tipp."}],
