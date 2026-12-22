@@ -704,7 +704,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 </div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
 <script>
-const APP_VER="2026-12-22.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1318,6 +1318,8 @@ $("hi").onclick=()=>{if(won)return;const c=[];for(let i=0;i<Z*Z;i++)if(!giv.has(
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 $("ck").onclick=()=>{if(won)return;errs=new Set();for(let i=0;i<Z*Z;i++)if(!giv.has(i)&&((g[i]>=2&&!S[i])||(g[i]===1&&S[i])||(g[i]>=2&&g[i]!==8&&S[i]&&g[i]!==T[i])))errs.add(i);render();
   toast(errs.size?errs.size+" Fehler markiert":"Bisher alles korrekt")};
+// Pause between the end of the fireworks and the result dialog (ms)
+const END_WAIT=1350;
 function fin(){if(!won&&solved()){won=true;ls.del(SAVE_K);if(VAR.length){VAR=[];render()}tEnd=Date.now();const ms=tEnd-t0,k="sv-n-"+gameDiff,b="sv-b-"+gameDiff;
   ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const dr=gameDaily?dSolve(gameDaily,ms):null;
@@ -1325,7 +1327,7 @@ function fin(){if(!won&&solved()){won=true;ls.del(SAVE_K);if(VAR.length){VAR=[];
   const html=gameDaily?'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Tagesrätsel vom '+dTxt(gameDaily)+' ('+MD[gameMd].n+') gelöst in '+fm1(ms)+'.'+(dr.first?' Serie: '+dStreak(dr.o)+(dStreak(dr.o)===1?' Tag':' Tage')+' in Folge.':' Gewertet wird nur die erste Lösung des Tages.')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · Bestenliste Tagesrätsel</div>'+hsTable("daily",rank-1,true):'')+'<button class="main" id="cf">'+HOME_SVG+'Zur Startseite</button>':'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Schiffe gefunden ('+(gameMd!=="classic"?MD[gameMd].n+', ':'')+'Spielgröße '+SZ[gameSz].n+', Vorgaben '+VG[gameDiff]+', '+Z+'×'+Z+') in '+fm1(ms)+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gameMd,gameSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   // First the fireworks over the finished board, then a short pause, then the result dialog
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:gameDaily?"":"Neues Rätsel"})},350)})}}
+  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:gameDaily?"":"Neues Rätsel"})},END_WAIT)})}}
 // ---- Tagesrätsel: one puzzle per day (same seed for everyone), the game type changes every day ----
 const DTYPES=["classic","riff","tetris","hidden","sonar","ring"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1434,7 +1436,7 @@ function duEnd(win){const D=DU;D.phase="end";D.win=win;tEnd=Date.now();ls.del(SA
   if(win)rank=hsAdd({f:D.fl.join(),z:D.z,t:ms,s:turns,d:Date.now(),ai:D.ai},hkey);hsCur=D.sz;hsMd=D.v3?"duel3":"duel";
   const html='<div class="hh"><h2>'+(win?"Gewonnen!":"Verloren")+'</h2><button class="hx">✕</button></div><p>'+(win?"Alle gegnerischen Schiffe versenkt":"Der Computer hat deine Flotte versenkt")+' (Gegner '+D.ai+', '+D.z+'×'+D.z+'). '+(D.v3?turns+" Züge mit "+D.shots+" Schüssen":D.shots+" Schüsse")+', '+q+' % Treffer, '+fm1(ms)+'. Bilanz gegen „'+D.ai+'“: '+st.w+' gewonnen, '+st.l+' verloren.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName("duel",D.sz)+'</div>'+hsTable(hkey,rank-1,true):"")+'<button class="main" id="nwd">Neues Duell</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   if(D.v3)du3Render();
-  const my=gid;clearTimeout(finT);const go=()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:win?"Gewonnen":"Verloren",w:fmt(ms),nw:"Neues Duell"})},win?350:900)};if(win)fireworks(go);else go()}
+  const my=gid;clearTimeout(finT);const go=()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:win?"Gewonnen":"Verloren",w:fmt(ms),nw:"Neues Duell"})},win?END_WAIT:900)};if(win)fireworks(go);else go()}
 function duPiece(S,i,z){return shape(i,j=>S[j],z)}
 function duRender(){if(DU&&DU.v3&&DU.phase!=="setup")return du3Render();const D=DU,z=D.z,dz=$("dz");dz.classList.remove("v3");dz.hidden=false;const N=z*z,end=D.phase==="end";
   const cell=(own,i)=>{const S=own?D.me:D.op,sh=own?D.os:D.ms,v=sh[i],sk=S[i]&&duSunk(S,sh,z).some(cs=>cs.includes(i));let c="dc",x="";
@@ -1961,6 +1963,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.6":[{h:"Mehr Zeit zum Freuen",t:"Nach dem Feuerwerk bleibt das fertige Spielfeld eine Sekunde länger zu sehen, bevor das Ergebnis kommt."}],
   "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.4":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
   "2026-12-22.3":[{h:"Neuer Name: Schiffe",t:"Aus „Schiffe versenken“ wird kurz „Schiffe“. Deine Bestenliste und dein Spielstand bleiben."},{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
