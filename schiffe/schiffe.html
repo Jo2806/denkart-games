@@ -970,7 +970,7 @@ function fitStart(){const e=$("start"),d=$("demo");if(!e||e.hidden||!d)return;co
   // the free height goes to the spacing
   for(const k of L){e.classList.remove("f1","f2","f3");if(k)e.classList.add(k);
     const lb=e.lastElementChild.getBoundingClientRect().bottom-e.getBoundingClientRect().top+e.scrollTop+12,free=e.clientHeight-lb;
-    c=Math.max(lo,Math.min(e.clientHeight>780?19:16,Math.max(12+(free-6)*.4/5.4,Math.min(15.3,12+(free-7)/5.6))));
+    c=Math.max(lo,Math.min(e.clientHeight>780?19:16,Math.max(12+(free-6)*(free<6?1:.4)/5.4,Math.min(15.3,12+(free-7)/5.6))));
     // What the example leaves free is spread evenly as extra air between the sections (5 gaps)
     sp=Math.max(0,Math.min(16,(free-6-(c-12)*5.4)/5.6));if(c>=15)break}
   ac.style.marginTop="";d.style.setProperty("--c",c.toFixed(1)+"px");e.style.setProperty("--sp",sp.toFixed(1)+"px")}
