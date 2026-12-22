@@ -461,9 +461,11 @@ html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px 
 /* Settings (left) and high scores (right) in the top corners, same look */
 #start #xs0{position:absolute;left:20px;top:4px;z-index:2;width:40px;height:40px;margin:0;padding:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold)}#start #xs0:active{transform:scale(.94)}
 html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{background:#fff;border:2px solid #000;color:#000}
-/* Way to the other games: same surface, font size and centring as "Neues Spiel", so it looks equally large */
-#start #dkh{justify-content:center;gap:10px;padding:0 10px;font-size:16px;background:var(--panel);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}html.hc #start #dkh{background:#fff;border-color:#000}
+/* Way to the other games: 8px higher than the buttons above on purpose. At equal height it looked smaller (Jo) */
+#start #dkh{justify-content:center;gap:11px;padding:0 8px;font-size:17.5px;background:var(--panel);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}html.hc #start #dkh{background:#fff;border-color:#000}
 @media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
+#start #dkh{height:58px}@media(max-height:720px){#start #dkh{height:54px}}
+#start .dkt{grid-template-columns:13px 13px}#start .dkt i{height:13px}
 </style>
 </head>
 <body>

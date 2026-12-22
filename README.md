@@ -24,7 +24,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-clk`: `"1"` hides the clock, anything else shows it
 - All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe versenken `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - On the start screen the gear at the top left (`#xs0`) opens the settings of the game, the trophy at the top right (`#hs0`) the high scores. A game without settings of its own (Wordle) links the gear to `../#einstellungen-<game>`; "back" there returns to the game.
-- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly and have the same height.
+- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller.
 - The last entry on the start screen of a game is "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon). It leads to `../`.
 
 ## Start page
