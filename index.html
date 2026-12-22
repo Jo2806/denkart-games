@@ -12,6 +12,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="denkart-icon-180.png?v=2">
 <link rel="icon" type="image/png" sizes="180x180" href="denkart-icon-180.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap">
+<script>
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the upper edge gets a minimum (html.iostab)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+</script>
 <style>
 body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .r{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#c9b17a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--bw:1px;--sel:#c9b17a;--off:#4b4c51;min-height:100vh;min-height:100svh;box-sizing:border-box;background:var(--bg);color:var(--tx);font:16px/1.4 Geist,system-ui,sans-serif}
@@ -35,22 +39,29 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .bt{min-height:50px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);font-weight:600!important}
 #impt{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);color:var(--tx);font:16px/1.4 Geist,sans-serif;resize:none}
 #impm.ok{color:var(--tx);font-weight:600}
-/* update banner and "Was ist neu", same look as in the games */
+/* update banner and "Was ist neu", same look and rules as in the games (gemeinsam/update-hinweis.md) */
+/* Upper edge for everything shown on top of the page: safe area + 20px; a Safari tab on iOS may report 0, so it gets a minimum */
+:root{--st:calc(env(safe-area-inset-top,0px) + 20px)}html.iostab{--st:max(calc(env(safe-area-inset-top,0px) + 20px),72px)}
 #ver{padding:6px 0 2px;background:none;border:0;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
-#upd{position:fixed;left:50%;top:14px;z-index:9;transform:translate(-50%,calc(-100% - 40px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#upd{position:fixed;left:50%;top:var(--st);z-index:9;transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #upd.up{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}#upd span{white-space:nowrap}#upd small{display:block;color:#fff;opacity:.9;font-size:12px}.hc #upd{border:2px solid #000;background:#0b3d91}
-#wn{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:rgba(10,10,11,.72)}.lt #wn,.hc #wn{background:rgba(20,22,30,.5)}
+#wn{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(10,10,11,.72)}#wn::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}.lt #wn,.hc #wn{background:rgba(20,22,30,.5)}
 .wbx{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:var(--panel);border:var(--bw) solid var(--ln)}.wbx .hd{justify-content:space-between}.wbx>.n{margin:2px 0 12px}
 #wnb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:0 18px}
 #wnok{flex:none;min-height:50px;margin-top:14px;border-radius:14px;border:var(--bw) solid var(--main);background:var(--main);color:var(--mt);font-weight:600}.hc #wnok{border-color:#000}
-/* one card per game: picture, name, version, then its changes */
+/* one card per game: picture, name, version, then its versions: new ones open, older ones folded */
 .wg{margin-bottom:12px;border-radius:16px;background:var(--bg);border:var(--bw) solid var(--ln)}.wg:last-child{margin-bottom:2px}
 .wgh{display:flex;align-items:center;gap:12px;padding:10px 12px;list-style:none}summary.wgh{cursor:pointer}.wgh::-webkit-details-marker{display:none}
 .wgi{flex:none;width:60px;padding:3px 0;border-radius:10px;background:var(--tile);border:1px solid var(--ln)}.wgi.d{display:grid;grid-template-columns:14px 14px;gap:4px;justify-content:center;padding:7px 0}.wgi.d i{height:14px;border-radius:4px;background:var(--tx)}.wgi.d i:nth-child(2){background:var(--sel)}.wgi.d i:nth-child(3){background:var(--dim)}
 .wgn{flex:1}.wgn b{display:block;font-size:17px}.wgn small{display:block}
 .wgh em{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#3a6fd0;color:#fff}
 summary.wgh::after{content:"";flex:none;width:8px;height:8px;margin:0 4px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg)}details[open]>summary.wgh::after{transform:rotate(-135deg)}
-.wgl{padding:2px 14px 12px}.wgv{margin:12px 0 8px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--dim)}.wgl .wgv:first-child{margin-top:0}
+.wgl{padding:0 14px 4px}.wv{padding:12px 0;border-top:1px solid var(--ln)}
+.wvh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;list-style:none;font-size:13px;color:var(--dim)}.wvh::-webkit-details-marker{display:none}summary.wvh{cursor:pointer;position:relative;padding-right:26px}
+.wvh b{font-size:13px;color:var(--dim)}.nw>.wvh{margin-bottom:8px}.nw>.wvh b{color:var(--gold)}.wvh em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:#8fb0ee}.lt .wvh em{color:#2456b3}.hc .wvh em{color:#0b3d91}
+.wvh i{flex-basis:100%;font-style:normal;font-size:14px;line-height:1.35;color:var(--tx)}details[open]>.wvh{margin-bottom:10px}details[open]>.wvh i{display:none}
+summary.wvh::after{content:"";position:absolute;right:6px;top:4px;width:7px;height:7px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg)}details[open]>summary.wvh::after{transform:rotate(-135deg);top:8px}
+.wo>.wvh{font-size:14px;font-weight:600}.wo .wv{margin-left:10px}
 .wge{margin:0 0 12px;font-size:15px;line-height:1.4}.wge:last-child{margin-bottom:0}.wge b{display:block}.wge span{color:var(--dim)}
 /* overview */
 [hidden]{display:none!important}
@@ -115,7 +126,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-22.13';
+const APP_VER='2026-12-22.14';
 const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -213,6 +224,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-22.14":[{h:"„Was ist neu“ mit allen Versionen",t:"Neues ist markiert und aufgeklappt. Frühere Versionen jedes Spiels öffnest du mit einem Tipp."}],
   "2026-12-22.13":[{h:"Querformat auf dem Tablet",t:"Die vier Spiele stehen im Querformat nebeneinander."},{h:"Auf Android installieren",t:"Auf Android-Geräten erscheint auf der Startseite der Knopf „App installieren“."}],
   "2026-12-22.12":[{h:"„Schiffe versenken“ heißt jetzt „Schiffe“",t:"Nur der Name ist neu, das Spiel bleibt gleich."}],
   "2026-12-22.11":[{h:"Ein Update für alles",t:"Ein Tipp auf den blauen Hinweis aktualisiert die Startseite und alle Spiele. Danach siehst du, was sich in welchem Spiel geändert hat."},{h:"Start ohne Internet",t:"Denkart Games öffnet sich nach dem ersten Besuch auch offline."}],
@@ -254,34 +266,47 @@ $('upd').onclick=async()=>{
   busy=false;s.textContent='Das hat nicht geklappt. Noch einmal tippen';
 };
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
-// One card per part. since = last version the player saw, all = whole history (folded)
-function card(p,ver,list,since,all){
-  const vs=Object.keys(list).filter(v=>num(v)<=num(ver)&&(all||num(v)>since)).sort((a,b)=>num(b)-num(a));if(!vs.length)return null;
-  const box=el(all?'details':'section','wg'),h=el(all?'summary':'div','wgh'),l=el('div','wgl');let i;
+// One card per part with all its versions, newest first. Newer than since (last version the player saw): marked "Neu" and open.
+// Older ones are folded, and next to new ones they sit together in one fold so that the next game stays in reach.
+function card(p,ver,list,since){
+  const vs=Object.keys(list).filter(v=>num(v)<=num(ver)).sort((a,b)=>num(b)-num(a)),fr=vs.filter(v=>num(v)>since),old=vs.slice(fr.length);if(!vs.length)return null;
+  const box=el('details','wg'),h=el('summary','wgh'),l=el('div','wgl');let i;
   if(p===HOME){i=el('span','wgi d');for(let k=0;k<4;k++)i.append(el('i'))}else{i=el('span','wgi');i.append(document.querySelector('.tile[data-g="'+p.id+'"] svg').cloneNode(true))}
-  const n=el('div','wgn');n.append(el('b','',p.n),el('small','','Version '+ver));h.append(i,n);if(!all)h.append(el('em','','Neu'));
-  vs.forEach(v=>{if(all||vs.length>1)l.append(el('p','wgv',day(v)+' · '+v));for(const[a,t]of list[v]){const e=el('p','wge');e.append(el('b','',a));if(t)e.append(el('span','',t));l.append(e)}});
+  const n=el('div','wgn');n.append(el('b','',p.n),el('small','','Version '+ver));h.append(i,n);if(fr.length){h.append(el('em','','Neu'));box.open=true}
+  const row=(v,nw)=>{
+    const d=el(nw?'div':'details','wv'+(nw?' nw':'')),t=el(nw?'div':'summary','wvh');t.append(el('b','','v'+v),el('span','',day(v)));
+    t.append(nw?el('em','','Neu'):el('i','',list[v].map(e=>e[0]).join(', ')));d.append(t);
+    for(const[a,x]of list[v]){const e=el('p','wge');e.append(el('b','',a));if(x)e.append(el('span','',x));d.append(e)}
+    return d};
+  l.append(...fr.map(v=>row(v,true)));
+  if(fr.length&&old.length){const o=el('details','wv wo'),t=el('summary','wvh');t.append(el('span','','Frühere Versionen ('+old.length+')'));o.append(t,...old.map(v=>row(v)));l.append(o)}
+  else l.append(...old.map(v=>row(v)));
   box.append(h,l);return box;
 }
+// Text of a page: the installed one, otherwise (game never opened) the one online if it answers soon
+const page=async p=>await inst(p)||await Promise.race([online(p,'default').then(r=>r.text()).catch(()=>''),new Promise(r=>setTimeout(r,2500,''))]);
+const cardOf=async(p,since)=>{const t=p===HOME?'':await page(p);return card(p,p===HOME?APP_VER:verOf(t),p===HOME?mine():news(t),since)};
 function open(cards,sub,title,btn){$('wnok').textContent=btn;$('wnh').textContent=title;$('wnv').textContent=sub;$('wnb').replaceChildren(...cards);$('wn').hidden=false;$('wnb').scrollTop=0}
 $('wn').onclick=e=>{if(['wn','wnx','wnok'].includes(e.target.id))$('wn').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('wn').hidden=true});
 const mine=()=>Object.fromEntries(Object.entries(WHATS_NEW).map(([v,a])=>[v,a.map(e=>[e.h,e.t||''])]));
-// After an update: what changed since the last visit, only for the parts that did change. A game shown here does not show it again
+// After an update: everything new since the last visit is marked and open, changed parts first. A game shown here does not show it again
 async function fresh(){
-  const cards=[],names=[];
+  const since=new Map();let n=0,one='';
   for(const p of PARTS){
     const t=p===HOME?'':await inst(p),v=p===HOME?APP_VER:verOf(t),old=ls.get(p.ver);
     if(!v||(p!==HOME&&!old)||num(old)>=num(v))continue;
-    if(old||SEEN){const c=card(p,v,p===HOME?mine():news(t),old?num(old):num(v)-1);if(c){cards.push(c);names.push(p.n)}}
+    if(old||SEEN){
+      const lo=old?num(old):num(v)-1,k=Object.keys(p===HOME?mine():news(t)).filter(x=>num(x)>lo&&num(x)<=num(v)).length;
+      if(k){since.set(p,lo);n+=k;one=p.n+' v'+v}
+    }
     ls.set(p.ver,v);
   }
-  if(cards.length)open(cards,'Geändert: '+names.join(', '),'Was ist neu','Los geht’s');
+  if(!n)return;
+  const c=await Promise.all([...since.keys(),...PARTS.filter(p=>!since.has(p))].map(p=>cardOf(p,since.has(p)?since.get(p):Infinity)));
+  open(c.filter(Boolean),n>1?n+' neue Versionen seit deinem letzten Besuch':'Neu in '+one,'Was ist neu','Los geht’s');
 }
-$('ver').onclick=async()=>{
-  const c=await Promise.all(PARTS.map(async p=>{let t='';if(p!==HOME){t=await inst(p);if(!t)try{t=await(await online(p,'default')).text()}catch(e){}}return card(p,p===HOME?APP_VER:verOf(t),p===HOME?mine():news(t),0,true)}));
-  open(c.filter(Boolean),'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Versionsverlauf','Schließen');
-};
+$('ver').onclick=async()=>open((await Promise.all(PARTS.map(p=>cardOf(p,Infinity)))).filter(Boolean),'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Versionsverlauf','Schließen');
 if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('denkart-sw.js',{scope:'./'}).catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 addEventListener('focus',()=>check());addEventListener('online',()=>check(true));
