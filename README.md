@@ -1,2 +1,32 @@
-# denkart-games
-Denkart Games: Rätsel und Denkspiele als Web-App
+# Denkart Games
+
+Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS and JavaScript, no server). The user interface is in German.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `index.html` | Start page: tiles for the games and the two shared settings |
+| `sudoku/` | Sudoku, a self-contained game with its own version, icons and Service Worker |
+| `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`). They were written for the Games repository, so paths in them still name its files |
+
+Each game stays in its own folder and is developed on its own. Brücken, Wordle and Schiffe versenken have not moved yet: their tiles open the versions in [Jo2806/Games](https://github.com/Jo2806/Games). To move one, copy its files into a folder here, make the changes listed under "Rules for a game", and add it to `URLS` in `index.html`.
+
+## Rules for a game
+
+- **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
+  - `dk-th`: `dark` (default), `light` or `contrast`
+  - `dk-clk`: `"1"` hides the clock, anything else shows it
+- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku: `sd-`).
+- The start screen of a game has a house at the top left that leads to `../`.
+
+## Start page
+
+- **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens.
+- **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
+- **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
+- The start page needs a network connection. Sudoku also starts offline after the first visit.
+
+## Versions
+
+Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right.
