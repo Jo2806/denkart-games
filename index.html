@@ -35,6 +35,23 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .bt{min-height:50px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);font-weight:600!important}
 #impt{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);color:var(--tx);font:16px/1.4 Geist,sans-serif;resize:none}
 #impm.ok{color:var(--tx);font-weight:600}
+/* update banner and "Was ist neu", same look as in the games */
+#ver{padding:6px 0 2px;background:none;border:0;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+#upd{position:fixed;left:50%;top:14px;z-index:9;transform:translate(-50%,calc(-100% - 40px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#upd.up{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}#upd span{white-space:nowrap}#upd small{display:block;color:#fff;opacity:.9;font-size:12px}.hc #upd{border:2px solid #000;background:#0b3d91}
+#wn{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:rgba(10,10,11,.72)}.lt #wn,.hc #wn{background:rgba(20,22,30,.5)}
+.wbx{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:var(--panel);border:var(--bw) solid var(--ln)}.wbx .hd{justify-content:space-between}.wbx>.n{margin:2px 0 12px}
+#wnb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:0 18px}
+#wnok{flex:none;min-height:50px;margin-top:14px;border-radius:14px;border:var(--bw) solid var(--main);background:var(--main);color:var(--mt);font-weight:600}.hc #wnok{border-color:#000}
+/* one card per game: picture, name, version, then its changes */
+.wg{margin-bottom:12px;border-radius:16px;background:var(--bg);border:var(--bw) solid var(--ln)}.wg:last-child{margin-bottom:2px}
+.wgh{display:flex;align-items:center;gap:12px;padding:10px 12px;list-style:none}summary.wgh{cursor:pointer}.wgh::-webkit-details-marker{display:none}
+.wgi{flex:none;width:60px;padding:3px 0;border-radius:10px;background:var(--tile);border:1px solid var(--ln)}.wgi.d{display:grid;grid-template-columns:14px 14px;gap:4px;justify-content:center;padding:7px 0}.wgi.d i{height:14px;border-radius:4px;background:var(--tx)}.wgi.d i:nth-child(2){background:var(--sel)}.wgi.d i:nth-child(3){background:var(--dim)}
+.wgn{flex:1}.wgn b{display:block;font-size:17px}.wgn small{display:block}
+.wgh em{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#3a6fd0;color:#fff}
+summary.wgh::after{content:"";flex:none;width:8px;height:8px;margin:0 4px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg)}details[open]>summary.wgh::after{transform:rotate(-135deg)}
+.wgl{padding:2px 14px 12px}.wgv{margin:12px 0 8px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--dim)}.wgl .wgv:first-child{margin-top:0}
+.wge{margin:0 0 12px;font-size:15px;line-height:1.4}.wge:last-child{margin-bottom:0}.wge b{display:block}.wge span{color:var(--dim)}
 /* overview */
 [hidden]{display:none!important}
 .hm{min-height:100vh;min-height:100svh;padding-top:32px}.hm .g{margin:0 0 auto;padding:0 0 clamp(24px,calc(20vh - 72px),88px)}
@@ -60,7 +77,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .play .isl{animation:isl .3s calc(.15s + var(--i)*.13s) ease-out}@keyframes isl{50%{transform:scale(1.18)}}
 .play .flip{animation:flip .3s calc(.1s + var(--i)*.062s) ease-out both}@keyframes flip{from{opacity:.15;transform:scaleY(0)}}
 .play .ship{animation:sail .42s calc(.12s + var(--i)*.11s) cubic-bezier(.2,.8,.3,1) both}@keyframes sail{from{opacity:0;transform:translateX(-26px)}}.play .ship.v{animation-name:sink}@keyframes sink{from{opacity:0;transform:translateY(-22px)}}
-@media(min-width:700px) and (min-height:900px){.w{zoom:1.5}.hm{min-height:66.6vh}}
+@media(min-width:700px) and (min-height:900px){.w{zoom:1.5}.hm{min-height:66.6vh}.wbx,#upd{zoom:1.4}.wbx{max-height:64vh}}
 @media(prefers-reduced-motion:reduce){.tile.sel,.play g,.play .dr{animation:none!important}.tile.dn{transform:none}}
 </style>
 </head>
@@ -74,7 +91,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 <div class="tile" data-g="wordle"><span class="pic"><svg viewBox="0 0 160 120" width="100%" aria-hidden="true" style="display:block"><g class="flip" style="--i:0"><rect x="9" y="17" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="22" y="35.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">K</text></g><g class="flip" style="--i:1"><rect x="38" y="17" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="51" y="35.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">A</text></g><g class="flip" style="--i:2"><rect x="67" y="17" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="80" y="35.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">T</text></g><g class="flip" style="--i:3"><rect x="96" y="17" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="109" y="35.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">Z</text></g><g class="flip" style="--i:4"><rect x="125" y="17" width="26" height="26" rx="5" fill="var(--oc)" ></rect><text x="138" y="35.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--oct)">E</text></g><g class="flip" style="--i:5"><rect x="9" y="46.5" width="26" height="26" rx="5" fill="var(--oc)" ></rect><text x="22" y="64.9" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--oct)">N</text></g><g class="flip" style="--i:6"><rect x="38" y="46.5" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="51" y="64.9" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">U</text></g><g class="flip" style="--i:7"><rect x="67" y="46.5" width="26" height="26" rx="5" fill="var(--no)" ></rect><text x="80" y="64.9" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--not)">D</text></g><g class="flip" style="--i:8"><rect x="96" y="46.5" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="109" y="64.9" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">E</text></g><g class="flip" style="--i:9"><rect x="125" y="46.5" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="138" y="64.9" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">L</text></g><g class="flip" style="--i:10"><rect x="9" y="76" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="22" y="94.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">I</text></g><g class="flip" style="--i:11"><rect x="38" y="76" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="51" y="94.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">N</text></g><g class="flip" style="--i:12"><rect x="67" y="76" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="80" y="94.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">S</text></g><g class="flip" style="--i:13"><rect x="96" y="76" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="109" y="94.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">E</text></g><g class="flip" style="--i:14"><rect x="125" y="76" width="26" height="26" rx="5" fill="var(--ok)" ></rect><text x="138" y="94.4" font-family="Geist, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="var(--okt)">L</text></g></svg></span><b>Wordle</b><button aria-label="Wordle auswählen"></button><input type="checkbox" switch id="h-wordle" tabindex="-1" aria-hidden="true"><label for="h-wordle" aria-hidden="true"></label></div>
 <div class="tile" data-g="schiffe"><span class="pic"><svg viewBox="0 0 160 120" width="100%" aria-hidden="true" style="display:block"><rect x="26" y="24" width="126" height="90" rx="3" fill="var(--cell)" ></rect><line x1="26" y1="24" x2="26" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="44" y1="24" x2="44" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="62" y1="24" x2="62" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="80" y1="24" x2="80" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="98" y1="24" x2="98" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="116" y1="24" x2="116" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="134" y1="24" x2="134" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="152" y1="24" x2="152" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="24" x2="152" y2="24" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="42" x2="152" y2="42" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="60" x2="152" y2="60" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="78" x2="152" y2="78" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="96" x2="152" y2="96" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="114" x2="152" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><text x="35" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="53" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">3</text><text x="71" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="89" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="107" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="125" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">0</text><text x="143" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">3</text><text x="16" y="36.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><text x="16" y="54.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">1</text><text x="16" y="72.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><text x="16" y="90.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">1</text><text x="16" y="108.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><g class="ship" style="--i:0"><rect x="28.5" y="26.5" width="49" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship v" style="--i:1"><rect x="136.5" y="26.5" width="13" height="31" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:2"><rect x="46.5" y="62.5" width="67" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:3"><rect x="136.5" y="80.5" width="13" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:4"><rect x="28.5" y="98.5" width="31" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:5"><rect x="82.5" y="98.5" width="31" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="pop" style="--i:4"><circle cx="107" cy="33" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:5"><circle cx="35" cy="51" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:6"><circle cx="89" cy="51" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:7"><circle cx="125" cy="69" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:8"><circle cx="71" cy="87" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:9"><circle cx="143" cy="105" r="2" fill="var(--wa)"></circle></g></svg></span><b>Schiffe versenken</b><button aria-label="Schiffe versenken auswählen"></button><input type="checkbox" switch id="h-schiffe" tabindex="-1" aria-hidden="true"><label for="h-schiffe" aria-hidden="true"></label></div>
 </div>
-<div class="ft"><button class="gear" id="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Einstellungen</button><div class="vr"><span id="ver"></span><br>© 2026 Denk<span style="color:var(--gold)">art</span> Games</div></div>
+<div class="ft"><button class="gear" id="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Einstellungen</button><div class="vr"><button id="ver" aria-label="Versionsverlauf anzeigen"></button><br>© 2026 Denk<span style="color:var(--gold)">art</span> Games</div></div>
 </main>
 <main class="w" id="prefs" hidden>
 <div class="hd"><button class="ib back" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"></path><path d="M5.8 9.6V20h12.4V9.6"></path><path d="M9.8 20v-5.6h4.4V20"></path></svg></button><h2>Einstellungen</h2></div>
@@ -89,13 +106,17 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 <textarea class="card" id="impt" rows="3" hidden aria-label="Kopierte Bestenliste" placeholder="Hier gedrückt halten und „Einsetzen“ wählen"></textarea>
 <p class="n" id="impm" role="status"></p>
 </main>
+<button id="upd" aria-live="polite" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
+<div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnh" hidden><div class="wbx"><div class="hd"><h2 id="wnh">Was ist neu</h2><button class="ib" id="wnx" aria-label="Schließen">✕</button></div><p class="n" id="wnv"></p><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 </div>
 <script>
 {
-const APP_VER='2026-12-22.10';
+const APP_VER='2026-12-22.11';
 const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// Used this app before? Ask before anything is stored
+const SEEN=ls.get('dk-th')!==null;
 const show=v=>{for(const i of ['home','prefs'])$(i).hidden=i!==v;scrollTo(0,0)};
 // Selecting a game. iPhone: Safari has no vibration call; the label over the tile forwards the
 // real tap to a hidden native switch (<input switch>), and toggling it gives the short tick.
@@ -178,6 +199,84 @@ $('imp').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catc
 $('impt').addEventListener('input',()=>{if($('impt').value.includes('}'))say($('impt').value)});
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
 clock(ls.get('dk-clk')!=='1');
+
+// ---- One update for everything. The start page and each game keep the installed version in a cache of their own
+// (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
+// Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
+const WHATS_NEW={
+  "2026-12-22.11":[{h:"Ein Update für alles",t:"Ein Tipp auf den blauen Hinweis aktualisiert die Startseite und alle Spiele. Danach siehst du, was sich in welchem Spiel geändert hat."},{h:"Start ohne Internet",t:"Denkart Games öffnet sich nach dem ersten Besuch auch offline."}],
+  "2026-12-22.10":[{h:"Alte Bestenlisten übernehmen",t:"In den Einstellungen kannst du deine Listen aus den alten Spielen einfügen."}],
+  "2026-12-22.9":[{h:"Alle vier Spiele an einem Ort",t:"Sudoku, Brücken, Wordle und Schiffe versenken mit gemeinsamer Darstellung und Uhr."}]
+};
+const HOME={id:'denkart',n:'Startseite',url:new URL('./',location.href).href,ver:'dk-ver'};
+const PARTS=[HOME,...[['sudoku','Sudoku','sd'],['bruecken','Brücken','hb'],['wordle','Wordle','wq'],['schiffe','Schiffe versenken','sv']].map(([id,n,p])=>({id,n,url:new URL(id+'/'+id+'.html',HOME.url).href,ver:p+'-ver'}))];
+const num=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||'');return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0};
+const day=v=>new Date(v.slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const verOf=t=>(/const APP_VER=["']([^"']+)["']/.exec(t||'')||[])[1]||'';
+// Reads the WHATS_NEW list out of the text of a page, without running it. Entries need the form h:"…" or h:"…",t:"…"
+function news(t){
+  const o={},i=t.indexOf('const WHATS_NEW={');if(i<0)return o;
+  const p=t.slice(i,t.indexOf('\n};',i)).split(/\n\s*"(\d{4}-\d\d-\d\d\.\d+)":\[/),un=x=>{try{return x?JSON.parse('"'+x+'"'):''}catch(e){return x}};
+  for(let k=1;k<p.length;k+=2)o[p[k]]=[...p[k+1].matchAll(/[{,]\s*h:"((?:[^"\\]|\\.)*)"(?:,\s*t:"((?:[^"\\]|\\.)*)")?/g)].map(m=>[un(m[1]),un(m[2])]);
+  return o;
+}
+const store=p=>caches.open(p.id+'-page');
+// Installed page of a part; empty if it was never opened (then it loads the newest version anyway)
+const inst=async p=>{try{const r=await(await store(p)).match(p.url);return r?await r.text():''}catch(e){return''}};
+const online=async(p,mode)=>{const r=await fetch(p.url,{cache:mode});if(!r.ok)throw 0;return r};
+let last=0,busy=false;
+async function pending(){
+  const a=await Promise.all(PARTS.map(async p=>{try{
+    const v=p===HOME?APP_VER:verOf(await inst(p));if(!v)return null;
+    // no-cache asks the server whether the page changed; an unchanged page is not sent again
+    return num(verOf(await(await online(p,'no-cache')).text()))>num(v)?p:null}catch(e){return null}}));
+  return a.filter(Boolean);
+}
+async function check(force){
+  if(busy||!window.caches||!navigator.onLine||(!force&&Date.now()-last<3e4))return;last=Date.now();
+  const n=(await pending()).length;if(!busy)$('upd').classList.toggle('up',n>0);
+}
+$('upd').onclick=async()=>{
+  if(busy)return;busy=true;const s=$('upd').querySelector('small');s.textContent='Wird geladen …';let ok=0;
+  for(const p of await pending())try{const r=await online(p,'reload'),t=await r.clone().text();if(!verOf(t))continue;await(await store(p)).put(p.url,r);ok++}catch(e){}
+  if(ok){location.reload();return}
+  busy=false;s.textContent='Das hat nicht geklappt. Noch einmal tippen';
+};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+// One card per part. since = last version the player saw, all = whole history (folded)
+function card(p,ver,list,since,all){
+  const vs=Object.keys(list).filter(v=>num(v)<=num(ver)&&(all||num(v)>since)).sort((a,b)=>num(b)-num(a));if(!vs.length)return null;
+  const box=el(all?'details':'section','wg'),h=el(all?'summary':'div','wgh'),l=el('div','wgl');let i;
+  if(p===HOME){i=el('span','wgi d');for(let k=0;k<4;k++)i.append(el('i'))}else{i=el('span','wgi');i.append(document.querySelector('.tile[data-g="'+p.id+'"] svg').cloneNode(true))}
+  const n=el('div','wgn');n.append(el('b','',p.n),el('small','','Version '+ver));h.append(i,n);if(!all)h.append(el('em','','Neu'));
+  vs.forEach(v=>{if(all||vs.length>1)l.append(el('p','wgv',day(v)+' · '+v));for(const[a,t]of list[v]){const e=el('p','wge');e.append(el('b','',a));if(t)e.append(el('span','',t));l.append(e)}});
+  box.append(h,l);return box;
+}
+function open(cards,sub,title,btn){$('wnok').textContent=btn;$('wnh').textContent=title;$('wnv').textContent=sub;$('wnb').replaceChildren(...cards);$('wn').hidden=false;$('wnb').scrollTop=0}
+$('wn').onclick=e=>{if(['wn','wnx','wnok'].includes(e.target.id))$('wn').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('wn').hidden=true});
+const mine=()=>Object.fromEntries(Object.entries(WHATS_NEW).map(([v,a])=>[v,a.map(e=>[e.h,e.t||''])]));
+// After an update: what changed since the last visit, only for the parts that did change. A game shown here does not show it again
+async function fresh(){
+  const cards=[],names=[];
+  for(const p of PARTS){
+    const t=p===HOME?'':await inst(p),v=p===HOME?APP_VER:verOf(t),old=ls.get(p.ver);
+    if(!v||(p!==HOME&&!old)||num(old)>=num(v))continue;
+    if(old||SEEN){const c=card(p,v,p===HOME?mine():news(t),old?num(old):num(v)-1);if(c){cards.push(c);names.push(p.n)}}
+    ls.set(p.ver,v);
+  }
+  if(cards.length)open(cards,'Geändert: '+names.join(', '),'Was ist neu','Los geht’s');
+}
+$('ver').onclick=async()=>{
+  const c=await Promise.all(PARTS.map(async p=>{let t='';if(p!==HOME){t=await inst(p);if(!t)try{t=await(await online(p,'default')).text()}catch(e){}}return card(p,p===HOME?APP_VER:verOf(t),p===HOME?mine():news(t),0,true)}));
+  open(c.filter(Boolean),'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Versionsverlauf','Schließen');
+};
+if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('denkart-sw.js',{scope:'./'}).catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+addEventListener('focus',()=>check());addEventListener('online',()=>check(true));
+addEventListener('pageshow',e=>{if(e.persisted){fresh();check(true)}});
+setInterval(()=>check(true),3e5);setTimeout(()=>check(true),1500);
+if(window.caches)fresh();
 }
 </script>
 </body>
