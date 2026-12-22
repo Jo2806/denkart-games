@@ -15,6 +15,9 @@ function vp(){try{var a=Math.min(screen.width,screen.height),b=Math.max(screen.w
   if(navigator.maxTouchPoints>0&&a>=700){k=Math.min(W/480,H/820);if(k>1.12)c="width="+Math.round(W/k)+", viewport-fit=cover, user-scalable=no";else k=1}
   window.UIK=k;if(c!==cur){cur=c;m.setAttribute("content",c)}}catch(e){}}
 vp();addEventListener("orientationchange",function(){setTimeout(vp,80)});addEventListener("resize",vp)})();
+// Opened from the start page: a late second tap on the tile lands here and must not press a button
+(function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
+["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
 </script>
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -704,7 +707,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 </div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
 <script>
-const APP_VER="2026-12-22.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1961,6 +1964,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.6":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.4":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
   "2026-12-22.3":[{h:"Neuer Name: Schiffe",t:"Aus „Schiffe versenken“ wird kurz „Schiffe“. Deine Bestenliste und dein Spielstand bleiben."},{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],

@@ -90,16 +90,16 @@ summary.wvh::after{content:"";position:absolute;right:6px;top:4px;width:7px;heig
 .tile button{position:absolute;inset:0;width:100%;border:0;background:none;border-radius:20px}.tile label{position:absolute;inset:0;z-index:1;cursor:pointer}.tile input{position:absolute;left:50%;top:50%;margin:0;opacity:0;pointer-events:none}
 /* 1. finger down: the tile gives way  2. selected: it grows and settles, the others step back */
 .tile.dn{transform:scale(.95)}
-.tile.sel{z-index:2;border-color:var(--sel);animation:grow .5s cubic-bezier(.3,.7,.3,1)}
+.tile.sel{z-index:2;border-color:var(--sel);animation:grow .36s cubic-bezier(.3,.7,.3,1)}
 @keyframes grow{0%{transform:scale(.95)}45%{transform:scale(1.09);box-shadow:0 16px 40px rgba(0,0,0,.35)}100%{transform:scale(1)}}
 .busy .tile:not(.sel){opacity:.35}.busy .tile label,.busy .ft{pointer-events:none}
 /* 3. the example of the chosen game plays once */
 svg g,svg .dr{transform-box:fill-box;transform-origin:center}
-.play .pop{animation:pop .32s calc(.15s + var(--i)*.09s) cubic-bezier(.3,1.5,.5,1) both}@keyframes pop{from{opacity:0;transform:scale(.2)}}
-.play .dr{stroke-dasharray:1;animation:dr .26s calc(.15s + var(--i)*.13s) ease-in-out both}@keyframes dr{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-.play .isl{animation:isl .3s calc(.15s + var(--i)*.13s) ease-out}@keyframes isl{50%{transform:scale(1.18)}}
-.play .flip{animation:flip .3s calc(.1s + var(--i)*.062s) ease-out both}@keyframes flip{from{opacity:.15;transform:scaleY(0)}}
-.play .ship{animation:sail .42s calc(.12s + var(--i)*.11s) cubic-bezier(.2,.8,.3,1) both}@keyframes sail{from{opacity:0;transform:translateX(-26px)}}.play .ship.v{animation-name:sink}@keyframes sink{from{opacity:0;transform:translateY(-22px)}}
+.play .pop{animation:pop .2s calc(.02s + var(--i)*.03s) cubic-bezier(.3,1.5,.5,1) both}@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.play .dr{stroke-dasharray:1;animation:dr .18s calc(.02s + var(--i)*.045s) ease-in-out both}@keyframes dr{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.play .isl{animation:isl .2s calc(.02s + var(--i)*.045s) ease-out}@keyframes isl{50%{transform:scale(1.18)}}
+.play .flip{animation:flip .2s calc(.02s + var(--i)*.02s) ease-out both}@keyframes flip{from{opacity:.15;transform:scaleY(0)}}
+.play .ship{animation:sail .26s calc(.02s + var(--i)*.04s) cubic-bezier(.2,.8,.3,1) both}@keyframes sail{from{opacity:0;transform:translateX(-26px)}}.play .ship.v{animation-name:sink}@keyframes sink{from{opacity:0;transform:translateY(-22px)}}
 @media(min-width:700px) and (min-height:900px) and (orientation:portrait){.w{zoom:1.5}.hm{min-height:66.6vh}.hm .g{padding-bottom:24px}.wbx,#upd{zoom:1.4}.wbx{max-height:64vh}}
 @media(prefers-reduced-motion:reduce){.tile.sel,.play g,.play .dr{animation:none!important}.tile.dn{transform:none}}
 /* Tablet in landscape: the four games in one row */
@@ -153,8 +153,8 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-22.20';
-const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
+const APP_VER='2026-12-22.21';
+const $=i=>document.getElementById(i),root=$('r'),PLAY=520; // ms from the tap to the game; the animations of the tiles end just before
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Used this app before? Ask before anything is stored
@@ -166,10 +166,11 @@ function pick(t){
   if(root.classList.contains('busy'))return;
   if(navigator.vibrate)navigator.vibrate(14);
   const pic=t.querySelector('.pic'),g=t.dataset.g;
+  try{sessionStorage.setItem('dk-tap',Date.now())}catch(e){} // the game ignores a late second tap
   root.classList.add('busy');t.classList.remove('dn');t.classList.add('sel');pic.classList.add('play');
   setTimeout(()=>{
     location.href=g+'/'+g+'.html';
-  },matchMedia('(prefers-reduced-motion: reduce)').matches?250:PLAY);
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?120:PLAY);
 }
 document.querySelectorAll('.tile').forEach(t=>{
   t.querySelector('input').addEventListener('change',()=>pick(t));
@@ -287,6 +288,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-22.21":[{h:"Schneller im Spiel",t:"Nach dem Antippen startet ein Spiel jetzt nach einer halben Sekunde statt nach gut anderthalb."}],
   "2026-12-22.20":[{h:"Umzug abschließen",t:"Tippe bei „Alte Bestenlisten“ auf „Fertig“, wenn du keine weitere Liste hast. Der Abschnitt verschwindet dann aus den Einstellungen."}],
   "2026-12-22.19":[{h:"Alte Bestenlisten an einem Platz",t:"Du fügst sie jetzt immer in den Einstellungen ein und siehst dort, welche schon da sind."}],
   "2026-12-22.18":[{h:"Aufgeräumte Startseite",t:"„Alte Bestenlisten“ erscheint nur noch, wenn du aus einem der alten Spiele kommst. In den Einstellungen findest du es immer."}],
