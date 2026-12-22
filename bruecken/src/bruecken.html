@@ -359,14 +359,27 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 @media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
 #start #dkh{height:58px}
 #start .dkt{grid-template-columns:13px 13px}#start .dkt i{height:13px}
+/* Gold line with a ring, as in the Denkart Games wordmark: sets the way to the other games apart */
+.dkl{position:relative;flex:none;align-self:stretch;height:2px;margin:18px 1px 0;border-radius:1px;background:var(--gold)}.dkl::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}html.hc .dkl{background:#000}html.hc .dkl::before{border-color:#000}
+/* Without a saved game there is room: more air around the line, which sits in the middle between the two buttons */
+#start{--lg:18px}#start:has(#ct[hidden]){--lg:32px}@media(max-height:720px){#start{--lg:13px}#start:has(#ct[hidden]){--lg:20px}}@media(max-height:600px){#start:has(#ct[hidden]){--lg:13px}}
+#start .dkl{margin-top:var(--lg)}#start .dkl+#dkh{margin-top:var(--lg)}
+#start #sft{justify-content:space-between}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}.cr em{font-style:normal;color:var(--gold)}html.hc .cr,html.hc .cr em{color:#000}
+#start h1 span{color:var(--gold)}
+/* Title on top, controls at the bottom, the example in the free space between, as in the other games */
+#start{display:flex;flex-direction:column;padding:4px 20px 10px}#start>*{flex-shrink:0}#start h1{margin:14px 0 0}#start #demo{margin-top:auto;margin-bottom:auto}#start #demo+.lbl{margin-top:12px}#start.tight{padding:4px 20px 10px}#start h1,#start.tight h1{font-size:40px;margin-top:14px}@media(max-height:720px){#start h1,#start.tight h1{margin-top:6px}}
+#start #md{margin-bottom:18px}#start .main{margin-top:8px}#start.tight #md,#start.tight .df{margin-bottom:12px}
+/* A small example leaves the room to the spacing */
+#start #demo{padding:11px 15px;border-radius:18px}#start #demo svg{width:140px}@media(min-height:820px){#start #demo svg{width:180px}}
+#start .df{margin-bottom:18px}
+#start #sft{margin:8px -6px 0 1px}@media(max-height:720px){#start.tight .main{height:46px}#start.tight #dkh{height:54px}}
 </style>
 </head>
 <body>
 <section id="start">
   <button id="xs0" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
   <button id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button>
-  <h1>Brücken</h1>
-  <p class="sub">Verbinde alle Inseln mit Brücken.</p>
+  <h1>Brü<span>cken</span></h1>
   <div id="demo"></div>
   <div class="lbl">Spielart</div>
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="t"><b id="mdn"></b><small id="mdd"></small></span><svg class="chv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -376,9 +389,10 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
   <div class="df" id="lvs"></div>
   <button class="main cont" id="ct" hidden></button>
   <button class="main" id="go">Neues Spiel</button>
+  <div class="dkl" aria-hidden="true"></div>
   <a class="main ghost" id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   <div id="sft">
-    <button id="ver" aria-label="Versionsverlauf anzeigen"></button>
+    <span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button>
   </div>
 </section>
 <div id="app" hidden>
@@ -781,6 +795,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-22.3":[{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
   "2026-12-22.2":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
   "2026-12-22.1":[{img:"theme",h:"Dunkel, Hell oder Kontrast",t:"Über das Zahnrad stellst du die Darstellung ein."},{img:"end",h:"Nach dem Spiel geht es klarer weiter",t:"Unter dem fertigen Spielfeld stehen jetzt zwei Knöpfe: „Startseite“ und „Neues Rätsel“. Auch oben links führt ein Haus statt des Pfeils zur Startseite."}],
   "2026-12-21.1":[{img:"ipad",h:"iPad: alles größer",t:"Im Hochformat füllt das Spiel jetzt den ganzen Bildschirm, mit größerem Spielfeld, Knöpfen und Schrift."}],

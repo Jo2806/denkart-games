@@ -1,4 +1,4 @@
-// Schiffe versenken Service Worker: keeps the installed version until the player taps the blue update banner.
+// Schiffe Service Worker: keeps the installed version until the player taps the blue update banner.
 // The page is served from the cache (cache first), so a reload or iOS restarting the app does not
 // switch versions by itself. A tap on the banner stores the new page in this cache and reloads.
 // Without a cached copy (first visit) the page comes from the network and is cached.
