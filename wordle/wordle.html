@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Wordle</title>
-<meta name="claude:search" content="Wordle for iPhone: guess a German noun of 3 to 10 letters within 4 to 15 tries. Colored tiles and keyboard show correct, misplaced and absent letters. Game types: classic, word of the day, hard mode, two or four words at once, adversarial, one lie per row, count only, reverse and a three minute time race. Dark anthracite design with champagne gold, local highscores per game type and word length, installable as a home screen web app.">
+<meta name="claude:search" content="Wordle for iPhone: guess a German noun of 3 to 10 letters within 4 to 15 tries. Colored tiles and keyboard show correct, misplaced and absent letters. Game types: classic, word of the day, hard mode, ultra hard mode, two or four words at once, adversarial, one lie per row, count only, reverse and a three minute time race. Dark anthracite design with champagne gold, local highscores per game type and word length, installable as a home screen web app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wordle">
 <script>
-// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab)
-(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab).
+// Not when another app or page shows the game below its own header (frame, or a web view without "Safari" in its name)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone&&window.top===window.self&&/Safari\//.test(n.userAgent))document.documentElement.classList.add("iostab")}catch(e){}})();
 // Opened from the start page: a late second tap on the tile lands here and must not press a button
 (function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
 ["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
@@ -533,7 +534,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
-const APP_VER="2026-12-22.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -554,11 +555,12 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 // Did this device play Wordle before? (checked before anything is saved, for the "Was ist neu" note)
 const WQ_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^wq-/.test(localStorage.key(i)))return true}catch(e){}return false})();
 const R=a=>a[Math.floor(Math.random()*a.length)];
-// Spielarten (game types). n: name, d: short line in the list, r: rule shown in the help
+// Spielarten (game types). n: name, s: shorter name for the header of the game (optional), d: short line in the list, r: rule shown in the help
 const MD={
   classic:{n:"Klassisch",d:"Ein Wort, Länge und Versuche frei wählbar",r:""},
   tag:{n:"Wort des Tages",d:"Ein festes Wort pro Tag, für alle gleich",r:"Jeden Tag gibt es pro Wortlänge ein festes Wort, auf allen Geräten dasselbe. Jedes Wort des Tages lässt sich nur einmal spielen. Danach kannst du dein Ergebnis als Farbmuster ohne Buchstaben teilen. Die Serie zählt, an wie vielen Tagen hintereinander du es gelöst hast."},
   streng:{n:"Strenger Modus",d:"Gefundene Hinweise müssen verwendet werden",r:"Alle Hinweise müssen im nächsten Tipp verwendet werden: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
+  ultra:{n:"Ultrastrenger Modus",s:"Ultrastreng",d:"Streng, und graue Buchstaben sind tabu",r:"Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
   zwei:{n:"Zwei Wörter",d:"Zwei Wörter gleichzeitig, ein Versuch mehr",r:"Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Jede Taste zeigt links die Farbe für das linke und rechts die für das rechte Brett."},
   vier:{n:"Vier Wörter",d:"Vier Wörter gleichzeitig, drei Versuche mehr",r:"Du errätst vier Wörter gleichzeitig. Jeder Tipp zählt für alle Bretter, ein gelöstes Brett ist fertig. Dafür hast du drei Versuche mehr. Jede Taste ist in vier Viertel geteilt, jedes zeigt die Farbe für das Brett an derselben Stelle."},
   hinter:{n:"Hinterlistig",d:"Das Wort weicht jedem Versuch aus",r:"Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt."},
@@ -611,10 +613,10 @@ function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb");
   b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("");
-  // Opens above the field when it fits; otherwise centered between the safe top line and the bottom edge (never above the safe top line)
+  // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
   const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
-  const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=(top+Math.max(0,(room-b.offsetHeight)/2))+"px";b.style.maxHeight=room+"px"}
+  const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
   f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on){on.focus({preventScroll:true});on.scrollIntoView({block:"nearest"})}}
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
 $("md").onclick=mdOpen;
@@ -703,17 +705,19 @@ async function isNoun(g){
   }catch(e){const w=why(e);if(w!==lastErr)lastErr=w+" / "+lastErr}
   return null;
 }
-// Strenger Modus: every hint so far must be used in the next guess
+// Strenger Modus: every hint so far must be used in the next guess.
+// Ultrastrenger Modus: also no gray letters; one that was colored too may occur as often as it was colored
 function strengErr(g){
-  for(const r of rows){const need={};
-    for(let i=0;i<N;i++){const v=r.m[i],c=r.g[i];if((v==="c"||v==="h")&&g[i]!==c)return(i+1)+". Buchstabe muss "+c+" sein";if(v==="c"||v==="h"||v==="p")need[c]=(need[c]||0)+1}
-    for(const c in need){const n=g.split(c).length-1;if(n<need[c])return need[c]>1?c+" muss "+need[c]+"-mal vorkommen":c+" muss vorkommen"}}
+  for(const r of rows){const need={},gray=new Set();
+    for(let i=0;i<N;i++){const v=r.m[i],c=r.g[i];if((v==="c"||v==="h")&&g[i]!==c)return(i+1)+". Buchstabe muss "+c+" sein";if(v==="c"||v==="h"||v==="p")need[c]=(need[c]||0)+1;if(v==="a")gray.add(c)}
+    for(const c in need){const n=g.split(c).length-1;if(n<need[c])return need[c]>1?c+" muss "+need[c]+"-mal vorkommen":c+" muss vorkommen"}
+    if(gMd==="ultra")for(const c of gray){const k=need[c]||0;if(g.split(c).length-1>k)return k?c+" darf nur "+(k>1?k+"-mal":"einmal")+" vorkommen":c+" ist gesperrt"}}
   return""}
 async function submit(){
   if(busy)return;
   if(cur.includes(""))return toast("Bitte alle "+N+" Felder füllen");
   const g=cur.join("");
-  if(gMd==="streng"){const e=strengErr(g);if(e)return toast(e,2200)}
+  if(gMd==="streng"||gMd==="ultra"){const e=strengErr(g);if(e)return toast(e,2200)}
   if(gMd==="rueck"&&scoreG(g,secret,-1).join("")!==tg[rows.length].m.join(""))return toast("„"+g+"“ ergibt ein anderes Muster",2200);
   busy=true;const ok=await isNoun(g);busy=false;
   if(over)return;
@@ -781,7 +785,7 @@ function render(){
   const used=rows.length;
   $("cnt").textContent=Math.min(used+(over?0:1),MAX)+"/"+MAX;
   $("bars").innerHTML=Array.from({length:MAX},(_,i)=>'<span class="bar'+(i<used?" f":i===used&&!over?" c":"")+'"></span>').join("");
-  $("tt").textContent=gMd==="classic"?"Wordle":MD[gMd].n;fitTitle();
+  $("tt").textContent=gMd==="classic"?"Wordle":MD[gMd].s||MD[gMd].n;fitTitle();
   $("sub").textContent=gMd==="tag"?dayFmt(day)+" · "+N+" Buchstaben":N+" Buchstaben";
   const inf=gMd==="hinter"&&!over?"noch "+cands.length+" möglich":gMd==="zeit"?zs.n+" gelöst":"";
   const ie=$("inf");ie.hidden=!inf;if(ie.textContent!==inf){const was=ie.textContent;ie.textContent=inf;if(was&&inf){ie.classList.remove("bump");void ie.offsetWidth;ie.classList.add("bump")}}
@@ -1030,7 +1034,8 @@ function resumeRound(s,kp){gMd=s.md;N=s.N;MAX=s.MAX;secret=s.secret||"";secs=s.s
 const DEMO={
   classic:{b:["BLUME"],g:["NUDEL","BLUSE","BLUME"]},
   tag:{b:["KATZE"],g:["BLUME","TASSE","KATZE"],cap:"tag"},
-  streng:{b:["STERN"],g:["STURM","STEIN","STERN"]},
+  streng:{b:["HAGEL"],g:["TAUBE","GABEL","HAGEL"]},
+  ultra:{b:["NAGEL"],g:["FARBE","WAGEN","NAGEL"]},
   zwei:{b:["HONIG","WOLKE"],g:["LAUNE","WOLKE","HONIG"]},
   vier:{b:["HONIG","WOLKE","PFERD","BIRNE"],g:["LAUNE","WOLKE","BIRNE","HONIG","PFERD"]},
   hinter:{b:["FUCHS"],g:["RASEN","BLICK","FUCHS"],cap:"noch 214 · 7 · 1 möglich"},
@@ -1110,6 +1115,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.9":[{img:wP('<div class="wmenu"><div><b>Strenger Modus</b><small>Gefundene Hinweise müssen verwendet werden</small></div><div class="on"><b>Ultrastrenger Modus</b><small>Streng, und graue Buchstaben sind tabu</small></div></div>'),h:"Neue Spielart: Ultrastrenger Modus",t:"Wie der strenge Modus, zusätzlich darfst du graue Buchstaben nicht mehr verwenden."},{h:"Fehler behoben",t:"Das Beispiel zum strengen Modus auf dem Startbildschirm hält sich jetzt an die eigene Regel."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-22.8":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.7":[{img:wP('<div class="wcol">'+wT("HAUS")+wT("HAEUSER")+'</div>'),h:"Plural-Wörter",t:"Das Spiel erkennt jetzt Plural-Wörter, über das Zahnrad kannst du sie als Tipp erlauben."}],
   "2026-12-22.6":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
