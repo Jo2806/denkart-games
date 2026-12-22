@@ -426,15 +426,22 @@ html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* Start screen: trophy at the top right; the last button leads to the other Denkart games (four tiles of the app icon, one in gold) */
 #start #hs0{position:absolute;right:20px;top:4px;z-index:2;width:40px;height:40px;margin:0;padding:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold)}
 #dkh{display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid var(--gold);background:var(--gold-d);color:var(--tx);font-size:15.5px;font-weight:600;text-align:left;text-decoration:none;white-space:nowrap;box-shadow:none}
-#dkh>svg{margin-left:auto;flex:none;color:var(--gold)}#dkh em{font-style:normal;color:var(--gold)}#dkh:active{transform:scale(.98)}
+#dkh em{font-style:normal;color:var(--gold)}#dkh:active{transform:scale(.98)}
 .dkt{display:grid;grid-template-columns:11px 11px;gap:3px;flex:none}.dkt i{height:11px;border-radius:3px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
 @media(max-width:350px){#dkh{padding:0 10px;gap:8px;font-size:13.5px}}
-html.hc #dkh,html.hc #start #hs0{border:2px solid #000}html.hc #start #hs0{background:#fff;color:#000}html.hc #dkh{background:#fff4c2;color:#000}html.hc #dkh em,html.hc #dkh>svg{color:#000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
-#start{position:relative;padding-bottom:34px}#start #dkh,#start.f2 #dkh,#start #ct:not([hidden])+#go{margin-top:2px}#dkh{padding:0 12px;gap:9px;font-size:14.5px}
+html.hc #dkh,html.hc #start #hs0{border:2px solid #000}html.hc #start #hs0{background:#fff;color:#000}html.hc #dkh{background:#fff4c2;color:#000}html.hc #dkh em{color:#000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
+#start{position:relative;padding-bottom:34px}#start #dkh,#start.f2 #dkh,#start #ct:not([hidden])+#go{margin-top:2px}
+/* Settings (left) and high scores (right) in the top corners, same look */
+#start #xs0{position:absolute;left:20px;top:4px;z-index:2;width:40px;height:40px;margin:0;padding:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold)}#start #xs0:active{transform:scale(.94)}
+html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{background:#fff;border:2px solid #000;color:#000}
+/* Way to the other games: same surface, font size and centring as "Neues Spiel", so it looks equally large */
+#start #dkh{justify-content:center;gap:10px;padding:0 10px;font-size:16px;background:var(--panel);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}html.hc #start #dkh{background:#fff;border-color:#000}
+@media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
 </style>
 </head>
 <body>
 <section id="start" class="screen">
+  <a id="xs0" href="../#einstellungen-wordle" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></a>
   <button id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button>
   <h1>Word<span>le</span></h1>
   <p class="sub">Errate das gesuchte Substantiv.</p>
@@ -447,7 +454,7 @@ html.hc #dkh,html.hc #start #hs0{border:2px solid #000}html.hc #start #hs0{backg
   <div class="lens tr" id="tries"></div>
   <button class="main cont" id="ct" hidden></button>
   <button class="main" id="go">Spiel starten</button>
-  <a class="main ghost" id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="main ghost" id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   <button id="ver" aria-label="Versionsverlauf anzeigen"></button>
 </section>
 <section id="game" class="screen" hidden>
@@ -1039,7 +1046,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Bestenliste oben rechts",t:"Auf der Startseite öffnest du sie jetzt mit dem Pokal."}],
+  "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
   "2026-12-22.2":[{img:wP('<div style="display:flex;gap:10px"><span class="wbtn" style="min-width:0;display:flex;align-items:center;gap:6px;color:var(--tx)">'+HOME_SVG+'Startseite</span><span class="wbtn gold" style="min-width:0;display:flex;align-items:center">Neue Runde</span></div>'),h:"Nach dem Spiel geht es klarer weiter",t:"Unter dem fertigen Spielbrett stehen jetzt zwei Knöpfe: „Startseite“ und „Neue Runde“. Auch oben links führt ein Haus statt des Pfeils zur Startseite."}],
   "2026-12-22.1":[{h:"Einstellungen aufgeräumt",t:"Unter „Darstellung“ steht kein Hinweistext mehr."}],
   "2026-12-20.4":[{img:wP('<div style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;min-width:70px;height:36px;border-radius:11px;background:var(--panel);border:1px solid var(--gold);box-shadow:0 0 0 1px var(--gold);color:var(--gold);font:500 14px Geist Mono,monospace;position:relative">01:23<i style="position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 10 12" width="7" height="8" fill="currentColor"><rect x="1" y="1" width="2.6" height="10" rx=".8"/><rect x="6.4" y="1" width="2.6" height="10" rx=".8"/></svg></i></span><span class="wbtn gold" style="min-width:0;padding:9px 16px;font-size:13px">▶ Weiterspielen</span></div>'),h:"Pause",t:"Tippe im Spiel auf die Uhr (kleines Pause-Zeichen an der Ecke): Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst."},{h:"Uhr ein oder aus",t:"In den Einstellungen legst du fest, ob oben rechts die laufende Zeit oder nur ein Pause-Symbol zu sehen ist."}],

@@ -111,7 +111,11 @@ document.querySelectorAll('.tile').forEach(t=>{
 addEventListener('pageshow',()=>{root.classList.remove('busy');document.querySelectorAll('.tile').forEach(t=>{t.classList.remove('sel','dn');t.querySelector('.pic').classList.remove('play')})});
 $('ver').textContent='v'+APP_VER;
 $('gear').onclick=()=>show('prefs');
-document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show('home'));
+// A game without settings of its own (Wordle) links here with #einstellungen-<game>; back returns to it
+let from='';
+function route(){const m=/^#einstellungen(?:-(bruecken|schiffe|sudoku|wordle))?$/.exec(location.hash);if(m){from=m[1]||'';show('prefs')}}
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(from){location.replace(from+'/'+from+'.html');return}if(location.hash)history.replaceState(null,'',location.pathname);show('home')});
+addEventListener('hashchange',route);route();
 const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
 function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
 function clock(on){$('clk').setAttribute('aria-checked',on);$('clk').querySelector('.k').classList.toggle('k1',on)}
