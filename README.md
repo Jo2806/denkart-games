@@ -25,6 +25,7 @@ Each game stays in its own folder and is developed on its own. Brücken, Wordle 
 - **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens.
 - **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
+- **App icon:** `denkart-icon.svg` is the source (four tiles, one gold); the PNG files in 180, 192 and 512 px are rendered from it.
 - The start page needs a network connection. Sudoku also starts offline after the first visit.
 
 ## Versions
