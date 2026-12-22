@@ -34,8 +34,11 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
 - **App icon:** `denkart-icon.svg` is the source (four tiles, one gold); the PNG files in 180, 192 and 512 px are rendered from it.
 - **Old scores** (`imp()`): the old games in Jo2806/Games copy their scores as text (`DENKART1{...}`), the settings of the start page take it in. Lists are merged as in `hsAdd()` of each game (top 20, no duplicates); `dk-imp` remembers which counters are already included. If a game changes the format of its scores, change `imp()` too.
-- The start page needs a network connection. The games also start offline after the first visit.
+- The start page and the games start offline after the first visit.
 
-## Versions
+## Versions and updates
 
-Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right.
+- Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right, and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
+- **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
+- **One update for everything:** the start page compares the installed pages with the ones online, shows one banner and stores all newer pages with one tap. After that "Was ist neu" shows one card per game that changed since the last visit (`<prefix>-ver`, start page `dk-ver`). A game still shows its own banner while it is open and then updates only itself.
+- **Form of the entries:** the start page reads `WHATS_NEW` as text. Each version starts on its own line as `"YYYY-MM-DD.N":[`, the list ends with `};` on its own line, and each entry has `h:"title"` directly followed by `t:"one sentence"` (optional), both in double quotes.
