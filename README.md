@@ -10,7 +10,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `sudoku/` | Sudoku, a self-contained game with its own version, icons and Service Worker |
 | `bruecken/` | Brücken (Hashi). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
 | `wordle/` | Wordle |
-| `schiffe/` | Schiffe versenken |
+| `schiffe/` | Schiffe (until 2026-12-22 "Schiffe versenken") |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
@@ -22,9 +22,10 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
-- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe versenken `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
+- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - On the start screen the gear at the top left (`#xs0`) opens the settings of the game, the trophy at the top right (`#hs0`) the high scores. A game without settings of its own (Wordle) links the gear to `../#einstellungen-<game>`; "back" there returns to the game.
-- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller.
+- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller. A gold line with a ring at the left (`.dkl`, as in the wordmark) sets it apart from the two above.
+- The four start screens share one frame: title 40px with a gold second part, example, options in full width with labels on the left, buttons at the bottom.
 - The last entry on the start screen of a game is "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon). It leads to `../`.
 
 ## Start page

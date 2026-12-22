@@ -466,6 +466,10 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 @media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
 #start #dkh{height:58px}@media(max-height:720px){#start #dkh{height:54px}}
 #start .dkt{grid-template-columns:13px 13px}#start .dkt i{height:13px}
+/* Gold line with a ring, as in the Denkart Games wordmark: sets the way to the other games apart */
+.dkl{position:relative;flex:none;align-self:stretch;height:2px;margin:18px 1px 0;border-radius:1px;background:var(--gold)}.dkl::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}html.hc .dkl{background:#000}html.hc .dkl::before{border-color:#000}
+#start .dkl+#dkh{margin-top:18px}@media(max-height:720px){.dkl{margin-top:13px}#start .dkl+#dkh{margin-top:13px}}
+#start h1{margin-top:0}@media(max-height:720px){#stop{min-height:148px}}
 </style>
 </head>
 <body>
@@ -484,6 +488,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
   <div class="df" id="lvs"></div>
   <button class="main cont" id="ct" hidden></button>
   <button class="main" id="go">Neues Spiel</button>
+  <div class="dkl" aria-hidden="true"></div>
   <a id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   </div>
   <div id="sft"><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
@@ -757,7 +762,7 @@ if(typeof module!=="undefined")module.exports=SudokuCore;
 
 </script>
 <script>
-const APP_VER="2026-12-22.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.4";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&h>w?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1292,6 +1297,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.4":[{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
   "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
   "2026-12-22.1":[{img:WN_PIC.theme,h:"Dunkel, Hell oder Kontrast",t:"Über das Zahnrad stellst du die Darstellung ein."},{img:WN_PIC.end,h:"Nach dem Spiel geht es klarer weiter",t:"Unter dem fertigen Spielfeld stehen jetzt zwei Knöpfe: „Startseite“ und „Neues Rätsel“. Auch oben links führt ein Haus statt des Pfeils zur Startseite."}],
   "2026-12-21.1":[{img:WN_PIC.ipad,h:"iPad: alles größer",t:"Im Hochformat füllen Startseite, Spielfeld und Tasten jetzt den ganzen Bildschirm."}],
