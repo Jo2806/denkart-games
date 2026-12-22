@@ -966,13 +966,13 @@ function makeGen(z,fl,diff,o){const deadline=Date.now()+3000;let best=null;
 // ---- Start screen fit: use the largest size step at which nothing has to scroll ----
 function fitStart(){const e=$("start"),d=$("demo");if(!e||e.hidden||!d)return;const L=["","f1","f2","f3"],ac=e.querySelector(".acts");
   ac.style.marginTop="0";d.style.setProperty("--c","12px");e.style.setProperty("--sp","0px");const lo=e.clientHeight<700?10:12;let c=lo,sp=0;
-  // Steps down in spacing (f1..f3) until everything fits with a small example (13px cells). The example stays small on purpose,
+  // Steps down in spacing (f1..f3) until the example gets 15px cells. It stays small on purpose (at most 16px, 19px on tall screens),
   // the free height goes to the spacing
   for(const k of L){e.classList.remove("f1","f2","f3");if(k)e.classList.add(k);
     const lb=e.lastElementChild.getBoundingClientRect().bottom-e.getBoundingClientRect().top+e.scrollTop+12,free=e.clientHeight-lb;
-    c=Math.max(lo,Math.min(e.clientHeight>780?18:15.5,12+(free-6)*(free<6?1:.4)/5.4));
+    c=Math.max(lo,Math.min(e.clientHeight>780?19:16,Math.max(12+(free-6)*.4/5.4,Math.min(15.3,12+(free-7)/5.6))));
     // What the example leaves free is spread evenly as extra air between the sections (5 gaps)
-    sp=Math.max(0,Math.min(16,(free-6-(c-12)*5.4)/5.6));if(c>=13)break}
+    sp=Math.max(0,Math.min(16,(free-6-(c-12)*5.4)/5.6));if(c>=15)break}
   ac.style.marginTop="";d.style.setProperty("--c",c.toFixed(1)+"px");e.style.setProperty("--sp",sp.toFixed(1)+"px")}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>requestAnimationFrame(fitStart));
