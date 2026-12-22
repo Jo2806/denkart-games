@@ -9,8 +9,8 @@
 <title>Denkart Games</title>
 <meta name="description" content="Rätsel und Denkspiele: Sudoku, Brücken, Wordle und Schiffe versenken.">
 <link rel="manifest" href="denkart.webmanifest">
-<link rel="apple-touch-icon" href="denkart-icon-180.png">
-<link rel="icon" href="denkart-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="denkart-icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="180x180" href="denkart-icon-180.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap">
 <style>
 body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}
@@ -84,12 +84,10 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-22.7';
+const APP_VER='2026-12-22.9';
 const $=i=>document.getElementById(i),root=$('r'),PLAY=1650;
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-// Games in this repository; the others still open at their old address until they have moved
-const URLS={sudoku:'sudoku/sudoku.html'},OLD='https://jo2806.github.io/Games/';
 const show=v=>{for(const i of ['home','prefs'])$(i).hidden=i!==v;scrollTo(0,0)};
 // Selecting a game. iPhone: Safari has no vibration call; the label over the tile forwards the
 // real tap to a hidden native switch (<input switch>), and toggling it gives the short tick.
@@ -99,7 +97,7 @@ function pick(t){
   const pic=t.querySelector('.pic'),g=t.dataset.g;
   root.classList.add('busy');t.classList.remove('dn');t.classList.add('sel');pic.classList.add('play');
   setTimeout(()=>{
-    location.href=URLS[g]||OLD+g+'.html';
+    location.href=g+'/'+g+'.html';
   },matchMedia('(prefers-reduced-motion: reduce)').matches?250:PLAY);
 }
 document.querySelectorAll('.tile').forEach(t=>{
@@ -113,7 +111,11 @@ document.querySelectorAll('.tile').forEach(t=>{
 addEventListener('pageshow',()=>{root.classList.remove('busy');document.querySelectorAll('.tile').forEach(t=>{t.classList.remove('sel','dn');t.querySelector('.pic').classList.remove('play')})});
 $('ver').textContent='v'+APP_VER;
 $('gear').onclick=()=>show('prefs');
-document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show('home'));
+// A game without settings of its own (Wordle) links here with #einstellungen-<game>; back returns to it
+let from='';
+function route(){const m=/^#einstellungen(?:-(bruecken|schiffe|sudoku|wordle))?$/.exec(location.hash);if(m){from=m[1]||'';show('prefs')}}
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(from){location.replace(from+'/'+from+'.html');return}if(location.hash)history.replaceState(null,'',location.pathname);show('home')});
+addEventListener('hashchange',route);route();
 const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
 function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
 function clock(on){$('clk').setAttribute('aria-checked',on);$('clk').querySelector('.k').classList.toggle('k1',on)}
