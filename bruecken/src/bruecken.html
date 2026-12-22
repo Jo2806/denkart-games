@@ -373,6 +373,14 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start #demo{padding:11px 15px;border-radius:18px}#start #demo svg{width:140px}@media(min-height:820px){#start #demo svg{width:180px}}
 #start .df{margin-bottom:18px}
 #start #sft{margin:8px -6px 0 1px}@media(max-height:720px){#start.tight .main{height:46px}#start.tight #dkh{height:54px}}
+/* Tablet in landscape: title and example on the left, options and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start,#start.f1,#start.f2,#start.f3,#start.tight{max-width:1080px;padding:24px 40px 14px calc(min(50%,540px) + 28px)}
+#start #xs0{left:40px;top:24px}#start #hs0{right:40px;top:24px}#start #sft{margin-top:auto}
+#start>#demo+.lbl{margin-top:auto}#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1,#start.tight h1{position:absolute;left:40px;width:calc(50% - 68px);top:15%;margin:0;font-size:64px;line-height:1.1}
+#start #demo,#start.f1 #demo,#start.f2 #demo,#start.f3 #demo{position:absolute;left:calc(25% + 6px);top:55%;transform:translate(-50%,-50%);margin:0;padding:20px 26px;border-radius:26px}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start #demo svg{width:min(340px,30vw)!important}}
 </style>
 </head>
 <body>
@@ -422,7 +430,7 @@ const APP_VER="__VERSION__";(function(){var e=document.getElementById("ver");if(
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
-function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&h>w?Math.max(1,Math.min(w/520,h/820)):1;
+function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
   document.documentElement.style.setProperty("--z",Z);document.body.classList.toggle("zm",Z>1)}
 setZ();addEventListener("resize",setZ);
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
@@ -798,6 +806,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."}],
   "2026-12-22.4":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
   "2026-12-22.3":[{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
   "2026-12-22.2":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
