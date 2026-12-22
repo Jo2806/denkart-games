@@ -51,8 +51,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 [hidden]{display:none!important}
 /* ---- Start screen ---- */
 #start{height:100%;overflow-y:auto;max-width:480px;margin:0 auto;padding:4px 20px calc(10px + var(--bp));display:flex;flex-direction:column}
+#start{position:relative}#hs0{position:absolute;right:20px;top:4px;z-index:2}
 /* Way back to the Denkart start page: the four tiles of its app icon, one in gold */
-#dkh{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:6px;padding:0 14px;border-radius:14px;border:1px solid var(--gold);background:var(--gold-d);color:var(--tx);font-size:15.5px;font-weight:600;text-decoration:none}
+#dkh{display:flex;align-items:center;gap:12px;height:50px;margin-top:8px;padding:0 14px;border-radius:14px;border:1px solid var(--gold);background:var(--gold-d);color:var(--tx);font-size:15.5px;font-weight:600;text-decoration:none}
 #dkh>svg{margin-left:auto;flex:none;color:var(--gold)}#dkh em{font-style:normal;color:var(--gold)}#dkh:active{transform:scale(.98)}
 .dkt{display:grid;grid-template-columns:11px 11px;gap:3px;flex:none}.dkt i{height:11px;border-radius:3px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
 html.hc #dkh{border:2px solid #000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}
@@ -67,7 +68,7 @@ html.hc #dkh{border:2px solid #000}html.hc .dkt i:nth-child(2){background:#ffd60
 svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){svg.ms text.pop{animation:none}}
 /* Short screens (iPhone SE): no subtitle and slightly lower buttons */
-@media (max-height:720px){#start .sub{display:none}#start .len{height:46px}#start .main{height:46px}#md{height:50px}#dkh{min-height:44px}#stop{min-height:170px;padding-bottom:4px}}
+@media (max-height:720px){#start .sub{display:none}#start .len{height:46px}#start .main{height:46px}#md{height:50px}#dkh{height:46px}#stop{min-height:170px;padding-bottom:4px}}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
 .df{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 #szs{grid-template-columns:repeat(4,1fr)}
@@ -97,8 +98,7 @@ svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box
 .main.dng{background:#8a4a4a;color:#fff}
 #start .main{margin-top:8px}
 #start .df{margin-bottom:12px}
-.cont small{display:block;font:500 11px "Geist Mono",monospace;opacity:.7;margin-top:2px}
-.cont{height:56px!important}
+.cont{line-height:1.2}.cont small{display:block;font:500 11px "Geist Mono",monospace;opacity:.7;margin-top:2px}
 /* Bottom line of the start screen: settings gear left (as in Wordle), version right */
 #sft{flex:none;display:flex;align-items:center;justify-content:space-between;margin:2px -10px -6px}
 #xs0{width:44px;height:44px;padding:0;background:transparent;border:0;color:var(--tx);opacity:.85;display:flex;align-items:center;justify-content:center;border-radius:10px}
@@ -465,6 +465,7 @@ html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px 
 </head>
 <body>
 <section id="start">
+  <button class="ib" id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button>
   <!-- Upper part: title and example board share the free height, so nothing scrolls and both get air -->
   <div id="stop"><h1>Su<span>doku</span></h1>
   <div id="demo"></div></div>
@@ -477,7 +478,6 @@ html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px 
   <div class="df" id="lvs"></div>
   <button class="main cont" id="ct" hidden></button>
   <button class="main" id="go">Neues Spiel</button>
-  <button class="main ghost" id="hs0">Bestenliste</button>
   <a id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
   <div id="sft"><button id="xs0" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></button><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
@@ -1286,7 +1286,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."}],
+  "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Bestenliste oben rechts",t:"Auf der Startseite öffnest du sie jetzt mit dem Pokal."}],
   "2026-12-22.1":[{img:WN_PIC.theme,h:"Dunkel, Hell oder Kontrast",t:"Über das Zahnrad stellst du die Darstellung ein."},{img:WN_PIC.end,h:"Nach dem Spiel geht es klarer weiter",t:"Unter dem fertigen Spielfeld stehen jetzt zwei Knöpfe: „Startseite“ und „Neues Rätsel“. Auch oben links führt ein Haus statt des Pfeils zur Startseite."}],
   "2026-12-21.1":[{img:WN_PIC.ipad,h:"iPad: alles größer",t:"Im Hochformat füllen Startseite, Spielfeld und Tasten jetzt den ganzen Bildschirm."}],
   "2026-12-20.2":[{h:"Einstellungen nur auf der Startseite",t:"Das Zahnrad oben im Spiel ist weg. Die Einstellungen findest du unten links auf der Startseite."},{h:"Kleine Anpassungen am Layout"}],
