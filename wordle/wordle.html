@@ -452,6 +452,14 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start{padding-bottom:10px}#sft{display:flex;align-items:center;align-self:stretch;margin:calc(8px - var(--g)) -6px 0 1px}@media(max-height:720px){#sft{margin-top:-2px}}#start #ver{position:static;margin:0}
 #start{--g:10px}#start.f2{--g:6px}#start.f3{--g:4px}#start{gap:var(--g)!important}#start .dkl,#start .dkl+#dkh{margin-top:calc(var(--lg) - var(--g))}
 @media(min-height:721px){#start.f2 h1,#start.f3 h1{font-size:40px}#start.f2 .main,#start.f3 .main{height:50px}#start.f2 #dkh,#start.f3 #dkh{height:58px}}
+/* Tablet in landscape: title and example on the left, options and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start,#start.f1,#start.f2,#start.f3,#start.tight{max-width:1080px;padding:24px 40px 14px calc(min(50%,540px) + 28px)}
+#start #xs0{left:40px;top:24px}#start #hs0{right:40px;top:24px}#start #sft{margin-top:auto}
+#start>#demo+.lbl{margin-top:auto}#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1,#start.tight h1{position:absolute;left:40px;width:calc(50% - 68px);top:15%;margin:0;font-size:64px;line-height:1.1}
+#start #demo,#start.f1 #demo,#start.f2 #demo,#start.f3 #demo{position:absolute;left:calc(25% + 6px);top:55%;transform:translate(-50%,-50%);margin:0;--d:min(50px,4.2vw)!important;padding:20px 24px;border-radius:26px;display:flex!important}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start #demo.k2{--d:30px!important}#start #demo.k4{--d:26px!important}#start #demo.k4 .dbs{max-width:none;width:330px}#start #demo .dbs{max-width:none}}
 </style>
 </head>
 <body>
@@ -506,7 +514,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
-const APP_VER="2026-12-22.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1064,6 +1072,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.6":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.5":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
   "2026-12-22.4":[{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
   "2026-12-22.3":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
@@ -1144,6 +1153,11 @@ function showWn(since,hist){
   $("wnb").innerHTML=vs.map(sec).join("");
   $("wn").hidden=false;$("wnb").scrollTop=0}
 $("ver").onclick=()=>showWn(APP_VER,true);
+// Android back key: closes an open window first, then leads from the game to the start screen instead of out of the app
+if(/Android/i.test(navigator.userAgent)){const A=$("game"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
+  const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
+  new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
+  addEventListener("popstate",()=>{if(A.hidden)return;const o=["hm","hs","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("back").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 {const pv=ls.get("wq-ver");if(pv?verNum(pv)<verNum(APP_VER):WQ_SEEN)showWn(pv);ls.set("wq-ver",APP_VER)}
 

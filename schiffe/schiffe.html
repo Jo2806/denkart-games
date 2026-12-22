@@ -626,6 +626,14 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start.f2 .lbl,#start.f3 .lbl{font-size:12px;margin-top:calc(8px + var(--sp,0px))}#start.f2 #demo,#start.f3 #demo{margin:calc(9px + var(--sp,0px)*.4) 0 calc(8px + var(--sp,0px)*.6)}
 /* The lower buttons keep size and place, whether a game is saved or not */
 @media(min-height:721px){#start.f2 .main,#start.f3 .main{height:50px}#start.f2 #dkh,#start.f3 #dkh{height:58px}}
+/* Tablet in landscape: title and example on the left, options and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start,#start.f1,#start.f2,#start.f3,#start.tight{max-width:1080px;padding:24px 40px 14px calc(min(50%,540px) + 28px)}
+#start #xs0{left:40px;top:24px}#start #hs0{right:40px;top:24px}#start #sft{margin-top:auto}
+#start>#demo+.lbl{margin-top:auto}#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1,#start.tight h1{position:absolute;left:40px;width:calc(50% - 68px);top:15%;margin:0;font-size:64px;line-height:1.1}
+#start #demo,#start.f1 #demo,#start.f2 #demo,#start.f3 #demo{position:absolute;left:calc(25% + 6px);top:55%;transform:translate(-50%,-50%);margin:0;--c:min(38px,3.2vw)!important}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start .acts{margin-top:0}}
 </style>
 </head>
 <body>
@@ -696,7 +704,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 </div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
 <script>
-const APP_VER="2026-12-22.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-22.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -967,7 +975,10 @@ function makeGen(z,fl,diff,o){const deadline=Date.now()+3000;let best=null;
 // ==== END ENGINE ====
 
 // ---- Start screen fit: use the largest size step at which nothing has to scroll ----
-function fitStart(){const e=$("start"),d=$("demo");if(!e||e.hidden||!d)return;const L=["","f1","f2","f3"],ac=e.querySelector(".acts");
+const LAND=()=>matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches;
+function fitStart(){const e=$("start"),d=$("demo");if(!e||e.hidden||!d)return;
+  if(LAND()){e.style.setProperty("--sp","6px");for(const k of["","f1","f2","f3"]){e.classList.remove("f1","f2","f3");if(k)e.classList.add(k);if(e.scrollHeight<=e.clientHeight)break;e.style.setProperty("--sp","0px")}return}
+  const L=["","f1","f2","f3"],ac=e.querySelector(".acts");
   ac.style.marginTop="0";d.style.setProperty("--c","12px");e.style.setProperty("--sp","0px");const lo=e.clientHeight<700?10:12;let c=lo,sp=0;
   // Steps down in spacing (f1..f3) until the example gets 15px cells. It stays small on purpose (at most 16px, 19px on tall screens),
   // the free height goes to the spacing
@@ -1950,6 +1961,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.4":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
   "2026-12-22.3":[{h:"Neuer Name: Schiffe",t:"Aus „Schiffe versenken“ wird kurz „Schiffe“. Deine Bestenliste und dein Spielstand bleiben."},{h:"Ruhigerer Startbildschirm",t:"Eine goldene Linie trennt dein Spiel von den anderen Denkart-Spielen."}],
   "2026-12-22.2":[{h:"Teil von Denkart Games",t:"„Anderes Denkart-Spiel spielen“ führt zur gemeinsamen Startseite. Dort stellst du auch Darstellung und Uhr ein."},{h:"Zahnrad und Pokal oben",t:"Auf der Startseite öffnest du links die Einstellungen und rechts die Bestenliste."}],
@@ -2040,6 +2052,11 @@ function showWn(since,hist){
   $("wn").hidden=false;$("wnb").scrollTop=0}
 // The version number on the start screen opens the full history: everything folded, nothing marked new
 $("ver").onclick=()=>showWn(APP_VER,true);
+// Android back key: closes an open window first, then leads from the game to the start screen instead of out of the app
+if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
+  const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
+  new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
+  addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","wn","fz"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 {const pv=ls.get("sv-ver");if(pv?verNum(pv)<verNum(APP_VER):SV_SEEN)showWn(pv);ls.set("sv-ver",APP_VER)}
 
