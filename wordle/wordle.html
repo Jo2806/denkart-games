@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wordle">
 <script>
-// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab)
-(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab).
+// Not when another app or page shows the game below its own header (frame, or a web view without "Safari" in its name)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone&&window.top===window.self&&/Safari\//.test(n.userAgent))document.documentElement.classList.add("iostab")}catch(e){}})();
 // Opened from the start page: a late second tap on the tile lands here and must not press a button
 (function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
 ["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
