@@ -560,7 +560,7 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
-const APP_VER="2026-12-23.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1193,6 +1193,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.4":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.3":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],
   "2026-12-23.2":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind wieder etwas schmaler, ähnlich wie im ursprünglichen Spiel."}],
   "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
@@ -1286,7 +1287,8 @@ if(/Android/i.test(navigator.userAgent)){const A=$("game"),on=()=>history.state&
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
   addEventListener("popstate",()=>{if(A.hidden)return;const o=["hm","hs","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("back").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
-{const pv=ls.get("wq-ver");if(pv?verNum(pv)<verNum(APP_VER):WQ_SEEN)showWn(pv);ls.set("wq-ver",APP_VER)}
+// After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
+{const pv=ls.get("wq-ver");if(pv?verNum(pv)<verNum(APP_VER):WQ_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("wordle"in u)){u.wordle=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("wq-ver",APP_VER)}
 
 // Hidden diagnostics: tap the title 5 times quickly to toggle the viewport readout
 const dbgLog=[];let dbgSig="",dbgOn=false,dbgTaps=[];

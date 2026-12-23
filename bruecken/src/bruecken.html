@@ -898,6 +898,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.11":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.10":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],
   "2026-12-23.9":[{img:"nebel",h:"Nebel ohne Kreise",t:"Der Nebel besteht jetzt aus weichen Grautönen und lässt sich nicht mehr mit Inseln verwechseln."},{h:"Schiffe: mehr zum Knobeln",t:"In Mittel und Schwer musst du jetzt darauf achten, kein Schiff einzuschließen, sonst geht das Rätsel nicht auf. Außerdem sind mehr Schiffe auf dem Brett, und sie liegen weiter innen."}],
   "2026-12-23.6":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
@@ -971,7 +972,8 @@ function showWn(since,hist){
   $("wn").hidden=false;$("wnb").scrollTop=0}
 $("ver").onclick=()=>showWn(APP_VER,true);
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
-{const pv=ls.get("hb-ver");if(pv?verNum(pv)<verNum(APP_VER):HB_SEEN)showWn(pv);ls.set("hb-ver",APP_VER)}
+// After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
+{const pv=ls.get("hb-ver");if(pv?verNum(pv)<verNum(APP_VER):HB_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("bruecken"in u)){u.bruecken=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("hb-ver",APP_VER)}
 cfgUI();fitStart();
 </script>
 </body>

@@ -21,7 +21,7 @@ Baue in <SPIEL>.html (Repo jo2806/games) denselben Update-Hinweis und dasselbe �
 2. **Banner blau, ohne Kreuz.** Oben mittig eingeblendet, blau (#3a6fd0, weiße Schrift), Text „Neue Version verfügbar“ / „Tippen zum Aktualisieren“. Er bleibt stehen, bis man ihn antippt, auch mitten im Spiel. Blau, damit er sich vom goldenen Spiel abhebt und nicht wie ein Teil der Startseite wirkt. Eingeblendet sitzt er auf der **sicheren Oberkante** (siehe Abschnitt „Sichere Ränder auf dem iPhone“): `top: var(--st)`. Ausgeblendet muss er **ganz** verschwinden: `visibility:hidden` und um die eigene Höhe plus Safe Area nach oben verschoben. Sonst schimmert er auf dem iPhone verschwommen hinter der Statusleiste durch (Fehler in Wordle v2026-12-19.2, behoben in v2026-12-19.3).
 3. **Startbildschirm-Layout bleibt unverändert.** Banner und Fenster liegen nur darüber (position: fixed), nichts verschiebt sich.
 4. **Laufende Runde bleibt erhalten.** Ein Tipp auf den Banner speichert zuerst die Runde (Spielstand-Funktion des Spiels), lädt die Datei mit `cache:"reload"` und dann `location.reload()`. Nach dem Neuladen wird die Runde wie gewohnt wiederhergestellt.
-5. **„Was ist neu“ erst nach dem Neuladen.** Das Fenster erscheint einmal, wenn `wq-ver` (bzw. das Gegenstück des Spiels) älter als `APP_VER` ist. Hat ein Gerät noch keinen Versionsschlüssel, aber schon andere Spieldaten (Präfix des Spiels), gilt es als bisheriger Spieler und sieht das Fenster auch. Neue Spieler sehen es nicht. Kreuz und „Los geht’s“ schließen es nur; das Update ist zu diesem Zeitpunkt schon eingespielt.
+5. **„Was ist neu“ öffnet sich nie von selbst** (Jo, 23.12.2026), auch nicht nach einem Update. Der Spieler findet es auf der Startseite unter „Über Denkart“ und im Spiel hinter der Versionsnummer (Punkt 13). Ist `wq-ver` (bzw. das Gegenstück des Spiels) älter als `APP_VER`, trägt das Spiel beim Start nur in `dk-neu` ein, seit welcher Version es Neues gibt (`{"wordle":verNum(alte Version)}`, ein vorhandener Eintrag bleibt), und setzt dann `wq-ver`. Die Startseite zeigt dafür einen goldenen Punkt. Hat ein Gerät noch keinen Versionsschlüssel, aber schon andere Spieldaten (Präfix des Spiels), gilt es als bisheriger Spieler. Code: letzte Zeilen des Blocks „Was ist neu“ in `wordle/wordle.html`.
 6. **Alle Versionen bis zur allerersten**, neueste oben, jede in einem eigenen Abschnitt mit Versionsnummer und Datum („19. Dezember 2026“). Die Einträge für alte Versionen aus dem Git-Verlauf der Spieldatei ableiten (`git log -- <SPIEL>.html`).
 7. **„Neu“ markieren**: alle Versionen, die neuer sind als die zuletzt gesehene, bekommen ein dezentes blaues „Neu“ und sind **aufgeklappt**. Alle älteren sind **zugeklappt** (Überschriften sichtbar, Aufklappen per Tipp). Untertitel: „N neue Versionen seit deinem letzten Besuch“ bzw. „Neu in Version vX“.
 8. **Keine gelben Flächen** hinter den Versionsnummern: neue Versionen nur goldene Schrift, ältere grau. Der kräftige goldene „Los geht’s“-Knopf soll im Fokus bleiben.
@@ -54,7 +54,7 @@ Vorlage: wordle.html ab v2026-12-20.4 (`clkUI`, `pzSet`, `tick`, `#pz`, `#clkSw`
 
 ## Testversion
 - Zu jeder Änderung ein spielbares Artefakt mitliefern und aktuell halten.
-- Nur in der Testversion (nicht im Repo) am Skriptende eine kleine Vorführung anhängen: nach 3 Sekunden `showUpd()`, und ein Tipp auf den Banner öffnet statt neu zu laden `showWn("<eine ältere Version>")`, damit man den echten Ablauf mit mehreren neuen Versionen sieht.
+- Nur in der Testversion (nicht im Repo) am Skriptende eine kleine Vorführung anhängen: nach 3 Sekunden `showUpd()`, und ein Tipp auf den Banner blendet ihn aus, statt neu zu laden.
 
 ## Arbeitsweise
 - Auf dem Arbeitszweig committen und einen PR öffnen ist ohne Rückfrage in Ordnung.
@@ -63,6 +63,7 @@ Vorlage: wordle.html ab v2026-12-20.4 (`clkUI`, `pzSet`, `tick`, `#pz`, `#clkSw`
 
 ## Änderungen an dieser Anleitung
 Neueste oben, Zeiten in deutscher Zeit.
+- **23.12.2026, 17:30:** Regel 5 geändert: „Was ist neu“ öffnet sich nach einem Update nicht mehr von selbst. Das Spiel merkt sich das Neue in `dk-neu`, die Startseite zeigt einen goldenen Punkt in „Über Denkart“. Die Markierung „Neu“ (Regel 7) gibt es deshalb nur noch dort. Siehe Wordle v2026-12-23.4.
 - **23.12.2026, 08:45:** Regel 3 in „Sichere Ränder auf dem iPhone“ geändert: Lange Auswahllisten beginnen genau an der sicheren Oberkante statt mittig. Neue Anleitung `gemeinsam/spielarten.md` für Reihenfolge, Gruppen und Auswahldialog der Spielarten. Siehe Wordle v2026-12-23.1.
 - **20.12.2026, 19:50:** Neuer Abschnitt „Uhr anzeigen und Pause“: Einstellung „Uhr anzeigen“ (aus = Pause-Symbol statt Zeit), Tippen auf die Uhr pausiert das Spiel (Zeit steht, Spielfeld weichgezeichnet, obere Leiste bedienbar, Knopf „Weiterspielen“), bei sichtbarer Uhr ein kleiner Pause-Aufkleber an der rechten unteren Ecke. Siehe Wordle v2026-12-20.4.
 
