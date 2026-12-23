@@ -675,6 +675,8 @@ html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
 html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
 .mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo svg{width:50px;height:50px}.mo+.mo{margin-top:2px}
 .mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
+/* Start screen as narrow as in Wordle; only the line and the way to the other games keep the full width */
+#start>.lbl,#start>#md,#start>#dly,#start>#secSz,#start>#secDf,#start .acts>.main:not(#dkh){width:100%;max-width:calc(50% + 150px);margin-left:auto!important;margin-right:auto!important}#start .acts>.main:not(#dkh){display:block}
 </style>
 </head>
 <body>
@@ -745,7 +747,7 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 </div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
-const APP_VER="2026-12-23.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1078,7 +1080,7 @@ setTimeout(fitStart,0);if(document.fonts&&document.fonts.ready)document.fonts.re
 const MD={classic:{n:"Klassisch",d:"Gerade Schiffe, Zahlen am Rand"},riff:{n:"Riffe",d:"Felsen blockieren Felder"},tetris:{n:"Tetris-Schiffe",s:"Tetris",d:"Schiffe dürfen abknicken"},
   hidden:{n:"Verdeckte Zahlen",s:"Verdeckt",d:"Manche Zahlen am Rand fehlen"},sonar:{n:"Sonar",d:"Zahlen zählen die Schiffsfelder ringsum"},ring:{n:"Ringwelt",d:"Die Ränder hängen zusammen"},
   flow:{n:"Strömung",d:"Pfeile zeigen zum nächsten Schiff"},colors:{n:"Farbflotten",d:"Zwei Flotten in zwei Farben"},secret:{n:"Unbekannte Flotte",s:"Unbekannt",d:"Welche Schiffe es gibt, ist geheim"},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},duel:{n:"Duell",d:"Gegen den Computer"},duel3:{n:"Duell 3 Schüsse",d:"Drei Schüsse pro Zug, nur die Summe als Antwort"}};
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},duel:{n:"Duell",d:"Gegen den Computer"},duel3:{n:"Duell 3 Schüsse",d:"Drei Schüsse, Antwort nur als Summe"}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
 const GRP=[["Original",["classic","daily"]],["Anderes Spielfeld",["riff","ring"]],["Andere Hinweise",["hidden","sonar","flow"]],["Andere Schiffe",["tetris","colors","secret"]],["Ganz anders",["duel","duel3"]]],MDK=GRP.flatMap(g=>g[1]);
 // Highscore key: the classic lists keep their old keys (sv-hs-klein ...), the other types get their own lists
@@ -1261,11 +1263,12 @@ function cfgUI(){
   if($("md").dataset.m!==cfg.md){$("md").dataset.m=cfg.md;$("mdi").innerHTML=exSVG(cfg.md,"ic");demoInit(cfg.md)}}
 // Game type list: opens over the field, on the right a small solved example per game type
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||12}
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
+// As wide as the button to the other games (#dkh), not as the narrower field
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),q2=$("dkh").getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+exSVG(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
-  {const fl=q.left/z,fw=q.width/z,w=Math.min(innerWidth/z-16,Math.max(fw,330));b.style.left=Math.max(8,fl+fw/2-w/2)+"px";b.style.width=w+"px"}b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
+  {const fl=q2.left/z,fw=q2.width/z,w=Math.min(innerWidth/z-16,Math.max(fw,330));b.style.left=Math.max(8,fl+fw/2-w/2)+"px";b.style.width=w+"px"}b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
   if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
   f.classList.add("open");f.setAttribute("aria-expanded","true");
   // The chosen type is in view: in the middle of the list unless it is near one of the ends
@@ -2119,6 +2122,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.3":[{h:"Ruhigerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
   "2026-12-23.2":[{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-23.1":[
     {img:WN_PIC.modes3,h:"Drei neue Spielarten",t:"Strömung mit Pfeilen zum nächsten Schiff, Farbflotten mit zwei Flotten und Unbekannte Flotte mit geheimen Schiffen."}],
