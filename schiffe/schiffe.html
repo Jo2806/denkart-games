@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Schiffe</title>
-<meta name="claude:search" content="Battleship Solitaire for iPhone: configure fleet and field size, then find all ships from the row and column counts. Place water, single ships, middle and end pieces. Game types: classic, reefs (rock cells), Tetris ships (bent polyomino ships), hidden counts, sonar numbers, a wrap-around ring world, a daily puzzle with streak, and a duel against the computer. Dark anthracite design with champagne gold, plus a light and a high contrast mode, three difficulty levels, installable as a home screen web app.">
+<meta name="claude:search" content="Battleship Solitaire for iPhone: configure fleet and field size, then find all ships from the row and column counts. Place water, single ships, middle and end pieces. Game types: classic, reefs (rock cells), Tetris ships (bent polyomino ships), hidden counts, sonar numbers, a wrap-around ring world, arrows that point to the nearest ship, two fleets in two colours, a secret fleet, a daily puzzle with streak, and a duel against the computer. Dark anthracite design with champagne gold, plus a light and a high contrast mode, three difficulty levels, installable as a home screen web app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <script>
-// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab)
-(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab).
+// Not when another app or page shows the game below its own header (frame, or a web view without "Safari" in its name)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone&&window.top===window.self&&/Safari\//.test(n.userAgent))document.documentElement.classList.add("iostab")}catch(e){}})();
 // iPad portrait: lay the app out as on a large phone (about 820 px tall) and let the browser scale it up, so everything grows evenly
 (function(){var m=document.querySelector('meta[name="viewport"]'),cur="";window.UIK=1;
 function vp(){try{var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),port=matchMedia("(orientation: portrait)").matches,W=port?a:b,H=port?b:a,k=1,
@@ -36,7 +37,7 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--st:calc(var(--sat) + 20px);--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--line:#3b3c40;--tx:#ece8df;--dim:#8d8b86;--gold:#c9b17a;--gold-d:#2a2519;color-scheme:dark;box-sizing:border-box;--sab:env(safe-area-inset-bottom,0px);--bp:max(0px,calc(var(--sab) - var(--gapb,0px)))}
 /* Colours of boards, pieces and marks. Every one is set three times: dark, light (html.lt), high contrast (html.hc) */
-:root{--gf:#c9b17a;--ong:#1b1c1e;--gx:#c9b17a;--cb:#26272a;--cgv:#313238;--cgh:#222326;--ca2:#34353a;--cv:#28292d;--gl:#4a4b4f;--gl2:#3a3b40;--pc:#cdbf9c;--pg:#efe8d6;--onp:#2a2416;--wa:#6b7c8f;--ms:#4b4c51;--ms2:#3b3c41;--hn:#9c4f46;--ok:#7fae88;--er:#c0645c;--er2:#b5544c;--re:#e05a4a;--rt:#f0a08c;--cf:#E24B4A;--co:#e08a6a;--q:#c9a04a;--tn:#EF9F27;--qb:#2e2a20;--pv:#3a3424;--fb:#85B7EB;--fbb:#22303d;--fbs:#2b4a66;--fbp:#1d3c5c;--s1:#1f3a44;--s2:#1d2a30;--sd:#1f4a55;--sr:#2d6672;--st0:#9FE1CB;--ht:#4a2626;--ht2:#5a2a2a;--sk:#3a2422;--hp:#b98e7a;--xx:#ff9a8a;--so2:#7a3a34;--r1:#2a3236;--r2:#222629;--r3:#1f2225;--k1:#4a463e;--k2:#7d7769;--k3:#3a3731;--k4:#aaa391;--tx2:#cfcac0;--lb:#8a877f;--ex:#8a8a8a;--wi:#9fd3ea;--wt:#9fd3ea;--wb:#24465a;--rn:#d8d4ca;--nt:#f3e9d8;--wn:#cfe8f5;--ws:#10202a;--of:#5a5b60;--ck:#5DCAA5;--f1:#4a4232;--f2:#d9cfb5;--nb:#8fb0ee;--mb:#232427;--pp:#1e1f21;--dv:#4a4b50;--pt:#e8a283;--pb:#2a2220;--pl:#7a4d3c;--ov:#17181a;--xb:#7a3434;--xf:#F7C1C1;--qx:#3a3220;--dp:#efe8d6;--dt:#3a3326;--tg:#e06a5c;--ovl:rgba(10,10,11,.72);--ovl2:rgba(10,10,11,.6);--rcb:rgba(22,23,25,.78);--ntb:rgba(205,191,156,.38);--ntl:rgba(205,191,156,.8)}
+:root{--p2:#7fa6d6;--pg2:#cfe0f6;--gf:#c9b17a;--ong:#1b1c1e;--gx:#c9b17a;--cb:#26272a;--cgv:#313238;--cgh:#222326;--ca2:#34353a;--cv:#28292d;--gl:#4a4b4f;--gl2:#3a3b40;--pc:#cdbf9c;--pg:#efe8d6;--onp:#2a2416;--wa:#6b7c8f;--ms:#4b4c51;--ms2:#3b3c41;--hn:#9c4f46;--ok:#7fae88;--er:#c0645c;--er2:#b5544c;--re:#e05a4a;--rt:#f0a08c;--cf:#E24B4A;--co:#e08a6a;--q:#c9a04a;--tn:#EF9F27;--qb:#2e2a20;--pv:#3a3424;--fb:#85B7EB;--fbb:#22303d;--fbs:#2b4a66;--fbp:#1d3c5c;--s1:#1f3a44;--s2:#1d2a30;--sd:#1f4a55;--sr:#2d6672;--st0:#9FE1CB;--ht:#4a2626;--ht2:#5a2a2a;--sk:#3a2422;--hp:#b98e7a;--xx:#ff9a8a;--so2:#7a3a34;--r1:#2a3236;--r2:#222629;--r3:#1f2225;--k1:#4a463e;--k2:#7d7769;--k3:#3a3731;--k4:#aaa391;--tx2:#cfcac0;--lb:#8a877f;--ex:#8a8a8a;--wi:#9fd3ea;--wt:#9fd3ea;--wb:#24465a;--rn:#d8d4ca;--nt:#f3e9d8;--wn:#cfe8f5;--ws:#10202a;--of:#5a5b60;--ck:#5DCAA5;--f1:#4a4232;--f2:#d9cfb5;--nb:#8fb0ee;--mb:#232427;--pp:#1e1f21;--dv:#4a4b50;--pt:#e8a283;--pb:#2a2220;--pl:#7a4d3c;--ov:#17181a;--xb:#7a3434;--xf:#F7C1C1;--qx:#3a3220;--dp:#efe8d6;--dt:#3a3326;--tg:#e06a5c;--ovl:rgba(10,10,11,.72);--ovl2:rgba(10,10,11,.6);--rcb:rgba(22,23,25,.78);--ntb:rgba(205,191,156,.38);--ntl:rgba(205,191,156,.8)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;margin:0;color:var(--tx);font-family:Geist,-apple-system,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
 html{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0.02 0 0 0 0.0959 0.02 0 0 0 0.0998 0.02 0 0 0 0.1076 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -99,7 +100,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .swr[aria-checked="true"] i{background:var(--gx)}.swr[aria-checked="true"] i::after{transform:translateX(20px)}
 .thn{font-size:12.5px;color:var(--dim);line-height:1.4;margin:0 0 12px}
 #top,#mid{display:flex}
-#top i,#rh{width:24px;flex:none}
+#top>i,#rh{width:24px;flex:none}
 #ch,#g{flex:1;display:grid}
 #rh{display:grid}
 .h{display:flex;align-items:center;justify-content:center;font:500 17px "Geist Mono",monospace;color:var(--dim)}
@@ -374,6 +375,28 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 /* Sonar: water cells with the number of ship cells around them */
 .c.so{background:radial-gradient(circle at 50% 50%,var(--s1) 0,var(--s2) 70%)}
 .c.so b{display:flex;align-items:center;justify-content:center;width:68%;height:68%;border-radius:50%;background:var(--sd);color:var(--st0);font:600 calc(var(--cs,30px)*.42) "Geist Mono",monospace;box-shadow:0 0 0 1px var(--sr) inset}
+/* Strömung: water cells with an arrow to the nearest ship */
+.c.so .aw{width:68%;height:68%}.aw{display:block}.hi .ic svg.aw{width:26px;height:26px}
+/* Farbflotten: the second fleet is blue, its pieces carry a small dot (also readable without colors). Both counts are as large as the single one in the other
+   game types: stacked above the board, side by side at its left. The board gives up a little space for them */
+#app.col .c u.a2{background:var(--pc);box-shadow:none}#app.col .c.gv u.a2{background:var(--pg)}#app.col .c u.a2.an{background:transparent;border-color:var(--pc)}
+#app.col .c u.b2{background:var(--p2);box-shadow:none}#app.col .c.gv u.b2{background:var(--pg2)}#app.col .c u.b2.an{background:transparent;border-color:var(--p2)}
+#app.col .c.v1 u,#app.col .c.v2 u,#app.col .c.v3 u{box-shadow:0 0 0 2px var(--c)}
+.c u.b2::after,.mg u.b2::after{content:"";display:block;width:26%;height:26%;margin:37%;border-radius:50%;background:var(--cb);opacity:.7}.c u.b2.an::after{margin:34%;width:32%;height:32%;background:var(--p2);opacity:1}
+.mg u.b2,#demo .dg u.b2{background:var(--p2)}
+.h.two{line-height:1}.h.two i{font-style:normal;color:var(--pc)}.h.two i+i{color:var(--p2)}.h.two i.full{color:var(--ok)}.h.two i.over{color:var(--er)}
+/* Clear of the frame that a variant draws around the board */
+#ch .h.two{flex-direction:column;gap:1px;height:42px;padding-bottom:6px}#rh .h.two{gap:5px;padding-right:7px;justify-content:flex-end}#app.col #top>i,#app.col #rh{width:42px}#app.col #ch{margin-right:4px}
+#demo .dw.tw{zoom:.89}#demo b.two{line-height:1}#demo .dch b.two{flex-direction:column;height:calc(var(--c)*1.7)}#demo .drh b.two{width:calc(var(--c)*1.5);gap:calc(var(--c)*.2)}#demo b.two span{color:var(--pc)}#demo b.two span+span{color:var(--p2)}#demo b.two.full span{color:var(--ok)}
+#app.col.cb #pal .pc{background:var(--p2)}#app.col.cb #pal .pc.an{background:transparent;border-color:var(--p2)}
+.fw2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-height:100%}
+.fk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--rg);min-width:0;padding:var(--fp,12px) 6px;border-radius:12px;background:transparent;border:1px solid var(--line);opacity:.75;overflow:hidden}
+.fk .fw{align-items:flex-start}
+.fk.on{opacity:1;border-color:var(--fc);box-shadow:inset 0 0 0 1px var(--fc)}
+.fk .sp.f span{background:var(--fc)}.fk .fr em{width:auto;font-size:max(9px,calc(var(--sg)*.62))}.fk .fr{gap:7px}
+.fk .fn{font:600 12px Geist,sans-serif;line-height:1;color:var(--fc)}
+/* Unbekannte Flotte: only the ships found so far, "?" for what may still come */
+.fr .fq{font:600 max(10px,calc(var(--sg)*.75)) "Geist Mono",monospace;line-height:var(--sg);color:var(--q)}.fr.sq{width:100%}
 /* Ringwelt: strip around the board with the opposite edge, slightly faded */
 #g.ring{aspect-ratio:1}#g.ring .c{aspect-ratio:auto}
 .c.gh{overflow:hidden;background:var(--cgh)}.c.gh .gi{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:.5}
@@ -412,7 +435,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 #dz .dbtn{display:flex;gap:10px;width:100%;margin-top:6px}#dz .dbtn .main{flex:1;margin:0}
 @media (prefers-reduced-motion:reduce){.dbd .dc.ls{animation:none}}
 #demo b.q{color:var(--q)}
-#demo .dg i.so{background:var(--s2)}#demo .dg i.so b{display:flex;align-items:center;justify-content:center;width:74%;height:74%;border-radius:50%;background:var(--sd);color:var(--st0);font:600 calc(var(--c)*.5) "Geist Mono",monospace}
+#demo .dg i.so .aw{width:78%;height:78%}#demo .dg i.so{background:var(--s2)}#demo .dg i.so b{display:flex;align-items:center;justify-content:center;width:74%;height:74%;border-radius:50%;background:var(--sd);color:var(--st0);font:600 calc(var(--c)*.5) "Geist Mono",monospace}
 
 /* Anleitung */
 .hbox .hsec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
@@ -561,7 +584,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 #mb #cf.ghost{margin-top:10px}
 /* Light */
 html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gold-d:#f8eed5;color-scheme:light;background:var(--bg);
-  --gf:#d6b565;--ong:#2a2210;--gx:#c9a447;--cb:#fff;--cgv:#e9ebf0;--cgh:#ececef;--ca2:#e6e7ea;--cv:#fff;--gl:#b4b7bf;--gl2:#cfd0d6;--pc:#a88a45;--pg:#6e5520;--onp:#201a08;--wa:#4f7396;--ms:#b9bcc3;--ms2:#c4c7ce;--hn:#a4493d;--ok:#35774a;--er:#b9402f;--er2:#b3402f;--re:#cc4434;--rt:#b3402f;--cf:#c22f2e;--co:#b8522f;--q:#8f6200;--tn:#955200;--qb:#fbf0d6;--pv:#f8eed5;--fb:#2a66ad;--fbb:#dfebf8;--fbs:#2a66ad;--fbp:#fff;--s1:#dcedf1;--s2:#d3e6eb;--sd:#2a7383;--sr:#2a7383;--st0:#fff;--ht:#f6d5cf;--ht2:#f3c9c1;--sk:#fae3df;--hp:#dda795;--xx:#a8281b;--so2:#8f3529;--r1:#dfe3e5;--r2:#d6dadc;--r3:#ced2d5;--k1:#a39d90;--k2:#6f6a5e;--k3:#7d776b;--k4:#dcd8cd;--tx2:#33353b;--lb:#5e616a;--ex:#5e616a;--wi:#fff;--wt:#1f6a8c;--wb:#3a7796;--rn:#33353b;--nt:#201a08;--wn:#1f4f7a;--ws:#fff;--of:#9a9da6;--ck:#0f6e50;--f1:#e9dfc4;--f2:#6b5a30;--nb:#2456b3;--mb:#fff;--pp:#f5f5f7;--dv:#b0b2ba;--pt:#b3402f;--pb:#fff;--pl:#e0a596;--ov:#fff;--xb:#c5503f;--xf:#fff;--qx:#fbf0d6;--dp:#ece0bd;--dt:#3a3326;--tg:#c5503f;--ovl:rgba(20,21,24,.4);--ovl2:rgba(20,21,24,.28);--rcb:rgba(255,255,255,.86);--ntb:rgba(168,138,69,.3);--ntl:rgba(168,138,69,.9);
+  --p2:#3b6fb5;--pg2:#1f4580;--gf:#d6b565;--ong:#2a2210;--gx:#c9a447;--cb:#fff;--cgv:#e9ebf0;--cgh:#ececef;--ca2:#e6e7ea;--cv:#fff;--gl:#b4b7bf;--gl2:#cfd0d6;--pc:#a88a45;--pg:#6e5520;--onp:#201a08;--wa:#4f7396;--ms:#b9bcc3;--ms2:#c4c7ce;--hn:#a4493d;--ok:#35774a;--er:#b9402f;--er2:#b3402f;--re:#cc4434;--rt:#b3402f;--cf:#c22f2e;--co:#b8522f;--q:#8f6200;--tn:#955200;--qb:#fbf0d6;--pv:#f8eed5;--fb:#2a66ad;--fbb:#dfebf8;--fbs:#2a66ad;--fbp:#fff;--s1:#dcedf1;--s2:#d3e6eb;--sd:#2a7383;--sr:#2a7383;--st0:#fff;--ht:#f6d5cf;--ht2:#f3c9c1;--sk:#fae3df;--hp:#dda795;--xx:#a8281b;--so2:#8f3529;--r1:#dfe3e5;--r2:#d6dadc;--r3:#ced2d5;--k1:#a39d90;--k2:#6f6a5e;--k3:#7d776b;--k4:#dcd8cd;--tx2:#33353b;--lb:#5e616a;--ex:#5e616a;--wi:#fff;--wt:#1f6a8c;--wb:#3a7796;--rn:#33353b;--nt:#201a08;--wn:#1f4f7a;--ws:#fff;--of:#9a9da6;--ck:#0f6e50;--f1:#e9dfc4;--f2:#6b5a30;--nb:#2456b3;--mb:#fff;--pp:#f5f5f7;--dv:#b0b2ba;--pt:#b3402f;--pb:#fff;--pl:#e0a596;--ov:#fff;--xb:#c5503f;--xf:#fff;--qx:#fbf0d6;--dp:#ece0bd;--dt:#3a3326;--tg:#c5503f;--ovl:rgba(20,21,24,.4);--ovl2:rgba(20,21,24,.28);--rcb:rgba(255,255,255,.86);--ntb:rgba(168,138,69,.3);--ntl:rgba(168,138,69,.9);
   --v1:#6f4fc4;--v1l:#8569d2;--v1a:rgba(111,79,196,.25);--v2:#1a7898;--v2l:#2c86a5;--v2a:rgba(26,120,152,.25);--v3:#b83f6c;--v3l:#c6537d;--v3a:rgba(184,63,108,.25)}
 html.lt .main,html.lt #pzb,html.lt .wbt,html.lt .wpz{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #start #ct:not([hidden])+#go,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
@@ -577,7 +600,7 @@ html.lt .wnpic{background:#f5f5f7}html.lt #demo .dw{background:#fff;box-shadow:0
 html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* High contrast */
 html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gold-d:#fff4c2;color-scheme:light;background:#fff;
-  --gf:#ffd60a;--ong:#000;--gx:#000;--cb:#fff;--cgv:#d6d6d6;--cgh:#ececec;--ca2:#e4e4e4;--cv:#fff;--gl:#000;--gl2:#777;--pc:#000;--pg:#000;--onp:#fff;--wa:#0b57c0;--ms:#b4b4b4;--ms2:#b4b4b4;--hn:#a4493d;--ok:#12702e;--er:#c3200f;--er2:#c3200f;--re:#c3200f;--rt:#b01505;--cf:#c3200f;--co:#b03000;--q:#7a4300;--tn:#8a3c00;--qb:#fff4c2;--pv:#fff4c2;--fb:#0b3d91;--fbb:#cfe0ff;--fbs:#0b3d91;--fbp:#ffe14d;--s1:#d6f0f5;--s2:#d6f0f5;--sd:#00566b;--sr:#00566b;--st0:#fff;--ht:#ffc9c0;--ht2:#ffc9c0;--sk:#ffdcd6;--hp:#e8a696;--xx:#a00000;--so2:#7a1008;--r1:#e0e0e0;--r2:#e0e0e0;--r3:#e0e0e0;--k1:#6b6b6b;--k2:#000;--k3:#000;--k4:#fff;--tx2:#000;--lb:#000;--ex:#000;--wi:#fff;--wt:#00507a;--wb:#00507a;--rn:#000;--nt:#000;--wn:#003a80;--ws:#fff;--of:#000;--ck:#0a5c40;--f1:#e4e4e4;--f2:#4a4a4a;--nb:#0b3d91;--mb:#fff;--pp:#fff;--dv:#000;--pt:#a01000;--pb:#fff;--pl:#000;--ov:#fff;--xb:#c3200f;--xf:#fff;--qx:#fff4c2;--dp:#e4e4e4;--dt:#000;--tg:#c3200f;--ovl:rgba(0,0,0,.55);--ovl2:rgba(0,0,0,.55);--rcb:rgba(255,255,255,.95);--ntb:rgba(0,0,0,.18);--ntl:#000;
+  --p2:#0b57c0;--pg2:#0b57c0;--gf:#ffd60a;--ong:#000;--gx:#000;--cb:#fff;--cgv:#d6d6d6;--cgh:#ececec;--ca2:#e4e4e4;--cv:#fff;--gl:#000;--gl2:#777;--pc:#000;--pg:#000;--onp:#fff;--wa:#0b57c0;--ms:#b4b4b4;--ms2:#b4b4b4;--hn:#a4493d;--ok:#12702e;--er:#c3200f;--er2:#c3200f;--re:#c3200f;--rt:#b01505;--cf:#c3200f;--co:#b03000;--q:#7a4300;--tn:#8a3c00;--qb:#fff4c2;--pv:#fff4c2;--fb:#0b3d91;--fbb:#cfe0ff;--fbs:#0b3d91;--fbp:#ffe14d;--s1:#d6f0f5;--s2:#d6f0f5;--sd:#00566b;--sr:#00566b;--st0:#fff;--ht:#ffc9c0;--ht2:#ffc9c0;--sk:#ffdcd6;--hp:#e8a696;--xx:#a00000;--so2:#7a1008;--r1:#e0e0e0;--r2:#e0e0e0;--r3:#e0e0e0;--k1:#6b6b6b;--k2:#000;--k3:#000;--k4:#fff;--tx2:#000;--lb:#000;--ex:#000;--wi:#fff;--wt:#00507a;--wb:#00507a;--rn:#000;--nt:#000;--wn:#003a80;--ws:#fff;--of:#000;--ck:#0a5c40;--f1:#e4e4e4;--f2:#4a4a4a;--nb:#0b3d91;--mb:#fff;--pp:#fff;--dv:#000;--pt:#a01000;--pb:#fff;--pl:#000;--ov:#fff;--xb:#c3200f;--xf:#fff;--qx:#fff4c2;--dp:#e4e4e4;--dt:#000;--tg:#c3200f;--ovl:rgba(0,0,0,.55);--ovl2:rgba(0,0,0,.55);--rcb:rgba(255,255,255,.95);--ntb:rgba(0,0,0,.18);--ntl:#000;
   --v1:#5a2bc8;--v1l:#5a2bc8;--v1a:transparent;--v2:#00607a;--v2l:#00607a;--v2a:transparent;--v3:#b0104f;--v3l:#b0104f;--v3a:transparent}
 html.hc .main,html.hc #pzb,html.hc .wbt,html.hc .wpz{background:#ffd60a;border:2px solid #000;color:#000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #start #ct:not([hidden])+#go,html.hc #res{background:#fff;color:#000;border:2px solid #000}html.hc #res{font-weight:600}
@@ -637,6 +660,21 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start #demo,#start.f1 #demo,#start.f2 #demo,#start.f3 #demo{position:absolute;left:calc(25% + 6px);top:55%;transform:translate(-50%,-50%);margin:0;--c:min(38px,3.2vw)!important}
 }
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start .acts{margin-top:0}}
+/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+.mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
+.mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border:2px solid #000}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px}
+.mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--dl) 0%,transparent),var(--dl) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgh:empty{padding:14px 0 0}
+.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
+html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
+.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo svg{width:50px;height:50px}.mo+.mo{margin-top:2px}
+.mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
 </style>
 </head>
 <body>
@@ -705,9 +743,9 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
   <div class="fsz"><button class="tgl" id="aut" role="switch" aria-checked="true"><span class="sw"></span>Automatisch</button><select id="zsel" aria-label="Feldgröße"></select></div>
   <button class="main" id="fzok">Fertig</button>
 </div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
-const APP_VER="2026-12-22.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -810,6 +848,9 @@ function makePuzzle(z,fl,diff,md){
   if(md==="tetris")return makeGen(z,fl,diff,{shape:"tetris"});
   if(md==="hidden")return makeGen(z,fl,diff,{shape:"line",hidden:true});
   if(md==="sonar")return makeGen(z,fl,diff,{shape:"line",sonar:true});
+  if(md==="flow")return makeGen(z,fl,diff,{shape:"line",flow:true});
+  if(md==="colors")return makeGen(z,fl,diff,{shape:"line",col:true});
+  if(md==="secret")return makeGen(z,fl,diff,{shape:"line",secret:true});
   if(md==="ring")return makeGen(z,fl,diff,{shape:"line",wrap:true});
   const need=Array(7).fill(0);fl.forEach(L=>need[L]++);
   const deadline=Date.now()+2500;let best=null;
@@ -870,6 +911,10 @@ function pickShapes(fl){const used={};return fl.map(L=>{const all=POLY[L].filter
 // op.hr / op.hc: hidden row / column counts (no limit). op.son: sonar values per cell (-1 = none; the cell itself is water,
 // the value is the number of ship cells among its 8 neighbors). op.wrap: Ringwelt, left/right and top/bottom edges meet.
 // gt: given piece per cell (checked against the piece the placed ship has there).
+// op.arw: Strömung, arrow direction per cell (-1 = none, 0 up, 1 right, 2 down, 3 left). The cell itself is water; the first ship cell
+// in its direction is nearer than the first one in each of the other three directions.
+// op.col: Farbflotten, {R,C} = counts of the second fleet (R and C themselves hold both fleets together), gc: fleet of a given piece
+// (1 or 2, 0 = none), kinds carry their fleet in k.c (0 or 1). Solutions then hold 1 or 2 per ship cell.
 function solveT(z,R,C,kinds,on,off,limit,budget,gt,op){op=op||{};
   const W=!!op.wrap,N=z*z,BIG=10000,hr=op.hr||[],hc=op.hc||[],st=new Int8Array(N);
   const rn=Int16Array.from(R,(v,i)=>hr[i]?BIG:v),cn=Int16Array.from(C,(v,i)=>hc[i]?BIG:v),ru=Int16Array.from(R,(v,i)=>hr[i]?BIG+z:z),cu=Int16Array.from(C,(v,i)=>hc[i]?BIG+z:z);
@@ -878,11 +923,19 @@ function solveT(z,R,C,kinds,on,off,limit,budget,gt,op){op=op||{};
   const son=op.son,sv=new Int8Array(N).fill(-1),sc=new Int8Array(N),su=new Int8Array(N),sn=son?Array.from({length:N},()=>[]):null;
   if(son)for(let s=0;s<N;s++)if(son[s]>=0){sv[s]=son[s];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const j=nb(s,a,b);if(j>=0&&!sn[j].includes(s))sn[j].push(s)}}
   const lg=new Int32Array(N);let lp=0,okS=true;
-  function setC(j,v){st[j]=v;const y=j/z|0,x=j%z;ru[y]--;cu[x]--;if(v===1){rn[y]--;cn[x]--}
+  // Arrows: the cells in each direction, nearest first, and for every cell the arrows that see it
+  const arw=op.arw,ray={},at=arw?Array.from({length:N},()=>[]):null;
+  if(arw)for(let s=0;s<N;s++)if(arw[s]>=0)ray[s]=DIR4.map(([a,b])=>{const l=[];for(let k=1,j;(j=nb(s,a*k,b*k))>=0;k++){l.push(j);at[j].push(s)}return l});
+  function arwOK(s){const q=ray[s],d=arw[s],a=q[d];let k=0;while(k<a.length&&st[a[k]]===2)k++;if(k===a.length)return false;
+    for(let e=0;e<4;e++)if(e!==d)for(let t=0;t<=k&&t<q[e].length;t++)if(st[q[e][t]]===1)return false;return true}
+  // Second fleet: open counts per fleet and the fleet of every ship cell
+  const fc=op.col?[0,1].map(q=>({r:Int16Array.from(R,(v,i)=>q?op.col.R[i]:v-op.col.R[i]),c:Int16Array.from(C,(v,i)=>q?op.col.C[i]:v-op.col.C[i])})):null,cm=new Int8Array(N),gc=op.gc;
+  function setC(j,v){st[j]=v;if(at&&okS)for(const s of at[j])if(!arwOK(s)){okS=false;break}const y=j/z|0,x=j%z;ru[y]--;cu[x]--;if(v===1){rn[y]--;cn[x]--}
     if(sn)for(const s of sn[j]){su[s]--;if(v===1)sc[s]++;if(sc[s]>sv[s]||sc[s]+su[s]<sv[s])okS=false}lg[lp++]=j}
   function undoTo(p){while(lp>p){const j=lg[--lp],v=st[j],y=j/z|0,x=j%z;ru[y]++;cu[x]++;if(v===1){rn[y]++;cn[x]++}if(sn)for(const s of sn[j]){su[s]++;if(v===1)sc[s]--}st[j]=0}}
   for(let i=0;i<N;i++)if(off[i])setC(i,2);
   if(sn){for(let s=0;s<N;s++)if(sv[s]>=0){const seen=new Set();su[s]=0;sc[s]=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const j=nb(s,a,b);if(j>=0&&!seen.has(j)){seen.add(j);if(!st[j])su[s]++}}if(su[s]<sv[s])return{sols:[],ab:false}}}
+  if(arw)for(const s in ray)if(!arwOK(+s))return{sols:[],ab:false};
   lp=0;okS=true;
   const capOK=()=>{for(let y=0;y<z;y++)if(ru[y]<rn[y]||cu[y]<cn[y])return false;return true};
   if(!capOK())return{sols:[],ab:false};
@@ -894,20 +947,20 @@ function solveT(z,R,C,kinds,on,off,limit,budget,gt,op){op=op||{};
   const left=kinds.map(k=>k.n),sols=[],js=new Int32Array(16),hs=new Int32Array(N),mark=new Int32Array(N);let stamp=0,work=0,ab=false;
   function dfs(pos){if(sols.length>=limit||ab)return;
     while(pos<N&&st[pos])pos++;
-    if(pos===N){for(let y=0;y<z;y++)if((!hr[y]&&rn[y])||(!hc[y]&&cn[y]))return;sols.push(Array.from(st,v=>v===1?1:0));return}
+    if(pos===N){for(let y=0;y<z;y++)if((!hr[y]&&rn[y])||(!hc[y]&&cn[y]))return;sols.push(Array.from(st,(v,j)=>v===1?(fc?cm[j]+1:1):0));return}
     if(++work>budget){ab=true;return}
     const r=pos/z|0,c=pos%z;
     if(!on[pos]){const p0=lp;okS=true;setC(pos,2);if(okS&&ru[r]>=rn[r]&&cu[c]>=cn[c])dfs(pos+1);undoTo(p0);if(sols.length>=limit||ab)return}
     if(!rn[r]||!cn[c])return;
-    for(let k=0;k<kinds.length;k++){if(!left[k])continue;
+    for(let k=0;k<kinds.length;k++){if(!left[k])continue;const kc=kinds[k].c,F=fc&&fc[kc];
       for(const o of KO[k]){const L=o.cs.length;
         for(let q=0;q<(W?L:1);q++){let ok=true,mn=N;const qa=o.cs[q][0],qb=o.cs[q][1];
           // Quick test of the row and column counts before looking at single cells
-          for(const [a,n] of o.rc){let y=r+a-qa;if(W)y=(y+z)%z;else if(y<0||y>=z){ok=false;break}if(rn[y]<n){ok=false;break}}if(!ok)continue;
-          for(const [b,n] of o.cc){let x=c+b-qb;if(W)x=(x+z)%z;else if(x<0||x>=z){ok=false;break}if(cn[x]<n){ok=false;break}}if(!ok)continue;
+          for(const [a,n] of o.rc){let y=r+a-qa;if(W)y=(y+z)%z;else if(y<0||y>=z){ok=false;break}if(rn[y]<n||(F&&F.r[y]<n)){ok=false;break}}if(!ok)continue;
+          for(const [b,n] of o.cc){let x=c+b-qb;if(W)x=(x+z)%z;else if(x<0||x>=z){ok=false;break}if(cn[x]<n||(F&&F.c[x]<n)){ok=false;break}}if(!ok)continue;
           for(let t=0;t<L;t++){let y=r+o.cs[t][0]-qa,x=c+o.cs[t][1]-qb;
             if(W){y=(y+z)%z;x=(x+z)%z}else if(y<0||y>=z||x<0||x>=z){ok=false;break}
-            const j=y*z+x;if(st[j]||(gt&&gt[j]&&gt[j]!==o.ty[t])){ok=false;break}js[t]=j;if(j<mn)mn=j}
+            const j=y*z+x;if(st[j]||(gt&&gt[j]&&gt[j]!==o.ty[t])||(gc&&gc[j]&&gc[j]!==kc+1)){ok=false;break}js[t]=j;if(j<mn)mn=j}
           if(!ok||mn!==pos)continue;
           stamp++;for(let t=0;t<L;t++){if(mark[js[t]]===stamp){ok=false;break}mark[js[t]]=stamp}if(!ok)continue;
           let hn=0;
@@ -918,32 +971,53 @@ function solveT(z,R,C,kinds,on,off,limit,budget,gt,op){op=op||{};
           for(let t=0;t<L;t++)setC(js[t],1);
           for(let t=0;t<hn;t++)setC(hs[t],2);
           if(okS){for(let t=0;t<L+hn&&okS;t++){const j=t<L?js[t]:hs[t-L],y=j/z|0,x=j%z;if(ru[y]<rn[y]||cu[x]<cn[x])okS=false}}
-          if(okS){left[k]--;dfs(pos+1);left[k]++}
+          if(okS){left[k]--;const cs=F&&Array.from(js.subarray(0,L));if(F)for(const j of cs){F.r[j/z|0]--;F.c[j%z]--;cm[j]=kc}
+            dfs(pos+1);left[k]++;if(F)for(const j of cs){F.r[j/z|0]++;F.c[j%z]++}}
           undoTo(p0);
           if(sols.length>=limit||ab)return}}}}
   dfs(0);return{sols,ab}}
 // Neighbor mask of a ship cell: 1 = up, 2 = right, 4 = down, 8 = left
 function nMask(i,f,z){const r=i/z|0,c=i%z;return(r>0&&f(i-z)?1:0)|(c<z-1&&f(i+1)?2:0)|(r<z-1&&f(i+z)?4:0)|(c>0&&f(i-1)?8:0)}
+// Directions in the order of the arrows: up, right, down, left
+const DIR4=[[-1,0],[0,1],[1,0],[0,-1]];
+// Strömung: direction (0..3) of the nearest ship cell seen from i along its row and column, -1 if there is none or a tie
+function flowDir(i,f,z){let best=99,d=-1;DIR4.forEach(([a,b],q)=>{for(let k=1;;k++){const y=(i/z|0)+a*k,x=i%z+b*k;if(y<0||x<0||y>=z||x>=z)return;if(f(y*z+x)){if(k<best){best=k;d=q}else if(k===best)d=-1;return}}});return d}
+// Farbflotten: the chosen fleet is split into two of about the same size
+function splitFleet(fl){const F=[[],[]],n=[0,0];fl.slice().sort((a,b)=>b-a).forEach(L=>{const q=n[1]<n[0]?1:0;F[q].push(L);n[q]+=L});return F}
+// Unbekannte Flotte: random ships of length 1 to mx that together fill the given number of cells, at most four of a length
+function rndFleet(sum,mx){for(let t=0;t<200;t++){const c={},out=[];let left=sum;
+    while(left){const L=1+rnd(Math.min(mx,left));if((c[L]||0)>=4){if(Object.keys(c).filter(k=>+k<=left).every(k=>c[k]>=4)&&Object.keys(c).filter(k=>+k<=left).length>=Math.min(mx,left))break;continue}c[L]=(c[L]||0)+1;out.push(L);left-=L}
+    if(!left&&Math.max(...out)>=mx-1&&out.length>=3)return out.sort((a,b)=>b-a)}
+  return null}
 // Generator for the newer game types: o.shape "tetris" (bent ships) or "line" (straight ships), o.wrap (Ringwelt),
-// o.sonar (sonar cells), o.hidden (some counts hidden). Given pieces are added until the solver finds only one solution.
-function makeGen(z,fl,diff,o){const deadline=Date.now()+3000;let best=null;
+// o.sonar (sonar cells), o.hidden (some counts hidden), o.flow (arrow cells), o.col (two fleets), o.secret (random fleet; the solver
+// tries every possible fleet, so the solution is unique even though the player does not know the ships). Given pieces are added until the solver finds only one solution.
+function makeGen(z,fl0,diff,o){const deadline=Date.now()+3000;let best=null;
   const nbz=(j,a,b)=>{let y=(j/z|0)+a,x=j%z+b;if(o.wrap){y=(y+z)%z;x=(x+z)%z}else if(y<0||y>=z||x<0||x>=z)return -1;return y*z+x};
   const freeW=(S,i)=>{if(S[i])return false;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const j=nbz(i,a,b);if(j>=0&&S[j])return false}return true};
   for(let att=0;att<40&&Date.now()<deadline;att++){
+    const mx=Math.max(...fl0),F2=o.col?splitFleet(fl0):null,fl=o.secret?rndFleet(fl0.reduce((a,b)=>a+b,0),mx)||fl0:F2?F2.flat():fl0,cq=k=>F2&&k>=F2[0].length?1:0;
     const shp=o.shape==="tetris"?pickShapes(fl):fl.map(L=>Array.from({length:L},(_,k)=>[0,k])),S=Array(z*z).fill(0),sid=Array(z*z).fill(-1);let ok=true;
     shp.map((p,k)=>[p,k]).sort((a,b)=>b[0].length-a[0].length).forEach(([p,k])=>{if(!ok)return;const os=pOrients(p);let pl=false;
       for(let t=0;t<300&&!pl;t++){const q=os[rnd(os.length)],h=Math.max(...q.map(v=>v[0]))+1,w=Math.max(...q.map(v=>v[1]))+1;if(h>z||w>z)continue;
         const r0=o.wrap?rnd(z):rnd(z-h+1),c0=o.wrap?rnd(z):rnd(z-w+1),cs=q.map(([a,b])=>((r0+a)%z)*z+(c0+b)%z);
-        if(new Set(cs).size===cs.length&&cs.every(i=>freeW(S,i))){cs.forEach(i=>{S[i]=1;sid[i]=k});pl=true}}
+        if(new Set(cs).size===cs.length&&cs.every(i=>freeW(S,i))){cs.forEach(i=>{S[i]=1+cq(k);sid[i]=k});pl=true}}
       if(!pl)ok=false});
     if(!ok)continue;
     const R=Array(z).fill(0),C=Array(z).fill(0);S.forEach((v,i)=>{if(v){R[i/z|0]++;C[i%z]++}});
-    WRAPX=!!o.wrap;const T=S.map((v,i)=>v?shapeT(i,j=>S[j],z):0);WRAPX=false;
-    const m=new Map();shp.forEach(p=>{const k=pKey(p);if(!m.has(k))m.set(k,{o:pOrients(p),n:0});m.get(k).n++});const kinds=[...m.values()].sort((a,b)=>b.o[0].length-a.o[0].length);
+    const R2=o.col?Array(z).fill(0):null,C2=o.col?Array(z).fill(0):null;if(o.col)S.forEach((v,i)=>{if(v===2){R2[i/z|0]++;C2[i%z]++}});
+    WRAPX=!!o.wrap;const T=S.map((v,i)=>v?shapeT(i,j=>S[j]>0,z):0);WRAPX=false;
+    const m=new Map();shp.forEach((p,i)=>{const c=cq(i),k=pKey(p)+"|"+c;if(!m.has(k))m.set(k,{o:pOrients(p),n:0,c});m.get(k).n++});
+    if(o.secret){m.clear();for(let L=1;L<=mx;L++)m.set(L,{o:pOrients(Array.from({length:L},(_,k)=>[0,k])),n:99,c:0})}
+    const kinds=[...m.values()].sort((a,b)=>b.o[0].length-a.o[0].length);
     // Sonar cells on water, with the number of ship cells around them
     const son=new Int8Array(z*z).fill(-1),SON=new Map();
     if(o.sonar){const wat=S.map((v,i)=>v?-1:i).filter(i=>i>=0).sort(()=>Math.random()-.5),n=Math.max(3,Math.round(z*z*.07));
       for(const i of wat.slice(0,n)){let c=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const j=nbz(i,a,b);if(j>=0&&S[j])c++}son[i]=c;SON.set(i,c)}}
+    // Arrow cells on water, only where one direction is clearly the nearest
+    const arw=new Int8Array(z*z).fill(-1),ARW=new Map();
+    if(o.flow){const n=Math.max(4,Math.round(z*z*.08));
+      for(const i of S.map((v,i)=>v?-1:i).filter(i=>i>=0).sort(()=>Math.random()-.5)){if(ARW.size>=n)break;const d=flowDir(i,j=>S[j],z);if(d>=0){arw[i]=d;ARW.set(i,d)}}}
     // Hidden counts: about a third of all rows and columns
     const hr=Array(z).fill(false),hc=Array(z).fill(false);
     if(o.hidden){const ids=[...Array(2*z).keys()].sort(()=>Math.random()-.5).slice(0,Math.round(2*z*.33));ids.forEach(k=>{if(k<z)hr[k]=true;else hc[k-z]=true})}
@@ -951,28 +1025,30 @@ function makeGen(z,fl,diff,o){const deadline=Date.now()+3000;let best=null;
     const cells=S.map((v,i)=>v?i:-1).filter(i=>i>=0).sort(()=>Math.random()-.5);
     const can=i=>S[i]&&!giv.has(i)&&ln[sid[i]]>1&&have[sid[i]]<ln[sid[i]]-1;
     const addG=i=>{giv.add(i);have[sid[i]]++};
-    const base=Math.round(GV[diff]*cells.length*(o.shape==="tetris"?.8:1));
+    // Unbekannte Flotte on large fields needs many givens anyway: start with a good share of them, that saves most of the search
+    const base=Math.round(Math.max(GV[diff],o.secret&&z>=10?(z>=12?.3:.15):0)*cells.length*(o.shape==="tetris"?.8:1));
     for(const i of cells){if(giv.size>=base)break;if(can(i))addG(i)}
     let uniq=false;
     for(let it=0;it<cells.length+1;it++){
       // A given end piece or single fixes all four neighbors, a middle piece only says: at least two of them belong to the ship
-      const on=new Uint8Array(z*z),off=new Uint8Array(z*z),gt=new Int8Array(z*z);SON.forEach((v,i)=>{off[i]=1});
+      const on=new Uint8Array(z*z),off=new Uint8Array(z*z),gt=new Int8Array(z*z);SON.forEach((v,i)=>{off[i]=1});ARW.forEach((v,i)=>{off[i]=1});
+      const gc=o.col?new Int8Array(z*z):null;if(gc)for(const i of giv)gc[i]=S[i];
       for(const i of giv){on[i]=1;gt[i]=T[i];if(T[i]===3)continue;const dir={2:0,6:1,7:2,4:4,5:8}[T[i]];
         [[-1,0,1],[0,1,2],[1,0,4],[0,-1,8]].forEach(([a,b,bit])=>{const j=nbz(i,a,b);if(j<0)return;if(dir&bit)on[j]=1;else off[j]=1})}
-      const res=solveT(z,R,C,kinds,on,off,2,150000,gt,{hr,hc,son:o.sonar?son:null,wrap:o.wrap});
+      const res=solveT(z,R,C,kinds,on,off,2,o.secret?40000:150000,gt,{hr,hc,son:o.sonar?son:null,wrap:o.wrap,arw:o.flow?arw:null,col:o.col?{R:R2,C:C2}:null,gc});
       if(res.ab){if(Date.now()>deadline)break;let op=cells.filter(can);if(!op.length)op=cells.filter(i=>!giv.has(i));if(!op.length)break;
         for(let q=0;q<Math.max(1,Math.round(cells.length*.05))&&op.length;q++){const i=op.splice(rnd(op.length),1)[0];if(!giv.has(i))addG(i)}continue}
       if(!res.sols.length)break;
       if(res.sols.length===1){uniq=true;break}
       const alt=res.sols.find(s=>s.some((v,i)=>v!==S[i]))||res.sols[1];
-      let opts=cells.filter(i=>can(i)&&!alt[i]);
+      let opts=cells.filter(i=>can(i)&&alt[i]!==S[i]);
       if(!opts.length)opts=cells.filter(i=>can(i)&&alt.some((v,j)=>v!==S[j]&&Math.abs((j/z|0)-(i/z|0))<=1&&Math.abs(j%z-i%z)<=1));
       if(!opts.length)opts=cells.filter(can);
       if(!opts.length)opts=cells.filter(i=>!giv.has(i)&&!alt[i]);
       if(!opts.length)opts=cells.filter(i=>!giv.has(i));
       if(!opts.length)break;
       addG(opts[rnd(opts.length)])}
-    const pz={S,T,R,C,giv,uniq,shp:o.shape==="tetris"?shp:null,rf:new Set(),son:SON,hr,hc,wrap:!!o.wrap};
+    const pz={S,T,R,C,giv,uniq,shp:o.shape==="tetris"?shp:null,rf:new Set(),son:SON,hr,hc,wrap:!!o.wrap,arw:ARW,r2:R2,c2:C2,fl,mx};
     if(uniq)return pz;if(!best)best=pz}
   return best}
 // ==== END ENGINE ====
@@ -1001,10 +1077,16 @@ setTimeout(fitStart,0);if(document.fonts&&document.fonts.ready)document.fonts.re
 // Tetris-Schiffe: the ships are bent shapes (rotated or mirrored freely); the legend shows the shapes.
 const MD={classic:{n:"Klassisch",d:"Gerade Schiffe, Zahlen am Rand"},riff:{n:"Riffe",d:"Felsen blockieren Felder"},tetris:{n:"Tetris-Schiffe",s:"Tetris",d:"Schiffe dürfen abknicken"},
   hidden:{n:"Verdeckte Zahlen",s:"Verdeckt",d:"Manche Zahlen am Rand fehlen"},sonar:{n:"Sonar",d:"Zahlen zählen die Schiffsfelder ringsum"},ring:{n:"Ringwelt",d:"Die Ränder hängen zusammen"},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},duel:{n:"Duell",d:"Gegen den Computer"},duel3:{n:"Duell 3 Schüsse",d:"Drei Schüsse pro Zug, nur die Summe als Antwort"}},MDK=Object.keys(MD);
+  flow:{n:"Strömung",d:"Pfeile zeigen zum nächsten Schiff"},colors:{n:"Farbflotten",d:"Zwei Flotten in zwei Farben"},secret:{n:"Unbekannte Flotte",s:"Unbekannt",d:"Welche Schiffe es gibt, ist geheim"},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},duel:{n:"Duell",d:"Gegen den Computer"},duel3:{n:"Duell 3 Schüsse",d:"Drei Schüsse pro Zug, nur die Summe als Antwort"}};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[["Original",["classic","daily"]],["Anderes Spielfeld",["riff","ring"]],["Andere Hinweise",["hidden","sonar","flow"]],["Andere Schiffe",["tetris","colors","secret"]],["Ganz anders",["duel","duel3"]]],MDK=GRP.flatMap(g=>g[1]);
 // Highscore key: the classic lists keep their old keys (sv-hs-klein ...), the other types get their own lists
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const ROCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 16.8L5.6 9.6L10.9 5.2L17.3 7.4L20.8 13.6L17.6 19.2L7.4 19.9Z" fill="var(--k1)" stroke="var(--k2)" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 9.6L10.6 11.2L17.3 7.4M10.6 11.2L11.6 19.6" fill="none" stroke="var(--k3)" stroke-width=".9"/><path d="M8.3 9.2L12.6 7.6" stroke="var(--k4)" stroke-width="1.2" stroke-linecap="round"/></svg>';
+// Arrow in a circle (Strömung), d: 0 up, 1 right, 2 down, 3 left
+const ARROW=d=>'<circle cx="12" cy="12" r="11.4" fill="var(--sd)" stroke="var(--sr)" stroke-width="1.2"/><path d="M12 18V6.6M7.2 11.2L12 6.4l4.8 4.8" transform="rotate('+d*90+' 12 12)" fill="none" stroke="var(--st0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+const ARW_SVG=d=>'<svg class="aw" viewBox="0 0 24 24" aria-hidden="true">'+ARROW(d)+"</svg>";
 // Joined ship cell: sides with a ship neighbor reach the cell edge, free corners are round, inner corners of a bend are cut back.
 // m: 1 up, 2 right, 4 down, 8 left, diagonals 16 up-right, 32 down-right, 64 down-left, 128 up-left
 const cTL=m=>(m&9)===9&&!(m&128),cTR=m=>(m&3)===3&&!(m&16),cBR=m=>(m&6)===6&&!(m&32),cBL=m=>(m&12)===12&&!(m&64);
@@ -1032,14 +1114,17 @@ const pType=k=>{const n=(k&1)+(k>>1&1)+(k>>2&1)+(k>>3&1);return!n?2:n>=2?3:k&1?6
 // Solved examples for the game type list (# ship, R rock)
 const EXB={classic:["##.#..","......","#.###.","#.....","#..#.#","...#.."],riff:["##.#.R","..R...","#.###.","#....R","#R.#.#","...#.."],tetris:["##..#.","#..###","#.....","...##.","##..#.",".#..#."],
   hidden:["##.#..","......","#.###.","#.....","#..#.#","...#.."],sonar:["##.#..",".4..3.","#.###.","#.....","#..#.#",".1.#.1"],ring:["#..##.","......","..#...","..#..#","......","##...#"],
+  flow:["##.#.<","......","#.###.","#<....","#..#.#",".>.#.."],colors:["##.B..","......","B.###.","B.....","B..#.B","...#.."],secret:["..#...","..#..#","..#..#","......","####..",".....#"],
   daily:["#..##.","......",".#..#.",".#..#.",".#....","...###"],duel:["##....","....#.",".X..#.",".X..X.","......","o..###"],duel3:["o.....",".Q..A.",".Q....","..o.A.","......","A...##"]};
+// B ship of the second fleet, ^ > v < arrows.
 // Small solved example per game type: # ship, R rock, digit sonar cell, X hit, o miss. Verdeckte Zahlen shows counts with gaps,
 // Ringwelt the opposite edges in a strip, Tagesrätsel a calendar sheet, Duell two boards.
-function exSVG(m,cls){const b=EXB[m],h=b.length,w=b[0].length,u=10,ring=m==="ring",sh=(r,c)=>{if(ring){r=(r+h)%h;c=(c+w)%w}return r>=0&&r<h&&c>=0&&c<w&&b[r][c]==="#"};
+function exSVG(m,cls){const b=EXB[m],h=b.length,w=b[0].length,u=10,ring=m==="ring",sh=(r,c)=>{if(ring){r=(r+h)%h;c=(c+w)%w}return r>=0&&r<h&&c>=0&&c<w&&(b[r][c]==="#"||b[r][c]==="B")};
   const pz=ring?4.5:0,top=m==="hidden"?8:0,lf=m==="hidden"?8:0,W=w*u+2*pz+lf,H=h*u+2*pz+top;let s="";
   const cell=(r,c,x,y)=>{const q=b[(r+h)%h][(c+w)%w];
     if(q==="R")return'<g transform="translate('+(x+.6)+","+(y+.6)+') scale('+(u*.95/24).toFixed(3)+')">'+ROCK.replace(/<\/?svg[^>]*>/g,"")+"</g>";
-    if(q==="#")return'<path d="'+piecePath(x,y,u,pType(m8(sh)(r,c)),.1)+'" fill="var(--pc)"/>';
+    if(q==="#"||q==="B")return'<path d="'+piecePath(x,y,u,pType(m8(sh)(r,c)),.1)+'" fill="var(--p'+(q==="B"?"2":"c")+')"/>'+(q==="B"?'<circle cx="'+(x+5)+'" cy="'+(y+5)+'" r="1.1" fill="var(--cb)" opacity=".7"/>':"");
+    const ad="^>v<".indexOf(q);if(ad>=0)return'<g transform="translate('+(x+.9)+","+(y+.9)+') scale('+(8.2/24).toFixed(3)+')">'+ARROW(ad)+"</g>";
     if(/\d/.test(q))return'<circle cx="'+(x+5)+'" cy="'+(y+5)+'" r="4.1" fill="var(--sd)"/><text x="'+(x+5)+'" y="'+(y+7.1)+'" font-size="6.2" font-weight="600" text-anchor="middle" fill="var(--st0)" font-family="Geist Mono,monospace">'+q+"</text>";
     if(q==="X")return'<rect x="'+(x+.8)+'" y="'+(y+.8)+'" width="8.4" height="8.4" rx="1.5" fill="var(--xb)"/><path d="M'+(x+3)+" "+(y+3)+"l4 4m0-4l-4 4\" stroke=\"var(--xf)\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>";
     if(q==="o")return'<circle cx="'+(x+5)+'" cy="'+(y+5)+'" r="1.4" fill="var(--fb)"/>';
@@ -1055,6 +1140,7 @@ function exSVG(m,cls){const b=EXB[m],h=b.length,w=b[0].length,u=10,ring=m==="rin
   if(m==="hidden"){const rc=b.map(x=>[...x].filter(q=>q==="#").length),cc=[...b[0]].map((_,c)=>b.filter(x=>x[c]==="#").length),hr=[0,3],hc=[1,4];
     const t=(x,y,v,q)=>'<text x="'+x+'" y="'+y+'" font-size="6.5" font-weight="600" text-anchor="middle" fill="'+(q?"var(--tn)":"var(--ex)")+'" font-family="Geist Mono,monospace">'+v+"</text>";
     rc.forEach((v,r)=>s+=t(lf/2,Y0+r*u+7.3,hr.includes(r)?"?":v,hr.includes(r)));cc.forEach((v,c)=>s+=t(X0+c*u+5,6.3,hc.includes(c)?"?":v,hc.includes(c)))}
+  if(m==="secret")s+='<rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="var(--qx)"/><text x="10" y="15" font-size="14" font-weight="700" text-anchor="middle" fill="var(--tn)" font-family="Geist,sans-serif">?</text>';
   if(m==="daily")s+='<g transform="translate('+(W-21)+' 3)"><rect width="18" height="19" rx="3" fill="var(--dp)"/><rect width="18" height="6" rx="3" fill="var(--gx)"/><rect y="3" width="18" height="3" fill="var(--gx)"/><text x="9" y="16.3" font-size="9" font-weight="700" text-anchor="middle" fill="var(--dt)" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
   return'<svg'+(cls?' class="'+cls+'"':"")+' viewBox="-1 -1 '+(W+2)+" "+(H+2)+'" aria-hidden="true">'+s+"</svg>"}
 // ---- Start screen example: a tiny 7x4 puzzle of the chosen game type that solves itself in a loop ----
@@ -1063,6 +1149,9 @@ const DEMO={classic:{sh:[0,1,2,5,12,14,16,17,27],rf:[],ord:[4,11,18,25,0,1,2,5,1
   tetris:{sh:[0,1,4,5,6,7,12,16,23,24,26,27],rf:[],ord:[2,3,9,10,0,1,7,4,5,6,12,16,23,24,26,27]},
   hidden:{sh:[0,1,2,5,12,14,16,17,27],rf:[],hr:[2],hc:[1,4],ord:[4,11,18,25,0,1,2,5,12,16,17,14,27]},
   sonar:{sh:[0,1,2,5,12,14,16,17,27],rf:[],son:{9:4,20:2},ord:[4,11,18,25,0,1,2,5,12,16,17,14,27]},
+  flow:{sh:[0,1,2,5,12,14,16,17,27],rf:[],arw:{10:2,22:0,20:2},ord:[4,11,18,25,0,1,2,5,12,16,17,14,27]},
+  colors:{sh:[0,1,2,5,12,14,16,17,27],rf:[],s2:[5,12,14,27],ord:[4,11,18,25,0,1,2,5,12,16,17,14,27]},
+  secret:{sh:[0,7,14,3,4,5,6,16,17,26],rf:[],ord:[1,8,15,10,3,4,5,6,0,7,14,16,17,26]},
   ring:{sh:[5,6,0,16,17,18],rf:[],wrap:true,ord:[7,8,9,10,11,12,13,21,22,23,24,25,26,27,5,6,0,16,17,18]}};
 let demoTok=0;
 // Duell 3 Schüsse example: three aims, then only the answer; the shots stay "?" until it is clear
@@ -1098,19 +1187,21 @@ function demoDuel(){const D=$("demo"),tok=++demoTok,W=7,H=4,SH=new Set([0,1,2,5,
     else{D.classList.remove("out");st.fill(0);draw();k=0;setTimeout(step,600)}}
   draw();setTimeout(step,700)}
 function demoInit(m){const D=$("demo");if(!D)return;if(m==="daily")m=dType(dKey());if(m==="duel")return demoDuel();if(m==="duel3")return demoDuel3();const tok=++demoTok,W=7,H=4,X=DEMO[m]||DEMO.classic,wr=!!X.wrap;D.classList.remove("out");
-  const SO=X.son||{},SH=new Set(X.sh),RF=new Set(X.rf.concat(Object.keys(SO).map(Number))),HRd=X.hr||[],HCd=X.hc||[];
+  const SO=X.son||{},AR=X.arw||{},S2=new Set(X.s2||[]),SH=new Set(X.sh),RF=new Set(X.rf.concat(Object.keys(SO).map(Number),Object.keys(AR).map(Number))),HRd=X.hr||[],HCd=X.hc||[];
   const RC=[...Array(H)].map((_,r)=>[...Array(W)].filter((_,c)=>SH.has(r*W+c)).length),CC=[...Array(W)].map((_,c)=>[...Array(H)].filter((_,r)=>SH.has(r*W+c)).length);
   const isS=(r,c)=>{if(wr){r=(r+H)%H;c=(c+W)%W}return r>=0&&r<H&&c>=0&&c<W&&SH.has(r*W+c)};
   const msk=i=>m8(isS)(i/W|0,i%W);
   const typ=i=>{const k=msk(i),n=(k&1)+(k>>1&1)+(k>>2&1)+(k>>3&1);if(!n)return 2;if(n>=2)return 3;return k&1?6:k&2?7:k&4?4:5};
   // Ringwelt: a narrow strip around the example shows the opposite edges, like on the board
-  const e0=wr?"<b></b>":"",inner=i=>SO[i]!==undefined?'<b>'+SO[i]+"</b>":RF.has(i)?ROCK:"",cl=i=>SO[i]!==undefined?"so":RF.has(i)?"rf":"";let gh="";
+  const e0=wr?"<b></b>":"",inner=i=>SO[i]!==undefined?'<b>'+SO[i]+"</b>":AR[i]!==undefined?ARW_SVG(AR[i]):RF.has(i)?ROCK:"",cl=i=>SO[i]!==undefined||AR[i]!==undefined?"so":RF.has(i)?"rf":"";let gh="";
   if(!wr)gh=[...Array(W*H)].map((_,i)=>'<i class="'+cl(i)+'">'+inner(i)+"</i>").join("");
   else for(let r=-1;r<=H;r++)for(let c=-1;c<=W;c++){const j=((r+H)%H)*W+(c+W)%W;if(r>=0&&r<H&&c>=0&&c<W)gh+='<i class="'+cl(j)+'" data-i="'+j+'">'+inner(j)+"</i>";
     else gh+='<i class="gh'+(c<0?" gx gl":c>=W?" gx":"")+(r<0?" gy gt":r>=H?" gy":"")+'" data-g="'+j+'"><span class="gi"></span></i>'}
-  D.innerHTML='<div class="dw'+(wr?" wr":"")+'"><div></div><div class="dch">'+e0+CC.map((n,c)=>HCd.includes(c)?'<b class="q">?</b>':"<b>"+n+"</b>").join("")+e0+'</div><div class="drh">'+e0+RC.map((n,r)=>HRd.includes(r)?'<b class="q">?</b>':"<b>"+n+"</b>").join("")+e0+'</div><div class="dg">'+gh+"</div></div>";
+  // Farbflotten: a count for each fleet
+  const num=(n,cs)=>{if(!X.s2)return"<b>"+n+"</b>";const k=cs.filter(i=>S2.has(i)).length;return'<b class="two"><span>'+(n-k)+"</span><span>"+k+"</span></b>"},rowC=r=>[...Array(W)].map((_,c)=>r*W+c),colC=c=>[...Array(H)].map((_,r)=>r*W+c);
+  D.innerHTML='<div class="dw'+(wr?" wr":"")+(X.s2?" tw":"")+'"><div></div><div class="dch">'+e0+CC.map((n,c)=>HCd.includes(c)?'<b class="q">?</b>':num(n,colC(c))).join("")+e0+'</div><div class="drh">'+e0+RC.map((n,r)=>HRd.includes(r)?'<b class="q">?</b>':num(n,rowC(r))).join("")+e0+'</div><div class="dg">'+gh+"</div></div>";
   const cells=wr?[...Array(W*H)].map((_,i)=>D.querySelector('.dg i[data-i="'+i+'"]')):[...D.querySelectorAll(".dg i")],ghs=[...D.querySelectorAll(".dg i.gh")],ch=[...D.querySelectorAll(".dch b")].filter(b=>b.textContent),rh=[...D.querySelectorAll(".drh b")].filter(b=>b.textContent);
-  const put=i=>{if(RF.has(i))return;const x=SH.has(i)?'<u style="border-radius:'+RAD[typ(i)]+'"></u>':"<s></s>";cells[i].innerHTML=x;ghs.forEach(g=>{if(+g.dataset.g===i)g.firstChild.innerHTML=x})};
+  const put=i=>{if(RF.has(i))return;const x=SH.has(i)?'<u'+(S2.has(i)?' class="b2"':"")+' style="border-radius:'+RAD[typ(i)]+'"></u>':"<s></s>";cells[i].innerHTML=x;ghs.forEach(g=>{if(+g.dataset.g===i)g.firstChild.innerHTML=x})};
   const has=i=>SH.has(i)&&cells[i].firstChild;
   const counts=()=>{rh.forEach((e,r)=>!HRd.includes(r)&&e.classList.toggle("full",[...Array(W)].filter((_,c)=>has(r*W+c)).length===RC[r]));ch.forEach((e,c)=>!HCd.includes(c)&&e.classList.toggle("full",[...Array(H)].filter((_,r)=>has(r*W+c)).length===CC[c]))};
   const reset=()=>{cells.forEach((e,i)=>{if(!RF.has(i))e.innerHTML=""});ghs.forEach(g=>g.firstChild.innerHTML="");counts()};
@@ -1142,14 +1233,17 @@ let cfg=loadCfg();
 const saveCfg=()=>ls.set("sv-cfg",JSON.stringify(cfg));
 const fleetOf=cnt=>SIZES.flatMap(L=>Array(cnt[L]).fill(L));
 // Field size for a fleet: the smallest field that fits the longest ship and is at most about one third filled with ships
-function autoSz(){const cells=SIZES.reduce((a,L)=>a+L*cfg.cnt[L],0),mx=Math.max(...SIZES.filter(L=>cfg.cnt[L]>0));
+// Unbekannte Flotte: the ships are drawn at random, only their number of cells and the longest length come from the game size
+const cntOf=()=>cfg.md==="secret"?SZ[cfg.sz].cnt:cfg.cnt;
+function autoSz(){const cn=cntOf(),cells=SIZES.reduce((a,L)=>a+L*cn[L],0),mx=Math.max(...SIZES.filter(L=>cn[L]>0));
   for(let n=5;n<=14;n++)if(n>=mx&&cells<=.33*n*n)return n;return 14}
 function cfgUI(){
-  const mx=Math.max(...SIZES.filter(L=>cfg.cnt[L]>0));
+  const cn=cntOf(),sec=cfg.md==="secret",mx=Math.max(...SIZES.filter(L=>cn[L]>0));
   if(cfg.auto)cfg.size=autoSz();else cfg.size=Math.max(cfg.size,mx);
-  const tot=SIZES.reduce((a,L)=>a+cfg.cnt[L],0),cells=SIZES.reduce((a,L)=>a+L*cfg.cnt[L],0);
+  const tot=SIZES.reduce((a,L)=>a+cn[L],0),cells=SIZES.reduce((a,L)=>a+L*cn[L],0);
   $("stp").innerHTML=SIZES.map(L=>'<div class="st"><span class="sl">'+L+'er</span><div class="sh"><div class="sp" style="--sg:10px">'+"<span></span>".repeat(L)+'</div></div><button data-l="'+L+'" data-d="-1"'+(cfg.cnt[L]<1||(tot<2&&cfg.cnt[L]===1)?" disabled":"")+'>−</button><b>'+cfg.cnt[L]+'</b><button data-l="'+L+'" data-d="1"'+(cfg.cnt[L]>=4?" disabled":"")+'>+</button></div>').join("");
-  $("sum").textContent=tot+(tot===1?" Schiff":" Schiffe")+" · "+cells+" Schiffsfelder · Feld "+cfg.size+"×"+cfg.size+(cfg.auto?" (automatisch)":"");
+  $("stp").hidden=sec;
+  $("sum").textContent=(sec?"Welche Schiffe fahren, wird ausgelost: 1 bis "+mx+" Felder lang, zusammen "+cells+" Schiffsfelder":tot+(tot===1?" Schiff":" Schiffe")+" · "+cells+" Schiffsfelder")+" · Feld "+cfg.size+"×"+cfg.size+(cfg.auto?" (automatisch)":"");
   $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+'" data-s="'+k+'">'+SZ[k].n+"</button>").join("");
   $("aut").classList.toggle("on",cfg.auto);$("aut").setAttribute("aria-checked",cfg.auto?"true":"false");
   let z="";for(let n=5;n<=14;n++)z+='<option value="'+n+'"'+(n===cfg.size?" selected":"")+(n<mx?" disabled":"")+">"+n+"×"+n+"</option>";
@@ -1158,8 +1252,8 @@ function cfgUI(){
   $("dly").hidden=!dly;$("secSz").hidden=dly;$("secDf").hidden=dly;if(dly)dlyUI();
   $("dfl").textContent=duel?"Gegner":"Vorgaben";
   $("dfb").innerHTML=duel?AIS.map(a=>'<button class="len'+(a===cfg.ai?" on":"")+'" data-ai="'+a+'">'+a+"</button>").join(""):VO.map(d=>'<button class="len'+(d===cfg.diff?" on":"")+'" data-f="'+d+'">'+vl(d)+"</button>").join("");
-  const cus=!cfg.auto||SIZES.some(L=>cfg.cnt[L]!==SZ[cfg.sz].cnt[L]);
-  $("flt").textContent=tot+(tot===1?" Schiff":" Schiffe")+" · "+cells+" Felder";$("fld").textContent="Flotte und Feld · "+cfg.size+"×"+cfg.size+(cfg.auto?" automatisch":" fest");$("flc").hidden=!cus;
+  const cus=!cfg.auto||!sec&&SIZES.some(L=>cfg.cnt[L]!==SZ[cfg.sz].cnt[L]);
+  $("flt").textContent=(sec?"Geheime Flotte":tot+(tot===1?" Schiff":" Schiffe"))+" · "+cells+" Felder";$("fld").textContent="Flotte und Feld · "+cfg.size+"×"+cfg.size+(cfg.auto?" automatisch":" fest");$("flc").hidden=!cus;
   const sv=loadGame();$("ct").hidden=!sv;$("go").textContent=dly?"Tagesrätsel starten":duel?(sv?"Neues Duell":"Duell starten"):"Neues Spiel";
   if(sv)$("ct").innerHTML=(sv.duel?(sv.D.v3?"Duell 3 Schüsse fortsetzen":"Duell fortsetzen"):"Spiel fortsetzen")+"<small>"+(sv.duel?"Gegner "+sv.D.ai+" · "+sv.z+"×"+sv.z+" · "+(sv.D.v3?(sv.D.log||[]).filter(e=>e.w==="me").length+" Züge":sv.D.shots+" Schüsse"):(sv.daily?"Tagesrätsel · "+MD[sv.md].n:(sv.md!=="classic"?MD[sv.md].n+" · ":"")+SZ[sv.sz].n)+" · "+sv.z+"×"+sv.z+" · "+fmt(sv.el))+"</small>";
   requestAnimationFrame(fitStart);
@@ -1167,15 +1261,20 @@ function cfgUI(){
   if($("md").dataset.m!==cfg.md){$("md").dataset.m=cfg.md;$("mdi").innerHTML=exSVG(cfg.md,"ic");demoInit(cfg.md)}}
 // Game type list: opens over the field, on the right a small solved example per game type
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||12}
-function mdOpen(){const f=$("md"),r=f.getBoundingClientRect(),l=$("mdl"),b=$("mdb");
-  b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+exSVG(k)+"</button>").join("");
-  const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0);
-  b.style.left=r.left+"px";b.style.width=r.width+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
-  // Above the field if it fits; otherwise centered between the safe top line and the bottom edge (never above the safe top line)
-  const room=innerHeight-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(innerHeight-r.top+6)+"px";else{b.style.top=(top+Math.max(0,(room-b.offsetHeight)/2))+"px";b.style.maxHeight=room+"px"}
-  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on)on.focus({preventScroll:true})}
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+exSVG(k)+"</button>").join("")+"</div></div>").join("");
+  // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
+  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
+  {const fl=q.left/z,fw=q.width/z,w=Math.min(innerWidth/z-16,Math.max(fw,330));b.style.left=Math.max(8,fl+fw/2-w/2)+"px";b.style.width=w+"px"}b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
+  if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
+  f.classList.add("open");f.setAttribute("aria-expanded","true");
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  const on=u.querySelector(".mo.on");u.scrollTop=0;
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
-$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;saveCfg();cfgUI()}mdClose()};
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;saveCfg();cfgUI()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
 function cfgClick(e){const b=e.target.closest("button");if(!b||b.disabled)return;
   if(b.id==="go"){saveCfg();newGame();return}
@@ -1198,23 +1297,35 @@ function showStart(){clearTimeout(finT);save();$("app").hidden=true;$("start").h
 // The clock pauses while the start screen is shown or the app is closed.
 const SAVE_K="sv-game";
 function save(){if(DU){duSave();return}if(!g||won||!S||$("app").hidden)return;
-  ls.set(SAVE_K,JSON.stringify({v:1,daily:gameDaily,md:gameMd,sz:gameSz,diff:gameDiff,z:Z,S:S.join(""),T,R,C,giv:[...giv],rf:[...RF],son:[...SON],hr:HR,hc:HC,wrap:WRAPX,shp:SHP,fl:FL,uniq:true,g,hist:hist.slice(-150),VAR,el:elT(),pz:pzAt?1:0}))}
+  ls.set(SAVE_K,JSON.stringify({v:1,daily:gameDaily,md:gameMd,sz:gameSz,diff:gameDiff,z:Z,S:S.join(""),T,R,C,giv:[...giv],rf:[...RF],son:[...SON],hr:HR,hc:HC,arw:[...ARW],r2:R2,c2:C2,mx:LMAX,wrap:WRAPX,shp:SHP,fl:FL,uniq:true,g,hist:hist.slice(-150),VAR,el:elT(),pz:pzAt?1:0}))}
 function loadGame(){try{const o=JSON.parse(ls.get(SAVE_K));if(o&&o.v===1&&o.duel&&o.D&&SZ[o.sz]&&Array.isArray(o.D.me))return o;if(o&&o.v===1&&!o.duel&&MD[o.md]&&SZ[o.sz]&&o.z>=5&&o.S.length===o.z*o.z&&Array.isArray(o.g))return o}catch(e){}return null}
 function resume(){const o=loadGame();if(!o)return newGame();closeM();
   if(o.duel){duResume(o);return}
   DU=null;clearTimeout(duT);$("app").classList.remove("duel");$("dz").hidden=true;gameDaily=o.daily||"";
-  Z=o.z;S=o.S.split("").map(Number);T=o.T;R=o.R;C=o.C;giv=new Set(o.giv);RF=new Set(o.rf||[]);SON=new Map(o.son||[]);HR=o.hr||Array(Z).fill(false);HC=o.hc||Array(Z).fill(false);WRAPX=!!o.wrap;$("app").classList.toggle("ring",WRAPX);FL=o.fl;FLs=FL.join();gameSz=o.sz;gameMd=o.md;gameDiff=VO.includes(o.diff)?o.diff:"Mittel";TET=gameMd==="tetris";
-  SHP=TET?o.shp:[];SHK=SHP.map(pKey);$("app").classList.toggle("tet",TET);gid++;clearTimeout(finT);NEED={};SIZES.forEach(L=>NEED[L]=FL.filter(x=>x===L).length);document.querySelector('#pal [data-t="2"]').disabled=!NEED[1];
+  Z=o.z;S=o.S.split("").map(Number);T=o.T;R=o.R;C=o.C;giv=new Set(o.giv);RF=new Set(o.rf||[]);SON=new Map(o.son||[]);mdSet(o,o.md);HR=o.hr||Array(Z).fill(false);HC=o.hc||Array(Z).fill(false);WRAPX=!!o.wrap;$("app").classList.toggle("ring",WRAPX);FL=o.fl;FLs=FL.join();gameSz=o.sz;gameMd=o.md;gameDiff=VO.includes(o.diff)?o.diff:"Mittel";TET=gameMd==="tetris";
+  SHP=TET?o.shp:[];SHK=SHP.map(pKey);$("app").classList.toggle("tet",TET);gid++;clearTimeout(finT);needSet();document.querySelector('#pal [data-t="2"]').disabled=!NEED[1];
   g=o.g;hist=o.hist||[];VAR=o.VAR||[];lastCyc=-1;errs=new Set();t0=Date.now()-o.el;pzOff();tEnd=0;won=false;endOff();tool=1;
   $("start").hidden=true;$("app").hidden=false;tl();render();tickT()}
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save();else if((g&&!won||DU&&DU.phase==="play")&&!$("app").hidden){const o=loadGame();if(o){t0=Date.now()-o.el;if(pzAt)pzAt=Date.now()}}});
 
 // ---- Game ----
+// Strömung: ARW = arrow cells with their direction. Farbflotten: R2/C2 = counts of the second fleet (null in all other game types),
+// colB = fleet that is being entered (0 or 1); entered pieces of the second fleet are stored as piece + 10, S holds 1 or 2.
+// Unbekannte Flotte: LMAX = longest possible ship (0 in all other game types)
+let ARW=new Map(),R2=null,C2=null,colB=0,LMAX=0;
+// The first fleet is black in high contrast
+const fln=k=>k?"Blau":thGet()==="contrast"?"Schwarz":"Gold";
+function mdSet(o,md){ARW=new Map(o.arw||[]);R2=md==="colors"?o.r2:null;C2=md==="colors"?o.c2:null;LMAX=md==="secret"?o.mx:0;colSet(0)}
+function colSet(b){colB=b;$("app").classList.toggle("col",!!R2);$("app").classList.toggle("cb",!!R2&&b===1)}
+// Unbekannte Flotte: the button for single ships always stays on, a greyed one would give away that there are none
+function needSet(){NEED={};SIZES.forEach(L=>NEED[L]=FL.filter(x=>x===L).length);if(LMAX)NEED[1]=NEED[1]||1}
 let gameDaily="",S,T,R,C,g,giv,NEED,FL,FLs,RF=new Set(),SON=new Map(),HR=[],HC=[],MK=[],SHP=[],SHK=[],gameMd="classic",TET=false,gameSz="mittel",gameDiff="Mittel",finT=0,gid=0,tool=1,hist=[],t0,tEnd,won,errs=new Set(),drag=null,last=-1,snap,moved;
 const isS=i=>giv.has(i)||g[i]>=2;
-// Fixed cells: rocks (Riffe) and sonar cells, never edited
-const fx=i=>RF.has(i)||SON.has(i);
-const dt=i=>giv.has(i)?T[i]:g[i];
+// Fixed cells: rocks (Riffe), sonar cells and arrows, never edited
+const fx=i=>RF.has(i)||SON.has(i)||ARW.has(i);
+const dt=i=>giv.has(i)?T[i]:g[i]%10;
+// Fleet of a ship cell (0 or 1), the value the selected tool enters, and the correct value of a cell
+const fOf=i=>giv.has(i)?S[i]-1:g[i]>=10?1:0,toolV=()=>tool>=2&&colB?tool+10:tool,solV=i=>S[i]?T[i]+(S[i]===2?10:0):1;
 const fmt=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
 function newGame(){closeM();if(cfg.md!=="duel"&&cfg.md!=="duel3")toast("Rätsel wird erzeugt …");setTimeout(build,40)}
@@ -1222,16 +1333,19 @@ function build(){
   if(cfg.md==="duel"||cfg.md==="duel3"){duStart();return}
   DU=null;clearTimeout(duT);$("app").classList.remove("duel");$("dz").hidden=true;
   // Tagesrätsel: today's game type, size Mittel, givens Mittel, same seed for everyone
-  const dk=cfg.md==="daily"?dKey():"",md=dk?dType(dk):cfg.md,fl=fleetOf(dk?SZ.mittel.cnt:cfg.cnt);let z=cfg.size,p=dk?makeDaily(dk):makePuzzle(z,fl,cfg.diff,md);
+  const dk=cfg.md==="daily"?dKey():"",md=dk?dType(dk):cfg.md;let fl=fleetOf(dk?SZ.mittel.cnt:cntOf());
+  if(md==="colors"&&fl.length<2){toast("Farbflotten brauchen mindestens zwei Schiffe");return}
+  let z=cfg.size,p=dk?makeDaily(dk):makePuzzle(z,fl,cfg.diff,md);
   if(!p&&cfg.auto&&!dk)for(z=cfg.size+1;z<=14&&!p;z++)p=makePuzzle(z,fl,cfg.diff,md);
   if(!p){toast("Die Flotte passt nicht aufs Feld. Bitte Feld vergrößern oder Schiffe reduzieren.");return}
-  Z=p.S.length**.5|0;S=p.S;T=p.T;R=p.R;C=p.C;giv=p.giv;FL=fl;FLs=fl.join();gameSz=dk?"mittel":cfg.sz;gameMd=md;gameDaily=dk;TET=gameMd==="tetris";RF=p.rf||new Set();SON=p.son||new Map();HR=p.hr||Array(Z).fill(false);HC=p.hc||Array(Z).fill(false);WRAPX=!!p.wrap;$("app").classList.toggle("ring",WRAPX);
+  if(p.fl)fl=p.fl;
+  Z=p.S.length**.5|0;S=p.S;T=p.T;R=p.R;C=p.C;giv=p.giv;FL=fl;FLs=fl.join();gameSz=dk?"mittel":cfg.sz;gameMd=md;gameDaily=dk;TET=gameMd==="tetris";RF=p.rf||new Set();SON=p.son||new Map();mdSet(p,md);HR=p.hr||Array(Z).fill(false);HC=p.hc||Array(Z).fill(false);WRAPX=!!p.wrap;$("app").classList.toggle("ring",WRAPX);
   // Tetris: the fleet's shapes, largest first, each in its flattest orientation for the legend
   SHP=TET?p.shp.map(q=>pOrients(q).sort((a,b)=>(Math.max(...a.map(v=>v[0]))-Math.max(...b.map(v=>v[0])))||(Math.max(...a.map(v=>v[1]))-Math.max(...b.map(v=>v[1]))))[0]).sort((a,b)=>b.length-a.length||pKey(a).localeCompare(pKey(b))):[];SHK=SHP.map(pKey);
-  $("app").classList.toggle("tet",TET);gameDiff=dk?"Mittel":cfg.diff;gid++;clearTimeout(finT);NEED={};SIZES.forEach(L=>NEED[L]=fl.filter(x=>x===L).length);document.querySelector('#pal [data-t="2"]').disabled=!NEED[1];
+  $("app").classList.toggle("tet",TET);gameDiff=dk?"Mittel":cfg.diff;gid++;clearTimeout(finT);needSet();document.querySelector('#pal [data-t="2"]').disabled=!NEED[1];
   g=Array(Z*Z).fill(0);hist=[];VAR=[];lastCyc=-1;errs=new Set();t0=Date.now();pzOff();tEnd=0;won=false;endOff();tool=1;
   $("start").hidden=true;$("app").hidden=false;tl();render();tickT();
-  toast(p.uniq?"Rätsel bereit":"Hinweis: Eindeutigkeit konnte nicht garantiert werden")}
+  toast(p.uniq?(R2?"Farbe wechseln: unten auf eine Flotte tippen":"Rätsel bereit"):"Hinweis: Eindeutigkeit konnte nicht garantiert werden")}
 // Connected ship groups (d=true: also diagonally), ok = straight line
 function comps(d){const seen=new Set(),out=[];
   for(let i=0;i<Z*Z;i++){if(seen.has(i)||!isS(i))continue;
@@ -1246,8 +1360,14 @@ function comps(d){const seen=new Set(),out=[];
 function solved(){for(let i=0;i<Z;i++){let a=0,b=0;for(let j=0;j<Z;j++){if(isS(i*Z+j))a++;if(isS(j*Z+i))b++}if((!HR[i]&&a!==R[i])||(!HC[i]&&b!==C[i]))return false}
   if(TET){for(let i=0;i<Z*Z;i++)if(isS(i)&&!giv.has(i)&&g[i]!==shapeT(i,isS))return false;
     const a=comps(true).map(k=>pKey(k.cs.map(j=>[j/Z|0,j%Z]))).sort(),b=SHK.slice().sort();return a.join("|")===b.join("|")}
-  for(let i=0;i<Z*Z;i++)if(isS(i)&&!giv.has(i)&&g[i]!==shape(i,isS))return false;
-  const k=comps(true);return k.every(x=>x.ok)&&k.map(x=>x.n).sort((a,b)=>b-a).join()===FLs}
+  for(let i=0;i<Z*Z;i++)if(isS(i)&&!giv.has(i)&&dt(i)!==shape(i,isS))return false;
+  const k=comps(true);
+  if(LMAX)return k.every(x=>x.ok&&x.n<=LMAX);
+  if(R2){const c2=cnt2();if(c2.r.some((v,i)=>v!==R2[i])||c2.c.some((v,i)=>v!==C2[i]))return false;
+    const F=splitFleet(FL);return k.every(x=>x.ok&&x.cs.every(j=>fOf(j)===fOf(x.cs[0])))&&F.every((f,q)=>k.filter(x=>fOf(x.cs[0])===q).map(x=>x.n).sort((a,b)=>b-a).join()===f.join())}
+  return k.every(x=>x.ok)&&k.map(x=>x.n).sort((a,b)=>b-a).join()===FLs}
+// Entered cells of the second fleet per row and column
+function cnt2(){const r=Array(Z).fill(0),c=Array(Z).fill(0);for(let i=0;i<Z*Z;i++)if(isS(i)&&fOf(i)){r[i/Z|0]++;c[i%Z]++}return{r,c}}
 function render(){if(DU||!g){save();return}renderB();save()}
 function renderB(){
   const cr=Array(Z).fill(0),cc=Array(Z).fill(0);
@@ -1257,21 +1377,27 @@ function renderB(){
   // Ringwelt: a strip around the board shows the opposite edge (cells there are the real cells and can be set too)
   const tr=WRAPX?".45fr repeat("+Z+",1fr) .45fr":"repeat("+Z+",1fr)",e0=WRAPX?"<b></b>":"";
   $("ch").style.gridTemplateColumns=$("g").style.gridTemplateColumns=tr;$("rh").style.gridTemplateRows=tr;$("g").style.gridTemplateRows=WRAPX?tr:"";
-  $("ch").innerHTML=e0+C.map((n,c)=>'<b class="'+cl(cc[c],n,HC[c])+'">'+(HC[c]?"?":n)+"</b>").join("")+e0;
-  $("rh").innerHTML=e0+R.map((n,r)=>'<b class="'+cl(cr[r],n,HR[r])+'">'+(HR[r]?"?":n)+"</b>").join("")+e0;
+  // Farbflotten: both counts, gold above blue (rows: gold left of blue)
+  const c2=R2&&cnt2(),two=(n,n2,a,a2)=>'<b class="h two"><i class="'+cl(a-a2,n-n2).slice(2)+'">'+(n-n2)+'</i><i class="'+cl(a2,n2).slice(2)+'">'+n2+"</i></b>";
+  $("ch").innerHTML=e0+C.map((n,c)=>R2?two(n,C2[c],cc[c],c2.c[c]):'<b class="'+cl(cc[c],n,HC[c])+'">'+(HC[c]?"?":n)+"</b>").join("")+e0;
+  $("rh").innerHTML=e0+R.map((n,r)=>R2?two(n,R2[r],cr[r],c2.r[r]):'<b class="'+cl(cr[r],n,HR[r])+'">'+(HR[r]?"?":n)+"</b>").join("")+e0;
   let h="";const VL=vLvl();$("g").className=(VAR.length?"vl"+VAR.length:"")+(WRAPX?" ring":"");vUI();
   const cellH=(i,cls,wrap)=>{const t=dt(i);let x="";
     if(RF.has(i))return'<div class="c rf'+cls+'" data-i="'+i+'">'+wrap(ROCK)+"</div>";
     if(SON.has(i))return'<div class="c so'+cls+'" data-i="'+i+'">'+wrap("<b>"+SON.get(i)+"</b>")+"</div>";
-    if(t===8)x='<u class="an"></u>';else if(t>=2)x='<u style="border-radius:'+RAD[t]+'"></u>';else if(t===1)x="<s></s>";
+    if(ARW.has(i))return'<div class="c so'+cls+'" data-i="'+i+'">'+wrap(ARW_SVG(ARW.get(i)))+"</div>";
+    const k2=R2?(fOf(i)?"b2":"a2"):"";
+    if(t===8)x='<u class="an '+k2+'"></u>';else if(t>=2)x='<u'+(k2?' class="'+k2+'"':"")+' style="border-radius:'+RAD[t]+'"></u>';else if(t===1)x="<s></s>";
     return'<div class="c'+(giv.has(i)?" gv":"")+(VL&&VL[i]?" v"+VL[i]:"")+(errs.has(i)?" err":"")+cls+'" data-i="'+i+'">'+wrap(x)+"</div>"};
   if(!WRAPX)for(let i=0;i<Z*Z;i++)h+=cellH(i,"",x=>x);
   else for(let r=-1;r<=Z;r++)for(let c=-1;c<=Z;c++){const j=((r+Z)%Z)*Z+(c+Z)%Z;
     if(r>=0&&r<Z&&c>=0&&c<Z){h+=cellH(j,"",x=>x);continue}
     const k=" gh"+(c<0?" gx gl":c>=Z?" gx":"")+(r<0?" gy gt":r>=Z?" gy":"");h+=cellH(j,k,x=>'<span class="gi">'+x+"</span>")}
-  $("g").innerHTML=h;$("g").style.setProperty("--cs",(($("g").clientWidth-(Z-1))/(Z+(WRAPX?.9:0))).toFixed(2)+"px");
+  $("g").innerHTML=h;{const cs=(($("g").clientWidth-(Z-1))/(Z+(WRAPX?.9:0))).toFixed(2)+"px";["g","ch","rh"].forEach(k=>$(k).style.setProperty("--cs",cs))}
   // Legend: a ship counts as entered when its group is straight and every cell shows the matching piece
   if(TET){legendT();return}
+  if(R2){legend2();return}
+  if(LMAX){legendU();return}
   const cnt={};comps(false).forEach(k=>{if(k.ok&&k.cs.every(j=>dt(j)===shape(j,isS)))cnt[k.n]=(cnt[k.n]||0)+1});
   const rows=SIZES.filter(L=>NEED[L]>0),avail=Math.min(innerWidth,480)-32-44,H=$("fl").clientHeight-16;
   // Fit the legend into the free space: pick the largest segment size (24 down to 4) whose rows fit in width and height.
@@ -1283,6 +1409,27 @@ function renderB(){
   try{const sg=innerHeight+"|"+$("g").clientWidth+"|"+$("fl").clientHeight+"|"+$("fl").style.getPropertyValue("--sg");if(sg!==dbgSig){dbgSig=sg;dbgAdd("render")}}catch(e){}
   $("fl").innerHTML='<div class="fw">'+rows.map(L=>'<div class="fr"><em>'+L+'er</em><div class="fs">'+Array.from({length:NEED[L]},()=>{const f=cnt[L]>0;if(f)cnt[L]--;return '<div class="sp'+(f?" f":"")+'">'+"<span></span>".repeat(L)+"</div>"}).join("")+"</div></div>").join("")+"</div>";
 }
+// Segment size and gaps for legend rows: the largest that fits. rows = [[length, ships in the row]], w and hh = free width and height
+function fitSeg(rows,w,hh){const gp=q=>({ig:Math.min(14,Math.max(4,Math.round(q*.6))),sp:Math.max(1,Math.round(q/8)),rg:Math.min(12,Math.max(3,Math.round(q*.5)))});
+  const fits=q=>{const d=gp(q);return rows.every(([L,k])=>k*(L*q+(L-1)*d.sp)+(k-1)*d.ig<=w)&&(hh<=0||rows.length*q+(rows.length-1)*d.rg<=hh)};
+  let q=24;while(q>4&&!fits(q))q--;const d=gp(q),fe=$("fl").style;fe.setProperty("--sg",q+"px");fe.setProperty("--ig",d.ig+"px");fe.setProperty("--sp",d.sp+"px");fe.setProperty("--rg",d.rg+"px")}
+const spH=(L,f)=>'<div class="sp'+(f?" f":"")+'">'+"<span></span>".repeat(L)+"</div>";
+// Ships that stand complete on the board, counted by length (q: only this fleet)
+function doneBy(q){const n={};comps(false).forEach(k=>{if(k.ok&&k.cs.every(j=>dt(j)===shape(j,isS)&&(q===undefined||fOf(j)===q)))n[k.n]=(n[k.n]||0)+1});return n}
+// Farbflotten legend: both fleets side by side. Tapping a fleet selects the color that is entered
+function legend2(){const H=$("fl").clientHeight-18,w=(Math.min(innerWidth,480)-32-8)/2-32,lbl=H>=84,sz=splitFleet(FL).map(f=>[...new Set(f)].map(L=>[L,f.filter(x=>x===L).length]));
+  // Both lists use the same segment size: every row must fit in width, the longer list in height
+  const n=Math.max(...sz.map(r=>r.length));fitSeg(sz.flat(),w,0);const fe=$("fl").style,hh=H-(lbl?20:0)-4;let q=parseInt(fe.getPropertyValue("--sg"));const rg=x=>Math.min(lbl?8:12,Math.max(2,Math.round(x*.45)));
+  while(q>4&&n*q+(n-1)*rg(q)>hh)q--;
+  fe.setProperty("--fp",Math.max(2,Math.min(12,Math.floor((hh-n*q-(n-1)*rg(q))/2)+2))+"px");fe.setProperty("--sg",q+"px");fe.setProperty("--sp",Math.max(1,Math.round(q/8))+"px");fe.setProperty("--ig",Math.max(4,Math.round(q*.6))+"px");fe.setProperty("--rg",rg(q)+"px");
+  $("fl").innerHTML='<div class="fw2">'+sz.map((rows,k)=>{const n=doneBy(k);return'<button class="fk'+(k===colB?" on":"")+'" data-k="'+k+'" aria-pressed="'+(k===colB)+'" aria-label="Flotte '+fln(k)+' eintragen" style="--fc:var(--'+(k?"p2":"gx")+')">'+(lbl?'<span class="fn">'+fln(k)+"</span>":"")+'<div class="fw">'+
+    rows.map(([L,c])=>'<div class="fr"><em>'+L+'</em><div class="fs">'+Array.from({length:c},(_,j)=>spH(L,j<(n[L]||0))).join("")+"</div></div>").join("")+"</div></button>"}).join("")+"</div>"}
+$("fl").onclick=e=>{const b=e.target.closest(".fk");if(!b||won)return;colSet(+b.dataset.k);lastCyc=-1;legend2()};
+// Unbekannte Flotte legend: one row per possible length with the ships found so far
+function legendU(){const n=doneBy(),rows=[];for(let L=LMAX;L>=1;L--)rows.push([L,n[L]||0]);
+  // Room for a few ships per length from the start, so the size does not jump with every find
+  fitSeg(rows.map(([L,k])=>[L,Math.max(k+1,L>=4?2:L>=2?3:4)]),Math.min(innerWidth,480)-32-44,$("fl").clientHeight-16);
+  $("fl").innerHTML='<div class="fw">'+rows.map(([L,k])=>'<div class="fr"><em>'+L+'er</em><div class="fs">'+spH(L,true).repeat(k)+(won?(k?"":"–"):'<span class="fq">?</span>')+"</div></div>").join("")+"</div>"}
 // Tetris legend: every ship as its shape (in pieces), rows by size, in one or two columns (whichever shows the shapes larger);
 // a shape turns gold as soon as it stands on the board on its own
 function legendT(){const found={};comps(true).forEach(k=>{if(!k.cs.every(j=>dt(j)===shapeT(j,isS)))return;const q=pKey(k.cs.map(j=>[j/Z|0,j%Z]));found[q]=(found[q]||0)+1});
@@ -1301,33 +1448,33 @@ function paint(i){if(i<0||i===last||giv.has(i)||fx(i)||won)return;last=i;
 // water, any shape, single ship, middle, end up, right, down, left, empty, water ...
 // The single-ship circle (palette button "1er") is greyed out and skipped when the fleet has no 1-ships.
 const order=()=>NEED[1]>0?[1,8,2,3,4,5,6,7,0]:[1,8,3,4,5,6,7,0];
-function cycle(i){const o=order(),k=o.indexOf(g[i]),v=o[(k+1)%o.length];hist.push(g.join());g[i]=v;lastCyc=i;errs.clear();render();fin()}
+function cycle(i){const o=order(),k=o.indexOf(g[i]%10),b=g[i]>=2?g[i]>=10:R2&&colB===1,v=o[(k+1)%o.length];hist.push(g.join());g[i]=v>=2&&b?v+10:v;lastCyc=i;errs.clear();render();fin()}
 // lastCyc: the cell the current tap sequence is working on. A tap on it moves on to the next piece in the cycle.
 // A tap on any other cell first places exactly the selected piece (or moves on, if it already shows that piece).
 let cyc=-1,lastCyc=-1;
 $("g").addEventListener("pointerdown",e=>{const i=cellAt(e.clientX,e.clientY);if(i<0||giv.has(i)||fx(i)||won)return;
   snap=g.join();moved=false;last=-1;
-  if(i===lastCyc||g[i]===tool){cyc=i;return}
-  lastCyc=i;drag=tool;paint(i)});
+  if(i===lastCyc||g[i]===toolV()){cyc=i;return}
+  lastCyc=i;drag=toolV();paint(i)});
 $("g").addEventListener("pointermove",e=>{if(cyc>=0){if(cellAt(e.clientX,e.clientY)!==cyc)cyc=-1;return}if(drag!==null)paint(cellAt(e.clientX,e.clientY))});
 const up=e=>{if(cyc>=0){const i=cyc,ok=e&&e.type==="pointerup"&&cellAt(e.clientX,e.clientY)===i;cyc=-1;if(ok)cycle(i);return}
   if(drag!==null){drag=null;fin()}};
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 document.querySelectorAll("#pal [data-t]").forEach(b=>b.onclick=()=>{tool=+b.dataset.t;lastCyc=-1;tl()});
 $("un").onclick=()=>{if(won||!hist.length)return;if(VAR.length&&hist.length<=VAR[VAR.length-1].h)return toast("Anfang von Variante "+VAR.length+" erreicht. Zum Verwerfen auf „Ebene "+VAR.length+"“ tippen.");lastCyc=-1;g=hist.pop().split(",").map(Number);errs.clear();render()};
-$("hi").onclick=()=>{if(won)return;const c=[];for(let i=0;i<Z*Z;i++)if(!giv.has(i)&&!fx(i)&&g[i]!==(S[i]?T[i]:1))c.push(i);
-  if(!c.length)return toast("Nichts mehr zu tun");hist.push(g.join());const i=c[rnd(c.length)];g[i]=S[i]?T[i]:1;errs.clear();lastCyc=-1;t0-=30000;penFx();tickT();render();fin()};
+$("hi").onclick=()=>{if(won)return;const c=[];for(let i=0;i<Z*Z;i++)if(!giv.has(i)&&!fx(i)&&g[i]!==solV(i))c.push(i);
+  if(!c.length)return toast("Nichts mehr zu tun");hist.push(g.join());const i=c[rnd(c.length)];g[i]=solV(i);errs.clear();lastCyc=-1;t0-=30000;penFx();tickT();render();fin()};
 // Hint penalty: +30 s on the clock with a small animated label
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
-$("ck").onclick=()=>{if(won)return;errs=new Set();for(let i=0;i<Z*Z;i++)if(!giv.has(i)&&((g[i]>=2&&!S[i])||(g[i]===1&&S[i])||(g[i]>=2&&g[i]!==8&&S[i]&&g[i]!==T[i])))errs.add(i);render();
+$("ck").onclick=()=>{if(won)return;errs=new Set();for(let i=0;i<Z*Z;i++)if(!giv.has(i)&&((g[i]>=2&&!S[i])||(g[i]===1&&S[i])||(g[i]>=2&&S[i]&&(fOf(i)!==S[i]-1||dt(i)!==8&&dt(i)!==T[i]))))errs.add(i);render();
   toast(errs.size?errs.size+" Fehler markiert":"Bisher alles korrekt")};
 // Pause between the end of the fireworks and the result dialog (ms)
 const END_WAIT=1350;
 function fin(){if(!won&&solved()){won=true;ls.del(SAVE_K);if(VAR.length){VAR=[];render()}tEnd=Date.now();const ms=tEnd-t0,k="sv-n-"+gameDiff,b="sv-b-"+gameDiff;
   ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const dr=gameDaily?dSolve(gameDaily,ms):null;
-  const hkey=gameDaily?"daily":hk(gameMd,gameSz),rank=dr&&!dr.first?0:hsAdd({day:gameDaily||undefined,f:FLs,z:Z,t:ms,d:Date.now(),m:gameMd,g:Array.from({length:Z*Z},(_,i)=>RF.has(i)?9:dt(i)).join("")},hkey);hsCur=gameSz;hsMd=gameDaily?"daily":gameMd;
-  const html=gameDaily?'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Tagesrätsel vom '+dTxt(gameDaily)+' ('+MD[gameMd].n+') gelöst in '+fm1(ms)+'.'+(dr.first?' Serie: '+dStreak(dr.o)+(dStreak(dr.o)===1?' Tag':' Tage')+' in Folge.':' Gewertet wird nur die erste Lösung des Tages.')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · Bestenliste Tagesrätsel</div>'+hsTable("daily",rank-1,true):'')+'<button class="main" id="cf">'+HOME_SVG+'Zur Startseite</button>':'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Schiffe gefunden ('+(gameMd!=="classic"?MD[gameMd].n+', ':'')+'Spielgröße '+SZ[gameSz].n+', Vorgaben '+VG[gameDiff]+', '+Z+'×'+Z+') in '+fm1(ms)+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gameMd,gameSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const hkey=gameDaily?"daily":hk(gameMd,gameSz),rank=dr&&!dr.first?0:hsAdd({day:gameDaily||undefined,f:FLs,z:Z,t:ms,d:Date.now(),m:gameMd,g:Array.from({length:Z*Z},(_,i)=>RF.has(i)?9:dt(i)).join(""),c:R2?S.join(""):undefined},hkey);hsCur=gameSz;hsMd=gameDaily?"daily":gameMd;
+  const html=gameDaily?'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Tagesrätsel vom '+dTxt(gameDaily)+' ('+MD[gameMd].n+') gelöst in '+fm1(ms)+'.'+(dr.first?' Serie: '+dStreak(dr.o)+(dStreak(dr.o)===1?' Tag':' Tage')+' in Folge.':' Gewertet wird nur die erste Lösung des Tages.')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · Bestenliste Tagesrätsel</div>'+hsTable("daily",rank-1,true):'')+'<button class="main" id="cf">'+HOME_SVG+'Zur Startseite</button>':'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Schiffe gefunden ('+(gameMd!=="classic"?MD[gameMd].n+', ':'')+'Spielgröße '+SZ[gameSz].n+', Vorgaben '+VG[gameDiff]+', '+Z+'×'+Z+') in '+fm1(ms)+'.'+(LMAX?' Die geheime Flotte: '+fleetTxt(FLs)+'.':'')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gameMd,gameSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   // First the fireworks over the finished board, then a short pause, then the result dialog
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:gameDaily?"":"Neues Rätsel"})},END_WAIT)})}}
@@ -1396,7 +1543,7 @@ function duStart(){const fl=fleetOf(cfg.cnt);let z=cfg.size,a=duPlace(z,fl),b=a&
   DU={z,fl,sz:cfg.sz,ai:AIS.includes(cfg.ai)?cfg.ai:"Mittel",me:Array(z*z).fill(0),tool:"draw",focus:"me",op:b,ms:Array(z*z).fill(0),os:Array(z*z).fill(0),turn:"me",phase:"setup",shots:0,hits:0,last:-1,lastOp:-1,msg:""};
   if(cfg.md==="duel3")v3Init(DU);$("dz").dataset.ph="";
   gameMd=DU.v3?"duel3":"duel";gameSz=cfg.sz;g=null;won=false;endOff();VAR=[];t0=0;pzOff();tEnd=0;gid++;clearTimeout(finT);clearTimeout(duT);
-  $("start").hidden=true;$("app").hidden=false;$("app").classList.add("duel");$("app").classList.remove("tet","ring");duRender();duSave()}
+  $("start").hidden=true;$("app").hidden=false;$("app").classList.add("duel");$("app").classList.remove("tet","ring","col","cb");duRender();duSave()}
 const duSunk=(S,shots,z)=>duShips(S,z).filter(cs=>cs.every(i=>shots[i]===2));
 function duMarkSunk(S,shots,z){duSunk(S,shots,z).forEach(cs=>cs.forEach(i=>{const r=i/z|0,c=i%z;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const y=r+a,x=c+b,k=y*z+x;if(y>=0&&y<z&&x>=0&&x<z&&!shots[k])shots[k]=3}}))}
 const duAll=(S,shots)=>S.every((v,i)=>!v||shots[i]===2);
@@ -1507,7 +1654,7 @@ $("dz").addEventListener("click",e=>{const D=DU;if(!D)return;
   const c=e.target.closest("#deb .dc");if(c)duShoot(+c.dataset.i)});
 function duSave(){const D=DU;if(!D||D.phase==="end")return;ls.set(SAVE_K,JSON.stringify({v:1,duel:1,md:"duel",sz:D.sz,z:D.z,D:Object.assign({},D,{t:D.phase==="play"?elT():0}),el:D.phase==="play"?elT():0,pz:pzAt?1:0}))}
 function duResume(o){DU=Object.assign({},o.D);delete DU.t;gameMd=DU.v3?"duel3":"duel";$("dz").dataset.ph="";gameSz=DU.sz;g=null;won=false;endOff();VAR=[];gid++;clearTimeout(finT);clearTimeout(duT);t0=DU.phase==="play"?Date.now()-o.el:0;pzOff();tEnd=0;
-  $("start").hidden=true;$("app").hidden=false;$("app").classList.add("duel");$("app").classList.remove("tet","ring");
+  $("start").hidden=true;$("app").hidden=false;$("app").classList.add("duel");$("app").classList.remove("tet","ring","col","cb");
   if(DU.v3){DU.aimOp=[];DU.sel=-1}
   if(DU.turn==="op"&&DU.phase==="play"){DU.focus="op";duT=setTimeout(DU.v3?v3Op:duOp,1000)}else DU.focus="me";duRender();tickT();if(DU.v3&&DU.phase==="play")v3Assist()}
 function duMenu(){const v3=DU&&DU.v3,st=a=>{try{const o=JSON.parse(ls.get((v3?"sv-duel3-":"sv-duel-")+a))||{};return a+": "+(o.w||0)+" gewonnen, "+(o.l||0)+" verloren"}catch(e){return a}};
@@ -1777,7 +1924,7 @@ function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;hsCur=z;c
 $("hsn").onclick=e=>{const b=e.target.closest("[data-n],[data-hm]");if(!b)return;if(b.dataset.hm)openHs(hsCur,undefined,b.dataset.hm);else openHs(b.dataset.n)};
 // Show the solved board of a highscore entry in small
 function showSol(i){const e=hsLoad(hk(hsMd,hsCur))[i];if(!e||typeof e.g!=="string")return;const z=e.z;let h="";const sh=k=>{const t=+e.g[k];return t>=2&&t<9};
-  for(let k=0;k<z*z;k++){const t=+e.g[k];h+=t===9?'<i class="rf">'+ROCK+"</i>":t>=2?'<i><u style="border-radius:'+RAD[t===8?shapeT(k,sh,z):t]+'"></u></i>':"<i></i>"}
+  for(let k=0;k<z*z;k++){const t=+e.g[k];h+=t===9?'<i class="rf">'+ROCK+"</i>":t>=2?'<i><u'+(e.c&&e.c[k]==="2"?' class="b2"':"")+' style="border-radius:'+RAD[t===8?shapeT(k,sh,z):t]+'"></u></i>':"<i></i>"}
   $("spb").innerHTML='<div class="spt">Lösung · '+z+'×'+z+' · '+fm1(e.t)+'</div><div class="mg" style="grid-template-columns:repeat('+z+',1fr);--cs:calc((min(320px,76vw) - '+(z+1)+'px)/'+z+')">'+h+'</div><div class="hint">Antippen zum Schließen</div>';$("sp").hidden=false}
 $("sp").onclick=()=>{$("sp").hidden=true};
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("td.fz");if(c)showSol(+c.dataset.i)});
@@ -1829,6 +1976,9 @@ const HV={classic:["Alle Schiffe sind gerade, waagerecht oder senkrecht.","Die Z
   hidden:["Einige Zahlen am Rand zeigen nur „?“ und verraten nichts.","Dafür gibt es mehr vorgegebene Teile im Feld."],
   sonar:["Ein Feld mit Zahl im Kreis ist Wasser.","Die Zahl sagt, wie viele Schiffsfelder in den acht Nachbarfeldern liegen, auch diagonal."],
   ring:["Alle Ränder hängen zusammen: Ein Schiff darf über den Rand laufen und kommt gegenüber wieder herein.","Der Streifen ums Brett zeigt die Gegenseite, auch dort kannst du setzen.","Auch über den Rand hinweg berühren sich Schiffe nie."],
+  flow:["Ein Feld mit Pfeil ist Wasser.","Der Pfeil zeigt, in welcher Richtung das nächste Schiffsfeld liegt, waagerecht oder senkrecht gesehen.","In den drei anderen Richtungen ist das nächste Schiffsfeld weiter weg, oder es gibt keins."],
+  get colors(){const w=thGet()==="contrast"?"schwarze":"goldene";return["Es gibt eine "+w+" und eine blaue Flotte. Jede hat eigene Zahlen am Rand: oben und links "+(w==="schwarze"?"in Schwarz":"in Gold")+", darunter und rechts daneben in Blau.","Tippe unter dem Raster auf eine Flotte, um ihre Schiffe einzutragen. Blaue Teile haben zusätzlich einen Punkt.","Auch Schiffe verschiedener Farbe berühren sich nie."]},
+  secret:["Die Zahlen am Rand stimmen, aber welche Schiffe unterwegs sind, ist geheim.","Unter dem Raster stehen die möglichen Längen. Jedes fertig eingetragene Schiff erscheint dort.","Von einer Länge kann es mehrere Schiffe geben oder keins. Trotzdem passt nur eine einzige Lösung."],
   daily:["Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich.","Es zählt die erste Lösung des Tages.","Jeder Tag in Folge verlängert deine Serie."],
   duel3:["Jeder Zug hat drei Schüsse. Die Antwort nennt nur die Summe, zum Beispiel „1 Treffer, 2× Wasser“, und ob ein Schiff versenkt wurde.","Welcher Schuss getroffen hat, musst du selbst herausfinden: Das Gegnerfeld ist dein Notizblock."],
   duel:["Du spielst gegen den Computer, jeder hat dieselbe Flotte.","Deine Flotte zeichnest du selbst: Mit dem Finger in einer Linie über die Felder wischen setzt ein Schiff, Antippen entfernt es.","Unter dem Feld steht, welche Schiffe noch fehlen. „Zufällig“ stellt alles auf einmal auf, „Leeren“ räumt das Feld."]};
@@ -1837,6 +1987,8 @@ const HI={classic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9"
   tetris:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="var(--pc)"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="var(--pc)"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="var(--pc)"/></svg>',
   hidden:'<b class="num" style="color:var(--q)">?</b>',sonar:'<b class="son">3</b>',
   ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>',
+  flow:ARW_SVG(1),colors:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="6" rx="3" fill="var(--pc)"/><rect x="2" y="14" width="20" height="6" rx="3" fill="var(--p2)"/></svg>',
+  secret:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="8.5" width="21" height="7" rx="3.5" fill="none" stroke="var(--q)" stroke-width="1.6" stroke-dasharray="2.6 2.2"/><text x="12" y="15.6" font-size="10" font-weight="700" text-anchor="middle" fill="var(--q)" font-family="Geist,sans-serif">?</text></svg>',
   daily:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="var(--dp)"/><rect x="3" y="4" width="18" height="6" rx="3" fill="var(--gx)"/><rect x="3" y="7" width="18" height="3" fill="var(--gx)"/></svg>',
   duel:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--tg)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
   duel3:'<b class="num" style="color:var(--tn)">3×</b>'};
@@ -1878,7 +2030,7 @@ function helpH(){const cur=DU?(DU.v3?"duel3":"duel"):gameDaily?"daily":gameMd,ic
   row('<b class="num">3</b>',"Die Zahlen am Rand zeigen, wie viele Schiffsfelder in der Zeile oder Spalte liegen. <span class=\"gn\">Grün</span>: stimmt, <span class=\"rd\">rot</span>: zu viele.")+
   row('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="var(--pc)"/><rect x="13" y="13" width="8" height="8" rx="2" fill="var(--pc)"/><path d="M15 4l5 5M20 4l-5 5" stroke="var(--tg)" stroke-width="2" stroke-linecap="round"/></svg>',"Schiffe berühren sich nie, auch nicht diagonal.")+
   row('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="3" fill="var(--pg)"/></svg>',"Teile auf getöntem Feld sind vorgegeben, von keinem Schiff alle. Jedes Rätsel hat genau eine Lösung.")+
-  row('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="5" rx="2.5" fill="var(--gx)"/><rect x="2" y="14" width="9" height="5" rx="2.5" fill="var(--ms)"/><rect x="13" y="14" width="9" height="5" rx="2.5" fill="var(--ms)"/></svg>',"Unter dem Raster steht die Flotte. Ein Schiff wird golden, sobald es komplett eingetragen ist.")+
+  row('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="5" rx="2.5" fill="var(--gx)"/><rect x="2" y="14" width="9" height="5" rx="2.5" fill="var(--ms)"/><rect x="13" y="14" width="9" height="5" rx="2.5" fill="var(--ms)"/></svg>',cur==="secret"?"Unter dem Raster sammeln sich die gefundenen Schiffe. Ein Schiff erscheint, sobald es komplett eingetragen ist.":cur==="colors"?"Unter dem Raster stehen beide Flotten. Ein Schiff bekommt seine Farbe, sobald es komplett eingetragen ist.":"Unter dem Raster steht die Flotte. Ein Schiff wird golden, sobald es komplett eingetragen ist.")+
   '<div class="hsec">Teile setzen</div><div class="hpcs">'+'<span><i class="wv">'+ic('#pal [data-t="1"]')+"</i>Wasser</span>"+pc("background:transparent;border:2px solid var(--pc);border-radius:6px;box-sizing:border-box","Schiff")+pc("border-radius:50%","1er")+pc("","Mitte")+pc("border-radius:50% 50% 0 0","Ende")+pc("border-radius:0 50% 50% 0","Ende")+pc("border-radius:0 0 50% 50%","Ende")+pc("border-radius:50% 0 0 50%","Ende")+"</div>"+
   row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.5-1.7L9 16"/></svg>',"Stück unten wählen, dann Feld antippen oder über mehrere Felder wischen. Nochmal tippen schaltet zum nächsten Stück.")+
   row('<i class="pc" style="border-radius:0 50% 50% 0;width:18px;height:18px"></i>',"Beim Ende zeigt die runde Seite nach außen, die gerade dorthin, wo das Schiff weitergeht.")+
@@ -1947,6 +2099,7 @@ const WN_PIC={
   ipad:wP('<div class="wdev ph"><span class="wex">'+exSVG("classic")+'</span></div><div class="wdev pad"><span class="wex">'+exSVG("classic")+"</span></div>"),
   duel3:wP(wX("duel3","l")),
   modes:wP(wX("hidden","s","Verdeckt")+wX("sonar","s","Sonar")+wX("ring","s","Ringwelt")),
+  modes3:wP(wX("flow","s","Strömung")+wX("colors","s","Farbflotten")+wX("secret","s","Unbekannt")),
   daily:wP(wX("daily")),duel:wP(wX("duel","l")),
   riff:wP(wX("riff","","Riffe")+wX("tetris","","Tetris")),
   fleet:wP('<div class="wbt" style="background:var(--tile);color:var(--tx);border:1px solid var(--line);display:flex;align-items:center;gap:10px;text-align:left"><span style="width:24px;color:var(--gold)">'+(($("flb")&&$("flb").querySelector(".fi"))?$("flb").querySelector(".fi").innerHTML.replace("<svg",'<svg fill="currentColor"'):"")+"</span><span>8 Schiffe · 21 Felder<small>Flotte und Feld · 8×8</small></span></div>"),
@@ -1966,6 +2119,9 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.2":[{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
+  "2026-12-23.1":[
+    {img:WN_PIC.modes3,h:"Drei neue Spielarten",t:"Strömung mit Pfeilen zum nächsten Schiff, Farbflotten mit zwei Flotten und Unbekannte Flotte mit geheimen Schiffen."}],
   "2026-12-22.7":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.6":[{h:"Mehr Zeit zum Freuen",t:"Nach dem Feuerwerk bleibt das fertige Spielfeld eine Sekunde länger zu sehen, bevor das Ergebnis kommt."}],
   "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
