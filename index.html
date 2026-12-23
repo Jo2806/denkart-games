@@ -134,6 +134,10 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 /* cover */
 .cov{gap:1em}.cov .logo{margin:0;font-size:3.7em;font-weight:700}.cov .cl{font-size:1.5em;line-height:1.22;font-weight:600;letter-spacing:-.02em;text-align:center}.cov .cl i{font-style:normal;color:var(--gold)}
 .abb{display:flex;gap:10px}.abb button{flex:1;font-size:1.05em;min-height:max(50px,3.1em);border-radius:14px;border:var(--bw) solid var(--ln2);background:var(--panel);font-weight:600}.abb .go{border-color:var(--main);background:var(--main);color:var(--mt)}.hc .abb .go{border-color:#000}
+/* the short film: loaded only after a tap */
+.abb{flex-wrap:wrap}.abb #vdb{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:.5em;border-color:var(--sel);background:var(--gd)}#vdb svg{width:1.4em;height:1.4em;color:var(--gold)}#vdb small{font-size:.9em;font-weight:400;color:var(--dim)}
+#vd{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 58px) 0 calc(env(safe-area-inset-bottom,0px) + 10px);background:#101011;color:#ece8df}#vd[hidden]{display:none}#vd video{width:100%;height:100%;object-fit:contain}
+#vdx{position:absolute;right:16px;top:calc(var(--st) + 4px);width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #c9b17a;background:#2f2a1c;color:#c9b17a}#vdx svg{width:22px;height:22px}#vde{position:absolute;left:24px;right:24px;top:45%;margin:0;padding:16px;border-radius:16px;background:#2d2e31;text-align:center;line-height:1.4}
 .abv{text-align:center;font-size:max(13px,.82em);color:var(--dim)}
 /* four games, variants */
 .q4{flex:1 1 0;min-height:24em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.9em}.q4>div{display:flex;flex-direction:column;gap:.35em;min-height:0}.q4 img{flex:1 1 0;min-height:0;width:100%;object-fit:cover;border-radius:1.1em;border:1px solid var(--ln2)}
@@ -204,13 +208,14 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 </div></div></div>
 <div id="ab" role="dialog" aria-modal="true" aria-labelledby="abt" hidden><div class="abh"><h2 id="abt" aria-label="Über Denkart">Über Denk<i>art</i></h2><div class="pg"><button id="abp" aria-label="Zurück blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button><b id="abc" aria-live="polite"></b><button id="abf" aria-label="Weiter blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button></div><button id="abx" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div id="abs" tabindex="-1"></div><nav id="abn" aria-label="Kapitel"></nav></div>
+<div id="vd" role="dialog" aria-modal="true" aria-label="Video über Denkart Games" hidden><button id="vdx" aria-label="Video schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><p id="vde" role="alert" hidden>Das Video lässt sich gerade nicht laden. Bitte prüfe deine Internetverbindung.</p></div>
 <button id="upd" aria-live="polite" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
 <div id="hz" role="dialog" aria-modal="true" aria-labelledby="hzh" hidden><div class="wbx"><div class="hd"><h2 id="hzh"></h2><button class="ib" id="hzx" aria-label="Schließen">✕</button></div><ol id="hzl"></ol><button id="hzok"></button></div></div>
 <div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnh" hidden><div class="wbx"><div class="hd"><h2 id="wnh">Was ist neu</h2><button class="ib" id="wnx" aria-label="Schließen">✕</button></div><p class="n" id="wnv"></p><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 </div>
 <script>
 {
-const APP_VER='2026-12-23.1';
+const APP_VER='2026-12-23.2';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -347,6 +352,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-23.2":[{h:"Video in „Über Denkart“",t:"Ein kurzer Film mit Ton zeigt alle vier Spiele in 22 Sekunden. Du findest ihn auf der ersten Karte."}],
   "2026-12-23.1":[{h:"Über Denkart",t:"Ein Rundgang zum Wischen: alle vier Spiele, ihre Spielarten und die Bedienung. Dort findest du auch die Versionsnummer und „Was ist neu“."}],
   "2026-12-22.22":[{h:"Einstellungen als Fenster",t:"Sie öffnen sich jetzt über der Startseite statt als eigene Seite."}],
   "2026-12-22.21":[{h:"Schneller im Spiel",t:"Ein Spiel öffnet sich jetzt sofort, wenn die Animation fertig ist."}],
@@ -420,7 +426,7 @@ const page=async p=>await inst(p)||await Promise.race([online(p,'default').then(
 const cardOf=async(p,since)=>{const t=p===HOME?'':await page(p);return card(p,p===HOME?APP_VER:verOf(t),p===HOME?mine():news(t),since)};
 function open(cards,sub,title,btn){$('wnok').textContent=btn;$('wnh').textContent=title;$('wnv').textContent=sub;$('wnb').replaceChildren(...cards);$('wn').hidden=false;$('wnb').scrollTop=0}
 $('wn').onclick=e=>{if(['wn','wnx','wnok'].includes(e.target.id))$('wn').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('wn').hidden)$('wn').hidden=true;else if(!$('prefs').hidden)$('prefs').querySelector('.back').click();else if(!$('ab').hidden)about(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('vd').hidden)film(false);else if(!$('wn').hidden)$('wn').hidden=true;else if(!$('prefs').hidden)$('prefs').querySelector('.back').click();else if(!$('ab').hidden)about(false)}});
 const mine=()=>Object.fromEntries(Object.entries(WHATS_NEW).map(([v,a])=>[v,a.map(e=>[e.h,e.t||''])]));
 // After an update: everything new since the last visit is marked and open, changed parts first. A game shown here does not show it again
 async function fresh(){
@@ -459,7 +465,7 @@ const cell=(x,y,f,e)=>'<rect x="'+x+'" y="'+y+'" width="26" height="26" fill="'+
 // Chapters with their cards: [class, content]
 const TOUR=()=>[
 ['Die App',[
-  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">Vier Spiele. 46 Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
+  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">Vier Spiele. 46 Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>22 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
   ['sp',hd('Das Ziel:','Rätsel, die Spaß machen')+wd([['Schön ruhig','Keine Werbung, kein Lärm. Nur das Rätsel.'],['Nie langweilig','Vertraute Regeln, immer neue Ideen.'],['Offen für mehr','Vier Spiele sind erst der Anfang.']])+imgs('im1','bruecken-schiffe')],
   ['',hd('Vier Spiele.','Eine App.')+'<div class="q4">'+[['Sudoku','sudoku',62],['Brücken','bruecken',56],['Wordle','wordle',12],['Schiffe','schiffe',14]].map(([n,k,y])=>'<div>'+im(k,y)+'<b>'+n+'</b></div>').join('')+'</div>'],
   ['',hd('46 Spielarten.','Langeweile hat keine Chance.')+'<div class="q4">'+[['Sudoku','sudoku',5],['Brücken','bruecken',15],['Wordle','wordle',14],['Schiffe','schiffe',12]].map(([n,k,z])=>'<div><b><i>'+z+'</i>'+n+'</b>'+im(k+'-arten',3)+'</div>').join('')+'</div>'],
@@ -505,12 +511,21 @@ function build(){
   eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)here([...$('abs').children].indexOf(e.target))}),{root:$('abs'),threshold:.6});
   [...$('abs').children].forEach(s=>eye.observe(s));
   $('abs').addEventListener('click',e=>{const b=e.target.closest('.vg button');if(!b)return;mark(b,b.parentNode.childNodes);const t=b.parentNode.nextSibling;t.firstChild.textContent=b.textContent;t.lastChild.textContent=b.dataset.t});
-  $('abg').onclick=()=>turn(1);
+  $('abg').onclick=()=>turn(1);$('vdb').onclick=()=>film(true);
   $('abs').querySelectorAll('.gs button').forEach(b=>b.onclick=()=>{about(false);pick(document.querySelector('.tile[data-g="'+b.dataset.g+'"]'))});
   $('ver').onclick=async()=>open((await Promise.all(PARTS.map(p=>cardOf(p,Infinity)))).filter(Boolean),'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Was ist neu','Schließen');
   // Load the remaining pictures in the background, so that swiping is smooth and the tour is complete offline
   setTimeout(()=>$('abs').querySelectorAll('img').forEach(m=>{m.loading='eager'}),1200);
 }
+// The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
+// After changing the file, raise VV.
+const VV=1;
+function film(on){
+  const d=$('vd');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
+  if(on){const v=document.createElement('video');v.controls=v.playsInline=true;v.poster='video/denkart-games.jpg?v='+VV;v.src='video/denkart-games.mp4?v='+VV;v.onerror=()=>{$('vde').hidden=false};d.prepend(v);v.play().catch(()=>{});$('vdx').focus({preventScroll:true})}
+  else{const v=d.querySelector('video');v.onerror=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true})}
+}
+$('vdx').onclick=()=>film(false);
 function about(on){
   if(on===!$('ab').hidden)return;$('ab').hidden=!on;$('home').inert=on;
   if(on){if(!eye)build();turn(0,true);here(0);$('abs').focus({preventScroll:true});if(AND)history.pushState({dlg:1},'')}
@@ -520,9 +535,9 @@ $('about').onclick=()=>about(true);$('abx').onclick=()=>about(false);
 $('abp').onclick=()=>turn(at-1);$('abf').onclick=()=>turn(at+1);
 // Turning the device changes the width of a card: stay on the same one
 addEventListener('resize',()=>{if(!$('ab').hidden)turn(at,true)});
-document.addEventListener('keydown',e=>{if(!$('ab').hidden&&$('wn').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();turn(at+(e.key==='ArrowRight'?1:-1))}});
-// Android back key: first "Was ist neu", then the tour
-addEventListener('popstate',()=>{if($('ab').hidden||(history.state&&history.state.dlg))return;if(!$('wn').hidden){$('wn').hidden=true;history.pushState({dlg:1},'')}else about(false)});
+document.addEventListener('keydown',e=>{if(!$('ab').hidden&&$('wn').hidden&&$('vd').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();turn(at+(e.key==='ArrowRight'?1:-1))}});
+// Android back key: first the film or "Was ist neu", then the tour
+addEventListener('popstate',()=>{if(!$('vd').hidden){film(false);history.pushState({dlg:1},'');return}if($('ab').hidden||(history.state&&history.state.dlg))return;if(!$('wn').hidden){$('wn').hidden=true;history.pushState({dlg:1},'')}else about(false)});
 
 if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('denkart-sw.js',{scope:'./'}).catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
