@@ -488,8 +488,9 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start{--lg:18px}#start:has(#ct[hidden]){--lg:32px}@media(max-height:720px){#start{--lg:13px}#start:has(#ct[hidden]){--lg:20px}}@media(max-height:600px){#start:has(#ct[hidden]){--lg:13px}}
 #start .dkl{margin-top:var(--lg)}#start .dkl+#dkh{margin-top:var(--lg)}
 #start #sft{justify-content:space-between}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}.cr em{font-style:normal;color:var(--gold)}html.hc .cr,html.hc .cr em{color:#000}
-/* Same frame as the other games: title on top, full width, labels on the left, controls at the bottom */
-#start{justify-content:flex-start;padding:0 20px 34px}#start h1{font-size:40px;letter-spacing:-.035em;margin:18px 0 0}@media(max-height:720px){#start h1{margin-top:6px}}#start h1,#start.f1 h1{margin-bottom:auto}#start #demo{margin:0 auto auto}#start .lbl{align-self:stretch;text-align:left}#start .lens,#start #md,#start .main{max-width:none}
+/* Same frame as the other games: title on top, full width, labels on the left, controls at the bottom.
+   Only in Wordle: options and its own buttons are narrower, halfway between 300px and the full width; the gold line and the way to the other games keep the full width */
+#start{justify-content:flex-start;padding:0 20px 34px}#start h1{font-size:40px;letter-spacing:-.035em;margin:18px 0 0}@media(max-height:720px){#start h1{margin-top:6px}}#start h1,#start.f1 h1{margin-bottom:auto}#start #demo{margin:0 auto auto}#start .lbl{width:100%;text-align:left}#start .lbl,#start .lens,#start #md,#start .main{max-width:calc(50% + 150px)}#start #dkh{max-width:none}@media(max-width:380px){#start #md{gap:4px}}
 #start .main{height:50px;font-size:16px}#start #dkh{height:58px;gap:11px;font-size:17.5px}#start.f2 .main,#start.f3 .main{height:46px}#start.f2 #dkh,#start.f3 #dkh{height:54px}@media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
 /* Copyright and version in one row at the end of the page, as in the other games */
 #start{padding-bottom:10px}#sft{display:flex;align-items:center;align-self:stretch;margin:calc(8px - var(--g)) -6px 0 1px}@media(max-height:720px){#sft{margin-top:-2px}}#start #ver{position:static;margin:0}
@@ -563,7 +564,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
-const APP_VER="2026-12-23.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -652,8 +653,8 @@ function showStart(){$("modal").hidden=true;$("game").hidden=true;$("start").hid
 function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"main ghost":"main";$("go").textContent="Neues Spiel";
   if(s)b.innerHTML="Spiel fortsetzen<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+s.N+" Buchstaben · "+(s.md==="zeit"?fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))+" übrig":(s.md&&s.md!=="classic"?"":"Versuch "+(s.rows.length+1)+"/"+s.MAX+" · ")+fmt(s.hb-s.t0))+"</small>"}
 function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
-// Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
+// Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel. Breite wie der unterste Knopf (volle Breite), nicht wie das schmalere Feld
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),q2=$("dkh").getBoundingClientRect(),r={left:q2.left/Z,top:q.top/Z,width:q2.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
@@ -1197,6 +1198,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.2":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind wieder etwas schmaler, ähnlich wie im ursprünglichen Spiel."}],
   "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.9":[{img:wP('<div class="wmenu"><div><b>Strenger Modus</b><small>Gefundene Hinweise müssen verwendet werden</small></div><div class="on"><b>Ultrastrenger Modus</b><small>Streng, und graue Buchstaben sind tabu</small></div></div>'),h:"Neue Spielart: Ultrastrenger Modus",t:"Wie der strenge Modus, zusätzlich darfst du graue Buchstaben nicht mehr verwenden."},{h:"Fehler behoben",t:"Das Beispiel zum strengen Modus auf dem Startbildschirm hält sich jetzt an die eigene Regel."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-22.8":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
