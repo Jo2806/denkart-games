@@ -497,6 +497,9 @@ html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
 html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
 .mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
 .mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
+/* The dialog has a fixed height (mdOpen): entries and previews grow into the free space, and the list scrolls when it is too long */
+.mdb{container-type:size}#mdu,.mdg,.mgc{display:flex;flex-direction:column}.mdg{flex:1 0 auto}.mgc,.mo{flex:1 0 auto}.mgh{flex:none}
+.mo svg{width:clamp(52px,11cqh,88px);height:clamp(52px,11cqh,88px)}
 </style>
 </head>
 <body>
@@ -865,12 +868,11 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 // Game type list: opens above the field (it sits low on the screen), a small preview board on the right of every type
 // Safe top line in px, measured from --st (for elements placed by script)
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+mbSvg(demoP(k),null,{small:1})+"</button>").join("")+"</div></div>").join("");
-  // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
-  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
-  b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
-  if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+mbSvg(demoP(k),null,{small:1})+"</button>").join("")+"</div></div>").join("");
+  // Same size as in Wordle: always from the safe top line down to the safe lower edge, over the title of the start screen
+  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0);
+  b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=top+"px";b.style.height=vh-top-bot+"px";l.hidden=false;
   f.classList.add("open");f.setAttribute("aria-expanded","true");
   // The chosen type is in view: in the middle of the list unless it is near one of the ends
   const on=u.querySelector(".mo.on");u.scrollTop=0;
