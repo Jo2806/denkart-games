@@ -231,6 +231,10 @@ html,body{overscroll-behavior:none}
 @keyframes mdu{from{opacity:0;transform:translateY(10px)}}
 /* Title bar stays, only the list below scrolls; while there is more below, the lower edge fades out with a small arrow */
 .mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}.mdh h2{margin:0;font-size:22px}
+/* The title bar is a shade of grey apart from the list, in every theme */
+.mdh{background:#34363a;border-bottom-color:#46484d}.mdh .hx{background:#44464b;border-color:#56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border-color:#000}
 #mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 8px 12px}
 .mdb{--mb:#232427}html.lt .mdb,html.hc .mdb{--mb:var(--panel)}
 .mdm{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--mb) 0%,transparent),var(--mb) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
