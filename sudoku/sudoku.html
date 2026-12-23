@@ -93,7 +93,6 @@ svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box
 .mo+.mo{margin-top:2px}
 .mo .t{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .mo svg{width:52px;height:52px;flex:none;display:block}
-@media (max-height:720px){.mo{min-height:58px;padding-block:5px}.mo svg{width:46px;height:46px}}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}#md .chv{transition:none}}
 .main{width:100%;height:50px;border-radius:14px;background:var(--go);color:var(--gt);font-weight:600;font-size:16px;margin-top:6px}
@@ -483,6 +482,21 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start #xs0{left:40px;top:24px}#start #hs0{right:40px;top:24px}#start #sft{margin-top:auto}
 #stop{position:absolute;left:40px;top:0;bottom:0;width:calc(50% - 68px);justify-content:center;gap:40px;padding:0}#start h1{font-size:64px;line-height:1.1}#sctl{margin-top:auto}
 }
+/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+.mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
+.mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border:2px solid #000}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px}
+.mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--dl) 0%,transparent),var(--dl) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgh:empty{padding:14px 0 0}
+.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
+html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
+.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
+.mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
 </style>
 </head>
 <body>
@@ -528,7 +542,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <div id="mo" hidden><div class="hbox" id="mb"></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <div id="sp" hidden><div class="spb" id="spb"></div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
 // SudokuCore: geometry, solution counter, human-style logic solver and puzzle generator.
 // Works for any box shape (6x6 with 2x3 boxes, 9x9, 12x12 with 3x4 boxes, 16x16).
@@ -775,7 +789,7 @@ if(typeof module!=="undefined")module.exports=SudokuCore;
 
 </script>
 <script>
-const APP_VER="2026-12-22.7";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 const LAND=()=>matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches;
@@ -818,7 +832,9 @@ setIcon();try{document.fonts&&document.fonts.ready.then(setIcon)}catch(e){}
 const SZ={klein:{n:"Klein",N:6,br:2,bc:3},mittel:{n:"Mittel",N:9,br:3,bc:3},gross:{n:"Groß",N:12,br:3,bc:4},mega:{n:"Mega",N:16,br:4,bc:4}},SZK=["klein","mittel","gross","mega"];
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
 // Game types with a short explanation for the start screen; sz lists the game sizes a type comes in (default: all)
-const MD={classic:{n:"Klassisch",d:"Zeile, Spalte und Box"},diag:{n:"Diagonal",d:"Auch beide Diagonalen ohne doppelte Ziffer"},windoku:{n:"Windoku",d:"Vier Zusatzblöcke ohne doppelte Ziffer",sz:["mittel"]},jigsaw:{n:"Jigsaw",d:"Unregelmäßige Bereiche statt Boxen",sz:["klein","mittel"]},killer:{n:"Killer",d:"Käfige mit Summen, kaum Vorgaben",sz:["klein","mittel"]}},MDK=Object.keys(MD);
+const MD={classic:{n:"Klassisch",d:"Zeile, Spalte und Box"},diag:{n:"Diagonal",d:"Auch beide Diagonalen ohne doppelte Ziffer"},windoku:{n:"Windoku",d:"Vier Zusatzblöcke ohne doppelte Ziffer",sz:["mittel"]},jigsaw:{n:"Jigsaw",d:"Unregelmäßige Bereiche statt Boxen",sz:["klein","mittel"]},killer:{n:"Killer",d:"Käfige mit Summen, kaum Vorgaben",sz:["klein","mittel"]}};
+// Order in the list, the high scores and the help: from classic to exotic. [heading, types]; up to five types share one card without a heading (gemeinsam/spielarten.md)
+const GRP=[["",["classic","diag","windoku","jigsaw","killer"]]],MDK=GRP.flatMap(g=>g[1]);
 const mdSz=m=>MD[m].sz||SZK,szOk=(m,z)=>mdSz(m).includes(z);
 // Storage key of highscores and statistics: the classic lists keep their old names
 const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
@@ -849,15 +865,20 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 // Game type list: opens above the field (it sits low on the screen), a small preview board on the right of every type
 // Safe top line in px, measured from --st (for elements placed by script)
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},VH=innerHeight/Z,l=$("mdl"),b=$("mdb");
-  b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+mbSvg(demoP(k),null,{small:1})+"</button>").join("");
-  // Opens above the field when it fits; otherwise centered between the safe top line and the bottom edge (never above the safe top line)
-  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
-  b.style.left=r.left+"px";b.style.width=r.width+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
-  const room=VH-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH-r.top+6+gb)+"px";else{b.style.top=(top+Math.max(0,(room-b.offsetHeight)/2))+"px";b.style.maxHeight=room+"px"}
-  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on)on.focus({preventScroll:true})}
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+mbSvg(demoP(k),null,{small:1})+"</button>").join("")+"</div></div>").join("");
+  // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
+  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
+  b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
+  if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
+  f.classList.add("open");f.setAttribute("aria-expanded","true");
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  const on=u.querySelector(".mo.on");u.scrollTop=0;
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
-$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;if(!szOk(cfg.md,cfg.sz))cfg.sz=szOk(cfg.md,"mittel")?"mittel":mdSz(cfg.md)[0];saveCfg();cfgUI();showDemo()}mdClose()};
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;if(!szOk(cfg.md,cfg.sz))cfg.sz=szOk(cfg.md,"mittel")?"mittel":mdSz(cfg.md)[0];saveCfg();cfgUI();showDemo()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
 function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitDemo()}
 
@@ -1314,6 +1335,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.1":[{h:"Spielart-Auswahl mit mehr Platz",t:"Die Einträge sind größer, von klassisch bis ganz anders sortiert, und die Überschrift bleibt beim Scrollen stehen."}],
   "2026-12-22.7":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.6":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.5":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
