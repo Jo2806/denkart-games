@@ -240,6 +240,7 @@ html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{ba
 .mdm{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--mb) 0%,transparent),var(--mb) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
 .mo{width:100%;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:13px;text-align:left;min-height:72px;background:transparent;border:1px solid transparent}
 .mo+.mo{margin-top:6px}
+.mgh{padding:2px 14px 6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.mdg+.mdg{margin-top:20px}
 .mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:16.5px}.mo small{display:block;font-size:13px;line-height:1.35;color:var(--dim);margin-top:3px}
 .mo svg{width:50px;height:50px;flex:none;display:block}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
@@ -597,7 +598,9 @@ const MD={
   rueck:{n:"Rückwärts",d:"Lösung bekannt, Wörter zum Muster finden",r:"Das Lösungswort steht oben. Jede Zeile gibt ein Farbmuster vor. Finde ein Substantiv, das mit diesem Lösungswort genau dieses Muster ergäbe. Die Anzahl der Versuche bestimmt die Anzahl der Zeilen. Der Hinweis füllt die aktuelle Zeile aus und kostet 1 Minute."},
   letzte:{n:"Letzte Chance",d:"Fünf Tipps stehen schon da, einer bleibt dir",r:"Fünf Tipps sind schon ausgefüllt, du hast nur noch einen. Kombiniere die Hinweise: Aus der eingebauten Wortliste passt nur ein einziges Wort. Findest du ein anderes Substantiv, das auch zu allen Hinweisen passt, kostet es dich den Versuch nicht. Der Hinweis setzt hier einen richtigen Buchstaben ein und kostet nur 1 Minute, nicht deinen Versuch."},
   zeit:{n:"Zeitrennen",d:"Drei Minuten, so viele Wörter wie möglich",r:"Die Uhr läuft von 3 Minuten rückwärts. Jedes gelöste Wort bringt 30 Sekunden zurück, danach kommt sofort das nächste. Bei verbrauchten Versuchen gibt es ein neues Wort ohne Bonus. Ein Hinweis kostet 30 Sekunden. Gezählt wird, wie viele Wörter du schaffst."}
-},MDK=Object.keys(MD);
+};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[["Original",["classic","tag"]],["Streng",["streng","ultra"]],["Mehr und schneller",["zwei","vier","zeit"]],["Andere Hinweise",["warm","nebel","zaehlen"]],["Mit Tricks",["flunker","hinter"]],["Ganz anders",["letzte","rueck"]]],MDK=GRP.flatMap(g=>g[1]);
 let N=+ls.get("wq-len")||4,cfgMd=MD[ls.get("wq-md")]?ls.get("wq-md"):"classic";MAX=+ls.get("wq-max")||8;
 let gMd="classic",secret="",secs=[],rows,cur,pos,over,t0,tEnd,pzAt=0,dead=new Set(),cands=null,tg=null,zs=null,xk=new Set(),hints=0,day="",lh=[];
 const K=()=>gMd==="zwei"?2:gMd==="vier"?4:1;
@@ -649,14 +652,14 @@ function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"m
 function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
-  u.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+"</div>"+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
   const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
   const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
   f.classList.add("open");f.setAttribute("aria-expanded","true");const on=u.querySelector(".mo.on");u.scrollTop=0;
   // The chosen type is in view: in the middle of the list unless it is near one of the ends
-  if(on){on.focus({preventScroll:true});u.scrollTop=on.offsetTop-u.offsetTop-(u.clientHeight-on.offsetHeight)/2}mdMore()}
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/Z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
 function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
 $("mdu").addEventListener("scroll",mdMore,{passive:true});
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
@@ -1192,7 +1195,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl zum Scrollen",t:"Die Liste der Spielarten hat jetzt mehr Luft und eine feste Überschrift."}],
+  "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.9":[{img:wP('<div class="wmenu"><div><b>Strenger Modus</b><small>Gefundene Hinweise müssen verwendet werden</small></div><div class="on"><b>Ultrastrenger Modus</b><small>Streng, und graue Buchstaben sind tabu</small></div></div>'),h:"Neue Spielart: Ultrastrenger Modus",t:"Wie der strenge Modus, zusätzlich darfst du graue Buchstaben nicht mehr verwenden."},{h:"Fehler behoben",t:"Das Beispiel zum strengen Modus auf dem Startbildschirm hält sich jetzt an die eigene Regel."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-22.8":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.7":[{img:wP('<div class="wcol">'+wT("HAUS")+wT("HAEUSER")+'</div>'),h:"Plural-Wörter",t:"Das Spiel erkennt jetzt Plural-Wörter, über das Zahnrad kannst du sie als Tipp erlauben."}],
