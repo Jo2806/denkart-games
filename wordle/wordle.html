@@ -268,13 +268,12 @@ header .ttl{flex:1;min-width:0;white-space:nowrap}
 #start.f3 h1{font-size:36px}#start.f3 .lens .len{height:40px;font-size:19px}#start.f3 .lens.tr .len{height:34px;font-size:16px}#start.f3 .main{height:42px}
 /* Wärmer/Kälter: arrow at the left edge = the right letter comes earlier in the alphabet, at the right edge = later */
 .t,.dt,.wtr i{position:relative}
-.azl::before,.azr::before{content:"";position:absolute;top:50%;width:.26em;height:.46em;transform:translateY(-50%);background:currentColor}
-.azl::before{left:.1em;clip-path:polygon(100% 0,100% 100%,0 50%)}.azr::before{right:.1em;clip-path:polygon(0 0,0 100%,100% 50%)}
-.m-a.azl::before,.m-a.azr::before,.dt.a.azl::before,.dt.a.azr::before,.wtr i.a.azl::before,.wtr i.a.azr::before{background:#d8d4cb}
-html.lt .m-a.azl::before,html.lt .m-a.azr::before,html.lt .dt.a.azl::before,html.lt .dt.a.azr::before,html.lt .wtr i.a.azl::before,html.lt .wtr i.a.azr::before{background:#1d1e22}
-html.hc .m-a.azl::before,html.hc .m-a.azr::before,html.hc .dt.a.azl::before,html.hc .dt.a.azr::before,html.hc .wtr i.a.azl::before,html.hc .wtr i.a.azr::before{background:#000}
+.azl::before,.azr::before{content:"";position:absolute;top:50%;width:.27em;height:.45em;transform:translateY(-50%);background:var(--az)}
+.azl::before{left:.09em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat}.azr::before{right:.09em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Soft, rounded and quieter than the letter; only Kontrast keeps them black */
+:root{--az:rgba(255,255,255,.72)}.a,.m-a{--az:#96938c}html.lt .a,html.lt .m-a{--az:#6f727b}html.hc .azl,html.hc .azr{--az:#000}
 /* Small tiles (long words, many tries): the letter makes room for the arrow */
-#board.sm .azl{padding-left:.36em}#board.sm .azr{padding-right:.36em}
+#board.sm .azl::before,#board.sm .azr::before{transform:translateY(-50%) scale(1.3)}#board.sm .azl{padding-left:.36em}#board.sm .azr{padding-right:.36em}
 /* Nebel: the colours fade out (animation set by render(), its delay counts from the guess) and stay away */
 @keyframes fog{to{background-color:var(--tile);border-color:var(--fl);color:var(--tx)}}
 #board{--fl:var(--line)}html.lt #board{--fl:#9a9da6}
@@ -1118,7 +1117,7 @@ function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement
       else if(D.k==="fog"&&r<rs.length-1)s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'" fill-opacity="'+(r?.4:.12)+'" stroke="'+A+'" stroke-width=".8"/>';
       else if(D.k==="cnt")s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+A+'"/>';
       else s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'"'+(l===i?' stroke="#e8a283" stroke-width="1.2" stroke-dasharray="1.6 1.2"':"")+"/>";
-      if(D.k==="dir"&&v!=="c"){const a=D.b[0][i]<g[i]?-1:1,cx=+x+cs/2,cy=+y+cs/2,d=cs*.24;s+='<path d="M'+(cx-a*d).toFixed(1)+" "+(cy-d*1.3).toFixed(1)+"V"+(cy+d*1.3).toFixed(1)+"L"+(cx+a*d*1.1).toFixed(1)+" "+cy.toFixed(1)+'z" fill="'+(lt?(v==="a"?"#1d1e22":"#fff"):"#ece8df")+'"/>'}}))};
+      if(D.k==="dir"&&v!=="c"){const a=D.b[0][i]<g[i]?-1:1,cx=+x+cs/2,cy=+y+cs/2,d=cs*.24;s+='<path d="M'+(cx-a*d*.6).toFixed(1)+" "+(cy-d).toFixed(1)+"L"+(cx+a*d*.6).toFixed(1)+" "+cy.toFixed(1)+"L"+(cx-a*d*.6).toFixed(1)+" "+(cy+d).toFixed(1)+'" fill="none" stroke="'+(v==="p"?"#fff":lt?"#6f727b":"#96938c")+'" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'}}))};
   if(B.length===1){if(D.k==="cnt"){draw(B[0],5,6,32,38);B[0].forEach(([g,m],r)=>{const y=6+(38-(B[0].length*5.2))/2+r*7.6+2.6;s+='<circle cx="41" cy="'+(y).toFixed(1)+'" r="2" fill="#4f7a5a"/><circle cx="46" cy="'+(y).toFixed(1)+'" r="2" fill="#a98a3f"/>'})}else draw(B[0],6,6,38,38)}
   else if(B.length===2){draw(B[0],4,6,20,38);draw(B[1],26,6,20,38)}
   else B.forEach((rs,q)=>draw(rs,4+(q%2)*22,4+Math.floor(q/2)*22,20,20));
