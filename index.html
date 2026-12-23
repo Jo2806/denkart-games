@@ -136,11 +136,11 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .abb{display:flex;gap:10px}#ver.fresh::after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.5em;border-radius:50%;background:var(--gold)}.abb button{flex:1;font-size:1.05em;min-height:max(50px,3.1em);border-radius:14px;border:var(--bw) solid var(--ln2);background:var(--panel);font-weight:600}.abb .go{border-color:var(--main);background:var(--main);color:var(--mt)}.hc .abb .go{border-color:#000}
 /* the short film: loaded only after a tap */
 .abb{flex-wrap:wrap}.abb #vdb{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:.5em;border-color:var(--sel);background:var(--gd)}#vdb svg{width:1.4em;height:1.4em;color:var(--gold)}#vdb small{font-size:.9em;font-weight:400;color:var(--dim)}
-#vd{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 58px) 0 calc(env(safe-area-inset-bottom,0px) + 28px);background:#101011;color:#ece8df}#vd[hidden]{display:none}#vd video{width:100%;height:100%;object-fit:contain}
+#vd{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:#1b1c1e;color:#ece8df}#vd[hidden]{display:none}#vd::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}#vd video{width:100%;height:100%;object-fit:contain}@media (max-aspect-ratio:1080/2192){#vd video{object-fit:cover}}
 /* no native controls: a tap pauses and goes on, the gold line shows the progress */
 #vdt{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;color:#c9b17a;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}#vdt span{display:flex;align-items:center;gap:12px;min-height:76px;min-width:76px;justify-content:center;border-radius:38px;border:1px solid #c9b17a;background:rgba(27,28,30,.88);opacity:0;transform:scale(.9);transition:opacity .15s,transform .15s}#vdt.vwait span{opacity:1;transform:none}#vdt svg{width:32px;height:32px}#vdt b{display:none;font-size:18px;color:#ece8df}#vdt.vdone span{padding:0 28px 0 22px}#vdt.vdone{place-items:end center;padding-bottom:20vh}#vdt.vdone b{display:inline}
-#vdl{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:4px;border-radius:2px;background:#3b3c40;overflow:hidden;pointer-events:none}#vdl i{display:block;height:100%;background:#c9b17a;transform-origin:0 50%;transform:scaleX(0)}
-#vdx{position:absolute;right:16px;top:calc(var(--st) + 4px);width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #c9b17a;background:#2f2a1c;color:#c9b17a}#vdx svg{width:22px;height:22px}#vde{position:absolute;left:24px;right:24px;top:45%;margin:0;padding:16px;border-radius:16px;background:#2d2e31;text-align:center;line-height:1.4}
+#vdl{position:absolute;left:16px;right:16px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 8px));height:4px;border-radius:2px;background:#3b3c40;overflow:hidden;pointer-events:none}#vdl i{display:block;height:100%;background:#c9b17a;transform-origin:0 50%;transform:scaleX(0)}
+#vdx{position:absolute;right:16px;top:calc(var(--st) + 4px);width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(201,177,122,.55);background:rgba(27,28,30,.6);color:#c9b17a}#vdx svg{width:22px;height:22px}#vde{position:absolute;left:24px;right:24px;top:45%;margin:0;padding:16px;border-radius:16px;background:#2d2e31;text-align:center;line-height:1.4}
 .abv{text-align:center;font-size:max(13px,.82em);color:var(--dim)}
 /* four games, variants */
 .q4{flex:1 1 0;min-height:24em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.9em}.q4>div{display:flex;flex-direction:column;gap:.35em;min-height:0}.q4 img{flex:1 1 0;min-height:0;width:100%;object-fit:cover;border-radius:1.1em;border:1px solid var(--ln2)}
@@ -262,7 +262,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-23.9';
+const APP_VER='2026-12-23.10';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -399,6 +399,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-23.10":[{h:"Video füllt den ganzen Bildschirm",t:"Der schwarze Balken oben ist weg, der Knopf zum Schließen liegt im Bild. Dazu gibt es einen neuen Satz zu Schiffe und die aktuelle Auswahl der Spielarten."}],
   "2026-12-23.9":[{h:"Schönere Bilder im Rundgang",t:"Sudoku und Brücken sind in „Über Denkart“ wieder ganz zu sehen, die Spielarten besser zu erkennen."}],
   "2026-12-23.8":[{h:"Neues Video in „Über Denkart“",t:"Es zeigt die neuen Spielfelder und Icons."}],
   "2026-12-23.7":[{h:"Neuer Look für alle Spiele",t:"Spielfelder und Icons passen jetzt zu den Startbildschirmen. Der Rundgang in „Über Denkart“ zeigt neue Bilder."},{h:"Neues App-Symbol",t:"Die vier Kacheln sind kleiner. Ein schon installiertes Symbol bleibt auf dem iPhone, wie es ist."}],
@@ -508,7 +509,7 @@ async function whatsNew(){
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.
 // When a picture changes, raise PV, otherwise installed apps keep the old one.
-const PV=6,PIC={start:'Startseite mit vier Spielen','start-kacheln':'Die vier Spielkacheln der Startseite','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-kurz':'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-kurz':'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
+const PV=7,PIC={start:'Startseite mit vier Spielen','start-kacheln':'Die vier Spielkacheln der Startseite','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-kurz':'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-kurz':'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
 // -kurz: taken on a lower screen, so head and whole board fit into a cropped picture; start-kacheln: the start page cut below the wordmark
 // y: which part of a cropped picture shows (0 = top, 100 = bottom)
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
@@ -581,8 +582,9 @@ function build(){
   setTimeout(()=>$('abs').querySelectorAll('img').forEach(m=>{m.loading='eager'}),1200);
 }
 // The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
+// It fills the whole screen (Jo, 2026-12-23): 1080x2192 like an iPhone below the status bar, plain #1b1c1e at its edges so that no bars show elsewhere.
 // After changing the file, raise VV.
-const VV=3;
+const VV=4;
 function film(on){
   const d=$('vd'),t=$('vdt');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
   if(!on){const v=d.querySelector('video');v.onerror=v.onpause=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true});return}
