@@ -6,8 +6,9 @@
 <meta name="claude:search" content="Battleship Solitaire for iPhone: configure fleet and field size, then find all ships from the row and column counts. Place water, single ships, middle and end pieces. Game types: classic, reefs (rock cells), Tetris ships (bent polyomino ships), hidden counts, sonar numbers, a wrap-around ring world, arrows that point to the nearest ship, two fleets in two colours, a secret fleet, a daily puzzle with streak, and a duel against the computer. Dark anthracite design with champagne gold, plus a light and a high contrast mode, three difficulty levels, installable as a home screen web app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <script>
-// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab)
-(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab).
+// Not when another app or page shows the game below its own header (frame, or a web view without "Safari" in its name)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone&&window.top===window.self&&/Safari\//.test(n.userAgent))document.documentElement.classList.add("iostab")}catch(e){}})();
 // iPad portrait: lay the app out as on a large phone (about 820 px tall) and let the browser scale it up, so everything grows evenly
 (function(){var m=document.querySelector('meta[name="viewport"]'),cur="";window.UIK=1;
 function vp(){try{var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),port=matchMedia("(orientation: portrait)").matches,W=port?a:b,H=port?b:a,k=1,
@@ -672,7 +673,7 @@ html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{ba
 .mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
 html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
 html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
-.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
+.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo svg{width:50px;height:50px}.mo+.mo{margin-top:2px}
 .mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
 </style>
 </head>
@@ -1264,7 +1265,7 @@ function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offset
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+exSVG(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
-  b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
+  {const fl=q.left/z,fw=q.width/z,w=Math.min(innerWidth/z-16,Math.max(fw,330));b.style.left=Math.max(8,fl+fw/2-w/2)+"px";b.style.width=w+"px"}b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
   if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
   f.classList.add("open");f.setAttribute("aria-expanded","true");
   // The chosen type is in view: in the middle of the list unless it is near one of the ends
