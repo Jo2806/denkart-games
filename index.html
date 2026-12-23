@@ -218,7 +218,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-23.3';
+const APP_VER='2026-12-23.4';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -355,6 +355,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-23.4":[{h:"Neue Bilder in „Über Denkart“",t:"Der Rundgang zeigt den neuen Startbildschirm der Spiele."}],
   "2026-12-23.3":[{h:"Video ohne eingeblendete Tasten",t:"Das Bild bleibt frei. Tippe auf das Video, um es anzuhalten und wieder zu starten."}],
   "2026-12-23.2":[{h:"Video in „Über Denkart“",t:"Ein kurzer Film mit Ton zeigt alle vier Spiele in 22 Sekunden. Du findest ihn auf der ersten Karte."}],
   "2026-12-23.1":[{h:"Über Denkart",t:"Ein Rundgang zum Wischen: alle vier Spiele, ihre Spielarten und die Bedienung. Dort findest du auch die Versionsnummer und „Was ist neu“."}],
@@ -450,7 +451,7 @@ async function fresh(){
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.
 // When a picture changes, raise PV, otherwise installed apps keep the old one.
-const PV=1,PIC={start:'Startseite mit vier Spielen','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
+const PV=2,PIC={start:'Startseite mit vier Spielen','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
 // y: which part of a cropped picture shows (0 = top, 100 = bottom)
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
 const hd=(a,b)=>'<h3><i>'+a+'</i>'+b+'</h3>',wd=l=>'<div class="wd">'+l.map(([a,b])=>'<div><b>'+a+'</b>'+(b?'<span>'+b+'</span>':'')+'</div>').join('')+'</div>',imgs=(c,...k)=>'<div class="im '+c+'">'+k.map(x=>im(x)).join('')+'</div>';
@@ -475,7 +476,7 @@ const TOUR=()=>[
   ['',hd('46 Spielarten.','Langeweile hat keine Chance.')+'<div class="q4">'+[['Sudoku','sudoku',5],['Brücken','bruecken',15],['Wordle','wordle',14],['Schiffe','schiffe',12]].map(([n,k,z])=>'<div><b><i>'+z+'</i>'+n+'</b>'+im(k+'-arten',3)+'</div>').join('')+'</div>'],
   ['sp',hd('Dunkel, hell','oder Kontrast')+wd([['Dein Look','Einmal gewählt, überall schön.'],['Gut lesbar','Schwarz auf Weiß, mit kräftigen Linien.']])+imgs('imf','start-hell','start-kontrast','start')],
   ['sp',hd('Zu Hause auf','jedem Gerät')+wd([['Ohne Werbung'],['Ohne Konto'],['Auch ohne Netz'],['','iPhone, iPad, Android und Browser']])+imgs('dev','ipad','bruecken')],
-  ['',hd('In drei Tipps','mitten im Spiel')+steps([['Spiel wählen','Vier Kacheln, ein Tipp','start',45],['Rätsel einstellen','Spielart, Größe, Stufe','sudoku-wahl',72],['Losspielen','Jeder Stand bleibt gespeichert','sudoku',62]])],
+  ['',hd('In drei Tipps','mitten im Spiel')+steps([['Spiel wählen','Vier Kacheln, ein Tipp','start',45],['Rätsel einstellen','Spielart, Größe, Stufe','sudoku-wahl',54],['Losspielen','Jeder Stand bleibt gespeichert','sudoku',62]])],
   ['',hd('Geschafft?','Gleich weiter!')+steps([['Rekord knacken','Eigene Bestenliste je Spielart','sudoku-geschafft',48],['Alles passend','Einstellungen für alle Spiele','einstellungen',38],['Immer frisch','Ein Update für alles','neu',30]])]]],
 ['Sudoku',[opener('Sudoku','Der Klassiker mit Dreh','sudoku-killer','sudoku'),
   kinds('sudoku','Fünf Spielarten','Von 6×6 bis 16×16',[['Klassisch','Zeile, Spalte und Box'],['Diagonal','Auch beide Diagonalen ohne doppelte Ziffer'],['Windoku','Vier Zusatzblöcke ohne doppelte Ziffer'],['Jigsaw','Unregelmäßige Bereiche statt Boxen'],['Killer','Käfige mit Summen, kaum Vorgaben']]),
