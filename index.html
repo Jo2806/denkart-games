@@ -21,8 +21,8 @@ var DK={move:location.hash==="#hinzu",old:false};
   DK.old=navigator.standalone===true&&(DK.move||k==="1"||!!x);
 })();
 </script>
-<link rel="apple-touch-icon" sizes="180x180" href="denkart-icon-180.png?v=2">
-<link rel="icon" type="image/png" sizes="180x180" href="denkart-icon-180.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="denkart-icon-180.png?v=3">
+<link rel="icon" type="image/png" sizes="180x180" href="denkart-icon-180.png?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap">
 <script>
 // Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the upper edge gets a minimum (html.iostab)
@@ -177,6 +177,8 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .vg{grid-template-columns:repeat(5,1fr)}.vg .vi,.vg.few .vi{width:5em;height:5em}.vg.few{grid-template-columns:repeat(5,1fr)}.vg.few .vi{width:9em;height:9em}.vg.few button:last-child:nth-child(odd){grid-column:auto}
 .fin{justify-content:center}.fin h3{font-size:7em}.fin .wi{font-size:2.2em;max-width:22em}.fin .wo2{margin-top:1.5em;font-size:1.3em}.gs{grid-template-columns:repeat(4,1fr);margin-bottom:0;gap:1.4em}.gs button{font-size:1.2em}
 }
+/* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
+.ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
 </style>
 </head>
 <body>
@@ -190,8 +192,8 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 <div class="tile" data-g="schiffe"><span class="pic"><svg viewBox="0 0 160 120" width="100%" aria-hidden="true" style="display:block"><rect x="26" y="24" width="126" height="90" rx="3" fill="var(--cell)" ></rect><line x1="26" y1="24" x2="26" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="44" y1="24" x2="44" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="62" y1="24" x2="62" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="80" y1="24" x2="80" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="98" y1="24" x2="98" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="116" y1="24" x2="116" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="134" y1="24" x2="134" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="152" y1="24" x2="152" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="24" x2="152" y2="24" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="42" x2="152" y2="42" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="60" x2="152" y2="60" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="78" x2="152" y2="78" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="96" x2="152" y2="96" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><line x1="26" y1="114" x2="152" y2="114" stroke="var(--ln)" stroke-width="0.8" stroke-linecap="round"></line><text x="35" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="53" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">3</text><text x="71" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="89" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="107" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">2</text><text x="125" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">0</text><text x="143" y="18" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">3</text><text x="16" y="36.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><text x="16" y="54.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">1</text><text x="16" y="72.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><text x="16" y="90.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">1</text><text x="16" y="108.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--dim)">4</text><g class="ship" style="--i:0"><rect x="28.5" y="26.5" width="49" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship v" style="--i:1"><rect x="136.5" y="26.5" width="13" height="31" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:2"><rect x="46.5" y="62.5" width="67" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:3"><rect x="136.5" y="80.5" width="13" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:4"><rect x="28.5" y="98.5" width="31" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="ship" style="--i:5"><rect x="82.5" y="98.5" width="31" height="13" rx="6.5" fill="var(--br)" ></rect></g><g class="pop" style="--i:4"><circle cx="107" cy="33" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:5"><circle cx="35" cy="51" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:6"><circle cx="89" cy="51" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:7"><circle cx="125" cy="69" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:8"><circle cx="71" cy="87" r="2" fill="var(--wa)"></circle></g><g class="pop" style="--i:9"><circle cx="143" cy="105" r="2" fill="var(--wa)"></circle></g></svg></span><b>Schiffe</b><button aria-label="Schiffe auswählen"></button><input type="checkbox" switch id="h-schiffe" tabindex="-1" aria-hidden="true"><label for="h-schiffe" aria-hidden="true"></label></div>
 </div>
 
-<button id="inst" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg><span id="instt">App installieren</span></button>
-<div class="ft"><button class="gear" id="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Einstellungen</button><button class="gear" id="about"><span class="d4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ud">Über Denk<i>art</i></span></button></div>
+<button id="inst" hidden><span data-ic="load" data-w="20"></span><span id="instt">App installieren</span></button>
+<div class="ft"><button class="gear" id="gear"><span data-ic="gear" data-w="22"></span>Einstellungen</button><button class="gear" id="about"><span class="d4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ud">Über Denk<i>art</i></span></button></div>
 </main>
 <div id="prefs" role="dialog" aria-modal="true" aria-labelledby="prh" hidden><div class="wbx"><div class="hd"><h2 id="prh">Einstellungen</h2><button class="ib back" aria-label="Schließen">✕</button></div><div id="prb">
 <h3>Darstellung</h3>
@@ -212,10 +214,52 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div></div></div>
 <div id="ab" role="dialog" aria-modal="true" aria-labelledby="abt" hidden><div class="abh"><h2 id="abt" aria-label="Über Denkart">Über Denk<i>art</i></h2><div class="pg"><button id="abp" aria-label="Zurück blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button><b id="abc" aria-live="polite"></b><button id="abf" aria-label="Weiter blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button></div><button id="abx" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div id="abs" tabindex="-1"></div><nav id="abn" aria-label="Kapitel"></nav></div>
 <div id="vd" role="dialog" aria-modal="true" aria-label="Video über Denkart Games" hidden><button id="vdt" aria-label="Video anhalten"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><b>Nochmal ansehen</b></span></button><div id="vdl" aria-hidden="true"><i></i></div><button id="vdx" aria-label="Video schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><p id="vde" role="alert" hidden>Das Video lässt sich gerade nicht laden. Bitte prüfe deine Internetverbindung.</p></div>
-<button id="upd" aria-live="polite" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
+<button id="upd" aria-live="polite" tabindex="-1"><span data-ic="load" data-w="22"></span><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
 <div id="hz" role="dialog" aria-modal="true" aria-labelledby="hzh" hidden><div class="wbx"><div class="hd"><h2 id="hzh"></h2><button class="ib" id="hzx" aria-label="Schließen">✕</button></div><ol id="hzl"></ol><button id="hzok"></button></div></div>
 <div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnh" hidden><div class="wbx"><div class="hd"><h2 id="wnh">Was ist neu</h2><button class="ib" id="wnx" aria-label="Schließen">✕</button></div><p class="n" id="wnv"></p><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 </div>
+<script>
+// ---- Icons (the same block in every game and on the start page) ----
+// IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
+// <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
+const IC=(()=>{let id=0;
+  const P=(d,x)=>'<path d="'+d+'"'+(x?" "+x:"")+"/>",F='fill="currentColor"',N='stroke="none"',
+    svg=(c,w,sw,b)=>'<svg class="'+c+'" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+"</svg>",
+    dots=(r,x)=>[[6.3,5.3],[6.3,18.7],[17.7,8]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" '+x+"/>").join(""),
+    // cut: lines that are left out of a filled shape
+    cut=(d,c)=>{const n="icm"+(++id);return'<mask id="'+n+'"><rect width="24" height="24" fill="#fff" stroke="none"/>'+c+'</mask><g mask="url(#'+n+')">'+P(d,F+' stroke-width="1"')+"</g>"};
+  const home="M4 10.7 10.9 4.6a1.7 1.7 0 0 1 2.2 0L20 10.7V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18z",door="M9.7 20.3v-3.8a2.3 2.3 0 0 1 4.6 0v3.8",
+    cup="M7.5 3.8h9v5.7a4.5 4.5 0 0 1-9 0z",ears="M7.3 5.8H4.6v1.3a3.3 3.3 0 0 0 3.2 3.3M16.7 5.8h2.7v1.3a3.3 3.3 0 0 1-3.2 3.3M12 14.2v3",foot="M8.3 20.2h7.4",
+    key="M9 5.5h9.5A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5H9a2.5 2.5 0 0 1-1.9-.9L3.3 13a1.6 1.6 0 0 1 0-2l3.8-4.6A2.5 2.5 0 0 1 9 5.5z",x="M11.4 9.6l4.8 4.8M16.2 9.6l-4.8 4.8",
+    pen="M4.5 19.5l.9-4L15.9 5a2.1 2.1 0 0 1 3 0l.1.1a2.1 2.1 0 0 1 0 3L8.5 18.6z",line="M14 19.7h5.8",
+    aut="M3.2 20.8l.8-3.7 8.7-8.7a1.9 1.9 0 0 1 2.7 0l.2.2a1.9 1.9 0 0 1 0 2.7L6.9 20z",star="M18.6 2c.4 2.3 1.1 3 3.4 3.4-2.3.4-3 1.1-3.4 3.4-.4-2.3-1.1-3-3.4-3.4 2.3-.4 3-1.1 3.4-3.4z",
+    bulb="M12 2.8a6.2 6.2 0 0 0-3.8 11.1c.7.6 1.1 1.2 1.1 2.1v.4h5.4V16c0-.9.4-1.5 1.1-2.1A6.2 6.2 0 0 0 12 2.8z",base="M9.9 19.1h4.2M11 21.5h2",
+    br="M6.3 7.7v8.6M17.7 10.4c0 3.7-5.6 3.3-9.4 6.7",wave="M3 9q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 15.5q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0",
+    gear="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z",
+    help=P("M8.2 8.8a3.8 3.8 0 1 1 5.8 3.2c-1.4.9-2 1.6-2 3")+P("M12 19.2v.01",'stroke-width="3.2"'),
+    bars='<rect x="6.2" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+'/><rect x="13.6" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+"/>",
+    play=P("M8.2 6v12a.9.9 0 0 0 1.4.8l9-6a.9.9 0 0 0 0-1.5l-9-6A.9.9 0 0 0 8.2 6z",F+' stroke-width="1"');
+  // One entry: the same drawing in both styles. Two entries: [filled, outline], each [stroke width, content]
+  const D={
+    home:()=>[[1.9,cut(home,P(door,'fill="#000" '+N))],[2.5,P(home)+P(door)]],
+    help:()=>[[2.5,help]],
+    cup:()=>[[1.9,P(cup,F+' stroke-width="1"')+P(ears)+P(foot,'stroke-width="2.2"')],[2.5,P(cup)+P(ears)+P(foot)]],
+    undo:()=>[[2.7,P("M8 9h6a5.2 5.2 0 0 1 0 10.4h-3.4")+P("M9.8 3.9v10.2a.7.7 0 0 1-1.1.5L3 9.6a.8.8 0 0 1 0-1.2l5.7-5a.7.7 0 0 1 1.1.5z",F+" "+N)],[2.5,P("M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5")+P("M8.6 4.9 4.5 9l4.1 4.1")]],
+    erase:()=>[[1.9,cut(key,P(x,'stroke="#000" stroke-width="2"'))],[2.5,P(key)+P(x)]],
+    pen:()=>[[1.9,cut(pen,P("M13.6 7.3l3.1 3.1",'stroke="#000" stroke-width="1.5"'))+P(line,'stroke-width="2.2"')],[2.5,P(pen)+P(line)]],
+    auto:()=>[[1.9,cut(aut,P("M10.8 10.3l2.9 2.9",'stroke="#000" stroke-width="1.5"'))+P(star,F+" "+N)],[2.5,P(aut)+P(star,F+' stroke-width=".8"')]],
+    tip:()=>[[1.9,P(bulb,F+' stroke-width="1"')+P(base,'stroke-width="2.2"')],[2.5,P(bulb)+P(base)]],
+    branch:()=>[[2.2,P(br)+dots(3.1,F+" "+N)],[2.5,P(br)+dots(2,"")]],
+    check:()=>[[2,cut("M12 2.7a9.3 9.3 0 1 1 0 18.6a9.3 9.3 0 0 1 0-18.6z",P("M7.6 12.4l3.1 3.1 5.8-6.4",'stroke="#000" stroke-width="2.4"'))],[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    tick:()=>[[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    water:()=>[[2.7,P(wave)]],
+    gear:()=>[[1.6,cut(gear,'<circle cx="12" cy="12" r="3.1" fill="#000" stroke="none"/>')],[2.2,P(gear)+'<circle cx="12" cy="12" r="2.7"/>']],
+    load:()=>[[2.6,P("M12 4v10.5M7 10l5 5 5-5M5 20h14")]],
+    pause:()=>[[2,bars]],
+    play:()=>[[2,play]]};
+  return(k,w)=>{const d=D[k]();return'<x-ic class="ic">'+(d.length>1?svg("ic2",w||24,d[0][0],d[0][1])+svg("ic4",w||24,d[1][0],d[1][1]):svg("",w||24,d[0][0],d[0][1]))+"</x-ic>"}})();
+document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e.dataset.w));
+</script>
 <script>
 {
 const APP_VER='2026-12-23.6';
