@@ -7,6 +7,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | Path | Content |
 |---|---|
 | `index.html` | Start page: tiles for the games and the two shared settings |
+| `ueber/` | Pictures for the tour "Über Denkart" on the start page |
 | `sudoku/` | Sudoku, a self-contained game with its own version, icons and Service Worker |
 | `bruecken/` | Brücken (Hashi). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
 | `wordle/` | Wordle |
@@ -34,13 +35,16 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens. The game opens the moment these animations end. `dk-tap` in `sessionStorage` tells the game when the tile was tapped, so it ignores a late second tap (script in the head of every game).
 - **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
+- **"Über Denkart"** (`#ab`, button at the bottom right): a tour of cards that are swiped sideways, one per screen. The first card holds the version and "Was ist neu". `TOUR` in the script lists the chapters and cards; every size is in `em`, so one font size scales a card to the screen. No development times or milestones here (Jo, 2026-12-23): it presents the games, their variants and how to play them.
+  - The variants (`kinds()`) repeat names and rules from the list in each game, and `ueber/arten-<game>.webp` holds their icons in the same order. When a game gets a new variant, update both and the numbers on the cards.
+  - The Service Worker keeps the pictures. After changing one, raise `PV` in the script.
 - **App icon:** `denkart-icon.svg` is the source (four tiles, one gold); the PNG files in 180, 192 and 512 px are rendered from it.
 - **Old scores** (`imp()`): the old games in Jo2806/Games copy their scores as text (`DENKART1{...}`), the settings of the start page take it in. Lists are merged as in `hsAdd()` of each game (top 20, no duplicates); `dk-imp` remembers which counters are already included. If a game changes the format of its scores, change `imp()` too.
 - The start page and the games start offline after the first visit.
 
 ## Versions and updates
 
-- Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right, and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
+- Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right (start page: on the first card of "Über Denkart"), and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
 - **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
 - **Tablet in landscape:** `(orientation:landscape) and (min-width:900px) and (min-height:600px)` puts title and example on the left and the options on the right (start page: four tiles in one row). iPadOS ignores the manifest's portrait lock, so check both orientations.
 - **Android:** the start page shows "App installieren" when Chrome sends `beforeinstallprompt`. `denkart-icon-maskable-512.png` is the icon Android crops itself (all content inside the inner 80 %). In every game the back key closes an open dialog first, then leads to the game's start screen.

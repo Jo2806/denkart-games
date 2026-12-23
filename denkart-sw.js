@@ -1,7 +1,7 @@
 // Denkart Games Service Worker: keeps the installed start page until the player taps the blue update banner,
 // and lets it start without network after the first visit. The games have their own Service Workers.
 // Page: cache first. The banner (update() in index.html) stores the new page here and reloads.
-const PC = "denkart-page", FC = "denkart-fonts";
+const PC = "denkart-page", FC = "denkart-fonts", IC = "denkart-ueber";
 const PAGE = new URL("./", self.location).href;
 
 async function fromNet() {
@@ -25,6 +25,15 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   if (req.mode === "navigate" && (url === PAGE || url === PAGE + "index.html")) {
     e.respondWith((async () => (await (await caches.open(PC)).match(PAGE)) || fromNet())());
+  } else if (url.startsWith(PAGE + "ueber/")) {
+    // Pictures of "Über Denkart": cache first, the address carries a version (PV in index.html)
+    e.respondWith((async () => {
+      const c = await caches.open(IC), hit = await c.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
+    })());
   } else if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(req.url)) {
     e.respondWith((async () => {
       const c = await caches.open(FC), hit = await c.match(req);
