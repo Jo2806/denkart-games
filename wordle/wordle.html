@@ -154,6 +154,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 #wn .wv{font:500 12px "Geist Mono",monospace;color:var(--gold);letter-spacing:.04em;margin:-6px 0 12px}
 #wnok{width:100%;height:48px;border-radius:14px;background:var(--gold);color:#1b1c1e;font-weight:600;font-size:16px;margin:4px 0 8px}
 #toast{position:fixed;width:max-content;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:calc(90vw / var(--z,1));text-align:center}
+html.gt.gs #toast{top:calc(var(--st) + 64px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #modal{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:9}
 .card{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:12px 22px calc(22px + var(--bp) + var(--gapb,0px));width:100%;max-width:480px;text-align:center;animation:up .3s cubic-bezier(.2,.8,.2,1)}
@@ -513,10 +514,13 @@ html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{
 html.lt .gs-bar{box-shadow:0 0 0 1px #cfd0d6,0 1px 2px rgba(20,22,30,.08)}
 html.hc .gs-bar{border:2px solid #000;padding:0 4px 0 3px}html.hc .gs-bar .gs-hm{border:2px solid #000}html.hc #gsm,html.hc #gsc{font-weight:600}html.hc .gs-tm,html.hc #gsc b,html.hc #gsm.two b{font-weight:700}
 html.hc #gsp,html.hc #gsp s{height:4px}html.hc #gsp i{width:16px;height:16px;top:-6px;border-width:3px;background:#ffd60a;left:calc(var(--p)*(100% - 16px))}
+/* App on the iPhone and iPad (html.gt): iOS softens everything up to about 30px below the status bar, so the bar starts lower.
+   A tighter head gives back part of that height (Jo, 2026-12-23) */
+html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top:calc(var(--sat) + 32px)}
 /* Low screens (iPhone SE): a flatter head, so the boards keep their size */
-@media(max-height:700px){:root{--gs-h:90px}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
+@media(max-height:700px){:root,html.gt{--gs-h:90px}html.gt .gs-tt{padding-top:6px}html.gt.gs body{padding-top:calc(var(--sat) + 22px)}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
 /* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
-body.zm{--gs-h:106px}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
+body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
 @media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
 /* Only this game */
@@ -627,6 +631,7 @@ const IC=(()=>{let id=0;
 document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e.dataset.w));
 // ---- Head of the game screen (the same block in every game) ----
 // gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
+if(navigator.standalone===true)document.documentElement.classList.add("gt");
 function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
   if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
   if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
@@ -637,7 +642,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1267,6 +1272,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.6":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.5":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald dein Wort vollständig ist."}],
   "2026-12-23.4":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.3":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],

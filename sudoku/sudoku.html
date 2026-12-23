@@ -46,7 +46,7 @@ html{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 body{padding-top:calc(var(--sat) + 12px);padding-bottom:var(--bp);background:transparent}
 /* iPad portrait: the whole phone layout is drawn larger (scale --z, set by setZ()), the iPhone stays as it is */
 body.zm{width:calc(100% / var(--z));height:calc(100% / var(--z));transform:scale(var(--z));transform-origin:0 0}
-/* Safe top line (--st): status bar / Dynamic Island + 20px. Banner, lists, popups and toasts at the top edge start there, never higher; the page layout (body) stays at + 12px */
+/* Safe top line (--st): status bar / Dynamic Island + 20px. Banner, lists, popups and toasts at the top edge start there, never higher; the page layout (body) stays at + 12px, an open game in the installed app starts lower (html.gt) */
 html.iostab:not(.zm){--st:max(calc(var(--sat) + 20px),72px)}
 /* Backdrops: an extra strip below, so the dimming always reaches the real bottom edge in the iPhone app, even when iOS reports a too short window */
 #mo::after,#hs::after,#sp::after,#wn::after,#mdl::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
@@ -246,6 +246,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wver{font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;padding:4px 0 6px}
 .wapp{display:flex;flex-direction:column;align-items:center;gap:4px}.wapp small{font-size:10px;color:var(--tx)}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:92%;text-align:center}
+html.gt.gs #toast{top:calc(var(--st) + 64px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.vt{border-color:var(--tc)}
 #mo,#hs,#sp{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(var(--bp) + var(--gapb,0px) + 16px);z-index:12}
@@ -539,10 +540,13 @@ html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{
 html.lt .gs-bar{box-shadow:0 0 0 1px #cfd0d6,0 1px 2px rgba(20,22,30,.08)}
 html.hc .gs-bar{border:2px solid #000;padding:0 4px 0 3px}html.hc .gs-bar .gs-hm{border:2px solid #000}html.hc #gsm,html.hc #gsc{font-weight:600}html.hc .gs-tm,html.hc #gsc b,html.hc #gsm.two b{font-weight:700}
 html.hc #gsp,html.hc #gsp s{height:4px}html.hc #gsp i{width:16px;height:16px;top:-6px;border-width:3px;background:#ffd60a;left:calc(var(--p)*(100% - 16px))}
+/* App on the iPhone and iPad (html.gt): iOS softens everything up to about 30px below the status bar, so the bar starts lower.
+   A tighter head gives back part of that height (Jo, 2026-12-23) */
+html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top:calc(var(--sat) + 32px)}
 /* Low screens (iPhone SE): a flatter head, so the boards keep their size */
-@media(max-height:700px){:root{--gs-h:90px}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
+@media(max-height:700px){:root,html.gt{--gs-h:90px}html.gt .gs-tt{padding-top:6px}html.gt.gs body{padding-top:calc(var(--sat) + 22px)}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
 /* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
-body.zm{--gs-h:106px}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
+body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
 @media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
 /* Only this game */
@@ -887,6 +891,7 @@ const IC=(()=>{let id=0;
 document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e.dataset.w));
 // ---- Head of the game screen (the same block in every game) ----
 // gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
+if(navigator.standalone===true)document.documentElement.classList.add("gt");
 function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
   if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
   if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
@@ -897,7 +902,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.6";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1443,6 +1448,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.6":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.5":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen. Das Gitter sitzt immer genau in der Mitte."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle Felder ausgefüllt sind. Antippen kannst du ihn jederzeit."}],
   "2026-12-23.4":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.3":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],

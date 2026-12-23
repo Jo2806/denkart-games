@@ -36,6 +36,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - Bar with the gold home button, level and size, help, high scores and clock. Below it the wordmark on the left, the progress on the right and the line with the ring. `gsHead(type, size, count, progress)` fills it. While a variant is tested, its strip takes the place of the wordmark, so nothing moves.
   - The board lies on one tile (`.gs-tile`), the keys on another (`.gs-keys`). The page behind is darker and the tiles have the ground colour, so the board keeps its contrast. No black border around the tiles in Kontrast. The elements of the board itself (grids, lines, islands, cells) don't change with the look.
   - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
+  - In the installed app on iPhone and iPad (`html.gt`, set from `navigator.standalone`) the head starts 32px below the status bar (22px on low screens, 24px on the iPad), because iOS blurs the zone above. The head is 8px flatter there to give back part of the height.
   - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
