@@ -15,24 +15,9 @@ Vorlage ist Wordle **v2026-12-23.1** (`wordle/wordle.html`: `GRP`, `mdOpen()`, `
 
 ## Spielarten sortieren und gruppieren
 
-### So entsteht die Reihenfolge
-1. **Zuerst gruppieren, dann sortieren.** Frage bei jeder Spielart: *Was ist hier anders als im Original?* Spielarten mit derselben Antwort gehören zusammen (strengere Regeln, mehr auf einmal, andere Hinweise, anderer Gegner).
-2. **Gruppen von klassisch bis exotisch.** Oben steht, was sich fast wie das Original spielt, unten, was man erst neu verstehen muss.
-3. **Innerhalb der Gruppe genauso:** erst die einfache Form, dann die Steigerung (Strenger Modus vor Ultrastrenger Modus, Zwei Wörter vor Vier Wörter).
-4. **Klassisch ist immer der allererste Eintrag.** Das tägliche Rätsel steht direkt danach in derselben Gruppe.
-5. **Neue Spielarten einsortieren**, nicht hinten anhängen. Passt keine Gruppe, die Einteilung neu überlegen und Jo vorschlagen.
+**Jedes Spiel entscheidet selbst**, welche Gruppen es bildet und wie sie heißen. **Eine Analogie zu Wordle ist gewünscht, wo sie möglich ist:** derselbe Weg von klassisch bis ganz anders, und dieselbe Überschrift, wenn eine Gruppe dasselbe meint. Wo sie nicht passt, wählt das Spiel eigene Gruppen.
 
-### So groß sind die Gruppen
-- **Zwei bis drei** Spielarten je Gruppe, höchstens vier. Nur „Original“ darf aus einer einzigen bestehen.
-- **Vier bis sechs** Gruppen sind überschaubar.
-- **Bis fünf Spielarten insgesamt:** keine Überschriften, alle auf einer Karte. Die Reihenfolge von klassisch bis exotisch gilt trotzdem.
-
-### So heißen die Überschriften
-- Ein bis drei Wörter, leicht verständlich, keine Fachbegriffe.
-- Sie sagen, **was sich ändert** („Andere Hinweise“, „Mehr und schneller“), nicht wie schwer es ist.
-- Keine Überschrift wiederholt den Namen einer Spielart. Die erste Gruppe heißt überall **„Original“**, die letzte, wenn es passt, **„Ganz anders“**.
-
-### Beispiel Wordle
+### So ist Wordle gruppiert
 | Überschrift | Spielarten | Was die Gruppe verbindet |
 |---|---|---|
 | Original | Klassisch, Wort des Tages | die normalen Regeln |
@@ -42,14 +27,22 @@ Vorlage ist Wordle **v2026-12-23.1** (`wordle/wordle.html`: `GRP`, `mdOpen()`, `
 | Mit Tricks | Flunker, Hinterlistig | das Spiel führt dich in die Irre |
 | Ganz anders | Letzte Chance, Rückwärts | ein anderes Ziel oder ein anderer Ablauf |
 
-### Vorschläge für die anderen Spiele
-Von Claude nach den Beschreibungen im Spiel zusammengestellt (Stand 23.12.2026), **von Jo noch nicht bestätigt**. Vor dem Einbau Jo zeigen.
+### So entsteht die Reihenfolge
+1. **Zuerst gruppieren, dann sortieren.** Frage bei jeder Spielart: *Was ist hier anders als im Original?* Spielarten mit derselben Antwort gehören zusammen (strengere Regeln, mehr auf einmal, andere Hinweise).
+2. **Gruppen von klassisch bis exotisch.** Oben steht, was sich fast wie das Original spielt, unten, was man erst neu verstehen muss.
+3. **Innerhalb der Gruppe genauso:** erst die einfache Form, dann die Steigerung (Strenger Modus vor Ultrastrenger Modus, Zwei Wörter vor Vier Wörter).
+4. **Klassisch ist immer der allererste Eintrag.** Das tägliche Rätsel steht direkt danach in derselben Gruppe.
+5. **Neue Spielarten einsortieren**, nicht hinten anhängen. Passt keine Gruppe, die Einteilung neu überlegen und Jo vorschlagen.
 
-| Spiel | Vorschlag |
-|---|---|
-| Sudoku (5) | ohne Überschriften: Klassisch, Diagonal, Windoku, Jigsaw, Killer |
-| Brücken (9) | **Original:** Klassisch · **Neue Hindernisse:** Felsen, Fragezeichen · **Mehr erlaubt:** Drei Brücken, Kreuzungen, Diagonalen · **Ganz anders:** Ohne Kreis, Zwei Netze, Ringwelt |
-| Schiffe (9) | **Original:** Klassisch, Tagesrätsel · **Andere Hinweise:** Verdeckte Zahlen, Sonar · **Neues auf dem Brett:** Riffe, Tetris-Schiffe, Ringwelt · **Gegen den Computer:** Duell, Duell 3 Schüsse |
+### So groß sind die Gruppen (Richtwerte)
+- **Zwei bis drei** Spielarten je Gruppe, höchstens vier. Nur „Original“ darf aus einer einzigen bestehen.
+- **Vier bis sechs** Gruppen sind überschaubar.
+- **Bis fünf Spielarten insgesamt:** keine Überschriften, alle auf einer Karte. Die Reihenfolge von klassisch bis exotisch gilt trotzdem.
+
+### So heißen die Überschriften
+- Ein bis drei Wörter, leicht verständlich, keine Fachbegriffe.
+- Sie sagen, **was sich ändert** („Andere Hinweise“, „Mehr und schneller“), nicht wie schwer es ist.
+- Keine Überschrift wiederholt den Namen einer Spielart. 
 
 ## Verhalten des Dialogs
 1. **Öffnen:** Tipp auf das Feld „Spielart“ auf der Startseite. Die Startseite selbst bleibt unverändert, der Dialog liegt nur darüber.
@@ -67,10 +60,10 @@ Von Claude nach den Beschreibungen im Spiel zusammengestellt (Stand 23.12.2026),
 ## Code
 
 ### 1. Gruppen
-Direkt hinter `MD`. `MDK` ergibt sich aus den Gruppen und ersetzt `MDK=Object.keys(MD)`. So folgen Dialog und Bestenliste derselben Reihenfolge. Beispiel mit den Schlüsseln von Schiffe:
+Direkt hinter `MD`. `MDK` ergibt sich aus den Gruppen und ersetzt `MDK=Object.keys(MD)`. So folgen Dialog und Bestenliste derselben Reihenfolge. Beispiel aus Wordle:
 ```js
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Hinweise",["hidden","sonar"]],["Neues auf dem Brett",["riff","tetris","ring"]],["Gegen den Computer",["duel","duel3"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[["Original",["classic","tag"]],["Streng",["streng","ultra"]],["Mehr und schneller",["zwei","vier","zeit"]],["Andere Hinweise",["warm","nebel","zaehlen"]],["Mit Tricks",["flunker","hinter"]],["Ganz anders",["letzte","rueck"]]],MDK=GRP.flatMap(g=>g[1]);
 ```
 Ohne Überschriften genügt eine Gruppe mit leerem Titel: `[["",["classic", …]]]`.
 
