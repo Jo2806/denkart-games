@@ -81,18 +81,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .hbox p.thn{font-size:12.5px;margin:4px 0 6px}
 .wtg{width:250px}.wtg .tgl{height:36px;font-size:12.5px;white-space:nowrap;pointer-events:none;margin:0}
 #app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 16px 10px}
-.bar{display:flex;align-items:center;justify-content:space-between;height:52px;flex:none;position:relative}
-.bar div{display:flex;gap:8px}
 .ib{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:18px;padding:0;display:flex;align-items:center;justify-content:center}
 .ib svg{display:block;flex:none}
-#tm{font:500 15px "Geist Mono",monospace;color:var(--gold)}
-#tm.ib{width:auto;min-width:80px;padding:0 10px}
-#tm.bump{animation:bump .7s ease-out}
 /* Pause: Spielfeld, Fortschritt und Tasten weichgezeichnet und gesperrt, die obere Leiste bleibt bedienbar */
-#app{position:relative}#app .bar{z-index:3}
-#app.pz #brd,#app.pz #info,#app.pz #pal{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
-#tm{position:relative}#tm .mi{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}#tm .mi svg{width:7px;height:8px}#tm span{font-variant-numeric:tabular-nums}
-#app.pz #tm{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 #pz{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #pz[hidden]{display:none}
 #pzb{display:flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:16px;background:var(--mb);color:var(--mt);font-weight:600;font-size:18px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -101,11 +92,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #pen{position:absolute;right:6px;top:44px;z-index:5;pointer-events:none;opacity:0;font:600 13px "Geist Mono",monospace;color:#e8a283;background:#2a2220;border:1px solid #7a4d3c;border-radius:999px;padding:3px 9px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #pen.on{animation:pen 1.7s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes pen{0%{opacity:0;transform:translateY(-14px) scale(.6)}14%{opacity:1;transform:translateY(0) scale(1.12)}26%{transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(6px) scale(1)}100%{opacity:0;transform:translateY(16px) scale(.96)}}
-#hd{position:absolute;left:0;right:0;top:0;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-#ttl{text-align:center;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1;margin:0 0 6px;color:#d8d3c7}
-#info{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;height:20px;flex:none;font:500 12.5px "Geist Mono",monospace;color:var(--dim)}
-#info b{color:var(--gold);font-weight:500}
-#bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:50px 0 22px}
 #brd{display:flex;justify-content:center}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
 .gl{stroke:var(--gl)}
@@ -296,11 +282,8 @@ html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .h
 html.lt .main.dng{background:#b3402f}
 html.lt .len.on,html.lt .tho.on,html.lt .mo.on,html.lt .hmd,html.lt .wmenu div.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.lt .is.ok:not(.c1):not(.cm) :is(circle,rect){stroke:#b38a2c}
-html.lt #ttl{color:#33353b}
 html.lt #demo .ul{stroke:#fff}
 html.lt .rf{stroke:rgba(179,138,44,.6)}
-html.lt #tm .mi{box-shadow:0 1px 2px rgba(20,22,30,.15)}
-html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:0 0 0 1px #b38a2c}
 html.lt #pen{color:#b3402f;background:#fff;border-color:#e0a596;box-shadow:0 4px 14px rgba(20,22,30,.15)}
 html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}
 html.lt .swr[aria-checked="true"] i{background:#d6b565}html.lt .swr i{background:#c4c6cc}
@@ -330,10 +313,8 @@ html.hc .is text{font-weight:700}
 html.hc .is :is(circle,rect){stroke-width:2px}html.hc .mini .is :is(circle,rect){stroke-width:1.2px}
 html.hc .is.ok:not(.c1):not(.cm) :is(circle,rect){fill:#ffd60a}
 html.hc .is.ov :is(circle,rect){stroke-width:3.5px}
-html.hc #ttl{color:#000}
 html.hc .rf{stroke:#000}
-html.hc #tm .mi{border:2px solid #000;box-shadow:none;width:19px;height:19px}
-html.hc #app.pz #tm{border-color:#000;box-shadow:0 0 0 1px #000}html.hc #pz small{color:#000;font-weight:700}
+html.hc #pz small{color:#000;font-weight:700}
 html.hc #pen{color:#a4493d;background:#fff;border:2px solid #a4493d;font-weight:700;box-shadow:none}
 html.hc #toast{border:2px solid #000}
 html.hc .swr{border:2px solid #000;background:#fff;color:#000}html.hc .swr small{color:#000}html.hc .swr i{background:#fff;border:2px solid #000}html.hc .swr i::after{background:#000;top:1px;left:1px;box-shadow:none}html.hc .swr[aria-checked="true"] i{background:#ffd60a}
@@ -417,11 +398,67 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 @media(prefers-reduced-motion:reduce){#start .chv{transition:none}}
 /* Only this game */
 #start #demo svg{display:block;width:180px;height:auto;overflow:visible}
+/* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
+.ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
+/* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
+   Bar with the gold home button, below it the wordmark with the progress and the line with the ring,
+   then the board on one tile and the keys on another. The page behind is darker, the tiles have the ground colour (--bg),
+   so the board keeps its contrast. Names and variables start with gs-, so they don't get in the way of a game's own */
+:root{--gs-pg:#0e0f10;--gs-bar:#2d2e31;--gs-m:#c9b17a;--gs-mx:#1b1c1e;--gs-tx:#ece8df;--gs-md:#c9c5bb;--gs-dim:#a3a19b;--gs-g:#c9b17a;--gs-ln:#c9b17a;--gs-lq:#46474c;--gs-key:#34353a;--gs-sh:none;--gs-h:134px}
+html.lt{--gs-pg:#d9dbe0;--gs-bar:#fff;--gs-m:#d6b565;--gs-mx:#2a2210;--gs-tx:#1d1e22;--gs-md:#33353b;--gs-dim:#50535b;--gs-g:#7a5810;--gs-ln:#b38a2c;--gs-lq:#b4b7bf;--gs-sh:0 1px 2px rgba(20,22,30,.12)}
+html.hc{--gs-pg:#d6d6d6;--gs-bar:#fff;--gs-m:#ffd60a;--gs-mx:#000;--gs-tx:#000;--gs-md:#000;--gs-dim:#000;--gs-g:#000;--gs-ln:#000;--gs-lq:#8a8a8a;--gs-sh:0 1px 2px rgba(0,0,0,.25)}
+html.gs{background:var(--gs-pg)}
+#app,#game{position:relative;z-index:0;padding:0 8px 4px}
+.gs-bar{position:relative;z-index:3;flex:none;display:flex;align-items:center;height:54px;padding:0 6px 0 5px;border-radius:27px;background:var(--gs-bar);color:var(--gs-tx)}
+.gs-bar button,.gs-bar .gs-tm{flex:none;display:flex;align-items:center;justify-content:center;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.gs-bar .gs-i{width:38px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
+#gsm{flex:1;min-width:0;padding:0 8px 0 13px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gsm.two b{font-weight:600;color:var(--gs-tx)}#gsm.two span{font-size:12.5px;color:var(--gs-dim)}
+.gs-bar .gs-tm{gap:4px;min-width:44px;padding:0 11px 0 6px;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gs-g)}.gs-tm.bump{animation:bump .7s ease-out}
+.gs-bar #pen{top:58px;right:4px}
+.gs-tt{flex:none;height:calc(var(--gs-h) - 54px);padding:14px 10px 0}
+.gs-r{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:36px;white-space:nowrap}
+.gs-wm{font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--gs-tx)}.gs-wm i{font-style:normal;color:var(--gold)}
+#gsc{font-size:14px;line-height:18px;padding-bottom:3px;color:var(--gs-dim);font-variant-numeric:tabular-nums}#gsc b{font-weight:600;color:var(--gs-g)}
+#gsp{--p:0;position:relative;height:2px;margin-top:12px;border-radius:2px;background:var(--gs-lq)}
+#gsp s{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:2px;background:var(--gs-ln);transition:width .35s}
+#gsp i{position:absolute;top:-5px;left:calc(var(--p)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:var(--gs-pg);border:2px solid var(--gs-ln);transition:left .35s}
+/* The branch strip of the variants takes the place of the wordmark, so nothing below moves */
+.gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
+.gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
+.gs-keys{flex:none;margin-top:8px;padding:8px}
+/* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
+.pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
+.pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
+/* Result bar and buttons after the game lie on the tile of the keys */
+.gs-keys>#endb,.gs-keys>#fin{padding:0}
+/* Keys */
+.gs-keys .nb,.gs-keys .pb,.gs-keys .k.go,.gs-keys #res,.gs-keys .main{border-radius:16px}.gs-keys .k{border-radius:11px}.gs-keys .pb b{color:var(--tx)}
+html:not(.lt):not(.hc) .gs-keys .nb,html:not(.lt):not(.hc) .gs-keys .pb,html:not(.lt):not(.hc) .gs-keys #res{background-color:var(--gs-key);border-color:transparent}
+html:not(.lt):not(.hc) .gs-keys .nb.on{background-color:var(--gold-d);border-color:var(--gold)}
+html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{background-color:#ece8df;color:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc:not(.an){background:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc.an{border-color:#1b1c1e}
+/* "Prüfen" looks like the other keys and turns gold (class due) once there is something complete to check: the word, the grid, all islands, the fleet */
+.gs-keys #ck,.gs-keys .k.go{transition:background-color .25s,color .25s}
+.gs-keys #ck.due,html:not(.lt):not(.hc) .gs-keys #ck.due{background:var(--gs-m);border-color:var(--gs-m)}.gs-keys #ck.due,.gs-keys #ck.due b{color:var(--gs-mx)}html.lt .gs-keys #ck.due{border-color:#c9a447}html.hc .gs-keys #ck.due{border-color:#000}
+.gs-keys .k.go:not(.due){background:#3d3e43;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due),html.hc .gs-keys .k.go:not(.due){background:#fff;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due){border-color:#cfd0d6}
+.gs-keys #va.vo1 b,.gs-keys #va.vo2 b,.gs-keys #va.vo3 b{color:inherit}
+html.lt .gs-bar{box-shadow:0 0 0 1px #cfd0d6,0 1px 2px rgba(20,22,30,.08)}
+html.hc .gs-bar{border:2px solid #000;padding:0 4px 0 3px}html.hc .gs-bar .gs-hm{border:2px solid #000}html.hc #gsm,html.hc #gsc{font-weight:600}html.hc .gs-tm,html.hc #gsc b,html.hc #gsm.two b{font-weight:700}
+html.hc #gsp,html.hc #gsp s{height:4px}html.hc #gsp i{width:16px;height:16px;top:-6px;border-width:3px;background:#ffd60a;left:calc(var(--p)*(100% - 16px))}
+/* Low screens (iPhone SE): a flatter head, so the boards keep their size */
+@media(max-height:700px){:root{--gs-h:90px}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
+/* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
+body.zm{--gs-h:106px}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
+@media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
+/* Only this game */
+/* The board lies in the middle between head and keys */
+#bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gs-tile{padding:8px}
 </style>
 </head>
 <body>
 <section id="start">
-  <div class="stt"><button id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button><button id="xs0" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="24"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="24"></span></button></div>
   <h1 aria-label="Brücken"><span class="l1" aria-hidden="true">Brü<i>cken</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
@@ -441,17 +478,19 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
   </div>
 </section>
 <div id="app" hidden>
-  <div class="bar"><div><button class="ib" id="bk" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></svg></button><button class="ib" id="hp" aria-label="Hilfe"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.2a4 4 0 0 1 8 0c0 2.7-4 2.9-4 5.6"/><path d="M12 19h.01"/></svg></button><button class="ib" id="hsb" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button></div><div id="pen" aria-hidden="true">+30″</div><button class="ib" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <!-- Title and info are centered in the free space above the board (depends on the board size) -->
-  <div id="bd"><div id="hd"><div id="ttl">Brücken</div><div id="info"></div></div><div id="brd"></div></div>
+  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Brü<i>cken</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
+  <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
+  <div class="gs-keys">
   <div id="pal" class="ctl">
-    <button class="pb" id="un"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></b>Zurück</button>
-    <button class="pb" id="hi"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></b>Tipp</button>
-    <button class="pb" id="ck"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></b>Prüfen</button>
+    <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
+    <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
+    <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
   </div>
-  <div id="pz" hidden><button id="pzb"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Weiterspielen</button><small>Pause</small></div>
   <!-- Nach Spielende statt der Tasten: Ergebnisleiste und die Wege weiter -->
-  <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></svg>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
+  <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
+  </div>
 </div>
 <button id="upd" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
 <div id="wn" hidden><div class="hbox"><div class="hh"><h2>Was ist neu</h2><button class="hx" id="wnx">✕</button></div><div class="wv" id="wnv"></div><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
@@ -461,6 +500,58 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
 /*__CORE__*/
+</script>
+<script>
+// ---- Icons (the same block in every game and on the start page) ----
+// IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
+// <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
+const IC=(()=>{let id=0;
+  const P=(d,x)=>'<path d="'+d+'"'+(x?" "+x:"")+"/>",F='fill="currentColor"',N='stroke="none"',
+    svg=(c,w,sw,b)=>'<svg class="'+c+'" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+"</svg>",
+    dots=(r,x)=>[[6.3,5.3],[6.3,18.7],[17.7,8]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" '+x+"/>").join(""),
+    // cut: lines that are left out of a filled shape
+    cut=(d,c)=>{const n="icm"+(++id);return'<mask id="'+n+'"><rect width="24" height="24" fill="#fff" stroke="none"/>'+c+'</mask><g mask="url(#'+n+')">'+P(d,F+' stroke-width="1"')+"</g>"};
+  const home="M4 10.7 10.9 4.6a1.7 1.7 0 0 1 2.2 0L20 10.7V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18z",door="M9.7 20.3v-3.8a2.3 2.3 0 0 1 4.6 0v3.8",
+    cup="M7.5 3.8h9v5.7a4.5 4.5 0 0 1-9 0z",ears="M7.3 5.8H4.6v1.3a3.3 3.3 0 0 0 3.2 3.3M16.7 5.8h2.7v1.3a3.3 3.3 0 0 1-3.2 3.3M12 14.2v3",foot="M8.3 20.2h7.4",
+    key="M9 5.5h9.5A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5H9a2.5 2.5 0 0 1-1.9-.9L3.3 13a1.6 1.6 0 0 1 0-2l3.8-4.6A2.5 2.5 0 0 1 9 5.5z",x="M11.4 9.6l4.8 4.8M16.2 9.6l-4.8 4.8",
+    pen="M4.5 19.5l.9-4L15.9 5a2.1 2.1 0 0 1 3 0l.1.1a2.1 2.1 0 0 1 0 3L8.5 18.6z",line="M14 19.7h5.8",
+    aut="M3.2 20.8l.8-3.7 8.7-8.7a1.9 1.9 0 0 1 2.7 0l.2.2a1.9 1.9 0 0 1 0 2.7L6.9 20z",star="M18.6 2c.4 2.3 1.1 3 3.4 3.4-2.3.4-3 1.1-3.4 3.4-.4-2.3-1.1-3-3.4-3.4 2.3-.4 3-1.1 3.4-3.4z",
+    bulb="M12 2.8a6.2 6.2 0 0 0-3.8 11.1c.7.6 1.1 1.2 1.1 2.1v.4h5.4V16c0-.9.4-1.5 1.1-2.1A6.2 6.2 0 0 0 12 2.8z",base="M9.9 19.1h4.2M11 21.5h2",
+    br="M6.3 7.7v8.6M17.7 10.4c0 3.7-5.6 3.3-9.4 6.7",wave="M3 9q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 15.5q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0",
+    gear="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z",
+    help=P("M8.2 8.8a3.8 3.8 0 1 1 5.8 3.2c-1.4.9-2 1.6-2 3")+P("M12 19.2v.01",'stroke-width="3.2"'),
+    bars='<rect x="6.2" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+'/><rect x="13.6" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+"/>",
+    play=P("M8.2 6v12a.9.9 0 0 0 1.4.8l9-6a.9.9 0 0 0 0-1.5l-9-6A.9.9 0 0 0 8.2 6z",F+' stroke-width="1"');
+  // One entry: the same drawing in both styles. Two entries: [filled, outline], each [stroke width, content]
+  const D={
+    home:()=>[[1.9,cut(home,P(door,'fill="#000" '+N))],[2.5,P(home)+P(door)]],
+    help:()=>[[1.9,cut("M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18z",P("M9.5 9.7a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.3 1-1.3 1.9",'stroke="#000" stroke-width="2"')+P("M12 16.8v.01",'stroke="#000" stroke-width="2.6"'))],[2.5,help]],
+    cup:()=>[[1.9,P(cup,F+' stroke-width="1"')+P(ears)+P(foot,'stroke-width="2.2"')],[2.5,P(cup)+P(ears)+P(foot)]],
+    undo:()=>[[2.7,P("M8 9h6a5.2 5.2 0 0 1 0 10.4h-3.4")+P("M9.8 3.9v10.2a.7.7 0 0 1-1.1.5L3 9.6a.8.8 0 0 1 0-1.2l5.7-5a.7.7 0 0 1 1.1.5z",F+" "+N)],[2.5,P("M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5")+P("M8.6 4.9 4.5 9l4.1 4.1")]],
+    erase:()=>[[1.9,cut(key,P(x,'stroke="#000" stroke-width="2"'))],[2.5,P(key)+P(x)]],
+    pen:()=>[[1.9,cut(pen,P("M13.6 7.3l3.1 3.1",'stroke="#000" stroke-width="1.5"'))+P(line,'stroke-width="2.2"')],[2.5,P(pen)+P(line)]],
+    auto:()=>[[1.9,cut(aut,P("M10.8 10.3l2.9 2.9",'stroke="#000" stroke-width="1.5"'))+P(star,F+" "+N)],[2.5,P(aut)+P(star,F+' stroke-width=".8"')]],
+    tip:()=>[[1.9,P(bulb,F+' stroke-width="1"')+P(base,'stroke-width="2.2"')],[2.5,P(bulb)+P(base)]],
+    branch:()=>[[2.2,P(br)+dots(3.1,F+" "+N)],[2.5,P(br)+dots(2,"")]],
+    check:()=>[[2,cut("M12 2.7a9.3 9.3 0 1 1 0 18.6a9.3 9.3 0 0 1 0-18.6z",P("M7.6 12.4l3.1 3.1 5.8-6.4",'stroke="#000" stroke-width="2.4"'))],[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    tick:()=>[[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    water:()=>[[2.7,P(wave)]],
+    gear:()=>[[1.6,cut(gear,'<circle cx="12" cy="12" r="3.1" fill="#000" stroke="none"/>')],[2.2,P(gear)+'<circle cx="12" cy="12" r="2.7"/>']],
+    load:()=>[[2.6,P("M12 4v10.5M7 10l5 5 5-5M5 20h14")]],
+    pause:()=>[[2,bars]],
+    play:()=>[[2,play]]};
+  return(k,w)=>{const d=D[k]();return'<x-ic class="ic">'+(d.length>1?svg("ic2",w||24,d[0][0],d[0][1])+svg("ic4",w||24,d[1][0],d[1][1]):svg("",w||24,d[0][0],d[0][1]))+"</x-ic>"}})();
+document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e.dataset.w));
+// ---- Head of the game screen (the same block in every game) ----
+// gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
+function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
+  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
+  if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
+  document.getElementById("gsp").style.setProperty("--p",Math.max(0,Math.min(1,p||0)).toFixed(4))}
+// While a game is open, the whole page (also behind the status bar) takes the darker tone behind the tiles
+{const A=document.getElementById("app")||document.getElementById("game"),R=document.documentElement,f=()=>{const on=!A.hidden,i=R.classList.contains("lt")?1:R.classList.contains("hc")?2:0;R.classList.toggle("gs",on);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=(on?["#0e0f10","#d9dbe0","#d6d6d6"]:["#1b1c1e","#f0f0f2","#ffffff"])[i]};
+  new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
 const APP_VER="__VERSION__";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
@@ -662,14 +753,12 @@ function render(){
   // Long press highlight: the group of islands already connected to the pressed island
   let cm=null,cmE=null;if(hl>=0&&!won){cm=new Set([hl]);cmE=new Set();const q=[hl];
     while(q.length){const i=q.pop();for(const e of M.inc[i])if(st[e]>0){cmE.add(e);const j=M.ea[e]===i?M.eb[e]:M.ea[e];if(!cm.has(j)){cm.add(j);q.push(j)}}}}
-  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,M,st,{u:CS,ex:Math.min(CS*.6,(bd.parentNode.clientWidth-CS*P.w)/2-4),ok,ov,err:errs,blk,hin,won,rv:won&&Date.now()-tEnd<250,cm,cmE,xs:xState(M,st),fv:FV,fg:FG,fo:FO&&Date.now()-fogLift.at<900?FO:null,fd:fogLift.at-Date.now()});
+  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,M,st,{u:CS,ex:Math.min(CS*.6,($("bd").clientWidth-16-CS*P.w)/2-4),ok,ov,err:errs,blk,hin,won,rv:won&&Date.now()-tEnd<250,cm,cmE,xs:xState(M,st),fv:FV,fg:FG,fo:FO&&Date.now()-fogLift.at<900?FO:null,fd:fogLift.at-Date.now()});
   const sv=bd.querySelector("svg");const pd=padOf(P);sv.setAttribute("width",Math.round(CS*(P.w+2*pd)));sv.setAttribute("height",Math.round(CS*(P.h+2*pd)));
-  // The board stays centered as before; the title block is centered in the free space above it
-  $("hd").style.height=Math.max(0,(sv.getBoundingClientRect().top-$("bd").getBoundingClientRect().top)/Z)+"px";
   // Counter = islands with exactly as many bridges as their number; while a group is shown, its size instead
-  $("info").innerHTML=dia(gLv,11)+"<span>"+LV[gLv]+" · "+(gMd!=="classic"?MD[gMd].n+" ":"")+dimTx(P)+" · "+(cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b>/"+M.n+(gMd!=="classic"?"":" fertige Zahlen"))+"</span>";
+  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+dimTx(P),cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b> von "+M.n+" Inseln",ok.size/M.n);$("ck").classList.toggle("due",!won&&ok.size+ov.size+hd.size>=M.n);
   $("un").disabled=!hist.length||won}
-function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min(bd.clientWidth/(P.w+2*pd),(bd.clientHeight-72)/(P.h+2*pd),Z>1?78:64))}
+function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(P.w+2*pd),(bd.clientHeight-16)/(P.h+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 // Drag from an island towards a neighbor: adds a bridge (0 -> 1 -> 2 -> 0). A tap on the water between two islands does the same.
@@ -749,7 +838,7 @@ addEventListener("pagehide",()=>{if(!$("app").hidden)save()});
 // ---- Dialogs ----
 function showM(h){$("mb").classList.remove("hlp");$("mb").innerHTML=h;$("mo").hidden=false}
 // Nach Spielende: Ergebnisleiste (öffnet das Ergebnisfenster wieder) und Knöpfe „Startseite“ / „Neues Rätsel“ statt der Tasten
-const HOME_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></svg>';
+const HOME_SVG=IC("home",20);
 let endHtml="";
 function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"+o.w+"</b><span>▲ Ergebnis</span>";
   $("fina").hidden=!o.nw;$("fina").textContent=o.nw||"";$("finh").classList.toggle("ghost",!!o.nw);
@@ -785,9 +874,9 @@ function help(){const m=MD[gMd]&&gMd!=="classic"?gMd:"";
   hRow(hBr(1),"Von einer Insel zur Nachbarinsel wischen setzt eine Brücke. Antippen des Wassers zwischen zwei Inseln wirkt genauso.")+
   hRow(hBr(2),"Nochmal wischen macht die Brücke doppelt, ein drittes Mal entfernt sie wieder.")+
   '<h3 class="sc">Tasten</h3>'+
-  hRow('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
-  hRow('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',"<b>Tipp</b> korrigiert eine falsche Brücke oder ergänzt eine fehlende. Das kostet 30 Sekunden.",1)+
-  hRow('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>',"<b>Prüfen</b> markiert falsche Brücken rot.",1)+
+  hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
+  hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Brücke oder ergänzt eine fehlende. Das kostet 30 Sekunden.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> markiert falsche Brücken rot.",1)+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Du kommst mit Abzählen ans Ziel.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Zusätzlich darauf achten, dass keine Inselgruppe abgeschnitten wird.")+
@@ -844,14 +933,14 @@ function fireworks(done){
 let clkHide=ls.get("dk-clk")==="1";
 // Uhr: zeigt die laufende Zeit oder, in den Einstellungen abgeschaltet (dk-clk = "1", set on the Denkart start page), nur ein Pause-Symbol; die Zeit läuft trotzdem.
 // Antippen pausiert das Spiel: Zeit steht, Spielfeld und Tasten weichgezeichnet, obere Leiste bleibt bedienbar.
-const CLK_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>';
-const PLAY_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
-const MI_PZ='<svg viewBox="0 0 10 12" width="8" height="10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="2.6" height="10" rx=".8"/><rect x="6.4" y="1" width="2.6" height="10" rx=".8"/></svg>';
-const MI_PLAY='<svg viewBox="0 0 10 12" width="8" height="10" fill="currentColor" aria-hidden="true"><path d="M1.5 1.3v9.4a.6.6 0 0 0 .9.5l7-4.7a.6.6 0 0 0 0-1L2.4.8a.6.6 0 0 0-.9.5z"/></svg>';
+const CLK_SVG=IC("pause",20);
+const PLAY_SVG=IC("play",20);
+const MI_PZ=IC("pause",16);
+const MI_PLAY=IC("play",16);
 function tickT(){const c=$("tm");
   if(clkHide){const ic=pzAt?"2":"1";if(c.dataset.ic!==ic){c.innerHTML=pzAt?PLAY_SVG:CLK_SVG;c.dataset.ic=ic;c.dataset.mi="-"}return}c.dataset.ic="";
   // Sichtbare Uhr: kleiner runder Aufkleber unten rechts zeigt, dass Antippen pausiert (in der Pause ein Abspiel-Dreieck); nach dem Lösen weg
-  const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?'<i class="mi">'+(ic==="p"?MI_PLAY:MI_PZ)+"</i>":"")+"<span></span>";c.dataset.mi=ic}
+  const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
   c.querySelector("span").textContent=fmt((tEnd||pzAt||Date.now())-t0)}
 function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now();drag=null;render()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
   $("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
@@ -898,6 +987,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.12":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen. Das Netz sitzt immer genau in der Mitte."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle sichtbaren Inseln genug Brücken haben. Antippen kannst du ihn jederzeit."}],
   "2026-12-23.11":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.10":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],
   "2026-12-23.9":[{img:"nebel",h:"Nebel ohne Kreise",t:"Der Nebel besteht jetzt aus weichen Grautönen und lässt sich nicht mehr mit Inseln verwechseln."},{h:"Schiffe: mehr zum Knobeln",t:"In Mittel und Schwer musst du jetzt darauf achten, kein Schiff einzuschließen, sonst geht das Rätsel nicht auf. Außerdem sind mehr Schiffe auf dem Brett, und sie liegen weiter innen."}],
