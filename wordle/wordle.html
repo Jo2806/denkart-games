@@ -235,14 +235,14 @@ html,body{overscroll-behavior:none}
 .mdh{background:#34363a;border-bottom-color:#46484d}.mdh .hx{background:#44464b;border-color:#56585e}
 html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
 html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border-color:#000}
-#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 8px 12px}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px 14px}
 .mdb{--mb:#232427}html.lt .mdb,html.hc .mdb{--mb:var(--panel)}
 .mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--mb) 0%,transparent),var(--mb) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
 .mo{width:100%;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:13px;text-align:left;min-height:72px;background:transparent;border:1px solid transparent}
-.mo+.mo{margin-top:6px}
-/* Group headings: a grey band across the whole list, bolder than the notes below the names; the current one stays at the top while scrolling */
-.mgh{position:sticky;top:0;z-index:1;margin:0 -8px 8px;padding:10px 22px;font-size:15px;font-weight:700;line-height:1.2;color:var(--tx);background:#2d2f33;border-block:1px solid #3e4045}.mdg:first-child .mgh{border-top:0}.mdg{padding-bottom:18px}.mdg:last-child{padding-bottom:0}
-html.lt .mgh{background:#f0f0f3;border-color:#d9dae0}html.hc .mgh{background:#ececec;border-color:#000}
+.mo+.mo{margin-top:2px}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
 .mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:16.5px}.mo small{display:block;font-size:13px;line-height:1.35;color:var(--dim);margin-top:3px}
 .mo svg{width:50px;height:50px;flex:none;display:block}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
@@ -654,7 +654,7 @@ function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"m
 function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+"</div>"+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
   const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
