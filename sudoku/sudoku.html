@@ -836,8 +836,8 @@ const SZ={klein:{n:"Klein",N:6,br:2,bc:3},mittel:{n:"Mittel",N:9,br:3,bc:3},gros
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
 // Game types with a short explanation for the start screen; sz lists the game sizes a type comes in (default: all)
 const MD={classic:{n:"Klassisch",d:"Zeile, Spalte und Box"},diag:{n:"Diagonal",d:"Auch beide Diagonalen ohne doppelte Ziffer"},windoku:{n:"Windoku",d:"Vier Zusatzblöcke ohne doppelte Ziffer",sz:["mittel"]},jigsaw:{n:"Jigsaw",d:"Unregelmäßige Bereiche statt Boxen",sz:["klein","mittel"]},killer:{n:"Killer",d:"Käfige mit Summen, kaum Vorgaben",sz:["klein","mittel"]}};
-// Order in the list, the high scores and the help: from classic to exotic. [heading, types]; up to five types share one card without a heading (gemeinsam/spielarten.md)
-const GRP=[["",["classic","diag","windoku","jigsaw","killer"]]],MDK=GRP.flatMap(g=>g[1]);
+// Order in the list, the high scores and the help: from classic to exotic. [heading, types] (gemeinsam/spielarten.md)
+const GRP=[["Original",["classic"]],["Mehr Regeln",["diag","windoku"]],["Ganz anders",["jigsaw","killer"]]],MDK=GRP.flatMap(g=>g[1]);
 const mdSz=m=>MD[m].sz||SZK,szOk=(m,z)=>mdSz(m).includes(z);
 // Storage key of highscores and statistics: the classic lists keep their old names
 const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
@@ -1337,7 +1337,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-23.1":[{h:"Spielart-Auswahl mit mehr Platz",t:"Die Einträge sind größer, von klassisch bis ganz anders sortiert, und die Überschrift bleibt beim Scrollen stehen."}],
+  "2026-12-23.1":[{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders, und die Einträge sind größer."}],
   "2026-12-22.7":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.6":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
   "2026-12-22.5":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
