@@ -194,6 +194,9 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .hs tr.hl td{background:var(--gold-d);color:var(--gold);font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .hs tr.hl td:first-child{border-left:1px solid var(--gold)}
 .hs tr.hl td:last-child{border-right:1px solid var(--gold)}
+/* Last place: the frame follows the rounded corners of the list (radius of .hst minus its border) */
+.hs tr.hl:last-child td:first-child{border-bottom-left-radius:var(--hr,11px)}
+.hs tr.hl:last-child td:last-child{border-bottom-right-radius:var(--hr,11px)}
 .hs tr.hl sup{color:var(--gold)}
 .hs td.fz{cursor:pointer;text-decoration:underline dotted var(--dim);text-underline-offset:3px}
 @media(max-width:340px){.hs{font-size:10.5px!important}.hs th{font-size:9px;letter-spacing:0}}
@@ -566,7 +569,7 @@ html.hc .len,html.hc .ib,html.hc .hx,html.hc #flb,html.hc .pb,html.hc #zsel,html
 html.hc .len,html.hc .pb,html.hc #dz .d3t .tb,html.hc .h,html.hc #demo b{font-weight:700}
 html.hc .len.on,html.hc .mo.on,html.hc .pb.on,html.hc .hv.cur,html.hc .hero,html.hc #dz .d3t .tb.on,html.hc #dz .dtray .sp.on{background:#fff4c2;border:2px solid #000;box-shadow:inset 0 0 0 2px #000}
 html.hc .pb{color:#000}html.hc #dz .d3t .fire.rdy{color:#000}
-html.hc .hbox,html.hc .mdb,html.hc .spb,html.hc #toast,html.hc .hst,html.hc .hv,html.hc .hlv div,html.hc #dz .lgi{border:2px solid #000}html.hc .hbox,html.hc .mdb,html.hc .spb{box-shadow:none}
+html.hc .hbox,html.hc .mdb,html.hc .spb,html.hc #toast,html.hc .hst,html.hc .hv,html.hc .hlv div,html.hc #dz .lgi{border:2px solid #000}html.hc .hbox,html.hc .mdb,html.hc .spb{box-shadow:none}html.hc .hst{--hr:10px}
 html.hc .vbox{border-color:var(--c)}html.hc .vb.pri{border-color:transparent}
 html.hc .swr{border:2px solid #000}html.hc .swr small{color:#000}html.hc .swr i{background:#fff;border:2px solid #000}html.hc .swr i::after{background:#000;top:1px;left:1px;box-shadow:none}html.hc .swr[aria-checked="true"] i{background:#ffd60a}
 html.hc #pz small{color:#000;font-weight:700}
@@ -845,7 +848,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2217,6 +2220,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.10":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
   "2026-12-23.9":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
   "2026-12-23.8":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.7":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle Schiffe gesetzt oder alle Felder ausgefüllt sind. Antippen kannst du ihn jederzeit."}],
