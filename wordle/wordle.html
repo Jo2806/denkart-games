@@ -227,13 +227,17 @@ html,body{overscroll-behavior:none}
 #md .chv{flex:none;color:var(--gold);transition:transform .2s}#md.open .chv{transform:rotate(180deg)}
 #mdl{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:rgba(10,10,11,.6);animation:mdf .18s ease-out}
 @keyframes mdf{from{opacity:0}}
-.mdb{position:absolute;background:#232427;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow-y:auto;overscroll-behavior:contain;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
+.mdb{position:absolute;background:#232427;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
 @keyframes mdu{from{opacity:0;transform:translateY(10px)}}
-.mo{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 12px;border-radius:11px;text-align:left;min-height:60px;background:transparent;border:1px solid transparent}
-.mo+.mo{margin-top:2px}
-.mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+/* Title bar stays, only the list below scrolls; while there is more below, the lower edge fades out with a small arrow */
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}.mdh h2{margin:0;font-size:22px}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 8px 12px}
+.mdb{--mb:#232427}html.lt .mdb,html.hc .mdb{--mb:var(--panel)}
+.mdm{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--mb) 0%,transparent),var(--mb) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+.mo{width:100%;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:13px;text-align:left;min-height:72px;background:transparent;border:1px solid transparent}
+.mo+.mo{margin-top:6px}
+.mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:16.5px}.mo small{display:block;font-size:13px;line-height:1.35;color:var(--dim);margin-top:3px}
 .mo svg{width:50px;height:50px;flex:none;display:block}
-@media (max-height:760px){.mo{min-height:52px;padding-block:4px}.mo svg{width:42px;height:42px}}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}#md .chv{transition:none}}
 /* Game screen starts a little lower, clear of the translucent status bar area on the iPhone; only the board gives up the space */
@@ -268,10 +272,10 @@ header .ttl{flex:1;min-width:0;white-space:nowrap}
 #start.f3 h1{font-size:36px}#start.f3 .lens .len{height:40px;font-size:19px}#start.f3 .lens.tr .len{height:34px;font-size:16px}#start.f3 .main{height:42px}
 /* Wärmer/Kälter: arrow at the left edge = the right letter comes earlier in the alphabet, at the right edge = later */
 .t,.dt,.wtr i{position:relative}
-.azl::before,.azr::before{content:"";position:absolute;top:50%;width:.27em;height:.45em;transform:translateY(-50%);background:var(--az)}
-.azl::before{left:.09em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat}.azr::before{right:.09em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat}
-/* Soft, rounded and quieter than the letter; only Kontrast keeps them black */
-:root{--az:rgba(255,255,255,.72)}.a,.m-a{--az:#96938c}html.lt .a,html.lt .m-a{--az:#6f727b}html.hc .azl,html.hc .azr{--az:#000}
+.azl::before,.azr::before{content:"";position:absolute;top:50%;width:.31em;height:.52em;transform:translateY(-50%);background:var(--az)}
+.azl::before{left:.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat}.azr::before{right:.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Soft, rounded and quieter than filled arrows; only Kontrast keeps them black */
+:root{--az:rgba(255,255,255,.92)}.a,.m-a{--az:#b8b4ab}html.lt .a,html.lt .m-a{--az:#555862}html.hc .azl,html.hc .azr{--az:#000}
 /* Small tiles (long words, many tries): the letter makes room for the arrow */
 #board.sm .azl::before,#board.sm .azr::before{transform:translateY(-50%) scale(1.3)}#board.sm .azl{padding-left:.36em}#board.sm .azr{padding-right:.36em}
 /* Nebel: the colours fade out (animation set by render(), its delay counts from the guess) and stay away */
@@ -284,8 +288,6 @@ html.hc #board .row.done .t.fogd{border:2px solid #000}
 html.hc #demo .dt.fo{background:#fff;border-color:#000;color:#000}
 /* Letzte Chance: the number of tries is fixed, the choice on the start screen rests */
 #tries.off{opacity:.35;pointer-events:none}
-/* Spielart list: a little denser when it would not fit on the screen otherwise */
-.mdb.tt .mo{min-height:50px;padding-block:3px}.mdb.tt .mo+.mo{margin-top:1px}.mdb.tt .mo svg{width:42px;height:42px}.mdb.tt .mo small{font-size:11.5px;margin-top:1px}
 /* Info pill in the top bar (Hinterlistig: words still possible, Zeitrennen: words solved) */
 .top i{font:700 11.5px/1 "Geist Mono",monospace;color:var(--gold);background:var(--gold-d);border:1px solid var(--gold);border-radius:999px;padding:3px 8px;font-style:normal;white-space:nowrap;flex:none}
 .top i.bump{animation:ibump .5s ease-out}@keyframes ibump{40%{transform:scale(1.15)}}
@@ -551,7 +553,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <h3>Alle Spiele</h3>
 <a class="main ghost" id="setd" href="../#einstellungen-wordle">Darstellung und Uhr</a>
 </div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
 const APP_VER="2026-12-23.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
@@ -642,16 +644,20 @@ function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"m
   if(s)b.innerHTML="Spiel fortsetzen<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+s.N+" Buchstaben · "+(s.md==="zeit"?fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))+" übrig":(s.md&&s.md!=="classic"?"":"Versuch "+(s.rows.length+1)+"/"+s.MAX+" · ")+fmt(s.hb-s.t0))+"</small>"}
 function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb");
-  b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("");
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
+  u.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
-  const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";b.classList.remove("tt");l.hidden=false;
-  const room=VH()-top-bot;if(b.offsetHeight>room)b.classList.add("tt");if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
-  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on){on.focus({preventScroll:true});on.scrollIntoView({block:"nearest"})}}
+  const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
+  const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
+  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=u.querySelector(".mo.on");u.scrollTop=0;
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  if(on){on.focus({preventScroll:true});u.scrollTop=on.offsetTop-u.offsetTop-(u.clientHeight-on.offsetHeight)/2}mdMore()}
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
 $("md").onclick=mdOpen;
-$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfgMd=o.dataset.m;ls.set("wq-md",cfgMd);mdUI();showDemo();fitStart()}mdClose()};
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfgMd=o.dataset.m;ls.set("wq-md",cfgMd);mdUI();showDemo();fitStart()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
 // Theme from the Denkart start page (dk-th)
 function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
@@ -1117,7 +1123,7 @@ function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement
       else if(D.k==="fog"&&r<rs.length-1)s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'" fill-opacity="'+(r?.4:.12)+'" stroke="'+A+'" stroke-width=".8"/>';
       else if(D.k==="cnt")s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+A+'"/>';
       else s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'"'+(l===i?' stroke="#e8a283" stroke-width="1.2" stroke-dasharray="1.6 1.2"':"")+"/>";
-      if(D.k==="dir"&&v!=="c"){const a=D.b[0][i]<g[i]?-1:1,cx=+x+cs/2,cy=+y+cs/2,d=cs*.24;s+='<path d="M'+(cx-a*d*.6).toFixed(1)+" "+(cy-d).toFixed(1)+"L"+(cx+a*d*.6).toFixed(1)+" "+cy.toFixed(1)+"L"+(cx-a*d*.6).toFixed(1)+" "+(cy+d).toFixed(1)+'" fill="none" stroke="'+(v==="p"?"#fff":lt?"#6f727b":"#96938c")+'" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'}}))};
+      if(D.k==="dir"&&v!=="c"){const a=D.b[0][i]<g[i]?-1:1,cx=+x+cs/2,cy=+y+cs/2,d=cs*.24;s+='<path d="M'+(cx-a*d*.6).toFixed(1)+" "+(cy-d).toFixed(1)+"L"+(cx+a*d*.6).toFixed(1)+" "+cy.toFixed(1)+"L"+(cx-a*d*.6).toFixed(1)+" "+(cy+d).toFixed(1)+'" fill="none" stroke="'+(v==="p"?"#fff":lt?"#555862":"#b8b4ab")+'" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>'}}))};
   if(B.length===1){if(D.k==="cnt"){draw(B[0],5,6,32,38);B[0].forEach(([g,m],r)=>{const y=6+(38-(B[0].length*5.2))/2+r*7.6+2.6;s+='<circle cx="41" cy="'+(y).toFixed(1)+'" r="2" fill="#4f7a5a"/><circle cx="46" cy="'+(y).toFixed(1)+'" r="2" fill="#a98a3f"/>'})}else draw(B[0],6,6,38,38)}
   else if(B.length===2){draw(B[0],4,6,20,38);draw(B[1],26,6,20,38)}
   else B.forEach((rs,q)=>draw(rs,4+(q%2)*22,4+Math.floor(q/2)*22,20,20));
@@ -1182,7 +1188,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."}],
+  "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl zum Scrollen",t:"Die Liste der Spielarten hat jetzt mehr Luft und eine feste Überschrift."}],
   "2026-12-22.9":[{img:wP('<div class="wmenu"><div><b>Strenger Modus</b><small>Gefundene Hinweise müssen verwendet werden</small></div><div class="on"><b>Ultrastrenger Modus</b><small>Streng, und graue Buchstaben sind tabu</small></div></div>'),h:"Neue Spielart: Ultrastrenger Modus",t:"Wie der strenge Modus, zusätzlich darfst du graue Buchstaben nicht mehr verwenden."},{h:"Fehler behoben",t:"Das Beispiel zum strengen Modus auf dem Startbildschirm hält sich jetzt an die eigene Regel."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-22.8":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.7":[{img:wP('<div class="wcol">'+wT("HAUS")+wT("HAEUSER")+'</div>'),h:"Plural-Wörter",t:"Das Spiel erkennt jetzt Plural-Wörter, über das Zahnrad kannst du sie als Tipp erlauben."}],
