@@ -531,7 +531,10 @@ html.gs{background:var(--gs-pg)}
 html:not(.lt):not(.hc) .gs-keys .nb,html:not(.lt):not(.hc) .gs-keys .pb,html:not(.lt):not(.hc) .gs-keys #res{background-color:var(--gs-key);border-color:transparent}
 html:not(.lt):not(.hc) .gs-keys .nb.on{background-color:var(--gold-d);border-color:var(--gold)}
 html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{background-color:#ece8df;color:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc:not(.an){background:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc.an{border-color:#1b1c1e}
-.gs-keys #ck,html:not(.lt):not(.hc) .gs-keys #ck{background:var(--gs-m);border-color:var(--gs-m)}.gs-keys #ck,.gs-keys #ck b{color:var(--gs-mx)}html.lt .gs-keys #ck{border-color:#c9a447}html.hc .gs-keys #ck{border-color:#000}
+/* "Prüfen" looks like the other keys and turns gold (class due) once there is something complete to check: the word, the grid, all islands, the fleet */
+.gs-keys #ck,.gs-keys .k.go{transition:background-color .25s,color .25s}
+.gs-keys #ck.due,html:not(.lt):not(.hc) .gs-keys #ck.due{background:var(--gs-m);border-color:var(--gs-m)}.gs-keys #ck.due,.gs-keys #ck.due b{color:var(--gs-mx)}html.lt .gs-keys #ck.due{border-color:#c9a447}html.hc .gs-keys #ck.due{border-color:#000}
+.gs-keys .k.go:not(.due){background:#3d3e43;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due),html.hc .gs-keys .k.go:not(.due){background:#fff;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due){border-color:#cfd0d6}
 .gs-keys #va.vo1 b,.gs-keys #va.vo2 b,.gs-keys #va.vo3 b{color:inherit}
 html.lt .gs-bar{box-shadow:0 0 0 1px #cfd0d6,0 1px 2px rgba(20,22,30,.08)}
 html.hc .gs-bar{border:2px solid #000;padding:0 4px 0 3px}html.hc .gs-bar .gs-hm{border:2px solid #000}html.hc #gsm,html.hc #gsc{font-weight:600}html.hc .gs-tm,html.hc #gsc b,html.hc #gsm.two b{font-weight:700}
@@ -1101,7 +1104,7 @@ function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const n=N*N,foc
   // Head: level, size and filled cells; on the large grids also the notes of the selected cell; during a variant the branch strip
   const inf=$("info"),vs=VAR.length&&!won,h=vs?'<div class="vtr">'+vTrail()+"</div>":"";let c="<b>"+filled+"</b> von "+n+" Feldern";
   if(N>9&&sel>=0&&!v[sel]&&shown(sel)){const ds=[],sm=shown(sel);for(let d=1;d<=N;d++)if(sm&(1<<(d-1)))ds.push(SYM[d-1]);c="Notizen <b>"+ds.join(" ")+"</b>"}
-  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+N+"×"+N,c,filled/n);inf.classList.toggle("on",!!vs);
+  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+N+"×"+N,c,filled/n);$("ck").classList.toggle("due",!won&&filled===n);inf.classList.toggle("on",!!vs);
   if(inf.dataset.h!==h){inf.dataset.h=h;inf.innerHTML=h}}
 
 // ---- Input ----
