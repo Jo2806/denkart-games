@@ -469,6 +469,10 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 #start #demo{--d:24px;display:flex;flex-direction:column;align-items:center;gap:4px}#start #demo.k2,#start #demo.k4{--d:14px}#start .lens{grid-template-columns:repeat(8,minmax(0,1fr))}#start .lens.tr{grid-template-columns:repeat(6,minmax(0,1fr))}#start .len{font-size:18px}#start .lens.tr .len{height:calc(var(--s-ln) - 6px);font-size:17px}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
+/* Previews in the list of variants: one rounded tile, same block in Brücken, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
+.mo{min-height:0;padding:8px 9px 8px 14px}.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40;overflow:visible}
+html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
+.mo svg{padding:0}.mo svg>rect:first-child{fill:transparent}
 /* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
    Bar with the gold home button, below it the wordmark with the progress and the line with the ring,
    then the board on one tile and the keys on another. The page behind is darker, the tiles have the ground colour (--bg),
@@ -642,7 +646,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1272,6 +1276,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.7":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
   "2026-12-23.6":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.5":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald dein Wort vollständig ist."}],
   "2026-12-23.4":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
