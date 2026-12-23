@@ -476,6 +476,8 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start #sft{justify-content:space-between}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}.cr em{font-style:normal;color:var(--gold)}html.hc .cr,html.hc .cr em{color:#000}
 #start h1{margin-top:0}@media(max-height:720px){#stop{min-height:148px}}
 #start #sft{margin:12px 0 0 1px}#start #ver{margin-right:-6px}
+/* Options and Sudoku's own buttons are narrower, as in Wordle; the gold line and the way to the other games keep the full width */
+#start .lbl,#start #md,#start .df,#start .main{max-width:calc(50% + 150px);margin-left:max(0px,calc(25% - 75px))}
 /* Tablet in landscape: title and example on the left, options and buttons on the right */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
 #start,#start.f1,#start.f2,#start.f3,#start.tight{max-width:1080px;padding:24px 40px 14px calc(min(50%,540px) + 28px)}
@@ -792,7 +794,7 @@ if(typeof module!=="undefined")module.exports=SudokuCore;
 
 </script>
 <script>
-const APP_VER="2026-12-23.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 const LAND=()=>matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches;
@@ -868,11 +870,12 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 // Game type list: opens above the field (it sits low on the screen), a small preview board on the right of every type
 // Safe top line in px, measured from --st (for elements placed by script)
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,w=$("dkh").getBoundingClientRect(),l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+mbSvg(demoP(k),null,{small:1})+"</button>").join("")+"</div></div>").join("");
+  // As wide as the way to the other games (full width), not as the narrower field.
   // Same size as in Wordle: always from the safe top line down to the safe lower edge, over the title of the start screen
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0);
-  b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=top+"px";b.style.height=vh-top-bot+"px";l.hidden=false;
+  b.style.left=w.left/z+"px";b.style.width=w.width/z+"px";b.style.top=top+"px";b.style.height=vh-top-bot+"px";l.hidden=false;
   f.classList.add("open");f.setAttribute("aria-expanded","true");
   // The chosen type is in view: in the middle of the list unless it is near one of the ends
   const on=u.querySelector(".mo.on");u.scrollTop=0;
@@ -1337,6 +1340,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.2":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
   "2026-12-23.1":[{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders, und die Einträge sind größer."}],
   "2026-12-22.7":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.6":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."},{h:"Zurück-Taste auf Android",t:"Sie schließt zuerst offene Fenster und führt dann zum Startbildschirm des Spiels."}],
