@@ -25,11 +25,13 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
 - All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
-- On the start screen the gear at the top left (`#xs0`) opens the settings of the game, the trophy at the top right (`#hs0`) the high scores. A link to `../#einstellungen-<game>` opens the shared settings (Wordle has one in its settings); "back" there returns to the game.
-- The buttons at the bottom of the start screen (continue, new game, other game) follow each other directly. The first two have the same height; the way to the other games is 8px higher, because at equal height it looked smaller. A gold line with a ring at the left (`.dkl`, as in the wordmark) sets it apart from the two above. It sits in the middle between the two buttons, with more air (`--lg`) when no game is saved. The lower buttons keep their place in both cases.
-- The last row of the start screen holds "© 2026 Denkart Games" on the left and the version on the right.
-- The four start screens share one frame: title 40px with a gold second part, example, options in full width with labels on the left, buttons at the bottom.
-- The last entry on the start screen of a game is "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon). It leads to `../`.
+- **Start screen** (Jo, 2026-12-23): all four games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
+  - The title is a large wordmark like the one on the start page: the name with a gold second part, below it the line with the ring and "Denkart".
+  - The trophy (`#hs0`, high scores) and the gear (`#xs0`, settings of the game) sit together at the top right. A link to `../#einstellungen-<game>` opens the shared settings (Wordle has one in its settings); "back" there returns to the game.
+  - One block with a gold frame holds everything there is to choose. Its gold head (`#md`) shows the game type: small example, name, rule and the button "15 Spielarten" with a small arrow. The whole head opens the list, and the number comes from the list itself. The options follow below as rows.
+  - Buttons: "Neues Spiel" is gold. When a game is saved, "Weiterspielen" stands above it in gold and "Neues Spiel" only keeps a gold outline. "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon, leads to `../`) follows with a gap that is a little larger when no game is saved.
+  - The last row holds "© 2026 Denkart Games" on the left and the version on the right.
+  - Nothing scrolls: `fitStart()` adds the classes `f1` to `f4` one after another until everything fits, then scales the example into its box (`--ds`). The variables of the block start with `--s-`, so they don't get in the way of a game's own. On a tablet in landscape the title is on the left and the block on the right.
 
 ## Start page
 
