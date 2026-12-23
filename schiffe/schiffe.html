@@ -377,16 +377,17 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .c.so b{display:flex;align-items:center;justify-content:center;width:68%;height:68%;border-radius:50%;background:var(--sd);color:var(--st0);font:600 calc(var(--cs,30px)*.42) "Geist Mono",monospace;box-shadow:0 0 0 1px var(--sr) inset}
 /* Strömung: water cells with an arrow to the nearest ship */
 .c.so .aw{width:68%;height:68%}.aw{display:block}.hi .ic svg.aw{width:26px;height:26px}
-/* Farbflotten: the second fleet is blue, its pieces carry a small dot (also readable without colors). Both counts share the place of the single one */
+/* Farbflotten: the second fleet is blue, its pieces carry a small dot (also readable without colors). Both counts are as large as the single one in the other
+   game types: stacked above the board, side by side at its left. The board gives up a little space for them */
 #app.col .c u.a2{background:var(--pc);box-shadow:none}#app.col .c.gv u.a2{background:var(--pg)}#app.col .c u.a2.an{background:transparent;border-color:var(--pc)}
 #app.col .c u.b2{background:var(--p2);box-shadow:none}#app.col .c.gv u.b2{background:var(--pg2)}#app.col .c u.b2.an{background:transparent;border-color:var(--p2)}
 #app.col .c.v1 u,#app.col .c.v2 u,#app.col .c.v3 u{box-shadow:0 0 0 2px var(--c)}
 .c u.b2::after,.mg u.b2::after{content:"";display:block;width:26%;height:26%;margin:37%;border-radius:50%;background:var(--cb);opacity:.7}.c u.b2.an::after{margin:34%;width:32%;height:32%;background:var(--p2);opacity:1}
 .mg u.b2,#demo .dg u.b2{background:var(--p2)}
-.h.two{flex-direction:column;font-size:min(14px,calc(var(--cs,30px)*.43));line-height:1.08}.h.two i{font-style:normal;color:var(--pc)}.h.two i+i{color:var(--p2)}.h.two i.full{color:var(--ok)}.h.two i.over{color:var(--er)}
-/* Above the board: clear of the frame that a variant draws around it */
-#ch .h.two{font-size:min(12px,calc(var(--cs,30px)*.43));line-height:1;padding-bottom:5px}
-#demo b.two{flex-direction:column;font-size:calc(var(--c)*.5);line-height:.95}#demo b.two span{color:var(--pc)}#demo b.two span+span{color:var(--p2)}#demo b.two.full span{color:var(--ok)}
+.h.two{line-height:1}.h.two i{font-style:normal;color:var(--pc)}.h.two i+i{color:var(--p2)}.h.two i.full{color:var(--ok)}.h.two i.over{color:var(--er)}
+/* Clear of the frame that a variant draws around the board */
+#ch .h.two{flex-direction:column;gap:1px;height:42px;padding-bottom:6px}#rh .h.two{gap:5px;padding-right:7px;justify-content:flex-end}#app.col #top i,#app.col #rh{width:42px}
+#demo .dw.tw{zoom:.89}#demo b.two{line-height:1}#demo .dch b.two{flex-direction:column;height:calc(var(--c)*1.7)}#demo .drh b.two{width:calc(var(--c)*1.5);gap:calc(var(--c)*.2)}#demo b.two span{color:var(--pc)}#demo b.two span+span{color:var(--p2)}#demo b.two.full span{color:var(--ok)}
 #app.col.cb #pal .pc{background:var(--p2)}#app.col.cb #pal .pc.an{background:transparent;border-color:var(--p2)}
 .fw2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-height:100%}
 .fk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--rg);min-width:0;padding:var(--fp,12px) 6px;border-radius:12px;background:transparent;border:1px solid var(--line);opacity:.75;overflow:hidden}
@@ -1179,9 +1180,9 @@ function demoInit(m){const D=$("demo");if(!D)return;if(m==="daily")m=dType(dKey(
   if(!wr)gh=[...Array(W*H)].map((_,i)=>'<i class="'+cl(i)+'">'+inner(i)+"</i>").join("");
   else for(let r=-1;r<=H;r++)for(let c=-1;c<=W;c++){const j=((r+H)%H)*W+(c+W)%W;if(r>=0&&r<H&&c>=0&&c<W)gh+='<i class="'+cl(j)+'" data-i="'+j+'">'+inner(j)+"</i>";
     else gh+='<i class="gh'+(c<0?" gx gl":c>=W?" gx":"")+(r<0?" gy gt":r>=H?" gy":"")+'" data-g="'+j+'"><span class="gi"></span></i>'}
-  // Farbflotten: both counts in the place of the single one
+  // Farbflotten: a count for each fleet
   const num=(n,cs)=>{if(!X.s2)return"<b>"+n+"</b>";const k=cs.filter(i=>S2.has(i)).length;return'<b class="two"><span>'+(n-k)+"</span><span>"+k+"</span></b>"},rowC=r=>[...Array(W)].map((_,c)=>r*W+c),colC=c=>[...Array(H)].map((_,r)=>r*W+c);
-  D.innerHTML='<div class="dw'+(wr?" wr":"")+'"><div></div><div class="dch">'+e0+CC.map((n,c)=>HCd.includes(c)?'<b class="q">?</b>':num(n,colC(c))).join("")+e0+'</div><div class="drh">'+e0+RC.map((n,r)=>HRd.includes(r)?'<b class="q">?</b>':num(n,rowC(r))).join("")+e0+'</div><div class="dg">'+gh+"</div></div>";
+  D.innerHTML='<div class="dw'+(wr?" wr":"")+(X.s2?" tw":"")+'"><div></div><div class="dch">'+e0+CC.map((n,c)=>HCd.includes(c)?'<b class="q">?</b>':num(n,colC(c))).join("")+e0+'</div><div class="drh">'+e0+RC.map((n,r)=>HRd.includes(r)?'<b class="q">?</b>':num(n,rowC(r))).join("")+e0+'</div><div class="dg">'+gh+"</div></div>";
   const cells=wr?[...Array(W*H)].map((_,i)=>D.querySelector('.dg i[data-i="'+i+'"]')):[...D.querySelectorAll(".dg i")],ghs=[...D.querySelectorAll(".dg i.gh")],ch=[...D.querySelectorAll(".dch b")].filter(b=>b.textContent),rh=[...D.querySelectorAll(".drh b")].filter(b=>b.textContent);
   const put=i=>{if(RF.has(i))return;const x=SH.has(i)?'<u'+(S2.has(i)?' class="b2"':"")+' style="border-radius:'+RAD[typ(i)]+'"></u>':"<s></s>";cells[i].innerHTML=x;ghs.forEach(g=>{if(+g.dataset.g===i)g.firstChild.innerHTML=x})};
   const has=i=>SH.has(i)&&cells[i].firstChild;
@@ -1354,7 +1355,7 @@ function renderB(){
   // Ringwelt: a strip around the board shows the opposite edge (cells there are the real cells and can be set too)
   const tr=WRAPX?".45fr repeat("+Z+",1fr) .45fr":"repeat("+Z+",1fr)",e0=WRAPX?"<b></b>":"";
   $("ch").style.gridTemplateColumns=$("g").style.gridTemplateColumns=tr;$("rh").style.gridTemplateRows=tr;$("g").style.gridTemplateRows=WRAPX?tr:"";
-  // Farbflotten: both counts, gold above blue, in the place of the single one
+  // Farbflotten: both counts, gold above blue (rows: gold left of blue)
   const c2=R2&&cnt2(),two=(n,n2,a,a2)=>'<b class="h two"><i class="'+cl(a-a2,n-n2).slice(2)+'">'+(n-n2)+'</i><i class="'+cl(a2,n2).slice(2)+'">'+n2+"</i></b>";
   $("ch").innerHTML=e0+C.map((n,c)=>R2?two(n,C2[c],cc[c],c2.c[c]):'<b class="'+cl(cc[c],n,HC[c])+'">'+(HC[c]?"?":n)+"</b>").join("")+e0;
   $("rh").innerHTML=e0+R.map((n,r)=>R2?two(n,R2[r],cr[r],c2.r[r]):'<b class="'+cl(cr[r],n,HR[r])+'">'+(HR[r]?"?":n)+"</b>").join("")+e0;
@@ -1954,7 +1955,7 @@ const HV={classic:["Alle Schiffe sind gerade, waagerecht oder senkrecht.","Die Z
   sonar:["Ein Feld mit Zahl im Kreis ist Wasser.","Die Zahl sagt, wie viele Schiffsfelder in den acht Nachbarfeldern liegen, auch diagonal."],
   ring:["Alle Ränder hängen zusammen: Ein Schiff darf über den Rand laufen und kommt gegenüber wieder herein.","Der Streifen ums Brett zeigt die Gegenseite, auch dort kannst du setzen.","Auch über den Rand hinweg berühren sich Schiffe nie."],
   flow:["Ein Feld mit Pfeil ist Wasser.","Der Pfeil zeigt, in welcher Richtung das nächste Schiffsfeld liegt, waagerecht oder senkrecht gesehen.","In den drei anderen Richtungen ist das nächste Schiffsfeld weiter weg, oder es gibt keins."],
-  get colors(){const w=thGet()==="contrast"?"schwarze":"goldene";return["Es gibt eine "+w+" und eine blaue Flotte. Am Rand steht oben die "+w+" Zahl, darunter die blaue.","Tippe unter dem Raster auf eine Flotte, um ihre Schiffe einzutragen. Blaue Teile haben zusätzlich einen Punkt.","Auch Schiffe verschiedener Farbe berühren sich nie."]},
+  get colors(){const w=thGet()==="contrast"?"schwarze":"goldene";return["Es gibt eine "+w+" und eine blaue Flotte. Jede hat eigene Zahlen am Rand: oben und links "+(w==="schwarze"?"in Schwarz":"in Gold")+", darunter und rechts daneben in Blau.","Tippe unter dem Raster auf eine Flotte, um ihre Schiffe einzutragen. Blaue Teile haben zusätzlich einen Punkt.","Auch Schiffe verschiedener Farbe berühren sich nie."]},
   secret:["Die Zahlen am Rand stimmen, aber welche Schiffe unterwegs sind, ist geheim.","Unter dem Raster stehen die möglichen Längen. Jedes fertig eingetragene Schiff erscheint dort.","Von einer Länge kann es mehrere Schiffe geben oder keins. Trotzdem passt nur eine einzige Lösung."],
   daily:["Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich.","Es zählt die erste Lösung des Tages.","Jeder Tag in Folge verlängert deine Serie."],
   duel3:["Jeder Zug hat drei Schüsse. Die Antwort nennt nur die Summe, zum Beispiel „1 Treffer, 2× Wasser“, und ob ein Schiff versenkt wurde.","Welcher Schuss getroffen hat, musst du selbst herausfinden: Das Gegnerfeld ist dein Notizblock."],
