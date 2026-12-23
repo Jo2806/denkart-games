@@ -53,38 +53,21 @@ html.iostab:not(.zm){--st:max(calc(var(--sat) + 20px),72px)}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 [hidden]{display:none!important}
 /* ---- Start screen ---- */
-#start{height:100%;overflow-y:auto;max-width:480px;margin:0 auto;padding:4px 20px calc(10px + var(--bp));display:flex;flex-direction:column}
-#start{position:relative}#hs0{position:absolute;right:20px;top:4px;z-index:2}
 /* Way back to the Denkart start page: the four tiles of its app icon, one in gold */
-#dkh{display:flex;align-items:center;gap:12px;height:50px;margin-top:8px;padding:0 14px;border-radius:14px;border:1px solid var(--gold);background:var(--gold-d);color:var(--tx);font-size:15.5px;font-weight:600;text-decoration:none}
-#dkh em{font-style:normal;color:var(--gold)}#dkh:active{transform:scale(.98)}
-.dkt{display:grid;grid-template-columns:11px 11px;gap:3px;flex:none}.dkt i{height:11px;border-radius:3px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
-html.hc #dkh{border:2px solid #000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}
-#stop{flex:1;min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:6px 0 12px}
-#stop h1,#stop .sub{margin:0}
-#sctl{flex:none}
-#start h1{font-size:40px;font-weight:700;letter-spacing:-.035em;margin:6px 0 2px;text-align:center}
-#start h1 span{color:var(--gold)}
 .sub{color:var(--dim);margin:0 0 14px;font-size:14px;text-align:center}
-#demo{position:relative;margin:0;padding:12px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,rgba(201,177,122,.13),rgba(201,177,122,0) 62%),linear-gradient(180deg,#232427,#1e1f21);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.35);display:flex;justify-content:center}
 #demo .mb{width:var(--dw,200px)}#demo svg{width:var(--dw,200px);display:block}
 svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){svg.ms text.pop{animation:none}}
 /* Short screens (iPhone SE): no subtitle and slightly lower buttons */
-@media (max-height:720px){#start .sub{display:none}#start .len{height:46px}#start .main{height:46px}#md{height:50px}#dkh{height:46px}#stop{min-height:170px;padding-bottom:4px}}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
 .df{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 #szs{grid-template-columns:repeat(4,1fr)}
 .len{height:46px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
-#start .len{height:52px}
 .len small{font:500 11px "Geist Mono",monospace;opacity:.65}
 .len.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
 .len .dia{margin-bottom:3px}
 .len.off{opacity:.3;pointer-events:none}
 /* Game type: a field in the look of a selected chip, opens a list with a small preview per type */
-#md{width:100%;height:54px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;margin-bottom:12px;border-radius:12px;background:var(--gold-d);border:1px solid var(--gold);text-align:left}
-#md .t{flex:1;min-width:0;line-height:1.2}#md b{display:block;font-weight:600;font-size:15px;color:var(--gold)}#md small{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#md .chv{flex:none;color:var(--gold);transition:transform .2s}#md.open .chv{transform:rotate(180deg)}
 #mdl{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:rgba(10,10,11,.6);animation:mdf .18s ease-out}
 @keyframes mdf{from{opacity:0}}
 .mdb{position:absolute;background:var(--pp);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow-y:auto;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
@@ -94,17 +77,10 @@ svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box
 .mo .t{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .mo svg{width:52px;height:52px;flex:none;display:block}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}#md .chv{transition:none}}
+@media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
 .main{width:100%;height:50px;border-radius:14px;background:var(--go);color:var(--gt);font-weight:600;font-size:16px;margin-top:6px}
 .main.ghost{background:var(--panel);border:1px solid var(--line);color:var(--tx)}
 .main.dng{background:#8a4a4a;color:#fff}
-#start .main{margin-top:8px}
-#start .df{margin-bottom:12px}
-.cont{line-height:1.2}.cont small{display:block;font:500 11px "Geist Mono",monospace;opacity:.7;margin-top:2px}
-/* Bottom line of the start screen: settings gear left (as in Wordle), version right */
-#sft{flex:none;display:flex;align-items:center;justify-content:flex-end;margin:12px -10px 0}
-#ver{margin:-8px 2px -8px 0;padding:8px 6px;background:transparent;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}
-#ver:active{opacity:1;background:var(--panel)}
 /* ---- Game ---- */
 #app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 12px 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;height:52px;flex:none;position:relative}
@@ -399,11 +375,10 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
 html.lt .main,html.lt #wnok,html.lt #pzb{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt .len,html.lt .ib,html.lt .hx,html.lt .nb,html.lt .pb,html.lt .vb,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f;box-shadow:none}
-html.lt .len.on,html.lt #md,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .len.on,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.lt #tm .mi{box-shadow:0 1px 2px rgba(20,22,30,.15)}
 html.lt .hs tr.hl td{border-color:#b38a2c}
 html.lt .hst{background:#f7f7f9}
-html.lt #demo{background:#fff;box-shadow:0 1px 2px rgba(20,22,30,.06),0 8px 22px rgba(20,22,30,.07)}
 html.lt #mo,html.lt #hs,html.lt #sp,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
 html.lt .hbox{box-shadow:0 18px 50px rgba(20,22,30,.22)}
 html.lt .vbox{box-shadow:0 18px 50px rgba(20,22,30,.22),0 0 30px var(--ca)}
@@ -430,9 +405,8 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
 html.hc .main,html.hc #wnok,html.hc #pzb{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc .len,html.hc .ib,html.hc .hx,html.hc .nb,html.hc .pb,html.hc .vb,html.hc #res,html.hc .hsx0{border:2px solid #000}
 html.hc .main.dng{border-color:#8a4a4a}
-html.hc .len.on,html.hc #md,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
-html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small,html.hc .cont small{opacity:1}
-html.hc #demo{background:#fff;border:2px solid #000;padding:11px;box-shadow:none}
+html.hc .len.on,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small{opacity:1}
 html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
 html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
 html.hc .vbox{border-color:var(--c)}
@@ -440,7 +414,6 @@ html.hc #toast{border:2px solid #000}html.hc #toast.vt{border-color:var(--tc)}
 html.hc #pen{color:#a4493d;background:#fff;border:2px solid #a4493d;box-shadow:none}
 html.hc #tm{font-weight:600}html.hc #tm .mi{border:2px solid #000;width:19px;height:19px;box-shadow:none}
 html.hc #app.pz #tm{box-shadow:inset 0 0 0 2px #000}html.hc #pz small{color:#000;font-weight:700}
-html.hc #ver{opacity:1}
 html.hc #upd{border:2px solid #000;box-shadow:none}html.hc .wnb{border:2px solid #000;box-shadow:none}
 html.hc .wnh strong{color:#0b3d91}
 html.hc .wnpic{background:#fff}html.hc .wdev{border-color:#000;background:#fff}
@@ -460,30 +433,6 @@ html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .tho.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.hc .tho{border:2px solid #000;background:#fff;color:#000}
 html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
-/* Settings (left) and high scores (right) in the top corners, same look */
-#start #xs0{position:absolute;left:20px;top:4px;z-index:2;width:40px;height:40px;margin:0;padding:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold)}#start #xs0:active{transform:scale(.94)}
-html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{background:#fff;border:2px solid #000;color:#000}
-/* Way to the other games: 8px higher than the buttons above on purpose. At equal height it looked smaller (Jo) */
-#start #dkh{justify-content:center;gap:11px;padding:0 8px;font-size:17.5px;background:var(--panel);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}html.hc #start #dkh{background:#fff;border-color:#000}
-@media(max-width:350px){#start #dkh{font-size:15px;gap:8px}}
-#start #dkh{height:58px}@media(max-height:720px){#start #dkh{height:54px}}
-#start .dkt{grid-template-columns:13px 13px}#start .dkt i{height:13px}
-/* Gold line with a ring, as in the Denkart Games wordmark: sets the way to the other games apart */
-.dkl{position:relative;flex:none;align-self:stretch;height:2px;margin:18px 1px 0;border-radius:1px;background:var(--gold)}.dkl::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}html.hc .dkl{background:#000}html.hc .dkl::before{border-color:#000}
-/* Without a saved game there is room: more air around the line, which sits in the middle between the two buttons */
-#start{--lg:18px}#start:has(#ct[hidden]){--lg:32px}@media(max-height:720px){#start{--lg:13px}#start:has(#ct[hidden]){--lg:20px}}@media(max-height:600px){#start:has(#ct[hidden]){--lg:13px}}
-#start .dkl{margin-top:var(--lg)}#start .dkl+#dkh{margin-top:var(--lg)}
-#start #sft{justify-content:space-between}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}.cr em{font-style:normal;color:var(--gold)}html.hc .cr,html.hc .cr em{color:#000}
-#start h1{margin-top:0}@media(max-height:720px){#stop{min-height:148px}}
-#start #sft{margin:12px 0 0 1px}#start #ver{margin-right:-6px}
-/* Options and Sudoku's own buttons are narrower, as in Wordle; the gold line and the way to the other games keep the full width */
-#start .lbl,#start #md,#start .df,#start .main{max-width:calc(50% + 150px);margin-left:max(0px,calc(25% - 75px))}
-/* Tablet in landscape: title and example on the left, options and buttons on the right */
-@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
-#start,#start.f1,#start.f2,#start.f3,#start.tight{max-width:1080px;padding:24px 40px 14px calc(min(50%,540px) + 28px)}
-#start #xs0{left:40px;top:24px}#start #hs0{right:40px;top:24px}#start #sft{margin-top:auto}
-#stop{position:absolute;left:40px;top:0;bottom:0;width:calc(50% - 68px);justify-content:center;gap:40px;padding:0}#start h1{font-size:64px;line-height:1.1}#sctl{margin-top:auto}
-}
 /* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
 .mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
 .mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
@@ -502,27 +451,85 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 /* The dialog has a fixed height (mdOpen): entries and previews grow into the free space, and the list scrolls when it is too long */
 .mdb{container-type:size}#mdu,.mdg,.mgc{display:flex;flex-direction:column}.mdg{flex:1 0 auto}.mgc,.mo{flex:1 0 auto}.mgh{flex:none}
 .mo svg{width:clamp(52px,11cqh,88px);height:clamp(52px,11cqh,88px)}
+/* ---- Start screen (Jo, 2026-12-23): the same block in all four games, see README "Rules for a game". Change it in all of them ----
+   Title as on the Denkart start page, one block with the game type on top (example, name, rule) and the options below, then the buttons.
+   Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll. --ds scales the example into its box */
+#start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-hd:linear-gradient(100deg,#2a2519,#40371f);--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:#c9c0a8;--s-sd:var(--gold-d);
+  --s-tt:68px;--s-tg:26px;--s-bw:164px;--s-bh:152px;--s-lg:12px;--s-lb:15px;--s-ln:44px;--s-mb:56px;--s-dk:58px;--s-gp:48px;
+  position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
+#start:has(#ct:not([hidden])){--s-gp:22px}
+#start>*{flex:none}
+#start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--line)}
+#start .stt button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}
+#start h1{align-self:flex-start;margin:auto 0 0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
+#start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
+#start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+#start h1 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+#start .blk{margin-top:auto;border-radius:20px;background:var(--tile);border:1px solid var(--s-fr);overflow:hidden}
+#start #md{width:100%;display:flex;align-items:center;gap:14px;margin:0;padding:14px;background:var(--s-hd);border:0;border-bottom:1px solid var(--s-fr);border-radius:0;text-align:left;color:var(--tx)}
+#start .sbx{position:relative;flex:none;width:min(var(--s-bw),39vw);height:var(--s-bh);border-radius:14px;background:var(--s-bx);overflow:hidden}
+#start #demo{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) scale(var(--ds,1))}
+#start .mdt{flex:1;min-width:0}
+#start #mdn{display:block;font-size:min(23px,5.5vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
+#start #mdd{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:var(--s-sub)}
+#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 9px 7px 14px;border-radius:99px;background:var(--s-m);color:var(--s-mx);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
+#start .chv{flex:none;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
+#start .bbd{padding:0 14px 14px}
+#start .lbl{margin:var(--s-lg) 2px 7px;padding:0;font-size:var(--s-lb);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--dim)}
+#start .df,#start .lens{display:grid;width:100%;max-width:none;gap:0;margin:0;padding:4px;border-radius:14px;background:var(--bg)}
+#start .len{min-width:0;height:var(--s-ln);padding:0;border:1px solid transparent;border-radius:11px;background:none;box-shadow:none;font:600 16px/1.1 Geist,-apple-system,system-ui,sans-serif;color:var(--tx)}
+#start .len small{font:400 11.5px/1.1 Geist,sans-serif;opacity:.7}#start .len.on small{opacity:.9}
+#start .len.on{background:var(--s-m);border-color:var(--s-m);color:var(--s-mx)}
+#start .main{display:block;width:100%;max-width:none;height:var(--s-mb);margin:14px 0 0;border-radius:17px;background:var(--s-m);color:var(--s-mx);font-size:17px;font-weight:600;line-height:1.2}
+#start .main[hidden]{display:none}
+#start #ct small{display:block;margin-top:2px;font:500 12.5px/1.2 Geist,sans-serif;opacity:.8}
+#start #ct:not([hidden])+#go{height:calc(var(--s-mb) - 4px);margin-top:10px;background:var(--s-sd);border:1px solid var(--s-fr);color:var(--gold)}
+#start #dkh{display:flex;align-items:center;justify-content:center;gap:12px;height:var(--s-dk);margin-top:var(--s-gp);padding:0 8px;border-radius:17px;border:1px solid var(--s-fr);background:var(--s-sd);color:var(--tx);font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap}
+#start #ct:not([hidden])~#dkh{border-color:var(--line);background:var(--panel)}#start #dkh:active{transform:scale(.98)}#dkh em,.cr em{font-style:normal;color:var(--gold)}
+.dkt{display:grid;grid-template-columns:13px 13px;gap:3px;flex:none}.dkt i{height:13px;border-radius:3px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
+#sft{display:flex;align-items:center;justify-content:space-between;margin:8px -6px 0 1px}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}
+#ver{padding:8px 6px;background:transparent;border:0;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}#ver:active{opacity:1;background:var(--panel)}
+/* Less height: step by step */
+#start.f1{--s-tt:60px;--s-tg:18px;--s-bh:138px;--s-lg:10px;--s-gp:34px}#start.f1:has(#ct:not([hidden])){--s-gp:16px}
+#start.f2{--s-tt:50px;--s-tg:14px;--s-bh:122px;--s-lg:8px;--s-lb:14px;--s-ln:41px;--s-mb:50px;--s-dk:54px;--s-gp:18px}#start.f2:has(#ct:not([hidden])){--s-gp:12px}#start.f2 #md{padding:11px 14px}#start.f2 .lbl{margin-bottom:5px}#start.f2 .bbd{padding-bottom:11px}#start.f2 .main{margin-top:10px}
+#start.f3{--s-tt:40px;--s-tg:10px;--s-bh:104px;--s-lg:6px;--s-lb:13px;--s-ln:36px;--s-mb:46px;--s-dk:48px;--s-gp:10px}#start.f3:has(#ct:not([hidden])){--s-gp:8px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding:9px 14px}#start.f3 .chg{margin-top:7px;padding:5px 8px 5px 12px;font-size:14px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 .lbl{margin-bottom:4px}#start.f3 .bbd{padding-bottom:9px}#start.f3 .main{margin-top:8px}#start.f3 #ct:not([hidden])+#go{height:42px;margin-top:7px}#start.f3 #sft{margin-top:2px}
+#start.f4{--s-tg:8px;--s-bh:84px;--s-ln:32px;--s-mb:42px;--s-dk:44px;--s-lg:4px}#start.f4 h1 .l2{display:none}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:15px}#start.f4 .df,#start.f4 .lens{padding:3px}
+@media(max-width:374px){#start .sbx{width:35vw}#start{padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:10px;padding-right:10px}#start .bbd{padding-left:10px;padding-right:10px}#start .len{font-size:14.5px}#start .chg{padding-left:11px;font-size:13.5px}#start #dkh{font-size:15.5px;gap:9px}}
+/* Light: no gold surfaces except the chosen ones. Contrast: black frames, yellow for the chosen ones */
+html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-hd:#f8eed5;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
+html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt #start .blk,html.lt #start .stt,html.lt #start #dkh{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-hd:#fff4c2;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff}
+html.hc #start .stt,html.hc #start .blk,html.hc #start #dkh,html.hc #start #ct:not([hidden])~#dkh,html.hc #start .main,html.hc #start #ct:not([hidden])+#go,html.hc #start .sbx,html.hc #start .chg{border:2px solid #000}html.hc #start #md{border-bottom:2px solid #000}
+html.hc #start .df,html.hc #start .lens{padding:2px;border:2px solid #000}html.hc #start .len{font-weight:700}html.hc #start .len.on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 1px #000}
+html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
+/* Tablet in landscape: title on the left, block and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start{--s-tt:104px;--s-bw:210px;--s-bh:190px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
+#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}#start #sft{margin-top:auto}#start #dkh{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){#start .chv{transition:none}}
+/* Only this game */
+#start #demo .mb,#start #demo svg{width:132px}#start #demo .mb{--mf:9px}
 </style>
 </head>
 <body>
 <section id="start">
-  <button id="xs0" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
-  <button class="ib" id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button>
-  <!-- Upper part: title and example board share the free height, so nothing scrolls and both get air -->
-  <div id="stop"><h1>Su<span>doku</span></h1>
-  <div id="demo"></div></div>
-  <div id="sctl">
-  <div class="lbl">Spielart</div>
-  <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="t"><b id="mdn"></b><small id="mdd"></small></span><svg class="chv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="stt"><button id="hs0" aria-label="Bestenliste"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9.5 17h5M8.5 20h7"/></svg></button><button id="xs0" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+  <h1 aria-label="Sudoku"><span class="l1" aria-hidden="true">Su<i>doku</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <!-- The upper part of the block is one button: it opens the list of game types -->
+  <div class="blk">
+  <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
+  <div class="bbd">
   <div class="lbl">Spielgröße</div>
   <div class="df" id="szs"></div>
   <div class="lbl">Schwierigkeit</div>
   <div class="df" id="lvs"></div>
-  <button class="main cont" id="ct" hidden></button>
-  <button class="main" id="go">Neues Spiel</button>
-  <div class="dkl" aria-hidden="true"></div>
-  <a id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   </div>
+  </div>
+  <button class="main" id="ct" hidden></button>
+  <button class="main" id="go">Neues Spiel</button>
+  <a id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
   <div id="sft"><span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
 </section>
 <div id="app" hidden>
@@ -794,10 +801,9 @@ if(typeof module!=="undefined")module.exports=SudokuCore;
 
 </script>
 <script>
-const APP_VER="2026-12-23.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
-const LAND=()=>matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches;
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
   document.documentElement.style.setProperty("--z",Z);document.documentElement.classList.toggle("zm",Z>1);document.body.classList.toggle("zm",Z>1)}
 setZ();addEventListener("resize",setZ);
@@ -852,12 +858,13 @@ let cfg={md:"classic",sz:"mittel",lv:"mittel",cf:true,an:true,ha:true,hz:true,au
 if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
 const saveCfg=()=>ls.set("sd-cfg",JSON.stringify(cfg));
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+$("mdc").textContent=GRP.reduce((n,g)=>n+g[1].length,0)+" Spielarten";
 function cfgUI(){
   const m=MD[cfg.md],ms=mdSz(cfg.md);$("mdn").textContent=m.n;$("mdd").textContent=m.d+(ms.length<SZK.length?" · nur "+ms.map(k=>SZ[k].N+"×"+SZ[k].N).join(", "):"");
   $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+(ms.includes(k)?"":" off")+'" data-s="'+k+'"'+(ms.includes(k)?"":' disabled')+'>'+SZ[k].n+"<small>"+SZ[k].N+"×"+SZ[k].N+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
   const sv=loadGame();$("ct").hidden=!sv;
-  if(sv)$("ct").innerHTML="Spiel fortsetzen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
+  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
   $("go").className=sv?"main ghost":"main"}
 $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="go"){newGame();return}
@@ -885,7 +892,7 @@ function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeig
 $("mdu").addEventListener("scroll",mdMore,{passive:true});
 $("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;if(!szOk(cfg.md,cfg.sz))cfg.sz=szOk(cfg.md,"mittel")?"mittel":mdSz(cfg.md)[0];saveCfg();cfgUI();showDemo()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
-function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitDemo()}
+function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart()}
 
 // ---- Mini board (start screen example, solution view, help) ----
 // f(i) returns [text, class] for cell i
@@ -926,7 +933,7 @@ function showDemo(){try{const m=cfg.md,p=demoP(m),order=[];if($("demo").dataset.
   const r=SC.rng(7),fill=new Map(),nf=m==="killer"?6:14;for(let k=0;k<nf;k++){const j=k+Math.floor(r()*(order.length-k)),t=order[k];order[k]=order[j];order[j]=t;fill.set(order[k],k)}
   const f=i=>p.giv[i]?[SYM[p.giv[i]-1],"g"]:fill.has(i)?[SYM[p.sol[i]-1],"pop"+(fill.get(i)===nf-1?" s":""),"animation-delay:"+(0.5+fill.get(i)*.28).toFixed(2)+"s"]:["",""];
   if(m==="classic")$("demo").innerHTML=miniBoard(9,3,3,f,13);
-  else $("demo").innerHTML=mbSvg(p,i=>{const x=f(i);return[x[0],x[1],x[2]?(0.5+fill.get(i)*.28).toFixed(2):0]});fitDemo()}catch(e){}}
+  else $("demo").innerHTML=mbSvg(p,i=>{const x=f(i);return[x[0],x[1],x[2]?(0.5+fill.get(i)*.28).toFixed(2):0]});fitStart()}catch(e){}}
 showDemo();
 
 // ---- Game state ----
@@ -1296,12 +1303,14 @@ function dbgShow(){let d=$("dbg");if(!dbgOn){if(d)d.remove();return}
   d.textContent="v"+APP_VER+" | in "+innerWidth+"x"+innerHeight+" vv "+(vv?Math.round(vv.width)+"x"+Math.round(vv.height):"-")+" scr "+screen.width+"x"+screen.height+" ins "+cs.paddingTop+"/"+cs.paddingBottom+" gap "+document.documentElement.style.getPropertyValue("--gapb")+(P&&!$("app").hidden?" brd "+$("brd").clientWidth+" cs "+$("brd").style.getPropertyValue("--cs"):"")+" sa "+(navigator.standalone?1:0);p.remove()}
 document.addEventListener("click",e=>{const el=e.target;if(!(el.closest&&(el.closest("#start h1")||(el.classList&&el.classList.contains("bar")))))return;const n=Date.now();dbgTaps=dbgTaps.filter(t=>n-t<2000);dbgTaps.push(n);if(dbgTaps.length>=5){dbgTaps=[];dbgOn=!dbgOn;dbgShow()}});
 addEventListener("resize",()=>{if(dbgOn)dbgShow()});
-// Example board: as large as the free space above the settings allows (between 120 and 280 px)
-function fitDemo(){const t=$("stop"),d=$("demo");if(!t||$("start").hidden)return;const h1=t.querySelector("h1"),sb=t.querySelector(".sub");
-  const free=t.clientHeight-h1.offsetHeight-(sb&&sb.offsetParent?sb.offsetHeight:0)-18-24-36,w=t.clientWidth-26;
-  const dw=Math.max(92,Math.min(LAND()?380:Z>1?280:220,w,free-(LAND()?40:0)));d.style.setProperty("--dw",dw+"px");const mb=d.querySelector(".mb");if(mb)mb.style.setProperty("--mf",Math.max(8,Math.round(dw/9*.5))+"px")}
-addEventListener("resize",fitDemo);if(window.ResizeObserver)new ResizeObserver(fitDemo).observe($("stop"));
-cfgUI();fitDemo();
+// Start screen fits on one page: f1 to f4 make it smaller step by step (see the CSS), then the example is scaled into its box
+function fitStart(){const s=$("start"),d=$("demo"),b=d.parentNode;if(s.hidden)return;s.classList.remove("f1","f2","f3","f4");
+  for(const c of["f1","f2","f3","f4"]){if(s.scrollHeight<=s.clientHeight+1)break;s.classList.add(c)}
+  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3))}
+addEventListener("resize",()=>requestAnimationFrame(fitStart));
+if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
+cfgUI();fitStart();
 // New version: check in the background (every 5 minutes and when the player comes back to the app),
 // show a banner, a tap saves the round and reloads. After the update "Was ist neu" appears once.
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
@@ -1340,6 +1349,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.3":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],
   "2026-12-23.2":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
   "2026-12-23.1":[{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders, und die Einträge sind größer."}],
   "2026-12-22.7":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
