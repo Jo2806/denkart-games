@@ -83,7 +83,7 @@ summary.wvh::after{content:"";position:absolute;right:6px;top:4px;width:7px;heig
 .logo .l1{display:block}.logo i{font-style:normal;color:var(--gold)}
 .l2{display:flex;align-items:center;gap:.14em;margin-top:.1em;padding-left:.07em}.l2 span{font-size:.44em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .l2 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}.l2 s::before{content:"";position:absolute;left:0;top:50%;width:.15em;height:.15em;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
-.ft{display:flex;align-items:center;justify-content:space-between}.ft{gap:10px}.hm .gear{flex:0 1 230px;justify-content:center;gap:9px;min-height:58px;padding:0 8px;border-radius:17px;background:var(--panel);border:var(--bw) solid var(--ln);font-size:17px;font-weight:600;white-space:nowrap}.hm .gear>:first-child{flex:none}.hm .gear svg{width:25px;height:25px}.d4{display:grid;grid-template-columns:9px 9px;gap:3.5px}.d4 i{height:9px;border-radius:2.5px;background:var(--tx)}.d4 i:nth-child(2){background:var(--sel)}.d4 i:nth-child(3){background:var(--dim)}
+.ud i{font-style:normal;color:var(--gold)}.ft{display:flex;align-items:center;justify-content:space-between}.ft{gap:10px}.hm .gear{flex:0 1 230px;justify-content:center;gap:9px;min-height:58px;padding:0 8px;border-radius:17px;background:var(--panel);border:var(--bw) solid var(--ln);font-size:17px;font-weight:600;white-space:nowrap}.hm .gear>:first-child{flex:none}.hm .gear svg{width:25px;height:25px}.d4{display:grid;grid-template-columns:9px 9px;gap:3.5px}.d4 i{height:9px;border-radius:2.5px;background:var(--tx)}.d4 i:nth-child(2){background:var(--sel)}.d4 i:nth-child(3){background:var(--dim)}
 .tile{position:relative;display:block;padding:10px 10px 14px;border-radius:20px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:center;transition:transform .12s ease-out,opacity .25s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pic{display:block;padding:6px 2px;border-radius:13px;background:var(--bg);margin-bottom:12px}.tile b{display:block;font-size:16px;letter-spacing:-.02em}
 .tile button{position:absolute;inset:0;width:100%;border:0;background:none;border-radius:20px}.tile label{position:absolute;inset:0;z-index:1;cursor:pointer}.tile input{position:absolute;left:50%;top:50%;margin:0;opacity:0;pointer-events:none}
@@ -133,7 +133,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .imf.two .ph{--h:min(100cqh,122cqw)}.imf.two .ph:first-child{transform:translate(-92%,-50%)}.imf.two .ph:last-child{transform:translate(-18%,-50%)}
 /* cover */
 .cov{gap:1em}.cov .logo{margin:0;font-size:3.7em;font-weight:700}.cov .cl{font-size:1.5em;line-height:1.22;font-weight:600;letter-spacing:-.02em;text-align:center}.cov .cl i{font-style:normal;color:var(--gold)}
-.abb{display:flex;gap:10px}.abb button{flex:1;font-size:1.05em;min-height:max(50px,3.1em);border-radius:14px;border:var(--bw) solid var(--ln2);background:var(--panel);font-weight:600}.abb .go{border-color:var(--main);background:var(--main);color:var(--mt)}.hc .abb .go{border-color:#000}
+.abb{display:flex;gap:10px}#ver.fresh::after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.5em;border-radius:50%;background:var(--gold)}.abb button{flex:1;font-size:1.05em;min-height:max(50px,3.1em);border-radius:14px;border:var(--bw) solid var(--ln2);background:var(--panel);font-weight:600}.abb .go{border-color:var(--main);background:var(--main);color:var(--mt)}.hc .abb .go{border-color:#000}
 /* the short film: loaded only after a tap */
 .abb{flex-wrap:wrap}.abb #vdb{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:.5em;border-color:var(--sel);background:var(--gd)}#vdb svg{width:1.4em;height:1.4em;color:var(--gold)}#vdb small{font-size:.9em;font-weight:400;color:var(--dim)}
 #vd{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 58px) 0 calc(env(safe-area-inset-bottom,0px) + 28px);background:#101011;color:#ece8df}#vd[hidden]{display:none}#vd video{width:100%;height:100%;object-fit:contain}
@@ -191,7 +191,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 
 <button id="inst" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg><span id="instt">App installieren</span></button>
-<div class="ft"><button class="gear" id="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Einstellungen</button><button class="gear" id="about"><span class="d4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Über Denkart</button></div>
+<div class="ft"><button class="gear" id="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>Einstellungen</button><button class="gear" id="about"><span class="d4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ud">Über Denk<i>art</i></span></button></div>
 </main>
 <div id="prefs" role="dialog" aria-modal="true" aria-labelledby="prh" hidden><div class="wbx"><div class="hd"><h2 id="prh">Einstellungen</h2><button class="ib back" aria-label="Schließen">✕</button></div><div id="prb">
 <h3>Darstellung</h3>
@@ -218,7 +218,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 </div>
 <script>
 {
-const APP_VER='2026-12-23.4';
+const APP_VER='2026-12-23.5';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -355,6 +355,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-23.5":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Du findest es unter „Über Denkart“. Ein goldener Punkt zeigt dort, dass es Neues gibt."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-23.4":[{h:"Neue Bilder in „Über Denkart“",t:"Der Rundgang zeigt den neuen Startbildschirm der Spiele."}],
   "2026-12-23.3":[{h:"Video ohne eingeblendete Tasten",t:"Das Bild bleibt frei. Tippe auf das Video, um es anzuhalten und wieder zu starten."}],
   "2026-12-23.2":[{h:"Video in „Über Denkart“",t:"Ein kurzer Film mit Ton zeigt alle vier Spiele in 22 Sekunden. Du findest ihn auf der ersten Karte."}],
@@ -433,25 +434,33 @@ function open(cards,sub,title,btn){$('wnok').textContent=btn;$('wnh').textConten
 $('wn').onclick=e=>{if(['wn','wnx','wnok'].includes(e.target.id))$('wn').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('vd').hidden)film(false);else if(!$('wn').hidden)$('wn').hidden=true;else if(!$('prefs').hidden)$('prefs').querySelector('.back').click();else if(!$('ab').hidden)about(false)}});
 const mine=()=>Object.fromEntries(Object.entries(WHATS_NEW).map(([v,a])=>[v,a.map(e=>[e.h,e.t||''])]));
-// After an update: everything new since the last visit is marked and open, changed parts first. A game shown here does not show it again
+// After an update nothing opens by itself (Jo, 2026-12-23): what is new since the last look is remembered in dk-neu ({part: last version seen})
+// and marked in "Was ist neu" on the first card of the tour. The version keys are set all the same, so the games do not show it either.
+const unseen=()=>{try{return JSON.parse(ls.get('dk-neu'))||{}}catch(e){return{}}};
+const dot=()=>{const b=$('ver');if(b)b.classList.toggle('fresh',Object.keys(unseen()).length>0)};
 async function fresh(){
-  const since=new Map();let n=0,one='';
+  const u=unseen();
   for(const p of PARTS){
     const t=p===HOME?'':await inst(p),v=p===HOME?APP_VER:verOf(t),old=ls.get(p.ver);
     if(!v||(p!==HOME&&!old)||num(old)>=num(v))continue;
     if(old||SEEN){
-      const lo=old?num(old):num(v)-1,k=Object.keys(p===HOME?mine():news(t)).filter(x=>num(x)>lo&&num(x)<=num(v)).length;
-      if(k){since.set(p,lo);n+=k;one=p.n+' v'+v}
+      const lo=old?num(old):num(v)-1;
+      if(!(p.id in u)&&Object.keys(p===HOME?mine():news(t)).some(x=>num(x)>lo&&num(x)<=num(v)))u[p.id]=lo;
     }
     ls.set(p.ver,v);
   }
-  if(!n)return;
-  const c=await Promise.all([...since.keys(),...PARTS.filter(p=>!since.has(p))].map(p=>cardOf(p,since.has(p)?since.get(p):Infinity)));
-  open(c.filter(Boolean),n>1?n+' neue Versionen seit deinem letzten Besuch':'Neu in '+one,'Was ist neu','Los geht’s');
+  ls.set('dk-neu',JSON.stringify(u));dot();
+}
+// "Was ist neu" on the first card: parts with something new first, marked and open; looking at it clears the mark
+async function whatsNew(){
+  const u=unseen(),has=p=>p.id in u,n=PARTS.filter(has);
+  const c=await Promise.all([...n,...PARTS.filter(p=>!has(p))].map(p=>cardOf(p,has(p)?u[p.id]:Infinity)));
+  open(c.filter(Boolean),n.length?'Neues seit deinem letzten Blick ist markiert.':'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Was ist neu','Schließen');
+  ls.set('dk-neu','{}');dot();
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.
 // When a picture changes, raise PV, otherwise installed apps keep the old one.
-const PV=2,PIC={start:'Startseite mit vier Spielen','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
+const PV=3,PIC={start:'Startseite mit vier Spielen','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
 // y: which part of a cropped picture shows (0 = top, 100 = bottom)
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
 const hd=(a,b)=>'<h3><i>'+a+'</i>'+b+'</h3>',wd=l=>'<div class="wd">'+l.map(([a,b])=>'<div><b>'+a+'</b>'+(b?'<span>'+b+'</span>':'')+'</div>').join('')+'</div>',imgs=(c,...k)=>'<div class="im '+c+'">'+k.map(x=>im(x)).join('')+'</div>';
@@ -518,13 +527,13 @@ function build(){
   $('abs').addEventListener('click',e=>{const b=e.target.closest('.vg button');if(!b)return;mark(b,b.parentNode.childNodes);const t=b.parentNode.nextSibling;t.firstChild.textContent=b.textContent;t.lastChild.textContent=b.dataset.t});
   $('abg').onclick=()=>turn(1);$('vdb').onclick=()=>film(true);
   $('abs').querySelectorAll('.gs button').forEach(b=>b.onclick=()=>{about(false);pick(document.querySelector('.tile[data-g="'+b.dataset.g+'"]'))});
-  $('ver').onclick=async()=>open((await Promise.all(PARTS.map(p=>cardOf(p,Infinity)))).filter(Boolean),'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Was ist neu','Schließen');
+  $('ver').onclick=whatsNew;dot();
   // Load the remaining pictures in the background, so that swiping is smooth and the tour is complete offline
   setTimeout(()=>$('abs').querySelectorAll('img').forEach(m=>{m.loading='eager'}),1200);
 }
 // The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
 // After changing the file, raise VV.
-const VV=1;
+const VV=2;
 function film(on){
   const d=$('vd'),t=$('vdt');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
   if(!on){const v=d.querySelector('video');v.onerror=v.onpause=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true});return}
