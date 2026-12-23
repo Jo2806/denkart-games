@@ -32,6 +32,12 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - Buttons: "Neues Spiel" is gold. When a game is saved, "Weiterspielen" stands above it in gold and "Neues Spiel" only keeps a gold outline. "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon, leads to `../`) follows with a gap that is a little larger when no game is saved.
   - The last row holds "© 2026 Denkart Games" on the left and the version on the right.
   - Nothing scrolls: `fitStart()` adds the classes `f1` to `f4` one after another until everything fits, then scales the example into its box (`--ds`). The variables of the block start with `--s-`, so they don't get in the way of a game's own. On a tablet in landscape the title is on the left and the block on the right.
+- **Game screen** (Jo, 2026-12-23): all four games share the same head and the same CSS block (`/* ---- Game screen`, names and variables start with `gs-`). Change it in all of them.
+  - Bar with the gold home button, level and size, help, high scores and clock. Below it the wordmark on the left, the progress on the right and the line with the ring. `gsHead(type, size, count, progress)` fills it. While a variant is tested, its strip takes the place of the wordmark, so nothing moves.
+  - The board lies on one tile (`.gs-tile`), the keys on another (`.gs-keys`). The page behind is darker and the tiles have the ground colour, so the board keeps its contrast. No black border around the tiles in Kontrast. The elements of the board itself (grids, lines, islands, cells) don't change with the look.
+  - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
+  - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
+- **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
 ## Start page
 
@@ -43,7 +49,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - The variants (`kinds()`) repeat names and rules from the list in each game, and `ueber/arten-<game>.webp` holds their icons in the same order. When a game gets a new variant, update both and the numbers on the cards.
   - The Service Worker keeps the pictures. After changing one, raise `PV` in the script.
   - **Film** (`film()`, button on the first card): `video/denkart-games.mp4`, 22 seconds with a German voice, loaded only after a tap. No native controls (Jo, 2026-12-23): on the iPhone they stayed too long over the picture. A tap pauses and goes on. The Service Worker leaves it alone, because Safari requests videos in parts. After changing it, raise `VV`. The end of the film says that a computer voice speaks; the licence of the voice (Supertonic 3, OpenRAIL-M) requires that. It shows scenes of all four games, so check it too when one of them changes a lot.
-- **App icon:** `denkart-icon.svg` is the source (four tiles, one gold); the PNG files in 180, 192 and 512 px are rendered from it.
+- **App icon:** `denkart-icon.svg` is the source (four tiles, one gold; together 64 % of the edge, Jo 2026-12-23); the PNG files in 180, 192 and 512 px are rendered from it.
 - **Old scores** (`imp()`): the old games in Jo2806/Games copy their scores as text (`DENKART1{...}`), the settings of the start page take it in. Lists are merged as in `hsAdd()` of each game (top 20, no duplicates); `dk-imp` remembers which counters are already included. If a game changes the format of its scores, change `imp()` too.
 - The start page and the games start offline after the first visit.
 
