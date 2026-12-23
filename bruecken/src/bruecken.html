@@ -35,7 +35,7 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
   --rk:#46433c;--rks:#6e695e;--rkl:#86806f;--qt:#b9ad93;--wb:#c9b17a;--wf:#c9b17a;--wt:#1b1c1e;
   --mbg:#26272a;--mgl:#323337;--mgd:#2e2f33;--mis:#6a6964;--mvs:#8f7bbf;--mb:#c9b17a;--mt:#1b1c1e;--ptx:#cfcac0;
   /* Bojen, Schiffe, Maut, Nebel */
-  --by1:#c0645c;--by2:#e9e2d3;--sh:#8fa3b3;--shs:#dcd6c8;--shx:#d9776d;--tl:#22303a;--tls:#6f93ab;--tlt:#cfe0ec;--fg:#3f4349;--fg2:#4c5158;--fgs:#9aa1aa;
+  --by1:#c0645c;--by2:#e9e2d3;--sh:#8fa3b3;--shs:#dcd6c8;--shx:#d9776d;--tl:#22303a;--tls:#6f93ab;--tlt:#cfe0ec;--fg:#404145;--fg2:#6a6b70;--fg3:#2c2d30;--fgs:#9aa1aa;
   color-scheme:dark;box-sizing:border-box;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z,1));--bp:max(0px,calc(var(--sab) - var(--gapb,0px)));--sat:calc(env(safe-area-inset-top,0px) / var(--z,1));--st:calc(var(--sat) + 20px)}
 /* Sichere Oberkante (--st): Statusleiste/Dynamic Island + 20px. Alles, was oben eingeblendet wird (Banner, Listen, Fenster), beginnt dort; das Seitenlayout (body) bleibt bei + 12px */
 html.iostab{--st:max(calc(var(--sat) + 20px),calc(72px / var(--z,1)))}
@@ -232,7 +232,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .is .in{fill:none!important}
 .fs{stroke:var(--dim);stroke-linecap:round;opacity:.55}html.hc .fs,html.hc .fl{opacity:1}
 .fl{fill:var(--dim);font:500 11px Geist,-apple-system,system-ui,sans-serif}
-.fg{fill:var(--fg)}.fg2{fill:var(--fg2)}.fgo{animation:fgo .9s ease-out both}@keyframes fgo{from{opacity:1}to{opacity:0}}
+.fg{fill:var(--fg)}.fge{fill:none;stroke:var(--fg);stroke-linejoin:round}.fsl{stop-color:var(--fg2)}.fsd{stop-color:var(--fg3)}.fgo{animation:fgo .9s ease-out both}@keyframes fgo{from{opacity:1}to{opacity:0}}
 .is.sil :is(circle,rect){fill:var(--fg);stroke:var(--fgs);stroke-dasharray:3 3}
 html.hc .by.ok .by0,html.hc .by.ok .by1{stroke:#000}html.hc .tl.ok rect{fill:#ffd60a}html.hc .tl text{font-weight:700}
 @media (prefers-reduced-motion:reduce){.fgo{animation:none;opacity:0}}
@@ -309,7 +309,7 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
   --cl:#2f6fb0;--cf:#dceaf8;--ct:#1c4a7a;--vl:#7a5cc0;--vf:#f1ecfb;--vs:#9a83cf;--vt:#4a3388;--vof:#ddd0f6;--vos:#6a4bb5;--vot:#4a3388;
   --rk:#b4b0a6;--rks:#8b867a;--rkl:#e4e1d9;--qt:#7b6a3f;--wb:#b38a2c;--wf:#d6b565;--wt:#2a2210;
   --mbg:#f0f0f2;--mgl:#d9dade;--mgd:#e2e3e7;--mis:#9a9da6;--mvs:#7a5cc0;--mb:#d6b565;--mt:#2a2210;--ptx:#33353b;
-  --by1:#c4483c;--by2:#fff;--sh:#5f7688;--shs:#8b98a3;--shx:#c23b2e;--tl:#e4eef5;--tls:#5f8aa6;--tlt:#214a63;--fg:#cdd2d9;--fg2:#dde1e6;--fgs:#6c737d;color-scheme:light;background:var(--bg)}
+  --by1:#c4483c;--by2:#fff;--sh:#5f7688;--shs:#8b98a3;--shx:#c23b2e;--tl:#e4eef5;--tls:#5f8aa6;--tlt:#214a63;--fg:#c4c6ca;--fg2:#e4e5e8;--fg3:#a6a8ae;--fgs:#6c737d;color-scheme:light;background:var(--bg)}
 html.lt .main,html.lt #pzb,html.lt #wnok{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f}
@@ -335,7 +335,7 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
   --cl:#0b57d0;--cf:#cfe0ff;--ct:#062e6f;--vl:#8a1fd6;--vf:#fff;--vs:#8a1fd6;--vt:#5b0f94;--vof:#e6c8ff;--vos:#8a1fd6;--vot:#4a0a7a;
   --rk:#7a7a7a;--rks:#000;--rkl:#fff;--qt:#000;--wb:#000;--wf:#ffd60a;--wt:#000;
   --mbg:#fff;--mgl:#c4c4c4;--mgd:#d6d6d6;--mis:#000;--mvs:#8a1fd6;--mb:#ffd60a;--mt:#000;--ptx:#000;
-  --by1:#d0021b;--by2:#fff;--sh:#0b3d91;--shs:#0b3d91;--shx:#d0021b;--tl:#d6ecff;--tls:#000;--tlt:#000;--fg:#8d8d8d;--fg2:#a3a3a3;--fgs:#000;color-scheme:light;background:#fff}
+  --by1:#d0021b;--by2:#fff;--sh:#0b3d91;--shs:#0b3d91;--shx:#d0021b;--tl:#d6ecff;--tls:#000;--tlt:#000;--fg:#a8a8a8;--fg2:#dadada;--fg3:#8a8a8a;--fgs:#000;color-scheme:light;background:#fff}
 html.hc .main,html.hc #pzb,html.hc #wnok{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #000}
 html.hc #mb #cf.ghost{border:2px solid #000}
@@ -585,10 +585,14 @@ function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u|
       for(const o of offs)g+='<line class="'+c+'"'+ex+' stroke-width="'+(v===3?f(.07):bw)+'" x1="'+X(x1+nx*o)+'" y1="'+X(y1+ny*o)+'" x2="'+X(x2+nx*o)+'" y2="'+X(y2+ny*o)+'"/>'}
     // Über den Rand: die Brücke läuft auf beiden Seiten bis an den Rand des Randstreifens
     s+=m.wr[e]?'<g clip-path="url(#'+cid+')">'+g+"</g>":g}};
-  // Nebel: Wolken aus Feld und überstehendem Kreis. Brücken zu Umrissen liegen darüber, damit man sie sieht
-  const cloud=(v,c)=>{let a="",b="";for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]){const C=(r,ox,oy)=>{const cx=(x+.5+ox)*u,cy=(y+.5+oy)*u,R=r*u;return"M"+(cx-R).toFixed(1)+" "+cy.toFixed(1)+"a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(2*R).toFixed(1)+" 0a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(-2*R).toFixed(1)+" 0Z"};
-      a+="M"+(x*u).toFixed(1)+" "+(y*u).toFixed(1)+"h"+u+"v"+u+"h"+(-u)+"Z"+C(.57,0,0);const z=(x*7+y*13)%5;if(z<3)b+=C(.2+z*.06,(z-1)*.16,((x+y)%3-1)*.14)}
-    return'<g class="'+c+'"'+(c&&opt.fd?' style="animation-delay:'+opt.fd+'ms"':"")+'><path class="fg" d="'+a+'"/><path class="fg2" d="'+b+'"/></g>'};
+  // Nebel: graue Fläche mit weichem Rand, darin flache, breite Schwaden als Verläufe (nichts Rundes, das wie eine Insel aussieht).
+  // Brücken zu Umrissen liegen darüber, damit man sie sieht
+  const cloud=(v,c)=>{const id="fg"+(++CLIPN);let a="",b="";for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]){let n=1;while(x+n<w&&v[y*w+x+n])n++;a+="M"+(x*u).toFixed(1)+" "+(y*u).toFixed(1)+"h"+(n*u).toFixed(1)+"v"+f(1)+"h"+(-n*u).toFixed(1)+"Z";x+=n-1}
+    for(let k=0,y=-.3;y<h;k++,y+=.62){const q=x=>((y+.2*Math.sin(x*1.05+k*2.4)+.12*Math.sin(x*2.1+k*4.1))*u).toFixed(1);let d="M0 "+q(0);for(let x=.25;x<=w;x+=.25)d+="L"+(x*u).toFixed(1)+" "+q(x);
+      b+='<path fill="url(#'+id+(k%3===1?"d":"l")+')" d="'+d+"V"+((y+1.7)*u).toFixed(1)+'H0Z"/>'}
+    const g=(s,o)=>'<linearGradient id="'+id+s+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fs'+s+'" stop-opacity="0"/><stop offset=".45" class="fs'+s+'" stop-opacity="'+o+'"/><stop offset="1" class="fs'+s+'" stop-opacity="0"/></linearGradient>';
+    return'<g class="'+c+'"'+(c&&opt.fd?' style="animation-delay:'+opt.fd+'ms"':"")+'><clipPath id="'+id+'"><path d="'+a+'"/></clipPath>'+g("l",.5)+g("d",.45)+
+      [[.72,.12],[.58,.16],[.44,.22],[.3,.3],[.15,.45]].map(([q,o])=>'<path class="fge" stroke-width="'+f(q)+'" stroke-opacity="'+o+'" d="'+a+'"/>').join("")+'<path class="fg" d="'+a+'"/><g clip-path="url(#'+id+')">'+b+"</g></g>"};
   lines(true);
   if(opt.fv){if(!opt.fv.every(x=>x))s+=cloud(opt.fv.map(x=>x?0:1),"");if(opt.fo)s+=cloud(opt.fo,"fgo");lines(false)}
   s+='<g class="pvg"></g>';
@@ -626,7 +630,7 @@ function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesuc
   // Klassisch aus dem gemeinsamen Generator, die anderen Spielarten aus generateV (beide nur eindeutige Rätsel)
   const make=()=>cfg.md==="classic"||fog?fromCore(HashiCore.generate(s.w,s.h,cfg.lv,(Math.random()*4294967296)>>>0)):generateV(cfg.md,s.w,s.h,cfg.lv);
   // Schwer: in gut einer Sekunde mehrere Kandidaten verschärfen und den schwersten nehmen (mehrmals vorausdenken)
-  if(cfg.lv==="schwer")try{p=pickHard(make,1300)}catch(e){}
+  if(cfg.lv==="schwer")try{p=pickHard(make,cfg.md==="schiffe"?2200:1300)}catch(e){}
   for(let k=0;k<6&&!p;k++){try{p=make()}catch(e){}}
   // Nebel über ein fertiges klassisches Rätsel legen; passt keine Aufdeckung ohne Raten, ein anderes nehmen
   if(fog&&p){let q=foggy(p,cfg.lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),cfg.lv,250)}catch(e){}p=q}
@@ -868,12 +872,14 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const wBd=(m,u)=>{const p=exP(m),q=buildV(p);return boardSVG(p,q,p.sv,{u:u||40,ok:new Set(p.islands.map((_,i)=>i))})};
 const wMn=mini;
+const wNb=()=>{const p=exP("nebel"),m=buildV(p),v=fogVis(p,m);return boardSVG(p,m,p.sv,{u:40,fv:v,fg:fogView(p,m,v)})};
 const WN_PIC={
   banner:()=>wP('<div class="wnb"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></div>'),
   list:()=>wP('<div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div>'),
   help:()=>wP('<div class="wnw"><b>Anleitung</b><div class="wg"><i></i><i class="s"></i></div><div class="wr">'+hIs(3)+'<i></i></div><div class="wr">'+hIs(2,"ok")+'<i class="s"></i></div></div>'),
   install:()=>wP('<div class="wapp"><img src="'+$("icon").href+'" alt=""><small>Brücken</small></div>'),
   ring:()=>wP(wBd("ring")),
+  nebel:()=>wP(wNb()),
   frage:()=>wP('<div class="wnq">'+hIs("?")+'<span>→</span>'+hIs("?","ok")+'</div>'),
   modes:()=>wP('<div class="wmenu">'+["felsen","drei","ring"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
   six:()=>wP('<div class="wmenu">'+["schiffe","etagen","nebel"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
@@ -889,6 +895,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.9":[{img:"nebel",h:"Nebel ohne Kreise",t:"Der Nebel besteht jetzt aus weichen Grautönen und lässt sich nicht mehr mit Inseln verwechseln."},{h:"Schiffe: mehr zum Knobeln",t:"In Mittel und Schwer musst du jetzt darauf achten, kein Schiff einzuschließen, sonst geht das Rätsel nicht auf. Außerdem sind mehr Schiffe auf dem Brett, und sie liegen weiter innen."}],
   "2026-12-23.6":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
   "2026-12-23.5":[{img:"six",h:"Sechs neue Spielarten",t:"Bojen, Schiffe, Maut, Große Inseln, Zwei Etagen und Nebel, jede mit eigener Bestenliste. Die Regel steht jeweils in der Anleitung."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.6":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
