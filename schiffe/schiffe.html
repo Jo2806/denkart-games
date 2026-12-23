@@ -735,7 +735,7 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 </div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
-const APP_VER="2026-12-23.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2100,6 +2100,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.6":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],
   "2026-12-23.5":[{h:"Neuer Startbildschirm",t:"Der Name steht groß wie auf der Startseite, und Beispiel, Spielart und Auswahl sind in einem Block zusammengefasst."}],
   "2026-12-23.4":[{h:"Blaue Schiffe besser erkennbar",t:"Bei Farbflotten haben die blauen Schiffe jetzt eine helle Linie statt eines Punkts. Die Tasten unten zeigen sie genauso."}],
   "2026-12-23.3":[{h:"Ruhigerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
@@ -2205,7 +2206,8 @@ if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
   addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","wn","fz"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
-{const pv=ls.get("sv-ver");if(pv?verNum(pv)<verNum(APP_VER):SV_SEEN)showWn(pv);ls.set("sv-ver",APP_VER)}
+// After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
+{const pv=ls.get("sv-ver");if(pv?verNum(pv)<verNum(APP_VER):SV_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("schiffe"in u)){u.schiffe=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("sv-ver",APP_VER)}
 
 // Hidden diagnostics: tap the title (start screen) or the empty area of the top bar (game) 5 times quickly to toggle the viewport readout
 let dbgOn=false,dbgTaps=[],dbgLog=[],dbgSig="";
