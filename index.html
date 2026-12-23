@@ -262,7 +262,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-23.8';
+const APP_VER='2026-12-23.9';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -399,6 +399,7 @@ clock(ls.get('dk-clk')!=='1');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-23.9":[{h:"Schönere Bilder im Rundgang",t:"Sudoku und Brücken sind in „Über Denkart“ wieder ganz zu sehen, die Spielarten besser zu erkennen."}],
   "2026-12-23.8":[{h:"Neues Video in „Über Denkart“",t:"Es zeigt die neuen Spielfelder und Icons."}],
   "2026-12-23.7":[{h:"Neuer Look für alle Spiele",t:"Spielfelder und Icons passen jetzt zu den Startbildschirmen. Der Rundgang in „Über Denkart“ zeigt neue Bilder."},{h:"Neues App-Symbol",t:"Die vier Kacheln sind kleiner. Ein schon installiertes Symbol bleibt auf dem iPhone, wie es ist."}],
   "2026-12-23.6":[{h:"Neues aus den Spielen",t:"Der goldene Punkt bei „Was ist neu“ erscheint auch, wenn du ein Spiel direkt aktualisiert hast."}],
@@ -507,7 +508,8 @@ async function whatsNew(){
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.
 // When a picture changes, raise PV, otherwise installed apps keep the old one.
-const PV=5,PIC={start:'Startseite mit vier Spielen','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
+const PV=6,PIC={start:'Startseite mit vier Spielen','start-kacheln':'Die vier Spielkacheln der Startseite','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-kurz':'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-kurz':'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten'};
+// -kurz: taken on a lower screen, so head and whole board fit into a cropped picture; start-kacheln: the start page cut below the wordmark
 // y: which part of a cropped picture shows (0 = top, 100 = bottom)
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
 const hd=(a,b)=>'<h3><i>'+a+'</i>'+b+'</h3>',wd=l=>'<div class="wd">'+l.map(([a,b])=>'<div><b>'+a+'</b>'+(b?'<span>'+b+'</span>':'')+'</div>').join('')+'</div>',imgs=(c,...k)=>'<div class="im '+c+'">'+k.map(x=>im(x)).join('')+'</div>';
@@ -528,12 +530,12 @@ const TOUR=()=>[
 ['Die App',[
   ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">Vier Spiele. 46 Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>22 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
   ['sp',hd('Das Ziel:','Rätsel, die Spaß machen')+wd([['Schön ruhig','Keine Werbung, kein Lärm. Nur das Rätsel.'],['Nie langweilig','Vertraute Regeln, immer neue Ideen.'],['Offen für mehr','Vier Spiele sind erst der Anfang.']])+imgs('im1','bruecken-schiffe')],
-  ['',hd('Vier Spiele.','Eine App.')+'<div class="q4">'+[['Sudoku','sudoku',50],['Brücken','bruecken',50],['Wordle','wordle',0],['Schiffe','schiffe',0]].map(([n,k,y])=>'<div>'+im(k,y)+'<b>'+n+'</b></div>').join('')+'</div>'],
+  ['',hd('Vier Spiele.','Eine App.')+'<div class="q4">'+[['Sudoku','sudoku-kurz',0],['Brücken','bruecken-kurz',0],['Wordle','wordle',0],['Schiffe','schiffe',0]].map(([n,k,y])=>'<div>'+im(k,y)+'<b>'+n+'</b></div>').join('')+'</div>'],
   ['',hd('46 Spielarten.','Langeweile hat keine Chance.')+'<div class="q4">'+[['Sudoku','sudoku',5],['Brücken','bruecken',15],['Wordle','wordle',14],['Schiffe','schiffe',12]].map(([n,k,z])=>'<div><b><i>'+z+'</i>'+n+'</b>'+im(k+'-arten',3)+'</div>').join('')+'</div>'],
   ['sp',hd('Dunkel, hell','oder Kontrast')+wd([['Dein Look','Einmal gewählt, überall schön.'],['Gut lesbar','Schwarz auf Weiß, mit kräftigen Linien.']])+imgs('imf','start-hell','start-kontrast','start')],
   ['sp',hd('Zu Hause auf','jedem Gerät')+wd([['Ohne Werbung'],['Ohne Konto'],['Auch ohne Netz'],['','iPhone, iPad, Android und Browser']])+imgs('dev','ipad','bruecken')],
-  ['',hd('In drei Tipps','mitten im Spiel')+steps([['Spiel wählen','Vier Kacheln, ein Tipp','start',45],['Rätsel einstellen','Spielart, Größe, Stufe','sudoku-wahl',54],['Losspielen','Jeder Stand bleibt gespeichert','sudoku',50]])],
-  ['',hd('Geschafft?','Gleich weiter!')+steps([['Rekord knacken','Eigene Bestenliste je Spielart','sudoku-geschafft',48],['Alles passend','Einstellungen für alle Spiele','einstellungen',38],['Immer frisch','Ein Update für alles','neu',30]])]]],
+  ['',hd('In drei Tipps','mitten im Spiel')+steps([['Spiel wählen','Vier Kacheln, ein Tipp','start-kacheln',10],['Rätsel einstellen','Spielart, Größe, Stufe','sudoku-wahl',64],['Losspielen','Jeder Stand bleibt gespeichert','sudoku',50]])],
+  ['',hd('Geschafft?','Gleich weiter!')+steps([['Rekord knacken','Eigene Bestenliste je Spielart','sudoku-geschafft',48],['Alles passend','Einstellungen für alle Spiele','einstellungen',53],['Immer frisch','Ein Update für alles','neu',30]])]]],
 ['Sudoku',[opener('Sudoku','Der Klassiker mit Dreh','sudoku-killer','sudoku'),
   kinds('sudoku','Fünf Spielarten','Von 6×6 bis 16×16',[['Klassisch','Zeile, Spalte und Box'],['Diagonal','Auch beide Diagonalen ohne doppelte Ziffer'],['Windoku','Vier Zusatzblöcke ohne doppelte Ziffer'],['Jigsaw','Unregelmäßige Bereiche statt Boxen'],['Killer','Käfige mit Summen, kaum Vorgaben']]),
   play('Sudoku',[['Tippen','Erst das Feld, dann die Ziffer',cells(12,['',G(1,TX(80,36,7,'var(--gold)',20))])+[6,7,8].map((n,i)=>RC(26+i*37,62,34,34,'var(--panel)',LN)+TX(43+i*37,85,n)).join('')+tap(80,90,0)],

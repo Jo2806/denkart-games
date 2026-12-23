@@ -656,6 +656,9 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 #start #demo{--c:15px}#start #demo .dw{padding:0;border:0;background:none;box-shadow:none}#start #flb{height:calc(var(--s-ln) + 8px);margin-top:9px;border-radius:14px;background:var(--bg);border-color:transparent;box-shadow:none}#start.f4 #flb small{display:none}html.hc #start #flb{border:2px solid #000}#start #dly{margin-top:14px}#start #dly .dc{background:var(--bg);border-color:transparent}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
+/* Previews in the list of variants: one rounded tile, same block in Brücken, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
+.mo{min-height:0;padding:8px 9px 8px 14px}.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40;overflow:visible}
+html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
 /* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
    Bar with the gold home button, below it the wordmark with the progress and the line with the ring,
    then the board on one tile and the keys on another. The page behind is darker, the tiles have the ground colour (--bg),
@@ -842,7 +845,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2214,6 +2217,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.9":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
   "2026-12-23.8":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.7":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle Schiffe gesetzt oder alle Felder ausgefüllt sind. Antippen kannst du ihn jederzeit."}],
   "2026-12-23.6":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],

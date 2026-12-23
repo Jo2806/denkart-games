@@ -400,6 +400,10 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 #start #demo svg{display:block;width:180px;height:auto;overflow:visible}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
+/* Previews in the list of variants: one rounded tile, same block in Brücken, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
+.mo{min-height:0;padding:8px 9px 8px 14px}.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40;overflow:visible}
+html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
+.mo svg .mbg{fill:transparent}.mo svg .bl{stroke-width:1.5}html:not(.lt):not(.hc) .mo svg{--br:#d8c08a}html:not(.lt):not(.hc) .mo svg .is circle{stroke:#b9b5ab}
 /* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
    Bar with the gold home button, below it the wordmark with the progress and the line with the ring,
    then the board on one tile and the keys on another. The page behind is darker, the tiles have the ground colour (--bg),
@@ -991,6 +995,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.14":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
   "2026-12-23.13":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.12":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen. Das Netz sitzt immer genau in der Mitte."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle sichtbaren Inseln genug Brücken haben. Antippen kannst du ihn jederzeit."}],
   "2026-12-23.11":[{h:"„Was ist neu“ öffnet sich nicht mehr von selbst",t:"Nach einem Update spielst du gleich weiter. Alles Neue steht auf der Startseite unter „Über Denkart“ und hier hinter der Versionsnummer."}],

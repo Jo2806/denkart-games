@@ -38,6 +38,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
   - In the installed app on iPhone and iPad (`html.gt`, set from `navigator.standalone`) the head starts 32px below the status bar (22px on low screens, 24px on the iPad), because iOS blurs the zone above. The head is 8px flatter there to give back part of the height.
   - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
+- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle and Schiffe. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
 ## Start page
