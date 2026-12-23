@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Brücken</title>
-<meta name="claude:search" content="Brücken, a Hashi (bridges) puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals and wrap-around.">
+<meta name="claude:search" content="Brücken, a Hashi (bridges) puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals, wrap-around, buoys, ships, tolls, large islands, two floors and fog.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,8 +17,8 @@ if(t==="light"){r.classList.add("lt");if(m)m.content="#f0f0f2";if(b)b.content="d
 else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.content="default"}})();
 </script>
 <script>
-// Safari-Tab auf iPhone/iPad (nicht die Home-Bildschirm-App): meldet die Safe Area teils als 0, darum dort eine Untergrenze für die obere Linie (html.iostab)
-(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Safari-Tab auf iPhone/iPad (nicht die Home-Bildschirm-App): meldet die Safe Area teils als 0, darum dort eine Untergrenze für die obere Linie (html.iostab). Eingebettet (Vorschau eines Entwurfs) liegt keine Statusleiste über der Seite
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone&&self===top)document.documentElement.classList.add("iostab")}catch(e){}})();
 // Opened from the start page: a late second tap on the tile lands here and must not press a button
 (function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
 ["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
@@ -34,6 +34,8 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
   --cl:#8db9dc;--cf:#1d2b37;--ct:#d6e8f6;--vl:#b6a3da;--vf:#262131;--vs:#7d6aa8;--vt:#e6ddf7;--vof:#2d2541;--vos:#b39ddb;--vot:#cbb6f2;
   --rk:#46433c;--rks:#6e695e;--rkl:#86806f;--qt:#b9ad93;--wb:#c9b17a;--wf:#c9b17a;--wt:#1b1c1e;
   --mbg:#26272a;--mgl:#323337;--mgd:#2e2f33;--mis:#6a6964;--mvs:#8f7bbf;--mb:#c9b17a;--mt:#1b1c1e;--ptx:#cfcac0;
+  /* Bojen, Schiffe, Maut, Nebel */
+  --by1:#c0645c;--by2:#e9e2d3;--sh:#8fa3b3;--shs:#dcd6c8;--shx:#d9776d;--tl:#22303a;--tls:#6f93ab;--tlt:#cfe0ec;--fg:#3f4349;--fg2:#4c5158;--fgs:#9aa1aa;
   color-scheme:dark;box-sizing:border-box;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z,1));--bp:max(0px,calc(var(--sab) - var(--gapb,0px)));--sat:calc(env(safe-area-inset-top,0px) / var(--z,1));--st:calc(var(--sat) + 20px)}
 /* Sichere Oberkante (--st): Statusleiste/Dynamic Island + 20px. Alles, was oben eingeblendet wird (Banner, Listen, Fenster), beginnt dort; das Seitenlayout (body) bleibt bei + 12px */
 html.iostab{--st:max(calc(var(--sat) + 20px),calc(72px / var(--z,1)))}
@@ -127,18 +129,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .bl.hin{animation:hin 1.6s ease-out}
 @keyframes hin{0%,35%{stroke:var(--hin)}100%{stroke:var(--br)}}
 .pv{stroke:var(--gold);stroke-linecap:round;opacity:.5}
-.is circle{fill:var(--tile);stroke:var(--is)}
+.is :is(circle,rect){fill:var(--tile);stroke:var(--is)}
 .is text{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
-.is.ok circle{fill:var(--gold-d);stroke:var(--gold)}
+.is.ok :is(circle,rect){fill:var(--gold-d);stroke:var(--gold)}
 .is.ok text{fill:var(--gold)}
-.is.ov circle{stroke:var(--red)}
+.is.ov :is(circle,rect){stroke:var(--red)}
 .is.ov text{fill:var(--rt)}
 .bl.cm{stroke:var(--cl)}
-.is.cm circle{fill:var(--cf);stroke:var(--cl)}
+.is.cm :is(circle,rect){fill:var(--cf);stroke:var(--cl)}
 .is.cm text{fill:var(--ct)}
 .is.cm.ok text{fill:var(--gold)}
 .won .bl{stroke:var(--wb)}
-.won .is circle{fill:var(--wf);stroke:var(--wb)}
+.won .is :is(circle,rect){fill:var(--wf);stroke:var(--wb)}
 .won .is text{fill:var(--wt)}
 #pal{display:flex;gap:4px;flex:none}
 .pb{flex:1;min-width:0;height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);padding:0}
@@ -209,25 +211,36 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .mo+.mo{margin-top:2px}
 .mo .t{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .mo svg{width:50px;height:50px;flex:none;display:block}
-@media (max-height:760px){.mo{min-height:52px;padding-block:4px}.mo svg{width:42px;height:42px}}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}#md .chv{transition:none}}
 /* Spielarten auf dem Brett */
 .rk{fill:var(--rk);stroke:var(--rks)}.rk2{fill:none;stroke:var(--rkl);stroke-linecap:round}
 .ul{stroke:var(--bg)}
 .gl.gd{stroke:var(--gd)}.mini .gl.gd{stroke:var(--mgd)}
-.is.c1 circle{fill:var(--vf);stroke:var(--vs)}.is.c1 text{fill:var(--vt)}
-.is.c1.ok circle{fill:var(--vof);stroke:var(--vos)}.is.c1.ok text{fill:var(--vot)}
+.is.c1 :is(circle,rect){fill:var(--vf);stroke:var(--vs)}.is.c1 text{fill:var(--vt)}
+.is.c1.ok :is(circle,rect){fill:var(--vof);stroke:var(--vos)}.is.c1.ok text{fill:var(--vot)}
 .bl.c1{stroke:var(--vl)}
 .is.q text{fill:var(--qt)}
 .won .is.q text{fill:var(--wt)}
 .is.rv{transform-box:fill-box;transform-origin:center}.is.rv .rn{opacity:0}
 @media (prefers-reduced-motion:reduce){.is.rv .rn{opacity:1}.is.rv .rq{display:none}}
+.by0{fill:none;stroke:var(--by2)}.by1{fill:none;stroke:var(--by1)}.by.ok .by0,.by.ok .by1{stroke:var(--gold)}
+.sh path{fill:var(--sh)}.sh .sl{fill:var(--shs)}.sh.no path{fill:var(--shx)}
+.tl rect{fill:var(--tl);stroke:var(--tls)}.tl text{fill:var(--tlt);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;text-anchor:middle}
+.tl.ok rect{fill:var(--gold-d);stroke:var(--gold)}.tl.ok text{fill:var(--gold)}.tl.ov rect{stroke:var(--red)}.tl.ov text{fill:var(--rt)}
+.won .tl rect,.won .tl text{opacity:.75}
+.is .in{fill:none!important}
+.fs{stroke:var(--dim);stroke-linecap:round;opacity:.55}html.hc .fs,html.hc .fl{opacity:1}
+.fl{fill:var(--dim);font:500 11px Geist,-apple-system,system-ui,sans-serif}
+.fg{fill:var(--fg)}.fg2{fill:var(--fg2)}.fgo{animation:fgo .9s ease-out both}@keyframes fgo{from{opacity:1}to{opacity:0}}
+.is.sil :is(circle,rect){fill:var(--fg);stroke:var(--fgs);stroke-dasharray:3 3}
+html.hc .by.ok .by0,html.hc .by.ok .by1{stroke:#000}html.hc .tl.ok rect{fill:#ffd60a}html.hc .tl text{font-weight:700}
+@media (prefers-reduced-motion:reduce){.fgo{animation:none;opacity:0}}
 .wnq{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--dim)}
 .rf{fill:none;stroke:rgba(201,177,122,.42)}
 .gl.gr{stroke:var(--gd);stroke-dasharray:3 4}
 .won .bl.c1{stroke:var(--wb)}
-.mini .is circle{fill:var(--tile);stroke:var(--mis)}.mini .is.c1 circle{stroke:var(--mvs)}.mini .gl{stroke:var(--mgl)}.mbg{fill:var(--mbg)}
+.mini .is :is(circle,rect){fill:var(--tile);stroke:var(--mis)}.mini .is.c1 :is(circle,rect){stroke:var(--mvs)}.mini .gl{stroke:var(--mgl)}.mbg{fill:var(--mbg)}
 .hsn{display:block}
 .hsm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px 8px;padding:0 10px}
 .hsm::-webkit-scrollbar{display:none}
@@ -295,12 +308,13 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
   --gl:#d9dade;--gd:#e2e3e7;--is:#9a9da6;--rt:#b3402f;--blk:#e0402a;--hin:#e8b21e;
   --cl:#2f6fb0;--cf:#dceaf8;--ct:#1c4a7a;--vl:#7a5cc0;--vf:#f1ecfb;--vs:#9a83cf;--vt:#4a3388;--vof:#ddd0f6;--vos:#6a4bb5;--vot:#4a3388;
   --rk:#b4b0a6;--rks:#8b867a;--rkl:#e4e1d9;--qt:#7b6a3f;--wb:#b38a2c;--wf:#d6b565;--wt:#2a2210;
-  --mbg:#f0f0f2;--mgl:#d9dade;--mgd:#e2e3e7;--mis:#9a9da6;--mvs:#7a5cc0;--mb:#d6b565;--mt:#2a2210;--ptx:#33353b;color-scheme:light;background:var(--bg)}
+  --mbg:#f0f0f2;--mgl:#d9dade;--mgd:#e2e3e7;--mis:#9a9da6;--mvs:#7a5cc0;--mb:#d6b565;--mt:#2a2210;--ptx:#33353b;
+  --by1:#c4483c;--by2:#fff;--sh:#5f7688;--shs:#8b98a3;--shx:#c23b2e;--tl:#e4eef5;--tls:#5f8aa6;--tlt:#214a63;--fg:#cdd2d9;--fg2:#dde1e6;--fgs:#6c737d;color-scheme:light;background:var(--bg)}
 html.lt .main,html.lt #pzb,html.lt #wnok{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f}
 html.lt .len.on,html.lt #md,html.lt .tho.on,html.lt .mo.on,html.lt .hmd,html.lt .wmenu div.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
-html.lt .is.ok:not(.c1):not(.cm) circle{stroke:#b38a2c}
+html.lt .is.ok:not(.c1):not(.cm) :is(circle,rect){stroke:#b38a2c}
 html.lt #ttl{color:#33353b}
 html.lt #demo{background:#fff;box-shadow:0 1px 2px rgba(20,22,30,.06),0 8px 22px rgba(20,22,30,.07)}html.lt #demo .ul{stroke:#fff}
 html.lt .rf{stroke:rgba(179,138,44,.6)}
@@ -320,7 +334,8 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
   --gl:#b5b5b5;--gd:#cccccc;--is:#000;--rt:#b00015;--blk:#d0021b;--hin:#ffc400;
   --cl:#0b57d0;--cf:#cfe0ff;--ct:#062e6f;--vl:#8a1fd6;--vf:#fff;--vs:#8a1fd6;--vt:#5b0f94;--vof:#e6c8ff;--vos:#8a1fd6;--vot:#4a0a7a;
   --rk:#7a7a7a;--rks:#000;--rkl:#fff;--qt:#000;--wb:#000;--wf:#ffd60a;--wt:#000;
-  --mbg:#fff;--mgl:#c4c4c4;--mgd:#d6d6d6;--mis:#000;--mvs:#8a1fd6;--mb:#ffd60a;--mt:#000;--ptx:#000;color-scheme:light;background:#fff}
+  --mbg:#fff;--mgl:#c4c4c4;--mgd:#d6d6d6;--mis:#000;--mvs:#8a1fd6;--mb:#ffd60a;--mt:#000;--ptx:#000;
+  --by1:#d0021b;--by2:#fff;--sh:#0b3d91;--shs:#0b3d91;--shx:#d0021b;--tl:#d6ecff;--tls:#000;--tlt:#000;--fg:#8d8d8d;--fg2:#a3a3a3;--fgs:#000;color-scheme:light;background:#fff}
 html.hc .main,html.hc #pzb,html.hc #wnok{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #000}
 html.hc #mb #cf.ghost{border:2px solid #000}
@@ -331,9 +346,9 @@ html.hc .len.on,html.hc #md,html.hc .tho.on,html.hc .mo.on,html.hc .hmd,html.hc 
 html.hc .len.on{font-weight:700}
 html.hc #md{padding:0 13px 0 15px} /* gleicht den dickeren Rahmen aus */
 html.hc .is text{font-weight:700}
-html.hc .is circle{stroke-width:2px}html.hc .mini .is circle{stroke-width:1.2px}
-html.hc .is.ok:not(.c1):not(.cm) circle{fill:#ffd60a}
-html.hc .is.ov circle{stroke-width:3.5px}
+html.hc .is :is(circle,rect){stroke-width:2px}html.hc .mini .is :is(circle,rect){stroke-width:1.2px}
+html.hc .is.ok:not(.c1):not(.cm) :is(circle,rect){fill:#ffd60a}
+html.hc .is.ov :is(circle,rect){stroke-width:3.5px}
 html.hc #ttl{color:#000}
 html.hc #demo{background:#fff;border-color:#000;box-shadow:inset 0 0 0 1px #000}
 html.hc .rf{stroke:#000}
@@ -384,6 +399,21 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 #start #demo,#start.f1 #demo,#start.f2 #demo,#start.f3 #demo{position:absolute;left:calc(25% + 6px);top:55%;transform:translate(-50%,-50%);margin:0;padding:20px 26px;border-radius:26px}
 }
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start #demo svg{width:min(340px,30vw)!important}}
+/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+.mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
+.mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border:2px solid #000}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px}
+.mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--dl) 0%,transparent),var(--dl) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgh:empty{padding:14px 0 0}
+.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
+html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
+.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
+.mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
 </style>
 </head>
 <body>
@@ -424,7 +454,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <div id="toast"></div>
 <div id="mo" hidden><div class="hbox" id="mb"></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
 /* Hashi (Brückenrätsel): Generator, Löser, Eindeutigkeitsprüfung.
    Läuft im Browser (Web Worker) und in Node (für Tests). */
@@ -815,7 +845,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 
 </script>
 <script>
-const APP_VER="2026-12-22.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -846,14 +876,20 @@ try{const c=document.createElement("canvas");c.width=c.height=180;drawIcon(c);$(
 // ---- Settings ----
 // Game sizes: grid in cells (width x height). Portrait format for the larger ones, so they fill the phone screen.
 const SZ={klein:{n:"Klein",w:7,h:7},mittel:{n:"Mittel",w:9,h:9},gross:{n:"Groß",w:10,h:13},mega:{n:"Mega",w:12,h:17}},SZK=["klein","mittel","gross","mega"];
+// Zwei Etagen: zwei Bretter dieser Größe übereinander, zusammen etwa so groß wie das normale Brett
+const SZE={klein:{w:6,h:5},mittel:{w:7,h:7},gross:{w:9,h:8},mega:{w:11,h:9}},szOf=(m,z)=>m==="etagen"?SZE[z]:SZ[z];
+const dimTx=p=>p.fl?"2 × "+p.w+"×"+p.fl:p.w+"×"+p.h;
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"];
 // Difficulty diamond as in the printed booklet: empty = easy, lower half filled = medium, filled = hard
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
 // ---- Spielarten (Varianten) ----
 // Alle Spielarten nutzen dasselbe Modell: Kanten zwischen Inseln mit Wegpunkten (für Kreuzungen) und Zeichen-Segmenten.
-// p.mode: classic|felsen|drei|frage|baum|kreuz|netze|diag|ring · p.rocks: [[x,y]] · p.col: Farbe je Insel (0/1)
+// p.mode: Schlüssel aus MD · p.rocks: [[x,y]] · p.col: Farbe je Insel (0/1)
 // p.hid: Inseln mit „?“ · p.sv: Lösung je Kante (in der Reihenfolge von buildV)
+// p.buoys, p.ships: [[x,y]] · p.toll: [[x,y,Zahl]] · p.big: [[Insel,Breite,Höhe]], Inselfeld x,y ist oben links
+// p.fl: Höhe einer Etage (Brett = obere Etage, eine Zeile Abstand, untere Etage) · p.stairs: Inseln auf beiden Etagen
+// p.fog: {r,s:[[x,y]]} anfangs freie Stellen im Nebel · p.clr: Inseln, um die sich der Nebel schon gelichtet hat
 // Klassische Rätsel kommen aus HashiCore.generate. Für die anderen Spielarten gibt es hier einen eigenen Löser,
 // der die Zusatzregeln kennt, und einen Generator, der nur Rätsel mit genau einer Lösung liefert.
 // n: Name, d: kurze Zeile in der Liste, r: Regel oben in der Anleitung
@@ -866,17 +902,30 @@ const MD={
   kreuz:{n:"Kreuzungen",d:"Brücken dürfen übereinander führen",r:"Brücken dürfen übereinander führen und sich kreuzen. Alle anderen Regeln bleiben gleich."},
   netze:{n:"Zwei Netze",d:"Gold und Violett bilden je ein eigenes Netz",r:"Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und dürfen sich auch zwischen den Netzen nicht kreuzen."},
   diag:{n:"Diagonalen",d:"Brücken auch schräg im 45°-Winkel",r:"Brücken laufen auch schräg im 45°-Winkel. Du wischst dafür in acht Richtungen. Auch schräge Brücken dürfen sich nicht kreuzen."},
-  ring:{n:"Ringwelt",d:"Brücken führen über den Rand hinaus",r:"Das Brett ist an den Rändern verbunden: Eine Brücke darf am Rand hinaus und auf der gegenüberliegenden Seite wieder herein. Solche Brücken siehst du im Streifen um das Brett."}},MDK=Object.keys(MD);
+  ring:{n:"Ringwelt",d:"Brücken führen über den Rand hinaus",r:"Das Brett ist an den Rändern verbunden: Eine Brücke darf am Rand hinaus und auf der gegenüberliegenden Seite wieder herein. Solche Brücken siehst du im Streifen um das Brett."},
+  bojen:{n:"Bojen",d:"Über jede Boje muss eine Brücke führen",r:"Im Wasser schwimmen Bojen. Über jede Boje muss am Ende eine Brücke führen, einfach oder doppelt. Eine überbrückte Boje wechselt die Farbe."},
+  schiffe:{n:"Schiffe",d:"Jedes Schiff braucht freie Fahrt zum Rand",r:"Jedes Schiff muss den Rand des Bretts erreichen können. Es fährt waagerecht und senkrecht über freies Wasser, nicht schräg. Inseln und Brücken versperren ihm den Weg, und über das Schiff selbst führt keine Brücke. Ein eingeschlossenes Schiff wird rot."},
+  maut:{n:"Maut",d:"Rauten zählen die Brücken ringsum",r:"Die Zahl in einer Raute sagt, auf wie vielen der vier Felder direkt daneben (oben, unten, links, rechts) eine Brücke liegt. Eine doppelte Brücke zählt dabei einfach, Inseln zählen nicht. Über die Raute selbst führt keine Brücke."},
+  gross:{n:"Große Inseln",d:"Lange Inseln mit mehr Anlegestellen",r:"Manche Inseln sind zwei oder drei Felder lang. An jedem ihrer Felder können Brücken anlegen, auch mehrere nebeneinander zur selben Nachbarinsel. Die Zahl zählt alle Brücken der ganzen Insel."},
+  etagen:{n:"Zwei Etagen",d:"Zwei Bretter, durch Treppen verbunden",r:"Zwei Bretter liegen übereinander. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen an derselben Stelle und haben auf jeder mindestens eine Brücke. Ihre Zahl zählt die Brücken beider Etagen zusammen. Über die Treppen müssen alle Inseln ein einziges Netz bilden."},
+  nebel:{n:"Nebel",d:"Fertige Inseln lichten den Nebel",r:"Anfangs siehst du nur einen Teil des Bretts. Von den nächsten Inseln im Nebel erkennst du den Umriss, aber keine Zahl. Bis dorthin kannst du schon bauen. Hat eine Insel genau die richtigen Brücken, lichtet sich der Nebel um sie herum und bei den verbundenen Inseln. Bleibt er liegen, stimmt dort noch etwas nicht. Raten musst du nie."}};
+// Reihenfolge in Auswahl und Bestenliste: Ähnliches beieinander, von klassisch bis ganz anders. [Überschrift, Spielarten]
+const GRP=[["Original",["classic"]],["Streng",["baum","netze"]],["Im Wasser",["felsen","bojen","maut","schiffe"]],["Andere Brücken",["drei","kreuz","diag"]],["Andere Hinweise",["frage","nebel"]],["Ganz anders",["gross","ring","etagen"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
 const MXB=m=>m==="drei"?3:2;
 
 function buildV(p){
   const w=p.w,h=p.h,I=p.islands,n=I.length,mode=p.mode||"classic",wrap=mode==="ring",col=p.col||[];
-  const pos=new Map();I.forEach((q,i)=>pos.set(q[1]*w+q[0],i));
-  const rock=new Set((p.rocks||[]).map(r=>r[1]*w+r[0]));
+  // Felder je Insel: meist eins, große Inseln mehrere, Treppen eins je Etage
+  const cells=I.map(q=>[[q[0],q[1]]]);
+  for(const [i,bw,bh] of p.big||[]){cells[i]=[];for(let y=0;y<bh;y++)for(let x=0;x<bw;x++)cells[i].push([I[i][0]+x,I[i][1]+y])}
+  for(const i of p.stairs||[])cells[i].push([I[i][0],I[i][1]+p.fl+1]);
+  const pos=new Map();cells.forEach((l,i)=>l.forEach(c=>pos.set(c[1]*w+c[0],i)));
+  const rock=new Set([...(p.rocks||[]),...(p.ships||[]),...(p.toll||[])].map(r=>r[1]*w+r[0]));
+  if(p.fl)for(let x=0;x<w;x++)rock.add(p.fl*w+x);
   const dirs=mode==="diag"?[[1,0],[0,1],[1,1],[1,-1]]:[[1,0],[0,1]];
-  const ea=[],eb=[],keys=[],dir=[],len=[],wr=[],sig=[];
-  for(let i=0;i<n;i++)dirs.forEach(([dx,dy],di)=>{let x=I[i][0],y=I[i][1],L=0,k=[],wd=false;
+  const ea=[],eb=[],keys=[],dir=[],len=[],wr=[],sig=[],pa=[],pb=[];
+  for(let i=0;i<n;i++)for(const c0 of cells[i])dirs.forEach(([dx,dy],di)=>{let x=c0[0],y=c0[1],L=0,k=[],wd=false;
     for(let s=0;s<Math.max(w,h);s++){
       let nx=x+dx,ny=y+dy;
       if(dx===1&&dy!==0)k.push("d"+(2*x+1)+","+(2*y+dy));      // Mittelpunkt eines Diagonalschritts
@@ -885,7 +934,7 @@ function buildV(p){
       if(rock.has(y*w+x))return;
       const j=pos.get(y*w+x);
       if(j!==undefined){if(j===i)return;if(mode==="netze"&&(col[i]|0)!==(col[j]|0))return;
-        ea.push(i);eb.push(j);keys.push(k);dir.push([dx,dy]);len.push(L);wr.push(wd);sig.push(i+"-"+j+"-"+di+(wd?"w":""));return}
+        ea.push(i);eb.push(j);keys.push(k);dir.push([dx,dy]);len.push(L);wr.push(wd);pa.push(c0);pb.push([x,y]);sig.push(i+"-"+j+"-"+di+(mode==="gross"||mode==="etagen"?"@"+(di?x:y):"")+(wd?"w":""));return}
       k.push("p"+x+","+y)}});
   const E=ea.length,xo=Array.from({length:E},()=>[]),own=new Map();
   for(let e=0;e<E;e++)for(const k of keys[e]){if(!own.has(k))own.set(k,[]);own.get(k).push(e)}
@@ -893,10 +942,30 @@ function buildV(p){
   const cross=mode==="kreuz"?xo.map(()=>[]):xo;
   const inc=Array.from({length:n},()=>[]);for(let e=0;e<E;e++){inc[ea[e]].push(e);inc[eb[e]].push(e)}
   // Zeichen-Segmente in Gitterkoordinaten; über den Rand: zwei Stücke, die am Rand abgeschnitten werden
-  const seg=[];for(let e=0;e<E;e++){const a=I[ea[e]],b=I[eb[e]],[dx,dy]=dir[e],L=len[e];
+  const seg=[];for(let e=0;e<E;e++){const a=pa[e],b=pb[e],[dx,dy]=dir[e],L=len[e];
     seg.push(wr[e]?[[a[0],a[1],a[0]+dx*L,a[1]+dy*L],[b[0]-dx*L,b[1]-dy*L,b[0],b[1]]]:[[a[0],a[1],b[0],b[1]]])}
   const need=I.map(q=>q[2]);
-  return{n,E,ea,eb,inc,cross,xo,dir,wr,seg,sig,need,keys,mx:MXB(mode)}}
+  const m={n,E,ea,eb,inc,cross,xo,dir,wr,seg,sig,need,keys,cells,pa,pb,mx:MXB(mode)};
+  // Treppen: Brücken je Etage; in der Lösung braucht jede Treppe auf beiden Etagen mindestens eine
+  if(p.stairs)m.stf=p.stairs.flatMap(i=>[0,1].map(k=>inc[i].filter(e=>(pa[e][1]>p.fl?1:0)===k)));
+  if(p.buoys)m.by=p.buoys.map(([x,y])=>own.get("p"+x+","+y)||[]);
+  // Neben einer Mautstelle liegt je Seite höchstens eine mögliche Brücke (quer dazu), q[2] ist die Zahl
+  if(p.toll)m.tl=p.toll.map(q=>({q,e:[[1,0],[-1,0],[0,1],[0,-1]].flatMap(([dx,dy])=>own.get("p"+(q[0]+dx)+","+(q[1]+dy))||[])}));
+  if(p.ships){m.w=w;m.h=h;m.sh=p.ships.map(q=>q[1]*w+q[0]);m.wall=new Uint8Array(w*h);for(const c of pos.keys())m.wall[c]=1;
+    m.ec=keys.map(k=>k.filter(s=>s[0]==="p").map(s=>{const [x,y]=s.slice(1).split(",").map(Number);return y*w+x}))}
+  return m}
+// Schiffe: kürzester Weg (Felder) vom Feld s über freies Wasser bis zu einem Randfeld, sonst null. bl: gesperrte Felder
+function shipWay(m,bl,s){const{w,h}=m,from=new Int32Array(w*h).fill(-1),q=[s];from[s]=s;
+  for(let k=0;k<q.length;k++){const c=q[k],x=c%w,y=(c-x)/w;
+    if(!x||!y||x===w-1||y===h-1){const r=[c];let a=c;while(from[a]!==a)r.push(a=from[a]);return r.reverse()}
+    for(const d of [c-1,c+1,c-w,c+w])if(from[d]<0&&!bl[d]){from[d]=c;q.push(d)}}
+  return null}
+const shipBl=(m,v)=>{const b=m.wall.slice();for(let e=0;e<m.E;e++)if(v[e]>0)for(const c of m.ec[e])b[c]=1;return b};
+// Zusatzregeln der Spielart für eine Belegung: je Boje, Mautstelle und Schiff, ob sie erfüllt ist
+const xState=(m,sv)=>({by:(m.by||[]).map(l=>l.some(e=>sv[e]>0)),tl:(m.tl||[]).map(t=>t.e.filter(e=>sv[e]>0).length),sh:m.sh?(b=>m.sh.map(s=>!!shipWay(m,b,s)))(shipBl(m,sv)):[]});
+const stairOk=(m,sv)=>m.stf.every(l=>l.some(e=>sv[e]>0));
+const xOk=(m,sv)=>{if(m.stf&&!stairOk(m,sv))return false;if(!m.by&&!m.tl&&!m.sh)return true;const x=xState(m,sv);return x.by.every(a=>a)&&x.sh.every(a=>a)&&x.tl.every((a,k)=>a===m.tl[k].q[2])};
+const reToll=(m,sv)=>{for(const t of m.tl||[])t.q[2]=t.e.filter(e=>sv[e]>0).length};
 
 const svOf=(m,pairs)=>{const sv=new Int8Array(m.E),k=new Map();for(let e=0;e<m.E;e++)k.set(Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e])+(m.wr[e]?"w":""),e);
   for(const [a,b,v,w] of pairs){const e=k.get(Math.min(a,b)+"-"+Math.max(a,b)+(w?"w":""));if(e!==undefined)sv[e]=v}return Array.from(sv)};
@@ -913,12 +982,12 @@ const remapSv=(m0,sv,m1)=>{const v=new Map();for(let e=0;e<m0.E;e++)if(sv[e])v.s
 // Alle Schlüsse sind zwingend: ist danach alles entschieden, hat das Rätsel genau eine Lösung.
 function ctxV(p,m){const n=m.n,hid=new Uint8Array(n),col=p.col||[],gs=[0,0],gsz=new Int32Array(n);
   for(const i of p.hid||[])hid[i]=1;for(let i=0;i<n;i++)gs[col[i]|0]++;for(let i=0;i<n;i++)gsz[i]=gs[col[i]|0];
-  return{hid,col,gsz,baum:p.mode==="baum"}}
+  const z=p.free===undefined?-1:p.free;if(z>=0){hid[z]=1;gsz.fill(n-1)}return{hid,col,gsz,z,baum:p.mode==="baum"}}
 function initV(m,c){const lo=new Int8Array(m.E),hi=new Int8Array(m.E),nh=i=>c.hid[i]?m.mx:m.need[i];
   for(let e=0;e<m.E;e++)hi[e]=Math.min(m.mx,nh(m.ea[e]),nh(m.eb[e]));return{lo,hi}}
 function localV(m,lo,hi,iso,c){const{n,E,inc,cross,need,ea,eb}=m;let ch=true;
   while(ch){ch=false;
-    for(let i=0;i<n;i++){const ie=inc[i],nl=c.hid[i]?1:need[i],nh=c.hid[i]?99:need[i];let slo=0,shi=0;
+    for(let i=0;i<n;i++){const ie=inc[i],nl=i===c.z?0:c.hid[i]?1:need[i],nh=c.hid[i]?99:need[i];let slo=0,shi=0;
       for(const e of ie){slo+=lo[e];shi+=hi[e]}
       if(slo>nh||shi<nl)return false;
       for(const e of ie){const a=Math.max(lo[e],nl-(shi-hi[e])),b=Math.min(hi[e],nh-(slo-lo[e]));if(a>b)return false;
@@ -929,17 +998,26 @@ function localV(m,lo,hi,iso,c){const{n,E,inc,cross,need,ea,eb}=m;let ch=true;
       if(iso&&!c.hid[a]&&!c.hid[b]&&c.gsz[a]>2&&hi[e]>lo[e]&&hi[e]===need[a]&&hi[e]===need[b]){hi[e]--;ch=true}}
     if(c.baum){const p=new Int32Array(n);for(let i=0;i<n;i++)p[i]=i;const f=x=>{while(p[x]!==x)x=p[x]=p[p[x]];return x};
       for(let e=0;e<E;e++)if(lo[e]>0){const a=f(ea[e]),b=f(eb[e]);if(a===b)return false;p[a]=b}
-      for(let e=0;e<E;e++)if(lo[e]===0&&hi[e]>0&&f(ea[e])===f(eb[e])){hi[e]=0;ch=true}}}
+      for(let e=0;e<E;e++)if(lo[e]===0&&hi[e]>0&&f(ea[e])===f(eb[e])){hi[e]=0;ch=true}}
+    if(m.by)for(const l of m.by){let k=0,f=-1;for(const e of l)if(hi[e]>0){k++;f=e}
+      if(!k)return false;if(k===1&&!lo[f]){lo[f]=1;ch=true}}
+    if(m.tl)for(const t of m.tl){let a=0,b=0;for(const e of t.e){if(lo[e]>0)a++;if(hi[e]>0)b++}
+      if(a>t.q[2]||b<t.q[2])return false;
+      if(a<b&&(a===t.q[2]||b===t.q[2]))for(const e of t.e)if(!lo[e]&&hi[e]>0){if(a===t.q[2])hi[e]=0;else lo[e]=1;ch=true}}
+    // Schiffe: Brücken, die den letzten Weg zum Rand versperren würden, fallen weg (nur Brücken auf dem kürzesten Weg kommen in Frage)
+    if(m.sh&&!ch){const bl=shipBl(m,lo);for(const s of m.sh){const way=shipWay(m,bl,s);if(!way)return false;const on=new Set(way);
+      for(let e=0;e<E;e++)if(!lo[e]&&hi[e]>0&&m.ec[e].some(c=>on.has(c))){const b=bl.slice();for(const c of m.ec[e])b[c]=1;
+        if(!shipWay(m,b,s)){hi[e]=0;ch=true}}}}}
   return true}
 function globalV(m,lo,hi,c){const{n,E,ea,eb,inc,need}=m;
   const U=new Int32Array(n);for(let i=0;i<n;i++)U[i]=i;const f=x=>{while(U[x]!==x)x=U[x]=U[U[x]];return x};
   for(let e=0;e<E;e++)if(hi[e]>0)U[f(ea[e])]=f(eb[e]);
-  const r=[-1,-1];for(let i=0;i<n;i++){const k=c.col[i]|0,q=f(i);if(r[k]<0)r[k]=q;else if(r[k]!==q)return false}
+  const r=[-1,-1];for(let i=0;i<n;i++){if(i===c.z)continue;const k=c.col[i]|0,q=f(i);if(r[k]<0)r[k]=q;else if(r[k]!==q)return false}
   const L=new Int32Array(n);for(let i=0;i<n;i++)L[i]=i;const g=x=>{while(L[x]!==x)x=L[x]=L[L[x]];return x};
   for(let e=0;e<E;e++)if(lo[e]>0)L[g(ea[e])]=g(eb[e]);
   const open=new Uint8Array(n),size=new Int32Array(n);
   for(let i=0;i<n;i++){let s=0,u=false;for(const e of inc[i]){s+=lo[e];if(hi[e]!==lo[e])u=true}
-    if(u||(c.hid[i]?s<1:s!==need[i]))open[g(i)]=1;size[g(i)]++}
+    if(u||i===c.z||(c.hid[i]?s<1:s!==need[i]))open[g(i)]=1;size[g(i)]++}
   for(let i=0;i<n;i++)if(g(i)===i&&!open[i]&&size[i]<c.gsz[i])return false;
   return true}
 const propV=(m,lo,hi,t,c)=>t<2?localV(m,lo,hi,false,c):localV(m,lo,hi,true,c)&&globalV(m,lo,hi,c);
@@ -960,17 +1038,54 @@ function solveV(p,m,tier){const c=ctxV(p,m),{lo,hi}=initV(m,c);
 // Ablauf wie beim klassischen Generator: Inseln und eine geplante Lösung auslegen, die Spielart einbauen,
 // dann logisch lösen. Bleibt etwas offen, wird an einer offenen Stelle repariert (Brücke ändern, bei Felsen
 // bevorzugt einen Felsen setzen), bis das Rätsel mit den Techniken der Stufe eindeutig lösbar ist.
+const touchesAll=(pts,w,h)=>{let l=0,r=0,t=0,b=0;for(const [x,y] of pts){if(x===0)l=1;if(x===w-1)r=1;if(y===0)t=1;if(y===h-1)b=1}return l&&r&&t&&b};
+// Zwei Etagen (je w×h): zwei Auslegungen; was auf beiden an derselben Stelle liegt, wird eine Treppe
+function layFloors(w,h,cfg){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for(let k=0;k<60;k++){const l=HashiCore.generateLayout(w,h,tg,Math.random,cfg.dbl,cfg.loops,1.0);if(l.pts.length>=tg*.85&&touchesAll(l.pts,w,h))return l}return null};
+  const A=lay(),B=lay();if(!A||!B)return null;
+  const at=new Map(A.pts.map((q,i)=>[q[1]*w+q[0],i])),idx=[],isl=A.pts.map(q=>[q[0],q[1],0]),stairs=[];
+  B.pts.forEach((q,i)=>{const a=at.get(q[1]*w+q[0]);if(a!==undefined){idx[i]=a;stairs.push(a)}else{idx[i]=isl.length;isl.push([q[0],q[1]+h+1,0])}});
+  if(stairs.length<2||stairs.length>Math.max(3,isl.length*.2))return null;
+  const p={w,h:2*h+1,islands:isl,mode:"etagen",fl:h,stairs},m=buildV(p),sv=new Array(m.E).fill(0);
+  const v=new Map(),put=(L,f,ix)=>{for(const [k,n] of L.bridges){const a=ix(Math.floor(k/100000)),b=ix(k%100000);v.set(f+":"+Math.min(a,b)+"-"+Math.max(a,b),n)}};
+  put(A,0,i=>i);put(B,1,i=>idx[i]);
+  for(let e=0;e<m.E;e++)sv[e]=v.get((m.pa[e][1]>h?1:0)+":"+Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e]))||0;
+  // Einige Brücken weglassen, die nur einen Rundweg über die Treppen schließen: so hängen die Etagen aneinander
+  const dg=i=>m.inc[i].reduce((s,e)=>s+sv[e],0);
+  for(const e of shuf([...Array(m.E).keys()])){if(!sv[e]||Math.random()<.35||dg(m.ea[e])<=sv[e]||dg(m.eb[e])<=sv[e])continue;
+    const o=sv[e];sv[e]=0;const c=compsOf(m.n,m,sv,-1);if(c.some(x=>x!==c[0])||!stairOk(m,sv))sv[e]=o}
+  return{p,m,sv}}
+// Große Inseln: einzelne Inseln in freies Wasser oder entlang einer eigenen Brücke um ein oder zwei Felder verlängern
+function growBig(p,m,sv,want){const{w,h}=p;p.big=[];
+  for(const i of shuf([...Array(m.n).keys()])){if(p.big.length>=want)break;
+    const occ=new Map(),br=new Map();m.cells.forEach((l,k)=>l.forEach(c=>occ.set(c[1]*w+c[0],k)));
+    for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])br.set(k,e);
+    const [x0,y0]=p.islands[i],goal=Math.random()<.3?3:2;
+    for(const [dx,dy] of shuf([[1,0],[-1,0],[0,1],[0,-1]])){let k=0;
+      while(k<goal-1){const x=x0+dx*(k+1),y=y0+dy*(k+1);if(x<0||y<0||x>=w||y>=h||occ.has(y*w+x))break;
+        const e=br.get("p"+x+","+y);if(e!==undefined&&!((m.ea[e]===i||m.eb[e]===i)&&!!m.dir[e][0]===!!dx))break;
+        if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h)return false;const o=occ.get(Y*w+X);return o!==undefined&&o!==i}))break;
+        k++}
+      if(!k)continue;
+      p.islands[i][0]=Math.min(x0,x0+dx*k);p.islands[i][1]=Math.min(y0,y0+dy*k);p.big.push([i,dx?k+1:1,dy?k+1:1]);
+      const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;break}}
+  return{m,sv}}
+// Bojen und Schiffe müssen zur geplanten Lösung passen, Mautzahlen werden neu gezählt
+const xOkRe=(m,sv)=>{reToll(m,sv);return xOk(m,sv)};
+// Zwei Etagen: mindestens eine Etage zerfällt ohne die andere, die Treppen werden also wirklich gebraucht
+function floorsNeed(p,m,sv){return[0,1].some(f=>{const on=e=>(m.pa[e][1]>p.fl?1:0)===f,v=Array.from(sv,(x,e)=>on(e)?x:0),c=compsOf(m.n,m,v,-1),s=new Set();
+  m.cells.forEach((l,i)=>{if(l.some(q=>(q[1]>p.fl?1:0)===f))s.add(c[i])});return s.size>1})}
 function generateV(mode,w,h,level,maxAttempts){
   const cfg=HashiCore.LEVELS[level],target=Math.max(4,Math.floor(w*h*.3)),mx=MXB(mode);
   for(let att=0;att<(maxAttempts||400);att++){
-    const{pts,bridges}=HashiCore.generateLayout(w,h,target,Math.random,cfg.dbl,mode==="baum"||mode==="netze"?0:cfg.loops,1.0);
-    if(pts.length<target*.85)continue;
-    let l=0,r=0,t=0,b=0;for(const [x,y] of pts){if(x===0)l=1;if(x===w-1)r=1;if(y===0)t=1;if(y===h-1)b=1}
-    if(!(l&&r&&t&&b))continue;
-    const order=pts.map((_,i)=>i).sort((i,j)=>pts[i][1]-pts[j][1]||pts[i][0]-pts[j][0]),re=[];order.forEach((o,k)=>re[o]=k);
-    const p={w,h,islands:order.map(i=>[pts[i][0],pts[i][1],0]),mode};
-    let m=buildV(p);const pairs=[];for(const [k,v] of bridges)pairs.push([re[Math.floor(k/100000)],re[k%100000],v]);
-    let sv=svOf(m,pairs);
+    let p,m,sv;
+    if(mode==="etagen"){const q=layFloors(w,h,cfg);if(!q)continue;({p,m,sv}=q)}
+    else{
+      const{pts,bridges}=HashiCore.generateLayout(w,h,target,Math.random,cfg.dbl,mode==="baum"||mode==="netze"?0:cfg.loops,1.0);
+      if(pts.length<target*.85||!touchesAll(pts,w,h))continue;
+      const order=pts.map((_,i)=>i).sort((i,j)=>pts[i][1]-pts[j][1]||pts[i][0]-pts[j][0]),re=[];order.forEach((o,k)=>re[o]=k);
+      p={w,h,islands:order.map(i=>[pts[i][0],pts[i][1],0]),mode};
+      m=buildV(p);const pairs=[];for(const [k,v] of bridges)pairs.push([re[Math.floor(k/100000)],re[k%100000],v]);
+      sv=svOf(m,pairs)}
     const used=()=>{const s=new Set();for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])s.add(k);return s};
     const conn=()=>{const c=compsOf(m.n,m,sv,-1),col=p.col||[],rt=[-1,-1];for(let i=0;i<m.n;i++){const k=col[i]|0;if(rt[k]<0)rt[k]=c[i];else if(rt[k]!==c[i])return false}return true};
     // Spielart einbauen
@@ -991,11 +1106,29 @@ function generateV(mode,w,h,level,maxAttempts){
         const ok=mode==="kreuz"?m.xo[e].some(f=>sv[f])&&m.keys[e].length<7:mode==="diag"?m.dir[e][1]!==0&&m.dir[e][0]!==0&&free:m.wr[e]&&free;
         if(ok){sv[e]=Math.random()<cfg.dbl?2:1;add++}}
       if(mode==="ring"&&!add)continue}
+    if(mode==="gross"){({m,sv}=growBig(p,m,sv,Math.max(2,Math.round(m.n*.22))));if(p.big.length<2)continue;
+      const big=new Set(p.big.map(b=>b[0]));let add=Math.round(m.n*.25);
+      for(const e of shuf([...Array(m.E).keys()])){if(!add)break;if(sv[e]||!big.has(m.ea[e])&&!big.has(m.eb[e]))continue;const U=used();
+        if(m.keys[e].every(k=>!U.has(k))){sv[e]=Math.random()<cfg.dbl?2:1;add--}}}
+    // Bojen, Schiffe, Maut: ein paar von Anfang an, weitere kommen beim Reparieren dazu, wo sie Mehrdeutiges klären
+    const XF={bojen:"buoys",schiffe:"ships",maut:"toll"}[mode],A=w*h,xMin=XF?Math.max(2,Math.round(A*(mode==="schiffe"?.02:.03))):0,xMax=XF?Math.max(3,Math.round(A*(mode==="schiffe"?.04:mode==="bojen"?.08:.09))):0;
+    if(XF){p[XF]=[];const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1}
+    // Mögliche Felder; bei near nur solche, die eine noch offene Brücke betreffen
+    const xCand=near=>{const U=used(),occ=new Set(p[XF].map(q=>q[1]*w+q[0]));for(const l of m.cells)for(const c of l)occ.add(c[1]*w+c[0]);const out=[],nk=near&&new Set(near.flatMap(e=>m.keys[e]));
+      const bl=mode==="schiffe"&&shipBl(m,sv);
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(occ.has(y*w+x))continue;const k="p"+x+","+y,on=U.has(k);
+        if(mode==="bojen"){if(on&&(!nk||nk.has(k)))out.push([x,y])}
+        else if(on)continue;
+        else if(mode==="maut"){if(!nk||[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>nk.has("p"+(x+a)+","+(y+b))))out.push([x,y,0])}
+        else if(x&&y&&x<w-1&&y<h-1&&shipWay(m,bl,y*w+x))out.push([x,y])}
+      return shuf(out)};
+    const xAdd=c=>{p[XF]=p[XF].concat([c]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;reToll(m,sv)};
+    if(XF){for(let k=0;k<xMin;k++){const c=xCand();if(!c.length)break;xAdd(c[0])}if(p[XF].length<xMin)continue}
     // Reparieren, bis eindeutig
     for(let fix=0,FX=mode==="diag"?5000:300;fix<FX;fix++){
       const need=new Array(m.n).fill(0);for(let e=0;e<m.E;e++)if(sv[e]){need[m.ea[e]]+=sv[e];need[m.eb[e]]+=sv[e]}
       if(need.some(d=>d===0))break;
-      p.islands.forEach((q,i)=>q[2]=need[i]);m.need=need;
+      p.islands.forEach((q,i)=>q[2]=need[i]);m.need=need;reToll(m,sv);
       // Stufe 3 ist teuer: solange nach Stufe 2 noch viel offen ist, gleich dort reparieren
       let res=null;if(cfg.tier===3&&m.E>70){const r2=solveV(p,m,2);if(!r2.ok)break;let u=0;for(let e=0;e<m.E;e++)if(r2.lo[e]!==r2.hi[e])u++;if(!r2.solved&&u>m.E*.2)res=r2}
       if(!res)res=solveV(p,m,cfg.tier);if(!res.ok)break;
@@ -1008,7 +1141,10 @@ function generateV(mode,w,h,level,maxAttempts){
             const s=solveV(p,m,cfg.tier);if(s.ok&&s.solved)hid.push(i)}
           p.hid=hid.sort((a,b)=>a-b);if(hid.length<Math.min(cap,3))break}
         if(mode==="felsen"&&!(p.rocks||[]).length)break;
-        p.sv=sv;p.level=level;return p}
+        // Die Bojen, Schiffe oder Mautstellen müssen zum Lösen gebraucht werden
+        if(XF){const q=Object.assign({},p,{[XF]:[]}),s=solveV(q,buildV(q),3);if(s.ok&&s.solved)break}
+        if(mode==="etagen"&&!floorsNeed(p,m,sv))break;
+        p.sv=Array.from(sv);p.level=level;return p}
       const und=[];for(let e=0;e<m.E;e++)if(res.lo[e]!==res.hi[e])und.push(e);
       let done=false;
       // Felsen: einen Felsen auf ein freies Feld einer offenen Brücke setzen
@@ -1016,11 +1152,17 @@ function generateV(mode,w,h,level,maxAttempts){
         for(const e of und)if(!sv[e])for(const k of m.keys[e])if(k[0]==="p"&&!U.has(k))cand.push(k.slice(1));
         if(cand.length){const [x,y]=cand[Math.floor(Math.random()*cand.length)].split(",").map(Number);
           if(!occ.has(y*w+x)){p.rocks=(p.rocks||[]).concat([[x,y]]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;done=true}}}
+      if(XF&&p[XF].length<xMax&&Math.random()<.6){const c=xCand(und);
+        if(mode!=="schiffe"){if(c.length){xAdd(c[0]);done=true}}
+        else{ // Schiff dort, wo es am meisten klärt
+          let best=null,bu=und.length;for(const q of c.slice(0,8)){const p2=Object.assign({},p,{ships:p.ships.concat([q])}),m2=buildV(p2),s=solveV(p2,m2,Math.min(2,cfg.tier));if(!s.ok)continue;
+            let u=0;for(let e=0;e<m2.E;e++)if(s.lo[e]!==s.hi[e])u++;if(u<bu){bu=u;best=q}}
+          if(best){xAdd(best);done=true}}}
       for(let tr=0;tr<14&&!done;tr++){const e=und[Math.floor(Math.random()*und.length)],vals=[];for(let v=0;v<=mx;v++)if(v!==sv[e])vals.push(v);
         const v=vals[Math.floor(Math.random()*vals.length)];
         if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
         if(mode==="baum"&&v>0&&!sv[e]){const c=compsOf(m.n,m,sv,-1);if(c[m.ea[e]]===c[m.eb[e]])continue}
-        const old=sv[e];sv[e]=v;if(v===0&&!conn()){sv[e]=old;continue}
+        const old=sv[e];sv[e]=v;if(v===0&&!conn()||!xOkRe(m,sv)){sv[e]=old;continue}
         done=true}
       if(!done)break}}
   throw new Error("Kein eindeutiges Rätsel gefunden ("+mode+", "+w+"×"+h+", "+level+")")}
@@ -1042,10 +1184,10 @@ function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mo
   while(Date.now()<until){const e=Math.floor(Math.random()*m.E),o=sv[e];if(o&&feat(e))continue;
     const vals=[];for(let v=0;v<=mx;v++)if(v!==o)vals.push(v);const v=vals[Math.floor(Math.random()*vals.length)];
     if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
-    sv[e]=v;if(!okNet()){sv[e]=o;continue}
-    recount(p,m,sv);if(p.islands.some(q=>!q[2])){sv[e]=o;recount(p,m,sv);continue}
+    sv[e]=v;if(!okNet()||!xOkRe(m,sv)){sv[e]=o;continue}
+    recount(p,m,sv);if(p.islands.some(q=>!q[2])){sv[e]=o;recount(p,m,sv);reToll(m,sv);continue}
     const s=hardV(p);if(s&&s.score>=cur.score){cur=s;continue}
-    sv[e]=o;recount(p,m,sv)}
+    sv[e]=o;recount(p,m,sv);reToll(m,sv)}
   p.sv=Array.from(sv);return cur}
 // „Schwer“: innerhalb der Zeit mehrere Rätsel erzeugen, jedes etwas verschärfen und das schwerste nehmen.
 function pickHard(make,ms){const t0=Date.now(),end=t0+(ms||1300);let best=null,bs=null;
@@ -1054,6 +1196,45 @@ function pickHard(make,ms){const t0=Date.now(),end=t0+(ms||1300);let best=null,b
     if(!bs||s2.score>bs.score){best=p;bs=s2}
     if(bs.rounds>=3&&bs.width<=6)break}while(Date.now()<end);
   if(best)best.hard=bs;return best}
+
+// ---------------------------------------------------------------- Nebel
+// Der Nebel kommt nachträglich auf ein fertiges klassisches Rätsel. foggy() spielt es durch: Was sich nur aus dem Sichtbaren
+// sicher folgern lässt, wird fertig gebaut und lichtet den Nebel. Geht es nicht weiter, kommt eine freie Stelle dazu.
+const fogHole=(v,w,h,r,x,y)=>{const R=Math.ceil(r);for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){const X=x+a,Y=y+b;if(a*a+b*b<=r*r&&X>=0&&Y>=0&&X<w&&Y<h)v[Y*w+X]=1}};
+// Sichtbare Felder: freie Stellen vom Anfang, dazu um jede richtig fertige Insel (clr) und die Inseln, zu denen ihre Brücken
+// führen, samt dem Wasser dazwischen. Liegt keine Insel mehr im Nebel, ist alles frei
+function fogVis(p,m,clr){const w=p.w,h=p.h,v=new Uint8Array(w*h),I=p.islands;for(const [x,y] of p.fog.s)fogHole(v,w,h,p.fog.r,x,y);
+  for(const i of clr||p.clr||[]){fogHole(v,w,h,1.5,I[i][0],I[i][1]);
+    for(const e of m.inc[i])if(p.sv[e]){const j=m.ea[e]===i?m.eb[e]:m.ea[e];fogHole(v,w,h,1.5,I[j][0],I[j][1]);for(const c of keyCells(p,m,e))v[c]=1}}
+  if(I.every(q=>v[q[1]*w+q[0]]))v.fill(1);return v}
+const keyCells=(p,m,e)=>m.keys[e].map(s=>{const [x,y]=s.slice(1).split(",").map(Number);return y*p.w+x});
+// vi: Insel sichtbar (mit Zahl). open: Brücke baubar, mindestens ein Ende ist sichtbar. sil: Nachbarinsel im Nebel, nur als Umriss zu sehen
+function fogView(p,m,v){const vi=p.islands.map(q=>!!v[q[1]*p.w+q[0]]),open=m.keys.map((_,e)=>vi[m.ea[e]]||vi[m.eb[e]]),sil=new Set();
+  for(let e=0;e<m.E;e++)if(open[e])for(const i of [m.ea[e],m.eb[e]])if(!vi[i])sil.add(i);return{vi,open,sil}}
+// Wissensstand als Rätsel: sichtbare Inseln, Umrisse (wie „?“) und ein Sammelknoten free für alles, was der Nebel verbirgt
+function fogModel(p,m,v){const g=fogView(p,m,v),ids=[],nx=[];p.islands.forEach((_,i)=>{if(g.vi[i]||g.sil.has(i)){nx[i]=ids.length;ids.push(i)}});
+  const F=ids.length,ea=[],eb=[],hid=[],real=[],at=[];
+  for(let e=0;e<m.E;e++)if(g.open[e]){at[e]=ea.length;ea.push(nx[m.ea[e]]);eb.push(nx[m.eb[e]]);real.push(e)}
+  for(const i of g.sil){hid.push(nx[i]);ea.push(nx[i]);eb.push(F);real.push(-1)}
+  const E=ea.length,cross=real.map(e=>e<0?[]:m.cross[e].filter(f=>g.open[f]).map(f=>at[f])),inc=Array.from({length:F+1},()=>[]);
+  for(let e=0;e<E;e++){inc[ea[e]].push(e);inc[eb[e]].push(e)}
+  return{ids,vi:g.vi,real,q:{hid,free:F},m:{n:F+1,E,ea,eb,inc,cross,mx:m.mx,need:ids.map(i=>p.islands[i][2]).concat(0)}}}
+// Spielt von den freien Stellen s aus. add: bei Stillstand eine weitere Stelle öffnen (sonst null)
+function fogTry(p,m,tier,s,add){p.fog={r:1.5,s};const clr=[],done=new Set();let stages=0;
+  for(let guard=0;guard<200;guard++){const v=fogVis(p,m,clr);if(v.every(x=>x))return{s:p.fog.s,stages,free:fogVis(p,m,[]).reduce((a,b)=>a+b,0)};
+    const k=fogModel(p,m,v),r=solveV(k.q,k.m,tier);if(!r.ok)return null;
+    const nw=k.ids.filter((i,a)=>k.vi[i]&&!done.has(i)&&k.m.inc[a].every(e=>r.lo[e]===r.hi[e]));
+    if(nw.length){stages++;for(const i of nw){done.add(i);clr.push(i)}continue}
+    if(!add)return null;
+    // Festgefahren: eine Insel aufdecken, die bisher nur als Umriss zu sehen ist
+    const c=[...fogView(p,m,v).sil],i=c[Math.floor(Math.random()*c.length)];p.fog.s=p.fog.s.concat([[p.islands[i][0],p.islands[i][1]]])}
+  return null}
+// Startstellen ausprobieren, überflüssige wieder schließen, die Fassung mit dem meisten Nebel nehmen; null, wenn zu wenig bliebe
+function foggy(p,level,ms){p.mode="nebel";p.clr=[];const m=buildV(p),tier=HashiCore.LEVELS[level].tier,A=p.w*p.h,end=Date.now()+(ms||400);let best=null;
+  for(let k=0;k<8&&(!k||Date.now()<end);k++){const q=p.islands[Math.floor(Math.random()*m.n)];let f=fogTry(p,m,tier,[[q[0],q[1]]],true);if(!f)continue;
+    for(const c of shuf(f.s.slice())){if(f.s.length<2||Date.now()>end)break;const g=fogTry(p,m,tier,f.s.filter(x=>x!==c),false);if(g)f=g}
+    if(!best||f.free<best.free)best=f}
+  if(!best||best.free>A*.55||best.stages<3)return null;p.fog={r:1.5,s:best.s};return p}
 
 // Kleine handgebaute Beispiele für Startseite und Auswahlliste
 const EXV={
@@ -1066,9 +1247,18 @@ const EXV={
   netze:{w:6,h:6,isl:[[0,0],[4,0],[2,1],[5,1],[0,3],[4,3],[0,5],[2,5],[5,5]],col:[0,0,1,1,0,0,1,1,1],br:[[0,1,2],[1,5,1],[0,4,2],[2,7,2],[7,8,1],[6,7,1],[3,8,2]]},
   diag:{w:5,h:5,isl:[[0,0],[2,0],[0,2],[2,2],[4,2],[0,4],[4,4]],br:[[0,1,1],[1,3,1],[0,3,2],[1,4,2],[3,4,1],[4,6,2],[3,6,1],[2,3,1],[5,2,2],[5,3,1]]},
   ring:{w:5,h:5,isl:[[1,0],[1,2],[4,2],[1,4],[4,4]],br:[[0,1,1],[1,2,2,1],[2,4,1],[0,3,2,1],[3,4,1,1]]}};
+// Beispiele der neueren Spielarten, vollständig (mit Lösung je Kante)
+const EXN={
+  bojen:{w:6,h:6,islands:[[0,0,3],[2,0,3],[4,0,3],[0,2,5],[2,2,5],[4,2,4],[4,4,1],[0,5,2],[2,5,3],[5,5,1]],buoys:[[2,4],[2,1],[1,5]],sv:[1,2,1,1,2,2,1,1,1,1,1,1]},
+  schiffe:{w:6,h:6,islands:[[0,0,3],[2,0,5],[5,0,2],[0,2,4],[2,2,5],[4,2,2],[0,4,4],[2,4,3],[4,4,1],[5,5,1]],ships:[[3,3],[3,4]],sv:[2,1,1,2,1,1,2,1,1,1,2]},
+  maut:{w:6,h:6,islands:[[0,0,1],[1,1,2],[3,1,4],[5,1,2],[0,3,2],[3,3,5],[5,3,4],[1,5,1],[3,5,3],[5,5,2]],toll:[[4,2,3],[2,2,3],[4,4,4]],sv:[1,2,0,0,2,2,1,1,1,1,1,1]},
+  gross:{w:6,h:6,islands:[[0,0,3],[5,0,2],[0,2,5],[2,0,4],[1,3,1],[3,3,5],[5,3,4],[0,5,3],[3,5,6],[5,5,3]],big:[[7,2,1],[3,1,3]],sv:[1,2,1,2,1,1,1,0,2,2,1,2,2]},
+  etagen:{w:7,h:7,islands:[[6,0,2],[6,2,4],[2,2,3],[0,2,3],[3,0,1],[0,0,2],[4,4,1],[2,4,1],[4,6,4],[1,6,1]],fl:3,stairs:[1,5],sv:[1,1,2,1,0,1,1,1,0,2,1]},
+  nebel:{w:6,h:6,islands:[[0,0,1],[3,0,3],[5,0,3],[0,2,4],[3,2,4],[5,2,1],[0,4,1],[1,5,1],[3,5,3],[5,5,1]],fog:{r:1.5,s:[[5,2],[5,5],[5,0],[1,5]]},clr:[],sv:[0,1,2,1,1,2,1,0,1,0,1,1]}};
 const EXP={};
 function exP(mode){if(EXP[mode])return EXP[mode];let p;
   if(mode==="classic"){const b=HashiCore.generate(7,5,"leicht",20261216);p={w:b.w,h:b.h,islands:b.islands.map(q=>q.slice()),mode};p.sv=svOf(buildV(p),b.solution)}
+  else if(EXN[mode]){p=Object.assign({mode},EXN[mode]);if(p.fog)p.clr=p.clr||[]}
   else{const x=EXV[mode];p={w:x.w,h:x.h,islands:x.isl.map(q=>[q[0],q[1],0]),mode,rocks:x.rocks,col:x.col,hid:x.hid};const m=buildV(p);p.sv=svOf(m,x.br);recount(p,m,p.sv)}
   return EXP[mode]=p}
 
@@ -1078,8 +1268,8 @@ function solvedV(p,m,st,deg){const hid=new Set(p.hid||[]);
   const c=compsOf(m.n,m,st,-1),col=p.col||[],roots=new Map();
   for(let i=0;i<m.n;i++){const k=col[i]|0;if(!roots.has(k))roots.set(k,c[i]);else if(roots.get(k)!==c[i])return false}
   if(p.mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(st[e])u++;if(u!==m.n-1)return false}
-  return true}
-if(typeof module!=="undefined"&&module.exports)module.exports={hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV};
+  return xOk(m,st)}
+if(typeof module!=="undefined"&&module.exports)module.exports={GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("hb-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("hb-cfg",JSON.stringify(cfg));
@@ -1087,7 +1277,7 @@ const saveCfg=()=>ls.set("hb-cfg",JSON.stringify(cfg));
 const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replace("Goldene","Schwarze").replace("Gold ","Schwarz "):MD[k][f];
 function cfgUI(){
   $("mdn").textContent=MD[cfg.md].n;$("mdd").textContent=mdTx(cfg.md,"d");
-  $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+'" data-s="'+k+'">'+SZ[k].n+"<small>"+SZ[k].w+"×"+SZ[k].h+"</small></button>").join("");
+  $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+'" data-s="'+k+'">'+SZ[k].n+"<small>"+(cfg.md==="etagen"?"2 × ":"")+szOf(cfg.md,k).w+"×"+szOf(cfg.md,k).h+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
   const sv=loadGame();$("ct").hidden=!sv;
   if(sv)$("ct").innerHTML="Spiel fortsetzen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
@@ -1101,19 +1291,23 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 const ANDROID=/Android/i.test(navigator.userAgent);
 function showStart(){if(ANDROID&&history.state&&history.state.bg){history.back();return}save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitDemo()}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines gelöstes Beispiel
-function mini(m){const p=exP(m),M=buildV(p);return boardSVG(p,M,p.sv,{u:12,mini:1})}
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb");
-  b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("");
-  // Abstand oben und unten wie der Seiteninhalt (enthält Notch/Statusleiste und Home-Balken), damit nichts verdeckt wird
-  // Passt die Liste über das Feld, öffnet sie direkt darüber; sonst mittig zwischen der sicheren Oberkante und dem unteren Rand
-  const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
-  b.style.left=r.left+"px";b.style.width=r.width+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
-  const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=(top+Math.max(0,(room-b.offsetHeight)/2))+"px";b.style.maxHeight=room+"px"}
-  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on)on.focus({preventScroll:true})}
+function mini(m){const p=exP(m),M=buildV(p);const v=p.fog&&fogVis(p,M);return boardSVG(p,M,p.sv,{u:12,mini:1,fv:v,fg:v&&fogView(p,M,v)})}
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
+  // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
+  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
+  const w=Math.min(innerWidth/z-16,Math.max(q.width/z,330));b.style.left=Math.max(8,(q.left+q.width/2)/z-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
+  if(b.offsetHeight<=ft-6-top)b.style.bottom=(vh-ft+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
+  f.classList.add("open");f.setAttribute("aria-expanded","true");
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  const on=u.querySelector(".mo.on");u.scrollTop=0;
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
 // Sichere Oberkante in px (--st), für per Skript platzierte Popups
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||12}
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
-$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;saveCfg();cfgUI();showDemo();fitDemo()}mdClose()};
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;saveCfg();cfgUI();showDemo();fitDemo()};if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
 
 // ---- Board drawing (shared by the game, the start screen example and the help) ----
@@ -1125,8 +1319,18 @@ const padOf=p=>p&&p.mode==="ring"?.9:0;
 function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u||40,pd=padOf(p),W=(w+2*pd)*u,H=(h+2*pd)*u,X=v=>((v+.5+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2),mini=opt.mini,col=p.col||[],hid=new Set(p.hid||[]);let s="";
   if(mini)s+='<rect width="'+W+'" height="'+H+'" rx="'+(u*.35)+'" class="mbg"/>';
   const gw=Math.max(mini?.6:1,u*.028).toFixed(2);
-  for(let y=0;y<h;y++)s+='<line class="gl" stroke-width="'+gw+'" x1="'+X(0)+'" y1="'+X(y)+'" x2="'+X(w-1)+'" y2="'+X(y)+'"/>';
-  for(let x=0;x<w;x++)s+='<line class="gl" stroke-width="'+gw+'" x1="'+X(x)+'" y1="'+X(0)+'" x2="'+X(x)+'" y2="'+X(h-1)+'"/>';
+  for(let y=0;y<h;y++)if(y!==p.fl)s+='<line class="gl" stroke-width="'+gw+'" x1="'+X(0)+'" y1="'+X(y)+'" x2="'+X(w-1)+'" y2="'+X(y)+'"/>';
+  for(let x=0;x<w;x++)for(const [y1,y2] of p.fl?[[0,p.fl-1],[p.fl+1,h-1]]:[[0,h-1]])s+='<line class="gl" stroke-width="'+gw+'" x1="'+X(x)+'" y1="'+X(y1)+'" x2="'+X(x)+'" y2="'+X(y2)+'"/>';
+  // Zwei Etagen: feine Trennlinie, im Spiel etwas über das Brett hinaus (opt.ex, px); links darüber und rechts darunter die Namen der Etagen
+  if(p.fl){const y=X(p.fl)*1,ex=opt.ex||0,tx=(v,k,l)=>'<text class="fl" text-anchor="'+(l?"start":"end")+'" x="'+(l?-ex:W+ex).toFixed(1)+'" y="'+(y+k).toFixed(1)+'"'+(u<30?' style="font-size:9.5px"':"")+'>'+v+"</text>";
+    s+='<line class="fs" stroke-width="'+(mini?.6:1)+'" x1="'+(-ex).toFixed(1)+'" y1="'+y+'" x2="'+(W+ex).toFixed(1)+'" y2="'+y+'"/>'+(mini||opt.anim?"":tx("↑ Obere Etage",u<30?-4:-5.5,1)+tx("Untere Etage ↓",u<30?11:14))}
+  // Bojen: Rettungsring unter der Brücke, golden, sobald eine darüber führt. Maut: Raute mit Zahl. Schiffe: Rumpf mit Segel
+  const xs=opt.xs||(p.buoys||p.toll||p.ships?xState(m,st):null),fs0=u*.36;
+  (p.buoys||[]).forEach(([x,y],k)=>{const a='cx="'+X(x)+'" cy="'+X(y)+'" r="'+f(.25)+'" stroke-width="'+f(.13)+'"',d=f(.25*Math.PI/4);
+    s+='<g class="by'+(xs.by[k]?" ok":"")+'"><circle class="by0" '+a+'/><circle class="by1" '+a+' stroke-dasharray="'+d+'"/></g>'});
+  (p.toll||[]).forEach(([x,y,n],k)=>{const c=xs.tl[k],q=.29;
+    s+='<g class="tl'+(c===n?" ok":c>n?" ov":"")+'"><rect x="'+X(x-q)+'" y="'+X(y-q)+'" width="'+f(2*q)+'" height="'+f(2*q)+'" rx="'+f(.05)+'" stroke-width="'+f(mini?.06:.04)+'" transform="rotate(45 '+X(x)+" "+X(y)+')"/>'+(mini?"":'<text x="'+X(x)+'" y="'+(X(y)*1+fs0*.355).toFixed(1)+'" font-size="'+fs0.toFixed(1)+'">'+n+"</text>")+"</g>"});
+  if(!opt.won||opt.rv)(p.ships||[]).forEach(([x,y],k)=>{s+='<g class="sh'+(xs.sh[k]?"":" no")+'" transform="translate('+X(x)+" "+X(y)+") scale("+u+')"><path d="M-.36 .1H.38L.26 .31H-.24Z"/><path class="sl" d="M.03 -.36V.04H.3Z"/><path class="sl" d="M-.03 -.26V.04H-.24Z"/></g>'});
   if(pd){const ex=pd+.5-.05;for(let y=0;y<h;y++)s+='<line class="gl gr" stroke-width="'+gw+'" x1="'+X(-ex)+'" y1="'+X(y)+'" x2="'+X(0)+'" y2="'+X(y)+'"/><line class="gl gr" stroke-width="'+gw+'" x1="'+X(w-1)+'" y1="'+X(y)+'" x2="'+X(w-1+ex)+'" y2="'+X(y)+'"/>';
     for(let x=0;x<w;x++)s+='<line class="gl gr" stroke-width="'+gw+'" x1="'+X(x)+'" y1="'+X(-ex)+'" x2="'+X(x)+'" y2="'+X(0)+'"/><line class="gl gr" stroke-width="'+gw+'" x1="'+X(x)+'" y1="'+X(h-1)+'" x2="'+X(x)+'" y2="'+X(h-1+ex)+'"/>'}
   // Diagonalen: feine Schräglinien im Raster, damit die acht Richtungen sichtbar sind
@@ -1140,7 +1344,7 @@ function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u|
   const bw=f(mini?.1:.085),ord=[...Array(m.E).keys()];
   // Kreuzungen: zuerst waagerechte Brücken, darüber die anderen mit schmalem Spalt
   if(p.mode==="kreuz")ord.sort((a,b)=>(m.dir[a][1]!==0)-(m.dir[b][1]!==0));
-  for(const e of ord){const v=st[e];if(!v)continue;
+  const lines=on=>{for(const e of ord){const v=st[e];if(!v||opt.fg&&on!==!!(opt.fg.vi[m.ea[e]]&&opt.fg.vi[m.eb[e]]&&keyCells(p,m,e).every(c=>opt.fv[c])))continue;
     const c="bl"+(col[m.ea[e]]?" c1":"")+(opt.err&&opt.err.has(e)?" err":"")+(opt.blk&&opt.blk.has(e)?" blk":"")+(opt.hin&&opt.hin.has(e)?" hin":"")+(opt.cmE&&opt.cmE.has(e)?" cm":"")+(opt.anim?" dr":"");
     const [dx,dy]=m.dir[e],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,offs=v===1?[0]:v===2?[-.12,.12]:[-.19,0,.19];
     const ex=opt.anim?' pathLength="1" style="animation-delay:'+(.35+opt.anim.k++*.16).toFixed(2)+'s"':"";
@@ -1149,12 +1353,25 @@ function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u|
       if(p.mode==="kreuz"&&dy!==0&&m.xo[e].some(q=>st[q]>0)){const sh=.46/L;g+='<line class="ul" stroke-width="'+f(.12+(v-1)*.24+.14)+'" x1="'+X(x1+dx*sh*L/L)+'" y1="'+X(y1+dy*sh)+'" x2="'+X(x2-dx*sh)+'" y2="'+X(y2-dy*sh)+'"/>'}
       for(const o of offs)g+='<line class="'+c+'"'+ex+' stroke-width="'+(v===3?f(.07):bw)+'" x1="'+X(x1+nx*o)+'" y1="'+X(y1+ny*o)+'" x2="'+X(x2+nx*o)+'" y2="'+X(y2+ny*o)+'"/>'}
     // Über den Rand: die Brücke läuft auf beiden Seiten bis an den Rand des Randstreifens
-    s+=m.wr[e]?'<g clip-path="url(#'+cid+')">'+g+"</g>":g}
+    s+=m.wr[e]?'<g clip-path="url(#'+cid+')">'+g+"</g>":g}};
+  // Nebel: Wolken aus Feld und überstehendem Kreis. Brücken zu Umrissen liegen darüber, damit man sie sieht
+  const cloud=(v,c)=>{let a="",b="";for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]){const C=(r,ox,oy)=>{const cx=(x+.5+ox)*u,cy=(y+.5+oy)*u,R=r*u;return"M"+(cx-R).toFixed(1)+" "+cy.toFixed(1)+"a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(2*R).toFixed(1)+" 0a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(-2*R).toFixed(1)+" 0Z"};
+      a+="M"+(x*u).toFixed(1)+" "+(y*u).toFixed(1)+"h"+u+"v"+u+"h"+(-u)+"Z"+C(.57,0,0);const z=(x*7+y*13)%5;if(z<3)b+=C(.2+z*.06,(z-1)*.16,((x+y)%3-1)*.14)}
+    return'<g class="'+c+'"'+(c&&opt.fd?' style="animation-delay:'+opt.fd+'ms"':"")+'><path class="fg" d="'+a+'"/><path class="fg2" d="'+b+'"/></g>'};
+  lines(true);
+  if(opt.fv){if(!opt.fv.every(x=>x))s+=cloud(opt.fv.map(x=>x?0:1),"");if(opt.fo)s+=cloud(opt.fo,"fgo");lines(false)}
   s+='<g class="pvg"></g>';
   const fs=u*.54,r=f(mini?.36:.43);
   // Gelöst: „?“-Inseln zeigen ihre Zahl; direkt nach dem Lösen (opt.rv) dreht spinQ() sie um, bis die Zahl erscheint
-  I.forEach((q,i)=>{const rv=opt.won&&opt.rv&&hid.has(i),c="is"+(col[i]?" c1":"")+(hid.has(i)?" q":"")+(rv?" rv":"")+(opt.ok&&opt.ok.has(i)?" ok":"")+(opt.ov&&opt.ov.has(i)?" ov":"")+(opt.cm&&opt.cm.has(i)?" cm":"");
-    s+='<g class="'+c+'"><circle cx="'+X(q[0])+'" cy="'+X(q[1])+'" r="'+r+'" stroke-width="'+f(mini?.07:.05)+'"/>'+(mini?"":'<text x="'+X(q[0])+'" y="'+((q[1]+.5+pd)*u+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'"'+(rv?' class="rn"':"")+'>'+(hid.has(i)&&!opt.won?"?":q[2])+"</text>"+(rv?'<text class="rq" x="'+X(q[0])+'" y="'+((q[1]+.5+pd)*u+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">?</text>':""))+"</g>"});
+  // Große Inseln sind eine längliche Fläche mit einer Zahl, Treppen ein doppeltes Quadrat auf beiden Etagen
+  const big=new Set((p.big||[]).map(b=>b[0])),stp=new Set(p.stairs||[]),box=(x1,y1,x2,y2,r,rx,k)=>'<rect'+(k||"")+' x="'+X(x1-r)+'" y="'+X(y1-r)+'" width="'+f(x2-x1+2*r)+'" height="'+f(y2-y1+2*r)+'" rx="'+f(rx)+'" stroke-width="'+f(mini?.07:.05)+'"/>';
+  I.forEach((q,i)=>{const sil=opt.fg&&!opt.fg.vi[i];if(sil&&!opt.fg.sil.has(i))return;
+    const rv=opt.won&&opt.rv&&hid.has(i),c="is"+(col[i]?" c1":"")+(sil?" sil":"")+(hid.has(i)?" q":"")+(rv?" rv":"")+(opt.ok&&opt.ok.has(i)?" ok":"")+(opt.ov&&opt.ov.has(i)?" ov":"")+(opt.cm&&opt.cm.has(i)?" cm":"");
+    const l=m.cells[i],e=l[l.length-1],rr=mini?.36:.43;
+    for(const [x0,y0,x1,y1] of big.has(i)?[[l[0][0],l[0][1],e[0],e[1]]]:l.map(c=>[c[0],c[1],c[0],c[1]])){const tx=X((x0+x1)/2),ty=(X((y0+y1)/2)*1+fs*.355).toFixed(1);
+      s+='<g class="'+c+'">'+(big.has(i)?box(x0,y0,x1,y1,rr,rr):stp.has(i)?box(x0,y0,x0,y0,rr-.01,.1)+(mini?"":box(x0,y0,x0,y0,rr-.09,.05,' class="in"')):'<circle cx="'+X(x0)+'" cy="'+X(y0)+'" r="'+r+'" stroke-width="'+f(mini?.07:.05)+'"/>')+(mini||sil?"":'<text x="'+tx+'" y="'+ty+'" font-size="'+fs.toFixed(1)+'"'+(rv?' class="rn"':"")+'>'+(hid.has(i)&&!opt.won?"?":q[2])+"</text>"+(rv?'<text class="rq" x="'+tx+'" y="'+ty+'" font-size="'+fs.toFixed(1)+'">?</text>':""))+"</g>"}});
+  // Startbeispiel: Der Nebel verzieht sich, während die Brücken entstehen
+  if(opt.anim&&p.fog){const v=fogVis(p,m);s+=cloud(v.map(x=>x?0:1),"fgo").replace('class="fgo"','class="fgo" style="animation-duration:1.6s;animation-delay:'+(.6+opt.anim.k*.08).toFixed(1)+'s"')}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+" "+H+'"'+(opt.won?' class="won"':mini?' class="mini"':"")+">"+s+"</svg>"}
 // Klassisches Rätsel aus dem Generator in das gemeinsame Format bringen
 function fromCore(b){const p={w:b.w,h:b.h,islands:b.islands.map(q=>q.slice()),mode:"classic"};p.sv=svOf(buildV(p),b.solution);return p}
@@ -1174,12 +1391,14 @@ let P,M,SOL,st,hist=[],errs=new Set(),blk=new Set(),hin=new Set(),gSz="mittel",g
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
 function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesucht …":"Rätsel wird erzeugt …");setTimeout(()=>{
-  const s=SZ[cfg.sz];let p=null;
+  const s=szOf(cfg.md,cfg.sz),fog=cfg.md==="nebel";let p=null;
   // Klassisch aus dem gemeinsamen Generator, die anderen Spielarten aus generateV (beide nur eindeutige Rätsel)
-  const make=()=>cfg.md==="classic"?fromCore(HashiCore.generate(s.w,s.h,cfg.lv,(Math.random()*4294967296)>>>0)):generateV(cfg.md,s.w,s.h,cfg.lv);
+  const make=()=>cfg.md==="classic"||fog?fromCore(HashiCore.generate(s.w,s.h,cfg.lv,(Math.random()*4294967296)>>>0)):generateV(cfg.md,s.w,s.h,cfg.lv);
   // Schwer: in gut einer Sekunde mehrere Kandidaten verschärfen und den schwersten nehmen (mehrmals vorausdenken)
   if(cfg.lv==="schwer")try{p=pickHard(make,1300)}catch(e){}
   for(let k=0;k<6&&!p;k++){try{p=make()}catch(e){}}
+  // Nebel über ein fertiges klassisches Rätsel legen; passt keine Aufdeckung ohne Raten, ein anderes nehmen
+  if(fog&&p){let q=foggy(p,cfg.lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),cfg.lv,250)}catch(e){}p=q}
   if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}
   setup(p,cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit")},40)}
 function setup(p,sz,lv,state,el,hn,pz){
@@ -1187,25 +1406,30 @@ function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=MD[p.mode]?p.mode:"classic";M=buildV(p);SOL=Int8Array.from(p.sv);
   st=new Int8Array(M.E);if(state&&state.length===M.E)state.forEach((v,e)=>st[e]=v);
   // Neighbors per island and direction (edge index), and island lookup by cell
-  POS=new Map();p.islands.forEach((q,i)=>POS.set(q[1]*p.w+q[0],i));
+  POS=new Map();M.cells.forEach((l,i)=>l.forEach(c=>POS.set(c[1]*p.w+c[0],i)));fogUp();
   hist=[];errs=new Set();blk=new Set();hin=new Set();won=false;endOff();hl=-1;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   $("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 const deg=i=>M.inc[i].reduce((a,e)=>a+st[e],0);
 function connected(){const n=M.n,p=Array.from({length:n},(_,i)=>i),f=x=>{while(p[x]!==x)x=p[x]=p[p[x]];return x};let c=n;
   for(let e=0;e<M.E;e++)if(st[e]>0){const a=f(M.ea[e]),b=f(M.eb[e]);if(a!==b){p[a]=b;c--}}return c===1}
 function solved(){return solvedV(P,M,st,deg)}
+// Nebel: FV = sichtbare Felder, FG = sichtbare Inseln, baubare Brücken, Umrisse. Richtig fertige Inseln lichten den Nebel dauerhaft
+let FV=null,FG=null,FO=null;
+function fogUp(){FO=null;if(!P.fog){FV=FG=null;return}FV=fogVis(P,M);FG=fogView(P,M,FV)}
+function fogLift(){if(!P.fog)return;const nw=[];for(let i=0;i<M.n;i++)if(FG.vi[i]&&!P.clr.includes(i)&&M.inc[i].every(e=>st[e]===SOL[e]))nw.push(i);
+  if(!nw.length)return;const o=FV;P.clr=P.clr.concat(nw);fogUp();const gone=o.map((v,c)=>!v&&FV[c]?1:0);if(gone.some(x=>x)){FO=gone;fogLift.at=Date.now()}}
 let CS=30;
 function render(){
-  const ok=new Set(),ov=new Set(),hd=new Set(P.hid||[]);for(let i=0;i<M.n;i++){const d=deg(i),n=P.islands[i][2];if(hd.has(i)){if(won)ok.add(i)}else if(d===n)ok.add(i);else if(d>n)ov.add(i)}
+  const ok=new Set(),ov=new Set(),hd=new Set(P.hid||[]);for(let i=0;i<M.n;i++){const d=deg(i),n=P.islands[i][2];if(hd.has(i)){if(won)ok.add(i)}else if(FG&&!FG.vi[i])continue;else if(d===n)ok.add(i);else if(d>n)ov.add(i)}
   // Long press highlight: the group of islands already connected to the pressed island
   let cm=null,cmE=null;if(hl>=0&&!won){cm=new Set([hl]);cmE=new Set();const q=[hl];
     while(q.length){const i=q.pop();for(const e of M.inc[i])if(st[e]>0){cmE.add(e);const j=M.ea[e]===i?M.eb[e]:M.ea[e];if(!cm.has(j)){cm.add(j);q.push(j)}}}}
-  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,M,st,{u:CS,ok,ov,err:errs,blk,hin,won,rv:won&&Date.now()-tEnd<250,cm,cmE});
+  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,M,st,{u:CS,ex:Math.min(CS*.6,(bd.parentNode.clientWidth-CS*P.w)/2-4),ok,ov,err:errs,blk,hin,won,rv:won&&Date.now()-tEnd<250,cm,cmE,xs:xState(M,st),fv:FV,fg:FG,fo:FO&&Date.now()-fogLift.at<900?FO:null,fd:fogLift.at-Date.now()});
   const sv=bd.querySelector("svg");const pd=padOf(P);sv.setAttribute("width",Math.round(CS*(P.w+2*pd)));sv.setAttribute("height",Math.round(CS*(P.h+2*pd)));
   // The board stays centered as before; the title block is centered in the free space above it
   $("hd").style.height=Math.max(0,(sv.getBoundingClientRect().top-$("bd").getBoundingClientRect().top)/Z)+"px";
   // Counter = islands with exactly as many bridges as their number; while a group is shown, its size instead
-  $("info").innerHTML=dia(gLv,11)+"<span>"+LV[gLv]+" · "+(gMd!=="classic"?MD[gMd].n+" ":"")+P.w+"×"+P.h+" · "+(cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b>/"+M.n+(gMd!=="classic"?"":" fertige Zahlen"))+"</span>";
+  $("info").innerHTML=dia(gLv,11)+"<span>"+LV[gLv]+" · "+(gMd!=="classic"?MD[gMd].n+" ":"")+dimTx(P)+" · "+(cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b>/"+M.n+(gMd!=="classic"?"":" fertige Zahlen"))+"</span>";
   $("un").disabled=!hist.length||won}
 function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min(bd.clientWidth/(P.w+2*pd),(bd.clientHeight-72)/(P.h+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
@@ -1214,11 +1438,11 @@ let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").
 let drag=null,tapE=-1,hl=-1,lpT=0;
 // Long press on an island (0.45 s without moving): highlight its connected group as long as the finger stays down
 function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect(),pd=padOf(P);return[(e.clientX-r.left)/r.width*(P.w+2*pd)-.5-pd,(e.clientY-r.top)/r.height*(P.h+2*pd)-.5-pd]}
-function islandAt(x,y){const cx=Math.round(x),cy=Math.round(y);if(cx<0||cy<0||cx>=P.w||cy>=P.h)return -1;const i=POS.get(cy*P.w+cx);return i!==undefined&&Math.hypot(x-cx,y-cy)<.56?i:-1}
+function islandAt(x,y){const cx=Math.round(x),cy=Math.round(y);if(cx<0||cy<0||cx>=P.w||cy>=P.h)return -1;const i=POS.get(cy*P.w+cx);return i!==undefined&&(!FG||FG.vi[i]||FG.sil.has(i))&&Math.hypot(x-cx,y-cy)<.56?i:-1}
 // Antippen des Wassers: nächstgelegene Brückenstrecke (alle Richtungen, auch über den Rand)
 function edgeAt(x,y){let best=-1,bs=1e9;
   // Über den Rand: nur das Ende an der echten Insel freihalten, das andere Ende liegt außerhalb (gegenüber)
-  for(let e=0;e<M.E;e++)M.seg[e].forEach(([x1,y1,x2,y2],k)=>{const vx=x2-x1,vy=y2-y1,L2=vx*vx+vy*vy,L=Math.sqrt(L2),w=M.wr[e];let t=((x-x1)*vx+(y-y1)*vy)/L2;
+  for(let e=0;e<M.E;e++)if(!FG||FG.open[e])M.seg[e].forEach(([x1,y1,x2,y2],k)=>{const vx=x2-x1,vy=y2-y1,L2=vx*vx+vy*vy,L=Math.sqrt(L2),w=M.wr[e];let t=((x-x1)*vx+(y-y1)*vy)/L2;
     if(t*L<(w&&k===1?0:.3)||t*L>L-(w&&k===0?0:.3))return;const d=Math.hypot(x-x1-t*vx,y-y1-t*vy);if(d>.42)return;const sc=d-(st[e]>0?.25:0);if(sc<bs){bs=sc;best=e}})
   return best}
 function preview(){const g=$("brd").querySelector(".pvg");if(!g)return;
@@ -1226,30 +1450,31 @@ function preview(){const g=$("brd").querySelector(".pvg");if(!g)return;
   const k=.5+padOf(P),cp=M.wr[drag.e]?' clip-path="url(#'+($("brd").querySelector("clipPath")||{}).id+')"':"";
   g.innerHTML='<g'+cp+'>'+M.seg[drag.e].map(([x1,y1,x2,y2])=>'<line class="pv" stroke-width="'+CS*.22+'" x1="'+(x1+k)*CS+'" y1="'+(y1+k)*CS+'" x2="'+(x2+k)*CS+'" y2="'+(y2+k)*CS+'"/>').join("")+"</g>"}
 // Wischrichtung: die Brücke der Insel, deren Richtung am besten zur Fingerbewegung passt
-function edgeDir(i,dx,dy){const L=Math.hypot(dx,dy);let best=-1,bd=gMd==="diag"?.9:.7;
-  for(const e of M.inc[i]){const [ux,uy]=M.dir[e],s=M.ea[e]===i?1:-1,k=(ux*dx+uy*dy)*s/(L*Math.hypot(ux,uy));if(k>bd){bd=k;best=e}}return best}
+// Bei großen Inseln und Treppen zählt das Feld c, auf dem der Finger begonnen hat (längs einer großen Insel auch ihr Ende)
+function edgeDir(i,dx,dy,c){const at=e=>{const q=M.ea[e]===i?M.pa[e]:M.pb[e];return q[0]===c[0]&&q[1]===c[1]||!P.fl&&(M.dir[e][0]?q[1]===c[1]:q[0]===c[0])};const L=Math.hypot(dx,dy);let best=-1,bd=gMd==="diag"?.9:.7;
+  for(const e of M.inc[i]){if(M.cells[i].length>1&&!at(e)||FG&&!FG.open[e])continue;const [ux,uy]=M.dir[e],s=M.ea[e]===i?1:-1,k=(ux*dx+uy*dy)*s/(L*Math.hypot(ux,uy));if(k>bd){bd=k;best=e}}return best}
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||!$("brd").querySelector("svg"))return;const [x,y]=pt(e),i=islandAt(x,y);tapE=-1;
   clearTimeout(lpT);
-  if(i>=0){drag={i,e:-1,far:false};render();try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
+  if(i>=0){drag={i,e:-1,far:false,c:[Math.round(x),Math.round(y)]};render();try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
     lpT=setTimeout(()=>{if(!drag||drag.i!==i||drag.far)return;drag=null;hl=i;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}render()},450);return}
   tapE=edgeAt(x,y)});
-$("bd").addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=pt(e),q=P.islands[drag.i],dx=x-q[0],dy=y-q[1];let ne=-1;
+$("bd").addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=pt(e),q=drag.c,dx=x-q[0],dy=y-q[1];let ne=-1;
   if(Math.hypot(dx,dy)>.3){drag.far=true;clearTimeout(lpT)}
-  if(Math.hypot(dx,dy)>.45)ne=edgeDir(drag.i,dx,dy);
+  if(Math.hypot(dx,dy)>.45)ne=edgeDir(drag.i,dx,dy,q);
   if(ne!==drag.e){drag.e=ne;preview()}});
 function up(e){clearTimeout(lpT);if(hl>=0){hl=-1;tapE=-1;render();return}if(drag){const ed=drag.e;drag=null;if(ed>=0)cycle(ed);else render();return}
   if(tapE>=0&&e.type==="pointerup"){const [x,y]=pt(e);if(edgeAt(x,y)===tapE)cycle(tapE)}tapE=-1}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function cycle(e){const a=M.ea[e],b=M.eb[e],hd=new Set(P.hid||[]),na=hd.has(a)?99:P.islands[a][2],nb=hd.has(b)?99:P.islands[b][2],mx=Math.min(M.mx,na,nb);let v=st[e]+1;if(v>mx)v=0;
   if(st[e]===0&&v>0){const bl=M.cross[e].filter(f=>st[f]>0);if(bl.length){blk=new Set(bl);render();setTimeout(()=>{blk=new Set();if(!won)render()},950);toast("Brücken dürfen sich nicht kreuzen");return}}
-  hist.push(Array.from(st));st[e]=v;errs=new Set();hin=new Set();render();save();fin()}
+  hist.push(Array.from(st));st[e]=v;errs=new Set();hin=new Set();fogLift();const sb=M.sh&&v>0&&xState(M,st).sh.filter(a=>!a).length;render();save();fin();if(sb&&!won)toast(sb===1?"Ein Schiff ist eingeschlossen":sb+" Schiffe sind eingeschlossen")}
 $("un").onclick=()=>{if(won||!hist.length)return;st=Int8Array.from(hist.pop());errs=new Set();hin=new Set();render();save()};
 // Hint: first corrects a wrong bridge, otherwise adds a missing one (+30 s)
-$("hi").onclick=()=>{if(won)return;const wrong=[],miss=[];for(let e=0;e<M.E;e++){if(st[e]>SOL[e])wrong.push(e);else if(st[e]<SOL[e])miss.push(e)}
+$("hi").onclick=()=>{if(won)return;const wrong=[],miss=[];for(let e=0;e<M.E;e++){if(FG&&!FG.open[e])continue;if(st[e]>SOL[e])wrong.push(e);else if(st[e]<SOL[e])miss.push(e)}
   const L=wrong.length?wrong:miss;if(!L.length)return toast("Nichts mehr zu tun");
   // Prefer a missing bridge at an island that already has some bridges (closer to where the player is working)
   let e=L[rnd(L.length)];if(!wrong.length){const near=miss.filter(f=>deg(M.ea[f])>0||deg(M.eb[f])>0);if(near.length)e=near[rnd(near.length)]}
-  hist.push(Array.from(st));st[e]=SOL[e];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([e]);render();save();
+  hist.push(Array.from(st));st[e]=SOL[e];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([e]);fogLift();render();save();
   toast(wrong.length?"Falsche Brücke korrigiert":"Brücke ergänzt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks bridges that are not part of the solution (too many bridges between two islands)
@@ -1264,14 +1489,21 @@ function spinQ(){const gs=[...document.querySelectorAll("#brd .is.rv")];if(!gs.l
     g.querySelector(".rn").style.opacity=back?1:0;g.querySelector(".rq").style.opacity=back?0:1});
     if(live&&g0())requestAnimationFrame(f)})(st0);
   function g0(){return gs[0].isConnected}}
-function fin(){if(won||!solved())return;won=true;tEnd=Date.now();drag=null;render();spinQ();ls.del("hb-game");
+// Nach dem Lösen fahren die Schiffe auf ihrem freien Weg über den Rand hinaus
+function sail(){const gs=[...document.querySelectorAll("#brd .sh")];if(!gs.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const w=P.w,h=P.h,bl=shipBl(M,st),t1=performance.now(),ws=M.sh.map(s=>{const r=shipWay(M,bl,s).map(c=>[c%w,Math.floor(c/w)]),[x,y]=r[r.length-1];r.push(x===0?[-1,y]:x===w-1?[w,y]:y===0?[x,-1]:[x,h]);return r});
+  (function f(now){let live=false;gs.forEach((g,k)=>{const r=ws[k],n=r.length-1,a=Math.min(n,Math.max(0,(now-t1-300-k*200)/Math.min(260,2200/n)));if(a<n)live=true;
+    const q=Math.min(n-1,Math.floor(a)),u=a-q,dx=r[q+1][0]-r[q][0];if(dx)g._f=dx<0?-1:1;
+    g.setAttribute("transform","translate("+((r[q][0]+dx*u+.5)*CS)+" "+((r[q][1]+(r[q+1][1]-r[q][1])*u+.5)*CS)+") scale("+CS*(g._f||1)+" "+CS+")");g.style.opacity=Math.min(1,(n-a)*1.5)});
+    if(live&&gs[0].isConnected)requestAnimationFrame(f)})(t1)}
+function fin(){if(won||!solved())return;won=true;tEnd=Date.now();drag=null;render();spinQ();sail();ls.del("hb-game");
   const ms=tEnd-t0,k="hb-n-"+gLv,b="hb-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const hkey=hk(gMd,gSz),rank=hsAdd({l:gLv,w:P.w,h:P.h,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+P.w+'×'+P.h+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
-function save(){if(!P||won)return;ls.set("hb-game",JSON.stringify({p:{w:P.w,h:P.h,islands:P.islands,mode:P.mode,rocks:P.rocks,col:P.col,hid:P.hid,sv:P.sv},sz:gSz,lv:gLv,st:Array.from(st),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
+function save(){if(!P||won)return;ls.set("hb-game",JSON.stringify({p:{w:P.w,h:P.h,islands:P.islands,mode:P.mode,rocks:P.rocks,col:P.col,hid:P.hid,sv:P.sv,buoys:P.buoys,ships:P.ships,toll:P.toll,big:P.big,fl:P.fl,stairs:P.stairs,fog:P.fog,clr:P.clr},sz:gSz,lv:gLv,st:Array.from(st),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("hb-game"));if(g&&g.p&&SZ[g.sz]&&LV[g.lv]&&Array.isArray(g.st))return g}catch(e){}return null}
 function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
@@ -1404,7 +1636,7 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 // Kleine Bilder aus den echten Brettern, Inseln und Knöpfen des Spiels (keine Bilddateien)
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const wBd=(m,u)=>{const p=exP(m),q=buildV(p);return boardSVG(p,q,p.sv,{u:u||40,ok:new Set(p.islands.map((_,i)=>i))})};
-const wMn=m=>{const p=exP(m);return boardSVG(p,buildV(p),p.sv,{u:12,mini:1})};
+const wMn=mini;
 const WN_PIC={
   banner:()=>wP('<div class="wnb"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></div>'),
   list:()=>wP('<div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div>'),
@@ -1413,6 +1645,7 @@ const WN_PIC={
   ring:()=>wP(wBd("ring")),
   frage:()=>wP('<div class="wnq">'+hIs("?")+'<span>→</span>'+hIs("?","ok")+'</div>'),
   modes:()=>wP('<div class="wmenu">'+["felsen","drei","ring"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
+  six:()=>wP('<div class="wmenu">'+["schiffe","etagen","nebel"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
   count:()=>wP('<div class="winfo">'+dia("mittel",11)+'<span>Mittel · 9×9 · <b>7</b>/18 fertige Zahlen</span></div>'),
   ver:()=>wP('<div class="wnvp"><span class="wnvt">Bestenliste</span><u>v2026-12-19.3</u></div>'),
   first:()=>wP(wBd("classic")),
@@ -1425,6 +1658,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.5":[{img:"six",h:"Sechs neue Spielarten",t:"Bojen, Schiffe, Maut, Große Inseln, Zwei Etagen und Nebel, jede mit eigener Bestenliste. Die Regel steht jeweils in der Anleitung."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.6":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.5":[{h:"Querformat auf dem Tablet",t:"Im Querformat steht das Beispiel jetzt links und die Auswahl rechts."}],
   "2026-12-22.4":[{h:"Spielfeld passt wieder auf den Bildschirm",t:"In der App vom Homebildschirm reichten die unteren Tasten zu nah an den Rand. Jetzt ist der Abstand wieder wie im ursprünglichen Spiel."}],
