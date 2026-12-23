@@ -911,7 +911,7 @@ const IC=(()=>{let id=0;
   // One entry: the same drawing in both styles. Two entries: [filled, outline], each [stroke width, content]
   const D={
     home:()=>[[1.9,cut(home,P(door,'fill="#000" '+N))],[2.5,P(home)+P(door)]],
-    help:()=>[[2.5,help]],
+    help:()=>[[1.9,cut("M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18z",P("M9.5 9.7a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.3 1-1.3 1.9",'stroke="#000" stroke-width="2"')+P("M12 16.8v.01",'stroke="#000" stroke-width="2.6"'))],[2.5,help]],
     cup:()=>[[1.9,P(cup,F+' stroke-width="1"')+P(ears)+P(foot,'stroke-width="2.2"')],[2.5,P(cup)+P(ears)+P(foot)]],
     undo:()=>[[2.7,P("M8 9h6a5.2 5.2 0 0 1 0 10.4h-3.4")+P("M9.8 3.9v10.2a.7.7 0 0 1-1.1.5L3 9.6a.8.8 0 0 1 0-1.2l5.7-5a.7.7 0 0 1 1.1.5z",F+" "+N)],[2.5,P("M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5")+P("M8.6 4.9 4.5 9l4.1 4.1")]],
     erase:()=>[[1.9,cut(key,P(x,'stroke="#000" stroke-width="2"'))],[2.5,P(key)+P(x)]],
