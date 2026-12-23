@@ -11,7 +11,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `bruecken/` | Brücken (Hashi). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
 | `wordle/` | Wordle |
 | `schiffe/` | Schiffe (until 2026-12-22 "Schiffe versenken") |
-| `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`). They were written for the Games repository, so paths in them still name its files |
+| `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Wordle</title>
-<meta name="claude:search" content="Wordle for iPhone: guess a German noun of 3 to 10 letters within 4 to 15 tries. Colored tiles and keyboard show correct, misplaced and absent letters. Game types: classic, word of the day, hard mode, ultra hard mode, two or four words at once, adversarial, one lie per row, count only, reverse and a three minute time race. Dark anthracite design with champagne gold, local highscores per game type and word length, installable as a home screen web app.">
+<meta name="claude:search" content="Wordle for iPhone: guess a German noun of 3 to 10 letters within 4 to 15 tries. Colored tiles and keyboard show correct, misplaced and absent letters. Game types: classic, word of the day, hard mode, ultra hard mode, two or four words at once, adversarial, one lie per row, count only, letters with alphabet arrows, colors that fade, one last guess, reverse and a three minute time race. Dark anthracite design with champagne gold, local highscores per game type and word length, installable as a home screen web app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -227,13 +227,24 @@ html,body{overscroll-behavior:none}
 #md .chv{flex:none;color:var(--gold);transition:transform .2s}#md.open .chv{transform:rotate(180deg)}
 #mdl{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:rgba(10,10,11,.6);animation:mdf .18s ease-out}
 @keyframes mdf{from{opacity:0}}
-.mdb{position:absolute;background:#232427;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow-y:auto;overscroll-behavior:contain;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
+.mdb{position:absolute;background:#232427;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
 @keyframes mdu{from{opacity:0;transform:translateY(10px)}}
-.mo{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 12px;border-radius:11px;text-align:left;min-height:60px;background:transparent;border:1px solid transparent}
+/* Title bar stays, only the list below scrolls; while there is more below, the lower edge fades out with a small arrow */
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}.mdh h2{margin:0;font-size:22px}
+/* The title bar is a shade of grey apart from the list, in every theme */
+.mdh{background:#34363a;border-bottom-color:#46484d}.mdh .hx{background:#44464b;border-color:#56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border-color:#000}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px 14px}
+.mdb{--mb:#232427}html.lt .mdb,html.hc .mdb{--mb:var(--panel)}
+.mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--mb) 0%,transparent),var(--mb) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+.mo{width:100%;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:13px;text-align:left;min-height:72px;background:transparent;border:1px solid transparent}
 .mo+.mo{margin-top:2px}
-.mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
+.mo .tx{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:16.5px}.mo small{display:block;font-size:13px;line-height:1.35;color:var(--dim);margin-top:3px}
 .mo svg{width:50px;height:50px;flex:none;display:block}
-@media (max-height:760px){.mo{min-height:52px;padding-block:4px}.mo svg{width:42px;height:42px}}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}#md .chv{transition:none}}
 /* Game screen starts a little lower, clear of the translucent status bar area on the iPhone; only the board gives up the space */
@@ -266,6 +277,24 @@ header .ttl{flex:1;min-width:0;white-space:nowrap}
 #start.f1 .sub{display:none}#start.f1 h1{margin-bottom:6px}
 #start.f2{gap:6px}#start.f2 .lbl{margin-bottom:4px}#start.f2 #md{height:56px}#start.f2 .lens .len{height:46px}#start.f2 .lens.tr .len{height:38px}#start.f2 .main{height:46px;margin-top:10px}#start.f2 #dkh,#start.f2 #ct+#go{margin-top:6px}#start.f2 .lbl[style]{margin-top:4px!important}
 #start.f3 h1{font-size:36px}#start.f3 .lens .len{height:40px;font-size:19px}#start.f3 .lens.tr .len{height:34px;font-size:16px}#start.f3 .main{height:42px}
+/* Wärmer/Kälter: arrow at the left edge = the right letter comes earlier in the alphabet, at the right edge = later */
+.t,.dt,.wtr i{position:relative}
+.azl::before,.azr::before{content:"";position:absolute;top:50%;width:.31em;height:.52em;transform:translateY(-50%);background:var(--az)}
+.azl::before{left:.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 1.6Q2.6 3.6 1.7 5Q2.6 6.4 4.4 8.4'/%3E%3C/svg%3E") center/contain no-repeat}.azr::before{right:.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 1.6Q3.4 3.6 4.3 5Q3.4 6.4 1.6 8.4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Soft, rounded and quieter than filled arrows; only Kontrast keeps them black */
+:root{--az:rgba(255,255,255,.92)}.a,.m-a{--az:#b8b4ab}html.lt .a,html.lt .m-a{--az:#555862}html.hc .azl,html.hc .azr{--az:#000}
+/* Small tiles (long words, many tries): the letter makes room for the arrow */
+#board.sm .azl::before,#board.sm .azr::before{transform:translateY(-50%) scale(1.3)}#board.sm .azl{padding-left:.36em}#board.sm .azr{padding-right:.36em}
+/* Nebel: the colours fade out (animation set by render(), its delay counts from the guess) and stay away */
+@keyframes fog{to{background-color:var(--tile);border-color:var(--fl);color:var(--tx)}}
+#board{--fl:var(--line)}html.lt #board{--fl:#9a9da6}
+#board .row.done .t.fogd{background:var(--tile);border-color:var(--fl);color:var(--tx)}
+#game.pz .t{animation-play-state:paused!important}
+#demo .dt.fo{background:var(--tile);border-color:var(--line);color:var(--tx);transition:background .7s,border-color .7s,color .7s}
+html.hc #board .row.done .t.fogd{border:2px solid #000}
+html.hc #demo .dt.fo{background:#fff;border-color:#000;color:#000}
+/* Letzte Chance: the number of tries is fixed, the choice on the start screen rests */
+#tries.off{opacity:.35;pointer-events:none}
 /* Info pill in the top bar (Hinterlistig: words still possible, Zeitrennen: words solved) */
 .top i{font:700 11.5px/1 "Geist Mono",monospace;color:var(--gold);background:var(--gold-d);border:1px solid var(--gold);border-radius:999px;padding:3px 8px;font-style:normal;white-space:nowrap;flex:none}
 .top i.bump{animation:ibump .5s ease-out}@keyframes ibump{40%{transform:scale(1.15)}}
@@ -486,7 +515,7 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="tx"><b id="mdn"></b><small id="mdd"></small></span><svg class="chv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="lbl" style="margin-top:8px">Wortlänge</div>
   <div class="lens" id="lens"></div>
-  <div class="lbl" style="margin-top:14px">Versuche</div>
+  <div class="lbl" id="trl" style="margin-top:14px">Versuche</div>
   <div class="lens tr" id="tries"></div>
   <button class="main cont" id="ct" hidden></button>
   <button class="main" id="go">Neues Spiel</button>
@@ -531,10 +560,10 @@ html.lt #start #xs0{box-shadow:0 1px 2px rgba(20,22,30,.06)}html.hc #start #xs0{
 <h3>Alle Spiele</h3>
 <a class="main ghost" id="setd" href="../#einstellungen-wordle">Darstellung und Uhr</a>
 </div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb" role="listbox" aria-label="Spielart"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Highscore</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <script>
-const APP_VER="2026-12-22.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -561,18 +590,31 @@ const MD={
   tag:{n:"Wort des Tages",d:"Ein festes Wort pro Tag, für alle gleich",r:"Jeden Tag gibt es pro Wortlänge ein festes Wort, auf allen Geräten dasselbe. Jedes Wort des Tages lässt sich nur einmal spielen. Danach kannst du dein Ergebnis als Farbmuster ohne Buchstaben teilen. Die Serie zählt, an wie vielen Tagen hintereinander du es gelöst hast."},
   streng:{n:"Strenger Modus",d:"Gefundene Hinweise müssen verwendet werden",r:"Alle Hinweise müssen im nächsten Tipp verwendet werden: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
   ultra:{n:"Ultrastrenger Modus",s:"Ultrastreng",d:"Streng, und graue Buchstaben sind tabu",r:"Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
+  warm:{n:"Wärmer/Kälter",d:"Pfeile zeigen die Richtung im Alphabet",r:"Zusätzlich zu den Farben zeigt jede Kachel, die noch nicht grün ist, einen Pfeil. Pfeil links: Der richtige Buchstabe an dieser Stelle kommt im Alphabet weiter vorn. Pfeil rechts: Er kommt weiter hinten."},
   zwei:{n:"Zwei Wörter",d:"Zwei Wörter gleichzeitig, ein Versuch mehr",r:"Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Jede Taste zeigt links die Farbe für das linke und rechts die für das rechte Brett."},
   vier:{n:"Vier Wörter",d:"Vier Wörter gleichzeitig, drei Versuche mehr",r:"Du errätst vier Wörter gleichzeitig. Jeder Tipp zählt für alle Bretter, ein gelöstes Brett ist fertig. Dafür hast du drei Versuche mehr. Jede Taste ist in vier Viertel geteilt, jedes zeigt die Farbe für das Brett an derselben Stelle."},
   hinter:{n:"Hinterlistig",d:"Das Wort weicht jedem Versuch aus",r:"Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt."},
   flunker:{n:"Flunker",d:"In jeder Zeile ist eine Farbe gelogen",r:"In jeder Zeile ist genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen."},
   zaehlen:{n:"Nur Zählen",d:"Nur die Anzahl der Treffer, nicht wo",r:"Die Kacheln bleiben ungefärbt. Rechts neben jeder Zeile steht nur, wie viele Buchstaben an der richtigen Stelle stehen (grün) und wie viele woanders vorkommen (ocker). Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen. Am Ende werden die Farben aufgedeckt."},
+  nebel:{n:"Nebel",d:"Die Farben verschwinden nach 5 Sekunden",r:"Nach jedem Tipp siehst du die Farben nur 5 Sekunden lang, dann verschwinden sie im Nebel. Merke sie dir gut: Auch die Tastatur bleibt ungefärbt. In der Pause steht der Nebel still. Am Ende werden alle Farben wieder aufgedeckt."},
   rueck:{n:"Rückwärts",d:"Lösung bekannt, Wörter zum Muster finden",r:"Das Lösungswort steht oben. Jede Zeile gibt ein Farbmuster vor. Finde ein Substantiv, das mit diesem Lösungswort genau dieses Muster ergäbe. Die Anzahl der Versuche bestimmt die Anzahl der Zeilen. Der Hinweis füllt die aktuelle Zeile aus und kostet 1 Minute."},
+  letzte:{n:"Letzte Chance",d:"Fünf Tipps stehen schon da, einer bleibt dir",r:"Fünf Tipps sind schon ausgefüllt, du hast nur noch einen. Kombiniere die Hinweise: Aus der eingebauten Wortliste passt nur ein einziges Wort. Findest du ein anderes Substantiv, das auch zu allen Hinweisen passt, kostet es dich den Versuch nicht. Der Hinweis setzt hier einen richtigen Buchstaben ein und kostet nur 1 Minute, nicht deinen Versuch."},
   zeit:{n:"Zeitrennen",d:"Drei Minuten, so viele Wörter wie möglich",r:"Die Uhr läuft von 3 Minuten rückwärts. Jedes gelöste Wort bringt 30 Sekunden zurück, danach kommt sofort das nächste. Bei verbrauchten Versuchen gibt es ein neues Wort ohne Bonus. Ein Hinweis kostet 30 Sekunden. Gezählt wird, wie viele Wörter du schaffst."}
-},MDK=Object.keys(MD);
+};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[["Original",["classic","tag"]],["Streng",["streng","ultra"]],["Mehr und schneller",["zwei","vier","zeit"]],["Andere Hinweise",["warm","nebel","zaehlen"]],["Mit Tricks",["flunker","hinter"]],["Ganz anders",["letzte","rueck"]]],MDK=GRP.flatMap(g=>g[1]);
 let N=+ls.get("wq-len")||4,cfgMd=MD[ls.get("wq-md")]?ls.get("wq-md"):"classic";MAX=+ls.get("wq-max")||8;
-let gMd="classic",secret="",secs=[],rows,cur,pos,over,t0,tEnd,pzAt=0,dead=new Set(),cands=null,tg=null,zs=null,xk=new Set(),hints=0,day="";
+let gMd="classic",secret="",secs=[],rows,cur,pos,over,t0,tEnd,pzAt=0,dead=new Set(),cands=null,tg=null,zs=null,xk=new Set(),hints=0,day="",lh=[];
 const K=()=>gMd==="zwei"?2:gMd==="vier"?4:1;
-const plainKb=()=>gMd==="zaehlen"||gMd==="flunker"||gMd==="rueck";
+const plainKb=()=>gMd==="zaehlen"||gMd==="flunker"||gMd==="rueck"||gMd==="nebel";
+// Playing time so far in ms (stands still during a pause)
+const el=()=>(tEnd||pzAt||Date.now())-t0;
+// Nebel: how long the colours of a row stay, and how long they take to fade. row.v = playing time at the guess
+const FOG=5000,FOGF=900;
+// Wärmer/Kälter: class of the arrow for letter c where the answer has s
+const arr=(c,s,v)=>v!=="a"&&v!=="p"?"":s<c?" azl":s>c?" azr":"";
+// Letzte Chance: rows given at the start; does a word agree with all rows so far?
+const LAST=5,fits=w=>rows.every(r=>scoreG(r.g,w,-1).join("")===r.m.join(""));
 const ZT=180000;
 const POOL={};function pool(n){return POOL[n]||(POOL[n]=[...new Set(WORDS)].filter(w=>w.length===n))}
 const done=m=>m.every(x=>x==="c"||x==="h");
@@ -609,18 +651,22 @@ function showStart(){$("modal").hidden=true;$("game").hidden=true;$("start").hid
   mdUI();updCont();showDemo();fitStart()}
 function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"main ghost":"main";$("go").textContent="Neues Spiel";
   if(s)b.innerHTML="Spiel fortsetzen<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+s.N+" Buchstaben · "+(s.md==="zeit"?fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))+" übrig":(s.md&&s.md!=="classic"?"":"Versuch "+(s.rows.length+1)+"/"+s.MAX+" · ")+fmt(s.hb-s.t0))+"</small>"}
-function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d}
+function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines Beispiel
-function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb");
-  b.innerHTML=MDK.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("");
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),r={left:q.left/Z,top:q.top/Z,width:q.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line (never above it) and scrolls if it is too long
   const cs=getComputedStyle(document.body),top=safeTop(),bot=Math.max(8,parseFloat(cs.paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0;
   const w=Math.min(VW()-16,Math.max(r.width,330));b.style.left=Math.max(8,r.left+r.width/2-w/2)+"px";b.style.width=w+"px";b.style.top=b.style.bottom="";b.style.maxHeight="";l.hidden=false;
   const room=VH()-top-bot;if(b.offsetHeight<=r.top-6-top)b.style.bottom=(VH()-r.top+6+gb)+"px";else{b.style.top=top+"px";b.style.maxHeight=room+"px"}
-  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=b.querySelector(".mo.on");if(on){on.focus({preventScroll:true});on.scrollIntoView({block:"nearest"})}}
+  f.classList.add("open");f.setAttribute("aria-expanded","true");const on=u.querySelector(".mo.on");u.scrollTop=0;
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/Z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
 function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
 $("md").onclick=mdOpen;
-$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfgMd=o.dataset.m;ls.set("wq-md",cfgMd);mdUI();showDemo();fitStart()}mdClose()};
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfgMd=o.dataset.m;ls.set("wq-md",cfgMd);mdUI();showDemo();fitStart()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
 // Theme from the Denkart start page (dk-th)
 function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
@@ -637,7 +683,7 @@ const HINT_SVG='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stro
 let lpT=0,lpK=null;
 ["QWERTZUIOP","ASDFGHJKL","_YXCVBNM<","!"].forEach(r=>{const d=document.createElement("div");d.className="kr";[...r].forEach(k=>{const b=document.createElement("button");b.className="k";if(k==="_"){b.className="k w hk";b.setAttribute("aria-label","Hinweis");b.innerHTML=HINT_SVG;b.onclick=()=>press("HINT");d.appendChild(b);return}if(k==="!"){b.className="k go";b.textContent="Prüfen";k="ENTER"}else if(k==="<"){b.className="k w";b.setAttribute("aria-label","Löschen");b.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 5.5H20a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9.6Q8.6 18.5 7.78 17.63L3.59 13.17Q2.5 12 3.59 10.83L7.78 6.37Q8.6 5.5 9.6 5.5z"/><path d="M11.9 9.2l4.6 5.6M16.5 9.2l-4.6 5.6"/></svg>';k="BACK"}else{b.textContent=k;b.dataset.l=k;
     // Flunker, Nur Zählen, Rückwärts: hold a key to cross the letter out yourself
-    b.addEventListener("pointerdown",()=>{clearTimeout(lpT);lpK=null;if(!plainKb()||over)return;lpT=setTimeout(()=>{lpK=k;if(xk.has(k))xk.delete(k);else xk.add(k);paintKb();save()},450)});
+    b.addEventListener("pointerdown",()=>{clearTimeout(lpT);lpK=null;if(!plainKb()||gMd==="nebel"||over)return;lpT=setTimeout(()=>{lpK=k;if(xk.has(k))xk.delete(k);else xk.add(k);paintKb();save()},450)});
     ["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,()=>clearTimeout(lpT)));
     b.addEventListener("contextmenu",e=>e.preventDefault())}
   b.onclick=()=>{if(lpK&&lpK===k){lpK=null;return}press(k)};d.appendChild(b)});$("kb").appendChild(d)});
@@ -649,13 +695,14 @@ function newGame(){
     if(r){toast("Das Wort des Tages mit "+N+" Buchstaben hast du heute schon gespielt. Morgen gibt es ein neues.",3200);return}
     const s=loadSt();if(s&&s.md==="tag"&&s.day===k&&s.N===N){resumeRound(s);return}}
   ls.set("wq-st","");
-  gMd=md;MAX=pm+(K()-1);secs=[];cands=null;tg=null;zs=null;xk=new Set();hints=0;day="";
+  gMd=md;MAX=pm+(K()-1);secs=[];cands=null;tg=null;zs=null;xk=new Set();hints=0;day="";lh=[];
   if(md==="tag"){day=dkey();secret=dayWord(N,day)}
   else if(md==="hinter"){secret="";cands=pool(N).slice()}
   else if(K()>1){const p=pool(N).slice();while(secs.length<K()){const w=R(p);if(!secs.includes(w))secs.push(w)}secret=secs[0]}
   else if(md==="rueck"){secret=R(pool(N));tg=makeTargets(secret,pm);MAX=tg.length}
   else{secret=R(pool(N));if(md==="zeit")zs={n:0,tr:0,bon:0,ws:[]}}
-  rows=[];cur=Array(N).fill("");pos=0;over=false;dead=new Set();t0=Date.now();tEnd=0;busy=false;pzAt=0;$("game").classList.remove("pz");$("pz").hidden=true;
+  rows=[];if(md==="letzte"){const q=makeLast();secret=q.s;rows=q.rows;MAX=LAST+1}
+  cur=Array(N).fill("");pos=0;over=false;dead=new Set();t0=Date.now();tEnd=0;busy=false;pzAt=0;$("game").classList.remove("pz");$("pz").hidden=true;
   $("modal").hidden=true;$("fin").hidden=true;$("kb").hidden=false;$("start").hidden=true;$("game").hidden=false;
   render();tick();
 }
@@ -663,6 +710,18 @@ function newGame(){
 function makeTargets(s,n){const p=pool(N).filter(w=>w!==s).sort(()=>Math.random()-.5),seen=new Set(),out=[];let gray=0;
   for(const w of p){const m=scoreG(w,s,-1),k=m.join("");if(seen.has(k)||done(m))continue;if(!m.some(x=>x!=="a")){if(gray)continue;gray=1}seen.add(k);out.push({w,m});if(out.length>=n)break}
   const v=m=>m.filter(x=>x==="c").length*2+m.filter(x=>x==="p").length;out.sort((a,b)=>v(a.m)-v(b.m));return out}
+// Letzte Chance: an answer and five guesses that leave only this answer in the list. Out of a few random words each row takes the one
+// that thins out the list evenly, so all five are needed. At most half of the letters are given in place
+function makeLast(){const p=pool(N);let lim=Math.floor(N/2);
+  for(let a=1;;a++){if(a%60===0&&lim<N-1)lim++;
+    const s=R(p),out=[],gr=new Set();let c=p;
+    for(let i=0;i<LAST;i++){let best=null;const goal=Math.log(p.length)*(1-(i+1)/LAST);
+      for(let t=0;t<12;t++){const g=R(p);if(g===s||out.some(r=>r.g===g))continue;
+        const m=scoreG(g,s,-1),k=m.join("");if(new Set([...gr,...m.flatMap((v,j)=>v==="c"?[j]:[])]).size>lim)continue;
+        const left=c.filter(w=>scoreG(g,w,-1).join("")===k),d=Math.abs(Math.log(left.length)-goal);
+        if(!best||d<best.d)best={g,m,left,d}}
+      if(!best)break;out.push({g:best.g,m:best.m});c=best.left;best.m.forEach((v,j)=>{if(v==="c")gr.add(j)})}
+    if(out.length===LAST&&c.length===1)return{s,rows:out}}}
 function press(k){
   if(over||busy||pzAt)return;
   if(k==="ENTER")return submit();
@@ -724,6 +783,8 @@ async function submit(){
   if(ok==="pl"&&!plOk())return toast("„"+g+"“ ist ein Plural. Erlaubt ist nur die Einzahl.",2600);
   if(ok===false)return toast("„"+g+"“ ist kein bekanntes Substantiv");
   if(ok===null&&!warned){warned=true;toast("Wörterbuch nicht erreichbar ("+lastErr+"), Wort nicht geprüft",4500)}
+  // Letzte Chance: another noun can agree with every hint too; that costs nothing
+  if(gMd==="letzte"&&g!==secret&&fits(g))return toast("„"+g+"“ passt zu allen Hinweisen, gesucht ist aber ein anderes Wort. Du darfst noch einmal.",3600);
   commit(g,-1,0);
 }
 // Add a row (a guess, or with hp >= 0 a hint row) and check for the end of the round
@@ -741,6 +802,8 @@ function commit(g,hp,hb,hsec){
   else{const m=scoreG(g,secret,hp);row={g,m};
     if(gMd==="flunker"&&hp<0&&g!==secret){const i=Math.floor(Math.random()*N),t=m.slice();m[i]=R(["c","p","a"].filter(x=>x!==m[i]));row={g,m,t,l:i}}}
   if(gMd==="hinter")row.n=cands.length;
+  if(gMd==="nebel")row.v=el();
+  if(gMd==="letzte")row.m=row.m.map((v,i)=>v==="c"&&lh.includes(i)?"h":v);
   rows.push(row);cur=Array(N).fill("");pos=0;
   const won=gMd==="rueck"?rows.length>=tg.length:K()>1?secs.every((_,b)=>doneAt(b)>=0):done(row.t||row.m);
   if(gMd==="zeit"){if(won||rows.length>=MAX)return zeitNext(won);render();return}
@@ -763,6 +826,7 @@ function zeitOver(){if(over)return;over=true;tEnd=Date.now();zs.tr+=rows.length;
 let hintFx=null;
 function hint(){
   if(over||busy||!rows)return;
+  if(gMd==="letzte")return hintLast();
   hints++;
   if(gMd==="rueck"){const t=tg[rows.length];t0-=60000;penFx("+01:00");rows.push({g:t.w,m:t.m.slice(),hn:1});cur=Array(N).fill("");pos=0;tick();if(rows.length>=tg.length)finish(true,700);else render();return}
   const hb=K()>1?secs.findIndex((_,b)=>doneAt(b)<0):0,sec=K()>1?secs[hb]:gMd==="hinter"?R(cands):secret;
@@ -771,9 +835,15 @@ function hint(){
   if(!free.length)free=[...Array(N).keys()];
   const fresh=free.filter(i=>!known.has(i)),pl=fresh.length?fresh:free,i=R(pl);
   const g=cur.map(c=>c||"?");g[i]=sec[i];
-  if(gMd==="zeit"){zs.bon-=30000;penFx("−00:30")}else{t0-=60000;penFx("+01:00")}
+  if(gMd==="zeit"){zs.bon-=30000;penFx("−00:30")}else{t0-=60000;rows.forEach(r=>{if(r.v!==undefined)r.v+=60000});penFx("+01:00")}
   hintFx=[rows.length,i,hb];tick();commit(g.join(""),i,hb,sec);
 }
+// Letzte Chance: the hint puts a correct letter into the row (new ones and empty fields first) and keeps the attempt
+function hintLast(){const open=[...Array(N).keys()].filter(i=>!lh.includes(i)&&cur[i]!==secret[i]);
+  const nw=open.filter(i=>!rows.some(r=>r.m[i]==="c")),em=nw.filter(i=>!cur[i]),a=em.length?em:nw.length?nw:open;
+  if(!a.length)return toast(cur.includes("")?"Die fehlenden Buchstaben kennst du schon":"Alle Buchstaben sind richtig",2200);
+  const i=R(a);hints++;lh.push(i);cur[i]=secret[i];const e=cur.indexOf("");pos=e<0?i:e;
+  t0-=60000;penFx("+01:00");hintFx=[rows.length,i,0];tick();render()}
 function penFx(txt){const p=$("pen"),t=$("clock");p.textContent=txt||"+01:00";[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 const tl=(c,cls)=>'<div class="t '+cls+'">'+c+'</div>';
 function render(){
@@ -800,18 +870,21 @@ function fitStart(){const st=$("start"),d=$("demo");if(st.hidden)return;st.class
   let v=parseFloat(getComputedStyle(d).getPropertyValue("--d"))||20;while(over()&&v>9){v-=1;d.style.setProperty("--d",v+"px")}
   if(over())d.style.display="none"}
 addEventListener("resize",fitStart);
+// Nebel: a coloured tile whose fading continues where it was after every redraw
+function fogTl(c,v,at,fx){const age=el()-at;if(age>=FOG+FOGF)return tl(c,"fogd");
+  return'<div class="t m-'+v+'" style="animation:'+(fx&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"rv .75s cubic-bezier(.2,.8,.3,1),":"")+"fog "+FOGF+"ms ease-in "+Math.round(FOG-age)+'ms forwards">'+c+"</div>"}
 function renderSingle(b){
   const cnt=gMd==="zaehlen",rv=gMd==="rueck",RW=MAX+(rv?1:0),W=b.clientWidth-(cnt?48:0),rh=b.clientHeight/RW;
   const s=Math.max(18,Math.floor(Math.min(90,rh-6,(W-(N-1)*4)/N)));
-  b.style.setProperty("--s",s+"px");
+  b.style.setProperty("--s",s+"px");b.classList.toggle("sm",s<36);
   const cn=m=>{if(!m)return'<div class="cn"></div>';const g=m.filter(x=>x==="c"||x==="h").length,y=m.filter(x=>x==="p").length;return'<div class="cn"><span><i class="g"></i>'+g+'</span><span><i class="y"></i>'+y+'</span></div>'};
   let h="";
   if(rv)h+='<div class="row"><div class="tiles">'+[...secret].map(c=>tl(c,"sl")).join("")+'</div></div>';
   for(let i=0;i<MAX;i++){
     const r=rows[i];
     if(r){const fx=hintFx&&hintFx[0]===i?hintFx[1]:-1,show=cnt&&!over;
-      h+='<div class="row done"><div class="tiles">'+[...r.g].map((c,k)=>{const v=r.m[k];return tl(c,(show&&v!=="h"&&v!=="q"?"m-n":"m-"+v)+(k===fx?" rv":"")+(gMd==="flunker"&&over&&r.l===k?" lie":""))}).join("")+'</div>'+(cnt?cn(r.m):"")+'</div>'}
-    else if(i===rows.length&&!over)h+='<div class="row"><div class="tiles">'+cur.map((c,k)=>'<div class="t'+(rv?" o-"+tg[i].m[k]+(k===pos?" ap":""):k===pos?" act":"")+'" data-i="'+k+'">'+c+'</div>').join("")+'</div>'+(cnt?cn():"")+'</div>';
+      h+='<div class="row done"><div class="tiles">'+[...r.g].map((c,k)=>{const v=r.m[k];if(gMd==="nebel"&&!over&&v!=="q")return fogTl(c,v,r.v,k===fx);return tl(c,(show&&v!=="h"&&v!=="q"?"m-n":"m-"+v)+(k===fx?" rv":"")+(gMd==="flunker"&&over&&r.l===k?" lie":"")+(gMd==="warm"?arr(c,secret[k],v):""))}).join("")+'</div>'+(cnt?cn(r.m):"")+'</div>'}
+    else if(i===rows.length&&!over)h+='<div class="row"><div class="tiles">'+cur.map((c,k)=>'<div class="t'+(rv?" o-"+tg[i].m[k]+(k===pos?" ap":""):(gMd==="letzte"&&lh.includes(k)&&c===secret[k]?" m-h"+(hintFx&&hintFx[1]===k?" rv":""):"")+(k===pos?" act":""))+'" data-i="'+k+'">'+c+'</div>').join("")+'</div>'+(cnt?cn():"")+'</div>';
     else h+='<div class="row '+(rv?"fr":"fut")+'"><div class="tiles">'+(rv&&tg[i]?tg[i].m.map(v=>tl("","o-"+v)).join(""):'<div class="t"></div>'.repeat(N))+'</div>'+(cnt?cn():"")+'</div>';
   }
   b.innerHTML=h}
@@ -851,7 +924,7 @@ function paintKb(){const keys=document.querySelectorAll("#kb .k[data-l]");
   keys.forEach(b=>{const v=m[b.dataset.l];b.style.background=b.style.color=b.style.boxShadow="";b.className="k"+(v?" s-"+v:"")})}
 // Save the running round so it can be resumed after a page reload (e.g. when iOS kills the web app)
 function save(p){if(!rows)return;if(over){ls.set("wq-st","");return}if($("game").hidden&&!p)return;
-  ls.set("wq-st",JSON.stringify({md:gMd,N,MAX,secret,secs,cands,tg,zs,day,hints,xk:[...xk],rows,cur,pos,t0:pzAt?t0+(Date.now()-pzAt):t0,hb:Date.now(),p:p?1:0,pz:pzAt?1:0}))}
+  ls.set("wq-st",JSON.stringify({md:gMd,N,MAX,secret,secs,cands,tg,zs,day,hints,lh,xk:[...xk],rows,cur,pos,t0:pzAt?t0+(Date.now()-pzAt):t0,hb:Date.now(),p:p?1:0,pz:pzAt?1:0}))}
 function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
 function fmt(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
 // Clock: shows the running time or, if switched off in the settings (dk-clk = "1", set on the Denkart start page), only a clock symbol.
@@ -883,8 +956,8 @@ const hsKey=(md,n)=>md==="classic"?String(n):md+":"+n;
 const hsName=(md,n)=>(md!=="classic"?MD[md].n+" ":"")+n+" Buchstaben";
 function hsLoad(){try{const o=JSON.parse(ls.get("wq-hs")||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
 const hsList=k=>{const a=hsLoad()[k];return Array.isArray(a)?a:[]};
-// Ranking: Zeitrennen more words, then fewer tries; Rückwärts by time; all others fewer rounds, then time
-function hsBetter(md,e,x){if(md==="zeit")return e.n>x.n||(e.n===x.n&&e.r<x.r);if(md==="rueck")return e.t<x.t;return e.r<x.r||(e.r===x.r&&e.t<x.t)}
+// Ranking: Zeitrennen more words, then fewer tries; Rückwärts and Letzte Chance by time; all others fewer rounds, then time
+function hsBetter(md,e,x){if(md==="zeit")return e.n>x.n||(e.n===x.n&&e.r<x.r);if(md==="rueck"||md==="letzte")return e.t<x.t;return e.r<x.r||(e.r===x.r&&e.t<x.t)}
 function hsAdd(md,n,e){const o=hsLoad(),k=hsKey(md,n),a=Array.isArray(o[k])?o[k]:[];let i=a.findIndex(x=>hsBetter(md,e,x));if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);o[k]=a;ls.set("wq-hs",JSON.stringify(o));return i+1}
 function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
 function hsTable(md,n,hl,sm){const k=hsKey(md,n),a=hsList(k).slice(0,HS_N);
@@ -896,7 +969,7 @@ function hsTable(md,n,hl,sm){const k=hsKey(md,n),a=hsList(k).slice(0,HS_N);
   const ws=e=>Array.isArray(e.ws)?e.ws.map(w=>String(w).replace(/[^A-Z]/g,"")).filter(Boolean):[];
   let hd,row;
   if(md==="zeit"){hd="<th>Platz</th><th>Wörter</th><th>Versuche</th><th>Datum</th>";row=(e,i)=>(ws(e).length?td(e,i,+e.n||0):"<td>"+(+e.n||0)+"</td>")+"<td>"+(+e.r||0)+"</td><td>"+fd(e.d)+"</td>"}
-  else if(md==="rueck"){hd="<th>Platz</th><th>Tipps</th><th>Spielzeit</th><th>Wort</th><th>Datum</th>";row=(e,i)=>"<td>"+(+e.k||"–")+"</td><td>"+fm1(e.t)+"</td>"+(wd(e)?td(e,i,wd(e)):"<td>–</td>")+"<td>"+fd(e.d)+"</td>"}
+  else if(md==="rueck"||md==="letzte"){hd="<th>Platz</th><th>"+(md==="letzte"?"Hinweise":"Tipps")+"</th><th>Spielzeit</th><th>Wort</th><th>Datum</th>";row=(e,i)=>"<td>"+(+e.k||"–")+"</td><td>"+fm1(e.t)+"</td>"+(wd(e)?td(e,i,wd(e)):"<td>–</td>")+"<td>"+fd(e.d)+"</td>"}
   else{hd="<th>Platz</th><th>Runde</th><th>Spielzeit</th><th>Wort</th><th>Datum</th>";
     row=(e,i)=>"<td>"+(+e.r||0)+(+e.m?"/"+(+e.m):"")+"</td><td>"+fm1(e.t)+"</td>"+(ws(e).length>1?td(e,i,ws(e)[0]+' <span style="color:var(--dim)">+'+(ws(e).length-1)+"</span>"):wd(e)?td(e,i,wh(e)):"<td>–</td>")+"<td>"+fd(e.d)+"</td>"}
   return'<div class="hst'+(sm?" sm":"")+'"><table class="hs" style="font-size:'+fs+'px"><thead><tr>'+hd+'</tr></thead><tbody>'+a.map((e,i)=>'<tr class="'+(i===hl?"hl ":"")+(i<3?"tp":"")+'"><td>'+(i+1)+'</td>'+row(e,i)+'</tr>').join("")+'</tbody></table></div>'}
@@ -969,7 +1042,7 @@ function end(win){
   if(gMd==="zeit"){if(zs.n>0)e={n:zs.n,r:zs.tr,t:ZT+zs.bon,ws:zs.ws.slice(),w:zs.ws.join(" "),d:Date.now()}}
   else if(win){if(K()>1)e={r:rows.length,m:MAX,t,w:secs.join(" "),ws:secs.slice(),d:Date.now()};
     else if(gMd==="rueck")e={r:rows.length,t,w:secret,k:hints,h:hist(),d:Date.now()};
-    else e={r:rows.length,m:MAX,t,w:secret,h:hist(),d:Date.now()}}
+    else{e={r:rows.length,m:MAX,t,w:secret,h:hist(),d:Date.now()};if(gMd==="letzte")e.k=hints}}
   const rank=e?hsAdd(gMd,N,e):0,ser=gMd==="tag"?dayDone(win):0;
   const vs=n=>n===1?" Versuch":" Versuchen";
   let top,word,res;
@@ -978,7 +1051,7 @@ function end(win){
   else if(K()>1){top=win?"<h2>Geschafft!</h2><p>Alle "+K()+" Wörter in "+rows.length+vs(rows.length)+" · "+fm1(t)+"</p>":"<h2>Leider verloren</h2><p>Die gesuchten Wörter waren</p>";
     word='<div class="w ws">'+secs.map((s,q)=>doneAt(q)>=0?s:'<span class="no">'+s+'</span>').join(" ")+'</div>';res=secs.length+" Wörter"}
   else if(gMd==="rueck"){top="<h2>Geschafft!</h2><p>Alle "+rows.length+" Muster gefunden · "+fm1(t)+(hints?" · "+hints+(hints===1?" Tipp":" Tipps"):"")+"</p>";word='<div class="w">'+secret+'</div>';res=secret}
-  else{top=win?"<h2>Geschafft!</h2><p>Gelöst in "+rows.length+vs(rows.length)+" · "+fm1(t)+"</p>":"<h2>Leider verloren</h2><p>Das gesuchte Wort war</p>";word='<div class="w">'+secret+'</div>';res=secret}
+  else{top=win?"<h2>Geschafft!</h2><p>"+(gMd==="letzte"?"Letzte Chance genutzt":"Gelöst in "+rows.length+vs(rows.length))+" · "+fm1(t)+(gMd==="letzte"&&hints?" · "+hints+(hints===1?" Hinweis":" Hinweise"):"")+"</p>":"<h2>Leider verloren</h2><p>Das gesuchte Wort war</p>";word='<div class="w">'+secret+'</div>';res=secret}
   if(gMd==="tag")word+='<p>Serie: '+ser+(ser===1?" Tag":" Tage")+' · Morgen gibt es ein neues Wort</p>';
   if(gMd==="flunker")word+='<p>Gestrichelt: die gelogene Kachel jeder Zeile</p>';
   $("card").innerHTML='<div class="grab"></div>'+top+word+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+'</div>'+hsTable(gMd,N,rank-1,true)+'<div style="height:6px"></div>':'')+(gMd==="tag"?'<button class="main" id="shr">Ergebnis teilen</button>':'<button class="main" id="again">Neue Runde</button>')+'<button class="main ghost" id="chg">'+HOME_SVG+'Zur Startseite</button><button class="main ghost" id="view">Spielbrett ansehen</button>';
@@ -1020,11 +1093,12 @@ function loadSt(){try{const s=JSON.parse(ls.get("wq-st")||"null");if(!s)return n
   if(md==="hinter"?!(Array.isArray(s.cands)&&s.cands.length&&s.cands.every(ok)):!ok(s.secret))return null;
   if((md==="zwei"||md==="vier")&&!(Array.isArray(s.secs)&&s.secs.length===(md==="zwei"?2:4)&&s.secs.every(ok)&&s.rows.every(r=>Array.isArray(r.ms))))return null;
   if(md==="rueck"&&!(Array.isArray(s.tg)&&s.tg.length===s.MAX))return null;
+  if(md==="letzte"&&s.rows.length!==LAST)return null;
   if(md==="zeit"&&!(s.zs&&Array.isArray(s.zs.ws)))return null;
   if(md==="tag"&&s.day!==dkey())return null;
   s.md=md;return s}catch(e){}return null}
 // The clock is paused between leaving (hb) and resuming. kp: keep a pause that was on when the app was closed
-function resumeRound(s,kp){gMd=s.md;N=s.N;MAX=s.MAX;secret=s.secret||"";secs=s.secs||[];cands=s.cands||null;tg=s.tg||null;zs=s.zs||null;day=s.day||"";hints=+s.hints||0;xk=new Set(Array.isArray(s.xk)?s.xk:[]);
+function resumeRound(s,kp){gMd=s.md;N=s.N;MAX=s.MAX;secret=s.secret||"";secs=s.secs||[];cands=s.cands||null;tg=s.tg||null;zs=s.zs||null;day=s.day||"";hints=+s.hints||0;lh=Array.isArray(s.lh)?s.lh:[];xk=new Set(Array.isArray(s.xk)?s.xk:[]);
   rows=s.rows;cur=s.cur;pos=Math.min(Math.max(+s.pos||0,0),N-1);over=false;busy=false;dead=new Set();
   t0=s.t0+(Date.now()-s.hb);tEnd=0;pzAt=kp&&s.pz?Date.now():0;$("game").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("modal").hidden=true;$("fin").hidden=true;$("kb").hidden=false;
   $("start").hidden=true;$("game").hidden=false;render();tick();save()}
@@ -1036,12 +1110,15 @@ const DEMO={
   tag:{b:["KATZE"],g:["BLUME","TASSE","KATZE"],cap:"tag"},
   streng:{b:["HAGEL"],g:["TAUBE","GABEL","HAGEL"]},
   ultra:{b:["NAGEL"],g:["FARBE","WAGEN","NAGEL"]},
+  warm:{b:["KATZE"],g:["LAMPE","HAFEN","KATZE"],k:"dir"},
   zwei:{b:["HONIG","WOLKE"],g:["LAUNE","WOLKE","HONIG"]},
   vier:{b:["HONIG","WOLKE","PFERD","BIRNE"],g:["LAUNE","WOLKE","BIRNE","HONIG","PFERD"]},
   hinter:{b:["FUCHS"],g:["RASEN","BLICK","FUCHS"],cap:"noch 214 · 7 · 1 möglich"},
   flunker:{b:["TIGER"],g:["NADEL","REGEN","TIGER"],k:"lie",l:[1,3,-1]},
   zaehlen:{b:["PFERD"],g:["RASEN","HERDE","PFERD"],k:"cnt"},
+  nebel:{b:["WOLKE"],g:["NADEL","KOHLE","WOLKE"],k:"fog"},
   rueck:{b:["ZWERG"],g:["ABEND","ZWECK","ZWEIG"],k:"rev"},
+  letzte:{b:["BIRNE"],g:["REGEN","BLICK","BIRNE"],k:"last"},
   zeit:{b:["LUCHS"],g:["RASEN","MOTTE","LUCHS"],cap:"03:00 · 3 gelöst"}
 };
 // Final rows per board: [word, marks, lie index]
@@ -1051,8 +1128,11 @@ function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement
   const draw=(rs,x0,y0,w,h)=>{const n=5,rr=Math.max(3,rs.length),cs=Math.min((w-(n-1)*1.2)/n,(h-(rr-1)*1.2)/rr),gw=n*cs+(n-1)*1.2,gh=rs.length*cs+(rs.length-1)*1.2,ox=x0+(w-gw)/2,oy=y0+(h-gh)/2;
     rs.forEach(([g,m,l],r)=>m.forEach((v,i)=>{const x=(ox+i*(cs+1.2)).toFixed(1),y=(oy+r*(cs+1.2)).toFixed(1),z=cs.toFixed(1),rx=(cs*.2).toFixed(1);
       if(D.k==="rev")s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+(v==="a"?(lt?"#f7f7f9":"#202123"):C[v])+'" fill-opacity="'+(v==="a"?1:.3)+'" stroke="'+(v==="a"?(lt?"#9fa1a8":"#66676c"):C[v])+'" stroke-width="1.3"/>';
+      else if(D.k==="last"&&r===rs.length-1)s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+(lt?"#fff":"#2d2e31")+'" stroke="'+(lt?"#b38a2c":"#c9b17a")+'" stroke-width="1.2"/>';
+      else if(D.k==="fog"&&r<rs.length-1)s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'" fill-opacity="'+(r?.4:.12)+'" stroke="'+A+'" stroke-width=".8"/>';
       else if(D.k==="cnt")s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+A+'"/>';
-      else s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'"'+(l===i?' stroke="#e8a283" stroke-width="1.2" stroke-dasharray="1.6 1.2"':"")+"/>"}))};
+      else s+='<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+rx+'" fill="'+C[v]+'"'+(l===i?' stroke="#e8a283" stroke-width="1.2" stroke-dasharray="1.6 1.2"':"")+"/>";
+      if(D.k==="dir"&&v!=="c"){const a=D.b[0][i]<g[i]?-1:1,cx=+x+cs/2,cy=+y+cs/2,d=cs*.24;s+='<path d="M'+(cx-a*d*.6).toFixed(1)+" "+(cy-d).toFixed(1)+"L"+(cx+a*d*.6).toFixed(1)+" "+cy.toFixed(1)+"L"+(cx-a*d*.6).toFixed(1)+" "+(cy+d).toFixed(1)+'" fill="none" stroke="'+(v==="p"?"#fff":lt?"#555862":"#b8b4ab")+'" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>'}}))};
   if(B.length===1){if(D.k==="cnt"){draw(B[0],5,6,32,38);B[0].forEach(([g,m],r)=>{const y=6+(38-(B[0].length*5.2))/2+r*7.6+2.6;s+='<circle cx="41" cy="'+(y).toFixed(1)+'" r="2" fill="#4f7a5a"/><circle cx="46" cy="'+(y).toFixed(1)+'" r="2" fill="#a98a3f"/>'})}else draw(B[0],6,6,38,38)}
   else if(B.length===2){draw(B[0],4,6,20,38);draw(B[1],26,6,20,38)}
   else B.forEach((rs,q)=>draw(rs,4+(q%2)*22,4+Math.floor(q/2)*22,20,20));
@@ -1065,19 +1145,21 @@ function showDemo(){const Dm=$("demo");if(!Dm)return;const md=cfgMd;if(Dm.datase
   const T=[...Dm.querySelectorAll(".db")].map(d=>[...d.querySelectorAll(".dr")].map(r=>[...r.querySelectorAll(".dt")]));
   const base=(q,r,i)=>"dt"+(rev?" o-"+B[q][r][1][i]:"");
   const clr=()=>T.forEach((bd,q)=>bd.forEach((r,ri)=>r.forEach((e,i)=>{e.textContent="";e.className=base(q,ri,i)})))||Dm.querySelectorAll(".dc").forEach(c=>{c.className="dc";c.innerHTML=""});
-  const fl=(q,r,i,fin)=>{const [g,m,l]=B[q][r];const e=T[q][r][i];e.textContent=g[i];e.className="dt"+(fin?" "+(cnt?"n":m[i])+(l===i?" lie":""):" fl")};
+  const fl=(q,r,i,fin)=>{const [g,m,l]=B[q][r];const e=T[q][r][i];e.textContent=g[i];e.className="dt"+(fin?" "+(cnt?"n":m[i])+(l===i?" lie":"")+(D.k==="dir"?arr(g[i],D.b[q][i],m[i]):""):" fl")};
+  // Nebel: a finished row loses its colours. Letzte Chance: the rows before the last one stand there from the start
+  const fogR=r=>T.forEach(bd=>bd[r].forEach(e=>{e.className="dt fo"})),giv=()=>{if(D.k==="last")B.forEach((rs,q)=>rs.slice(0,-1).forEach((_,r)=>{for(let i=0;i<5;i++)fl(q,r,i,true)}))};
   const cn=(q,r)=>{const m=B[q][r][1],c=T[q][r][0].parentNode.querySelector(".dc");if(!c)return;c.innerHTML='<span><i style="background:var(--gc)"></i>'+m.filter(x=>x==="c").length+'</span><span><i style="background:var(--gp)"></i>'+m.filter(x=>x==="p").length+'</span>';c.classList.add("on")};
-  const fin=()=>B.forEach((rs,q)=>rs.forEach((_,r)=>{for(let i=0;i<5;i++)fl(q,r,i,true);if(cnt)cn(q,r)}));
+  const fin=()=>B.forEach((rs,q)=>rs.forEach((_,r)=>{for(let i=0;i<5;i++)fl(q,r,i,true);if(cnt)cn(q,r);if(D.k==="fog"&&r<rs.length-1)fogR(r)}));
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){fin();return}
   const q=[];let t=600;const at=f=>q.push([t,f]);
-  D.g.forEach((w,r)=>{const bs=B.map((rs,k)=>rs.length>r?k:-1).filter(k=>k>=0);
+  D.g.forEach((w,r)=>{if(D.k==="last"&&r<D.g.length-1){t+=r?700:0;return}const bs=B.map((rs,k)=>rs.length>r?k:-1).filter(k=>k>=0);
     for(let i=0;i<5;i++){at(()=>bs.forEach(k=>{const e=T[k][r][i];e.textContent=w[i];e.className=base(k,r,i)+" ty"}));t+=170}
     t+=350;for(let i=0;i<5;i++){at(()=>bs.forEach(k=>{T[k][r][i].className="dt fl"}));t+=230;at(()=>bs.forEach(k=>fl(k,r,i,true)));t+=30}
-    if(cnt)at(()=>bs.forEach(k=>cn(k,r)));t+=650});
-  t+=1800;at(()=>Dm.classList.add("out"));t+=600;at(()=>{clr();Dm.classList.remove("out")});t+=300;const L=t;
+    if(cnt)at(()=>bs.forEach(k=>cn(k,r)));t+=650;if(D.k==="fog"&&r<D.g.length-1){t+=350;at(()=>fogR(r));t+=750}});
+  t+=1800;at(()=>Dm.classList.add("out"));t+=600;at(()=>{clr();giv();Dm.classList.remove("out")});t+=300;const L=t;
   let k=0,s0=0;
   (function run2(){if(run!==demoRun)return;if($("start").hidden){s0=0;fin();setTimeout(run2,800);return}
-    if(!s0){clr();Dm.classList.remove("out");s0=performance.now();k=0}
+    if(!s0){clr();giv();Dm.classList.remove("out");s0=performance.now();k=0}
     const now=performance.now()-s0;while(k<q.length&&q[k][0]<=now){q[k][1]();k++}
     if(now>=L){s0=performance.now();k=0}
     setTimeout(run2,40)})()}
@@ -1115,6 +1197,7 @@ const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlist
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-23.1":[{img:wP('<div class="wtr"><i class="a azl">L</i><i class="c">A</i><i class="a azr">M</i><i class="a azr">P</i><i class="c">E</i></div>'),h:"Neue Spielart: Wärmer/Kälter",t:"Zusätzlich zu den Farben zeigt ein Pfeil, ob der richtige Buchstabe im Alphabet weiter vorn oder weiter hinten kommt."},{img:wP('<div class="wcol">'+wT("NADEL")+wT("KOHLE","pcapc")+'</div>'),h:"Neue Spielart: Nebel",t:"Die Farben verschwinden nach 5 Sekunden, du musst sie dir merken."},{img:wP('<div class="wcol">'+wT("REGEN","ppaap")+wT("BLICK","capaa")+'<div class="wtr">'+'<i style="border-color:var(--gold)"></i>'.repeat(5)+'</div></div>'),h:"Neue Spielart: Letzte Chance",t:"Fünf Tipps stehen schon da, mit dem letzten freien Versuch musst du das Wort finden."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.9":[{img:wP('<div class="wmenu"><div><b>Strenger Modus</b><small>Gefundene Hinweise müssen verwendet werden</small></div><div class="on"><b>Ultrastrenger Modus</b><small>Streng, und graue Buchstaben sind tabu</small></div></div>'),h:"Neue Spielart: Ultrastrenger Modus",t:"Wie der strenge Modus, zusätzlich darfst du graue Buchstaben nicht mehr verwenden."},{h:"Fehler behoben",t:"Das Beispiel zum strengen Modus auf dem Startbildschirm hält sich jetzt an die eigene Regel."},{h:"Kleine Anpassungen am Layout"}],
   "2026-12-22.8":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
   "2026-12-22.7":[{img:wP('<div class="wcol">'+wT("HAUS")+wT("HAEUSER")+'</div>'),h:"Plural-Wörter",t:"Das Spiel erkennt jetzt Plural-Wörter, über das Zahnrad kannst du sie als Tipp erlauben."}],
