@@ -35,7 +35,7 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
   --rk:#46433c;--rks:#6e695e;--rkl:#86806f;--qt:#b9ad93;--wb:#c9b17a;--wf:#c9b17a;--wt:#1b1c1e;
   --mbg:#26272a;--mgl:#323337;--mgd:#2e2f33;--mis:#6a6964;--mvs:#8f7bbf;--mb:#c9b17a;--mt:#1b1c1e;--ptx:#cfcac0;
   /* Bojen, Schiffe, Maut, Nebel */
-  --by1:#c0645c;--by2:#e9e2d3;--sh:#8fa3b3;--shs:#dcd6c8;--shx:#d9776d;--tl:#22303a;--tls:#6f93ab;--tlt:#cfe0ec;--fg:#3f4349;--fg2:#4c5158;--fgs:#9aa1aa;
+  --by1:#c0645c;--by2:#e9e2d3;--sh:#8fa3b3;--shs:#dcd6c8;--shx:#d9776d;--tl:#22303a;--tls:#6f93ab;--tlt:#cfe0ec;--fg:#404145;--fg2:#6a6b70;--fg3:#2c2d30;--fgs:#9aa1aa;
   color-scheme:dark;box-sizing:border-box;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z,1));--bp:max(0px,calc(var(--sab) - var(--gapb,0px)));--sat:calc(env(safe-area-inset-top,0px) / var(--z,1));--st:calc(var(--sat) + 20px)}
 /* Sichere Oberkante (--st): Statusleiste/Dynamic Island + 20px. Alles, was oben eingeblendet wird (Banner, Listen, Fenster), beginnt dort; das Seitenlayout (body) bleibt bei + 12px */
 html.iostab{--st:max(calc(var(--sat) + 20px),calc(72px / var(--z,1)))}
@@ -232,7 +232,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .is .in{fill:none!important}
 .fs{stroke:var(--dim);stroke-linecap:round;opacity:.55}html.hc .fs,html.hc .fl{opacity:1}
 .fl{fill:var(--dim);font:500 11px Geist,-apple-system,system-ui,sans-serif}
-.fg{fill:var(--fg)}.fg2{fill:var(--fg2)}.fgo{animation:fgo .9s ease-out both}@keyframes fgo{from{opacity:1}to{opacity:0}}
+.fg{fill:var(--fg)}.fge{fill:none;stroke:var(--fg);stroke-linejoin:round}.fsl{stop-color:var(--fg2)}.fsd{stop-color:var(--fg3)}.fgo{animation:fgo .9s ease-out both}@keyframes fgo{from{opacity:1}to{opacity:0}}
 .is.sil :is(circle,rect){fill:var(--fg);stroke:var(--fgs);stroke-dasharray:3 3}
 html.hc .by.ok .by0,html.hc .by.ok .by1{stroke:#000}html.hc .tl.ok rect{fill:#ffd60a}html.hc .tl text{font-weight:700}
 @media (prefers-reduced-motion:reduce){.fgo{animation:none;opacity:0}}
@@ -309,7 +309,7 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
   --cl:#2f6fb0;--cf:#dceaf8;--ct:#1c4a7a;--vl:#7a5cc0;--vf:#f1ecfb;--vs:#9a83cf;--vt:#4a3388;--vof:#ddd0f6;--vos:#6a4bb5;--vot:#4a3388;
   --rk:#b4b0a6;--rks:#8b867a;--rkl:#e4e1d9;--qt:#7b6a3f;--wb:#b38a2c;--wf:#d6b565;--wt:#2a2210;
   --mbg:#f0f0f2;--mgl:#d9dade;--mgd:#e2e3e7;--mis:#9a9da6;--mvs:#7a5cc0;--mb:#d6b565;--mt:#2a2210;--ptx:#33353b;
-  --by1:#c4483c;--by2:#fff;--sh:#5f7688;--shs:#8b98a3;--shx:#c23b2e;--tl:#e4eef5;--tls:#5f8aa6;--tlt:#214a63;--fg:#cdd2d9;--fg2:#dde1e6;--fgs:#6c737d;color-scheme:light;background:var(--bg)}
+  --by1:#c4483c;--by2:#fff;--sh:#5f7688;--shs:#8b98a3;--shx:#c23b2e;--tl:#e4eef5;--tls:#5f8aa6;--tlt:#214a63;--fg:#c4c6ca;--fg2:#e4e5e8;--fg3:#a6a8ae;--fgs:#6c737d;color-scheme:light;background:var(--bg)}
 html.lt .main,html.lt #pzb,html.lt #wnok{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f}
@@ -335,7 +335,7 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
   --cl:#0b57d0;--cf:#cfe0ff;--ct:#062e6f;--vl:#8a1fd6;--vf:#fff;--vs:#8a1fd6;--vt:#5b0f94;--vof:#e6c8ff;--vos:#8a1fd6;--vot:#4a0a7a;
   --rk:#7a7a7a;--rks:#000;--rkl:#fff;--qt:#000;--wb:#000;--wf:#ffd60a;--wt:#000;
   --mbg:#fff;--mgl:#c4c4c4;--mgd:#d6d6d6;--mis:#000;--mvs:#8a1fd6;--mb:#ffd60a;--mt:#000;--ptx:#000;
-  --by1:#d0021b;--by2:#fff;--sh:#0b3d91;--shs:#0b3d91;--shx:#d0021b;--tl:#d6ecff;--tls:#000;--tlt:#000;--fg:#8d8d8d;--fg2:#a3a3a3;--fgs:#000;color-scheme:light;background:#fff}
+  --by1:#d0021b;--by2:#fff;--sh:#0b3d91;--shs:#0b3d91;--shx:#d0021b;--tl:#d6ecff;--tls:#000;--tlt:#000;--fg:#a8a8a8;--fg2:#dadada;--fg3:#8a8a8a;--fgs:#000;color-scheme:light;background:#fff}
 html.hc .main,html.hc #pzb,html.hc #wnok{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #000}
 html.hc #mb #cf.ghost{border:2px solid #000}
@@ -848,7 +848,7 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 
 </script>
 <script>
-const APP_VER="2026-12-23.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-23.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1077,13 +1077,61 @@ const xOkRe=(m,sv)=>{reToll(m,sv);return xOk(m,sv)};
 // Zwei Etagen: mindestens eine Etage zerfällt ohne die andere, die Treppen werden also wirklich gebraucht
 function floorsNeed(p,m,sv){return[0,1].some(f=>{const on=e=>(m.pa[e][1]>p.fl?1:0)===f,v=Array.from(sv,(x,e)=>on(e)?x:0),c=compsOf(m.n,m,v,-1),s=new Set();
   m.cells.forEach((l,i)=>{if(l.some(q=>(q[1]>p.fl?1:0)===f))s.add(c[i])});return s.size>1})}
+// Schiffe: Wie oft braucht man den Schluss „diese Brücke würde ein Schiff einschließen“? Zum Vergleich zählt ein Schiff nur als
+// Hindernis (wie ein Felsen). n: Schiffe, ohne deren Einkreis-Schluss die Stufe nicht aufgeht · list: welche · all: ganz ohne geht es nicht auf
+function shipNeed(p,tier,few){const rock=on=>Object.assign({},p,{ships:p.ships.filter((_,i)=>!on(i)),rocks:p.ships.filter((_,i)=>on(i))}),un=(q,k)=>{const s=solveV(q,buildV(q),k);return!s.ok||!s.solved};
+  const all=un(rock(()=>true),3);let k=0;
+  // few: nach so vielen gebrauchten Schiffen aufhören zu zählen
+  const list=p.ships.map((_,i)=>all&&!(k>=few)&&un(rock(j=>j===i),tier)&&!!++k);return{all,list,n:list.filter(x=>x).length}}
+// Wie viele Schiffe so gebraucht werden sollen (Mittel und Schwer): 2 auf dem kleinen, bis 6 auf dem größten Brett
+// Schwer: eines genügt, pickHard verschärft danach weiter
+const shipGoal=(w,h,tier)=>tier>2?1:w*h<60?2:w*h<100?3:w*h<150?4:6;
+// Ein eindeutiges Schiffe-Rätsel umbauen, bis genug Schiffe gebraucht werden: eine Brücke ändern und, wenn es dadurch mehrdeutig
+// wird, ein Schiff dorthin setzen, wo erst das Einkreisen wieder Eindeutigkeit schafft.
+function shipClimb(p,cfg,until){const goal=shipGoal(p.w,p.h,cfg.tier),solvedAt=k=>{const s=solveV(p,buildV(p),k);return s.ok&&s.solved},
+    // lv: schwer genug für die Stufe · s: Wertung beim Umbauen
+    good=()=>{if(!solvedAt(cfg.tier))return null;const q=shipNeed(p,cfg.tier,goal);q.lv=!solvedAt(cfg.tier-1);q.s=q.n+(q.lv?1.5:0);return q},
+    put=(ships,s0,v0)=>{p.ships=ships;p.sv=remapSv(buildV(Object.assign({},p,{ships:s0})),v0,buildV(p))};
+  let cur=good(),last=Date.now();if(!cur)return null;const stall=p.w*p.h>140?400:p.w*p.h>90?300:200; // so lange ohne Fortschritt: lieber neu anfangen
+  while(Date.now()<until&&Date.now()<last+stall&&(!cur.lv||cur.n<goal)){const s0=p.ships,v0=p.sv,isl=p.islands.map(q=>q[2]);let q=null;
+    const m=buildV(p),sv=v0.slice(),e=Math.floor(Math.random()*m.E),v=(sv[e]+1+Math.floor(Math.random()*2))%3;
+      if(v&&m.cross[e].some(f=>sv[f]>0))continue;
+      sv[e]=v;const c=compsOf(m.n,m,sv,-1);if(c.some(x=>x!==c[0])||!xOk(m,sv))continue;
+      p.sv=sv;recount(p,m,sv);
+      const r=solveV(p,buildV(p),cfg.tier);if(r.ok&&r.solved)q=good();
+      else if(r.ok&&s0.length<shipWant(p.w,p.h))for(const c of shipCells(p,m,sv,r.hi).slice(0,5)){put(s0.concat([c]),s0,sv);if(solvedAt(cfg.tier)){q=good();if(q&&q.s>cur.s)break;q=null}p.ships=s0;p.sv=sv}
+    if(q&&(q.s>cur.s||q.s===cur.s&&p.ships.length<=s0.length)){if(q.s>cur.s)last=Date.now();cur=q}
+    else{p.ships=s0;p.sv=v0;p.islands.forEach((a,k)=>a[2]=isl[k])}}
+  return cur}
+// Felder für ein neues Schiff mit freiem Weg zum Rand, nicht direkt am Rand; lange Wege bevorzugt, sie lassen sich leichter einkreisen
+// hi: höchstmögliche Brücken; nur Felder, die mit ihnen eingeschlossen wären, denn nur dort hilft das Einkreisen
+function shipCells(p,m,sv,hi){const {w,h}=p,rim=Math.min(w,h)<9?1:2,occ=new Set((p.ships||[]).map(q=>q[1]*w+q[0])),bl=shipBl(m,sv),bh=hi&&shipBl(m,hi),out=[];
+  for(const l of m.cells)for(const c of l)occ.add(c[1]*w+c[0]);for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])if(k[0]==="p"){const [x,y]=k.slice(1).split(",").map(Number);occ.add(y*w+x)}
+  for(let y=rim;y<h-rim;y++)for(let x=rim;x<w-rim;x++)if(!occ.has(y*w+x)){const l=shipWay(m,bl,y*w+x);if(l&&!(bh&&shipWay(m,bh,y*w+x)))out.push([Math.random()*l.length*Math.min(x,y,w-1-x,h-1-y),x,y])}
+  return out.sort((a,b)=>b[0]-a[0]).map(q=>[q[1],q[2]])}
+// Schiffe in Mittel und Schwer: ein leichtes Rätsel mit vielen Schiffen umbauen, bis das Einkreisen gebraucht wird
+function deepShips(w,h,level){const cfg=HashiCore.LEVELS[level],goal=shipGoal(w,h,cfg.tier),t0=Date.now(),
+    // Schwer sucht kürzer, denn pickHard verschärft das Rätsel danach noch
+    end=t0+(w*h>140?1900:1300)*(cfg.tier>2?.3:1);let best=null;
+  do{const p=generateV("schiffe",w,h,"leicht");p.level=level;if(p.ships.length<shipWant(w,h)*.7&&Date.now()<end)continue;
+    const q=shipClimb(p,cfg,best?end:Math.max(end,Date.now()+500));
+    if(q&&q.lv&&q.n&&(!best||q.n>best.need)){p.need=q.n;best=p}
+  }while(!(best&&(best.need>=goal||Date.now()>=end))&&Date.now()-t0<6000);
+  if(!best)throw new Error("Kein eindeutiges Rätsel gefunden (schiffe, "+w+"×"+h+", "+level+")");return best}
+// So viele Schiffe wie möglich ins offene Wasser setzen, mit Abstand zueinander. Die Lösung bleibt gültig und damit die einzige
+const shipWant=(w,h)=>Math.round(w*h*.035)+2;
+function fillShips(p){for(const gap of [2,1])for(;;){if(p.ships.length>=shipWant(p.w,p.h))return p;const m=buildV(p),
+    c=shipCells(p,m,p.sv).filter(c=>p.ships.every(s=>Math.max(Math.abs(s[0]-c[0]),Math.abs(s[1]-c[1]))>gap));if(!c.length)break;
+    p.ships=p.ships.concat([c[Math.floor(Math.random()*c.length)]]);p.sv=remapSv(m,p.sv,buildV(p))}
+  return p}
 function generateV(mode,w,h,level,maxAttempts){
+  if(mode==="schiffe"&&HashiCore.LEVELS[level].tier>1)return deepShips(w,h,level);
   const cfg=HashiCore.LEVELS[level],target=Math.max(4,Math.floor(w*h*.3)),mx=MXB(mode);
   for(let att=0;att<(maxAttempts||400);att++){
     let p,m,sv;
     if(mode==="etagen"){const q=layFloors(w,h,cfg);if(!q)continue;({p,m,sv}=q)}
     else{
-      const{pts,bridges}=HashiCore.generateLayout(w,h,target,Math.random,cfg.dbl,mode==="baum"||mode==="netze"?0:cfg.loops,1.0);
+      const{pts,bridges}=HashiCore.generateLayout(w,h,target,Math.random,cfg.dbl,mode==="baum"||mode==="netze"?0:mode==="schiffe"?cfg.loops*.5:cfg.loops,1.0);
       if(pts.length<target*.85||!touchesAll(pts,w,h))continue;
       const order=pts.map((_,i)=>i).sort((i,j)=>pts[i][1]-pts[j][1]||pts[i][0]-pts[j][0]),re=[];order.forEach((o,k)=>re[o]=k);
       p={w,h,islands:order.map(i=>[pts[i][0],pts[i][1],0]),mode};
@@ -1117,13 +1165,16 @@ function generateV(mode,w,h,level,maxAttempts){
     const XF={bojen:"buoys",schiffe:"ships",maut:"toll"}[mode],A=w*h,xMin=XF?Math.max(2,Math.round(A*(mode==="schiffe"?.02:.03))):0,xMax=XF?Math.max(3,Math.round(A*(mode==="schiffe"?.04:mode==="bojen"?.08:.09))):0;
     if(XF){p[XF]=[];const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1}
     // Mögliche Felder; bei near nur solche, die eine noch offene Brücke betreffen
+    const rim=mode==="schiffe"?Math.min(w,h)<9?1:2:0;
     const xCand=near=>{const U=used(),occ=new Set(p[XF].map(q=>q[1]*w+q[0]));for(const l of m.cells)for(const c of l)occ.add(c[1]*w+c[0]);const out=[],nk=near&&new Set(near.flatMap(e=>m.keys[e]));
       const bl=mode==="schiffe"&&shipBl(m,sv);
       for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(occ.has(y*w+x))continue;const k="p"+x+","+y,on=U.has(k);
         if(mode==="bojen"){if(on&&(!nk||nk.has(k)))out.push([x,y])}
         else if(on)continue;
         else if(mode==="maut"){if(!nk||[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>nk.has("p"+(x+a)+","+(y+b))))out.push([x,y,0])}
-        else if(x&&y&&x<w-1&&y<h-1&&shipWay(m,bl,y*w+x))out.push([x,y])}
+        else if(Math.min(x,y,w-1-x,h-1-y)>=rim){const l=shipWay(m,bl,y*w+x);if(l)out.push([x,y,l.length])}}
+      // Schiffe: lange Wege zum Rand bevorzugen, sie lassen sich leichter einkreisen
+      if(mode==="schiffe")return out.map(q=>[Math.random()*q[2],q]).sort((a,b)=>b[0]-a[0]).map(q=>[q[1][0],q[1][1]]);
       return shuf(out)};
     const xAdd=c=>{p[XF]=p[XF].concat([c]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;reToll(m,sv)};
     if(XF){for(let k=0;k<xMin;k++){const c=xCand();if(!c.length)break;xAdd(c[0])}if(p[XF].length<xMin)continue}
@@ -1147,7 +1198,7 @@ function generateV(mode,w,h,level,maxAttempts){
         // Die Bojen, Schiffe oder Mautstellen müssen zum Lösen gebraucht werden
         if(XF){const q=Object.assign({},p,{[XF]:[]}),s=solveV(q,buildV(q),3);if(s.ok&&s.solved)break}
         if(mode==="etagen"&&!floorsNeed(p,m,sv))break;
-        p.sv=Array.from(sv);p.level=level;return p}
+        p.sv=Array.from(sv);p.level=level;return mode==="schiffe"?fillShips(p):p}
       const und=[];for(let e=0;e<m.E;e++)if(res.lo[e]!==res.hi[e])und.push(e);
       let done=false;
       // Felsen: einen Felsen auf ein freies Feld einer offenen Brücke setzen
@@ -1159,7 +1210,8 @@ function generateV(mode,w,h,level,maxAttempts){
         if(mode!=="schiffe"){if(c.length){xAdd(c[0]);done=true}}
         else{ // Schiff dort, wo es am meisten klärt
           let best=null,bu=und.length;for(const q of c.slice(0,8)){const p2=Object.assign({},p,{ships:p.ships.concat([q])}),m2=buildV(p2),s=solveV(p2,m2,Math.min(2,cfg.tier));if(!s.ok)continue;
-            let u=0;for(let e=0;e<m2.E;e++)if(s.lo[e]!==s.hi[e])u++;if(u<bu){bu=u;best=q}}
+            let u=0;for(let e=0;e<m2.E;e++)if(s.lo[e]!==s.hi[e])u++;
+            if(u<bu){bu=u;best=q}}
           if(best){xAdd(best);done=true}}}
       for(let tr=0;tr<14&&!done;tr++){const e=und[Math.floor(Math.random()*und.length)],vals=[];for(let v=0;v<=mx;v++)if(v!==sv[e])vals.push(v);
         const v=vals[Math.floor(Math.random()*vals.length)];
@@ -1173,11 +1225,15 @@ function generateV(mode,w,h,level,maxAttempts){
 // ---------------------------------------------------------------- Schwierigkeit „Schwer“
 // Maß: Wie oft bleibt man nach den einfachen Regeln (Stufe 2) stecken und muss vorausdenken (Runden), und wie viele
 // Vorausdenk-Schlüsse gibt es dann jeweils zur Auswahl (Breite, wenige = schwer zu finden). Siehe HashiCore.hardRounds.
-function hardV(p){const m=buildV(p),c=ctxV(p,m);m.need=p.islands.map(q=>q[2]);
+// min: Wertung, die mindestens erreicht werden muss (spart die teure Prüfung der Schiffe)
+function hardV(p,min){const m=buildV(p),c=ctxV(p,m);m.need=p.islands.map(q=>q[2]);
   const s3=solveV(p,m,3);if(!s3.ok||!s3.solved)return null;
   const s2=solveV(p,m,2);if(!s2.ok||s2.solved)return null;
   const r=HashiCore.hardRounds(m,s2.lo,s2.hi,(l,h)=>propV(m,l,h,2,c));if(!r.ok||!r.rounds)return null;
-  return{rounds:r.rounds,width:r.width,score:r.rounds-.05*Math.min(r.width,16)}}
+  const score=r.rounds-.05*Math.min(r.width,16);if(score<min)return null;
+  // Schiffe: Auch nach dem Verschärfen muss das Einkreisen nötig sein
+  if(p.need&&!shipNeed(p,3,1).n)return null;
+  return{rounds:r.rounds,width:r.width,score}}
 // Kleine Änderungen an der geplanten Lösung ausprobieren und behalten, wenn das Rätsel eindeutig bleibt und nicht
 // leichter wird. Brücken, die die Spielart ausmachen (über den Rand, schräg, kreuzend), werden nicht entfernt.
 function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mode||"classic",col=p.col||[];
@@ -1189,13 +1245,13 @@ function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mo
     if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
     sv[e]=v;if(!okNet()||!xOkRe(m,sv)){sv[e]=o;continue}
     recount(p,m,sv);if(p.islands.some(q=>!q[2])){sv[e]=o;recount(p,m,sv);reToll(m,sv);continue}
-    const s=hardV(p);if(s&&s.score>=cur.score){cur=s;continue}
+    const s=hardV(p,cur.score);if(s){cur=s;continue}
     sv[e]=o;recount(p,m,sv);reToll(m,sv)}
   p.sv=Array.from(sv);return cur}
 // „Schwer“: innerhalb der Zeit mehrere Rätsel erzeugen, jedes etwas verschärfen und das schwerste nehmen.
 function pickHard(make,ms){const t0=Date.now(),end=t0+(ms||1300);let best=null,bs=null;
   do{let p;try{p=make()}catch(e){continue}const s=hardV(p);if(!s)continue;
-    const s2=climbV(p,s,Math.min(end,Date.now()+Math.max(150,(end-t0)/4)));
+    const s2=climbV(p,s,Math.min(end,Date.now()+Math.max(150,(end-t0)/(p.ships?1.5:4))));
     if(!bs||s2.score>bs.score){best=p;bs=s2}
     if(bs.rounds>=3&&bs.width<=6)break}while(Date.now()<end);
   if(best)best.hard=bs;return best}
@@ -1272,7 +1328,7 @@ function solvedV(p,m,st,deg){const hid=new Set(p.hid||[]);
   for(let i=0;i<m.n;i++){const k=col[i]|0;if(!roots.has(k))roots.set(k,c[i]);else if(roots.get(k)!==c[i])return false}
   if(p.mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(st[e])u++;if(u!==m.n-1)return false}
   return xOk(m,st)}
-if(typeof module!=="undefined"&&module.exports)module.exports={GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
+if(typeof module!=="undefined"&&module.exports)module.exports={shipNeed,fillShips,GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("hb-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("hb-cfg",JSON.stringify(cfg));
@@ -1358,10 +1414,14 @@ function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u|
       for(const o of offs)g+='<line class="'+c+'"'+ex+' stroke-width="'+(v===3?f(.07):bw)+'" x1="'+X(x1+nx*o)+'" y1="'+X(y1+ny*o)+'" x2="'+X(x2+nx*o)+'" y2="'+X(y2+ny*o)+'"/>'}
     // Über den Rand: die Brücke läuft auf beiden Seiten bis an den Rand des Randstreifens
     s+=m.wr[e]?'<g clip-path="url(#'+cid+')">'+g+"</g>":g}};
-  // Nebel: Wolken aus Feld und überstehendem Kreis. Brücken zu Umrissen liegen darüber, damit man sie sieht
-  const cloud=(v,c)=>{let a="",b="";for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]){const C=(r,ox,oy)=>{const cx=(x+.5+ox)*u,cy=(y+.5+oy)*u,R=r*u;return"M"+(cx-R).toFixed(1)+" "+cy.toFixed(1)+"a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(2*R).toFixed(1)+" 0a"+R.toFixed(1)+" "+R.toFixed(1)+" 0 1 1 "+(-2*R).toFixed(1)+" 0Z"};
-      a+="M"+(x*u).toFixed(1)+" "+(y*u).toFixed(1)+"h"+u+"v"+u+"h"+(-u)+"Z"+C(.57,0,0);const z=(x*7+y*13)%5;if(z<3)b+=C(.2+z*.06,(z-1)*.16,((x+y)%3-1)*.14)}
-    return'<g class="'+c+'"'+(c&&opt.fd?' style="animation-delay:'+opt.fd+'ms"':"")+'><path class="fg" d="'+a+'"/><path class="fg2" d="'+b+'"/></g>'};
+  // Nebel: graue Fläche mit weichem Rand, darin flache, breite Schwaden als Verläufe (nichts Rundes, das wie eine Insel aussieht).
+  // Brücken zu Umrissen liegen darüber, damit man sie sieht
+  const cloud=(v,c)=>{const id="fg"+(++CLIPN);let a="",b="";for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]){let n=1;while(x+n<w&&v[y*w+x+n])n++;a+="M"+(x*u).toFixed(1)+" "+(y*u).toFixed(1)+"h"+(n*u).toFixed(1)+"v"+f(1)+"h"+(-n*u).toFixed(1)+"Z";x+=n-1}
+    for(let k=0,y=-.3;y<h;k++,y+=.62){const q=x=>((y+.2*Math.sin(x*1.05+k*2.4)+.12*Math.sin(x*2.1+k*4.1))*u).toFixed(1);let d="M0 "+q(0);for(let x=.25;x<=w;x+=.25)d+="L"+(x*u).toFixed(1)+" "+q(x);
+      b+='<path fill="url(#'+id+(k%3===1?"d":"l")+')" d="'+d+"V"+((y+1.7)*u).toFixed(1)+'H0Z"/>'}
+    const g=(s,o)=>'<linearGradient id="'+id+s+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fs'+s+'" stop-opacity="0"/><stop offset=".45" class="fs'+s+'" stop-opacity="'+o+'"/><stop offset="1" class="fs'+s+'" stop-opacity="0"/></linearGradient>';
+    return'<g class="'+c+'"'+(c&&opt.fd?' style="animation-delay:'+opt.fd+'ms"':"")+'><clipPath id="'+id+'"><path d="'+a+'"/></clipPath>'+g("l",.5)+g("d",.45)+
+      [[.72,.12],[.58,.16],[.44,.22],[.3,.3],[.15,.45]].map(([q,o])=>'<path class="fge" stroke-width="'+f(q)+'" stroke-opacity="'+o+'" d="'+a+'"/>').join("")+'<path class="fg" d="'+a+'"/><g clip-path="url(#'+id+')">'+b+"</g></g>"};
   lines(true);
   if(opt.fv){if(!opt.fv.every(x=>x))s+=cloud(opt.fv.map(x=>x?0:1),"");if(opt.fo)s+=cloud(opt.fo,"fgo");lines(false)}
   s+='<g class="pvg"></g>';
@@ -1399,7 +1459,7 @@ function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesuc
   // Klassisch aus dem gemeinsamen Generator, die anderen Spielarten aus generateV (beide nur eindeutige Rätsel)
   const make=()=>cfg.md==="classic"||fog?fromCore(HashiCore.generate(s.w,s.h,cfg.lv,(Math.random()*4294967296)>>>0)):generateV(cfg.md,s.w,s.h,cfg.lv);
   // Schwer: in gut einer Sekunde mehrere Kandidaten verschärfen und den schwersten nehmen (mehrmals vorausdenken)
-  if(cfg.lv==="schwer")try{p=pickHard(make,1300)}catch(e){}
+  if(cfg.lv==="schwer")try{p=pickHard(make,cfg.md==="schiffe"?2200:1300)}catch(e){}
   for(let k=0;k<6&&!p;k++){try{p=make()}catch(e){}}
   // Nebel über ein fertiges klassisches Rätsel legen; passt keine Aufdeckung ohne Raten, ein anderes nehmen
   if(fog&&p){let q=foggy(p,cfg.lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),cfg.lv,250)}catch(e){}p=q}
@@ -1641,12 +1701,14 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const wBd=(m,u)=>{const p=exP(m),q=buildV(p);return boardSVG(p,q,p.sv,{u:u||40,ok:new Set(p.islands.map((_,i)=>i))})};
 const wMn=mini;
+const wNb=()=>{const p=exP("nebel"),m=buildV(p),v=fogVis(p,m);return boardSVG(p,m,p.sv,{u:40,fv:v,fg:fogView(p,m,v)})};
 const WN_PIC={
   banner:()=>wP('<div class="wnb"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></div>'),
   list:()=>wP('<div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div>'),
   help:()=>wP('<div class="wnw"><b>Anleitung</b><div class="wg"><i></i><i class="s"></i></div><div class="wr">'+hIs(3)+'<i></i></div><div class="wr">'+hIs(2,"ok")+'<i class="s"></i></div></div>'),
   install:()=>wP('<div class="wapp"><img src="'+$("icon").href+'" alt=""><small>Brücken</small></div>'),
   ring:()=>wP(wBd("ring")),
+  nebel:()=>wP(wNb()),
   frage:()=>wP('<div class="wnq">'+hIs("?")+'<span>→</span>'+hIs("?","ok")+'</div>'),
   modes:()=>wP('<div class="wmenu">'+["felsen","drei","ring"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
   six:()=>wP('<div class="wmenu">'+["schiffe","etagen","nebel"].map((m,i)=>'<div'+(i===1?' class="on"':"")+'>'+wMn(m)+'<span><b>'+MD[m].n+'</b><small>'+MD[m].d+'</small></span></div>').join("")+'</div>'),
@@ -1662,6 +1724,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-23.9":[{img:"nebel",h:"Nebel ohne Kreise",t:"Der Nebel besteht jetzt aus weichen Grautönen und lässt sich nicht mehr mit Inseln verwechseln."},{h:"Schiffe: mehr zum Knobeln",t:"In Mittel und Schwer musst du jetzt darauf achten, kein Schiff einzuschließen, sonst geht das Rätsel nicht auf. Außerdem sind mehr Schiffe auf dem Brett, und sie liegen weiter innen."}],
   "2026-12-23.6":[{h:"Schmalerer Startbildschirm",t:"Auswahl und Knöpfe sind etwas schmaler, wie in Wordle."}],
   "2026-12-23.5":[{img:"six",h:"Sechs neue Spielarten",t:"Bojen, Schiffe, Maut, Große Inseln, Zwei Etagen und Nebel, jede mit eigener Bestenliste. Die Regel steht jeweils in der Anleitung."},{h:"Spielart-Auswahl nach Gruppen",t:"Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders."}],
   "2026-12-22.6":[{h:"Doppeltes Antippen",t:"Tippst du auf der Startseite zweimal auf das Spiel, löst das zweite Tippen hier nichts mehr aus."}],
