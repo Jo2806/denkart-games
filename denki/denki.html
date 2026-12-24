@@ -30,7 +30,7 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
 <style>
 :root{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--line:#3b3c40;--tx:#ece8df;--dim:#8d8b86;--gold:#c9b17a;--gold-d:#2a2519;--br:#cdbf9c;--red:#c0645c;
   /* Board: wires and frames without (--k0), with (--k1) and surely without current (--k2, dark red so that it differs from "nothing yet", Jo, 2026-12-24; --kx: the same for text), mistake (--er, brighter and always with a sign of its own), lamp that has to stay dark (--k3), gate (--kb, lit --kg), groove of a switch (--tr), light (--gl*), own choice (--ke), piece under the finger (--cl), inverter (--vl), main button (--m*) */
-  --k0:#54555c;--k1:#d9bd7c;--k2:#b04a3f;--kx:#cd6759;--er:#f0483e;--k3:#a3a4aa;--kb:#26272a;--kg:#3a3220;--tr:#0f1011;--gl0:#ffe9ae;--gl1:#d9bd7c;--ke:#8fc3f3;--cl:#7fb6e8;--vl:#b6a3da;--hin:#fff3cf;
+  --k0:#54555c;--k1:#d9bd7c;--k2:#8a322a;--kx:#bd6257;--er:#ff4a3f;--k3:#a3a4aa;--kb:#26272a;--kg:#3a3220;--tr:#0f1011;--gl0:#ffe9ae;--gl1:#d9bd7c;--ke:#8fc3f3;--cl:#7fb6e8;--vl:#b6a3da;--hin:#fff3cf;
   --mb:#c9b17a;--mt:#1b1c1e;--ptx:#cfcac0;
   color-scheme:dark;box-sizing:border-box;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z,1));--bp:max(0px,calc(var(--sab) - var(--gapb,0px)));--sat:calc(env(safe-area-inset-top,0px) / var(--z,1));--st:calc(var(--sat) + 20px)}
 /* Sichere Oberkante (--st): Statusleiste/Dynamic Island + 20px. Alles, was oben eingeblendet wird (Banner, Listen, Fenster), beginnt dort; das Seitenlayout (body) bleibt bei + 12px, ein offenes Spiel in der installierten App beginnt tiefer (html.gt) */
@@ -210,7 +210,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wend{width:270px;max-width:100%}.wend .finb{margin:0}.wend .finb .main{height:42px;font-size:13px;border-radius:12px;gap:6px}.wend svg{width:17px;height:17px}
 /* Hell: Farben wie Wordle (anleitungen/darstellung.md); nur Farben, Rahmen und Schatten, keine Größen */
 html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gold-d:#f8eed5;--br:#7d6a3c;--red:#b3402f;
-  --k0:#bcc0c8;--k1:#b3821c;--k2:#a3352a;--kx:#a3352a;--er:#e8352b;--k3:#6d717b;--kb:#fff;--kg:#f6e6bd;--tr:#dfe1e6;--gl0:#ffd35c;--gl1:#e0a92a;--ke:#1f5c9e;--cl:#2a74c4;--vl:#7a5cc0;--hin:#e8b21e;
+  --k0:#bcc0c8;--k1:#b3821c;--k2:#7c1f17;--kx:#7c1f17;--er:#e8352b;--k3:#6d717b;--kb:#fff;--kg:#f6e6bd;--tr:#dfe1e6;--gl0:#ffd35c;--gl1:#e0a92a;--ke:#1f5c9e;--cl:#2a74c4;--vl:#7a5cc0;--hin:#e8b21e;
   --mb:#d6b565;--mt:#2a2210;--ptx:#33353b;color-scheme:light;background:var(--bg)}
 html.lt .main,html.lt #pzb,html.lt #wnok{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
@@ -226,7 +226,7 @@ html.lt .wnh strong{color:#2456b3}html.lt .wnpic{background:#f5f5f7}html.lt .wnb
 html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* Kontrast: Schwarz auf Weiß, 2-px-Rahmen, kräftige Farben, keine Schatten */
 html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gold-d:#fff4c2;--br:#000;--red:#d0021b;
-  --k0:#a8a8a8;--k1:#000;--k2:#8f1a10;--kx:#8f1a10;--er:#f0201a;--k3:#5a5a5a;--kb:#fff;--kg:#ffd60a;--tr:#fff;--gl0:#ffd60a;--gl1:#ffd60a;--ke:#0a3fa8;--cl:#0a3fa8;--vl:#8a1fd6;--hin:#ffc400;
+  --k0:#a8a8a8;--k1:#000;--k2:#6e0f08;--kx:#6e0f08;--er:#f0201a;--k3:#5a5a5a;--kb:#fff;--kg:#ffd60a;--tr:#fff;--gl0:#ffd60a;--gl1:#ffd60a;--ke:#0a3fa8;--cl:#0a3fa8;--vl:#8a1fd6;--hin:#ffc400;
   --mb:#ffd60a;--mt:#000;--ptx:#000;color-scheme:light;background:#fff}
 html.hc .main,html.hc #pzb,html.hc #wnok{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #000}
@@ -480,7 +480,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 </head>
 <body>
 <!-- Soft light of switches and lamps, used by every drawing -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gh"><stop offset="0" stop-color="var(--gl0)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--gl1)" stop-opacity=".26"/><stop offset="1" stop-color="var(--gl1)" stop-opacity="0"/></radialGradient><radialGradient id="gb" cy=".55" r=".55"><stop offset="0" stop-color="var(--gl0)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--gl1)" stop-opacity=".72"/><stop offset="1" stop-color="var(--gl1)" stop-opacity=".08"/></radialGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gh"><stop offset="0" stop-color="var(--gl0)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--gl1)" stop-opacity=".26"/><stop offset="1" stop-color="var(--gl1)" stop-opacity="0"/></radialGradient><radialGradient id="ge"><stop offset="0" stop-color="var(--er)" stop-opacity=".8"/><stop offset=".45" stop-color="var(--er)" stop-opacity=".36"/><stop offset="1" stop-color="var(--er)" stop-opacity="0"/></radialGradient><radialGradient id="gb" cy=".55" r=".55"><stop offset="0" stop-color="var(--gl0)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--gl1)" stop-opacity=".72"/><stop offset="1" stop-color="var(--gl1)" stop-opacity=".08"/></radialGradient></defs></svg>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Denki"><span class="l1" aria-hidden="true">Den<i>ki</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
@@ -683,7 +683,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -753,8 +753,8 @@ function kSwitch(x,y,u,a){const w=u*.62,h=u*.36,sd=Math.max(1,u*.027),c=a===1?"k
     +(a===1?kP("o k1",sd,"M"+f1(x-w*.27)+" "+f1(y)+"H"+f1(x-w*.02),' opacity=".75"'):"")+'<circle class="d '+c+'" cx="'+f1(kx)+'" cy="'+f1(y)+'" r="'+f1(h*.33)+'"/>'}
 // Lamp: t = it has to be on. val = current, pop = it has just been lit
 function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=t?"k1":val===0?"k2":"k3",lw=u*.04,ring=(k,w,q)=>'<circle class="'+k+'" stroke-width="'+f1(w)+'" cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(q)+'"/>',halo=m=>'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*m)+'" fill="url(#gh)"/>';
-  // Wrong: filled bright red with "!", so that it can't be taken for a lamp that is off
-  if(er)return ring("d er",0,r*1.04)+kP("o er",lw*.8,"M"+f1(x-r*.42)+" "+f1(y+r*1.2)+"H"+f1(x+r*.42)+"M"+f1(x-r*.32)+" "+f1(y+r*1.48)+"H"+f1(x+r*.32))+kP("o wh",u*.045,"M"+f1(x)+" "+f1(y-r*.55)+"V"+f1(y+r*.08)+"M"+f1(x)+" "+f1(y+r*.5)+"V"+f1(y+r*.52));
+  // Wrong: filled bright red with "!" and a glow like a lit lamp (Jo, 2026-12-24), so that it can't be taken for a lamp that is off
+  if(er)return halo(2.6).replace("#gh","#ge")+ring("d er",0,r*1.04)+kP("o er",lw*.8,"M"+f1(x-r*.42)+" "+f1(y+r*1.2)+"H"+f1(x+r*.42)+"M"+f1(x-r*.32)+" "+f1(y+r*1.48)+"H"+f1(x+r*.32))+kP("o wh",u*.045,"M"+f1(x)+" "+f1(y-r*.55)+"V"+f1(y+r*.08)+"M"+f1(x)+" "+f1(y+r*.5)+"V"+f1(y+r*.52));
   if(!t)return(on?halo(1.7):"")+ring("fg",0,r)+ring("o "+c,lw,r)+'<rect class="d '+c+'" x="'+f1(x-r*.42)+'" y="'+f1(y+r*.95)+'" width="'+f1(r*.84)+'" height="'+f1(r*.45)+'" rx="'+f1(r*.15)+'"/>'+(val===0?ring("o k2",lw*.7,r*.62):"")+kP("o "+c,lw,"M"+f1(x-r*.42)+" "+f1(y+r*.42)+"L"+f1(x+r*.42)+" "+f1(y-r*.42));
   const X=q=>f1(x+q*r),Y=q=>f1(y+q*r);
   return"<g"+(pop?' class="kpop"':"")+">"+(on?halo(2.4):"")+ring("fg",0,r)+(on?'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.95)+'" fill="url(#gb)"/>'
@@ -1235,7 +1235,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.5":[{img:"first",h:"Denki ist da",t:"Tippe oder wische die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
+  "2026-12-24.6":[{img:"first",h:"Denki ist da",t:"Tippe oder wische die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
