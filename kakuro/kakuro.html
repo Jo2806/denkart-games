@@ -5,9 +5,9 @@
 <title>Kakuro</title>
 <meta name="claude:search" content="Kakuro for iPhone and iPad (portrait): a crossword with sums instead of words. Digits 1 to 9 in every run add up to its sum, no digit twice in a run, and every combination of digits only once in the whole puzzle. Four sizes (6x6, 9x9, 10x13, 12x16), three difficulty levels, notes, auto notes, possible combinations, hints, check, nested what-if variants, pause, local highscores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="description" content="Kakuro von 6×6 bis 12×16 mit Varianten, Notizen und Bestenliste.">
+<meta name="description" content="Kakuro von 6×6 bis 12×16 in neun Spielarten, mit Varianten, Notizen und Bestenliste.">
 <meta property="og:title" content="Kakuro">
-<meta property="og:description" content="Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, drei Schwierigkeitsstufen, Notizen und Bestenliste.">
+<meta property="og:description" content="Das Kreuzworträtsel mit Summen: neun Spielarten, 6×6 bis 12×16, drei Schwierigkeitsstufen, Notizen und Bestenliste.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jo2806.github.io/denkart-games/kakuro/kakuro.html">
 <meta property="og:image" content="https://jo2806.github.io/denkart-games/kakuro/kakuro-og.png">
@@ -300,15 +300,11 @@ html.gt.gs #toast{top:calc(var(--st) + 64px)}
 /* Anleitung wie bei Brücken: Spielarten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
 #mb.hlp{padding:20px 20px 12px;text-align:left}
 .hlp h3.sc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 10px;font-weight:500}
-.hsp{display:flex;gap:12px;align-items:center;border:1px solid transparent;border-radius:14px;padding:8px 10px;margin:0 -10px 4px}
-.hsp.on{background:var(--gold-d);border-color:var(--gold)}
-.hsp .mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.hsp .mi svg{width:44px;height:44px;display:block}
-.hsp h3{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--tx)}
-.hsp.on h3{color:var(--gold)}
-.hsp h3 small{font-size:12px;font-weight:400;color:var(--dim)}
-.hbox .hsp p{margin:0;font-size:13.5px;line-height:1.4;color:var(--dim)}
-.hbox .hsp.on p{color:var(--tx)}
+.hmd{display:flex;gap:12px;align-items:flex-start;background:var(--gold-d);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.hmd .mi{flex:none;width:56px;height:56px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.hmd .mi svg{width:48px;height:48px;display:block}
+.hmd h3{margin:0 0 6px;color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.hbox .hmd p{color:var(--tx);margin:0;font-size:14px;line-height:1.45}
 .hbox p.hn2{font-size:13px;margin:10px 0 0}
 .hi{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;line-height:1.35;color:var(--dim)}
 .hi b{color:var(--tx);font-weight:600}
@@ -346,7 +342,7 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
 html.lt .main,html.lt #wnok,html.lt #pzb{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt .len,html.lt .ib,html.lt .hx,html.lt .nb,html.lt .pb,html.lt .vb,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f;box-shadow:none}
-html.lt .len.on,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .len.on,html.lt .mo.on,html.lt .hmd,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.lt .hs tr.hl td{border-color:#b38a2c}
 html.lt .hst{background:#f7f7f9}
 html.lt #mo,html.lt #hs,html.lt #sp,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
@@ -375,7 +371,7 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
 html.hc .main,html.hc #wnok,html.hc #pzb{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc .len,html.hc .ib,html.hc .hx,html.hc .nb,html.hc .pb,html.hc .vb,html.hc #res,html.hc .hsx0{border:2px solid #000}
 html.hc .main.dng{border-color:#8a4a4a}
-html.hc .len.on,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+html.hc .len.on,html.hc .mo.on,html.hc .hmd,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
 html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small{opacity:1}
 html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
 html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
@@ -542,6 +538,19 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 html:not(.lt):not(.hc){--c0:#2e2f33;--ar:#2b3846;--vh:#2e2f33}
 html.lt{--k0:#dfe1e6;--kl:#b9bcc5;--kd:#a9adb7;--kx:#7b7f89;--kh:#1f5c9e}
 html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
+/* Marks of the game types: --mk. Long products get smaller digits. Hidden sums are a question mark */
+:root{--mk:#8fa9c4}html.lt{--mk:#5d7a9c}html.hc{--mk:#0a3fa8}
+.k s.l3{font-size:calc(var(--ks)*.9)}.k s.l4{font-size:calc(var(--ks)*.73)}
+.k s.x:not(.on):not(.er):not(.dn){color:var(--gold)}
+.c.pe::before,.c.po::before{content:"";position:absolute;inset:9%;border:1.5px solid var(--mk);border-radius:14%;opacity:.75;pointer-events:none}.c.po::before{border-radius:50%}html.hc .c.pe::before,html.hc .c.po::before{opacity:1}
+.gx{z-index:2;pointer-events:none;width:calc(var(--cs)*.36);height:calc(var(--cs)*.36);place-self:center end;transform:translateX(calc(50% + .5px))}.gx.b{place-self:end center;transform:translateY(calc(50% + .5px))}
+.gx svg{display:block;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* Hexagons: every cell is cut out of its box, the lines and frames lie above all cells in one drawing (.hxl) */
+#brd.hxb{display:block;padding:0}#brd.hxb .c,#brd.hxb .k{position:absolute;outline:0;width:var(--hp);height:calc(var(--hp)*1.1547);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#brd.hxb .k{background:var(--k0)}#brd.hxb .c.sel,#brd.hxb .c.er{box-shadow:none}
+#brd.hxb .k s{transform:translate(-50%,-50%);right:auto;bottom:auto}#brd.hxb .k s.ke{left:67%;top:31%}#brd.hxb .k s.ks{left:68%;top:67%}#brd.hxb .k s.kw{left:29%;top:56%}
+#brd.hxb .nt{inset:17% 13%}
+.hxl{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;fill:none;overflow:visible}
 /* Zoom with two fingers (Groß and Mega): the board grows inside its tile, the tile keeps its size and cuts it off */
 .gs-tile{touch-action:none}#brd{transform-origin:0 0}
 .gs-tile.zo{overflow:hidden}
@@ -552,7 +561,7 @@ html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
 #km button{min-width:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:99px;background:var(--gs-bar);font:500 13px Geist,system-ui,sans-serif;color:var(--gs-md);white-space:nowrap;overflow:hidden}
 #km i{font-style:normal;font-weight:600;color:var(--gs-g)}#km b{font-weight:600;color:var(--gs-tx)}#km em{font:500 13px "Geist Mono",monospace;color:var(--gs-tx);letter-spacing:.02em}
 #km .no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px Geist,system-ui,sans-serif;color:var(--gs-dim);white-space:nowrap;pointer-events:none;opacity:0;will-change:opacity}
-#km.un .no{opacity:1}#km.un button{opacity:0;pointer-events:none}
+#km.t3{grid-template-columns:1fr 1fr 1fr;gap:5px}#km.t3 button,#km.t3 em{font-size:12px}#km.t3 button{gap:3px;padding:0 3px}#km button[hidden]{display:none}#km.un .no{opacity:1}#km.un button{opacity:0;pointer-events:none}
 html.lt #km button{box-shadow:inset 0 0 0 1px #cfd0d6}html.hc #km button{box-shadow:inset 0 0 0 1.5px #000}
 @media(max-width:380px){#km .no{font-size:12px}#km button{font-size:12px;gap:4px}#km em{font-size:12px}}
 @media(max-height:700px){#km{margin-bottom:6px}#km button{height:26px}}
@@ -591,7 +600,7 @@ html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
-  <div id="km" class="ctl un"><button></button><button></button><span class="no">Feld antippen: passende Kombinationen</span></div>
+  <div id="km" class="ctl un"><button></button><button></button><button hidden></button><span class="no">Feld antippen: passende Kombinationen</span></div>
   <div id="pad" class="ctl"></div>
   <div class="pr ctl" id="act">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
@@ -615,7 +624,9 @@ html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
 <script>
 // KakuroCore: geometry, human-style logic solver and puzzle generator.
 // A puzzle is its size and its solution: sol[i] = digit 1 to 9, 0 = black cell (the first row and column are always black).
-// Everything else (runs, sums) follows from it. Candidate sets are bit masks (bit d-1 = digit d).
+// Everything else (runs, sums) follows from it. Game types: diag, abst (rules between neighbours), par, gt (marks in x), pm (columns multiply), mal (all runs multiply), hid (some sums hidden),
+// hex (three directions, see runsHex). x[i] = marks of a cell: hid: on the cell with the sums, 1 = the one of the row is hidden, 2 = the one of the column; par: 1 = shows whether the digit is even or odd; gt: 1 = sign to the right, 2 = sign below.
+// Candidate sets are bit masks (bit d-1 = digit d).
 var KakuroCore=(function(){
 "use strict";
 const ALL=511,PC=new Uint8Array(512),SU=new Uint8Array(512);
@@ -626,6 +637,16 @@ for(let m=0;m<512;m++)CB[PC[m]][SU[m]].push(m);
 // For k cells with the sum s and the digits pl already entered: digits that still fit (low 9 bits) and digits every fitting set needs (next 9 bits)
 const FT=new Int32Array(10*46*512).fill(-1);
 function fit(k,s,pl){const x=(k*46+s)*512+pl;let f=FT[x];if(f<0){let un=0,r=ALL;for(const M of CB[k][s])if((M&pl)===pl){un|=M;r&=M}f=FT[x]=(un&~pl)|(un?(r&~pl)<<9:0)}return f}
+// The same for products (game types "Plus und Mal" and "Malnehmen"). list: all digit sets of k cells with the result s (tp 1 = product)
+const PR=new Int32Array(512).fill(1);for(let m=1;m<512;m++)for(let d=0;d<9;d++)if(m>>d&1)PR[m]*=d+1;
+const PB=new Map(),FP=new Map();for(let m=1;m<512;m++){const x=PC[m]*1e6+PR[m];PB.has(x)?PB.get(x).push(m):PB.set(x,[m])}
+// tp 2 = hidden: any set
+const HB=[];for(let k=0;k<10;k++)HB.push(Array.from({length:512},(_,m)=>m).filter(m=>PC[m]===k));
+const list=(k,s,tp)=>tp===2?HB[k]:tp?PB.get(k*1e6+s)||[]:CB[k][s];
+function fitP(k,s,pl){const x=(k*1e6+s)*512+pl;let f=FP.get(x);if(f===undefined){let un=0,r=ALL;for(const M of list(k,s,1))if((M&pl)===pl){un|=M;r&=M}f=(un&~pl)|(un?(r&~pl)<<9:0);FP.set(x,f)}return f}
+// Rules between two cells i and j: 0 = different, 1 = at least 2 apart, 2 = i is larger, 3 = i is smaller.
+// SP[t][c]: digits that are possible in i when j has the candidates c. RV: the same rule seen from j
+const SP=[0,1,2,3].map(t=>Int32Array.from({length:512},(_,c)=>{let o=0;for(let d=0;d<9;d++)for(let e=0;e<9;e++)if(c>>e&1&&(t===0?d!==e:t===1?Math.abs(d-e)>1:t===2?d>e:d<e))o|=1<<d;return o})),RV=[0,1,3,2];
 const bitD=m=>32-Math.clz32(m&-m);
 function rng(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -635,13 +656,31 @@ function runs(W,H,w){const u=[],kind=[],at=[];
   for(let r=1;r<H;r++)for(let c=1,q=[];c<=W;c++){const i=r*W+c;if(c<W&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("row");at.push(q[0]-1);q=[]}}
   for(let c=1;c<W;c++)for(let r=1,q=[];r<=H;r++){const i=r*W+c;if(r<H&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("col");at.push(q[0]-W);q=[]}}
   return{units:u,kind,at}}
-function geo(W,H,sol){const n=W*H,g=runs(W,H,sol),cu=[],peers=[],cells=[];
-  for(let i=0;i<n;i++)cu.push([]);g.units.forEach((u,k)=>u.forEach(i=>cu[i].push(k)));
+// Hexagons: row y, place x along the row; every row lies half a cell further to the right than the one above. Runs go to the right, down right and
+// down left; kinds "e", "se", "sw". The board has W = 2R+3 rows and places: white cells up to R steps from the middle, around them the ring with the sums
+function runsHex(W,w){const u=[],kind=[],at=[];
+  for(const[kd,st]of[["e",1],["se",W],["sw",W-1]])for(let i=0;i<W*W;i++)if(w[i]&&!w[i-st]){const q=[];for(let j=i;w[j];j+=st)q.push(j);u.push(q);kind.push(kd);at.push(i-st)}
+  return{units:u,kind,at}}
+const hexD=(W,i)=>{const c=(W-1)/2,x=i%W-c,y=(i/W|0)-c;return Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y))};
+// tp: 1 = the run multiplies, 2 = its sum is hidden. pair[i]: rules to other cells [j, t], m0[i]: digits that the mark in the cell allows
+function geo(W,H,sol,mode,x){const n=W*H,g=mode==="hex"?runsHex(W,sol):runs(W,H,sol),cu=[],peers=[],cells=[],pair=[];
+  for(let i=0;i<n;i++){cu.push([]);pair.push([])}g.units.forEach((u,k)=>u.forEach(i=>cu[i].push(k)));
   for(let i=0;i<n;i++){if(sol[i])cells.push(i);const s=new Set();cu[i].forEach(k=>g.units[k].forEach(j=>s.add(j)));s.delete(i);peers.push([...s])}
-  return{W,H,n,units:g.units,kind:g.kind,at:g.at,cu,peers,cells,sum:g.units.map(u=>u.reduce((t,i)=>t+sol[i],0))}}
+  const G={W,H,n,mode:mode||"classic",units:g.units,kind:g.kind,at:g.at,cu,peers,cells,pair,m0:new Int32Array(n).fill(ALL),tp:g.kind.map((k,q)=>mode==="mal"||mode==="pm"&&k==="col"?1:mode==="hid"&&x&&x[g.at[q]]&(k==="row"?1:2)?2:0)};
+  if(mode==="diag")for(const i of cells)for(const j of[i+W+1,i+W-1])if(sol[j]){pair[i].push([j,0]);pair[j].push([i,0])}
+  if(mode==="abst")for(const u of g.units)for(let q=1;q<u.length;q++){pair[u[q]].push([u[q-1],1]);pair[u[q-1]].push([u[q],1])}
+  if(mode==="gt"&&x)for(const i of cells)for(const[b,j]of[[1,i+1],[2,i+W]])if(x[i]&b&&sol[j]){pair[i].push([j,2]);pair[j].push([i,3])}
+  marks(G,sol,x);G.sum=g.units.map((u,k)=>res(G,k,u.reduce((m,i)=>m|1<<sol[i]-1,0)));return G}
+// What the marks say depends on the digits: parity masks and the direction of the signs
+function marks(G,v,x){if(!x)return;
+  if(G.mode==="par"){for(const i of G.cells)if(x[i])G.m0[i]=v[i]&1?341:170}
+  else if(G.mode==="gt")for(const i of G.cells)for(const p of G.pair[i])p[1]=v[i]>v[p[0]]?2:3}
+const res=(G,k,m)=>G.tp[k]===1?PR[m]:SU[m],all=(G,k)=>list(G.units[k].length,G.sum[k],G.tp[k]);
+// Digits that the rules to the neighbours and the mark leave for cell i
+function near(G,v,i){let m=G.m0[i];for(const[j,t]of G.pair[i])m&=SP[t][v[j]?1<<v[j]-1:t<2?ALL:G.m0[j]];return m}
 const sees=(G,a,b)=>G.peers[a].includes(b);
 // Digit sets that still fit run k with the digits already entered
-function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;return CB[G.units[k].length][G.sum[k]].filter(M=>(M&pl)===pl)}
+function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;return all(G,k).filter(M=>(M&pl)===pl)}
 
 // ---- Logic solver: only deductions a person can make, in three levels ----
 // Level 1: digit sets that fit the sums with the digits entered so far; only one digit fits, or a needed digit fits in one place only. No notes needed.
@@ -650,21 +689,21 @@ function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;re
 // Exact check of one run: keeps every digit that occurs in at least one way to fill it
 const FW=[];for(let i=0;i<10;i++)FW.push(new Uint8Array(512));
 const FL=[];for(let i=0;i<10;i++)FL.push(new Uint16Array(512));
-function narrow(cd,u,S){const k=u.length,FN=new Array(k+1).fill(0);
+function narrow(cd,u,S,tp){const T=tp?PR:SU;const k=u.length,FN=new Array(k+1).fill(0);
   for(let i=0;i<=k;i++)FW[i].fill(0);
   FW[0][0]=1;FL[0][0]=0;FN[0]=1;
   for(let i=0;i<k;i++){const A=FL[i],B=FL[i+1],F=FW[i+1],c=cd[u[i]],left=k-i-1;let n=0;
-    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m;while(x){const b=x&-x;x^=b;const q=m|b;if(!F[q]&&SU[q]+left<=S){F[q]=1;B[n++]=q}}}FN[i+1]=n}
+    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m;while(x){const b=x&-x;x^=b;const q=m|b;if(!F[q]&&(tp?S%PR[q]===0:SU[q]+left<=S)){F[q]=1;B[n++]=q}}}FN[i+1]=n}
   // Backwards: 2 = the state leads to the sum
-  let ch=0;for(let a=0;a<FN[k];a++)if(SU[FL[k][a]]===S)FW[k][FL[k][a]]=2;
+  let ch=0;for(let a=0;a<FN[k];a++)if(T[FL[k][a]]===S)FW[k][FL[k][a]]=2;
   for(let i=k-1;i>=0;i--){const A=FL[i],F=FW[i+1],c=cd[u[i]];let o=0;
     for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m,ok=0;while(x){const b=x&-x;x^=b;if(F[m|b]===2){ok=1;o|=b}}if(ok)FW[i][m]=2}
     if(o!==c){cd[u[i]]=o;ch|=1<<i}}
   return ch}
 // Level 2 step of one run: digit sets of which every digit has a place and every cell a digit
-function setStep(cd,u,L){let un=0,req=ALL,ch=0;const k=u.length;
+function setStep(cd,u,L,hd){let un=hd?ALL:0,req=hd?0:ALL,ch=0;const k=u.length;
   let any=0;for(let i=0;i<k;i++)any|=cd[u[i]];
-  for(const M of L){if((any&M)!==M)continue;let ok=true;for(let i=0;i<k;i++)if(!(cd[u[i]]&M)){ok=false;break}if(ok){un|=M;req&=M}}
+  if(!hd)for(const M of L){if((any&M)!==M)continue;let ok=true;for(let i=0;i<k;i++)if(!(cd[u[i]]&M)){ok=false;break}if(ok){un|=M;req&=M}}
   for(let i=0;i<k;i++){const m=cd[u[i]]&un;if(m!==cd[u[i]]){cd[u[i]]=m;ch|=1<<i}}
   // A cell with one digit left takes it from the others; a needed digit with one place goes there
   for(let i=0;i<k;i++){const m=cd[u[i]];if(m&&!(m&(m-1)))for(let j=0;j<k;j++)if(j!==i&&cd[u[j]]&m){cd[u[j]]&=~m;ch|=1<<j}}
@@ -672,33 +711,38 @@ function setStep(cd,u,L){let un=0,req=ALL,ch=0;const k=u.length;
   return ch}
 // Returns how much is left open (0 = solved) and the candidates
 function logic(G,lv,part){const U=G.units,cd=new Int32Array(G.n);
-  if(lv===1){const v=new Uint8Array(G.n),pl=new Int32Array(U.length),al=new Int32Array(U.length),rq=new Int32Array(U.length);let left=G.cells.length;
-    const upd=k=>{const f=fit(U[k].length,G.sum[k],pl[k]);al[k]=f&ALL;rq[k]=f>>9};
-    for(let k=0;k<U.length;k++)upd(k);
-    const put=(i,b)=>{v[i]=1;left--;for(const k of G.cu[i]){pl[k]|=b;upd(k)}};
+  const pr=G.pair;if(lv===1){const v=new Uint8Array(G.n),xm=Int32Array.from(G.m0),pl=new Int32Array(U.length),al=new Int32Array(U.length),rq=new Int32Array(U.length);let left=G.cells.length;
+    const upd=k=>{const f=G.tp[k]===2?ALL&~pl[k]:(G.tp[k]?fitP:fit)(U[k].length,G.sum[k],pl[k]);al[k]=f&ALL;rq[k]=f>>9};
+    for(let k=0;k<U.length;k++)upd(k);for(const i of G.cells)for(const[j,t]of pr[i])if(t>1)xm[i]&=SP[t][ALL];
+    const can=i=>{const c=G.cu[i];return al[c[0]]&al[c[1]]&xm[i]&(c.length>2?al[c[2]]:ALL)};
+    const put=(i,b)=>{v[i]=1;left--;for(const k of G.cu[i]){pl[k]|=b;upd(k)}for(const[j,t]of pr[i])xm[j]&=SP[RV[t]][b]};
     for(let go=true;go&&left;){go=false;
-      for(const i of G.cells)if(!v[i]){const m=al[G.cu[i][0]]&al[G.cu[i][1]];if(!m)return{left:left+50,cd};if(!(m&(m-1))){put(i,m);go=true}}
-      if(!go)for(let k=0;k<U.length;k++){let r=rq[k];while(r){const b=r&-r;r^=b;let p=-1,c=0;for(const i of U[k])if(!v[i]&&al[G.cu[i][0]]&al[G.cu[i][1]]&b){c++;p=i}if(c===1){put(p,b);go=true}}}}
-    if(left)for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];
+      for(const i of G.cells)if(!v[i]){const m=can(i);if(!m)return{left:left+50,cd};if(!(m&(m-1))){put(i,m);go=true}}
+      if(!go)for(let k=0;k<U.length;k++){let r=rq[k];while(r){const b=r&-r;r^=b;let p=-1,c=0;for(const i of U[k])if(!v[i]&&can(i)&b){c++;p=i}if(c===1){put(p,b);go=true}}}}
+    if(left)for(const i of G.cells)if(!v[i])cd[i]=can(i);
     return{left,cd}}
-  for(const i of G.cells)cd[i]=ALL;
+  for(const i of G.cells)cd[i]=G.m0[i];
   const q=[],inq=new Uint8Array(U.length);for(let k=0;k<U.length;k++){q.push(k);inq[k]=1}
+  // A change in cell i goes on to the cells that have a rule with it
+  const pp=i=>{for(const[j,t]of pr[i]){const m=cd[j]&SP[RV[t]][cd[i]];if(m!==cd[j]){cd[j]=m;for(const x of G.cu[j])if(!inq[x]){inq[x]=1;q.push(x)}pp(j)}}};
+  for(const i of G.cells)pp(i);
   for(let h=0;h<q.length;h++){const k=q[h],u=U[k];inq[k]=0;
-    const ch=lv===2?setStep(cd,u,CB[u.length][G.sum[k]]):narrow(cd,u,G.sum[k]);
-    for(let i=0;i<u.length;i++)if(ch>>i&1)for(const x of G.cu[u[i]])if((x!==k||lv===2)&&!inq[x]){inq[x]=1;q.push(x)}}
-  let left=0;for(const i of G.cells)left+=PC[cd[i]]-1;return{left,cd}}
+    const ch=lv===2||G.tp[k]===2?setStep(cd,u,all(G,k),G.tp[k]===2):narrow(cd,u,G.sum[k],G.tp[k]);
+    for(let i=0;i<u.length;i++)if(ch>>i&1){for(const x of G.cu[u[i]])if((x!==k||lv===2)&&!inq[x]){inq[x]=1;q.push(x)}pp(u[i])}}
+  let left=0;for(const i of G.cells)left+=cd[i]?PC[cd[i]]-1:50;return{left,cd}}
 
 // ---- Notes and hints during the game ----
 // Digits that fit both sums with the digits entered so far
 function candidates(G,v){const cd=new Int32Array(G.n),al=G.units.map((u,k)=>{let pl=0,un=0;for(const i of u)if(v[i])pl|=1<<v[i]-1;for(const M of sets(G,v,k))un|=M;return un&~pl});
-  for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];return cd}
+  for(const i of G.cells)if(!v[i])cd[i]=G.cu[i].reduce((m,k)=>m&al[k],near(G,v,i));return cd}
 // Next digit for the hint button: only one digit fits (naked), a needed digit has one place (hidden), or it follows from crossing sums (cross)
 function nextSingle(G,v){const cd=candidates(G,v);
   for(const i of G.cells)if(!v[i]&&cd[i]&&!(cd[i]&(cd[i]-1)))return{i,d:bitD(cd[i]),how:"naked"};
   for(let k=0;k<G.units.length;k++){const u=G.units[k];let r=ALL;for(const M of sets(G,v,k))r&=M;for(const i of u)if(v[i])r&=~(1<<v[i]-1);
     while(r){const b=r&-r;r^=b;const ps=u.filter(i=>cd[i]&b);if(ps.length===1)return{i:ps[0],d:bitD(b),how:"hidden",k}}}
-  const x=new Int32Array(G.n);for(const i of G.cells)x[i]=v[i]?1<<v[i]-1:ALL;
-  for(let go=true;go;){go=false;for(let k=0;k<G.units.length;k++)if(narrow(x,G.units[k],G.sum[k])){go=true;const i=G.units[k].find(j=>!v[j]&&x[j]&&!(x[j]&(x[j]-1)));if(i!==undefined)return{i,d:bitD(x[i]),how:"cross"}}}
+  const x=new Int32Array(G.n);for(const i of G.cells)x[i]=v[i]?1<<v[i]-1:G.m0[i];
+  for(let go=true;go;){go=false;for(const i of G.cells)for(const[j,t]of G.pair[i]){const m=x[i]&SP[t][x[j]];if(m!==x[i]){x[i]=m;go=true;if(m&&!(m&(m-1)))return{i,d:bitD(m),how:"cross"}}}
+    for(let k=0;k<G.units.length;k++)if(G.tp[k]===2?setStep(x,G.units[k],null,true):narrow(x,G.units[k],G.sum[k],G.tp[k])){go=true;const i=G.units[k].find(j=>!v[j]&&x[j]&&!(x[j]&(x[j]-1)));if(i!==undefined)return{i,d:bitD(x[i]),how:"cross"}}}
   return null}
 
 // ---- Generator ----
@@ -715,30 +759,61 @@ function layout(W,H,den,mx,r){const w0=W-1,h0=H-1,tg=Math.round(w0*h0*den);
     const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
     if(c===w.reduce((a,b)=>a+b,0))return w}
   return null}
+// Short runs only (products get long): black cells go where a run is still too long. mx = longest row run, my = longest column run
+function layoutS(W,H,mx,my,r){for(let t=0;t<4000;t++){const w=new Uint8Array(W*H);for(let y=1;y<H;y++)for(let x=1;x<W;x++)w[y*W+x]=1;let ok=true;
+    for(let g=0;ok&&g<400;g++){const q=runs(W,H,w),L=q.units.filter((u,k)=>u.length>(q.kind[k]==="row"?mx:my));if(!L.length)break;
+      const u=L[Math.floor(r()*L.length)],c=u.slice().sort(()=>r()-.5);ok=false;
+      for(const i of c){const j=(H-(i/W|0))*W+(W-i%W);w[i]=w[j]=0;if(runs(W,H,w).units.every(z=>z.length>1)){ok=true;break}w[i]=w[j]=1}}
+    if(!ok)continue;const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
+    if(c===w.reduce((a,b)=>a+b,0)&&runs(W,H,w).units.every(z=>z.length>1))return w}
+  return null}
+// Hexagons: black cells in point-symmetric pairs, every run has 2 to mx cells
+function layoutHex(W,den,mx,r){const R=(W-3)/2,c0=[];for(let i=0;i<W*W;i++)if(hexD(W,i)<=R)c0.push(i);const tg=Math.round(c0.length*den);
+  for(let t=0;t<6000;t++){const w=new Uint8Array(W*W);for(const i of c0)w[i]=1;let n=0;
+    for(let g=0;g<200&&n<tg;g++){const i=c0[Math.floor(r()*c0.length)],k=W*W-1-i;if(!w[i])continue;w[i]=w[k]=0;
+      if(runsHex(W,w).units.some(q=>q.length<2))w[i]=w[k]=1;else n+=i===k?1:2}
+    if(runsHex(W,w).units.some(q=>q.length>mx))continue;
+    const st=[w.indexOf(1)],seen=new Uint8Array(W*W);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W,i-W+1,i+W-1])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
+    if(c===w.reduce((a,b)=>a+b,0))return w}
+  return null}
+// Hidden sums: about every sixth to tenth run, no two of them cross, so every cell keeps at least one sum
+function hide(W,H,w,r){const g=geo(W,H,w),x=new Array(W*H).fill(0),hd=new Set(),n=Math.round(g.units.length*(W<10?.16:.1));
+  for(let t=0;t<200&&hd.size<n;t++){const k=Math.floor(r()*g.units.length);if(hd.has(k)||g.units[k].some(i=>g.cu[i].some(q=>hd.has(q))))continue;hd.add(k);x[g.at[k]]|=g.kind[k]==="row"?1:2}return x}
+// Hides as many sums of a finished puzzle as the logic of the level allows, at most n
+function hideIn(p,lv,n){const r=rng(Math.random()*2**32),x=new Array(p.W*p.H).fill(0),g=geo(p.W,p.H,p.sol),o=g.units.map((_,k)=>[r(),k]).sort((a,b)=>a[0]-b[0]);let c=0;
+  for(const[,k]of o){if(c>=n)break;const b=g.kind[k]==="row"?1:2;x[g.at[k]]|=b;if(logic(geo(p.W,p.H,p.sol,"hid",x),lv).left)x[g.at[k]]&=~b;else c++}p.x=x;return p}
 // Digits are changed one by one until the logic of the level solves the whole grid. That also proves that there is only one solution.
 const CFG={1:{den:[.24,.36,.36,.35],mx:[4,4,5,5]},2:{den:[.2,.32,.34,.32],mx:[5,5,5,6]},3:{den:[.16,.28,.31,.3],mx:[5,7,7,7]}};
-function generate(W,H,lv,seed,ms){const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=W<=6?0:W<=9?1:W<=10?2:3,C=CFG[lv];let back=null;
+// Hexagons per level: share of black cells and longest run for R = 2, 3, 4
+const CFX={1:{den:[.1,.2,.26],mx:[5,5,5]},2:{den:[0,.16,.22],mx:[5,6,6]},3:{den:[0,.1,.18],mx:[5,7,7]}};
+function generate(W,H,lv,seed,ms,mode){mode=mode||"classic";const hx=mode==="hex";const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=hx?(W-7)/2:W<=6?0:W<=9?1:W<=10?2:3,C=(hx?CFX:CFG)[lv];let back=null;
   for(let tr=0;tr<400;tr++){if(Date.now()-T0>(ms||4000))return back;
-    const w=layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;const G=geo(W,H,w),v=new Uint8Array(W*H),pm=new Int32Array(G.units.length);
-    const free=i=>ALL&~(pm[G.cu[i][0]]|pm[G.cu[i][1]]),set=(i,d)=>{for(const k of G.cu[i]){if(v[i])pm[k]&=~(1<<v[i]-1);if(d)pm[k]|=1<<d-1}v[i]=d};
+    const w=hx?layoutHex(W,C.den[z],C.mx[z],r):mode==="pm"?layoutS(W,H,5,z?3:4,r):mode==="mal"?layoutS(W,H,4,4,r):mode==="abst"&&z===3?layout(W,H,lv===3?.31:.33,6,r):layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;
+    // Marks: some hidden sums, about every third cell (even or odd) or every third border between two cells (larger or smaller)
+    const x=mode==="par"||mode==="gt"?Array.from(w,(c,i)=>!c?0:mode==="par"?+(r()<.32):(w[i+1]&&r()<.3?1:0)|(w[i+W]&&r()<.3?2:0)):mode==="hid"?hide(W,H,w,r):null;
+    const G=geo(W,H,w,mode,x),v=new Uint8Array(W*H),pm=new Int32Array(G.units.length);
+    const ne=mode==="diag"||mode==="abst",free=i=>{const c=G.cu[i];let m=ALL&~(pm[c[0]]|pm[c[1]]|(c.length>2?pm[c[2]]:0));if(ne)for(const[j,t]of G.pair[i])if(v[j])m&=SP[t][1<<v[j]-1];return m},set=(i,d)=>{for(const k of G.cu[i]){if(v[i])pm[k]&=~(1<<v[i]-1);if(d)pm[k]|=1<<d-1}v[i]=d};
     // Large and small digits first: their sums have few digit sets
     const TM=120,TT=.7,RW=lv===1?3:4;let noL=false,bud=20000;const fill=q=>{if(q===G.cells.length)return true;if(!--bud)return false;const i=G.cells[q],m=free(i),ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push([r()*3-Math.abs(d-5),d]);ds.sort((a,b)=>a[0]-b[0]);
       for(const x of ds){set(i,x[1]);if(fill(q+1))return true;if(bud<1)return false}set(i,0);return false};
     if(!fill(0))continue;
     // Every digit set occurs only once in the whole puzzle (Jo's rule): each repetition counts like open cells
     const cnt=new Uint8Array(512),reps=()=>{cnt.fill(0);let q=0;for(const m of pm)if(cnt[m]++)q++;return q};
-    const ev=()=>{const q=reps();if(q&&noL)return{left:q*RW,q,cd:null};G.units.forEach((u,k)=>{G.sum[k]=SU[pm[k]]});const e=logic(G,lv);e.q=q;e.left+=q*RW;return e};
+    const ev=()=>{const q=reps();if(q&&noL)return{left:q*RW,q,cd:null};for(let k=0;k<pm.length;k++)G.sum[k]=res(G,k,pm[k]);marks(G,v,x);const e=logic(G,lv);e.q=q;e.left+=q*RW;return e};
     let b=ev(),still=0,cnt0=cnt.slice();const max=G.cells.length*(lv===1?TM:25);
     for(let t=0;t<max&&b.left&&still<G.cells.length*(lv===1?TM:8);t++){let un=b.q&&(r()<.4||b.left===b.q*RW)?[].concat(...G.units.filter((u,k)=>cnt0[pm[k]]>1)):G.cells.filter(i=>PC[b.cd[i]]>1);const i=(un.length?un:G.cells)[Math.floor(r()*(un.length||G.cells.length))],old=v[i],m=free(i);if(!m)continue;
       const ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push(d);set(i,ds[Math.floor(r()*ds.length)]);const c=ev();still++;
       if(c.left<b.left)still=0;if(c.left<=b.left||r()<(lv===1?Math.exp((b.left-c.left)/TT):.01)){b=c;cnt0.set(cnt)}else set(i,old)}
     if(b.left)continue;ev();
-    const P={W,H,sol:Array.from(v),lv,tr:tr+1};
+    const P={W,H,sol:Array.from(v),lv,tr:tr+1};if(x)P.x=x;
     // Mittel and Schwer must really need their level: enough of the grid stays open one level below
-    if(lv>1){const e=logic(G,lv-1);let op=0;for(const i of G.cells)if(PC[e.cd[i]]>1)op++;P.open=op/G.cells.length;if(P.open<(lv===2?.3:.2)){back=back||P;continue}}
+    const open=(g,l)=>{const e=logic(g,l);let op=0;for(const i of G.cells)if(PC[e.cd[i]]>1)op++;return op/G.cells.length};
+    if(lv>1){P.open=open(G,lv-1);if(P.open<(lv===2?.3:.2)){back=back||P;continue}}
+    // The rule or the marks of the game type must be needed too: without them part of the grid stays open
+    if(G.pair.some(q=>q.length)||mode==="par"){P.need=open(geo(W,H,P.sol),3);if(P.need<.15){back=back||P;continue}}
     return P}
   return back}
-return{geo,sets,logic,candidates,nextSingle,generate,rng,sees,PC,bitD,CB}})();
+return{geo,hideIn,sets,all,res,near,logic,candidates,nextSingle,generate,rng,sees,PC,bitD,hexD}})();
 
 </script>
 <script>
@@ -795,7 +870,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.4";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -835,12 +910,18 @@ setIcon();try{document.fonts&&document.fonts.ready.then(setIcon)}catch(e){}
 
 // ---- Settings ----
 // Game sizes: W x H cells including the row and the column that only hold sums
-const SZ={klein:{n:"Klein",W:6,H:6},mittel:{n:"Mittel",W:9,H:9},gross:{n:"Groß",W:10,H:13},mega:{n:"Mega",W:12,H:16}},SZK=["klein","mittel","gross","mega"],dim=z=>SZ[z].W+"×"+SZ[z].H;
+const SZ={klein:{n:"Klein",W:6,H:6},mittel:{n:"Mittel",W:9,H:9},gross:{n:"Groß",W:10,H:13},mega:{n:"Mega",W:12,H:16}},SZK=["klein","mittel","gross","mega"],
+  // Hexagons: rows of the grid and the number of cells as shown
+  HX={klein:[7,"19 Waben"],mittel:[9,"37 Waben"],gross:[11,"61 Waben"]},dim=(z,m)=>m==="hex"?HX[z][1]:SZ[z].W+"×"+SZ[z].H;
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
 // Game types with a short explanation for the start screen; sz lists the game sizes a type comes in (default: all)
-const MD={classic:{n:"Klassisch",d:"Jede Reihe ergibt ihre Summe"}};
+const S3=["klein","mittel","gross"];
+const MD={classic:{n:"Klassisch",d:"Jede Reihe ergibt ihre Summe"},
+  diag:{n:"Diagonal",d:"Gleiche Ziffern berühren sich auch schräg nie"},abst:{n:"Abstand",d:"Nachbarn liegen mindestens 2 auseinander"},
+  par:{n:"Gerade und Ungerade",d:"Kasten heißt gerade, Kreis heißt ungerade"},gt:{n:"Größer und Kleiner",d:"Pfeile zeigen auf die kleinere Ziffer"},hid:{n:"Verdeckte Summen",d:"Manche Summen sind geheim"},
+  pm:{n:"Plus und Mal",d:"Waagerecht plus, senkrecht mal"},mal:{n:"Malnehmen",d:"Jede Reihe ergibt ihr Produkt",sz:S3},hex:{n:"Sechsecke",d:"Summen in drei Richtungen",sz:S3}};
 // Order in the list, the high scores and the help: from classic to exotic. [heading, types] (gemeinsam/spielarten.md)
-const GRP=[["",["classic"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[["Original",["classic"]],["Strengere Nachbarn",["diag","abst"]],["Andere Hinweise",["par","gt","hid"]],["Ganz anders",["pm","mal","hex"]]],MDK=GRP.flatMap(g=>g[1]);
 const mdSz=m=>MD[m].sz||SZK,szOk=(m,z)=>mdSz(m).includes(z);
 // Storage key of highscores and statistics: the classic lists keep their old names
 const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
@@ -856,8 +937,8 @@ const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(
 // With only one type there is nothing to choose yet
 $("mdc").textContent=MDK.length+" Spielarten";$("mdc").parentNode.hidden=$("md").disabled=MDK.length<2;
 function cfgUI(){
-  const m=MD[cfg.md],ms=mdSz(cfg.md);$("mdn").textContent=m.n;$("mdd").textContent=m.d+(ms.length<SZK.length?" · nur "+ms.map(dim).join(", "):"");
-  $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+(ms.includes(k)?"":" off")+'" data-s="'+k+'"'+(ms.includes(k)?"":' disabled')+'>'+SZ[k].n+"<small>"+dim(k)+"</small></button>").join("");
+  const m=MD[cfg.md],ms=mdSz(cfg.md);$("mdn").textContent=m.n;$("mdd").textContent=m.d+(ms.length<SZK.length?" · ohne "+SZK.filter(k=>!ms.includes(k)).map(k=>SZ[k].n).join(", "):"");
+  $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+(ms.includes(k)?"":" off")+'" data-s="'+k+'"'+(ms.includes(k)?"":' disabled')+'>'+SZ[k].n+"<small>"+(ms.includes(k)?dim(k,cfg.md):dim(k))+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
   const sv=loadGame();$("ct").hidden=!sv;
   if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
@@ -892,24 +973,41 @@ function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").h
 
 // ---- Mini board (start screen example, solution view, help) ----
 // p: puzzle, f(i): [class, delay] for the digit in cell i or null; class h = hint (red), else gold; "pop" lets it pop in
-function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol),T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
-  const X=i=>i%W*C,Y=i=>(i/W|0)*C,R=(i,c)=>'<rect x="'+X(i)+'" y="'+Y(i)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>';let s="",t="";
-  new Set(G.at).forEach(i=>{s+=R(i,"var(--k0)")+'<path d="M'+X(i)+" "+Y(i)+"l"+C+" "+C+'" stroke="var(--kd)" stroke-width=".5"/>'});
-  G.at.forEach((i,k)=>{const a=G.kind[k]==="row";t+=T(X(i)+C*(a?.68:.32),Y(i)+C*(a?.28:.73),4.3,G.sum[k],"var(--gv)",600)});
-  G.cells.forEach(i=>{const r=f?f(i):["",0];s+=R(i,"var(--c0)");if(r)t+=T(X(i)+C/2,Y(i)+C/2,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
-  return'<svg class="ms" viewBox="-1 -1 '+(W*C+2)+" "+(p.H*C+2)+'" aria-hidden="true">'+s+t+"</svg>"}
+// Chevron from (0,0) with the size z; d: 0 right, 1 down, 2 left, 3 up. The wide line below keeps it readable on the grid
+const chev=(x,y,z,d,w)=>{const p='<path transform="translate('+x.toFixed(2)+" "+y.toFixed(2)+") rotate("+d*90+')" d="M'+-z*.28+" "+-z*.5+"L"+z*.32+" 0L"+-z*.28+" "+z*.5+'"';return p+' stroke="var(--c0)" stroke-width="'+w*3.2+'"/>'+p+' stroke="var(--mk)" stroke-width="'+w+'"/>'};
+// Place of cell i on the board of hexagons with the distance p between two cells: middle of the cell
+const hxP=(W,i,p)=>{const y=i/W|0;return[(i%W+y/2-(W-1)/4+.5)*p,(y*.866+.5774)*p]},hxS=(W,p)=>[(W-.5)*p,((W-2)*.866+1.1547)*p];
+const hxO=(x,y,p)=>"M"+[[0,-.5774],[.5,-.2887],[.5,.2887],[0,.5774],[-.5,.2887],[-.5,-.2887]].map(q=>(x+q[0]*p).toFixed(2)+" "+(y+q[1]*p).toFixed(2)).join("L")+"Z";
+// Lines in a hexagon with sums: they split it into the parts for the three directions
+const hxY=(x,y,p)=>"M"+x.toFixed(2)+" "+(y-.5774*p).toFixed(2)+"V"+(y+.5774*p).toFixed(2)+"M"+x.toFixed(2)+" "+y.toFixed(2)+"H"+(x+.5*p).toFixed(2);
+const cTx=(G,k)=>G.tp[k]===2?"?":G.sum[k];
+function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.mode==="hex",T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
+  const M=i=>hx?hxP(W,i,C):[i%W*C+C/2,(i/W|0)*C+C/2],R=(i,c)=>{const[x,y]=M(i);return hx?'<path d="'+hxO(x,y,C)+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>':'<rect x="'+(x-C/2)+'" y="'+(y-C/2)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>'};let s="",t="",mk="";
+  new Set(G.at).forEach(i=>{const[x,y]=M(i);s+=R(i,"var(--k0)")+'<path d="'+(hx?hxY(x,y,C):"M"+(x-C/2)+" "+(y-C/2)+"l"+C+" "+C)+'" stroke="var(--kd)" stroke-width=".5" fill="none"/>'});
+  G.at.forEach((i,k)=>{const[x,y]=M(i),q={row:[1.8,-2.2],col:[-1.8,2.3],e:[1.7,-2.2],se:[1.8,2],sw:[-2.2,.7]}[G.kind[k]],c=String(cTx(G,k));t+=T(x+q[0],y+q[1],hx?3.1:c.length>3?2.9:c.length>2?3.6:4.3,c,G.tp[k]===1&&p.mode==="pm"?"var(--gold)":"var(--gv)",600)});
+  G.cells.forEach(i=>{const r=f?f(i):["",0],[x,y]=M(i);s+=R(i,"var(--c0)");
+    if(p.x&&p.mode==="par"&&p.x[i])s+='<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" rx="'+(p.sol[i]&1?4:1.2)+'" fill="none" stroke="var(--mk)" stroke-width=".6"/>';
+    if(p.x&&p.mode==="gt")for(const[b,j]of[[1,i+1],[2,i+W]])if(p.x[i]&b)mk+=chev(x+(b===1?C/2:0),y+(b===2?C/2:0),3,b-1+(p.sol[i]>p.sol[j]?0:2),.7);
+    if(r)t+=T(x,y,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
+  const S=hx?hxS(W,C):[W*C,p.H*C];
+  return'<svg class="ms" viewBox="-1 -1 '+(S[0]+2).toFixed(1)+" "+(S[1]+2).toFixed(1)+'" aria-hidden="true">'+s+(p.ov||"")+t+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+mk+"</g></svg>"}
 // Small preview per game type
-const PV={classic:{W:3,H:3,sol:[0,0,0,0,1,3,0,4,2]}};
+const P3=(mode,a,b,c,d,x,ov)=>({W:3,H:3,sol:[0,0,0,0,a,b,0,c,d],mode,x,ov});
+const PV={classic:P3("classic",1,3,4,2),
+  diag:P3("diag",1,3,4,2,0,'<path d="M17.8 17.8l4.4 4.4m0-4.4l-4.4 4.4" stroke="var(--mk)" stroke-width=".9" stroke-linecap="round"/>'),
+  abst:P3("abst",1,5,4,2,0,'<path d="M18 15h4M18 25h4M15 18v4M25 18v4" stroke="var(--mk)" stroke-width=".9" stroke-linecap="round"/>'),
+  par:P3("par",1,3,4,2,[0,0,0,0,1,0,0,1,0]),gt:P3("gt",1,3,4,2,[0,0,0,0,3,0,0,1,0]),hid:P3("hid",1,3,4,2,[0,0,0,1,0,0,0,0,0]),pm:P3("pm",1,3,4,2),mal:P3("mal",5,3,4,2),
+  hex:{W:5,H:5,sol:[0,0,0,0,0,0,0,4,5,0,0,9,1,2,0,0,6,8,0,0,0,0,0,0,0],mode:"hex"}};
 // Start screen example: a small puzzle in which a few digits are filled in one after another (same seed every time, so the start screen looks the same)
-let DEMO;const demoP=()=>DEMO||(DEMO=SC.generate(6,6,1,4711));
-function showDemo(){try{const m=cfg.md,p=demoP();if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol).cells,r=SC.rng(7),fill=new Map(),nf=11;
+const DEMO={};const demoP=m=>DEMO[m]||(DEMO[m]=Object.assign(m==="hex"?SC.generate(7,7,1,4711,4000,m):SC.generate(6,6,1,4711,4000,m),{mode:m}));
+function showDemo(){try{const m=cfg.md,p=demoP(m);if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol,m,p.x).cells,r=SC.rng(7),fill=new Map(),nf=11;
   for(let k=0;k<nf;k++){const j=k+Math.floor(r()*(o.length-k)),t=o[k];o[k]=o[j];o[j]=t;fill.set(o[k],k)}
   $("demo").innerHTML=kSvg(p,i=>fill.has(i)?["pop",(.5+fill.get(i)*.28).toFixed(2)]:null);fitStart()}catch(e){}}
 showDemo();
 
 // ---- Game state ----
 // v: digits, nt: notes as bit masks, hc: cells filled by a hint (fixed). G.cells: the cells that take a digit
-let hzOff=false,P,G,W=9,H=9,n=81,v,nt,ex,hc=new Set(),sel=-1,fdg=0,nmode=false,hist=[],VAR=[],vBusy=false,errs=new Set(),gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0,cells=[],cache=[],clue=[],vWarnSig="";
+let hzOff=false,P,G,W=9,H=9,n=81,v,nt,ex,hc=new Set(),sel=-1,fdg=0,nmode=false,hist=[],VAR=[],vBusy=false,errs=new Set(),gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0,cells=[],cache=[],clue=[],mc=[],vWarnSig="";
 const fixed=i=>hc.has(i);
 let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
 // Leicht in Mega takes too long to generate on a phone: a stock of finished puzzles, turned by 180 degrees and with 10 minus digit,
@@ -918,45 +1016,72 @@ const STOCK={1:".............213...23....769.9347.16.92.6421.239.84.9748.98...39
 function fromStock(lv){const L=STOCK[lv].split("|");let s=dec(L[rnd(L.length)]);
   if(rnd(2)){const o=new Array(192).fill(0);for(let y=1;y<16;y++)for(let x=1;x<12;x++)o[(16-y)*12+12-x]=s[y*12+x];s=o}
   if(rnd(2))s=s.map(d=>d?10-d:0);return{W:12,H:16,sol:s}}
-function makeP(z,lv){const s=SZ[z],l=LVN[lv];if(z==="mega"&&l===1)return fromStock(1);
+// Stock of the other game types in Mega: digits; they may be turned and mirrored in 10 like the others
+const STOCK2={abst1:"...............938...851..84139.7516.248.728596..69...46.....379..796.24.152.95.3152....4683.486...382.137...138.7948....5146.52.352.94.241..728.....93...41..271364.913.8697.41973..135...572..|...............64.261.27.3182.528479.94.531..714..86314..586...314...938.725.24.96...352..137....91..158..28....859..396...75.36.179.392...274...574..75968..241..916.41.683974.8397.13.538.25..|.............16...59728..796.937185..953.713..97..1592..6972...24..735....84..85937..461.26.5741.19..941..83.3164.95.859..38197..39....596..47...1472..3152..36..251.241..931428.915..75869...58|...............862..24...58697..68...9617.49318..79...261.63..52.35.5796..24691..152...13..82974.46.57.29.41.28413..58...539..69158..3719.15.74..19.514...18..13862.4136...94..86479...17..497..|..............17948.79...135264.279..49..275.142....1529..25...85....463..3624.396...869.2513.37.497.697.715.91.5372.958...631.9537..413....38...17..2516....596.815..16..428.473869...51.24168.|..............2413...29...58697..61..935261.13...471..3751...8495.84.869.3169.46..14....4629.35...4968.5968...27.2581....86..73.4971.317.96.2513...4751..846...81.417362..26..24163...59...2948.|.............95...4613...61...648579..86.5172.24...241..7596..958.17.36..37..13526...152.38.72...68597.19725...94.47.162...48179..14..81.39.853..9635..629...19.9524.79..372415...62...9748...85|...............296...83...94715.2513..513.869.41.97.8469.475.53..695.859..64.9736......17...9758.1759...1926.9386...51......8479.82..196.635..49.572.2613.13.24.259.796..4697.25173...36...753..|.............1925..79....36485.36....586.91.8379.249315..852....1427.68....17..52.41...9485.7394.635.319.162.8639.7486...42.61..62....74.8279....316..597368.1425.35.524....15.86957....39..4735|.............61.93...84..35261..2513.5948.364.86.82..3841.....8697.859....493..53172...57.29.425.72..947..81.963.71.64...24195..317....851.4152.....8497..91.97.486.5139.5961..97586..52...41.53",abst2:"...............849....79..86279..351.25..253.796.7931.2514.....968..4253....84..9631....4928..74.91.96824.92.15..3152....7286..95....5869..318.....9516.7594.314.742..36.157..24137..69....137..|.............937....3697.61358.81375.86.92864.53..27..59748...52...796.....5924...92..13572...24.38.79648.81.15...16483..79...3196.....749...31...71869..93..84.58694.57.61425.19624.2619....248|...............968..1642..63951.7968.29..96857...57.4285.51....68.....31..94617..473..71352..857.....841.....958..84957..513..62793..14.....36....27.2531.35...59486..19.2413.62714..6948..948..|..............479....85...1425..2684.17..38.5968.795..413.91.261..97..75.....72531...73.84..7968.31642.52614.1597..96.39...79286.....63..94..264.41.357..486.7528.52..59.9251..8369...68....142.|.............52...1382...9726.51463..6142.94.958.241.3724.71...536..85...1937...31...57...79538..24..813..64..64739...92...19...9758...51..864...79.4286.974.279.74.3152..53147.5837...8469...95|.............579..3142...152..75968...248517.85.....375.8314.53..4291.36.7136..539....61928..47...48.963.19...25..97286....241..7586.82.1739..41.6975.736.....42.617283...75314..271...3152..948|..............368.....72..194752.795.86..974.361.64152.835...92486..71.....264.81426..85..736.41.15..829..18.37.846..46..79531.142.....95..71859...291.97386.948.364..42.514.528417..83.....739.|.............25......27..57..413.69..792.7963.64...42.791.86..31524.4153..1586..85...16.6381.29..49.95248.53..28.1426.17...48..9486..5913.95748..36.713.97...18.9483.948..39.258..13..51......59|..............291..14.39.16473.68514.31..694.758.83.647..92....91...82...697...9682..135..261.42.81.52684.68.25.863..514..7948...931...27...46....37..527.95.793.274..63.24135.19586.62.58..613.|.............41....2968..73849.9683....364.135....9728...968.974.63.5796.35...971.73..241.25.927...28...17...685.68.958..95.914...64.5374.29.592.319...6491....271.162....8697.31426..5863....79|.............13.849...47.372516...14.697.5839.39.26....8637...192..426.....74162..51.924153...73.641.281.495.81...475862.53..17293.....936..351...3614....59.79.8257.937.16...152463.48...694.28|.............52..48.1374.975.92.3142.24173..7496....96....61..3758..738..2748..796...49.6413.91...68.135.75...85.8697.71...963..1594..174..8496..63....62....1629..35192.5241.35.368.2513.72..81|.............16....172...7958..3582...42531..479.42..149..36.28.3826.314.53174..9748...5291.196.....86374.....596.7968...8261..62413.368.4135.41.93..758..95.615..72493...4168..6479...426....27|..............8175...64..163594.728..7968.162.14..726153..38..2713.193.....496..25...58..49..972.864.263.794.192..19..61...51..513.....137.1462..42..584796..75.584.9738..973.972516..63...9685.|..............7361.697...79685.3615..14..3518.26.38.8639..49...942..42....27..9685...57...586973.138.972.695.416973...59...4251..18....28..739...74..6251.61.39.1953..46..5247.68594...925.2513.|..............596...79....8597.814...942.142.813.274.869..61..918.268597....53..315....7964.6381.461.417.649.6938.9582....352..13....472538.728..15..139.758.583.697.395...862.5314....42...846.|...............16.29.24..8574.948573.413.1362.96.96847..73....357...47......135.142..13..172.851.597.415.139.263.281..14..862.642......26...528....94..63851.15.7968.396.975368.5172..27.85.97..",abst3:"...............928..796...6495..5138.24.37....84.68..96.6241......1839....27.274..85.84975.79461.1863...5296.95814.38579.47..935.15....3971......9185.61..28.46....93.41.8497..5839...971..241..|..............36.94..261..79362..594....948.914..852.8196....586...18693..415.26.479...3974...52....35827....79...5849...937.27.158..68175...863....1352.241..483.396....315..71869..537..48.15.|.............69.352.952..362584.736...25..172635..413852..79...413...917.5864...24...13.82519....46..796..93....31624.15...17...2841.974...275...59..816975..162847..47...286.579631..859.251.86|...............968...142...286.91386.58.19736....147.79.2418..297.18.173...19..47359.9735.362....52.14638.37....629.4685.61428..63...351.64.973..8296.71.514....41352.69.28174.753...426...935..|.............83...9748...3195.79648..74691.31927.52.27...351.95.849.869....162594....5163.82.....742.728.169.....36.7413....184952....859.749.15.253...64.31.69152.28369..64751.3527...7918...42|................684.391....1362.9746.5948...7591.2495.7518....279.91.27..15274..8641.415.1524.83.....724.....81.9381.316.5314..38579..74.62.174....7938.4263.9637...7495.5364.2531....728.975...|...............859...62...94738..482.14.152.6859.628..914.73.4859..72841..172...519..13..72.15...95.49613.49...47.38..16..479...317..41362..9637.63.849..869.1735.527.25.825..29185...58...796..|.................918.97...915746.416..2514.93748.862.8279....53.169.5248...63...8695...47592..39.938.957.914.31..28194...8479...18...2614.413.95....7593.142.15738.6837..695.192485...42.968....|..............96.16.938..172538.1536.42.1637.251.869..537.27...2531.5142.13527...86..47.849......29.41693.93......175.71..63...31958.5918.8175...14.283..863.371.3614.85.8372.268531..825.94.97.|..............69...9168..831.5974826.61.2713.152..527.71..97...748.413...93.635.35...615972.573..851.947.973..935.193648...62.361.95...241.284...37..47.261..839.2514.94.2613795.972..2413...25.|..............84.31..849.869174.5314.1924..62531...829.972....7364.3142...9738..395..94..5936....61..158..91....9682..57..416..4968...7583.1426....251.519...31425..8597.6497.815742.827..35.42.|..............472.5169....948.142573.31.6142..46.85.962..491.429...2915..2759.153.17...3514...63....85974....83...2914...27.857.7185..2413...642.869..975.68.48..4752.96.752913.425....9158.647.|.............869..157....415.6314.81.95372.31857.72.5827.47..57.146..69...463.16.263...29.59.749....46.35....951.14.82...413.37.351...38..186.51..84.1829.24.52638.97142.86.8497.469....197..283|..............27.36..95...924136.372...51.182.96..59624.5361.31425..192..136..4936...57...6381...74.59374.24...9135...61...1362..617..958..68375.9486.62513..41.241.97...869.693741...84..58.28.|.............7382..796...48579.31825..49.39...79...6917...17...42.418253..174.8624...64.853..135.42751.96357.759..524.13...6839.194..524186.57...85...1825...69...35.14..97368.95862...624..9615|.............68...413.19.4251.968537..97425..163....697..42..82.25.47....2637..1475..931..586927.58..572..92.315724..869..4958..8416....93.71.73..14..135....157..85719..829136.3579.49.859...26|.............19.397......47.1642.972..529.186495..85..958.61.2617....839.84.968.51.....1635.7958.253.573.731.9253.4135.....26.951.93.314....6948.73.742..46..264175.168..842.5137.59......415.27|.............948...86497.36197.61735...469.28.69.95.859746...72..829.35...48635...94..8596..9368...17...31...3162..3752..85...31426...25.174..14...753164.92.19.86.261...35142.82417.58619...253|.............19726...524.73958.59748.251.58364...41..958......483.72863....462..6315..59248...97.27..147..59.92...79582..4631..486....97384.297......691..58...14263.586.86497.51362.318...25194|.............194.62..63..968247..973.58.794.6251.25...813.....71.2631.51...524.64973...7413..415.39..593..92.728..2697...58692.164...95.6857.81.....869...53.6815.714.91.159..361524..97..82.742",diag1:".............61...9748...927.45612...73128..3915.85.46.82.68...25.41..39.184..624....29.689.62.....721.587.....84.479.43....983..796.13..51.23...69.83.56.19.2136..13725...29754.987...1543...54|.............3142...4518.87936.98647.62..137..39...7986..624..9365..978...72.78.81...21...215....98..697..13....875...58...16.19.34...749..3152..962..7248...73..658..51.82794.12643.3145...4896|.............92....14.25.415...59638...978.23759...3251...17...4192.3784.782.63124...24..74869....35.....54....78394..96...15263.421.1389.4215...82...8769...76839.137...45918...658.97.26....13|................38...34....829.9678...261..53127.49.4876..69.132.1528.12...76..172...25.236..984.794.149.471.512..356.92...538..47...82.2748.398.51..3251.54.96314..896...8579.967....91...35...|..............67..9685...5421.7541...61.6389..59.32.2153.826...17..8461....2361.39....64.432..81.45..759..94.78..924.65....98.7689....2754..75...618.6291.19.83..1473.26...5493.9134...3281..29.|.............36..96.21...971.41.437....928.97586....13746.42..83425..163.312...4879..86...7152...54..286..81...8579...64..1623...893.239..19235..15.24361....67398.852....816.74.796...78.95..82|.............5271...489..93857.8124..81.2197.385.74...21..23.689...921.....73...839..45.497..248.39..513..67.185..481.89..412...62.....975...542.68..31...91.472.6598.65..5139.61423..976...7986|.............143...798...3798..652...25.421..718.497.842..49...865.89.26...34..1287..29.958.79...168.179.432...13.612.64..6421..61...85.74.382...32..976.937.913..891.68...251..8729...167...315|.............9857...695..5216...172..134.512.861...21893..95...93..1258..48.87..89...136.14..42..279.986.764..68..32.812...31..97.43..1524..18...96..98736...235.135.597..493...4231..287...9786|.............3918...574..58247..2319...598.14.27..36..95.65..52...1274...8697...6235...8123...49.267.415.821.39...8721...1546...8759...1295...12..83.61..23..64.18.857...9576..42361..142...6983|...............62...173...587..75986.41.61432.43.93.596..951..4987..17....23....9812...72.623.58.59.97548.31.87.461.51...1237....29....18..4736..629..192.89.83.15276.16.97583..124...829...48..|.................27.139...45789.261..1963..134...47...94.29..358.43...85.21379..1263...2563.3571.76..841..42.4293.9768...9152..31925.84...62.678..35.54...96...631..8357..182.27968...794.18....|...............689..1293..8371.29785.24..831..21.862..68.....793..24615..3512...926.....863..893.835.215.571.518..498.....261...3968..79586..537.....32..816.71..947..79.96487.2894..8519..142..|..............74.87..297..52963..153.26.821.896..19..7496......239.739...2384..51234.51.274...58....15293....69...152.49.37152..9513...863.476......7169..38..498.381.46.657..42631..718..17.45.|..............69...83....4281.142.24.61.928..798...2417.6317...17...9586.1438.968.79.58...8123....26.143.45....7896...29.95.572.2314.6489...47...2157.3712...839..953.13.72.857.7849....63...25.|.............97...2879...815..14263...34.38...58...87194..29..135.567.14.94.86.194...32.938.67...698.152.912...65.715.35...172.36.46.26.958.915..19..79142...47...42.54...89657..621...3126...95|.............16235...82..28769...951.69..823..83..48..14536...17...894.....92176.51..16.369..893.281.537.721.592..896.67..75.36128.....392...37...18759..68..42..132..41.531...94862..49...86594"};
+function fromStock2(m,l){const L=STOCK2[m+l].split("|"),p={W:12,H:16};let s=dec(L[rnd(L.length)]);if(rnd(2)){const o=new Array(192).fill(0);for(let y=1;y<16;y++)for(let x=1;x<12;x++)o[(16-y)*12+12-x]=s[y*12+x];s=o}
+  p.sol=rnd(2)?s.map(d=>d?10-d:0):s;return p}
+function makeP(z,lv,m){const s=SZ[z],l=LVN[lv];
+  if(m!=="classic"){const w=m==="hex"?HX[z][0]:s.W,h=m==="hex"?w:s.H,st=z==="mega"&&STOCK2[m+l];
+    // Hidden sums in Mega: a finished Leicht puzzle loses as many sums as the level allows
+    if(m==="hid"&&z==="mega"){let b=null;for(let t=0;t<12;t++){const p=SC.hideIn(fromStock(1),l,8),q=p.x.reduce((c,a)=>c+(a&1)+(a>>1),0);if(!b||q>b[1])b=[p,q];if(q>5)break}return b[0]}
+    // Types that nearly always take too long in Mega come from their stock at once, the others only when the time is up
+    if(st&&m!=="diag")return fromStock2(m,l);return SC.generate(w,h,l,null,z==="mega"?4000:6000,m)||(st?fromStock2(m,l):SC.generate(w,h,l,null,20000,m))}
+  if(z==="mega"&&l===1)return fromStock(1);
   return SC.generate(s.W,s.H,l,null,z==="mega"?4000:6000)||(z==="mega"&&l===3?fromStock(3):SC.generate(s.W,s.H,l,null,20000))}
-function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=cfg.md,p=makeP(cfg.sz,cfg.lv);
+function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=cfg.md,p=makeP(cfg.sz,cfg.lv,m);
   if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
-  setup({W:p.W,H:p.H,sol:p.sol,mode:m},cfg.sz,cfg.lv,null,0,0);// The first games in Groß and Mega point to the zoom
+  setup({W:p.W,H:p.H,sol:p.sol,mode:m,x:p.x},cfg.sz,cfg.lv,null,0,0);// The first games in Groß and Mega point to the zoom
   const zn=+ls.get("kk-zn")||0,zh=zOk()&&zn<3;if(zh)ls.set("kk-zn",zn+1);toast(zh?"Rätsel bereit · mit zwei Fingern vergrößern":"Rätsel bereit")},40)}
-function setup(p,sz,lv,st,el,hn,pz){P=p;W=p.W;H=p.H;n=W*H;if(!MD[P.mode])P.mode="classic";G=SC.geo(W,H,p.sol);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
+function setup(p,sz,lv,st,el,hn,pz){P=p;W=p.W;H=p.H;n=W*H;if(!MD[P.mode])P.mode="classic";G=SC.geo(W,H,p.sol,P.mode,p.x);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
   v=st?st.cur.v.slice():new Array(n).fill(0);nt=st?st.cur.n.slice():new Array(n).fill(0);ex=st&&st.cur.x?st.cur.x.slice():new Array(n).fill(0);hc=new Set(st?st.cur.h:[]);
   hist=st?st.hist:[];VAR=st?st.VAR:[];nmode=!!(st&&st.nm);sel=-1;fdg=0;errs=new Set();won=false;tEnd=0;hints=hn||0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;vWarnSig="";repN=0;
   zp.clear();zSet(1,0,0);buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
-// Board: one flat grid; clue[k] is the sum of run k
-function buildBoard(){const b=$("brd"),at={};G.at.forEach((i,k)=>{(at[i]=at[i]||[]).push(k)});let h="";
-  for(let i=0;i<n;i++){const p='style="grid-area:'+((i/W|0)+1)+"/"+(i%W+1)+'"';if(P.sol[i])h+='<div class="c" data-i="'+i+'" '+p+"></div>";else if(at[i])h+='<div class="k" '+p+">"+at[i].map(k=>'<s class="'+(G.kind[k]==="row"?"a":"d")+'" data-k="'+k+'">'+G.sum[k]+"</s>").join("")+"</div>"}
-  b.innerHTML=h;cells=[];clue=[];cache=[];b.querySelectorAll(".c").forEach(e=>cells[+e.dataset.i]=e);b.querySelectorAll("s").forEach(e=>clue[+e.dataset.k]=e)}
+// Board: one flat grid; clue[k] is the sum of run k. mc: class of the mark in a cell (pe = even, po = odd). Hexagons lie at their own place (see fit)
+const KC={row:"a",col:"d",e:"ke",se:"ks",sw:"kw"},KA={row:"→",col:"↓",e:"→",se:"↘",sw:"↙"};
+const kCl=k=>{const c=String(cTx(G,k));return KC[G.kind[k]]+(c.length>3?" l4":c.length>2?" l3":"")+(gMd==="pm"&&G.tp[k]===1?" x":"")};
+function buildBoard(){const b=$("brd"),at={},hx=gMd==="hex";G.at.forEach((i,k)=>{(at[i]=at[i]||[]).push(k)});let h="";mc=[];
+  for(let i=0;i<n;i++){const g=((i/W|0)+1)+"/"+(i%W+1),p=(hx?'data-p="'+i+'"':'style="grid-area:'+g+'"');
+    if(P.sol[i]){mc[i]=gMd==="par"&&P.x&&P.x[i]?P.sol[i]&1?" po":" pe":"";h+='<div class="c" data-i="'+i+'" '+p+"></div>";
+      if(gMd==="gt"&&P.x)for(const[q,j]of[[1,i+1],[2,i+W]])if(P.x[i]&q)h+='<i class="gx'+(q===2?" b":"")+'" style="grid-area:'+g+'"><svg viewBox="-6 -6 12 12">'+chev(0,0,9,q-1+(P.sol[i]>P.sol[j]?0:2),2)+"</svg></i>"}
+    else if(at[i])h+='<div class="k" '+p+">"+at[i].map(k=>'<s class="'+kCl(k)+'" data-k="'+k+'">'+cTx(G,k)+"</s>").join("")+"</div>"}
+  b.innerHTML=h+(hx?'<svg class="hxl"><g></g><g></g></svg>':"");cells=[];clue=[];cache=[];b.querySelectorAll(".c").forEach(e=>cells[+e.dataset.i]=e);b.querySelectorAll("s").forEach(e=>clue[+e.dataset.k]=e)}
+// Hexagons: places of the cells and the lines for the distance p between two cells; hxSel draws the frames of the chosen and the wrong cells
+let hxW=0;function hxFit(p){hxW=p;const b=$("brd"),q=hxS(W,p);b.style.width=q[0]+"px";b.style.height=q[1].toFixed(2)+"px";b.style.setProperty("--hp",p+"px");let d="",y="";
+  b.querySelectorAll("[data-p]").forEach(e=>{const[x,z]=hxP(W,+e.dataset.p,p);e.style.left=(x-p/2).toFixed(2)+"px";e.style.top=(z-p*.57735).toFixed(2)+"px";d+=hxO(x,z,p);if(e.className==="k")y+=hxY(x,z,p)});
+  b.querySelector(".hxl g").innerHTML='<path d="'+y+'" stroke="var(--kd)"/><path d="'+d+'" stroke="var(--kl)"/>';hxSel()}
+function hxSel(){const g=$("brd").querySelectorAll(".hxl g")[1];if(!g||!hxW)return;const F=(i,c)=>'<path d="'+hxO(...hxP(W,i,hxW),hxW-2)+'" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round"/>',L=vLvl();
+  g.innerHTML=[...errs].map(i=>F(i,"var(--er)")).join("")+(sel>=0&&!won?F(sel,errs.has(sel)?"var(--er2)":L&&L[sel]?VCOL[L[sel]]:"var(--sr)"):"")}
 function buildPad(){const p=$("pad");p.style.gridTemplateColumns="repeat(9,1fr)";let h="";for(let d=1;d<10;d++)h+='<button class="nb" data-d="'+d+'"><b>'+d+"</b></button>";p.innerHTML=h}
 // Board size: as large as the free space allows, square cells, whole device pixels so all lines look the same
 let fitK="";function fit(){if(!P)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight+"x"+(Z>1);if(k===fitK)return;fitK=k;zSet(1,0,0);
+  if(gMd==="hex"){const b=$("brd"),z=hxS(W,1),p=Math.max(16,Math.floor(Math.min((w.clientWidth-18)/z[0],(w.clientHeight-18)/z[1])*2)/2);b.style.gridTemplateColumns=b.style.gridTemplateRows="";
+    b.style.setProperty("--cs",(p*.92).toFixed(1)+"px");b.style.setProperty("--ks",Math.max(7,Math.min(Z>1?25:20,p*.29)).toFixed(1)+"px");b.style.setProperty("--nf",Math.max(5.5,p*.235).toFixed(1)+"px");hxFit(p);return}
+  $("brd").style.width=$("brd").style.height="";
   const q=Math.max(1,Math.round(devicePixelRatio||1)),cs=Math.max(12,Math.floor(Math.min((w.clientWidth-16-W-1)/W,(w.clientHeight-16-H-1)/H)*q)/q),b=$("brd");
   b.style.gridTemplateColumns="repeat("+W+","+cs+"px)";b.style.gridTemplateRows="repeat("+H+","+cs+"px)";b.style.setProperty("--cs",cs+"px");
   b.style.setProperty("--ks",Math.max(8.5,Math.min(Z>1?25:20.5,cs*.41)).toFixed(1)+"px");
   b.style.setProperty("--nf",Math.max(5.5,Math.min(Z>1?16:13,cs/3*.84)).toFixed(1)+"px")}
-// Cells with a digit that stands twice in a run
-function conflicts(){const s=new Set();for(const u of G.units){const seen=new Map();for(const i of u)if(v[i]){const j=seen.get(v[i]);if(j!==undefined){s.add(i);s.add(j)}else seen.set(v[i],i)}}return s}
+// Cells with a digit that stands twice in a run or breaks the rule of the game type
+function conflicts(){const s=new Set();for(const u of G.units){const seen=new Map();for(const i of u)if(v[i]){const j=seen.get(v[i]);if(j!==undefined){s.add(i);s.add(j)}else seen.set(v[i],i)}}
+  if(gMd!=="classic")for(const i of G.cells)if(v[i]&&!(SC.near(G,v,i)>>v[i]-1&1))s.add(i);return s}
 // Runs: full ones as a set of digits (0 = still open or a digit twice), wrong sums and combinations that stand in the puzzle twice
 const setOf=k=>{let m=0;for(const i of G.units[k]){const b=v[i]?1<<v[i]-1:0;if(!b||m&b)return 0;m|=b}return m};
 function runState(){const full=G.units.map((u,k)=>setOf(k)),sum=new Set(),rep=new Set(),seen=new Map();
-  full.forEach((m,k)=>{if(!m)return;if(G.units[k].reduce((t,i)=>t+v[i],0)!==G.sum[k])sum.add(k);if(seen.has(m)){rep.add(k);rep.add(seen.get(m))}else seen.set(m,k)});return{full,sum,rep}}
+  full.forEach((m,k)=>{if(!m)return;if(G.tp[k]!==2&&SC.res(G,k,m)!==G.sum[k])sum.add(k);if(seen.has(m)){rep.add(k);rep.add(seen.get(m))}else seen.set(m,k)});return{full,sum,rep}}
 // Combinations that still fit run k: with its digits so far and without the ones used up in other runs
 function kmSets(k,full){const us=new Set(full.filter((m,j)=>m&&j!==k));return SC.sets(G,v,k).filter(m=>!us.has(m))}
 const digs=m=>{let s="";for(let d=1;d<10;d++)if(m>>d-1&1)s+=d;return s};
-function kmUI(full){const e=$("km"),B=e.querySelectorAll("button");e.hidden=!cfg.km;if(!cfg.km)return;e.classList.toggle("un",sel<0);B.forEach(b=>b.tabIndex=sel<0?-1:0);if(sel<0)return;
-  G.cu[sel].forEach((k,q)=>{const S=kmSets(k,full),t=S.map(digs).join(" · "),h="<i>"+(G.kind[k]==="row"?"→":"↓")+"</i><span><b>"+G.sum[k]+"</b> in "+G.units[k].length+":</span>"+(!S.length?"keine":t.length<=11?"<em>"+t+"</em>":S.length+" Möglichkeiten");
+// Name of a run in the line: arrow, sum (× before a product, ? for a hidden one) and number of cells
+const kmN=k=>"<i>"+KA[G.kind[k]]+"</i><span><b>"+(G.tp[k]===1?"×":"")+cTx(G,k)+"</b> in "+G.units[k].length;
+function kmUI(full){const e=$("km"),B=e.querySelectorAll("button"),t3=gMd==="hex";e.hidden=!cfg.km;if(!cfg.km)return;e.classList.toggle("t3",t3);B[2].hidden=!t3;e.classList.toggle("un",sel<0);B.forEach(b=>b.tabIndex=sel<0?-1:0);if(sel<0)return;
+  G.cu[sel].forEach((k,q)=>{const S=kmSets(k,full),t=S.map(digs).join(" · "),n=G.tp[k]===2?"geheim":!S.length?"keine":t.length<=(t3?6:11)?"<em>"+t+"</em>":S.length+(t3?" Mögl.":" Möglichkeiten"),h=kmN(k)+":</span>"+n;
     if(B[q].dataset.h!==h){B[q].dataset.h=h;B[q].innerHTML=h}})}
 // Tap on the line: all combinations of the run, the used up ones crossed out
 $("km").onclick=e=>{const b=e.target.closest("button");if(!b||won||sel<0)return;const f=runState().full;
-  showM('<div class="hh"><h2>Kombinationen</h2><button class="hx">✕</button></div>'+G.cu[sel].map(k=>{const ok=new Set(kmSets(k,f));return'<h3 class="kmh">'+(G.kind[k]==="row"?"→ ":"↓ ")+G.sum[k]+" in "+G.units[k].length+' Feldern</h3><div class="kml">'+SC.CB[G.units[k].length][G.sum[k]].map(m=>"<span"+(ok.has(m)?"":' class="us"')+">"+digs(m)+"</span>").join("")+"</div>"}).join("")+"<p>Durchgestrichen: passt nicht zu deinen Ziffern oder steht schon an einer anderen Stelle. Jede Kombination kommt im ganzen Rätsel nur einmal vor.</p>")};
+  showM('<div class="hh"><h2>Kombinationen</h2><button class="hx">✕</button></div>'+G.cu[sel].map(k=>{const ok=new Set(kmSets(k,f));return'<h3 class="kmh">'+KA[G.kind[k]]+" "+(G.tp[k]===1?"×":"")+cTx(G,k)+" in "+G.units[k].length+" Feldern</h3>"+(G.tp[k]===2?'<p>Diese Summe ist geheim. Die Felder klären sich über die Reihen, die sie kreuzen.</p>':"")+'<div class="kml">'+(G.tp[k]===2?[]:SC.all(G,k)).map(m=>"<span"+(ok.has(m)?"":' class="us"')+">"+digs(m)+"</span>").join("")+"</div>"}).join("")+"<p>Durchgestrichen: passt nicht zu deinen Ziffern oder steht schon an einer anderen Stelle. Jede Kombination kommt im ganzen Rätsel nur einmal vor.</p>")};
 let repN=0;
 function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const focus=fdg||(cfg.hz&&sel>=0&&!hzOff?v[sel]:0),cf=cfg.cf||won?conflicts():null,VL=vLvl(),rs=runState();let filled=0;
-  for(const i of G.cells){const e=cells[i];let cl="c";
+  for(const i of G.cells){const e=cells[i];let cl="c"+mc[i];
     if(hc.has(i))cl+=" hn";
     if(cfg.ha&&sel>=0&&i!==sel&&SC.sees(G,sel,i))cl+=" ar";
     if(i===sel)cl+=" sel";
@@ -975,16 +1100,17 @@ function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const focus=fdg
     if(cache[i]!==h){cache[i]=h;e.innerHTML=h}
     if(e.className!==cl)e.className=cl}
   // Sums: finished ones fade, the two of the chosen cell are blue, wrong ones and repeated combinations red
-  clue.forEach((e,k)=>{const bad=cfg.cf&&!won&&(rs.sum.has(k)||rs.rep.has(k)),c=(G.kind[k]==="row"?"a":"d")+(bad?" er":cfg.ha&&sel>=0&&G.cu[sel].includes(k)?" on":rs.full[k]?" dn":"");if(e.className!==c)e.className=c});
+  clue.forEach((e,k)=>{const bad=cfg.cf&&!won&&(rs.sum.has(k)||rs.rep.has(k)),c=kCl(k)+(bad?" er":cfg.ha&&sel>=0&&G.cu[sel].includes(k)?" on":rs.full[k]?" dn":"");if(e.className!==c)e.className=c});
   if(cfg.cf&&rs.rep.size>repN)setTimeout(()=>toast("Diese Kombination steht schon an anderer Stelle"),0);repN=rs.rep.size;
   const b=$("brd");b.className=(won?"won":VAR.length?"vl"+VAR.length:"")+(b.classList.contains("vin")?" vin":"");
+  if(gMd==="hex"){b.classList.add("hxb");hxSel()}
   $("pad").classList.toggle("nm",nmode);
   $("pad").querySelectorAll(".nb").forEach(x=>x.classList.toggle("on",+x.dataset.d===focus));
   $("nm").classList.toggle("on",nmode);$("al").classList.toggle("on",!!cfg.au);$("al").setAttribute("aria-pressed",cfg.au?"true":"false");$("nm").setAttribute("aria-pressed",nmode?"true":"false");
   vUI();kmUI(rs.full);
   // Head: level, size and filled cells; during a variant the branch strip
   const inf=$("info"),vs=VAR.length&&!won,h=vs?'<div class="vtr">'+vTrail()+"</div>":"",N=G.cells.length;
-  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+W+"×"+H,"<b>"+filled+"</b> von "+N+" Feldern",filled/N);$("ck").classList.toggle("due",!won&&filled===N);inf.classList.toggle("on",!!vs);
+  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+dim(gSz,gMd),"<b>"+filled+"</b> von "+N+" Feldern",filled/N);$("ck").classList.toggle("due",!won&&filled===N);inf.classList.toggle("on",!!vs);
   if(inf.dataset.h!==h){inf.dataset.h=h;inf.innerHTML=h}}
 
 // ---- Input ----
@@ -1058,7 +1184,7 @@ $("hi").onclick=()=>{if(won||!P)return;const wrong=[];for(const i of G.cells)if(
   if(sel>=0&&!fixed(sel)&&v[sel]!==P.sol[sel]){i=sel;msg=v[sel]?"Falsche Ziffer korrigiert":"Ziffer eingetragen"}
   else if(wrong.length){i=wrong[rnd(wrong.length)];msg="Falsche Ziffer korrigiert"}
   else{const s=SC.nextSingle(G,v);
-    if(s){i=s.i;msg=s.how==="naked"?"Hier passt nur noch die "+s.d:s.how==="hidden"?"Die "+s.d+" passt in dieser "+(G.kind[s.k]==="row"?"Zeile":"Spalte")+" nur hierhin":"Aus den Summen ringsum folgt hier die "+s.d}
+    if(s){i=s.i;msg=s.how==="naked"?"Hier passt nur noch die "+s.d:s.how==="hidden"?"Die "+s.d+" passt in dieser "+({row:"Zeile",col:"Spalte"}[G.kind[s.k]]||"Reihe")+" nur hierhin":(gMd==="classic"||gMd==="hex"?"Aus den Summen":"Aus den Hinweisen")+" ringsum folgt hier die "+s.d}
     else{const e=[];for(const k of G.cells)if(!v[k])e.push(k);if(e.length){i=e[rnd(e.length)];msg="Ziffer eingetragen"}}}
   if(i<0)return toast("Nichts mehr zu tun");
   push();const d=P.sol[i];v[i]=d;nt[i]=0;hc.add(i);
@@ -1114,7 +1240,7 @@ function vAdopt(){const n=VAR.length;if(!n||vBusy)return;const L=vLvl();VAR.pop(
 function vWarn(){if(!VAR.length||won)return;const c=SC.candidates(G,v),cf=conflicts(),rs=runState(),bs=rs.sum.size+rs.rep.size;let dead=-1;for(const i of G.cells)if(!v[i]&&!c[i]){dead=i;break}
   const sig=cf.size||bs||dead>=0?VAR.length+"|"+cf.size+"|"+bs+"|"+dead:"";if(!sig||sig===vWarnSig){vWarnSig=sig;return}vWarnSig=sig;
   $("info").innerHTML='<div class="vtr">'+vTrail(true)+"</div>";$("info").dataset.h="";
-  toast(cf.size?"Widerspruch: Ziffer doppelt · Variante "+VAR.length+" verwerfen?":rs.sum.size?"Widerspruch: eine Summe stimmt nicht":bs?"Widerspruch: eine Kombination steht zweimal im Rätsel":"Widerspruch: ein Feld hat keine Möglichkeit mehr",VCOL[VAR.length])}
+  toast(cf.size?"Widerspruch: "+(gMd==="classic"?"Ziffer doppelt":"eine Ziffer passt nicht")+" · Variante "+VAR.length+" verwerfen?":rs.sum.size?"Widerspruch: "+(gMd==="mal"?"ein Produkt stimmt nicht":"eine Summe stimmt nicht"):bs?"Widerspruch: eine Kombination steht zweimal im Rätsel":"Widerspruch: ein Feld hat keine Möglichkeit mehr",VCOL[VAR.length])}
 function vMenu(){const n=VAR.length,L=vLvl();let ch=0,dg=0;for(const i of G.cells)if(L[i]===n){ch++;if(v[i])dg++}
   showM('<div class="hh"><h2>'+BR_SVG(26)+"Variante "+n+'</h2><button class="hx">✕</button></div>'+
     '<div class="vt2">'+vTrail()+"</div>"+
@@ -1131,9 +1257,9 @@ function solved(){for(const i of G.cells)if(v[i]!==P.sol[i])return false;return 
 const enc=a=>a.map(x=>x||".").join(""),dec=s=>[...s].map(ch=>ch==="."?0:+ch);
 function fin(){if(won||!solved())return;won=true;zSet(1,0,0);tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("kk-game");
   const K=hk(gMd,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
-  const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;
+  const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;if(P.x)e.x=P.x.join("");
   const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+"Kakuro gelöst ("+SZ[gSz].n+" "+dim(gSz)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(K,rank-1,true,gMd,gSz)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+"Kakuro gelöst ("+SZ[gSz].n+" "+dim(gSz,gMd)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(K,rank-1,true,gMd,gSz)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
 
@@ -1141,10 +1267,10 @@ function fin(){if(won||!solved())return;won=true;zSet(1,0,0);tEnd=Date.now();VAR
 const e36=a=>a.map(m=>m?m.toString(36):"").join(","),d36=s=>s.split(",").map(x=>x?parseInt(x,36):0);
 const encS=s=>({v:enc(s.v),n:e36(s.n),h:s.h,x:e36(s.x||[])}),decS=o=>({v:dec(o.v),n:d36(o.n),h:o.h||[],x:o.x?d36(o.x):null});
 function save(){if(!P||won)return;const Q=hist.slice(-80),drop=hist.length-Q.length;
-  ls.set("kk-game",JSON.stringify({p:{W,H,sol:enc(P.sol),mode:gMd},sz:gSz,lv:gLv,cur:encS(snap()),hist:Q.map(encS),VAR:VAR.map(x=>({b:encS(x.b),h:Math.max(0,x.h-drop)})),el:(pzAt||Date.now())-t0,k:hints,nm:nmode,pz:pzAt?1:0}))}
+  ls.set("kk-game",JSON.stringify({p:{W,H,sol:enc(P.sol),mode:gMd,x:P.x?P.x.join(""):undefined},sz:gSz,lv:gLv,cur:encS(snap()),hist:Q.map(encS),VAR:VAR.map(x=>({b:encS(x.b),h:Math.max(0,x.h-drop)})),el:(pzAt||Date.now())-t0,k:hints,nm:nmode,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("kk-game"));if(g&&g.p&&SZ[g.sz]&&LV[g.lv]&&g.cur&&typeof g.p.sol==="string"&&g.p.sol.length===g.p.W*g.p.H)return g}catch(e){}return null}
 function resume(kp){const g=loadGame();if(!g)return newGame();closeM();
-  try{const p={W:g.p.W,H:g.p.H,sol:dec(g.p.sol),mode:MD[g.p.mode]?g.p.mode:"classic"};
+  try{const p={W:g.p.W,H:g.p.H,sol:dec(g.p.sol),mode:MD[g.p.mode]?g.p.mode:"classic"};if(g.p.x)p.x=dec(g.p.x);
     setup(p,g.sz,g.lv,{cur:decS(g.cur),hist:(g.hist||[]).map(decS),VAR:(g.VAR||[]).map(x=>({b:decS(x.b),h:x.h})),nm:g.nm},g.el,g.k,kp&&g.pz)}
   catch(e){ls.del("kk-game");newGame()}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
@@ -1165,43 +1291,51 @@ function closeM(){$("mo").hidden=true}
 // Extended settings (gear on the start screen): the helping highlights and the statistics of the game size
 function settings(){const z=$("app").hidden?cfg.sz:gSz,m=$("app").hidden?cfg.md:gMd,K=hk(m,z),stt=l=>{const n=ls.get("kk-n-"+K+"-"+l)||0,b=+ls.get("kk-b-"+K+"-"+l);return dia(l,11)+" "+LV[l]+": "+n+" gelöst"+(b?" · Bestzeit "+fmt(b):"")};
   const tg=(k,t)=>'<button class="tgl'+(cfg[k]?" on":"")+'" data-o="'+k+'" role="switch" aria-checked="'+(cfg[k]?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
-  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("km","Mögliche Kombinationen zeigen")+tg("ha","Zeile und Spalte hervorheben")+tg("hz","Gleiche Ziffern hervorheben")+tg("lp","Langes Drücken hebt Ziffer hervor")+tg("cf","Fehler sofort rot markieren")+tg("an","Erledigte Notizen blass zeigen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p><div class="lbl" style="margin-top:12px">Statistik · '+(m!=="classic"?MD[m].n+" ":"")+SZ[z].n+" "+dim(z)+"</div><p class=stt>"+LVK.map(stt).join("<br>")+'</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
+  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("km","Mögliche Kombinationen zeigen")+tg("ha","Zeile und Spalte hervorheben")+tg("hz","Gleiche Ziffern hervorheben")+tg("lp","Langes Drücken hebt Ziffer hervor")+tg("cf","Fehler sofort rot markieren")+tg("an","Erledigte Notizen blass zeigen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p><div class="lbl" style="margin-top:12px">Statistik · '+(m!=="classic"?MD[m].n+" ":"")+SZ[z].n+" "+dim(z,m)+"</div><p class=stt>"+LVK.map(stt).join("<br>")+'</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
 $("al").onclick=toggleAuto;$("bk").onclick=showStart;
 // The digit colors in words: [sums and hints, own digits], they differ per theme
 const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
-const MDR={classic:"Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte."};
+// Rules of the game types for the box at the top of the help; the general rules stand below it
+const MDR={diag:"Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.",
+  abst:"Zusätzlich müssen sich zwei Ziffern, die in einer Reihe nebeneinander oder untereinander stehen, um mindestens 2 unterscheiden. Neben der 4 steht also nie eine 3 oder 5.",
+  par:"In einem Feld mit Kasten steht eine gerade Ziffer (2, 4, 6, 8), in einem mit Kreis eine ungerade (1, 3, 5, 7, 9). Felder ohne Zeichen können beides sein.",
+  gt:"Der Pfeil zwischen zwei Feldern zeigt auf die kleinere der beiden Ziffern.",
+  hid:"Statt mancher Summen steht ein Fragezeichen. Auch in diesen Reihen kommt keine Ziffer doppelt vor.",
+  pm:"Waagerecht werden die Ziffern zusammengezählt, senkrecht malgenommen.",
+  mal:"Die Ziffern jeder Reihe werden malgenommen statt zusammengezählt.",
+  hex:"Jedes Feld gehört zu drei Reihen: nach rechts, nach rechts unten und nach links unten. In den dunklen Feldern steht die Summe jeweils auf der Seite, auf der ihre Reihe beginnt."};
 // Help symbols: one cell of the board in its real colors (bg, digit color, optional frame)
 function hCell(t,bg,fg,fr,w){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="'+bg+'"'+(fr?' stroke="'+fr+'" stroke-width="2.4"':' stroke="var(--line)"')+'/><text x="18" y="25" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="20" font-weight="'+(w||500)+'" fill="'+fg+'">'+t+"</text></svg>"}
 function hNotes(){let t="";[1,3,4,7,9].forEach(d=>{const r=Math.floor((d-1)/3),c=(d-1)%3;t+='<text x="'+(8+c*10)+'" y="'+(11.5+r*10)+'" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="8.5" fill="var(--nt)">'+d+"</text>"});return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="var(--c0)" stroke="var(--line)"/>'+t+"</svg>"}
 function hPair(a,b){return'<svg viewBox="0 0 46 24" width="46" height="24">'+[a,b].map((d,i)=>'<rect x="'+(1+i*22)+'" y="1" width="22" height="22" fill="var(--c0)" stroke="var(--kl)"/><text x="'+(12+i*22)+'" y="17.2" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="15" fill="var(--'+(a===b?"bd":"ow")+')">'+d+"</text>").join("")+"</svg>"}
-function hClue(){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" fill="var(--k0)" stroke="var(--kl)"/><path d="M1 1L35 35" stroke="var(--kd)"/><g font-family="Geist Mono,ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--gv)" text-anchor="middle"><text x="25" y="14">16</text><text x="10" y="30">7</text></g></svg>'}
+function hClue(a,b,g){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" fill="var(--k0)" stroke="var(--kl)"/><path d="M1 1L35 35" stroke="var(--kd)"/><g font-family="Geist Mono,ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--gv)" text-anchor="middle"><text x="25" y="14">'+a+'</text><text x="'+(b>9?12:10)+'" y="30"'+(g?' fill="var(--gold)"':"")+">"+b+"</text></g></svg>"}
 function hDots(){return'<svg viewBox="0 0 40 14" width="40" height="14">'+["var(--v1)","var(--v2)","var(--v3)"].map((c,i)=>'<circle cx="'+(7+i*13)+'" cy="7" r="5" fill="'+c+'"/>').join("")+"</svg>"}
 function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>"}
-function help(){
+function help(){const m=gMd!=="classic"?gMd:"",hx=m==="hex",ml=m==="mal",pm=m==="pm",WN=ml?"Ergebnisse":"Summen";
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+
-  '<h3 class="sc" style="margin-top:0">Regeln</h3>'+
-  MDK.map(k=>'<div class="hsp"><div class="mi">'+kSvg(PV[k])+'</div><div><h3>'+MD[k].n+"</h3><p>"+MDR[k]+"</p></div></div>").join("")+
-  hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine 6 in zwei Feldern ist nie 3+3.")+
-  hRow(hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, waagerecht und senkrecht zusammen. Steht 2+4 schon irgendwo für die 6, muss die nächste 6 aus 1+5 bestehen.")+
+  (m?'<div class="hmd"><div class="mi">'+kSvg(PV[m])+'</div><div><h3>Spielart: '+MD[m].n+"</h3><p>"+MDR[m]+(pm&&thGet()!=="contrast"?" Die Ergebnisse zum Malnehmen sind golden.":"")+"</p></div></div>":"")+
+  "<p>Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. "+(hx?"Die Ziffern jeder Reihe ergeben zusammen die Summe im dunklen Feld davor.":ml?"Die Ziffern jeder Reihe ergeben malgenommen die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":pm?"Die Ziffern jeder Reihe ergeben die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":"Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.")+"</p>"+
+  hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine "+(ml?"9 in zwei Feldern ist nie 3×3.":"6 in zwei Feldern ist nie 3+3."))+
+  hRow(ml?hPair("2","6"):hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, "+(hx?"in allen drei Richtungen":"waagerecht und senkrecht")+" zusammen. "+(ml?"Steht 2×6 schon irgendwo für die 12, muss die nächste 12 in zwei Feldern aus 3×4 bestehen.":pm?"Stehen 2 und 4 schon irgendwo zusammen, kommt dieses Paar nicht noch einmal vor.":"Steht 2+4 schon irgendwo für die 6, muss die nächste 6 in zwei Feldern aus 1+5 bestehen."))+
   '<p class="hn2">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
   '<h3 class="sc">Felder</h3>'+
-  hRow(hClue(),"<b>Summen</b>: 16 für die Zeile rechts daneben, 7 für die Spalte darunter. Fertige Summen werden blass.")+
+  (hx?"":hRow(hClue(ml?72:16,pm||ml?24:7,pm),"<b>"+(pm?"Ergebnisse":WN)+"</b>: "+(ml?"72 für die Zeile rechts daneben, 24 für die Spalte darunter.":pm?"16 für die Zeile rechts daneben (plus), 24 für die Spalte darunter (mal).":"16 für die Zeile rechts daneben, 7 für die Spalte darunter.")+" Fertige "+(pm?"Ergebnisse":WN)+" werden blass."))+
   hRow(hCell(7,"var(--c0)","var(--gv)",0,600),"<b>Tipp-Ziffer</b>, fest und "+thWords()[0]+".")+
   hRow(hCell(4,"var(--c0)","var(--ow)"),"<b>Deine Ziffer</b> in "+thWords()[1]+".")+
-  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> Seine Zeile und Spalte sind blau hinterlegt, ihre beiden Summen auch blau.")+
+  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> "+(hx?"Seine drei Reihen sind blau hinterlegt, ihre Summen auch blau.":"Seine Zeile und Spalte sind blau hinterlegt, ihre beiden "+(pm?"Ergebnisse":WN)+" auch blau."))+
   hRow(hCell(4,"var(--sm)","var(--smt)"),"<b>Gleiche Ziffern</b> sind kräftiger blau, wenn du eine Ziffer gedrückt hältst oder es in den Einstellungen einschaltest.")+
   hRow(hNotes(),"<b>Notizen</b>: kleine Kandidaten im Feld.")+
-  hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: doppelte Ziffer, falsche Summe, schon verbrauchte Kombination oder falsche Ziffer nach Prüfen.")+
+  hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: doppelte Ziffer, "+(ml||pm?"falsches Ergebnis":"falsche Summe")+(/diag|abst|par|gt/.test(m)?", verletzte Regel der Spielart":"")+", schon verbrauchte Kombination oder falsche Ziffer nach Prüfen.")+
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie.")+
-  hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die beiden Summen noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
+  hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die "+(hx?"drei":"beiden")+" Reihen des Feldes noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
   hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
-  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, wird sie in den Notizen von Zeile und Spalte blass.",1)+
-  hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die Ziffern, die zu beiden Summen passen. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
+  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, wird sie in den Notizen "+(hx?"dieser Reihen":"von Zeile und Spalte")+" blass.",1)+
+  hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die Ziffern, die dort noch passen. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Ziffer oder trägt eine ein, die sich gerade finden lässt, und sagt warum. Kostet 30 Sekunden.",1)+
   hRow(IC("check",22),"<b>Prüfen</b> markiert falsche Ziffern rot.",1)+
   hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
@@ -1210,7 +1344,7 @@ function help(){
   hRow(hDots(),"Bis zu drei Ebenen in Violett, Blau und Rosa. Tippe auf die Ebene, um sie zu verwerfen, zu übernehmen oder weiter zu verzweigen. Ein Widerspruch lässt sie rot blinken.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer ein Feld, in das nur noch eine Ziffer passt. Notizen brauchst du kaum.")+
-  hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von Zeile und Spalte vergleichen und dir Notizen machen.")+
+  hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von "+(hx?"sich kreuzenden Reihen":"Zeile und Spalte")+" vergleichen und dir Notizen machen.")+
   hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Paare und das Rechnen mit dem kleinsten und größten möglichen Rest."));
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
@@ -1245,7 +1379,7 @@ function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;if(!szOk(
   const on=$("hsn").querySelector(".hsm .on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
 // Solved puzzle of a highscore entry in small: own digits gold, hint digits red
 function showSol(k,i,z){const e=hsLoad(k)[i];if(!e||typeof e.s!=="string"||!SZ[z])return;const s=SZ[z],h=new Set(e.h||[]);
-  $("spb").innerHTML='<div class="spt">'+(LV[e.l]?dia(e.l,11):"")+LV[e.l]+" · "+dim(z)+" · "+fm1(e.t)+"</div>"+kSvg({W:s.W,H:s.H,sol:dec(e.s)},j=>[h.has(j)?"h":"",0])+'<div class="hint">'+thWords()[1]+': deine Ziffern · Rot: Tipps<br>Antippen zum Schließen</div>';$("sp").hidden=false}
+  $("spb").innerHTML='<div class="spt">'+(LV[e.l]?dia(e.l,11):"")+LV[e.l]+" · "+dim(z,e.m)+" · "+fm1(e.t)+"</div>"+kSvg({W:e.m==="hex"?HX[z][0]:s.W,H:e.m==="hex"?HX[z][0]:s.H,sol:dec(e.s),mode:e.m,x:e.x?dec(e.x):null},j=>[h.has(j)?"h":"",0])+'<div class="hint">'+thWords()[1]+': deine Ziffern · Rot: Tipps<br>Antippen zum Schließen</div>';$("sp").hidden=false}
 $("sp").onclick=()=>{$("sp").hidden=true};
 document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("tr.rw");if(r)showSol(r.dataset.k,+r.dataset.i,r.dataset.z)});
 $("hsn").onclick=e=>{const b=e.target.closest("[data-n],[data-hm]");if(!b)return;if(b.dataset.hm)openHs(hsCur,undefined,b.dataset.hm);else openHs(b.dataset.n)};
@@ -1313,6 +1447,7 @@ cfgUI();fitStart();
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.5":[{img:()=>'<div class="wnpic"><div class="wms">'+["gt","par","hex"].map(k=>kSvg(PV[k])).join("")+"</div></div>",h:"Acht neue Spielarten",t:"Diagonal, Abstand, Gerade und Ungerade, Größer und Kleiner, Verdeckte Summen, Plus und Mal, Malnehmen und Sechsecke."}],
   "2026-12-24.4":[{h:"Zoom lässt sich abschalten",t:"Der Schalter steht in den Einstellungen auf der Startseite und gilt für alle Spiele mit großen Rätseln."}],
   "2026-12-24.3":[{img:()=>'<div class="wnpic"><div class="wms big">'+kSvg(PV.classic)+"</div></div>",h:"Kakuro ist da",t:"Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, mit Notizen, Kombinationen, Varianten und Bestenliste."}]
 };
