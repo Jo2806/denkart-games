@@ -1,0 +1,16 @@
+{
+  "id": "./kakuro.html",
+  "name": "Kakuro",
+  "short_name": "Kakuro",
+  "lang": "de",
+  "start_url": "./kakuro.html",
+  "scope": "./kakuro.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    { "src": "kakuro-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "kakuro-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
