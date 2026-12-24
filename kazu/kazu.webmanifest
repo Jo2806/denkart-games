@@ -1,0 +1,16 @@
+{
+  "id": "./kazu.html",
+  "name": "Kazu",
+  "short_name": "Kazu",
+  "lang": "de",
+  "start_url": "./kazu.html",
+  "scope": "./kazu.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    { "src": "kazu-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "kazu-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
