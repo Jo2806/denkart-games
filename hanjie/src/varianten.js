@@ -101,13 +101,48 @@ function boardSVG(p,st,o){o=o||{};const L=o.L,{C,fs}=L,n=p.v.length,pc=o.anim?i=
     else s+='<g class="num">'+numSVG(p,L,ok)+"</g>"}
   s+=mk;if(o.run&&o.run.n>1){const[a,b]=L.at[o.run.c],up=b>46?-1:1,y=b+up*(C/2+20);s+=SR(a-17,y-14,34,28,"var(--nw)",' rx="10"')+ST(a,y,17,o.run.n,"var(--nwx)")}
   return'<svg class="nb0" width="'+L.w.toFixed(1)+'" height="'+L.h.toFixed(1)+'" viewBox="0 0 '+L.w.toFixed(1)+" "+L.h.toFixed(1)+'">'+s+"</svg>"}
-// The painting: one of twelve on its sheet, laid exactly over the cells; every picture has a margin of one twentieth around the 20 x 20 units
-const SHEET=id=>"bilder/"+String(id/12|0).padStart(2,"0")+".webp",paint=(id,css)=>'<div class="art" role="img" aria-label="'+NAMES[id]+'" style="background-image:url('+SHEET(id)+");background-position:"+(id%4/3*100).toFixed(3)+"% "+((id%12/4|0)*50)+"%;"+(css||"")+'"></div>';
-const preload=id=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src=SHEET(id)});
+// The picture: one of twelve on its sheet, laid exactly over the cells; every picture has a margin of one twentieth around the 20 x 20 units
+const SHEET=id=>"bilder/"+String(id/12|0).padStart(2,"0")+".webp";
+const preload=id=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=SHEET(id)});
 // the solved picture as flat cells on 20 x 20 (honeycomb) or w x w units
-function flat(p){const G=p.hex?20:p.w;let s="";if(p.hex){const k=19.4/(2*p.hex-1);hexG(p.hex).C.forEach(([q,r],i)=>{if(p.v[i])s+='<path d="'+"M"+[0,1,2,3,4,5].map(j=>(10+(q+r/2)*k+k*.585*Math.sin(j*Math.PI/3)).toFixed(2)+" "+(10+r*.866*k+k*.585*Math.cos(j*Math.PI/3)).toFixed(2)).join("L")+'Z" fill="var(--nf)"/>'})}
+function flat(p){const G=p.hex?20:p.w;let s="";if(p.hex){const k=19.4/(2*p.hex-1);hexG(p.hex).C.forEach(([q,r],i)=>{if(p.v[i])s+='<path d="'+"M"+[0,1,2,3,4,5].map(j=>(10+(q+r/2)*k+k*.54*Math.sin(j*Math.PI/3)).toFixed(2)+" "+(10+r*.866*k+k*.54*Math.cos(j*Math.PI/3)).toFixed(2)).join("L")+'Z" fill="var(--nf)"/>'})}
   else p.v.forEach((v,i)=>{if(v)s+=SR(i%G+.04,(i/G|0)+.04,.92,.92,colr(p,v),' rx=".12"')});return'<svg viewBox="0 0 '+G+" "+G+'">'+s+"</svg>"}
-const wonHTML=(p,w,img)=>'<div class="nwn"><div class="npc'+(img?" im":"")+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+(img?paint(p.id,"left:"+((p.hex?0:p.x/p.w*100)-5).toFixed(2)+"%;top:"+((p.hex?0:p.y/p.h*100)-5).toFixed(2)+"%;width:110%;height:110%"):"")+"</div><b>"+NAMES[p.id]+"</b></div>";
+const wonHTML=(p,w)=>'<div class="nwn"><div class="npc" role="img" aria-label="'+NAMES[p.id]+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+"</div><b>"+NAMES[p.id]+"</b></div>";
+
+// ---- The finished picture as a fine mosaic (Jo, 2026-12-24): every cell breaks up into many small stones that take on the colours of the picture ----
+const MZ_END=2500,MZN={5:8,10:4,15:4,20:4};
+// Average colour of the picture around x, y (0 to 1, half side h): [r, g, b, opacity]
+function mzPixels(img,id){const S=img.naturalWidth/4,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,id%4*S,(id%12/4|0)*S,S,S,0,0,S,S);const d=x.getImageData(0,0,S,S).data;
+  return(a,b,h)=>{const X=t=>Math.round((t*20+1)/22*S),x0=Math.max(0,X(a-h)),x1=Math.min(S,X(a+h)),y0=Math.max(0,X(b-h)),y1=Math.min(S,X(b+h)),q=[0,0,0,0];let n=0;
+    for(let v=y0;v<y1;v++)for(let u=x0;u<x1;u++){const i=(v*S+u)*4,o=d[i+3];q[0]+=d[i]*o;q[1]+=d[i+1]*o;q[2]+=d[i+2]*o;q[3]+=o;n++}
+    return q[3]?[q[0]/q[3],q[1]/q[3],q[2]/q[3],q[3]/n/255]:[0,0,0,0]}}
+// Stones: x, y centre (0 to 1 = board), c colour in the end or null, f colour of the cell before or null, t start in ms; s = side of a stone. small: fewer stones, for the result window
+function mosaic(p,img,small){const at=mzPixels(img,p.id),css=getComputedStyle(document.documentElement),T=[],ctx=document.createElement("canvas").getContext("2d"),
+    rgb=v=>{ctx.fillStyle=css.getPropertyValue(/--[\w-]+/.exec(colr(p,v))[0]).trim();const n=parseInt(ctx.fillStyle.slice(1),16);return[n>>16,n>>8&255,n&255]},C=[null,...(p.pal||[0]).map((_,i)=>rgb(i+1))],
+    ox=p.hex?0:p.x/p.w,oy=p.hex?0:p.y/p.h,G=p.hex?20:p.w,N=p.hex?small?36:56:G*(small?Math.max(1,Math.round(40/G)):MZN[G]||4),s=1/N,k=p.hex?19.4/(2*p.hex-1):0,H=p.hex?hexG(p.hex).C.map(([q,r])=>[(10+(q+r/2)*k)/20,(10+r*.866*k)/20]):null,
+    add=(x,y,cell,cx,cy)=>{const q=at(x-ox,y-oy,s/2),f=cell>=0&&p.v[cell]?C[p.v[cell]]:null,c=q[3]>=.5?q:null;if(c||f)T.push({x,y,c,f,w:mzWait(cx,cy),t:mzWait(cx,cy)+Math.random()*(f?110:260)+(f?0:170),a:Math.random()*6.283})};
+  if(p.hex)for(let j=-3,h=s*.8660254;j*h<1.06;j++)for(let i=-3;i<N+3;i++){const x=(i+.5+(j&1)/2)*s,y=(j+.5)*h;let b=-1,m=(k/20*.6)**2;H.forEach((o,n)=>{const e=(o[0]-x)**2+(o[1]-y)**2;if(e<m){m=e;b=n}});add(x,y,b,b<0?x:H[b][0],b<0?y:H[b][1])}
+  else{const n=N/G,M=Math.ceil(N*.06);for(let j=-M;j<N+M;j++)for(let i=-M;i<N+M;i++){const u=Math.floor(i/n),v=Math.floor(j/n);add((i+.5)*s,(j+.5)*s,u>=0&&v>=0&&u<G&&v<G?v*G+u:-1,(u+.5)/G,(v+.5)/G)}}
+  // the cells stay whole until their stones leave
+  const F=p.v.map((v,i)=>{const[x,y]=p.hex?H[i]:[(i%G+.5)/G,((i/G|0)+.5)/G];return v?{x,y,f:C[v],w:mzWait(x,y)}:null}).filter(Boolean);
+  return{T,F,R:p.hex?k/20*.468:.46/G,s,hex:!!p.hex}}
+const mzWait=(x,y)=>500+Math.hypot(x-.5,y-.5)*1500;
+const mzStone=(x,hex,a,b,r,c)=>{x.beginPath();if(hex)for(let k=0;k<6;k++)x.lineTo(a+r*1.1547*Math.sin(k*Math.PI/3),b+r*1.1547*Math.cos(k*Math.PI/3));else if(x.roundRect)x.roundRect(a-r,b-r,2*r,2*r,r*(c||.44));else x.rect(a-r,b-r,2*r,2*r);x.fill()};
+const mzCol=(c,l)=>"rgb("+c.slice(0,3).map(v=>Math.round(v+(255-v)*(l||0))).join()+")";
+// Draws the mosaic at the time t onto a canvas that is 1.2 boards wide. Stones that have arrived go onto the layer M.L once, so each frame only draws those on their way
+function mzDraw(cv,M,t){const x=cv.getContext("2d"),W=cv.width,u=W/1.2,o=.1*u,z=M.s*u;if(!M.L||M.L.width!==W){M.L=document.createElement("canvas");M.L.width=M.L.height=W;M.T.forEach(q=>q.d=false)}
+  const l=M.L.getContext("2d"),mv=[];x.clearRect(0,0,W,W);
+  for(const q of M.F)if(t<=q.w){x.fillStyle=mzCol(q.f);mzStone(x,M.hex,o+q.x*u,o+q.y*u,M.R*u,.26)}
+  for(const q of M.T){if(q.d)continue;const e=(t-q.t)/650,X=o+q.x*u,Y=o+q.y*u;
+    if(e>=1){q.d=true;if(q.c){l.fillStyle=mzCol(q.c);mzStone(l,M.hex,X,Y,z*.45)}}
+    else if(e<=0){if(q.f&&t>q.w){x.fillStyle=mzCol(q.f);if(M.hex)mzStone(x,true,X,Y,z*.52);else x.fillRect(X-z/2-.3,Y-z/2-.3,z+.6,z+.6)}}
+    else mv.push(q,e,X,Y)}
+  x.drawImage(M.L,0,0);
+  for(let i=0;i<mv.length;i+=4){const q=mv[i],e=mv[i+1],b=Math.sin(e*Math.PI),g=Math.min(1,Math.max(0,(e-.15)/.55)),n=q.f&&q.c?q.f.map((v,j)=>v+(q.c[j]-v)*g):q.c||q.f,
+      r=z*(q.f&&q.c?.5-.05*e-.13*b:q.c?.45*(1-(1-e)**3*Math.cos(e*5)):.5*(1-e)),a=b*(z*.9+u*.012);x.fillStyle=mzCol(n,b*.22);mzStone(x,M.hex,mv[i+2]+Math.cos(q.a)*a,mv[i+3]+Math.sin(q.a)*a,Math.max(0,r))}
+  return t>=MZ_END}
+// Small still picture for the result window
+function mzThumb(p,img){try{const c=document.createElement("canvas");c.width=c.height=302;mzDraw(c,mosaic(p,img,true),1e6);return'<img class="mzt" alt="" src="'+c.toDataURL()+'">'}catch(e){return""}}
 
 // ---- Examples: start screen, list, help ----
 const HZ="0101011111111110111000100",EXV={zwei:["0111011211121110020000200",["rot","hell"]],bunt:["0101011211012100030003330",["rosa","sand","gruen"]],waben:["0101111110111111010"]};
