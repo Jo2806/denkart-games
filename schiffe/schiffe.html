@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Schiffe</title>
-<meta name="claude:search" content="Battleship Solitaire for iPhone: configure fleet and field size, then find all ships from the row and column counts. Place water, single ships, middle and end pieces. Game types: classic, reefs (rock cells), Tetris ships (bent polyomino ships), hidden counts, sonar numbers, a wrap-around ring world, arrows that point to the nearest ship, two fleets in two colours, a secret fleet, a daily puzzle with streak, and a duel against the computer. Dark anthracite design with champagne gold, plus a light and a high contrast mode, three difficulty levels, installable as a home screen web app.">
+<title>Bimaru</title>
+<meta name="claude:search" content="Bimaru, a Battleship Solitaire for iPhone: configure fleet and field size, then find all ships from the row and column counts. Place water, single ships, middle and end pieces. Game types: classic, reefs (rock cells), Tetris ships (bent polyomino ships), hidden counts, sonar numbers, a wrap-around ring world, arrows that point to the nearest ship, two fleets in two colours, a secret fleet, a daily puzzle with streak, and a duel against the computer. Dark anthracite design with champagne gold, plus a light and a high contrast mode, three difficulty levels, installable as a home screen web app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <script>
 // Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab).
@@ -29,7 +29,7 @@ var r=document.documentElement,m=document.querySelector('meta[name="theme-color"
 if(t==="light"){r.classList.add("lt");if(m)m.content="#f0f0f2";if(b)b.content="default"}
 else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.content="default"}})();
 </script>
-<meta name="apple-mobile-web-app-title" content="Schiffe">
+<meta name="apple-mobile-web-app-title" content="Bimaru">
 <link rel="manifest" href="schiffe.webmanifest">
 <link rel="apple-touch-icon" id="icon" href="">
 <link rel="icon" id="fav" href="data:,">
@@ -628,7 +628,7 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 #start #demo{--c:15px}#start #demo .dw{padding:0;border:0;background:none;box-shadow:none}#start #flb{height:calc(var(--s-ln) + 8px);margin-top:9px;border-radius:14px;background:var(--bg);border-color:transparent;box-shadow:none}#start.f4 #flb small{display:none}html.hc #start #flb{border:2px solid #000}#start #dly{margin-top:14px}#start #dly .dc{background:var(--bg);border-color:transparent}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
-/* Previews in the list of variants: one rounded tile, same block in Brücken, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
+/* Previews in the list of variants: one rounded tile, same block in Hashi, Wordle and Bimaru (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
 .mo{min-height:0;padding:8px 9px 8px 14px}.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40;overflow:visible}
 html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
 /* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
@@ -791,7 +791,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 <body>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
-  <h1 aria-label="Schiffe"><span class="l1" aria-hidden="true">Schi<i>ffe</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <h1 aria-label="Bimaru"><span class="l1" aria-hidden="true">Bima<i>ru</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -812,7 +812,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div id="vt" class="gs-v gs-blur" aria-label="Varianten"></div><div class="gs-wm">Schi<i>ffe</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div id="vt" class="gs-v gs-blur" aria-label="Varianten"></div><div class="gs-wm">Bima<i>ru</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-tile"><div id="top"><i></i><div id="ch"></div></div>
   <div id="mid"><div id="rh"></div><div id="g"></div></div></div>
@@ -914,7 +914,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -922,7 +922,7 @@ function fitGap(){let g=0;try{if(topIn()>0&&navigator.standalone&&window.UIK===1
 fitGap();addEventListener("resize",fitGap);addEventListener("pageshow",fitGap);addEventListener("orientationchange",fitGap);if(window.visualViewport)visualViewport.addEventListener("resize",fitGap);
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-// Did this device play Schiffe versenken before? (checked before anything is saved, for the "Was ist neu" note)
+// Did this device play Bimaru (until 2026-12-24 "Schiffe") before? (checked before anything is saved, for the "Was ist neu" note)
 const SV_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^sv-/.test(localStorage.key(i)))return true}catch(e){}return false})();
 // App icon (home screen and browser tab), drawn at runtime
 try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d");x.fillStyle="#1b1c1e";x.fillRect(0,0,180,180);
@@ -1636,7 +1636,7 @@ const ZG={area:document.querySelector("#app>.gs-tile"),tile:document.querySelect
   // The grid grows; the numbers above only move sideways, those on the left only up and down. clip-path keeps each part in its place
   set(w,h){const on=zk>1,q=v=>v.toFixed(2)+"px",x0=-zx/zk,y0=-zy/zk,x1=w-w/zk-x0,y1=h-h/zk-y0,p=(id,t,c)=>{const s=$(id).style;s.transform=on?t:"";s.clipPath=on?"inset("+c+")":"";s.setProperty("--zi",1/zk);$(id).classList.toggle("zn",on)};
     p("g",zCss(),[y0,x1,y1,x0].map(q).join(" "));p("ch","translateX("+q(zx)+") scaleX("+zk+")","0 "+q(x1)+" 0 "+q(x0));p("rh","translateY("+q(zy)+") scaleY("+zk+")",q(y0)+" 0 "+q(y1)+" 0")}};
-// ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe and Slitherlink) ----
+// ---- Zoom (Groß and Mega, the same block in Sudoku, Hashi, Bimaru and Slitherlink) ----
 // Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
 // What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
 // start = remember the state before the first finger, stop = take back what the first finger has begun,
@@ -2433,6 +2433,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.4":[{h:"Aus Schiffe wird Bimaru",t:"Das Spiel trägt jetzt den Namen, unter dem das Rätsel bekannt ist. Bestenlisten, Statistik und angefangene Spiele bleiben erhalten."}],
   "2026-12-24.3":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Vorgaben, dazu deine Duelle. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
   "2026-12-24.2":[{h:"Neue Bestenlisten",t:"Oben wählst du Spielart und Größe, darunter stehen das Podest und die weiteren Plätze. „Spielarten“ zeigt alle Bestzeiten auf einen Blick. Tippe auf einen Platz, um die Lösung zu sehen. Deine bisherigen Einträge sind alle noch da."}],
   "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Mit zwei Fingern verschiebst du es auch, mit einem spielst du weiter. Die Zahlen am Rand bleiben immer sichtbar. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
