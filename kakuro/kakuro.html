@@ -795,7 +795,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -895,7 +895,7 @@ function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").h
 function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol),T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
   const X=i=>i%W*C,Y=i=>(i/W|0)*C,R=(i,c)=>'<rect x="'+X(i)+'" y="'+Y(i)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>';let s="",t="";
   new Set(G.at).forEach(i=>{s+=R(i,"var(--k0)")+'<path d="M'+X(i)+" "+Y(i)+"l"+C+" "+C+'" stroke="var(--kd)" stroke-width=".5"/>'});
-  G.at.forEach((i,k)=>{const a=G.kind[k]==="row";t+=T(X(i)+C*(a?.67:.33),Y(i)+C*(a?.27:.73),4.6,G.sum[k],"var(--gv)",600)});
+  G.at.forEach((i,k)=>{const a=G.kind[k]==="row";t+=T(X(i)+C*(a?.68:.32),Y(i)+C*(a?.28:.73),4.3,G.sum[k],"var(--gv)",600)});
   G.cells.forEach(i=>{const r=f?f(i):["",0];s+=R(i,"var(--c0)");if(r)t+=T(X(i)+C/2,Y(i)+C/2,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
   return'<svg class="ms" viewBox="-1 -1 '+(W*C+2)+" "+(p.H*C+2)+'" aria-hidden="true">'+s+t+"</svg>"}
 // Small preview per game type
@@ -937,7 +937,7 @@ function buildPad(){const p=$("pad");p.style.gridTemplateColumns="repeat(9,1fr)"
 let fitK="";function fit(){if(!P)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight+"x"+(Z>1);if(k===fitK)return;fitK=k;zSet(1,0,0);
   const q=Math.max(1,Math.round(devicePixelRatio||1)),cs=Math.max(12,Math.floor(Math.min((w.clientWidth-16-W-1)/W,(w.clientHeight-16-H-1)/H)*q)/q),b=$("brd");
   b.style.gridTemplateColumns="repeat("+W+","+cs+"px)";b.style.gridTemplateRows="repeat("+H+","+cs+"px)";b.style.setProperty("--cs",cs+"px");
-  b.style.setProperty("--ks",Math.max(8.5,Math.min(Z>1?30:24,cs*.45)).toFixed(1)+"px");
+  b.style.setProperty("--ks",Math.max(8.5,Math.min(Z>1?25:20.5,cs*.41)).toFixed(1)+"px");
   b.style.setProperty("--nf",Math.max(5.5,Math.min(Z>1?16:13,cs/3*.84)).toFixed(1)+"px")}
 // Cells with a digit that stands twice in a run
 function conflicts(){const s=new Set();for(const u of G.units){const seen=new Map();for(const i of u)if(v[i]){const j=seen.get(v[i]);if(j!==undefined){s.add(i);s.add(j)}else seen.set(v[i],i)}}return s}
@@ -1313,7 +1313,7 @@ cfgUI();fitStart();
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-24.2":[{img:()=>'<div class="wnpic"><div class="wms big">'+kSvg(PV.classic)+"</div></div>",h:"Kakuro ist da",t:"Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, mit Notizen, Kombinationen, Varianten und Bestenliste."}]
+  "2026-12-24.3":[{img:()=>'<div class="wnpic"><div class="wms big">'+kSvg(PV.classic)+"</div></div>",h:"Kakuro ist da",t:"Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, mit Notizen, Kombinationen, Varianten und Bestenliste."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
