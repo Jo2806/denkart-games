@@ -388,8 +388,8 @@ html.gs{background:var(--gs-pg)}
 #app,#game{position:relative;z-index:0;padding:0 8px 4px}
 .gs-bar{position:relative;z-index:3;flex:none;display:flex;align-items:center;height:54px;padding:0 6px 0 5px;border-radius:27px;background:var(--gs-bar);color:var(--gs-tx)}
 .gs-bar button,.gs-bar .gs-tm{flex:none;display:flex;align-items:center;justify-content:center;height:44px;padding:0;background:none;border:0;cursor:pointer}
-.gs-bar .gs-i{width:38px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
-#gsm{flex:1;min-width:0;padding:0 8px 0 13px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-bar .gs-i{width:34px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
+#gsm{flex:1;min-width:0;padding:0 4px 0 11px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gsm.two b{font-weight:600;color:var(--gs-tx)}#gsm.two span{font-size:12.5px;color:var(--gs-dim)}
 .gs-bar .gs-tm{gap:4px;min-width:44px;padding:0 11px 0 6px;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gs-g)}.gs-tm.bump{animation:bump .7s ease-out}
 .gs-bar #pen{top:58px;right:4px}
@@ -429,7 +429,7 @@ html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top
 @media(max-height:700px){:root,html.gt{--gs-h:90px}html.gt .gs-tt{padding-top:6px}html.gt.gs body{padding-top:calc(var(--sat) + 22px)}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
 /* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
 body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
-@media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
+@media(max-width:350px){.gs-bar .gs-i{width:28px}#gsm{padding:0 2px 0 8px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
 /* Only this game */
 /* The board lies in the middle between head and keys */
@@ -505,7 +505,7 @@ html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{bo
   </div>
 </section>
 <div id="app" hidden>
-  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
+  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Slither<i>link</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
@@ -723,8 +723,11 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 // ---- Head of the game screen (the same block in every game) ----
 // gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
 if(navigator.standalone===true)document.documentElement.classList.add("gt");
+// A long variant name gets a little smaller instead of being cut off
+function gsFit(){for(const e of document.getElementById("gsm").children){e.style.fontSize="";const w=e.clientWidth,q=e.scrollWidth;if(w&&q>w)e.style.fontSize=Math.max(11,parseFloat(getComputedStyle(e).fontSize)*w/q-.15).toFixed(1)+"px"}}
+if(window.ResizeObserver)new ResizeObserver(gsFit).observe(document.getElementById("gsm"));
 function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
-  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
+  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t);gsFit()}
   if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
   document.getElementById("gsp").style.setProperty("--p",Math.max(0,Math.min(1,p||0)).toFixed(4))}
 // While a game is open, the whole page (also behind the status bar) takes the darker tone behind the tiles
@@ -934,7 +937,7 @@ function render(){
   const sv=bd.querySelector("svg"),pd=padOf(P);sv.setAttribute("width",Math.round(CS*(G.W+2*pd)));sv.setAttribute("height",Math.round(CS*(G.H+2*pd)));
   // Counter = numbers with exactly as many sides on the way; while a piece is shown, its length instead
   let n=0,ok=0;P.cl.forEach((k,c)=>{if(k!=null){n++;if(RW.sides(G,st,c)===k)ok++}});
-  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),cm?'Weg: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Stück":"Stücke"):"<b>"+ok+"</b> von "+n+" Zahlen",ok/n);
+  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n.replace(" und ","/"),(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),cm?'Weg: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Stück":"Stücke"):"<b>"+ok+"</b> von "+n+" Zahlen",ok/n);
   // "Prüfen" turns gold when the way is closed but the puzzle is not solved
   $("ck").classList.toggle("due",!won&&pieces(G,st).closed.length>=(P.two?2:1));
   $("un").disabled=!hist.length||won}
@@ -1156,7 +1159,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(!$("app").hidden)fit()}).obs
 addEventListener("orientationchange",()=>setTimeout(()=>{if(!$("app").hidden)fit()},300));
 // Android-Zurück-Taste (nur Android, iPhone bleibt unverändert): schließt erst offene Fenster, dann zurück zur Startseite (statt die App zu beenden)
 addEventListener("popstate",()=>{if(!ANDROID||$("app").hidden)return;
-  if(!$("mo").hidden||!$("hs").hidden){closeM();$("hs").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
+  if(!$("mo").hidden||!$("hs").hidden||STAT.on()){closeM();$("hs").hidden=true;if(STAT.on())$("stx").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
   showStart()});
 // Service Worker: Offline-Start und die installierte Version bleibt, bis der Update-Hinweis angetippt wird
 if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("slitherlink-sw.js",{scope:"./slitherlink.html"}).catch(()=>{}));
@@ -1167,7 +1170,7 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const WN_PIC={first:()=>{const p=exP("classic");return wP(boardSVG(p,RW.board(p),p.sv,{u:40,won:1}))}};
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"rw-",lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
+const SX={p:"rw-",now:()=>P&&P.day?"daily":gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
   lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>LVK.map(l=>({l,n:+ls.get("rw-n-"+l)||0,b:+ls.get("rw-b-"+l)||0}))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
@@ -1235,15 +1238,15 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
     if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit '+new Date(D.d).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.</p>";
     return back+h}
   const draw=y=>{const s=box.querySelector(".sx-s");s.innerHTML=body();s.scrollTop=y||0};
-  function open(){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="Statistik"><div class="sx-h"><h2>Statistik</h2><button data-sx="x" aria-label="Schließen">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
+  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="Statistik"><div class="sx-h"><h2>Statistik</h2><button data-sx="x" aria-label="Schließen">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
       box.onclick=e=>{const b=e.target.closest("button"),s=box.querySelector(".sx-s");if(e.target===box||b&&b.dataset.sx==="x"){box.hidden=true;return}if(!b)return;
         if(b.dataset.sxM){top0=s.scrollTop;flt=b.dataset.sxM;draw()}else if(b.dataset.sx==="all"){flt="";draw(top0)}else if(b.dataset.sx==="more"){all=true;draw(s.scrollTop)}}}
-    flt="";all=false;box.hidden=false;draw()}
+    flt=m||"";all=false;top0=0;box.hidden=false;draw()}
   try{load()}catch(e){}
-  $("st0").onclick=open;return{add,open}})();
+  $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.3":[{h:"Statistik mit Diagrammen",t:"Oben rechts öffnet das neue Symbol deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Schwierigkeit. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
+  "2026-12-24.3":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Schwierigkeit. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
   "2026-12-24.2":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Mit zwei Fingern verschiebst du es auch, mit einem spielst du weiter. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-24.1":[{img:"first",h:"Slitherlink ist da",t:"Zeichne einen geschlossenen Weg. Die Zahlen sagen, wie viele Seiten eines Feldes er berührt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
