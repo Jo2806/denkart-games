@@ -1,0 +1,124 @@
+// ---- Game types, puzzles and drawing of the board ----
+// n: name, d: short line in the list, r: rule at the top of the help
+const MD={
+  classic:{n:"Klassisch",d:"Zahlen am Rand verraten das Bild",r:""},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Bild",r:"Jeden Tag ein neues Bild in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  zwei:{n:"Zwei Farben",d:"Jede Zahl hat ihre Farbe",r:"Jede Zahl steht in der Farbe ihres Blocks. Zwischen zwei Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Blöcke verschiedener Farben dürfen direkt aneinanderstoßen. Die Farbe wählst du unter dem Spielfeld."},
+  bunt:{n:"Bunt",d:"Ein Bild aus drei oder vier Farben",r:"Wie Zwei Farben, nur mit drei oder vier Farben. Blöcke gleicher Farbe sind durch mindestens ein leeres Feld getrennt, Blöcke verschiedener Farben dürfen sich berühren. Die Farbe wählst du unter dem Spielfeld."},
+  frei:{n:"Ungeordnet",d:"Die Reihenfolge der Zahlen ist geheim",r:"Die Zahlen sagen, welche Blöcke in der Reihe liegen, aber nicht, in welcher Reihenfolge. Sie sind nur der Größe nach sortiert."},
+  luecke:{n:"Lücken",d:"Manche Zahlen sind ein Fragezeichen",r:"Ein Fragezeichen steht für einen Block, dessen Länge du nicht kennst. Er ist mindestens ein Feld lang."},
+  nebel:{n:"Nebel",d:"Fertige Reihen decken neue Zahlen auf",r:"Manche Zahlen liegen im Nebel. Sobald eine Reihe fertig ist, erscheinen die Zahlen der beiden Reihen daneben. Das gilt auch für Spalten."},
+  mosaik:{n:"Mosaik",d:"Zahlen im Bild zählen ihre Nachbarn",r:"Am Rand steht nichts, die Zahlen stehen im Bild. Jede sagt, wie viele Felder im Quadrat aus drei mal drei Feldern um sie herum ausgemalt sind. Das eigene Feld zählt mit."},
+  waben:{n:"Waben",d:"Sechsecke mit Zahlen in drei Richtungen",r:"Das Bild besteht aus Sechsecken. Die Zahlen gelten für die Reihe, auf die sie zeigen: waagerecht und in zwei schrägen Richtungen."}
+};
+const GRP=[["Original",["classic","daily"]],["Mit Farbe",["zwei","bunt"]],["Andere Hinweise",["frei","luecke","nebel"]],["Ganz anders",["mosaik","waben"]]],MDK=GRP.flatMap(g=>g[1]);
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
+const SZ={klein:{n:"Klein",w:5,s:3},mittel:{n:"Mittel",w:10,s:4},gross:{n:"Groß",w:15,s:5},mega:{n:"Mega",w:20,s:6}},SZK=["klein","mittel","gross","mega"];
+const hexN=s=>3*s*(s-1)+1,szTx=(m,z)=>m==="waben"?hexN(SZ[z].s)+" Waben":SZ[z].w+"×"+SZ[z].w,dimTx=p=>p.hex?p.v.length+" Waben":p.w+"×"+p.h;
+
+// ---- Puzzles ----
+// Every picture in BANK has been solved line by line, without guessing. Here one is chosen and gets the rules of its type
+const HEX={},hexG=s=>HEX[s]=HEX[s]||NG.hex(s),SQ={},linesOf=p=>p.hex?hexG(p.hex).L:SQ[p.w+"x"+p.h]=SQ[p.w+"x"+p.h]||NG.square(p.w,p.h);
+const PAL=["sand","rot","gruen","blau","lila","rosa","orange","braun","hell","grau"],CN={sand:"Gelb",rot:"Rot",gruen:"Grün",blau:"Blau",lila:"Lila",rosa:"Rosa",orange:"Orange",braun:"Braun",hell:"Weiß",grau:"Grau"};
+const A64="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",BK={};
+function bank(k){return BK[k]=BK[k]||BANK[k].split("|").map(r=>{const a=r.split(",");return{id:+a[0],pal:a[1],x:+a[2],y:+a[3],bunt:+a[4],
+  zwei:(a[5].match(/../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1]]),mono:(a[6].match(/.../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1],+q[2]]),c:a[7]}})}
+const cellsOf=(e,n)=>{const v=[];for(const c of e.c){const q=A64.indexOf(c);v.push(q/5|0,q%5)}v.length=n;return v};
+// pictures shown lately are left out, so the stock is used up before one comes again
+const seenL=()=>{try{const a=JSON.parse(ls.get("hj-seen"));if(Array.isArray(a))return a}catch(e){}return[]};
+function seenAdd(id){const a=seenL().filter(x=>x!==id);a.push(id);ls.set("hj-seen",JSON.stringify(a.slice(-NAMES.length)))}
+function pick(L,r,avoid){if(!avoid.length)return L[Math.floor(r()*L.length)];const at=new Map(avoid.map((x,i)=>[x,i+1]));let f=L.filter(e=>!at.has(e.id));
+  if(!f.length)f=L.slice().sort((a,b)=>at.get(a.id)-at.get(b.id)).slice(0,Math.ceil(L.length/4));return f[Math.floor(r()*f.length)]}
+function generate(m,z,lv,r,avoid){const wa=m==="waben",s=SZ[z],B=bank(wa?"h"+s.s:String(s.w)),n=wa?hexN(s.s):s.w*s.w,l=LVK.indexOf(lv)+1;
+  for(let t=0;t<30;t++){
+    // which grades of the stock belong to the level: gaps and fog make a picture harder by themselves
+    const g=m==="luecke"||m==="nebel"?[[1],[1,2],[2,3]][l-1]:m==="mosaik"?[1,2,3]:[l],ix=m==="frei"?2:1;
+    const L=B.filter(e=>m==="bunt"?e.bunt===l:(m==="zwei"?e.zwei:e.mono).some(q=>g.includes(q[ix])));if(!L.length)return null;
+    const e=pick(L,r,avoid||[]),c=cellsOf(e,n),p={mode:m,w:wa?0:s.w,h:wa?0:s.w,hex:wa?s.s:0,k:1,id:e.id,x:e.x,y:e.y};
+    if(m==="bunt"){p.k=e.pal.length;p.pal=[...e.pal].map(i=>PAL[i]);p.v=c}
+    else if(m==="zwei"){const q=e.zwei.filter(q=>q[1]===l),b=q[Math.floor(r()*q.length)][0],cn=[0,0,0,0,0];c.forEach(x=>cn[x]++);
+      p.k=2;p.v=c.map(x=>x?(b>>(x-1)&1?1:2):0);p.pal=[1,0].map(o=>{let j=-1;for(let i=0;i<e.pal.length;i++)if((b>>i&1)===o&&(j<0||cn[i+1]>cn[j+1]))j=i;return PAL[e.pal[j]]})}
+    else{const q=e.mono.filter(q=>g.includes(q[ix])),b=q[Math.floor(r()*q.length)][0];p.v=c.map(x=>x&&b>>(x-1)&1?1:0)}
+    if(m==="mosaik"){const o=NG.mosaic(p.v,p.w,p.h,[.72,.56,.4][l-1],r);if(!o)continue;p.mos=o.cl;return p}
+    const q=NG.make(linesOf(p),p.v,p.k,m==="frei"?{free:true}:{});if(m==="frei")p.free=true;
+    if(m==="luecke")NG.gaps(q,[.15,.3,.5][l-1],r);
+    if(m==="nebel"){NG.fog(q,p.w,p.h,r);const more=[.35,.15,0][l-1];p.seen=q.L.map((_,i)=>i).filter(i=>q.vis.includes(i)||r()<more)}
+    p.cl=q.cl;return p}
+  return null}
+
+// ---- Tagesrätsel ----
+const DTYPES=["classic","bunt","mosaik","frei","zwei","waben","luecke","nebel"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dNum=k=>Math.round(new Date(k+"T12:00:00").getTime()/864e5),dType=k=>DTYPES[dNum(k)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+function makeDaily(k){let h=1779033703;for(const ch of"hj-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;const p=generate(dType(k),"mittel","mittel",NG.rng(h>>>0),[]);if(p)p.day=k;return p}
+
+// ---- Drawing ----
+// st: -1 open, 0 cross, 1.. colour
+const SR=(x,y,w,h,f,e)=>'<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+w.toFixed(2)+'" height="'+h.toFixed(2)+'" fill="'+f+'"'+(e||"")+"/>",ST=(x,y,s,t,f,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+s*.35).toFixed(1)+'" font-size="'+s.toFixed(1)+'" fill="'+f+'"'+(e||"")+">"+t+"</text>";
+const colr=(p,c)=>p.pal?"var(--c-"+p.pal[c-1]+")":"var(--nf)",ctx=(p,c)=>({braun:"var(--c-xb)",rot:"#fff",grau:"var(--c-xg)"})[p.pal[c-1]]||"#1b1c1e";
+const cross=(a,b,r,w,e)=>'<path class="nx'+(e||"")+'" d="M'+(a-r).toFixed(1)+" "+(b-r).toFixed(1)+"l"+(2*r).toFixed(1)+" "+(2*r).toFixed(1)+"m0 "+(-2*r).toFixed(1)+"l"+(-2*r).toFixed(1)+" "+(2*r).toFixed(1)+'" stroke-width="'+w.toFixed(1)+'"/>';
+const hexP=(x,y,r)=>"M"+[0,1,2,3,4,5].map(k=>(x+r*Math.sin(k*Math.PI/3)).toFixed(1)+" "+(y+r*Math.cos(k*Math.PI/3)).toFixed(1)).join("L")+"Z";
+// a line fits its numbers as it stands (open cells count as empty)
+const lineOK=(p,st,i)=>!!NG.line(linesOf(p)[i].map(c=>st[c]>0?1<<st[c]:1),p.cl[i],p.free);
+const shown=p=>p.scl=p.scl||(p.free?p.cl.map(c=>c.slice().sort((a,b)=>b[0]-a[0])):p.cl);
+// sizes of the board in a box of W x H: C cell, gw/gh room for the numbers, fs font size; X/Y give the corner of a cell
+function layout(p,W,H,max){
+  if(p.hex){const S=p.hex,D=linesOf(p),g=hexG(S),a=Math.sqrt(3),P=(q,t)=>[(q+t/2)*a,t*1.5],bx=[1e9,1e9,-1e9,-1e9],see=(x,y,q)=>{bx[0]=Math.min(bx[0],x-q);bx[1]=Math.min(bx[1],y-q);bx[2]=Math.max(bx[2],x+q);bx[3]=Math.max(bx[3],y+q)},T=[],fs=.84,cs=shown(p);
+    g.C.forEach(([q,t])=>{const o=P(q,t);see(o[0],o[1],1)});
+    // rows start at the left, "\" ends at the lower right, "/" starts at the upper right
+    D.forEach((l,i)=>{const d=[[1,0],[.5,.8660254],[-.5,.8660254]][i/(2*S-1)|0],D1=(i/(2*S-1)|0),end=D1===1,b=P(...g.C[l[end?l.length-1:0]]),k=end?1:-1,c=cs[i];
+      (c.length?(end?c:c.slice().reverse()):[["0",1]]).forEach((q,j)=>{const t=(a/2+fs*.6+j*fs*(D1?1.04:q[0]>9?1.2:.86))*k,x=b[0]+d[0]*t,y=b[1]+d[1]*t;see(x,y,fs*.45);T.push([x,y,q[0]||"?",i])})});
+    const r=Math.min(W/(bx[2]-bx[0]),H/(bx[3]-bx[1]),(max||64)/a),X=x=>(x-bx[0])*r,Y=y=>(y-bx[1])*r;
+    return{C:a*r,r,w:(bx[2]-bx[0])*r,h:(bx[3]-bx[1])*r,fs:fs*r,T:T.map(t=>[X(t[0]),Y(t[1]),t[2],t[3]]),at:g.C.map(([q,t])=>{const o=P(q,t);return[X(o[0]),Y(o[1])]})}}
+  const w=p.w,h=p.h,cs=p.mos?[]:shown(p),row=cs.slice(0,h),col=cs.slice(h),mx=Math.max(1,...col.map(c=>c.length));let C=max||64,fs=0,cw=0,ch=0,gw=0,gh=0;
+  for(;C>7;C-=.1){fs=p.mos?0:Math.min(21,Math.max(10.5,C*.52));cw=p.pal?fs*1.28:0;ch=p.pal?fs*1.28+1.5:fs*1.16;gw=p.mos?0:Math.max(...row.map(c=>c.reduce((a,b)=>a+(p.pal?cw+1.5:(b[0]>9?2:1)*fs*.62+fs*.5),0)),fs)+4;gh=p.mos?0:mx*ch+5;if(gw+C*w<=W&&gh+C*h<=H)break}
+  const at=[];for(let i=0;i<w*h;i++)at.push([gw+(i%w+.5)*C,gh+((i/w|0)+.5)*C]);return{C,fs,cw,ch,gw,gh,w:gw+C*w,h:gh+C*h,at}}
+// o: err/hin sets of cells, demo (no crosses, numbers never pale), anim, seen lines, run: cells of the swipe with [cell of the counter, number]
+function boardSVG(p,st,o){o=o||{};const L=o.L,{C,fs}=L,n=p.v.length,pc=o.anim?i=>' class="pop" style="animation-delay:'+(350+i*1500/n|0)+'ms"':()=>"";let s="",mk="";
+  const mark=(i,c)=>p.hex?'<path class="'+c+'" d="'+hexP(L.at[i][0],L.at[i][1],L.r*.86)+'"/>':'<rect class="'+c+'" x="'+(L.at[i][0]-C/2+1).toFixed(1)+'" y="'+(L.at[i][1]-C/2+1).toFixed(1)+'" width="'+(C-2).toFixed(1)+'" height="'+(C-2).toFixed(1)+'" rx="'+(C*.12).toFixed(1)+'"/>';
+  if(!p.hex)s+=SR(L.gw,L.gh,C*p.w,C*p.h,"var(--ne)");
+  // the line under the finger, as far as its numbers
+  if(o.run)for(const i of o.run.ln)if(!p.hex&&!p.mos)s+=i<p.h?SR(0,L.gh+i*C,L.w,C,"var(--nb)"):SR(L.gw+(i-p.h)*C,0,C,L.h,"var(--nb)");
+  for(let i=0;i<n;i++){const[a,b]=L.at[i],v=st[i];
+    if(p.hex)s+='<path d="'+hexP(a,b,L.r)+'" fill="var(--ne)" stroke="var(--nh)"/>'+(o.run&&linesOf(p)[o.run.ln[0]].includes(i)?'<path d="'+hexP(a,b,L.r)+'" fill="var(--nb)"/>':"");
+    if(v>0)s+=p.hex?"<g"+pc(i)+'><path d="'+hexP(a,b,L.r*.86)+'" fill="'+colr(p,v)+'" stroke="'+colr(p,v)+'" stroke-width="2" stroke-linejoin="round"/></g>':SR(a-C*.44,b-C*.44,C*.88,C*.88,colr(p,v),' rx="'+(C*.12).toFixed(1)+'"'+pc(i));
+    else if(v===0&&!o.demo){const q=p.mos&&p.mos[i]!=null;s+=cross(a+(q?C*.32:0),b-(q?C*.3:0),(p.hex?L.r*.22:C*(q?.08:.13)),Math.max(1.2,C*.05))}
+    if(p.mos&&p.mos[i]!=null){let k=0,q=0;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const X=i%p.w+x,Y=(i/p.w|0)+y;if(X>=0&&Y>=0&&X<p.w&&Y<p.h){const z=st[Y*p.w+X];k+=z>0;q+=z<0}}
+      s+=ST(a,b,C*.5,p.mos[i],k>p.mos[i]?"var("+(v>0?"--nft":"--rt")+")":v>0?"var(--nft)":k===p.mos[i]&&!q&&!o.demo?"var(--nd)":"var(--nn)",k>p.mos[i]?' text-decoration="underline"':"")}
+    if(o.err&&o.err.has(i))mk+=mark(i,"ner");if(o.hin&&o.hin.has(i))mk+=mark(i,"nhi")}
+  if(!p.hex)for(let k=0;k<2;k++){const g=(i,m)=>(i%5===0||i===m)==k,W=k?1.6:1,f=' stroke="var('+(k?"--nh":"--nl")+')" stroke-width="'+W+'"/>',X=L.gw,Y=L.gh;
+    for(let x=0;x<=p.w;x++)if(g(x,p.w))s+='<path d="M'+(X+x*C).toFixed(1)+" "+Y.toFixed(1)+"v"+(C*p.h).toFixed(1)+'"'+f;for(let y=0;y<=p.h;y++)if(g(y,p.h))s+='<path d="M'+X.toFixed(1)+" "+(Y+y*C).toFixed(1)+"h"+(C*p.w).toFixed(1)+'"'+f}
+  if(!p.mos){const ok=linesOf(p).map((_,i)=>!o.demo&&lineOK(p,st,i)),cs=shown(p);
+    if(p.hex)for(const[x,y,t,i]of L.T)s+=ST(x,y,fs,t,ok[i]?"var(--nd)":"var(--nn)");
+    else{const num=(a,b,q,d)=>{const t=q[0]||(q[0]===0?"?":"0");if(p.pal&&q[1])s+="<g"+(d?' opacity=".3"':"")+">"+SR(a-L.cw/2,b-L.cw/2,L.cw,L.cw,colr(p,q[1]),' rx="3.5"')+ST(a,b,fs*.92,t,ctx(p,q[1]))+"</g>";else s+=ST(a,b,t>9?Math.min(fs,C*.74):fs,t,d?"var(--nd)":q[0]===0?"var(--nw)":"var(--nn)")},Z0=["",0];
+      cs.forEach((c,i)=>{const R=i<p.h,k=R?i:i-p.h,m=(R?L.gh:L.gw)+(k+.5)*C;
+        if(p.seen&&!p.seen.includes(i)){const z=Math.min((R?L.gw:L.gh)-4,C*1.5),e=' rx="'+(C*.3).toFixed(1)+'"';s+=R?SR(L.gw-z-3,m-C*.3,z,C*.6,"var(--nfog)",e):SR(m-C*.3,L.gh-z-3,C*.6,z,"var(--nfog)",e);return}
+        if(R){let x=L.gw-4;for(const q of(c.length?c.slice().reverse():[Z0])){const w=p.pal&&q[1]?L.cw:(q[0]>9?2:1)*fs*.62;num(x-w/2,m,q,ok[i]);x-=w+(p.pal?1.5:fs*.5)}}
+        else(c.length?c:[Z0]).forEach((q,j,A)=>num(m,L.gh-4-L.ch/2-(A.length-1-j)*L.ch,q,ok[i]))})}}
+  s+=mk;if(o.run&&o.run.n>1){const[a,b]=L.at[o.run.c],up=b>46?-1:1,y=b+up*(C/2+20);s+=SR(a-17,y-14,34,28,"var(--nw)",' rx="10"')+ST(a,y,17,o.run.n,"var(--nwx)")}
+  return'<svg class="nb0" width="'+L.w.toFixed(1)+'" height="'+L.h.toFixed(1)+'" viewBox="0 0 '+L.w.toFixed(1)+" "+L.h.toFixed(1)+'">'+s+"</svg>"}
+// The painting: one of twelve on its sheet, laid exactly over the cells; every picture has a margin of one twentieth around the 20 x 20 units
+const SHEET=id=>"bilder/"+String(id/12|0).padStart(2,"0")+".webp",paint=(id,css)=>'<div class="art" role="img" aria-label="'+NAMES[id]+'" style="background-image:url('+SHEET(id)+");background-position:"+(id%4/3*100).toFixed(3)+"% "+((id%12/4|0)*50)+"%;"+(css||"")+'"></div>';
+const preload=id=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src=SHEET(id)});
+// the solved picture as flat cells on 20 x 20 (honeycomb) or w x w units
+function flat(p){const G=p.hex?20:p.w;let s="";if(p.hex){const k=19.4/(2*p.hex-1);hexG(p.hex).C.forEach(([q,r],i)=>{if(p.v[i])s+='<path d="'+"M"+[0,1,2,3,4,5].map(j=>(10+(q+r/2)*k+k*.585*Math.sin(j*Math.PI/3)).toFixed(2)+" "+(10+r*.866*k+k*.585*Math.cos(j*Math.PI/3)).toFixed(2)).join("L")+'Z" fill="var(--nf)"/>'})}
+  else p.v.forEach((v,i)=>{if(v)s+=SR(i%G+.04,(i/G|0)+.04,.92,.92,colr(p,v),' rx=".12"')});return'<svg viewBox="0 0 '+G+" "+G+'">'+s+"</svg>"}
+const wonHTML=(p,w,img)=>'<div class="nwn"><div class="npc'+(img?" im":"")+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+(img?paint(p.id,"left:"+((p.hex?0:p.x/p.w*100)-5).toFixed(2)+"%;top:"+((p.hex?0:p.y/p.h*100)-5).toFixed(2)+"%;width:110%;height:110%"):"")+"</div><b>"+NAMES[p.id]+"</b></div>";
+
+// ---- Examples: start screen, list, help ----
+const HZ="0101011111111110111000100",EXV={zwei:["0111011211121110020000200",["rot","hell"]],bunt:["0101011211012100030003330",["rosa","sand","gruen"]],waben:["0101111110111111010"]};
+function exOf(m){if(m==="daily")m=dType(dKey());const e=EXV[m]||[HZ],v=[...e[0]].map(Number),p={mode:m,w:m==="waben"?0:5,h:m==="waben"?0:5,hex:m==="waben"?3:0,k:e[1]?e[1].length:1,pal:e[1],v};
+  const q=NG.make(linesOf(p),v,p.k);p.cl=q.cl;if(m==="frei")p.free=true;if(m==="luecke")[[0,1],[1,0],[6,0],[8,0]].forEach(([i,j])=>{if(p.cl[i][j])p.cl[i][j]=[0,1]});if(m==="nebel")p.seen=[1,2,5,6,7,9];
+  if(m==="mosaik")p.mos=NG.mosaic(v,5,5,.5,NG.rng(3)).cl;return p}
+const exSVG=(m,W,o)=>{const p=exOf(m);return boardSVG(p,p.v,{demo:1,L:layout(p,W,W),...o})};
+// little pictures of the list: only the idea of the type
+const g5=(a,pal,c)=>{c=c||10;let s="";const n=Math.sqrt(a.length);[...a].forEach((v,i)=>s+=SR(i%n*c+.5,(i/n|0)*c+.5,c-1,c-1,v==="0"?"var(--ne)":pal?"var(--c-"+pal[+v-1]+")":"var(--nf)",' rx="1.5"'+(v==="0"?' stroke="var(--nl)" stroke-width=".8"':"")));return s};
+function mini(k){const sv=(b,s)=>'<svg class="nm" viewBox="0 0 '+b+" "+b+'">'+s+"</svg>",row=(y,q)=>[...q].map((v,x)=>SR(x*10+.5,y,9,9,v==="1"?"var(--nf)":"var(--ne)",' rx="1.5"'+(v==="1"?"":' stroke="var(--nl)" stroke-width=".8"'))).join("");
+  if(k==="classic")return sv(50,g5(HZ));if(EXV[k]&&k!=="waben")return sv(50,g5(...EXV[k]));
+  if(k==="daily")return sv(50,g5(HZ)+'<g transform="translate(29 -3)"><rect width="24" height="24" rx="5" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M.5 7V5a4.500 4.500 0 0 1 4.500-4.500h14a4.500 4.500 0 0 1 4.500 4.500v2z" fill="#c9b17a"/><text x="12" y="19.500" font-size="11.500" fill="#1b1c1e">'+new Date().getDate()+"</text></g>");
+  if(k==="frei")return sv(50,ST(14,11,17,1,"var(--nn)")+ST(36,11,17,3,"var(--nn)")+'<path d="M9 25h32M13 21l-4 4 4 4M37 21l4 4-4 4" stroke="var(--nw)" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+row(37,"11101"));
+  if(k==="luecke")return sv(50,ST(14,13,19,2,"var(--nn)")+ST(36,13,19,"?","var(--nw)")+row(33,"11011"));
+  if(k==="nebel")return sv(50,g5(HZ)+'<path d="M17 51a9.500 9.500 0 0 1-1-19 12 12 0 0 1 22-5 10.500 10.500 0 0 1 11 24z" fill="var(--nfg)" stroke="var(--ne)" stroke-width="1.500"/>');
+  if(k==="mosaik")return sv(51,g5("110011100",0,17)+ST(25.5,25.5,15,5,"var(--nft)"));
+  const r=10.2,A=r*1.732;return sv(52,[[0,0,1],[1,0,1],[-1,0,1],[.5,-1,0],[-.5,-1,1],[.5,1,1],[-.5,1,0]].map(([x,y,v])=>'<path d="'+hexP(26+x*A,26+y*r*1.5,r-.9)+'" fill="var('+(v?"--nf":"--ne")+')" stroke="var('+(v?"--nf":"--nl")+')"/>').join(""))}
