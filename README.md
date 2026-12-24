@@ -13,6 +13,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `bruecken/` | Brücken (Hashi). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
 | `wordle/` | Wordle |
 | `schiffe/` | Schiffe (until 2026-12-22 "Schiffe versenken") |
+| `slitherlink/` | Slitherlink, one closed way (draft name "Rundweg"). Edit the files in `src/`, then run `./build.sh <version>`; it writes `slitherlink.html` |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
@@ -24,7 +25,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
-- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
+- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`, Slitherlink `rw-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - **Start screen** (Jo, 2026-12-23): all four games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
   - The title is a large wordmark like the one on the start page: the name with a gold second part, below it the line with the ring and "Denkart".
   - The trophy (`#hs0`, high scores) and the gear (`#xs0`, settings of the game) sit together at the top right. A link to `../#einstellungen-<game>` opens the shared settings (Wordle has one in its settings); "back" there returns to the game.
@@ -38,7 +39,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
   - In the installed app on iPhone and iPad (`html.gt`, set from `navigator.standalone`) the head starts 32px below the status bar (22px on low screens, 24px on the iPad), because iOS blurs the zone above. The head is 8px flatter there to give back part of the height.
   - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
-- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle and Schiffe. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
+- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle, Schiffe and Slitherlink. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
 ## Start page
