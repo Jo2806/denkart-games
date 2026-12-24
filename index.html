@@ -162,7 +162,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .st{flex:1 1 0;min-height:24em;display:flex;flex-direction:column;gap:.9em}.st>div{flex:1 1 0;min-height:0;display:grid;grid-template:minmax(0,1fr)/2.4em 1fr 45%;gap:.8em;align-items:center}.st .wd b{font-size:1.2em}.st img{width:100%;height:100%;object-fit:cover;border-radius:1.1em;border:1px solid var(--ln2)}
 .no{flex:none;width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:50%;background:var(--gd);border:2px solid var(--sel);color:var(--gold);font-style:normal;font-weight:700}
 /* opening card of a game */
-.op{gap:.9em}.op h3{font-size:clamp(4em,22vw,5.6em);line-height:1;letter-spacing:-.035em;color:var(--gold)}.op.lg h3{font-size:clamp(3.4em,18.5vw,4.6em)}.op p,.q4 b i,.cov .cl{font-family:var(--fd)}.op p{font-size:1.75em;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.op{gap:.9em}.op h3{font-size:clamp(4em,22vw,5.6em);line-height:1;letter-spacing:-.045em;font-family:Geist,sans-serif}.op h3 i{display:inline}.op.lg h3{font-size:clamp(3.4em,18.5vw,4.6em)}.op p,.q4 b i,.cov .cl{font-family:var(--fd)}.op p{font-size:1.75em;line-height:1.15;font-weight:700;letter-spacing:-.025em}
 /* all variants of a game: icons from one strip per game (ueber/arten-<game>.webp), a tap shows the rule below */
 .vg{flex:1 1 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:.42em .5em;align-content:space-evenly}.vg button{display:flex;flex-direction:column;align-items:center;gap:.3em;padding:.45em .2em .4em;border-radius:1em;border:var(--bw) solid var(--ln);background:var(--panel);font-size:max(12px,.86em);line-height:1.2;font-weight:600}
 .vi{width:4em;height:4em;border-radius:.6em;background:#1b1c1e no-repeat;background-size:auto 100%}.vg.few{grid-template-columns:1fr 1fr}.vg.few .vi{width:7.2em;height:7.2em}.vg.few button:last-child:nth-child(odd){grid-column:1/-1}.vg:not(.few) button:last-child:nth-child(3n+1){grid-column:2}
@@ -290,7 +290,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-24.8';
+const APP_VER='2026-12-24.9';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -473,6 +473,7 @@ sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-24.9":[{h:"Neues Video",t:"Es zeigt jetzt alle zehn Spiele, auch Kazu, Hanjie, Tsunagi und Denki."},{h:"Rundgang aufgefrischt",t:"Die Namen der Spiele stehen dort jetzt im selben Schriftzug wie auf der Startseite."}],
   "2026-12-24.8":[{h:"Vier neue Spiele: Kazu, Hanjie, Tsunagi und Denki",t:"Rechne dich zum Ziel, male Bilder nach Zahlen, verbinde Computer und bring Lampen zum Leuchten."},{h:"Spiele frei anordnen",t:"Halte eine Kachel gedrückt und zieh sie auf einen anderen Platz. Zurücksetzen kannst du das in den Einstellungen."},{h:"„Schiffe“ heißt jetzt „Bimaru“",t:"Nur der Name ist neu, das Spiel und deine Bestenlisten bleiben gleich."}],
   "2026-12-24.7":[{h:"Statistik in allen Spielen",t:"Jedes Spiel zeigt jetzt auf seinem Startbildschirm Diagramme zu Anzahl und Zeiten. „Über Denkart“ stellt sie vor."}],
   "2026-12-24.6":[{h:"Bilder im Rundgang erneuert",t:"„Über Denkart“ zeigt die neuen Bestenlisten, die jetzt in allen Spielen gleich aussehen."}],
@@ -599,7 +600,9 @@ const PV=23,PIC={start:'Startseite mit zehn Spielen','start-ziehen':'Eine Kachel
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
 const hd=(a,b)=>'<h3><i>'+a+'</i>'+b+'</h3>',wd=l=>'<div class="wd">'+l.map(([a,b])=>'<div><b>'+a+'</b>'+(b?'<span>'+b+'</span>':'')+'</div>').join('')+'</div>',imgs=(c,...k)=>'<div class="im '+c+'">'+k.map(x=>im(x)).join('')+'</div>';
 const steps=l=>'<div class="st">'+l.map(([a,b,k,y],i)=>'<div><i class="no">'+(i+1)+'</i><div class="wd"><div><b>'+a+'</b><span>'+b+'</span></div></div>'+im(k,y)+'</div>').join('')+'</div>';
-const opener=(n,c,...k)=>['sp op'+(n.length>9?' lg':''),'<h3>'+n+'</h3><p>'+c+'</p>'+imgs('imf two',...k)];
+// Name of a game as on its tile: white and gold (Jo, 2026-12-24)
+const logo=n=>document.querySelector('.tile[data-g="'+KD.find(k=>k[0]===n)[1]+'"] b').innerHTML;
+const opener=(n,c,...k)=>['sp op'+(n.length>9?' lg':''),'<h3 class="wm" aria-label="'+n+'">'+logo(n)+'</h3><p>'+c+'</p>'+imgs('imf two',...k)];
 // All variants of a game, in the order of its own list (names and rules as there)
 const kinds=(g,n,t,l)=>['',hd(n,t)+'<div class="vg'+(l.length<6?' few':'')+'">'+l.map(([a,b],i)=>'<button data-t="'+b+'" aria-pressed="'+!i+'"'+(i?'':' class="on"')+'><span class="vi" style="background-image:url(ueber/arten-'+g+'.webp?v='+PV+');background-position:'+i/(l.length-1)*100+'% 0"></span><b>'+a+'</b></button>').join('')+'</div><p class="vt" aria-live="polite"><b>'+l[0][0]+'</b><span>'+l[0][1]+'</span></p>'];
 const play=(a,l)=>['',hd(a,'So einfach geht’s')+'<div class="st dm">'+l.map(([t,x,d],i)=>'<div><i class="no">'+(i+1)+'</i><div class="wd"><div><b>'+t+'</b><span>'+x+'</span></div></div><svg viewBox="0 0 160 110" aria-hidden="true">'+d+'</svg></div>').join('')+'</div>'];
@@ -625,7 +628,7 @@ const wire=(d,c,i)=>'<path '+(i===undefined?'':'class="dr" pathLength="1" style=
 const KD=[['Sudoku','sudoku',5],['Kakuro','kakuro',9],['Hashi','bruecken',15],['Slitherlink','slitherlink',10],['Wordle','wordle',14],['Kazu','kazu',10],['Bimaru','schiffe',12],['Hanjie','hanjie',9],['Tsunagi','tsunagi',10],['Denki','denki',10]],KN=KD.reduce((n,k)=>n+k[2],0);
 const TOUR=()=>[
 ['Die App',[
-  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">Zehn Spiele. '+KN+' Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>27 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
+  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">Zehn Spiele. '+KN+' Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>39 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
   ['sp',hd('Das Ziel:','Rätsel, die Spaß machen')+wd([['Schön ruhig','Keine Werbung, kein Lärm. Nur das Rätsel.'],['Nie langweilig','Vertraute Regeln, immer neue Ideen.'],['Offen für mehr','Zehn Spiele sind erst der Anfang.']])+imgs('im1','bruecken-schiffe')],
   ['',hd('Zehn Spiele.','Eine App.')+'<div class="q4 q10">'+[['Sudoku','sudoku-kurz',0],['Kakuro','kakuro-kurz',0],['Hashi','bruecken-kurz',0],['Slitherlink','slitherlink-kurz',0],['Wordle','wordle',0],['Kazu','kazu',0],['Bimaru','schiffe',0],['Hanjie','hanjie',0],['Tsunagi','tsunagi',0],['Denki','denki',0]].map(([n,k,y])=>'<div>'+im(k,y)+'<b>'+n+'</b></div>').join('')+'</div>'],
   ['',hd(KN+' Spielarten.','Langeweile hat keine Chance.')+'<div class="q4 q10">'+KD.map(([n,k,z])=>'<div><b><i>'+z+'</i>'+n+'</b>'+im(k+'-arten',3)+'</div>').join('')+'</div>'],
@@ -713,7 +716,7 @@ function build(){
 // The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
 // It fills the whole screen (Jo, 2026-12-23): 1080x2192 like an iPhone below the status bar, plain #1b1c1e at its edges so that no bars show elsewhere.
 // After changing the file, raise VV.
-const VV=5;
+const VV=6;
 function film(on){
   const d=$('vd'),t=$('vdt');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
   if(!on){const v=d.querySelector('video');v.onerror=v.onpause=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true});return}
@@ -724,7 +727,7 @@ function film(on){
   v.playsInline=true;v.poster='video/denkart-games.jpg?v='+VV;v.src='video/denkart-games.mp4?v='+VV;
   v.onplay=v.onpause=v.onended=show;v.onerror=()=>{t.classList.remove('vwait','vdone');$('vde').hidden=false};
   t.classList.remove('vwait','vdone');t.onclick=()=>v.paused?run():v.pause();bar.style.transform='';
-  const step=()=>{if(!v.isConnected)return;bar.style.transform='scaleX('+(v.ended?1:v.currentTime/(v.duration||27))+')';requestAnimationFrame(step)};
+  const step=()=>{if(!v.isConnected)return;bar.style.transform='scaleX('+(v.ended?1:v.currentTime/(v.duration||39))+')';requestAnimationFrame(step)};
   d.prepend(v);step();run();$('vdx').focus({preventScroll:true});
 }
 $('vdx').onclick=()=>film(false);
