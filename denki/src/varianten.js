@@ -37,8 +37,8 @@ function kSwitch(x,y,u,a){const w=u*.62,h=u*.36,sd=Math.max(1,u*.027),c=a===1?"k
     +(a===1?kP("o k1",sd,"M"+f1(x-w*.27)+" "+f1(y)+"H"+f1(x-w*.02),' opacity=".75"'):"")+'<circle class="d '+c+'" cx="'+f1(kx)+'" cy="'+f1(y)+'" r="'+f1(h*.33)+'"/>'}
 // Lamp: t = it has to be on. val = current, pop = it has just been lit
 function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=t?"k1":val===0?"k2":"k3",lw=u*.04,ring=(k,w,q)=>'<circle class="'+k+'" stroke-width="'+f1(w)+'" cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(q)+'"/>',halo=m=>'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*m)+'" fill="url(#gh)"/>';
-  // Wrong: filled bright red with "!", so that it can't be taken for a lamp that is off
-  if(er)return ring("d er",0,r*1.04)+kP("o er",lw*.8,"M"+f1(x-r*.42)+" "+f1(y+r*1.2)+"H"+f1(x+r*.42)+"M"+f1(x-r*.32)+" "+f1(y+r*1.48)+"H"+f1(x+r*.32))+kP("o wh",u*.045,"M"+f1(x)+" "+f1(y-r*.55)+"V"+f1(y+r*.08)+"M"+f1(x)+" "+f1(y+r*.5)+"V"+f1(y+r*.52));
+  // Wrong: filled bright red with "!" and a glow like a lit lamp (Jo, 2026-12-24), so that it can't be taken for a lamp that is off
+  if(er)return halo(2.6).replace("#gh","#ge")+ring("d er",0,r*1.04)+kP("o er",lw*.8,"M"+f1(x-r*.42)+" "+f1(y+r*1.2)+"H"+f1(x+r*.42)+"M"+f1(x-r*.32)+" "+f1(y+r*1.48)+"H"+f1(x+r*.32))+kP("o wh",u*.045,"M"+f1(x)+" "+f1(y-r*.55)+"V"+f1(y+r*.08)+"M"+f1(x)+" "+f1(y+r*.5)+"V"+f1(y+r*.52));
   if(!t)return(on?halo(1.7):"")+ring("fg",0,r)+ring("o "+c,lw,r)+'<rect class="d '+c+'" x="'+f1(x-r*.42)+'" y="'+f1(y+r*.95)+'" width="'+f1(r*.84)+'" height="'+f1(r*.45)+'" rx="'+f1(r*.15)+'"/>'+(val===0?ring("o k2",lw*.7,r*.62):"")+kP("o "+c,lw,"M"+f1(x-r*.42)+" "+f1(y+r*.42)+"L"+f1(x+r*.42)+" "+f1(y-r*.42));
   const X=q=>f1(x+q*r),Y=q=>f1(y+q*r);
   return"<g"+(pop?' class="kpop"':"")+">"+(on?halo(2.4):"")+ring("fg",0,r)+(on?'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.95)+'" fill="url(#gb)"/>'
