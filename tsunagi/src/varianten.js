@@ -1,0 +1,94 @@
+// ---- Game types and drawing of the board ----
+// n: name, d: short line in the list, r: rule at the top of the help. {g} and {v}: colours of the two nets (black and violet in Kontrast)
+const MD={
+  classic:{n:"Klassisch",d:"Kabel drehen, bis alle Computer am Server hängen",r:""},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  firewall:{n:"Firewall",d:"Durch rote Mauern führt kein Kabel",r:"Zwischen manchen Feldern steht eine rote Mauer. Dort kann kein Kabel hindurch, auch wenn sich zwei Enden gegenüberliegen."},
+  einbahn:{n:"Einbahn",d:"Daten fließen nur in Pfeilrichtung",r:"An einem Pfeil fließen die Daten nur in eine Richtung, vom Server weg. Zeigt der Pfeil gegen den Strom, geht es dort nicht weiter. Nicht an jedem Pfeil liegt am Ende ein Kabel."},
+  zwei:{n:"Zwei Netze",d:"Zwei Server, jeder versorgt seine Computer",r:"Es gibt zwei Server. Die Farbe am Fuß eines Computers zeigt, zu welchem er gehört. Jedes Kabel gehört am Ende zu einem der beiden Netze, und die Netze dürfen sich nicht berühren."},
+  funk:{n:"Funk",d:"Antennen mit gleicher Zahl sind verbunden",r:"Zwei Antennen mit derselben Zahl sind über Funk verbunden. Was an der einen ankommt, geht bei der anderen weiter."},
+  randlos:{n:"Randlos",d:"Kabel laufen über den Rand auf die andere Seite",r:"Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Außen siehst du blass, was auf der anderen Seite liegt. Felder mit vier Schrauben sitzen fest und stimmen schon."},
+  waben:{n:"Waben",d:"Sechsecke statt Quadrate",r:"Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen."},
+  kreuz:{n:"Kreuzungen",d:"Zwei Kabel auf einem Feld, ohne Kontakt",r:"Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein."},
+  gekoppelt:{n:"Gekoppelt",d:"Felder mit gleichem Buchstaben drehen sich zusammen",r:"Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen."}};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[["Original",["classic","daily"]],["Hindernisse",["firewall","einbahn"]],["Mehr Geräte",["zwei","funk"]],["Anderes Spielfeld",["randlos","waben"]],["Ganz anders",["kreuz","gekoppelt"]]],MDK=GRP.flatMap(g=>g[1]);
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
+// Sizes in cells (width x height); portrait format for the larger ones
+const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZX={waben:{klein:[4,5],mittel:[6,7],gross:[7,10],mega:[9,13]}};
+const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
+// Examples for the start screen, the list and the help: small fixed puzzles
+const EXS={classic:3,firewall:4,einbahn:6,zwei:9,funk:5,randlos:7,waben:3,kreuz:5,gekoppelt:8},EXP={};
+function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])for(let k=0;k<20&&!EXP[m];k++)EXP[m]=NW.generate(m,[4,4],"leicht",EXS[m]+k*100);return EXP[m]}
+// ---- State ----
+// One number per cell: turns since the start (0 to K-1), LK = locked by the player, TC = the player has turned or locked it
+const LK=16,TC=32,rotOf=s=>s.map(v=>v&15),solSt=p=>p.sv.slice();
+// Does cell c show the picture of the solution? (a straight cable looks the same after half a turn)
+const pic=(p,g,c,r)=>p.t[c].map(m=>NW.turn(m,r%g.K,g.K)).sort((a,b)=>a-b).join(),right=(p,g,s,c)=>pic(p,g,c,s[c]&15)===pic(p,g,c,p.sv[c]);
+const mate=(p,c)=>{for(const[a,b]of p.pair||[]){if(a===c)return b;if(b===c)return a}return -1},radioOf=p=>new Map((p.radio||[]).flatMap(([a,b],i)=>[[a,i+1],[b,i+1]]));
+// Cells with a computer
+const comps=p=>{const r=radioOf(p);return p.t.map((_,c)=>c).filter(c=>p.t[c].length===1&&NW.bits(p.t[c][0])===1&&!p.srv.includes(c)&&!r.has(c))};
+// ---- Drawing ----
+// Symbols in units of a cell, centre 0,0 (Jo, 2026-12-24: monitor with a tick once connected, cabinet as server, no filled areas)
+const sLn=d=>'<path class="qn" d="'+d+'"/>',sBx=(x,y,w,h,r)=>'<rect class="qb" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>',
+  S_SRV=sBx(-.29,-.37,.58,.74,.07)+sLn("M-.29-.125H.29M-.29 .125H.29")+[-.245,0,.245].map(y=>sLn("M-.17 "+y+"H.02")+'<circle class="qd" cx=".17" cy="'+y+'" r=".04"/>').join(""),
+  S_SCR=sBx(-.32,-.31,.64,.44,.06),S_FT='<path class="qb" d="M-.065 .13L-.09 .27H.09L.065 .13Z"/>'+sLn("M-.18 .28H.18"),S_TCK=sLn("M-.12-.09L-.035-.005L.13-.175");
+const S_SMALL=.88;
+// net: number of the net or -1, own: net the computer belongs to (Zwei Netze) or undefined
+const comp=(net,own)=>{const k=net<0?"":" l"+net;return'<g transform="scale('+S_SMALL+')"><g class="q'+(own===undefined?k:" l"+own)+'">'+S_FT+'</g><g class="q'+k+'">'+S_SCR+(net>=0&&(own===undefined||own===net)?S_TCK:"")+"</g></g>"};
+const antenna=(net,n)=>'<g class="q'+(net<0?"":" l"+net)+'"><circle class="qb" r=".2"/>'+sLn("M-.28-.16A.32 .32 0 0 0-.28 .16M.28-.16A.32 .32 0 0 1 .28 .16")+'<text class="qt" y=".097">'+n+"</text></g>";
+const padOf=p=>p.mode==="randlos"?.32:.06,padMini=p=>p.mode==="randlos"?.2:.3;
+let clipN=0;
+// st: state per cell. opt: u = px per cell, mini (list), won, anim (start screen: the cells turn into place),
+// err, hin: sets of cells (wrong, just turned by a hint), trn: Map cell -> steps it has just been turned
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L}=NW.light(p,g,rot),pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
+  const A=Array.from({length:K},(_,d)=>[Math.cos(d*2*Math.PI/K),Math.sin(d*2*Math.PI/K)]),at=(d,l)=>(A[d][0]*l).toFixed(3)+" "+(A[d][1]*l).toFixed(3),dirs=m=>[...Array(K).keys()].filter(d=>m>>d&1),col=n=>n<0?"":" l"+n;
+  const own=new Map(p.own||[]),ra=radioOf(p),pr=new Map((p.pair||[]).flatMap(([a,b],i)=>[[a,i],[b,i]])),fx=new Set(p.fix||[]),wl=new Set(p.walls||[]),has=(q,c)=>q&&q.has(c),show=opt.won||opt.anim||mini;
+  const hex=(c,r)=>"M"+[0,1,2,3,4,5].map(i=>{const a=Math.PI/6+i*Math.PI/3;return X(g.P[c][0]+Math.cos(a)*r)+" "+X(g.P[c][1]+Math.sin(a)*r)}).join("L")+"Z",
+    cell=(c,k,i,x)=>g.hex?'<path class="'+k+'"'+(x||"")+' d="'+hex(c,1/Math.sqrt(3)-i)+'"/>':'<rect class="'+k+'"'+(x||"")+' x="'+X(g.P[c][0]-.5+i)+'" y="'+X(g.P[c][1]-.5+i)+'" width="'+f(1-2*i)+'" height="'+f(1-2*i)+'" rx="'+f(.1)+'"/>',
+    put=(c,h,k)=>'<g transform="translate('+X(g.P[c][0])+" "+X(g.P[c][1])+") scale("+(u*(k||1)).toFixed(2)+')">'+h+"</g>",
+    line=(x1,y1,x2,y2,c,w,x)=>'<line class="'+c+'" stroke-width="'+w+'" x1="'+X(x1)+'" y1="'+X(y1)+'" x2="'+X(x2)+'" y2="'+X(y2)+'"'+(x||"")+"/>";
+  let s=mini?'<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>':"",cb="",ic="";
+  // Cells that are locked, screwed down, wrong or just turned by a hint
+  if(!show)for(let c=0;c<g.n;c++){if(st[c]&LK||fx.has(c))s+=cell(c,"nt",.05);if(has(opt.err,c)||has(opt.hin,c))s+=cell(c,has(opt.err,c)?"nt er":"nt hi",.05)}
+  const gw=Math.max(mini?.6:1,u*.028).toFixed(2);
+  if(g.hex)for(let c=0;c<g.n;c++)s+='<path class="gl" fill="none" stroke-width="'+gw+'" d="'+hex(c,1/Math.sqrt(3))+'"/>';
+  else{for(let i=0;i<=g.W;i++)s+=line(i,0,i,g.H,"gl",gw);for(let i=0;i<=g.H;i++)s+=line(0,i,g.W,i,"gl",gw)}
+  // Start screen: the cells turn one after another, from the server outwards
+  const wait=opt.anim?far(p,g,T):null;
+  for(let c=0;c<g.n;c++){const one=T[c].length===1,end=one&&NW.bits(T[c][0])===1;
+    // An end without a partner stops before the edge of its cell
+    const len=d=>{const e=g.ce[c][d],b=(d+K/2)%K;return e>=0&&!wl.has(e)&&T[g.nb[c][d]].some(m=>m>>b&1)?.5:end?.46:.4};
+    let h="";if(one){const l=dirs(T[c][0]);h='<path class="nc'+col(L[c][0])+'" d="'+(l.length===2?"M"+at(l[0],len(l[0]))+"L0 0L"+at(l[1],len(l[1])):l.map(d=>"M0 0L"+at(d,len(d))).join(""))+'"/>'}
+    else T[c].forEach((m,i)=>{const[a,b]=dirs(m),str=b-a===K/2;if(str&&i)h+='<path class="gap" d="M'+at(a,.2)+"L"+at(b,.2)+'"/>';
+      h+='<path class="nc'+col(L[c][i])+'" d="M'+(str?at(a,len(a))+"L"+at(b,len(b)):at(a,.5)+"A.5 .5 0 0 "+(b-a===1?0:1)+" "+at(b,.5))+'"/>'});
+    const tr=opt.trn&&opt.trn.get(c),an=wait&&p.sv[c]?' class="rt dr" style="--a:'+(-(p.sv[c]>K/2?p.sv[c]-K:p.sv[c])*360/K)+"deg;--w:"+(.35+wait[c]*.13).toFixed(2)+'s"':tr?' class="rt tn" style="--a:'+(-tr*360/K)+'deg"':"";
+    cb+=put(c,"<g"+an+">"+h+"</g>");
+    const si=p.srv.indexOf(c);
+    if(si>=0)ic+=put(c,'<g class="q l'+si+'">'+S_SRV+"</g>",mini?1.15:1);
+    else if(ra.has(c))ic+=put(c,antenna(L[c][0],ra.get(c)),mini?1.2:1);
+    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":comp(L[c][0],own.get(c)),mini?1.3:1);
+    if(pr.has(c)){ic+=cell(c,"cp",mini?.08:.06,' stroke-width="'+f(mini?.07:.035)+'"');if(!mini)ic+='<text class="cpt" font-size="'+f(.21)+'" x="'+X(g.P[c][0]-.4)+'" y="'+X(g.P[c][1]-.245)+'">'+String.fromCharCode(65+pr.get(c))+"</text>"}
+    if(!show&&fx.has(c))for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])ic+='<circle class="scw" cx="'+X(g.P[c][0]+a*.38)+'" cy="'+X(g.P[c][1]+b*.38)+'" r="'+f(.035)+'"/>';
+    else if(!show&&st[c]&LK)ic+='<g transform="translate('+X(g.P[c][0]+(g.hex?.22:.37))+" "+X(g.P[c][1]-(g.hex?.4:.36))+") scale("+u.toFixed(2)+')"><rect class="lok" x="-.07" y="-.02" width=".14" height=".11" rx=".025"/><path class="loh" d="M-.042-.02V-.05A.042 .042 0 0 1 .042-.05V-.02"/></g>'}
+  if(p.mode==="randlos"){const id="tsr"+(++clipN),w=g.W*u,h=g.H*u;
+    s+='<g id="'+id+'">'+cb+ic+'</g><g class="gho">'+[[w,0],[-w,0],[0,h],[0,-h]].map(([a,b])=>'<use href="#'+id+'" x="'+a.toFixed(1)+'" y="'+b.toFixed(1)+'"/>').join("")+'</g><rect class="bdr" stroke-dasharray="'+f(.14)+" "+f(.12)+'" stroke-width="'+f(.03)+'" x="'+X(0)+'" y="'+X(0)+'" width="'+w+'" height="'+h+'"/>'}
+  else{s+=cb+ic;if(!g.hex&&!mini)s+='<rect class="bdr" stroke-width="'+f(.035)+'" x="'+X(0)+'" y="'+X(0)+'" width="'+f(g.W)+'" height="'+f(g.H)+'" rx="'+f(.05)+'"/>'}
+  const mid=e=>{const[a,d]=g.E[e];return[g.P[a][0]+A[d][0]*.5,g.P[a][1]+A[d][1]*.5,d]};
+  for(const e of p.walls||[]){const[x,y,d]=mid(e),[a,b]=A[d],q=[x-b*.45,y+a*.45,x+b*.45,y-a*.45];s+=line(...q,"wl1",f(mini?.2:.15));if(!mini)s+=line(...q,"wl2",f(.16),' stroke-dasharray="'+f(.03)+" "+f(.19)+'" stroke-dashoffset="'+f(-.21)+'"')}
+  for(const[e,v]of p.dio||[]){const[x,y,d]=mid(e);s+='<g transform="translate('+X(x)+" "+X(y)+") rotate("+(d*360/K+(v?180:0))+") scale("+(u*(mini?1.4:1)).toFixed(2)+')"><path class="dio" d="M-.1-.15L.16 0L-.1 .15Z"/></g>'}
+  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ts'+(opt.won?" won":mini?" mini":"")+'"'+(p.mode==="randlos"?' style="overflow:hidden"':"")+">"+s+"</svg>"}
+// Steps from the server, along the cables
+function far(p,g,T){const w=Array(g.n).fill(0),seen=new Set(p.srv),q=[...p.srv],ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]]));
+  while(q.length){const c=q.shift(),go=e=>{if(!seen.has(e)){seen.add(e);w[e]=w[c]+1;q.push(e)}};if(ra.has(c))go(ra.get(c));for(let d=0;d<g.K;d++)if(g.nb[c][d]>=0&&T[c].some(m=>m>>d&1)&&T[g.nb[c][d]].some(m=>m>>(d+g.K/2)%g.K&1))go(g.nb[c][d])}
+  return w}
+// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
+// The order is fixed and separate from GRP, so new types don't change earlier days
+const DTYPES=["classic","firewall","waben","funk","kreuz","einbahn","randlos","zwei","gekoppelt"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+function makeDaily(k){let h=1779033703;for(const ch of"ts-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=NW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}
