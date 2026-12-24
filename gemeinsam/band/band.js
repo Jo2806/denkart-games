@@ -13,7 +13,7 @@ const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
 rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
-const T=[...rw.children],A=T.map(t=>t.firstChild),cur=n+GM.findIndex(g=>g[0]===CUR);
+const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
 const jump=x=>{rw.style.scrollSnapType="none";rw.scrollLeft=x;rw.style.scrollSnapType=""};
@@ -24,8 +24,8 @@ function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);co
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
 const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
-// Every time the start screen appears, the current game is in the middle again
-function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?cur:on)*p);rest()}}
+// Every time the start screen appears, "Hauptmenü" (the last of the list) is in the middle again (Jo, 2026-12-25)
+function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?home:on)*p);rest()}}
 rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});
 rw.addEventListener("pointerdown",()=>{go=null});
 // A neighbour moves into the middle first, then it opens. A tap on the current game only plays its example again
@@ -33,6 +33,6 @@ rw.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(e.
   if(i!==Math.round(rw.scrollLeft/p)){go=a.dataset.g===CUR?null:i%n;rw.scrollTo({left:i*p,behavior:"smooth"})}
   else if(a.dataset.g!==CUR)open(a);else{a.classList.remove("play","in");void a.offsetWidth;a.classList.add("play","in")}});
 // Back from another game: the page may come out of the browser's memory as it was left
-addEventListener("pageshow",e=>{if(e.persisted&&step()){A[on].classList.remove("play","in");on=null;jump(cur*step());rest()}});
+addEventListener("pageshow",e=>{if(e.persisted&&step()){A[on].classList.remove("play","in");on=null;jump(home*step());rest()}});
 const o=new ResizeObserver(init);o.observe(box);o.observe(T[0]);init()}
 // ---- End of the band ----

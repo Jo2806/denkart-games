@@ -395,7 +395,7 @@ html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:
 #start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:var(--dim);--s-sd:var(--gold-d);--s-cd:var(--panel);--s-ed:var(--line);--s-bo:1px;
   --s-tt:68px;--s-tg:26px;--s-in:26px;--s-bw:112px;--s-lg:13px;--s-lp:9px;--s-lb:13px;--s-pt:28px;--s-rd:62px;--s-pb:46px;
   position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
-#start>*{flex:none}#start::before{content:"";flex:1.3 0 0px}
+#start>*{flex:none}#start::before{content:"";flex:1.3 0 10px}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
@@ -434,11 +434,12 @@ html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:
 #start #ct:not([hidden])+#go::before{background:var(--s-sd);border:1.5px solid var(--s-fr)}#start #ct:not([hidden])+#go::after{background:var(--gold)}
 #start #ct small{display:block;margin-top:2px;overflow:hidden;font:400 11.5px/1.25 Geist,sans-serif;color:var(--s-sub)}
 .cr em{font-style:normal;color:var(--gold)}
-#start #sft{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:max(6px,calc(var(--bd-m)*.5)) 0 0}#sft #ver{justify-self:end;margin-right:-6px}.cr br{display:none}@media(max-width:480px){.cr br{display:inline}#sft .cr{font-size:11px}}.cr{font-size:11.5px;line-height:1.3;color:var(--dim);white-space:nowrap}
+#start #sft{display:flex;align-items:center;justify-content:space-between;margin:max(6px,calc(var(--bd-m)*.5)) 0 0}#sft #ver{margin-right:-6px}.cr{font-size:11.5px;line-height:1.3;color:var(--dim);white-space:nowrap}
 #ver{padding:8px 6px;background:transparent;border:0;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}#ver:active{opacity:1;background:var(--panel)}
 /* Less height: step by step */
 #start.f1{--s-tt:60px;--s-tg:18px;--s-bw:104px;--s-lg:11px;--s-lp:8px}
 #start.f2{--s-tt:50px;--s-tg:14px;--s-bw:92px;--s-lg:9px;--s-lp:7px;--s-pt:26px;--s-rd:56px;--s-pb:40px}#start.f2 #md{padding-top:12px}
+#start.f3::before,#start.f4::before{flex-basis:6px}
 #start.f3{--s-tt:40px;--s-tg:10px;--s-bw:74px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 7px 4px 11px;font-size:13.5px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
 #start.f4{--s-tg:8px;--s-bw:62px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
 @media(max-width:374px){#start{--s-in:4px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:12px;padding-right:10px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}#start .chg{font-size:13px}}
@@ -458,12 +459,10 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
 /* ---- End of the start screen ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
-   The games as pearls on a gold line, the current one in the middle, "Alle Spiele" below. f1 to f4 (fitStart) make it smaller */
+   The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
 #start{--bd-c:80px;--bd-n:18px;--bd-m:20px;--bd-g:50px}#start.f1{--bd-c:75px;--bd-m:16px;--bd-g:49px}#start.f2{--bd-c:66px;--bd-n:16px;--bd-m:12px;--bd-g:46px}#start.f3{--bd-c:58px;--bd-n:15px;--bd-m:8px;--bd-g:48px}#start.f4{--bd-c:50px;--bd-n:14px;--bd-m:5px;--bd-g:52px}
-@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:46px;--bd-m:2px}#start.f4 #alle{height:32px}}
-#alle{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid var(--s-fr);border-radius:99px;background:var(--s-sd);color:var(--gold);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}#alle::after{content:"";position:absolute;inset:-4px}#start.f3 #alle,#start.f4 #alle{height:34px;padding:0 11px;font-size:14px}html.hc #alle{border:2px solid #000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
-.dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
+@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:46px;--bd-m:2px}}
 html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gd:#f8eed5;--cell:#f7f7f9;--br:#7d6a3c;--ok:#4e9a5f;--oc:#c9a133;--oct:#1d1e22;--no:#b9bcc3;--not:#1d1e22;--wa:#6b7c8f;--main:#d6b565;--mt:#2a2210;--sel:#b38a2c;--off:#8f929a;--noc:#7c1f17;--nox:#7c1f17}html.hc #dkbd{--bg:#fff;--panel:#fff;--tile:#fff;--ln:#000;--ln2:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gd:#fff4c2;--cell:#fff;--br:#000;--ok:#178a3a;--oc:#ffc400;--oct:#000;--no:#c4c4c4;--not:#000;--wa:#0b3d91;--main:#ffd60a;--mt:#000;--bw:2px;--sel:#000;--off:#767676;--noc:#6e0f08;--nox:#6e0f08}
 #start #dkbd{flex:none}
 #dkbd{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#c9b17a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--bw:1px;--sel:#c9b17a;--off:#4b4c51;--noc:#8a322a;--nox:#bd6257;--bd-p:calc(var(--bd-c) + var(--bd-g));--bd-u:calc(var(--bd-c)*.25 - 5px);position:relative;margin:var(--bd-m) -20px 0}
@@ -709,7 +708,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   </div>
   <div id="two"><button class="main" id="ct" hidden></button><button class="main" id="go">Neues Spiel</button></div>
   <nav id="dkbd" aria-label="Spiele"><div class="bd-rw"></div></nav>
-  <div id="sft"><span class="cr">© 2026 <br>Denk<em>art</em> Games</span><a id="alle" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alle Spiele</a><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
+  <div id="sft"><span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
@@ -991,7 +990,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1677,6 +1676,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-25.3":[{h:"„Hauptmenü“ in der Mitte",t:"Die Perlenkette steht beim Öffnen immer auf „Hauptmenü“, von dort wischst du zu jedem Spiel. Der Knopf „Alle Spiele“ entfällt, alles rückt etwas nach unten."}],
   "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
   "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Größe und Schwierigkeit wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
   "2026-12-24.11":[{h:"„Hauptmenü“ in der Kette",t:"Zwischen dem letzten und dem ersten Spiel liegt jetzt eine Perle mit dem Denkart-Logo. Sie führt zur Startseite."}],
@@ -1782,7 +1782,7 @@ const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
 rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
-const T=[...rw.children],A=T.map(t=>t.firstChild),cur=n+GM.findIndex(g=>g[0]===CUR);
+const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
 const jump=x=>{rw.style.scrollSnapType="none";rw.scrollLeft=x;rw.style.scrollSnapType=""};
@@ -1793,8 +1793,8 @@ function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);co
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
 const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
-// Every time the start screen appears, the current game is in the middle again
-function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?cur:on)*p);rest()}}
+// Every time the start screen appears, "Hauptmenü" (the last of the list) is in the middle again (Jo, 2026-12-25)
+function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?home:on)*p);rest()}}
 rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});
 rw.addEventListener("pointerdown",()=>{go=null});
 // A neighbour moves into the middle first, then it opens. A tap on the current game only plays its example again
@@ -1802,7 +1802,7 @@ rw.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(e.
   if(i!==Math.round(rw.scrollLeft/p)){go=a.dataset.g===CUR?null:i%n;rw.scrollTo({left:i*p,behavior:"smooth"})}
   else if(a.dataset.g!==CUR)open(a);else{a.classList.remove("play","in");void a.offsetWidth;a.classList.add("play","in")}});
 // Back from another game: the page may come out of the browser's memory as it was left
-addEventListener("pageshow",e=>{if(e.persisted&&step()){A[on].classList.remove("play","in");on=null;jump(cur*step());rest()}});
+addEventListener("pageshow",e=>{if(e.persisted&&step()){A[on].classList.remove("play","in");on=null;jump(home*step());rest()}});
 const o=new ResizeObserver(init);o.observe(box);o.observe(T[0]);init()}
 // ---- End of the band ----
 </script>
