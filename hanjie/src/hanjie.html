@@ -89,7 +89,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 @keyframes pen{0%{opacity:0;transform:translateY(-14px) scale(.6)}14%{opacity:1;transform:translateY(0) scale(1.12)}26%{transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(6px) scale(1)}100%{opacity:0;transform:translateY(16px) scale(.96)}}
 #brd{display:flex;justify-content:center}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
-.nb0 text,.nm text{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;text-anchor:middle}html.hc .nb0 text{font-weight:700}
+.nb0 text,.nm text,#stk text{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;text-anchor:middle}html.hc .nb0 text,html.hc #stk text{font-weight:700}
+/* Enlarged board: the numbers stay at the edge (#stk), those on the board itself are hidden */
+#bd #stk{position:absolute;pointer-events:none;overflow:visible}#stk:empty{display:none}.zo #brd .num{visibility:hidden}
 .nx{stroke:var(--nx);stroke-linecap:round;fill:none}
 .ner{fill:none;stroke:var(--red);stroke-width:2.6}.nhi{fill:none;stroke:var(--hin);stroke-width:3;opacity:0;animation:nhi 1.8s ease-out}@keyframes nhi{0%,45%{opacity:1}100%{opacity:0}}
 .pop{animation:pop .3s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:50% 50%}@keyframes pop{from{opacity:0;transform:scale(.4)}}
@@ -511,7 +513,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Han<i>jie</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
-  <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
+  <div id="bd"><div class="gs-tile"><div id="brd"></div><svg id="stk" aria-hidden="true"></svg></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pal" class="ctl">
@@ -715,6 +717,7 @@ function render(){
   if(won){$("brd").innerHTML=wonHTML(P,Math.max(120,Math.min(W-52,H-92,380)),artOk);n=ok=1}
   else{if(!LY||LY.p!==P||LY.W!==W||LY.H!==H)LY=Object.assign(layout(P,W,H,Z>1?78:64),{p:P,W,H});
     $("brd").innerHTML=boardSVG(P,st,{L:LY,err:errs,hin,run:drag&&drag.far?drag.run:null})}
+  stick();
   // Counter = rows that fit their numbers as they stand; in Mosaik the numbers with exactly as many filled cells
   if(!won){if(P.mos){n=ok=0;P.mos.forEach((k,i)=>{if(k!=null){n++;if(around(i).filter(c=>st[c]>0).length===k)ok++}})}
     else{n=lines.length;ok=lines.filter((_,i)=>(!P.seen||P.seen.includes(i))&&lineOK(P,st,i)).length}}
@@ -723,6 +726,18 @@ function render(){
   // "Prüfen" turns gold when as many cells are filled as the picture has, but it is not solved
   $("ck").classList.toggle("due",!won&&st.filter(x=>x>0).length>=P.v.filter(x=>x).length);
   $("un").disabled=!hist.length||won}
+// Numbers of the enlarged board: they stand beside the cells while there is room and stop at the edge of the tile, a little larger than usual where they leave enough room.
+// stZ: right and lower edge of the numbers in px of the board, nothing below them can be tapped
+let stZ=null;
+function stick(){const e=$("stk"),b=$("brd");stZ=null;if(zk<=1||won||!LY||P.hex||P.mos){if(e.firstChild)e.innerHTML="";return}
+  const f=Math.max(1,Math.min(zk,1.3,.42*b.offsetWidth/LY.gw,.42*b.offsetHeight/LY.gh)),z=stZ={k:zk,x:zx,y:zy,f,r:Math.max(LY.gw*f,zx+LY.gw*zk),b:Math.max(LY.gh*f,zy+LY.gh*zk)},w=b.offsetWidth,h=b.offsetHeight,n=drag&&drag.far?drag.run.ln[0]:-1;
+  e.style.left=b.offsetLeft+"px";e.style.top=b.offsetTop+"px";e.setAttribute("width",w);e.setAttribute("height",h);
+  const bg="var(--bg)",band=n<0?"":n<P.h?SR(-20,zy+(LY.gh+n*LY.C)*zk,z.r+20,LY.C*zk,"var(--nb)"):SR(zx+(LY.gw+(n-P.h)*LY.C)*zk,-20,LY.C*zk,z.b+20,"var(--nb)");
+  // rows first, then the columns on their own ground, each cut off at the corner
+  e.innerHTML='<defs><clipPath id="skr"><rect x="-20" y="'+z.b+'" width="'+(z.r+20)+'" height="'+(h+40)+'"/></clipPath><clipPath id="skc"><rect x="'+z.r+'" y="-20" width="'+(w+40)+'" height="'+(z.b+20)+'"/></clipPath></defs>'
+    +SR(-20,-20,z.r+20,h+40,bg)+SR(-20,-20,w+40,z.b+20,bg)+(n<P.h?'<g clip-path="url(#skr)">'+band+"</g>":'<g clip-path="url(#skc)">'+band+"</g>")
+    +'<g clip-path="url(#skr)">'+numSVG(P,LY,LY.ok,{...z,only:"r"})+'</g><g clip-path="url(#skc)">'+numSVG(P,LY,LY.ok,{...z,only:"c"})+"</g>"
+    +'<path d="M'+z.r+" "+(h+20)+"V"+z.b+"H"+(w+20)+'" fill="none" stroke="var(--nh)" stroke-width="1.6"/>'}
 const around=i=>{const o=[],x=i%P.w,y=i/P.w|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if(x+a>=0&&y+b>=0&&x+a<P.w&&y+b<P.h)o.push(i+a+b*P.w);return o};
 // Nebel: a finished row uncovers the numbers of its two neighbours
 function clear(){if(!P.seen)return;const h=P.h,n=h+P.w;for(let ch=true;ch;){ch=false;for(let i=0;i<n;i++){if(!(P.seen.includes(i)?lineOK(P,st,i):linesOf(P)[i].every(c=>(st[c]>0?st[c]:0)===P.v[c])))continue;
@@ -740,6 +755,7 @@ function stretch(x,y){const c0=drag.c,[a,b]=LY.at[c0],dx=x-a,dy=y-b;
   const j=Math.max(0,Math.min(best.l.length-1,best.k+Math.round(best.t/best.m)));return{ln:[best.i],cells:best.l.slice(Math.min(j,best.k),Math.max(j,best.k)+1),c:best.l[j]}}
 // One finger always draws, also on the enlarged board; two fingers zoom and move
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>false,
+  set:()=>{$("brd").style.transform=zk>1?zCss():"";stick()},
   stop(){if(drag){st=drag.old;drag=null;render()}}};
 // ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe, Slitherlink and Hanjie) ----
 // Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
@@ -775,7 +791,7 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 // The board got a new size (device turned): show all of it again
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
-$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;const[x,y]=pt(e),c=cellAt(x,y);if(c<0)return;
+$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;const[x,y]=pt(e),c=cellAt(x,y);if(c<0||stZ&&(zx+x*zk<stZ.r||zy+y*zk<stZ.b))return;
   drag={x,y,c,far:false,to:st[c]<0?col:st[c]===0?0:-1,old:st.slice(),key:""};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}});
 $("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;const[x,y]=pt(e);
   if(!drag.far){if(Math.hypot(x-drag.x,y-drag.y)<Math.min(LY.C*.5,14)||cellAt(x,y)===drag.c)return;drag.far=true}
@@ -796,7 +812,7 @@ $("hi").onclick=()=>{if(won||pzAt)return;const wrong=[],miss=[];P.v.forEach((v,i
   if(!L.length&&!P.mos){const all=(2<<P.k)-1,a=new Set();linesOf(P).forEach((l,i)=>{if(P.seen&&!P.seen.includes(i))return;const o=NG.line(l.map(c=>st[c]<0?all:st[c]?1<<st[c]:1),P.cl[i],P.free);if(o)l.forEach((c,j)=>{if(st[c]<0&&NG.one(o[j])&&o[j]>1)a.add(c)})});L=[...a]}
   if(!L.length){const near=miss.filter(i=>LY.at.some((q,j)=>st[j]>0&&Math.hypot(q[0]-LY.at[i][0],q[1]-LY.at[i][1])<LY.C*1.5));L=near.length?near:miss}
   const c=L[rnd(L.length)];hist.push(st.slice());st[c]=P.v[c];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([c]);clear();render();save();
-  {const[x,y]=LY.at[c],q=LY.C*.9;zShow(x-q,y-q,x+q,y+q)}toast(wrong.length?"Fehler korrigiert":"Feld ausgemalt");fin()};
+  {const[x,y]=LY.at[c],q=LY.C*.9;zShow(x-q,y-q,x+q,y+q);if(stZ){const a=stZ.r-zx-(x-q)*zk,b=stZ.b-zy-(y-q)*zk;if(a>0||b>0)zSet(zk,zx+Math.max(0,a),zy+Math.max(0,b))}}toast(wrong.length?"Fehler korrigiert":"Feld ausgemalt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks filled cells and crosses that don't belong where they are
 $("ck").onclick=()=>{if(won||pzAt)return;errs=new Set();P.v.forEach((v,i)=>{if(st[i]>0&&st[i]!==v||st[i]===0&&v)errs.add(i)});render();
@@ -1043,6 +1059,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Zahlen bleiben beim Vergrößern stehen",t:"In Groß und Mega siehst du die Zahlen am Rand jetzt auch, wenn du das Spielfeld vergrößerst."}],
   "2026-12-24.1":[{img:"first",h:"Hanjie ist da",t:"Die Zahlen verraten, welche Felder du ausmalst. Am Ende verwandeln sie sich in ein gemaltes Bild. Neun Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}

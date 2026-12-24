@@ -74,6 +74,13 @@ function layout(p,W,H,max){
   const w=p.w,h=p.h,cs=p.mos?[]:shown(p),row=cs.slice(0,h),col=cs.slice(h),mx=Math.max(1,...col.map(c=>c.length));let C=max||64,fs=0,cw=0,ch=0,gw=0,gh=0;
   for(;C>7;C-=.1){fs=p.mos?0:Math.min(21,Math.max(10.5,C*.52));cw=p.pal?fs*1.28:0;ch=p.pal?fs*1.28+1.5:fs*1.16;gw=p.mos?0:Math.max(...row.map(c=>c.reduce((a,b)=>a+(p.pal?cw+1.5:(b[0]>9?2:1)*fs*.62+fs*.5),0)),fs)+4;gh=p.mos?0:mx*ch+5;if(gw+C*w<=W&&gh+C*h<=H)break}
   const at=[];for(let i=0;i<w*h;i++)at.push([gw+(i%w+.5)*C,gh+((i/w|0)+.5)*C]);return{C,fs,cw,ch,gw,gh,w:gw+C*w,h:gh+C*h,at}}
+// The numbers of a square board. z (enlarged board): k scale, x/y shift, f size of the numbers, r right edge of the row numbers, b lower edge of the column numbers, only: r rows, c columns
+function numSVG(p,L,ok,z){z=z||{k:1,x:0,y:0,f:1,r:L.gw,b:L.gh};const C=L.C*z.k,fs=L.fs*z.f,cw=L.cw*z.f,ch=L.ch*z.f,Z0=["",0];let s="";
+  const num=(a,b,q,d)=>{const t=q[0]||(q[0]===0?"?":"0");if(p.pal&&q[1])s+="<g"+(d?' opacity=".3"':"")+">"+SR(a-cw/2,b-cw/2,cw,cw,colr(p,q[1]),' rx="3.5"')+ST(a,b,fs*.92,t,ctx(p,q[1]))+"</g>";else s+=ST(a,b,t>9?Math.min(fs,C*.74):fs,t,d?"var(--nd)":q[0]===0?"var(--nw)":"var(--nn)")};
+  shown(p).forEach((c,i)=>{const R=i<p.h;if(z.only&&z.only!==(R?"r":"c"))return;const m=R?z.y+(L.gh+(i+.5)*L.C)*z.k:z.x+(L.gw+(i-p.h+.5)*L.C)*z.k;
+    if(p.seen&&!p.seen.includes(i)){const w=Math.min((R?L.gw:L.gh)*z.f-4,L.C*1.5*z.f),q=C*.6,e=' rx="'+(Math.min(w,q)/2).toFixed(1)+'"';s+=R?SR(z.r-w-3,m-q/2,w,q,"var(--nfog)",e):SR(m-q/2,z.b-w-3,q,w,"var(--nfog)",e);return}
+    if(R){let x=z.r-4;for(const q of(c.length?c.slice().reverse():[Z0])){const w=p.pal&&q[1]?cw:(q[0]>9?2:1)*fs*.62;num(x-w/2,m,q,ok[i]);x-=w+(p.pal?1.5:fs*.5)}}
+    else(c.length?c:[Z0]).forEach((q,j,A)=>num(m,z.b-4-ch/2-(A.length-1-j)*ch,q,ok[i]))});return s}
 // o: err/hin sets of cells, demo (no crosses, numbers never pale), anim, seen lines, run: cells of the swipe with [cell of the counter, number]
 function boardSVG(p,st,o){o=o||{};const L=o.L,{C,fs}=L,n=p.v.length,pc=o.anim?i=>' class="pop" style="animation-delay:'+(350+i*1500/n|0)+'ms"':()=>"";let s="",mk="";
   const mark=(i,c)=>p.hex?'<path class="'+c+'" d="'+hexP(L.at[i][0],L.at[i][1],L.r*.86)+'"/>':'<rect class="'+c+'" x="'+(L.at[i][0]-C/2+1).toFixed(1)+'" y="'+(L.at[i][1]-C/2+1).toFixed(1)+'" width="'+(C-2).toFixed(1)+'" height="'+(C-2).toFixed(1)+'" rx="'+(C*.12).toFixed(1)+'"/>';
@@ -89,13 +96,9 @@ function boardSVG(p,st,o){o=o||{};const L=o.L,{C,fs}=L,n=p.v.length,pc=o.anim?i=
     if(o.err&&o.err.has(i))mk+=mark(i,"ner");if(o.hin&&o.hin.has(i))mk+=mark(i,"nhi")}
   if(!p.hex)for(let k=0;k<2;k++){const g=(i,m)=>(i%5===0||i===m)==k,W=k?1.6:1,f=' stroke="var('+(k?"--nh":"--nl")+')" stroke-width="'+W+'"/>',X=L.gw,Y=L.gh;
     for(let x=0;x<=p.w;x++)if(g(x,p.w))s+='<path d="M'+(X+x*C).toFixed(1)+" "+Y.toFixed(1)+"v"+(C*p.h).toFixed(1)+'"'+f;for(let y=0;y<=p.h;y++)if(g(y,p.h))s+='<path d="M'+X.toFixed(1)+" "+(Y+y*C).toFixed(1)+"h"+(C*p.w).toFixed(1)+'"'+f}
-  if(!p.mos){const ok=linesOf(p).map((_,i)=>!o.demo&&lineOK(p,st,i)),cs=shown(p);
+  if(!p.mos){const ok=L.ok=linesOf(p).map((_,i)=>!o.demo&&lineOK(p,st,i));
     if(p.hex)for(const[x,y,t,i]of L.T)s+=ST(x,y,fs,t,ok[i]?"var(--nd)":"var(--nn)");
-    else{const num=(a,b,q,d)=>{const t=q[0]||(q[0]===0?"?":"0");if(p.pal&&q[1])s+="<g"+(d?' opacity=".3"':"")+">"+SR(a-L.cw/2,b-L.cw/2,L.cw,L.cw,colr(p,q[1]),' rx="3.5"')+ST(a,b,fs*.92,t,ctx(p,q[1]))+"</g>";else s+=ST(a,b,t>9?Math.min(fs,C*.74):fs,t,d?"var(--nd)":q[0]===0?"var(--nw)":"var(--nn)")},Z0=["",0];
-      cs.forEach((c,i)=>{const R=i<p.h,k=R?i:i-p.h,m=(R?L.gh:L.gw)+(k+.5)*C;
-        if(p.seen&&!p.seen.includes(i)){const z=Math.min((R?L.gw:L.gh)-4,C*1.5),e=' rx="'+(C*.3).toFixed(1)+'"';s+=R?SR(L.gw-z-3,m-C*.3,z,C*.6,"var(--nfog)",e):SR(m-C*.3,L.gh-z-3,C*.6,z,"var(--nfog)",e);return}
-        if(R){let x=L.gw-4;for(const q of(c.length?c.slice().reverse():[Z0])){const w=p.pal&&q[1]?L.cw:(q[0]>9?2:1)*fs*.62;num(x-w/2,m,q,ok[i]);x-=w+(p.pal?1.5:fs*.5)}}
-        else(c.length?c:[Z0]).forEach((q,j,A)=>num(m,L.gh-4-L.ch/2-(A.length-1-j)*L.ch,q,ok[i]))})}}
+    else s+='<g class="num">'+numSVG(p,L,ok)+"</g>"}
   s+=mk;if(o.run&&o.run.n>1){const[a,b]=L.at[o.run.c],up=b>46?-1:1,y=b+up*(C/2+20);s+=SR(a-17,y-14,34,28,"var(--nw)",' rx="10"')+ST(a,y,17,o.run.n,"var(--nwx)")}
   return'<svg class="nb0" width="'+L.w.toFixed(1)+'" height="'+L.h.toFixed(1)+'" viewBox="0 0 '+L.w.toFixed(1)+" "+L.h.toFixed(1)+'">'+s+"</svg>"}
 // The painting: one of twelve on its sheet, laid exactly over the cells; every picture has a margin of one twentieth around the 20 x 20 units
