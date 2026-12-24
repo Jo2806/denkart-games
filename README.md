@@ -14,7 +14,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `wordle/` | Wordle |
 | `schiffe/` | Schiffe (until 2026-12-22 "Schiffe versenken") |
 | `slitherlink/` | Slitherlink, one closed way (draft name "Rundweg"). Edit the files in `src/`, then run `./build.sh <version>`; it writes `slitherlink.html` |
-| `kakuro/` | Kakuro, so far only the variant Klassisch. Edit `kakuro.html` directly |
+| `kakuro/` | Kakuro in nine variants. Edit `kakuro.html` directly |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
@@ -46,6 +46,8 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 ## Kakuro
 
 - **Rules of every puzzle** (Jo, 2026-12-24): no digit twice in a run, and every combination of digits only once in the whole puzzle, across and down together and in any order (a 6 as 2+4 only once). Every puzzle has exactly one solution and can be solved without guessing.
+- **Variants:** a puzzle is its solution, the variant (`mode`) and, for three of them, marks (`x`: hidden sums, even or odd, larger or smaller). Everything else follows from these in `geo()`. Rules between two cells are in `G.pair`, products and hidden sums in `G.tp`; solver, notes and hints read only these. Every puzzle also needs its variant: without the rule or the marks at least 15 % of the cells stay open (a weaker one is taken only when the time runs out).
+- Malnehmen (products up to four digits, runs up to 4 cells) and Sechsecke have no Mega. Plus und Mal multiplies only runs of up to 3 cells (4 in Klein). Verdeckte Summen in Mega are made from the stock of Klassisch, Abstand in Mega comes from its own stock.
 - Leicht in Mega comes from a stock inside the page, because generating it takes too long on a phone. Schwer in Mega falls back to a stock.
 - Groß and Mega can be zoomed with two fingers inside the board tile and moved with one. There a cell is selected when the finger lifts, not when it touches.
 - The line above the digits (`#km`): hint and combination buttons always stay in the page and only fade. Replacing one by the other left holes in the text on the iPhone.
