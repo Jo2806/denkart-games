@@ -313,18 +313,15 @@ html.gt.gs #toast{top:calc(var(--st) + 64px)}
 #sp .mb{width:min(320px,78vw)}
 .ex{display:flex;justify-content:center;margin:2px 0 14px}
 .ex .mb{width:170px}
-/* Anleitung wie bei Brücken: Spielarten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
+.ex .ms{width:min(250px,100%);display:block}
+/* Help as in Brücken: the selected game type in a gold box on top, the general rules below, rows with a symbol on the left */
 #mb.hlp{padding:20px 20px 12px;text-align:left}
 .hlp h3.sc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 10px;font-weight:500}
-.hsp{display:flex;gap:12px;align-items:center;border:1px solid transparent;border-radius:14px;padding:8px 10px;margin:0 -10px 4px}
-.hsp.on{background:var(--gold-d);border-color:var(--gold)}
-.hsp .mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.hsp .mi svg{width:44px;height:44px;display:block}
-.hsp h3{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--tx)}
-.hsp.on h3{color:var(--gold)}
-.hsp h3 small{font-size:12px;font-weight:400;color:var(--dim)}
-.hbox .hsp p{margin:0;font-size:13.5px;line-height:1.4;color:var(--dim)}
-.hbox .hsp.on p{color:var(--tx)}
+.hmd{display:flex;gap:12px;align-items:flex-start;background:var(--gold-d);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.hmd .mi{flex:none;width:56px;height:56px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.hmd .mi svg{width:48px;height:48px;display:block}
+.hmd h3{margin:0 0 6px;color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.hbox .hmd p{color:var(--tx);margin:0;font-size:14px;line-height:1.45}
 .hbox p.hn2{font-size:13px;margin:10px 0 0}
 .hi{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;line-height:1.35;color:var(--dim)}
 .hi b{color:var(--tx);font-weight:600}
@@ -362,7 +359,7 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
 html.lt .main,html.lt #wnok,html.lt #pzb{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt .len,html.lt .ib,html.lt .hx,html.lt .nb,html.lt .pb,html.lt .vb,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f;box-shadow:none}
-html.lt .len.on,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .len.on,html.lt .mo.on,html.lt .hmd,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.lt .hs tr.hl td{border-color:#b38a2c}
 html.lt .hst{background:#f7f7f9}
 html.lt #mo,html.lt #hs,html.lt #sp,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
@@ -391,7 +388,7 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
 html.hc .main,html.hc #wnok,html.hc #pzb{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc .len,html.hc .ib,html.hc .hx,html.hc .nb,html.hc .pb,html.hc .vb,html.hc #res,html.hc .hsx0{border:2px solid #000}
 html.hc .main.dng{border-color:#8a4a4a}
-html.hc .len.on,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+html.hc .len.on,html.hc .mo.on,html.hc .hmd,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
 html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small{opacity:1}
 html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
 html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
@@ -907,7 +904,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1319,22 +1316,24 @@ function settings(){const z=$("app").hidden?cfg.sz:gSz,m=$("app").hidden?cfg.md:
 $("al").onclick=toggleAuto;$("bk").onclick=showStart;
 // The digit colors in words: [givens, own digits], they differ per theme
 const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
-function helpEx(){try{const p=SC.generate(6,2,3,1,99);return'<div class="ex">'+miniBoard(6,2,3,i=>p.giv[i]?[SYM[p.giv[i]-1],"g"]:[SYM[p.sol[i]-1],""],13)+"</div>"}catch(e){return""}}
-const MDR={classic:"Jede Ziffer steht in jeder Zeile, jeder Spalte und jeder umrandeten Box genau einmal. Bei 12×12 und 16×16 stehen A bis G für 10 bis 16.",diag:"Wie Klassisch, und auch auf den beiden langen Diagonalen steht jede Ziffer genau einmal.",windoku:"Wie Klassisch, dazu enthalten vier farbige Zusatzblöcke jede Ziffer einmal. Nur 9×9.",jigsaw:"Statt Boxen gibt es unregelmäßige Bereiche, jeder enthält jede Ziffer genau einmal. 6×6 und 9×9.",killer:"Die Ziffern in einem gestrichelten Käfig ergeben die Zahl in seiner Ecke, ohne doppelte Ziffer im Käfig. Kaum Vorgaben. 6×6 und 9×9."};
+// Solved example: a small classic board, for the other game types their own board (6x6 when playing 6x6)
+function helpEx(){try{const c=gMd==="classic",p=c||N===6?SC.generate(6,2,3,1,99,400,{mode:gMd}):demoP(gMd),f=i=>p.giv[i]?[SYM[p.giv[i]-1],"g"]:[SYM[p.sol[i]-1],""];
+  return'<div class="ex">'+(c?miniBoard(6,2,3,f,13):mbSvg(p,f))+"</div>"}catch(e){return""}}
+// Extra rule of each game type, shown on top of the help. Classic has none: the general rules are all there is.
+const MDR={diag:"Auch auf den beiden langen Diagonalen steht jede Ziffer genau einmal.",windoku:"Zusätzlich enthält jeder der vier farbigen Zusatzblöcke jede Ziffer genau einmal.",jigsaw:"Statt der Boxen gibt es unregelmäßig geformte Bereiche. Auch in ihnen steht jede Ziffer genau einmal.",killer:"Die Ziffern in einem gestrichelten Käfig ergeben zusammen die Zahl in seiner Ecke. Im Käfig kommt keine Ziffer doppelt vor. Dafür gibt es kaum Vorgaben."};
 // Help symbols: one cell of the board in its real colors (bg, digit color, optional frame)
 function hCell(t,bg,fg,fr,w){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="'+bg+'"'+(fr?' stroke="'+fr+'" stroke-width="2.4"':' stroke="var(--line)"')+'/><text x="18" y="25" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="20" font-weight="'+(w||500)+'" fill="'+fg+'">'+t+"</text></svg>"}
 function hNotes(){let t="";[1,3,4,7,9].forEach(d=>{const r=Math.floor((d-1)/3),c=(d-1)%3;t+='<text x="'+(8+c*10)+'" y="'+(11.5+r*10)+'" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="8.5" fill="var(--nt)">'+d+"</text>"});return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="var(--c0)" stroke="var(--line)"/>'+t+"</svg>"}
 function hDots(){return'<svg viewBox="0 0 40 14" width="40" height="14">'+["var(--v1)","var(--v2)","var(--v3)"].map((c,i)=>'<circle cx="'+(7+i*13)+'" cy="7" r="5" fill="'+c+'"/>').join("")+"</svg>"}
 function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>"}
-function help(){
+function help(){const m=MDR[gMd]?gMd:"",box=m==="jigsaw"?"Bereich":"Box",sees={diag:", auch auf der Diagonale",windoku:", auch im Zusatzblock",killer:", auch im Käfig"}[m]||"";
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+
-  '<h3 class="sc" style="margin-top:0">Spielarten</h3>'+
-  MDK.map(k=>'<div class="hsp'+(k===gMd?" on":"")+'"><div class="mi">'+mbSvg(demoP(k),null,{small:1})+'</div><div><h3>'+MD[k].n+(k===gMd?" <small>· dein Spiel</small>":"")+"</h3><p>"+MDR[k]+"</p></div></div>").join("")+
-  '<p class="hn2">Die Spielart wählst du auf der Startseite. Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
+  (m?'<div class="hmd"><div class="mi">'+mbSvg(demoP(m),null,{small:1})+'</div><div><h3>Spielart: '+MD[m].n+"</h3><p>"+MDR[m]+"</p></div></div>":"")+
+  '<p>Fülle das Gitter so, dass jede Ziffer in jeder Zeile, in jeder Spalte und in '+(m==="jigsaw"?"jedem umrandeten Bereich":"jeder umrandeten Box")+" genau einmal steht. Du spielst mit "+(N>9?"1 bis 9 und den Buchstaben A bis "+SYM[N-1]+" für 10 bis "+N:"den Ziffern 1 bis "+N)+".</p>"+helpEx()+
   '<h3 class="sc">Felder</h3>'+
   hRow(hCell(7,"var(--cg)","var(--gv)",0,600),"<b>Vorgabe</b> oder Tipp-Ziffer, fest und "+thWords()[0]+".")+
   hRow(hCell(4,"var(--c0)","var(--ow)"),"<b>Deine Ziffer</b> in "+thWords()[1]+".")+
-  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> Alle Felder, die es „sieht“, sind blau hinterlegt, auch Diagonale, Zusatzblock oder Käfig.")+
+  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> Alle Felder, die es „sieht“, sind blau hinterlegt"+sees+".")+
   hRow(hCell(4,"var(--sm)","var(--smt)"),"<b>Gleiche Ziffern</b> sind kräftiger blau. Beides lässt sich in den Einstellungen abschalten.")+
   hRow(hNotes(),"<b>Notizen</b>: kleine Kandidaten im Feld.")+
   hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: Widerspruch oder falsche Ziffer nach Prüfen.")+
@@ -1345,7 +1344,7 @@ function help(){
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
-  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, verschwindet sie aus den Notizen von Zeile, Spalte und Box.",1)+
+  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Steht eine Ziffer schon in Zeile, Spalte oder "+box+", wird sie in deinen Notizen blass, bleibt aber stehen.",1)+
   hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die möglichen Ziffern. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Ziffer oder trägt eine ein, die sich mit einem Schritt finden lässt, und sagt warum. Kostet 30 Sekunden.",1)+
   hRow(IC("check",22),"<b>Prüfen</b> markiert falsche Ziffern rot.",1)+
@@ -1357,7 +1356,8 @@ function help(){
   hRow(dia("leicht",20),"<b>Leicht:</b> nur Einzelkandidaten. Hier passt nur eine Ziffer, oder diese Ziffer passt nur hierhin.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> zusätzlich Paare und Block-Zeilen-Wechselwirkungen.")+
   hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Drillinge, X-Wing, Swordfish und XY-Wing.")+
-  '<p class="hn2">Bei Killer gehören die Ziffernkombinationen der Käfige schon zu Leicht, die Summenregel (45 je Zeile, Spalte und Box bei 9×9) zu Mittel.</p>');
+  (m==="killer"?'<p class="hn2">Die Ziffernkombinationen der Käfige gehören schon zu Leicht, die Summenregel ('+N*(N+1)/2+" je Zeile, Spalte und Box) zu Mittel.</p>":"")+
+  '<p style="margin-top:16px">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt, in jeder Spielart. Weitere Spielarten wählst du auf der Startseite.</p><button class="main" id="hpok">Los geht’s</button>');
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
@@ -1494,6 +1494,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Anleitung passend zur Spielart",t:"Oben steht nur noch die Spielart, die du gerade spielst, darunter folgen die allgemeinen Regeln. Der Hinweis zu den Notizen stimmt jetzt auch wieder: Erledigte Ziffern werden blass und bleiben stehen."}],
   "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Mit einem Finger verschiebst du es. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.7":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
   "2026-12-23.6":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
