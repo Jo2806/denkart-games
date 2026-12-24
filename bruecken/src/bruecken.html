@@ -132,26 +132,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .hx{width:36px;height:36px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:16px}
 .hbox p{color:var(--dim);margin:0 0 14px;font-size:14px;line-height:1.45}
 .hbox p b{color:var(--tx);font-weight:600}
-.hsn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.hsn .len{height:38px;border-radius:10px;font-size:15px}
-#hs{padding-left:8px;padding-right:8px}
-#hs .hbox{padding:16px 10px}
-.hst{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow-x:auto;overflow-y:hidden;text-align:center}
-.hst.sm{max-height:min(calc(34vh / var(--z,1)),250px);overflow-y:auto;margin-top:8px}
-.hs{width:100%;border-collapse:separate;border-spacing:0;font:500 12px "Geist Mono",monospace;white-space:nowrap}
-.hs th{background:var(--panel);font:500 10px Geist,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);height:30px;padding:0 3px;position:sticky;top:0;z-index:1}
-.hs td{height:34px;padding:0 3px;border-top:1px solid var(--line)}
-.hs td .dia{vertical-align:-1px}
-.hs tr.tp td:first-child{color:var(--gold);font-weight:700}
-.hs tr.hl td{background:var(--gold-d);color:var(--gold);font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
-.hs tr.hl td:first-child{border-left:1px solid var(--gold)}
-.hs tr.hl td:last-child{border-right:1px solid var(--gold)}
-/* Last place: the frame follows the rounded corners of the list (radius of .hst minus its border) */
-.hs tr.hl:last-child td:first-child{border-bottom-left-radius:var(--hr,11px)}
-.hs tr.hl:last-child td:last-child{border-bottom-right-radius:var(--hr,11px)}
-.hsf{margin-top:14px;text-align:center}
-.hsx0{height:34px;padding:0 14px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--dim);font-size:13px}
-.hsq p{color:var(--tx);font-size:14px;line-height:1.4;margin:0 0 10px}
 .hsb2{display:flex;gap:8px}
 .hsb2 .main{margin-top:0;height:46px;font-size:15px;flex:1}
 .hint{margin-top:8px;text-align:center;color:var(--dim);font-size:12px;line-height:1.45}
@@ -215,12 +195,6 @@ html.hc .by.ok .by0,html.hc .by.ok .by1{stroke:#000}html.hc .tl.ok rect{fill:#ff
 .gl.gr{stroke:var(--gd);stroke-dasharray:3 4}
 .won .bl.c1{stroke:var(--wb)}
 .mini .is :is(circle,rect){fill:var(--tile);stroke:var(--mis)}.mini .is.c1 :is(circle,rect){stroke:var(--mvs)}.mini .gl{stroke:var(--mgl)}.mbg{fill:var(--mbg)}
-.hsn{display:block}
-.hsm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px 8px;padding:0 10px}
-.hsm::-webkit-scrollbar{display:none}
-.hsm .len{flex:none;height:34px;padding:0 13px;border-radius:999px;font-size:13.5px}
-.hsz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.hsz .len{height:38px;border-radius:10px;font-size:15px}
 #demo svg{width:min(250px,64vw);height:auto;max-width:100%}
 /* Update-Hinweis (wie Wördle): erscheint, wenn online eine neuere Version liegt; Antippen speichert die Runde und lädt neu */
 #upd{position:fixed;left:50%;top:var(--st);transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw / var(--z,1) - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:40;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s;text-align:left}
@@ -294,7 +268,6 @@ html.lt .swr[aria-checked="true"] i{background:#d6b565}html.lt .swr i{background
 html.lt #mo,html.lt #hs,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
 html.lt .hbox{box-shadow:0 18px 50px rgba(20,22,30,.22)}
 html.lt .mdb,html.lt .wmenu{background:var(--panel);box-shadow:0 18px 44px rgba(20,22,30,.22)}
-html.lt .hst{background:#f7f7f9}html.lt .hs tr.hl td{border-color:#b38a2c}
 html.lt .wnh strong{color:#2456b3}html.lt .wnpic{background:#f5f5f7}html.lt .wnpic .ul{stroke:#f5f5f7}html.lt .wnb{box-shadow:0 8px 22px rgba(40,60,110,.3)}
 html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* Kontrast: Schwarz auf Weiß, 2-px-Rahmen, kräftige Farben, keine Schatten */
@@ -509,6 +482,55 @@ html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{bo
 .sx-g{display:flex;gap:2px}.sx-g div{height:28px;min-width:4px;border-radius:4px;border:var(--sx-bo);display:flex;align-items:center;padding-left:9px;font-size:13.5px;font-weight:600;overflow:hidden}.sx-g .s{padding:0}
 .sx-e{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:13px;color:var(--dim)}.sx-e i{display:inline-block;width:11px;height:11px;border-radius:3px;border:var(--sx-bo);margin-right:6px;vertical-align:-1px}.sx-e b{font-weight:600;color:var(--tx);margin-left:5px}
 @keyframes sxx{from{transform:scaleX(0)}}@keyframes sxy{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){.sx-k i,.sx-b i{animation:none}}
+/* ---- High score lists (the same block in every game; Jo, 2026-12-24). Names and variables start with bl- ---- */
+:root{--bl-h:#36373b;--bl-hl:#4a4b50;--bl-x:#44464b;--bl-xl:#56585e;--bl-m:#c9b17a;--bl-mx:#1b1c1e;--bl-on:#c9b17a;--bl-onx:#1b1c1e;--bl-onb:#c9b17a;--bl-g:linear-gradient(100deg,#2a2519,#40371f);--bl-f:#c9b17a;--bl-p:#1b1c1e;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:1px}
+html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#c79f3f;--bl-1x:#2a2210;--bl-2:#a9acb4;--bl-2x:#1d1e22;--bl-3:#a56f40}
+html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl-mx:#000;--bl-on:#fff4c2;--bl-onx:#000;--bl-onb:#000;--bl-g:#fff4c2;--bl-f:#000;--bl-p:#fff;--bl-1:#ffd60a;--bl-1x:#000;--bl-2:#d6d6d6;--bl-2x:#000;--bl-3:#fff;--bl-3x:#000;--bl-w:2px}
+/* The dialog keeps its upper edge, so nothing moves under the finger when the lists differ in length */
+#hs{padding:calc(var(--st) + 8px) 12px calc(var(--bp) + var(--gapb,0px) + 16px);align-items:flex-start}
+#hs .hbox{display:flex;flex-direction:column;max-width:480px;padding:0;overflow:hidden;background:var(--bg);text-align:left}
+#hs .hh{flex:none;margin:0;padding:12px 12px 12px 20px;background:var(--bl-h);border-bottom:var(--bl-w) solid var(--bl-hl)}#hs .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+#hs .hx{flex:none;width:40px;height:40px;padding:0;border-radius:11px;font-size:16px;background:var(--bl-x);border:var(--bl-w) solid var(--bl-xl);color:var(--tx)}
+#hsbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:10px;font-variant-numeric:tabular-nums}#hsbody>*{flex:none}
+/* Choice as on the start screen */
+.bl-c{border-radius:16px;background:var(--tile);border:var(--bl-w) solid var(--bl-f);overflow:hidden}
+.bl-t{width:100%;display:flex;align-items:center;gap:12px;margin:0;padding:8px 10px 8px 8px;background:var(--bl-g);border-radius:0;text-align:left;color:var(--gold)}.bl-t b{flex:1;min-width:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+.bl-i{flex:none;width:48px;height:48px;border-radius:10px;background:var(--bl-p);box-shadow:inset 0 0 0 var(--bl-w) var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}.bl-i svg{display:block;width:40px;height:40px}
+.bl-n{flex:none;display:flex;align-items:center;gap:5px;padding:6px 7px 6px 12px;border-radius:99px;background:var(--bl-m);color:var(--bl-mx);font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap}html.hc .bl-n{box-shadow:0 0 0 2px #000}
+.bl-z{padding:7px 8px;border-top:var(--bl-w) solid var(--bl-f)}.bl-z>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:11px;background:var(--bg)}html.hc .bl-z>div{padding:1px;border:2px solid #000}
+.bl-z button{min-width:0;height:36px;padding:0;border:var(--bl-w) solid transparent;border-radius:9px;background:none;font-size:14.5px;font-weight:600;color:var(--tx)}.bl-z button:disabled{opacity:.3}.bl-z .on{background:var(--bl-on);border-color:var(--bl-onb);color:var(--bl-onx)}
+/* Podium. Long words shrink with --n (number of letters) */
+.bl-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;padding:11px 12px 0;border-radius:16px;background:var(--panel);border:var(--bl-w) solid var(--line);overflow:hidden}
+.bl-p>*{container-type:inline-size;min-width:0;padding:0;background:none;text-align:center;color:inherit}
+.bl-p b{display:block;font-size:min(16.5px,calc(100cqi / (var(--n) * .72)));line-height:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.bl-p .f b{font-size:min(20px,calc(100cqi / (var(--n) * .72)));line-height:23px;color:var(--gold)}
+.bl-p small{display:flex;align-items:center;justify-content:center;gap:4px;margin:2px 0 5px;font-size:min(12px,calc(100cqi / (var(--k) * .57)));line-height:15px;color:var(--dim);white-space:nowrap}
+.bl-p i{display:flex;flex-direction:column;align-items:center;padding-top:5px;border-radius:8px 8px 0 0;font-style:normal;font-size:18px;font-weight:700;line-height:1}html.hc .bl-p i{padding-top:3px;border:2px solid #000;border-bottom:0}
+.bl-p u{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:11px;font-weight:500;line-height:12px;text-decoration:none}.bl-p u svg{width:6px;height:10px}
+/* List */
+.bl-l{padding:3px 14px;border-radius:16px;background:var(--panel);border:var(--bl-w) solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.bl-l.sm{position:relative;max-height:min(calc(34vh / var(--z,1)),270px);margin-top:8px;padding:3px 12px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
+.bl-r{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:6px 0;background:none;border-radius:0;text-align:left;color:inherit}.bl-r+.bl-r{border-top:1px solid var(--line)}.bl-l.go .bl-r{grid-template-columns:28px 1fr auto 9px}button.bl-r:active,button.bl-pc:active{opacity:.6}
+.bl-k{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:600;color:var(--dim)}
+.bl-k.p1{background:var(--bl-1);color:var(--bl-1x)}.bl-k.p2{background:var(--bl-2);color:var(--bl-2x)}.bl-k.p3{background:var(--bl-3);color:var(--bl-3x)}html.hc .bl-k.p1,html.hc .bl-k.p2,html.hc .bl-k.p3{border:2px solid #000}
+.bl-r b{display:block;font-size:17.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}.bl-r small{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--dim)}.bl-r small svg{flex:none;color:var(--gold)}
+.bl-e{text-align:right;font-size:12.5px;line-height:1.3;color:var(--dim);white-space:nowrap}.bl-e b{font-size:16px;color:var(--tx)}
+.bl-v{flex:none;display:block;color:var(--gold)}.bl-p .bl-v{color:inherit}
+.bl-l .hl{position:relative;border-top-color:transparent}.bl-l .hl+.bl-r{border-top-color:transparent}.bl-l .hl>*{position:relative}.bl-l .hl::before{content:"";position:absolute;inset:0 -8px;border-radius:12px;background:var(--gold-d);border:max(1.5px,var(--bl-w)) solid var(--bl-f)}.bl-l .hl .bl-k:not(.p1):not(.p2):not(.p3),.bl-l .hl b{color:var(--gold)}
+.bl-l sup,.bl-p sup,.bl-h sup{font-size:.7em;position:relative;top:-.45em;vertical-align:baseline;line-height:0}
+.bl-h{padding:0 6px;text-align:center;font-size:13px;line-height:1.4;color:var(--dim)}
+.bl-0{padding:34px 14px;border:var(--bl-w) dashed var(--line);border-radius:16px;text-align:center;font-size:14px;color:var(--dim)}
+.bl-a{width:100%;height:42px;border:var(--bl-w) solid var(--line);border-radius:12px;background:transparent;font-size:14px;font-weight:600;color:var(--dim)}
+.bl-q{padding:14px;border-radius:16px;background:var(--panel);border:var(--bl-w) solid var(--line);font-size:14px;line-height:1.4}.bl-q .hsb2{margin-top:12px}
+/* All variants with the best result of every size */
+.bl-w{display:flex;flex-direction:column;gap:8px}
+.bl-o{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--panel);border:var(--bl-w) solid var(--line)}.bl-o.on{background:var(--bl-g);border-color:var(--bl-f)}
+.bl-o .bl-i{grid-row:1/3;width:56px;height:56px;border-radius:12px;padding:0}.bl-o .bl-i svg{width:48px;height:48px}
+.bl-pn{padding:2px 0;background:none;border-radius:0;text-align:left;font-size:16px;font-weight:600;line-height:1.25;color:inherit}.on>.bl-pn{color:var(--gold)}
+.bl-g{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.bl-g.w{gap:3px}
+.bl-pc{container-type:inline-size;min-width:0;height:42px;padding:0;border-radius:9px;background:var(--bg);border:1px solid var(--line);text-align:center;color:inherit}.bl-pc small{display:block;font-size:11px;line-height:14px;font-weight:400;color:var(--dim)}.bl-pc b{display:block;font-size:min(13.5px,calc(100cqi / (var(--n) * .6)));line-height:17px;font-weight:600;white-space:nowrap}
+.bl-pc:disabled{visibility:hidden}.bl-pc.no b{color:var(--dim)}.bl-pc.on{background:var(--bl-on);border-color:var(--bl-onb);color:var(--bl-onx)}.bl-pc.on small,.bl-pc.on b{color:inherit}html.lt .bl-pc.on{background:#fff}
+@media(max-width:389px){.bl-t{gap:9px}.bl-t b{font-size:16.5px}.bl-n{padding:5px 6px 5px 10px;font-size:12.5px}}
+@media(max-width:350px){.bl-n span{display:none}.bl-r,.bl-l.go .bl-r{column-gap:7px}.bl-r b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -551,7 +573,7 @@ html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{bo
 <div id="wn" hidden><div class="hbox"><div class="hh"><h2>Was ist neu</h2><button class="hx" id="wnx">✕</button></div><div class="wv" id="wnv"></div><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 <div id="toast"></div>
 <div id="mo" hidden><div class="hbox" id="mb"></div></div>
-<div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
+<div id="hs" hidden><div class="hbox" role="dialog" aria-modal="true" aria-labelledby="hst"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx" aria-label="Schließen">✕</button></div><div id="hsbody"></div></div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
 /*__CORE__*/
@@ -931,7 +953,7 @@ function sail(){const gs=[...document.querySelectorAll("#brd .sh")];if(!gs.lengt
 function fin(){if(won||!solved())return;won=true;zOff();tEnd=Date.now();drag=null;render();spinQ();sail();ls.del("hb-game");
   const ms=tEnd-t0,k="hb-n-"+gLv,b="hb-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:gMd,z:gSz,l:gLv,t:ms});
   const hkey=hk(gMd,gSz),rank=hsAdd({l:gLv,w:P.w,h:P.h,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(gMd,gSz,rank-1)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
@@ -994,32 +1016,53 @@ $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
   else if(t.id==="nw")newGame();
   else if(t.id==="cf")showStart()};
 // ---- Highscores (stored locally): one list of 20 places per game size, ranked by time ----
-const HS_N=20;let hsRs=false,hsCur="mittel",hsMd="classic";
+const HS_N=20;
 const hsName=(m,z)=>(m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function hsLoad(k){try{const a=JSON.parse(ls.get("hb-hs-"+k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function hsAdd(e,k){const a=hsLoad(k);let i=a.findIndex(x=>e.t<x.t);if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);ls.set("hb-hs-"+k,JSON.stringify(a));return i+1}
 function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
 function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
-function hsTable(k,hl,sm){const a=hsLoad(k).slice(0,HS_N);
-  if(!a.length)return'<div class="hse">Noch keine Einträge</div>';
-  return'<div class="hst'+(sm?" sm":"")+'"><table class="hs"><thead><tr><th>Platz</th><th>Stufe</th><th>Tipps</th><th>Zeit</th><th>Datum</th></tr></thead><tbody>'+a.map((e,i)=>'<tr class="'+(i===hl?"hl ":"")+(i<3?"tp":"")+'"><td>'+(i+1)+"</td><td>"+(LV[e.l]?dia(e.l,11):"–")+"</td><td>"+(e.k||"–")+"</td><td>"+fm1(e.t)+"</td><td>"+fd(e.d)+"</td></tr>").join("")+"</tbody></table></div>"}
-function hsFoot(k,ask){if(!hsRs||!hsLoad(k).length)return"";
-  if(!ask)return'<div class="hsf"><button class="hsx0" id="hsrst">Liste zurücksetzen</button></div>';
-  return'<div class="hsf hsq"><p>Die Liste „Bestenliste '+hsName(hsMd,hsCur)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.</p><div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>'}
-function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;hsCur=z;const k=hk(hsMd,z);
-  $("hst").textContent="Bestenliste";
-  $("hsn").innerHTML='<div class="hsm">'+MDK.map(q=>'<button class="len'+(q===hsMd?" on":"")+'" data-hm="'+q+'">'+MD[q].n+"</button>").join("")+'</div><div class="hsz">'+SZK.map(q=>'<button class="len'+(q===z?" on":"")+'" data-n="'+q+'">'+SZ[q].n+"</button>").join("")+"</div>";
-  $("hsbody").innerHTML=hsTable(k,-1,false)+(hsLoad(k).length?'<div class="hint">Stufe: '+dia("leicht",10)+" leicht · "+dia("mittel",10)+" mittel · "+dia("schwer",10)+" schwer</div>":"")+hsFoot(k,false);$("hs").hidden=false;
-  const on=$("hsn").querySelector(".hsm .on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
-$("hsn").onclick=e=>{const b=e.target.closest("[data-n],[data-hm]");if(!b)return;if(b.dataset.hm)openHs(hsCur,undefined,b.dataset.hm);else openHs(b.dataset.n)};
+const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("hb-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>mini(m),
+  main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+(e.k>1?" Tipps":" Tipp"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+" T.":""),
+  best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielarten. Tippen öffnet die Liste."};
+// ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
+// This only reads the stored lists. They change in hsAdd() (new entry) and HL.clear() (reset after a question), nowhere else.
+let hsRs=false,hsCur=HL.z0,hsMd="classic",hsPk=false,hsAsk=false;
+const BL=(()=>{
+  const Z=HL.sizes,one=m=>HL.one&&HL.one(m),ok=(m,z)=>!HL.ok||HL.ok(m,z),len=h=>Math.max(1,h.replace(/<svg.*?<\/svg>/g,"??").replace(/<[^>]*>/g,"").length);
+  const V='<svg class="bl-v" viewBox="0 0 9 16" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 8l-6 6.5"/></svg>';
+  const DN='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  // An entry that can be opened is a button, any other one just a line
+  const el=(c,e,i,m,z,s,h)=>HL.tap&&HL.tap(e,m)?'<button class="'+c+'" data-bi="'+i+'" data-m="'+m+'" data-z="'+z+'"'+s+">"+h(V)+"</button>":'<div class="'+c+'"'+s+">"+h("")+"</div>";
+  const row=(e,i,m,z,hl)=>{const r=HL.end?HL.end(e,m):"",s=HL.sub(e,m);
+    return el("bl-r"+(i===hl?" hl":""),e,i,m,z,"",v=>'<span class="bl-k p'+(i+1)+'">'+(i+1)+"</span><span><b>"+HL.main(e,m)+"</b>"+(s?"<small>"+s+"</small>":"")+'</span><span class="bl-e">'+(r?"<b>"+r+"</b>":"")+fd(e.d)+"</span>"+v)};
+  const rows=(a,from,m,z,hl,sm)=>'<div class="bl-l'+(sm?" hst sm":"")+(HL.tap&&a.slice(from).some(e=>HL.tap(e,m))?" go":"")+'">'+a.map((e,i)=>i<from?"":row(e,i,m,z,hl)).join("")+"</div>";
+  const podium=(a,m,z)=>'<div class="bl-p">'+[1,0,2].map(i=>{const e=a[i];if(!e)return"<div></div>";const t=HL.main(e,m),s=HL.pod(e,m);
+    return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="Platz '+(i+1)+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
+  function list(){const m=hsMd,z=hsCur,a=HL.list(m,z);
+    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+MDK.length+" <span>Spielarten</span>"+DN+"</span>")+"</button>"
+      +(one(m)?"":'<div class="bl-z"><div>'+Z.map(([k,n])=>'<button data-bz="'+k+'"'+(k===z?' class="on" aria-pressed="true"':"")+(ok(m,k)?"":" disabled")+">"+n+"</button>").join("")+"</div></div>")+"</div>"
+      +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">Noch keine Einträge</div>')
+      +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">Die Liste „'+HL.name(m,z)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.<div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>':'<button class="bl-a" id="hsrst">Liste zurücksetzen</button>')}
+  const pick=()=>'<div class="bl-h">'+HL.cap+'</div><div class="bl-w">'+MDK.map(m=>'<div class="bl-o'+(m===hsMd?" on":"")+'"><button class="bl-i" data-bm="'+m+'" tabindex="-1" aria-hidden="true">'+HL.icon(m)+'</button><button class="bl-pn" data-bm="'+m+'">'+MD[m].n+'</button><div class="bl-g'+(Z.length>5?" w":"")+'">'
+    +(one(m)?[[hsCur,"Alle Tage"]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
+  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?"Spielart wählen":"Bestenliste";$("hsx").setAttribute("aria-label",hsPk?"Zurück zur Bestenliste":"Schließen");b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
+    if(hsPk){const o=b.querySelector(".on");if(o)o.scrollIntoView({block:"nearest"})}}
+  $("hs").onclick=e=>{const t=e.target,b=t.closest("button");if(t===$("hs")){$("hs").hidden=true;return}if(!b)return;const d=b.dataset;
+    if(b.id==="hsx"){if(hsPk){hsPk=false;draw()}else $("hs").hidden=true}
+    else if(b.id==="hsrst"||b.id==="hsno"){hsAsk=b.id==="hsrst";draw(true);const q=$("hsbody").lastElementChild;if(hsAsk)q.scrollIntoView({block:"nearest"})}
+    else if(b.id==="hsyes"){const n=HL.name(hsMd,hsCur);HL.clear(hsMd,hsCur);openHs(hsCur);toast("Liste „"+n+"“ zurückgesetzt")}
+    else if(d.bp){hsPk=true;draw()}
+    else if(d.bm||d.bz){const z=d.bz&&Z.find(x=>String(x[0])===d.bz);openHs(z?z[0]:hsCur,undefined,d.bm)}};
+  // A tap on an entry, in the list or right after a game
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bi]");if(!b)return;const z=Z.find(x=>String(x[0])===b.dataset.z);HL.show(b.dataset.m,z?z[0]:b.dataset.z,+b.dataset.bi)});
+  return{draw,rows,ok,Z}})();
+function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;if(!BL.ok(hsMd,z))z=BL.ok(hsMd,HL.z0)?HL.z0:BL.Z.find(x=>BL.ok(hsMd,x[0]))[0];hsCur=z;hsPk=hsAsk=false;BL.draw()}
+// The list below the result of a game, the new entry framed
+const hsTable=(m,z,hl)=>BL.rows(HL.list(m,z),0,m,z,hl,true);
 $("hsb").onclick=()=>openHs(gSz,false,gMd);
 $("hs0").onclick=()=>openHs(cfg.sz,true,cfg.md);
-$("hsbody").onclick=e=>{const id=e.target.id;
-  if(id==="hsrst")$("hsbody").querySelector(".hsf").outerHTML=hsFoot(hk(hsMd,hsCur),true);
-  else if(id==="hsno")openHs(hsCur);
-  else if(id==="hsyes"){const z=hsCur;ls.set("hb-hs-"+hk(hsMd,z),"[]");openHs(z);toast("Liste „"+hsName(hsMd,z)+"“ zurückgesetzt")}};
-$("hs").onclick=e=>{if(e.target.id==="hs"||e.target.id==="hsx")$("hs").hidden=true};
 function fireworks(done){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){done&&done();return}
   const c=document.createElement("canvas"),dpr=Math.min(devicePixelRatio||1,2)*Z,W=VW(),H=VH();
@@ -1167,7 +1210,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.3":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Schwierigkeit. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
+  "2026-12-24.4":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Schwierigkeit. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
+  "2026-12-24.3":[{h:"Neue Bestenlisten",t:"Oben wählst du Spielart und Größe, darunter stehen das Podest und die weiteren Plätze. „Spielarten“ zeigt alle Bestzeiten auf einen Blick. Deine bisherigen Einträge sind alle noch da."}],
   "2026-12-24.2":[{h:"Aus Brücken wird Hashi",t:"Das Spiel trägt jetzt seinen japanischen Namen. Hashi heißt Brücke. Bestenlisten, Statistik und angefangene Rätsel bleiben erhalten."}],
   "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Verschieben geht mit zwei Fingern oder mit einem Finger auf dem Wasser. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.15":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
