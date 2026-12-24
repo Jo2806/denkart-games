@@ -45,6 +45,10 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - A second finger takes back everything the first one has begun, so a zoom never draws. For that the first cell in Sudoku, Kakuro and Schiffe only counts when the finger lifts or reaches the next cell.
   - One finger moves the enlarged board where it has nothing else to do: Sudoku, Kakuro, and on the water in Hashi. In Schiffe and Slitherlink it always draws, there two fingers move the board.
   - The numbers at the edge in Schiffe stay in view and move along with their rows and columns.
+- **High score lists** (Jo, 2026-12-24): the same block in every game, in the CSS and in the script (`High score lists`, names start with `bl-` and `BL`). Change it in all of them; what differs stands in `HL` above it (sizes, values, texts, what a tap shows).
+  - The card at the top is a small version of the block on the start screen: variant with picture, button "15 Spielarten", sizes. The button opens an overview with the best result of every variant and size, a tap there opens that list. Places 1 to 3 stand on the podium, the others follow as rows. It stays compact (Jo: the first draft was too large).
+  - A gold arrow and one line of text show that an entry can be tapped (solution in Sudoku, Kakuro and Schiffe, course of the game in Wordle). Hashi and Slitherlink store no solution, so they have no arrows.
+  - The block only reads the scores. Only `hsAdd()` and the reset (`HL.clear`, offered on the start screen, with a question first) write them. Don't change keys or format: the old entries depend on it.
 - **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Hashi, Wordle, Schiffe, Slitherlink and Kakuro. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
