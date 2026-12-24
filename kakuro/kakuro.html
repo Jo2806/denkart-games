@@ -300,15 +300,11 @@ html.gt.gs #toast{top:calc(var(--st) + 64px)}
 /* Anleitung wie bei Brücken: Spielarten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
 #mb.hlp{padding:20px 20px 12px;text-align:left}
 .hlp h3.sc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 10px;font-weight:500}
-.hsp{display:flex;gap:12px;align-items:center;border:1px solid transparent;border-radius:14px;padding:8px 10px;margin:0 -10px 4px}
-.hsp.on{background:var(--gold-d);border-color:var(--gold)}
-.hsp .mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.hsp .mi svg{width:44px;height:44px;display:block}
-.hsp h3{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--tx)}
-.hsp.on h3{color:var(--gold)}
-.hsp h3 small{font-size:12px;font-weight:400;color:var(--dim)}
-.hbox .hsp p{margin:0;font-size:13.5px;line-height:1.4;color:var(--dim)}
-.hbox .hsp.on p{color:var(--tx)}
+.hmd{display:flex;gap:12px;align-items:flex-start;background:var(--gold-d);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.hmd .mi{flex:none;width:56px;height:56px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.hmd .mi svg{width:48px;height:48px;display:block}
+.hmd h3{margin:0 0 6px;color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.hbox .hmd p{color:var(--tx);margin:0;font-size:14px;line-height:1.45}
 .hbox p.hn2{font-size:13px;margin:10px 0 0}
 .hi{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;line-height:1.35;color:var(--dim)}
 .hi b{color:var(--tx);font-weight:600}
@@ -346,7 +342,7 @@ html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;
 html.lt .main,html.lt #wnok,html.lt #pzb{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt .len,html.lt .ib,html.lt .hx,html.lt .nb,html.lt .pb,html.lt .vb,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f;box-shadow:none}
-html.lt .len.on,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .len.on,html.lt .mo.on,html.lt .hmd,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.lt .hs tr.hl td{border-color:#b38a2c}
 html.lt .hst{background:#f7f7f9}
 html.lt #mo,html.lt #hs,html.lt #sp,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
@@ -375,7 +371,7 @@ html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;-
 html.hc .main,html.hc #wnok,html.hc #pzb{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc .len,html.hc .ib,html.hc .hx,html.hc .nb,html.hc .pb,html.hc .vb,html.hc #res,html.hc .hsx0{border:2px solid #000}
 html.hc .main.dng{border-color:#8a4a4a}
-html.hc .len.on,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+html.hc .len.on,html.hc .mo.on,html.hc .hmd,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
 html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small{opacity:1}
 html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
 html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
@@ -1299,47 +1295,47 @@ function settings(){const z=$("app").hidden?cfg.sz:gSz,m=$("app").hidden?cfg.md:
 $("al").onclick=toggleAuto;$("bk").onclick=showStart;
 // The digit colors in words: [sums and hints, own digits], they differ per theme
 const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
-const MDR={classic:"Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.",
-  diag:"Wie Klassisch, dazu dürfen sich gleiche Ziffern auch schräg nicht berühren.",
-  abst:"Wie Klassisch, dazu müssen sich zwei Ziffern, die in einer Reihe nebeneinander oder untereinander stehen, um mindestens 2 unterscheiden. Neben der 4 steht also nie eine 3 oder 5.",
+// Rules of the game types for the box at the top of the help; the general rules stand below it
+const MDR={diag:"Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.",
+  abst:"Zusätzlich müssen sich zwei Ziffern, die in einer Reihe nebeneinander oder untereinander stehen, um mindestens 2 unterscheiden. Neben der 4 steht also nie eine 3 oder 5.",
   par:"In einem Feld mit Kasten steht eine gerade Ziffer (2, 4, 6, 8), in einem mit Kreis eine ungerade (1, 3, 5, 7, 9). Felder ohne Zeichen können beides sein.",
   gt:"Der Pfeil zwischen zwei Feldern zeigt auf die kleinere der beiden Ziffern.",
   hid:"Statt mancher Summen steht ein Fragezeichen. Auch in diesen Reihen kommt keine Ziffer doppelt vor.",
-  pm:"Waagerecht ergeben die Ziffern zusammengezählt die Zahl rechts oben. Senkrecht ergeben sie malgenommen die goldene Zahl links unten.",
-  mal:"Die Ziffern jeder Reihe ergeben malgenommen die Zahl, die vor ihr steht.",
+  pm:"Waagerecht werden die Ziffern zusammengezählt, senkrecht malgenommen.",
+  mal:"Die Ziffern jeder Reihe werden malgenommen statt zusammengezählt.",
   hex:"Jedes Feld gehört zu drei Reihen: nach rechts, nach rechts unten und nach links unten. In den dunklen Feldern steht die Summe jeweils auf der Seite, auf der ihre Reihe beginnt."};
 // Help symbols: one cell of the board in its real colors (bg, digit color, optional frame)
 function hCell(t,bg,fg,fr,w){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="'+bg+'"'+(fr?' stroke="'+fr+'" stroke-width="2.4"':' stroke="var(--line)"')+'/><text x="18" y="25" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="20" font-weight="'+(w||500)+'" fill="'+fg+'">'+t+"</text></svg>"}
 function hNotes(){let t="";[1,3,4,7,9].forEach(d=>{const r=Math.floor((d-1)/3),c=(d-1)%3;t+='<text x="'+(8+c*10)+'" y="'+(11.5+r*10)+'" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="8.5" fill="var(--nt)">'+d+"</text>"});return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="var(--c0)" stroke="var(--line)"/>'+t+"</svg>"}
 function hPair(a,b){return'<svg viewBox="0 0 46 24" width="46" height="24">'+[a,b].map((d,i)=>'<rect x="'+(1+i*22)+'" y="1" width="22" height="22" fill="var(--c0)" stroke="var(--kl)"/><text x="'+(12+i*22)+'" y="17.2" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="15" fill="var(--'+(a===b?"bd":"ow")+')">'+d+"</text>").join("")+"</svg>"}
-function hClue(){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" fill="var(--k0)" stroke="var(--kl)"/><path d="M1 1L35 35" stroke="var(--kd)"/><g font-family="Geist Mono,ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--gv)" text-anchor="middle"><text x="25" y="14">16</text><text x="10" y="30">7</text></g></svg>'}
+function hClue(a,b,g){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" fill="var(--k0)" stroke="var(--kl)"/><path d="M1 1L35 35" stroke="var(--kd)"/><g font-family="Geist Mono,ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--gv)" text-anchor="middle"><text x="25" y="14">'+a+'</text><text x="'+(b>9?12:10)+'" y="30"'+(g?' fill="var(--gold)"':"")+">"+b+"</text></g></svg>"}
 function hDots(){return'<svg viewBox="0 0 40 14" width="40" height="14">'+["var(--v1)","var(--v2)","var(--v3)"].map((c,i)=>'<circle cx="'+(7+i*13)+'" cy="7" r="5" fill="'+c+'"/>').join("")+"</svg>"}
 function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>"}
-function help(){
+function help(){const m=gMd!=="classic"?gMd:"",hx=m==="hex",ml=m==="mal",pm=m==="pm",WN=ml?"Ergebnisse":"Summen";
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+
-  '<h3 class="sc" style="margin-top:0">Regeln</h3>'+
-  MDK.map(k=>'<div class="hsp"><div class="mi">'+kSvg(PV[k])+'</div><div><h3>'+MD[k].n+"</h3><p>"+MDR[k]+"</p></div></div>").join("")+
-  hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine 6 in zwei Feldern ist nie 3+3.")+
-  hRow(hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, waagerecht und senkrecht zusammen. Steht 2+4 schon irgendwo für die 6, muss die nächste 6 aus 1+5 bestehen.")+
+  (m?'<div class="hmd"><div class="mi">'+kSvg(PV[m])+'</div><div><h3>Spielart: '+MD[m].n+"</h3><p>"+MDR[m]+(pm&&thGet()!=="contrast"?" Die Ergebnisse zum Malnehmen sind golden.":"")+"</p></div></div>":"")+
+  "<p>Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. "+(hx?"Die Ziffern jeder Reihe ergeben zusammen die Summe im dunklen Feld davor.":ml?"Die Ziffern jeder Reihe ergeben malgenommen die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":pm?"Die Ziffern jeder Reihe ergeben die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":"Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.")+"</p>"+
+  hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine "+(ml?"9 in zwei Feldern ist nie 3×3.":"6 in zwei Feldern ist nie 3+3."))+
+  hRow(ml?hPair("2","6"):hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, "+(hx?"in allen drei Richtungen":"waagerecht und senkrecht")+" zusammen. "+(ml?"Steht 2×6 schon irgendwo für die 12, muss die nächste 12 in zwei Feldern aus 3×4 bestehen.":pm?"Stehen 2 und 4 schon irgendwo zusammen, kommt dieses Paar nicht noch einmal vor.":"Steht 2+4 schon irgendwo für die 6, muss die nächste 6 in zwei Feldern aus 1+5 bestehen."))+
   '<p class="hn2">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
   '<h3 class="sc">Felder</h3>'+
-  hRow(hClue(),"<b>Summen</b>: 16 für die Zeile rechts daneben, 7 für die Spalte darunter. Fertige Summen werden blass.")+
+  (hx?"":hRow(hClue(ml?72:16,pm||ml?24:7,pm),"<b>"+(pm?"Ergebnisse":WN)+"</b>: "+(ml?"72 für die Zeile rechts daneben, 24 für die Spalte darunter.":pm?"16 für die Zeile rechts daneben (plus), 24 für die Spalte darunter (mal).":"16 für die Zeile rechts daneben, 7 für die Spalte darunter.")+" Fertige "+(pm?"Ergebnisse":WN)+" werden blass."))+
   hRow(hCell(7,"var(--c0)","var(--gv)",0,600),"<b>Tipp-Ziffer</b>, fest und "+thWords()[0]+".")+
   hRow(hCell(4,"var(--c0)","var(--ow)"),"<b>Deine Ziffer</b> in "+thWords()[1]+".")+
-  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> Seine Zeile und Spalte sind blau hinterlegt, ihre beiden Summen auch blau.")+
+  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> "+(hx?"Seine drei Reihen sind blau hinterlegt, ihre Summen auch blau.":"Seine Zeile und Spalte sind blau hinterlegt, ihre beiden "+(pm?"Ergebnisse":WN)+" auch blau."))+
   hRow(hCell(4,"var(--sm)","var(--smt)"),"<b>Gleiche Ziffern</b> sind kräftiger blau, wenn du eine Ziffer gedrückt hältst oder es in den Einstellungen einschaltest.")+
   hRow(hNotes(),"<b>Notizen</b>: kleine Kandidaten im Feld.")+
-  hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: doppelte Ziffer, falsche Summe, schon verbrauchte Kombination oder falsche Ziffer nach Prüfen.")+
+  hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: doppelte Ziffer, "+(ml||pm?"falsches Ergebnis":"falsche Summe")+(/diag|abst|par|gt/.test(m)?", verletzte Regel der Spielart":"")+", schon verbrauchte Kombination oder falsche Ziffer nach Prüfen.")+
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie.")+
-  hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die beiden Summen noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
+  hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die "+(hx?"drei":"beiden")+" Reihen des Feldes noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
   hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
-  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, wird sie in den Notizen von Zeile und Spalte blass.",1)+
-  hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die Ziffern, die zu beiden Summen passen. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
+  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, wird sie in den Notizen "+(hx?"dieser Reihen":"von Zeile und Spalte")+" blass.",1)+
+  hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die Ziffern, die dort noch passen. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Ziffer oder trägt eine ein, die sich gerade finden lässt, und sagt warum. Kostet 30 Sekunden.",1)+
   hRow(IC("check",22),"<b>Prüfen</b> markiert falsche Ziffern rot.",1)+
   hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
@@ -1348,7 +1344,7 @@ function help(){
   hRow(hDots(),"Bis zu drei Ebenen in Violett, Blau und Rosa. Tippe auf die Ebene, um sie zu verwerfen, zu übernehmen oder weiter zu verzweigen. Ein Widerspruch lässt sie rot blinken.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer ein Feld, in das nur noch eine Ziffer passt. Notizen brauchst du kaum.")+
-  hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von Zeile und Spalte vergleichen und dir Notizen machen.")+
+  hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von "+(hx?"sich kreuzenden Reihen":"Zeile und Spalte")+" vergleichen und dir Notizen machen.")+
   hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Paare und das Rechnen mit dem kleinsten und größten möglichen Rest."));
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
