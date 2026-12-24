@@ -29,8 +29,8 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--line:#3b3c40;--tx:#ece8df;--dim:#8d8b86;--gold:#c9b17a;--gold-d:#2a2519;--br:#cdbf9c;--red:#c0645c;
-  /* Board: wires and frames without (--k0), with (--k1) and surely without current (--k2, turquoise so that it differs from "nothing yet", Jo, 2026-12-24), lamp that has to stay dark (--k3), gate (--kb, lit --kg), groove of a switch (--tr), light (--gl*), own choice (--ke), piece under the finger (--cl), inverter (--vl), main button (--m*) */
-  --k0:#54555c;--k1:#d9bd7c;--k2:#5fb3a9;--k3:#a3a4aa;--kb:#26272a;--kg:#3a3220;--tr:#0f1011;--gl0:#ffe9ae;--gl1:#d9bd7c;--ke:#8fc3f3;--cl:#7fb6e8;--vl:#b6a3da;--hin:#fff3cf;
+  /* Board: wires and frames without (--k0), with (--k1) and surely without current (--k2, dark red so that it differs from "nothing yet", Jo, 2026-12-24; --kx: the same for text), mistake (--er, brighter and always with a sign of its own), lamp that has to stay dark (--k3), gate (--kb, lit --kg), groove of a switch (--tr), light (--gl*), own choice (--ke), piece under the finger (--cl), inverter (--vl), main button (--m*) */
+  --k0:#54555c;--k1:#d9bd7c;--k2:#b04a3f;--kx:#cd6759;--er:#f0483e;--k3:#a3a4aa;--kb:#26272a;--kg:#3a3220;--tr:#0f1011;--gl0:#ffe9ae;--gl1:#d9bd7c;--ke:#8fc3f3;--cl:#7fb6e8;--vl:#b6a3da;--hin:#fff3cf;
   --mb:#c9b17a;--mt:#1b1c1e;--ptx:#cfcac0;
   color-scheme:dark;box-sizing:border-box;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z,1));--bp:max(0px,calc(var(--sab) - var(--gapb,0px)));--sat:calc(env(safe-area-inset-top,0px) / var(--z,1));--st:calc(var(--sat) + 20px)}
 /* Sichere Oberkante (--st): Statusleiste/Dynamic Island + 20px. Alles, was oben eingeblendet wird (Banner, Listen, Fenster), beginnt dort; das Seitenlayout (body) bleibt bei + 12px, ein offenes Spiel in der installierten App beginnt tiefer (html.gt) */
@@ -140,14 +140,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
 /* Board of Denki: wires, gates, switches, lamps */
-.kw,.o{fill:none;stroke-linecap:round;stroke-linejoin:round}.kw,.o.k0{stroke:var(--k0)}.kw.k1,.o.k1{stroke:var(--k1)}.kw.k2,.o.k2{stroke:var(--k2)}.o.k3{stroke:var(--k3)}.o.er{stroke:var(--red)}.o.fi{stroke:var(--gl0)}html.lt .o.fi,html.hc .o.fi{stroke:var(--k1)}
-.d.k0{fill:var(--k0)}.d.k1{fill:var(--k1)}.d.k2{fill:var(--k2)}.d.k3{fill:var(--k3)}.d.er{fill:var(--red)}.fg{fill:var(--kb)}.d.k0{opacity:.55}
+.kw,.o{fill:none;stroke-linecap:round;stroke-linejoin:round}.kw,.o.k0{stroke:var(--k0)}.kw.k1,.o.k1{stroke:var(--k1)}.kw.k2,.o.k2{stroke:var(--k2)}.o.k3{stroke:var(--k3)}.o.er{stroke:var(--er)}.o.fi{stroke:var(--gl0)}html.lt .o.fi,html.hc .o.fi{stroke:var(--k1)}
+.d.k0{fill:var(--k0)}.d.k1{fill:var(--k1)}.d.k2{fill:var(--k2)}.d.k3{fill:var(--k3)}.d.er{fill:var(--er)}.o.wh{stroke:#fff}.fg{fill:var(--kb)}.d.k0{opacity:.55}
 .ktr{fill:var(--tr);stroke:var(--k0)}.ktr.k1{stroke:var(--k1)}.ktr.k2{stroke:var(--k2)}
-.kb{fill:var(--kb);stroke:var(--k0)}.kb.k1{fill:var(--kg);stroke:var(--k1)}.kb.k2{stroke:var(--k2)}.kb.op{fill:none;stroke:var(--k3)}.kb.bad{stroke:var(--red)}
-.kt{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:650;text-anchor:middle}.kt.k1{fill:var(--k1)}.kt.k2{fill:var(--k2)}html.lt .kt.k1{fill:#5d420a}html.hc .kt.k1{fill:#000}.kt.own,html.lt .kt.own,html.hc .kt.own{fill:var(--ke)}html.hc .kt{font-weight:700}
+.kb{fill:var(--kb);stroke:var(--k0)}.kb.k1{fill:var(--kg);stroke:var(--k1)}.kb.k2{stroke:var(--k2)}.kb.op{fill:none;stroke:var(--k3)}.kb.bad{stroke:var(--er)}
+.kt{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:650;text-anchor:middle}.kt.k1{fill:var(--k1)}.kt.k2{fill:var(--kx)}html.lt .kt.k1{fill:#5d420a}html.hc .kt.k1{fill:#000}.kt.own,html.lt .kt.own,html.hc .kt.own{fill:var(--ke)}html.hc .kt{font-weight:700}
 .kiv{fill:var(--vl);stroke:var(--bg)}.kpl{fill:var(--vl)}.kpt{fill:var(--bg);font-family:Geist,sans-serif;font-weight:700;text-anchor:middle}
 .kdim{opacity:.22}.khl .kw,.khl .kb,.khl .ktr{stroke:var(--cl)}
-.kerr,.khin{fill:none;stroke:var(--red)}.khin{stroke:var(--hin);animation:hin 1.8s ease-out both}@keyframes hin{0%,45%{opacity:1}100%{opacity:0}}
+.kerr,.khin{fill:none;stroke:var(--er)}.khin{stroke:var(--hin);animation:hin 1.8s ease-out both}@keyframes hin{0%,45%{opacity:1}100%{opacity:0}}
 .kpop{transform-box:fill-box;transform-origin:50% 60%;animation:kpop .45s cubic-bezier(.2,.8,.3,1.4)}@keyframes kpop{from{transform:scale(.55);opacity:.3}}
 @media (prefers-reduced-motion:reduce){.kpop{animation:none}}
 /* Tagesrätsel card on the start screen */
@@ -210,7 +210,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wend{width:270px;max-width:100%}.wend .finb{margin:0}.wend .finb .main{height:42px;font-size:13px;border-radius:12px;gap:6px}.wend svg{width:17px;height:17px}
 /* Hell: Farben wie Wordle (anleitungen/darstellung.md); nur Farben, Rahmen und Schatten, keine Größen */
 html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gold-d:#f8eed5;--br:#7d6a3c;--red:#b3402f;
-  --k0:#bcc0c8;--k1:#b3821c;--k2:#128074;--k3:#6d717b;--kb:#fff;--kg:#f6e6bd;--tr:#dfe1e6;--gl0:#ffd35c;--gl1:#e0a92a;--ke:#1f5c9e;--cl:#2a74c4;--vl:#7a5cc0;--hin:#e8b21e;
+  --k0:#bcc0c8;--k1:#b3821c;--k2:#a3352a;--kx:#a3352a;--er:#e8352b;--k3:#6d717b;--kb:#fff;--kg:#f6e6bd;--tr:#dfe1e6;--gl0:#ffd35c;--gl1:#e0a92a;--ke:#1f5c9e;--cl:#2a74c4;--vl:#7a5cc0;--hin:#e8b21e;
   --mb:#d6b565;--mt:#2a2210;--ptx:#33353b;color-scheme:light;background:var(--bg)}
 html.lt .main,html.lt #pzb,html.lt #wnok{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
 html.lt .main.ghost,html.lt #res,html.lt .pb,html.lt .ib,html.lt .len,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
@@ -226,7 +226,7 @@ html.lt .wnh strong{color:#2456b3}html.lt .wnpic{background:#f5f5f7}html.lt .wnb
 html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* Kontrast: Schwarz auf Weiß, 2-px-Rahmen, kräftige Farben, keine Schatten */
 html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gold-d:#fff4c2;--br:#000;--red:#d0021b;
-  --k0:#a8a8a8;--k1:#000;--k2:#007f73;--k3:#5a5a5a;--kb:#fff;--kg:#ffd60a;--tr:#fff;--gl0:#ffd60a;--gl1:#ffd60a;--ke:#0a3fa8;--cl:#0a3fa8;--vl:#8a1fd6;--hin:#ffc400;
+  --k0:#a8a8a8;--k1:#000;--k2:#8f1a10;--kx:#8f1a10;--er:#f0201a;--k3:#5a5a5a;--kb:#fff;--kg:#ffd60a;--tr:#fff;--gl0:#ffd60a;--gl1:#ffd60a;--ke:#0a3fa8;--cl:#0a3fa8;--vl:#8a1fd6;--hin:#ffc400;
   --mb:#ffd60a;--mt:#000;--ptx:#000;color-scheme:light;background:#fff}
 html.hc .main,html.hc #pzb,html.hc #wnok{border:2px solid #000;font-weight:700;box-shadow:none}
 html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #000}
@@ -851,11 +851,11 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(hIc(kLamp(22,17,11,66,1,1),44,40),"leuchtet, so wie sie soll.")+
   hRow(hIc(kLamp(22,17,11,66,0,-1),44,40),"soll aus bleiben.")+
   hRow(hIc(kLamp(22,17,11,66,0,0),44,40),"ist sicher aus, so wie sie soll.")+
-  hRow(hIc(kLamp(22,17,11,66,1,0),44,40),"In Rot stimmt etwas nicht: Die Lampe ist aus, obwohl sie leuchten soll, oder umgekehrt.")+
+  hRow(hIc(kLamp(22,17,11,66,1,0),44,40),"Hier stimmt etwas nicht: Die Lampe ist aus, obwohl sie leuchten soll, oder umgekehrt.")+
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hIc(kSwitch(22,20,60,1),44,40),"<b>Schalter antippen</b> stellt ihn an. Nochmal antippen stellt ihn aus, beim dritten Mal ist er wieder offen.")+
   hRow(hIc(kSwitch(22,14,60,-1)+'<path class="o k1" stroke-width="2" d="M7 33H37M12 28L7 33L12 38M32 28L37 33L32 38"/>',44,42),"<b>Schalter wischen</b> stellt ihn direkt: nach rechts an, nach links aus.")+
-  hRow(hIc('<rect class="kb k1" x="3" y="9" width="38" height="22" rx="5" stroke-width="1.8" stroke-dasharray="4 4"/><text class="kt" x="22" y="24" font-size="11">UND</text>',44,40),"<b>Baustein antippen</b> macht eine Notiz mit gestrichelter Linie: Gold heißt, hier muss Strom fließen. Nochmal antippen macht sie türkis: Hier darf keiner fließen.")+
+  hRow(hIc('<rect class="kb k1" x="3" y="9" width="38" height="22" rx="5" stroke-width="1.8" stroke-dasharray="4 4"/><text class="kt" x="22" y="24" font-size="11">UND</text>',44,40),"<b>Baustein antippen</b> macht eine Notiz mit gestrichelter Linie: Gold heißt, hier muss Strom fließen. Nochmal antippen macht sie dunkelrot: Hier darf keiner fließen.")+
   hRow(hIc('<path class="kw" style="stroke:var(--cl)" stroke-width="2.6" d="M22 6V14M9 34V24H35V34M22 24V20"/><rect class="kb" style="stroke:var(--cl)" x="7" y="7" width="30" height="13" rx="4" stroke-width="1.8"/>',44,40),"<b>Gedrückt halten</b> zeigt in Blau, was zu einem Baustein führt. Auf einem Schalter siehst du, wohin sein Strom gehen kann.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht dann mit einem Finger. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
@@ -1046,7 +1046,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.4":[{img:"first",h:"Denki ist da",t:"Tippe oder wische die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
+  "2026-12-24.5":[{img:"first",h:"Denki ist da",t:"Tippe oder wische die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
