@@ -49,9 +49,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 [hidden]{display:none!important}
 .sub{color:var(--dim);margin:0 0 22px;font-size:14px;text-align:center}
 #demo svg{display:block;width:78%;height:auto;margin:0 auto;overflow:visible}
-.bl.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.bl.dr{animation:none;stroke-dashoffset:0}}
+.bl.dr{fill:none;stroke-linejoin:round;stroke-dasharray:1 2;animation:draw 2.1s .35s cubic-bezier(.4,.15,.6,.85) both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.bl.dr{animation:none}}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
 .df{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 #szs{grid-template-columns:repeat(4,1fr)}
@@ -177,8 +177,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .rd{fill:var(--is)}.won .rd{fill:var(--gl)}.rd.ov{fill:var(--red)}
 .rn{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}.rn.ok{fill:var(--gold)}.rn.ov{fill:var(--rt)}
 .rx{stroke:var(--is);stroke-linecap:round}.rx.err{stroke:var(--red)}.rx.hin{animation:hin 1.6s ease-out}
-.rin{fill:var(--rin)}.rin.vi{fill:var(--vof)}.won .ins{animation:insf .9s ease-out both}#demo .ins{animation:insf .7s ease-out 2.6s both}@keyframes insf{from{opacity:0}}
-.bl.vi,.won .bl.vi{stroke:var(--vl)}.bl.dr.rv{animation-name:drawr}@keyframes drawr{from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+.rin{fill:var(--rin)}.rin.vi{fill:var(--vof)}.won .ins{animation:insf .9s ease-out both}#demo .ins{animation:insf .7s ease-out 2.35s both}@keyframes insf{from{opacity:0}}
+.bl.vi,.won .bl.vi{stroke:var(--vl)}
 .hsq0{fill:none;stroke:var(--gl);stroke-width:1.5}.rbg{fill:var(--tile);opacity:.75}.rst{fill:var(--tile);stroke:var(--is)}.rst.ok{fill:var(--gold-d);stroke:var(--gold)}
 .rpw{fill:var(--pw);stroke:var(--bg)}.rpb{fill:var(--bg);stroke:var(--pw)}
 .rb1{stroke:var(--by2)}.rb2{stroke:var(--by1)}.shp{fill:var(--shs)}.shf{fill:var(--bg)}.wlf{fill:var(--sh)}

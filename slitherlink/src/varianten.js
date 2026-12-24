@@ -52,13 +52,15 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
   g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(a==="s"?S_SHEEP:S_WOLF)+"</g>";
     const n=p.cl[i];if(n==null||mini)return;const k=RW.sides(g,st,i),fs=u*(p.mode==="fliesen"?(c.e.length>4?.7:.45):p.mode==="waben"?.7:.5);
     s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
-  // The way; on the start screen in the order in which one would walk it
-  const ord=[];if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
-      while(left.size){let e=left.values().next().value,v=g.E[e][0];while(e!==undefined){left.delete(e);const r=g.E[e][0]!==v;ord.push([e,r]);v=g.E[e][r?0:1];e=g.ve[v].find(x=>left.has(x))}}}
-    else st.forEach((v,e)=>{if(v===1)ord.push([e])});
-  const has=(q,e)=>q&&q.has(e),dl=Math.min(.12,2.4/(ord.length||1)),bw=f(mini?.15:.11);
-  ord.forEach(([e,r],k)=>{const c="bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":"")+(opt.anim?" dr"+(r?" rv":""):"");
-    s+=line(e,c,bw,opt.anim?' pathLength="1" style="animation-delay:'+(.35+k*dl).toFixed(2)+'s"':"")});
+  // The way. On the start screen every closed way is one single path, so the line grows evenly from one end;
+  // one animation per side made it look broken (Jo, 2026-12-24)
+  const ord=[],has=(q,e)=>q&&q.has(e),bw=f(mini?.15:.11);
+  if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
+    while(left.size){let e=left.values().next().value,v=g.E[e][0];const c="bl dr"+(isV(e)?" vi":""),at=v=>X(g.V[v][0])+" "+X(g.V[v][1]);let d="M"+at(v);
+      while(e!==undefined){left.delete(e);v=g.E[e][g.E[e][0]===v?1:0];d+="L"+at(v);e=g.ve[v].find(x=>left.has(x))}
+      s+='<path class="'+c+'" stroke-width="'+bw+'" pathLength="1" d="'+d+'"/>'}}
+  else st.forEach((v,e)=>{if(v===1)ord.push(e)});
+  ord.forEach(e=>{s+=line(e,"bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":""),bw)});
   if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085;
     const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+f(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
   if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});

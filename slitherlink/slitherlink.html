@@ -49,9 +49,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 [hidden]{display:none!important}
 .sub{color:var(--dim);margin:0 0 22px;font-size:14px;text-align:center}
 #demo svg{display:block;width:78%;height:auto;margin:0 auto;overflow:visible}
-.bl.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.bl.dr{animation:none;stroke-dashoffset:0}}
+.bl.dr{fill:none;stroke-linejoin:round;stroke-dasharray:1 2;animation:draw 2.1s .35s cubic-bezier(.4,.15,.6,.85) both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.bl.dr{animation:none}}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
 .df{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 #szs{grid-template-columns:repeat(4,1fr)}
@@ -177,8 +177,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .rd{fill:var(--is)}.won .rd{fill:var(--gl)}.rd.ov{fill:var(--red)}
 .rn{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}.rn.ok{fill:var(--gold)}.rn.ov{fill:var(--rt)}
 .rx{stroke:var(--is);stroke-linecap:round}.rx.err{stroke:var(--red)}.rx.hin{animation:hin 1.6s ease-out}
-.rin{fill:var(--rin)}.rin.vi{fill:var(--vof)}.won .ins{animation:insf .9s ease-out both}#demo .ins{animation:insf .7s ease-out 2.6s both}@keyframes insf{from{opacity:0}}
-.bl.vi,.won .bl.vi{stroke:var(--vl)}.bl.dr.rv{animation-name:drawr}@keyframes drawr{from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+.rin{fill:var(--rin)}.rin.vi{fill:var(--vof)}.won .ins{animation:insf .9s ease-out both}#demo .ins{animation:insf .7s ease-out 2.35s both}@keyframes insf{from{opacity:0}}
+.bl.vi,.won .bl.vi{stroke:var(--vl)}
 .hsq0{fill:none;stroke:var(--gl);stroke-width:1.5}.rbg{fill:var(--tile);opacity:.75}.rst{fill:var(--tile);stroke:var(--is)}.rst.ok{fill:var(--gold-d);stroke:var(--gold)}
 .rpw{fill:var(--pw);stroke:var(--bg)}.rpb{fill:var(--bg);stroke:var(--pw)}
 .rb1{stroke:var(--by2)}.rb2{stroke:var(--by1)}.shp{fill:var(--shs)}.shf{fill:var(--bg)}.wlf{fill:var(--sh)}
@@ -769,13 +769,15 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
   g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(a==="s"?S_SHEEP:S_WOLF)+"</g>";
     const n=p.cl[i];if(n==null||mini)return;const k=RW.sides(g,st,i),fs=u*(p.mode==="fliesen"?(c.e.length>4?.7:.45):p.mode==="waben"?.7:.5);
     s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
-  // The way; on the start screen in the order in which one would walk it
-  const ord=[];if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
-      while(left.size){let e=left.values().next().value,v=g.E[e][0];while(e!==undefined){left.delete(e);const r=g.E[e][0]!==v;ord.push([e,r]);v=g.E[e][r?0:1];e=g.ve[v].find(x=>left.has(x))}}}
-    else st.forEach((v,e)=>{if(v===1)ord.push([e])});
-  const has=(q,e)=>q&&q.has(e),dl=Math.min(.12,2.4/(ord.length||1)),bw=f(mini?.15:.11);
-  ord.forEach(([e,r],k)=>{const c="bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":"")+(opt.anim?" dr"+(r?" rv":""):"");
-    s+=line(e,c,bw,opt.anim?' pathLength="1" style="animation-delay:'+(.35+k*dl).toFixed(2)+'s"':"")});
+  // The way. On the start screen every closed way is one single path, so the line grows evenly from one end;
+  // one animation per side made it look broken (Jo, 2026-12-24)
+  const ord=[],has=(q,e)=>q&&q.has(e),bw=f(mini?.15:.11);
+  if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
+    while(left.size){let e=left.values().next().value,v=g.E[e][0];const c="bl dr"+(isV(e)?" vi":""),at=v=>X(g.V[v][0])+" "+X(g.V[v][1]);let d="M"+at(v);
+      while(e!==undefined){left.delete(e);v=g.E[e][g.E[e][0]===v?1:0];d+="L"+at(v);e=g.ve[v].find(x=>left.has(x))}
+      s+='<path class="'+c+'" stroke-width="'+bw+'" pathLength="1" d="'+d+'"/>'}}
+  else st.forEach((v,e)=>{if(v===1)ord.push(e)});
+  ord.forEach(e=>{s+=line(e,"bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":""),bw)});
   if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085;
     const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+f(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
   if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});
