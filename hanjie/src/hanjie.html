@@ -95,10 +95,15 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .nx{stroke:var(--nx);stroke-linecap:round;fill:none}
 .ner{fill:none;stroke:var(--red);stroke-width:2.6}.nhi{fill:none;stroke:var(--hin);stroke-width:3;opacity:0;animation:nhi 1.8s ease-out}@keyframes nhi{0%,45%{opacity:1}100%{opacity:0}}
 .pop{animation:pop .3s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:50% 50%}@keyframes pop{from{opacity:0;transform:scale(.4)}}
-/* Colours: a row of keys above the others, only for coloured puzzles */
-#pal .pr{display:flex;gap:4px}#pal .pr[hidden]{display:none}#pal .cb{flex-direction:row}
-.sw0{display:block;width:22px;height:22px;border-radius:5px;background:var(--c)}html.hc .sw0{box-shadow:0 0 0 1.5px #000}
-html:not(.lt):not(.hc) .gs-keys .pb.cb.on{background-color:var(--gold-d);border-color:var(--gold);color:var(--gold)}html.lt .gs-keys .cb.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}html.hc .gs-keys .cb.on{background:#fff4c2;box-shadow:inset 0 0 0 2px #000}
+/* What a tap enters: colours and cross as one switch above the keys, flatter than these, like the rows of the start screen */
+#pal .pr{display:flex;gap:4px}
+#pal #cols{gap:2px;padding:3px;border-radius:14px;background:var(--gs-pg)}
+#cols button{flex:1;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;border:1px solid transparent;border-radius:11px;background:none;font-size:13.5px;font-weight:500;color:var(--dim);transition:background-color .18s,border-color .18s,color .18s}
+#cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+.sw0{display:block;flex:none;width:19px;height:19px;border-radius:5px;background:var(--c)}.swx{display:block;flex:none;width:19px;height:19px;border-radius:5px;color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px var(--nh)}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+html.lt #pal #cols{background:#e1e3e8}html.lt #cols button{color:var(--gs-md)}html.lt #cols .on{border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
+html.hc #pal #cols{background:#fff;border:2px solid #000;padding:2px}html.hc #cols button{color:#000;font-weight:600}html.hc #cols .on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .sw0,html.hc .swx{box-shadow:0 0 0 1.5px #000}
+@media(prefers-reduced-motion:reduce){#cols button{transition:none}}
 /* Solved: the cells turn into the painting, its name below */
 .nwn{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 22px 16px}.nwn>b{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--gold);text-align:center;animation:mdf .6s 1.3s both}
 .npc{position:relative}#bd .npc svg{width:100%;height:100%}.npc.im svg{animation:nfo 1.1s .5s ease-in both}@keyframes nfo{to{opacity:0}}
@@ -517,7 +522,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pal" class="ctl">
-    <div class="pr" id="cols" role="group" aria-label="Farbe" hidden></div>
+    <div class="pr" id="cols" role="group" aria-label="Was ein Tipp einträgt"></div>
     <div class="pr">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
@@ -694,8 +699,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
 showDemo();
 
 // ---- Game ----
-// st: -1 open, 0 cross, 1.. colour; col: chosen colour; LY: sizes of the board
-let P,LY,st,col=1,hist=[],errs=new Set(),hin=new Set(),gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+// st: -1 open, 0 cross, 1.. colour; col: colour chosen last, tool: what a tap enters (0 cross, 1.. colour), lc: cell the current taps work on; LY: sizes of the board
+let P,LY,st,col=1,tool=1,lc=-1,hist=[],errs=new Set(),hin=new Set(),gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
 function newGame(){closeM();toast("Rätsel wird vorbereitet …");setTimeout(()=>{
@@ -704,14 +709,15 @@ function newGame(){closeM();toast("Rätsel wird vorbereitet …");setTimeout(()=
   if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}
   setup(p,dly?"mittel":cfg.sz,dly?"mittel":cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("hj-zn"))},40)}
 function setup(p,sz,lv,state,el,hn,pz){
-  P=p;gSz=sz;gLv=lv;gMd=p.mode;col=1;artOk=false;preload(p.id).then(()=>{if(P===p){artOk=true;if(won)render()}}).catch(()=>{});
+  P=p;gSz=sz;gLv=lv;gMd=p.mode;col=tool=1;lc=-1;artOk=false;preload(p.id).then(()=>{if(P===p){artOk=true;if(won)render()}}).catch(()=>{});
   st=Array(P.v.length).fill(-1);if(state&&state.length===st.length)st=state.slice();clear();
-  $("cols").hidden=!p.pal;$("cols").innerHTML=p.pal?p.pal.map((c,i)=>'<button class="pb cb" data-c="'+(i+1)+'" aria-label="'+CN[c]+'"><i class="sw0" style="--c:var(--c-'+c+')"></i>'+(p.pal.length>3?"":CN[c])+"</button>").join(""):"";colUI();
+  {const L=p.pal||[""],b=(t,n,i)=>'<button data-c="'+t+'" aria-label="'+n+'">'+i+(L.length>3?"":"<span>"+n+"</span>")+"</button>";
+   $("cols").innerHTML=L.map((c,i)=>b(i+1,c?CN[c]:"Fläche",'<i class="sw0" style="--c:var(--'+(c?"c-"+c:"nf")+')"></i>')).join("")+b(0,"Kreuz",'<svg class="swx" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.200 6.200l6.600 6.600m0-6.600l-6.600 6.600"/></svg>')}colUI();
   hist=[];errs=new Set();hin=new Set();won=false;endOff();drag=null;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let artOk=false;
-function colUI(){for(const b of $("cols").children){const on=+b.dataset.c===col;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
-$("cols").onclick=e=>{const b=e.target.closest("button");if(b&&!won&&!pzAt){col=+b.dataset.c;colUI()}};
+function colUI(){for(const b of $("cols").children){const on=+b.dataset.c===tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
+$("cols").onclick=e=>{const b=e.target.closest("button");if(b&&!won&&!pzAt){tool=+b.dataset.c;if(tool)col=tool;lc=-1;colUI()}};
 function render(){
   const bd=$("bd"),W=bd.clientWidth-16,H=bd.clientHeight-16,lines=P.mos?[]:linesOf(P);let n,ok;
   if(won){$("brd").innerHTML=wonHTML(P,Math.max(120,Math.min(W-52,H-92,380)),artOk);n=ok=1}
@@ -744,8 +750,9 @@ function clear(){if(!P.seen)return;const h=P.h,n=h+P.w;for(let ch=true;ch;){ch=f
   for(const j of[i-1,i+1])if(j>=(i<h?0:h)&&j<(i<h?h:n)&&!P.seen.includes(j)){P.seen.push(j);ch=true}}}}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
-// Tap on a cell: filled, cross, empty (Jo, 2026-12-24: tapping switches, as in the other games). In another colour than the chosen one a filled cell is recoloured first.
-// Swipe along a row: fills it from the first cell on, crosses stay. From a cross it draws more crosses, from a filled cell it empties. Going back shortens the stretch; a small number counts along
+// Tap as in Bimaru (Jo, 2026-12-24): the first tap on a cell enters what is chosen above the keys, further taps on it go on: filled, cross, empty, filled ...
+// A cell that already shows the chosen thing goes on at once.
+// Swipe along a row: enters what is chosen, crosses and filled cells do not overwrite each other. From a cell that already shows it, the swipe takes it away. Going back shortens the stretch; a small number counts along
 let drag=null;
 function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect();return[(e.clientX-r.left)/r.width*LY.w,(e.clientY-r.top)/r.height*LY.h]}
 function cellAt(x,y){let b=-1,d=1e9;const m=P.hex?LY.r:0;LY.at.forEach(([a,c],i)=>{const q=P.hex?Math.hypot(a-x,c-y):Math.max(Math.abs(a-x),Math.abs(c-y));if(q<d){d=q;b=i}});return d<=(P.hex?m:LY.C/2+1)?b:-1}
@@ -792,26 +799,25 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;const[x,y]=pt(e),c=cellAt(x,y);if(c<0||stZ&&(zx+x*zk<stZ.r||zy+y*zk<stZ.b))return;
-  drag={x,y,c,far:false,to:st[c]<0?col:st[c]===0?0:-1,old:st.slice(),key:""};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}});
+  drag={x,y,c,far:false,to:st[c]===tool?-1:tool,old:st.slice(),key:""};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}});
 $("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;const[x,y]=pt(e);
   if(!drag.far){if(Math.hypot(x-drag.x,y-drag.y)<Math.min(LY.C*.5,14)||cellAt(x,y)===drag.c)return;drag.far=true}
   const q=stretch(x,y),k=q.ln+":"+q.cells;if(k===drag.key)return;drag.key=k;st=drag.old.slice();
-  // filling leaves crosses alone, crosses go on empty cells only, emptying takes what is filled
-  for(const c of q.cells)if(drag.to>0?st[c]!==0:drag.to===0?st[c]<0:st[c]>0)st[c]=drag.to;
+  for(const c of q.cells)if(drag.to<0?st[c]===tool:drag.to?st[c]!==0:st[c]<0)st[c]=drag.to;
   drag.run={ln:q.ln,c:q.c,n:q.cells.length};errs=new Set();hin=new Set();render()});
 function up(e){if(!e.isPrimary||!drag)return;const d=drag;drag=null;
   if(e.type!=="pointerup"){st=d.old;render();return}
-  if(!d.far){st=d.old.slice();const v=st[d.c];st[d.c]=v<0?col:v===0?-1:v===col?0:col}
+  if(!d.far){st=d.old.slice();const v=st[d.c];st[d.c]=d.c!==lc&&v!==tool?tool:v<0?col:v?0:-1;lc=d.c}else lc=-1;
   if(st.some((v,i)=>v!==d.old[i])){hist.push(d.old);moved()}else render()}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function moved(){errs=new Set();hin=new Set();clear();render();save();fin()}
-$("un").onclick=()=>{if(won||!hist.length)return;st=hist.pop();errs=new Set();hin=new Set();render();save()};
+$("un").onclick=()=>{if(won||!hist.length)return;lc=-1;st=hist.pop();errs=new Set();hin=new Set();render();save()};
 // Hint: first corrects a mistake, otherwise solves one cell that follows from a row as it stands (+30 s)
 $("hi").onclick=()=>{if(won||pzAt)return;const wrong=[],miss=[];P.v.forEach((v,i)=>{if(st[i]>0&&st[i]!==v||st[i]===0&&v)wrong.push(i);else if(v&&st[i]<0)miss.push(i)});
   if(!wrong.length&&!miss.length)return toast("Nichts mehr zu tun");let L=wrong;
   if(!L.length&&!P.mos){const all=(2<<P.k)-1,a=new Set();linesOf(P).forEach((l,i)=>{if(P.seen&&!P.seen.includes(i))return;const o=NG.line(l.map(c=>st[c]<0?all:st[c]?1<<st[c]:1),P.cl[i],P.free);if(o)l.forEach((c,j)=>{if(st[c]<0&&NG.one(o[j])&&o[j]>1)a.add(c)})});L=[...a]}
   if(!L.length){const near=miss.filter(i=>LY.at.some((q,j)=>st[j]>0&&Math.hypot(q[0]-LY.at[i][0],q[1]-LY.at[i][1])<LY.C*1.5));L=near.length?near:miss}
-  const c=L[rnd(L.length)];hist.push(st.slice());st[c]=P.v[c];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([c]);clear();render();save();
+  const c=L[rnd(L.length)];lc=-1;hist.push(st.slice());st[c]=P.v[c];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([c]);clear();render();save();
   {const[x,y]=LY.at[c],q=LY.C*.9;zShow(x-q,y-q,x+q,y+q);if(stZ){const a=stZ.r-zx-(x-q)*zk,b=stZ.b-zy-(y-q)*zk;if(a>0||b>0)zSet(zk,zx+Math.max(0,a),zy+Math.max(0,b))}}toast(wrong.length?"Fehler korrigiert":"Feld ausgemalt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks filled cells and crosses that don't belong where they are
@@ -863,10 +869,9 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(hCl("101",["1 1"]),"Zwei Blöcke mit je einem Feld, dazwischen mindestens eine Lücke.")+
   hRow(hCl("111",["3",1]),"Passt die Reihe zu ihren Zahlen, werden die Zahlen blass."))+
   '<h3 class="sc">Bedienung</h3>'+
-  hRow(hCl("1"),"<b>Antippen</b> malt ein Feld aus. Nochmal antippen macht daraus ein Kreuz: Dieses Feld bleibt leer. Beim dritten Mal ist es wieder offen.")+
-  hRow(hCl("111",0,3),"<b>Wischen</b> malt eine ganze Strecke aus, die kleine Zahl zählt mit. Kreuze bleiben dabei stehen. Beginnst du auf einem ausgemalten Feld, wird die Strecke geleert.")+
-  hRow(hCl("xxx"),"<b>Wischen ab einem Kreuz</b> setzt weitere Kreuze.")+
-  (P&&P.pal?hRow('<svg viewBox="0 0 44 40" width="44" height="40">'+P.pal.slice(0,2).map((c,i)=>SR(3+i*20,11,18,18,"var(--c-"+c+")",' rx="4"')).join("")+"</svg>","<b>Farbe wählen</b> unter dem Spielfeld, dann tippen oder wischen. Ein Feld in einer anderen Farbe wird umgefärbt."):"")+
+  hRow(hCl("1x"),"<b>Auswählen</b> über den Tasten, was du einträgst: "+(P&&P.pal?"eine Farbe":"Fläche")+" oder Kreuz. Ein Kreuz heißt: Dieses Feld bleibt leer.")+
+  hRow(hCl("1"),"<b>Antippen</b> trägt das Ausgewählte ein. Tippst du dasselbe Feld weiter an, wechselt es zwischen ausgemalt, Kreuz und leer.")+
+  hRow(hCl("111",0,3),"<b>Wischen</b> trägt eine ganze Strecke ein, die kleine Zahl zählt mit. Kreuze und Flächen überschreiben sich dabei nicht. Beginnst du auf einem Feld, das schon so aussieht, wird die Strecke geleert.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern, mit einem malst du weiter. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
@@ -1059,6 +1064,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.4":[{h:"Fläche oder Kreuz wählen",t:"Über den Tasten wählst du, was ein Tipp einträgt. Tippst du dasselbe Feld weiter an, geht es von dort aus reihum."}],
   "2026-12-24.3":[{h:"Ruhigere Farbtasten",t:"Die gewählte Farbe hat jetzt einen Goldrahmen auf dunklem Grund."}],
   "2026-12-24.2":[{h:"Zahlen bleiben beim Vergrößern stehen",t:"In Groß und Mega siehst du die Zahlen am Rand jetzt auch, wenn du das Spielfeld vergrößerst."}],
   "2026-12-24.1":[{img:"first",h:"Hanjie ist da",t:"Die Zahlen verraten, welche Felder du ausmalst. Am Ende verwandeln sie sich in ein gemaltes Bild. Neun Spielarten, vier Größen, drei Stufen."}]
