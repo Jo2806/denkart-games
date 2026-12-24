@@ -1,0 +1,117 @@
+// Tsunagi: boards, solver and generator, without any drawing.
+// Board g: n cells with K directions each (clockwise from the right) · g.nb[c][d] neighbour or -1 · g.ce[c][d] edge or -1 · g.E [cell,dir,cell,dir] · g.P [x,y] centre · g.W, g.H
+// Puzzle p: mode, size, t (per cell the cables in the start position, each a bit mask of directions; two cables only at crossings), sv (turns to the solution per cell),
+//   srv [cell] servers · own (Zwei Netze: net per computer) · walls [edge] · dio [[edge,0|1]] one way from the first (0) or second (1) cell · radio [[cell,cell]] · pair [[cell,cell]] turn together · fix [cell] screwed down
+// Solved: every cable is connected to a server, with two nets each computer to its own. The number of cables leaves no room for loops or loose ends then.
+const NW=(()=>{
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bits=m=>{let n=0;for(;m;m&=m-1)n++;return n},turn=(m,r,K)=>(m<<r|m>>K-r)&(1<<K)-1;
+function board(p){const[w,h]=p.size,hex=p.mode==="waben",wrap=p.mode==="randlos",K=hex?6:4,P=[],at=new Map(),nb=[],ce=[],E=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w-(hex?y&1:0);x++){at.set(x+","+y,P.length);P.push(hex?[x+(y&1)/2+.5,y*Math.sqrt(3)/2+1/Math.sqrt(3)]:[x+.5,y+.5]);nb.push([])}
+  for(const[k,c]of at){const[x,y]=k.split(",").map(Number),o=y&1?1:0,D=hex?[[1,0],[o,1],[o-1,1],[-1,0],[o-1,-1],[o,-1]]:[[1,0],[0,1],[-1,0],[0,-1]];
+    D.forEach(([a,b],d)=>{let X=x+a,Y=y+b;if(wrap){X=(X+w)%w;Y=(Y+h)%h}const q=at.get(X+","+Y);nb[c][d]=q===undefined?-1:q})}
+  nb.forEach((l,c)=>{ce[c]=ce[c]||Array(K).fill(-1);l.forEach((q,d)=>{if(q<0||ce[c][d]>=0)return;const b=(d+K/2)%K;ce[q]=ce[q]||Array(K).fill(-1);ce[c][d]=ce[q][b]=E.length;E.push([c,d,q,b])})});
+  return{n:P.length,K,P,nb,ce,E,W:w,H:hex?(h-1)*Math.sqrt(3)/2+2/Math.sqrt(3):h,hex,wrap}}
+// Net each cable is connected to: per cell and cable the number of the server or -1 (with a one-way arrow the data only runs along it)
+function light(p,g,rot){const K=g.K,T=p.t.map((l,c)=>l.map(m=>turn(m,rot[c]%K,K))),L=T.map(l=>l.map(()=>-1)),W=new Set(p.walls||[]),D=new Map(p.dio||[]),R=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]]));
+  p.srv.forEach((s,i)=>{if(L[s][0]>=0)return;L[s][0]=i;const q=[[s,0]];while(q.length){const[c,j]=q.pop();const go=(a,b)=>{if(L[a][b]<0){L[a][b]=i;q.push([a,b])}};if(R.has(c))go(R.get(c),0);
+    for(let d=0;d<K;d++)if(T[c][j]>>d&1){const e=g.ce[c][d],o=g.nb[c][d];if(e<0||W.has(e))continue;const b=(d+K/2)%K,k=T[o].findIndex(m=>m>>b&1);if(k<0)continue;if(D.has(e)&&g.E[e][D.get(e)*2]!==c)continue;go(o,k)}}});return{T,L}}
+function solved(p,g,rot){const{T,L}=light(p,g,rot);if(L.some(l=>l.includes(-1)))return false;if(p.own)for(const[c,i]of p.own)if(L[c][0]!==i)return false;
+  // Two nets must not touch
+  if(p.srv.length>1)for(const[a,d,b,f]of g.E){const x=T[a].findIndex(m=>m>>d&1),y=T[b].findIndex(m=>m>>f&1);if(x>=0&&y>=0&&L[a][x]!==L[b][y])return false}return true}
+// ---- Solver ---- state: D = possible turns per cell (bit mask), s = edges (-1 open, 0 none, 1 cable)
+function model(p,g){const K=g.K,all=p.t.map(l=>l.reduce((a,b)=>a|b,0)),rt=all.map(m=>Array.from({length:K},(_,r)=>turn(m,r,K))),pr=new Map((p.pair||[]).flatMap(([a,b])=>[[a,b],[b,a]])),
+    dbl=p.t.map(l=>l.length>1),id=p.t.map((l,c)=>l.length>1?rt[c].map((_,r)=>Math.min(turn(l[0],r,K),turn(l[1],r,K))):rt[c]),nd=[];let N=0;for(let c=0;c<g.n;c++){nd.push(Array.from({length:K},(_,d)=>dbl[c]?N+d:N));N+=dbl[c]?K:1}
+  const lab=new Map();p.srv.forEach((s,i)=>lab.set(nd[s][0],i));(p.own||[]).forEach(([c,i])=>lab.set(nd[c][0],i));
+  return{p,g,K,rt,id,pr,dbl,nd,N,lab,dio:new Map(p.dio||[]),two:p.srv.length>1,full:(1<<K)-1}}
+function start(m){const{p,g}=m,D=Array(g.n).fill(m.full),s=new Int8Array(g.E.length).fill(-1);for(const c of p.fix||[])D[c]=1;for(const e of p.walls||[])s[e]=0;return{D,s}}
+// Are the turns that are left all the same picture (a straight cable looks the same after half a turn)?
+const decided=(m,D,c)=>{let v=-1;for(let r=0;r<m.K;r++)if(D[c]>>r&1){if(v<0)v=m.id[c][r];else if(v!==m.id[c][r])return false}return true};
+// All consequences; false: contradiction. lvl 1: borders and neighbours · lvl 2: also no loops, nothing cut off, nets apart, arrows · lvl 3: also no turn that would cut something off
+function prop(m,S,lvl,dirty){const{p,g,K,rt,pr,nd}=m,{D,s}=S,Q=dirty||[...Array(g.n).keys()],inQ=new Uint8Array(g.n);for(const c of Q)inQ[c]=1;
+  const add=c=>{if(!inQ[c]){inQ[c]=1;Q.push(c)}},set=(e,v)=>{s[e]=v;add(g.E[e][0]);add(g.E[e][2])};
+  for(;;){
+    while(Q.length){const c=Q.pop();inQ[c]=0;let on=0,off=0,N=0,a=m.full,o=0;for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||s[e]===0)off|=1<<d;else if(s[e]===1)on|=1<<d}
+      for(let r=0;r<K;r++)if(D[c]>>r&1){const x=rt[c][r];if((x&on)===on&&!(x&off)){N|=1<<r;a&=x;o|=x}}
+      if(!N)return false;if(N!==D[c]){D[c]=N}
+      if(pr.has(c)){const b=pr.get(c),z=D[b]&N;if(!z)return false;if(z!==D[b]){D[b]=z;add(b)}if(z!==N){D[c]=z;add(c)}}
+      for(let d=0;d<K;d++){const e=g.ce[c][d];if(e>=0&&s[e]<0){if(a>>d&1)set(e,1);else if(!(o>>d&1))set(e,0)}}}
+    if(lvl<2)return true;let ch=false;
+    // Joined pieces with their net (label)
+    const q=Int32Array.from({length:m.N},(_,i)=>i),lb=new Int8Array(m.N).fill(-1);for(const[v,i]of m.lab)lb[v]=i;
+    const f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x},un=(a,b)=>{a=f(a);b=f(b);if(a===b)return false;if(m.two&&lb[a]>=0&&lb[b]>=0&&lb[a]!==lb[b])return false;q[a]=b;if(lb[a]>=0)lb[b]=lb[a];return true};
+    for(const[a,b]of p.radio||[])if(!un(nd[a][0],nd[b][0]))return false;
+    const und=[];for(let c=0;c<g.n;c++)if(m.dbl[c]){if(decided(m,D,c)){let r=0;while(!(D[c]>>r&1))r++;for(const x of p.t[c]){const y=turn(x,r,K);const l=[];for(let d=0;d<K;d++)if(y>>d&1)l.push(nd[c][d]);if(!un(l[0],l[1]))return false}}else und.push(c)}
+    for(let e=0;e<s.length;e++)if(s[e]===1){const[a,d,b,h]=g.E[e];if(!un(nd[a][d],nd[b][h]))return false}
+    const op=new Int32Array(m.N);
+    for(let e=0;e<s.length;e++)if(s[e]<0){const[a,d,b,h]=g.E[e],x=f(nd[a][d]),y=f(nd[b][h]);if(x===y||m.two&&lb[x]>=0&&lb[y]>=0&&lb[x]!==lb[y]){set(e,0);ch=true}else{op[x]++;op[y]++}}
+    for(const c of und){for(let r=0;r<K;r++)if(D[c]>>r&1)for(const x of p.t[c]){const y=turn(x,r,K),l=[];for(let d=0;d<K;d++)if(y>>d&1)l.push(f(nd[c][d]));if(l[0]===l[1]||m.two&&lb[l[0]]>=0&&lb[l[1]]>=0&&lb[l[0]]!==lb[l[1]]){D[c]&=~(1<<r);ch=true;add(c)}}
+      if(!D[c])return false;for(let d=0;d<K;d++)op[f(nd[c][d])]++}
+    if(ch)continue;
+    // Nothing may be cut off
+    {const R=[];for(let i=0;i<m.N;i++)if(f(i)===i)R.push(i);if(R.length>1)for(const r of R)if(!op[r]&&(!m.two||lb[r]<0))return false;if(m.two)for(const r of R)if(!op[r]&&!p.srv.some(x=>f(nd[x][0])===r))return false;
+      // A cell whose turn would close a piece that is not finished yet
+      if(lvl>2&&R.length>m.p.srv.length)for(let c=0;c<g.n;c++)if(!m.dbl[c]&&D[c]&D[c]-1){for(let r=0;r<K;r++)if(D[c]>>r&1){const x=rt[c][r],set1=new Set([f(nd[c][0])]);let far=0;for(let d=0;d<K;d++)if(x>>d&1){const o=g.nb[c][d];set1.add(f(nd[o][(d+K/2)%K]));}
+          for(const z of set1)far+=op[z];
+          // open ends that vanish with this turn: all open edges at c, and those of a neighbour that is an end piece
+          let own=0;const seen=new Set();for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||s[e]>=0)continue;own++;const o=g.nb[c][d],b=(d+K/2)%K,z=f(nd[o][b]);if(set1.has(z))own++;
+            if(x>>d&1&&!m.dbl[o]&&bits(rt[o][0])===1&&!seen.has(o)){seen.add(o);for(let j=0;j<K;j++){const h=g.ce[o][j];if(h>=0&&s[h]<0&&j!==b&&g.nb[o][j]!==c){own++;if(set1.has(f(nd[g.nb[o][j]][(j+K/2)%K])))own=-99}}}}
+          if(own>=0&&far-own<=0&&!(m.two&&p.srv.some(v=>set1.has(f(nd[v][0]))))&&set1.size<R.length){D[c]&=~(1<<r);ch=true;add(c)}}
+        if(!D[c])return false}}
+    // Arrows: data runs away from the server, so from its piece no cable may leave against an arrow
+    if(m.dio.size){const in0=x=>p.srv.some(v=>f(nd[v][0])===f(x));for(const[e,w]of m.dio)if(s[e]<0){const[a,d,b,h]=g.E[e],fr=w?nd[b][h]:nd[a][d],to=w?nd[a][d]:nd[b][h];if(in0(to)&&!in0(fr)){set(e,0);ch=true}}
+      const par=new Int32Array(g.n).fill(-2),st=[...p.srv];for(const v of st)par[v]=-1;while(st.length){const c=st.pop();for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||s[e]!==1||par[g.nb[c][d]]!==-2)continue;if(m.dio.has(e)&&g.E[e][m.dio.get(e)*2]!==c)return false;par[g.nb[c][d]]=c;st.push(g.nb[c][d])}}}
+    if(!ch)return true}}
+const open=(m,S)=>{const l=[];for(let c=0;c<m.g.n;c++)if(D1(S.D[c])&&!decided(m,S.D,c))l.push(c);return l},D1=x=>x&x-1;
+// Solve by logic alone. Every step is forced, so nothing open means exactly one solution. Returns the open cells, null: contradiction
+function logic(m,lvl){const S=start(m);if(!prop(m,S,Math.min(lvl,3)))return null;
+  if(lvl>3)for(let again=true;again;){again=false;for(const c of open(m,S)){for(let r=0;r<m.K;r++)if(S.D[c]>>r&1&&D1(S.D[c])){const T={D:S.D.slice(),s:S.s.slice()};T.D[c]=1<<r;
+      if(!prop(m,T,3,[c])){S.D[c]&=~(1<<r);if(!prop(m,S,3,[c]))return null;again=true}}}}
+  return open(m,S)}
+// Independent check: number of solutions by search and solved(), stops at lim
+function count(m,lim){let n=0;const go=(S,d)=>{if(!prop(m,S,1,d))return;const o=open(m,S);if(!o.length){const rot=S.D.map(x=>{let r=0;while(!(x>>r&1))r++;return r});if(solved(m.p,m.g,rot))n++;return}
+    const c=o[0],seen=new Set();for(let r=0;r<m.K&&n<lim;r++)if(S.D[c]>>r&1){const k=m.id[c][r];if(seen.has(k)&&!m.pr.has(c))continue;seen.add(k);const T={D:S.D.slice(),s:S.s.slice()};T.D[c]=1<<r;go(T,[c])}};go(start(m));return n}
+// ---- Generator ----
+const LVL={leicht:1,mittel:2,schwer:4};
+// Variants whose own rule only counts from level 2 on
+const RULE2={einbahn:1,zwei:1,funk:1,kreuz:1,randlos:1};
+function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)];
+  for(let k=0;k<200;k++){const p={mode,size},g=board(p),K=g.K,n=g.n,lvl=Math.max(LVL[lv],RULE2[mode]?2:1);
+    const rot=Array.from({length:n},()=>1+Math.floor(r()*(K-1))),virt=[],cap=Array(n).fill(g.hex?4:3),keep=new Set(),ban=new Set(),X=new Map(),used=new Set();
+    const take=f=>{for(let j=0;j<300;j++){const c=Math.floor(r()*n);if(!used.has(c)&&(!f||f(c))){used.add(c);return c}}return -1},far=(a,b)=>Math.hypot(g.P[a][0]-g.P[b][0],g.P[a][1]-g.P[b][1]),mid=(a,b)=>Math.abs(g.P[a][0]-g.W/2)<=g.W*b&&Math.abs(g.P[a][1]-g.H/2)<=g.H*b;
+    p.srv=[take(c=>mid(c,.25))];if(mode==="zwei"){const a=p.srv[0]=take(c=>g.P[c][1]<g.H*.45),b=take(c=>g.P[c][1]>g.H*.55&&far(a,c)>=g.H*.4);if(b<0)continue;p.srv.push(b);virt.push([a,b])}
+    if(mode==="funk"){p.radio=[];for(let i=0;i<Math.max(1,Math.round(n/30));i++){const a=take(),b=take(c=>far(a,c)>Math.min(g.W,g.H)*.45);if(b<0)break;p.radio.push([a,b]);cap[a]=cap[b]=1;virt.push([a,b])}}
+    if(mode==="gekoppelt"){p.pair=[];for(let i=0;i<Math.round(n*.11);i++){const a=take(),b=take();if(b<0)break;p.pair.push([a,b]);rot[b]=rot[a]}}
+    if(mode==="firewall")p.walls=shuffle(g.E.map((_,e)=>e),r).slice(0,Math.round(g.E.length*.13)),p.walls.forEach(e=>ban.add(e));
+    if(mode==="kreuz"){for(let i=0;i<Math.round(n*.1);i++){const c=take(c=>g.nb[c].every(o=>o>=0&&!X.has(o)));if(c<0)break;X.set(c,r()<.4?[5,10]:pick([[3,12],[6,9]]));g.ce[c].forEach(e=>keep.add(e))}}
+    const dset=mode==="einbahn"?shuffle(g.E.map((_,e)=>e),r).slice(0,Math.round(g.E.length*.2)):[];
+    if(opt.fix||mode==="randlos"){p.fix=[p.srv[0]];const q=Math.round(n*(opt.fix||(lv==="leicht"?.12:lv==="mittel"?.08:.05)));while(p.fix.length<q){const c=take();if(c<0)break;p.fix.push(c)}p.fix.forEach(c=>rot[c]=0)}
+    // Spanning tree over the nodes (a crossing has one node per cable)
+    const node=(c,d)=>X.has(c)?c+n*(X.get(c)[0]>>d&1?1:2):c,ends=e=>{const[a,d,b,f]=g.E[e];return[node(a,d),node(b,f)]};
+    const q=new Map(),f=x=>{while(q.has(x)&&q.get(x)!==x)x=q.get(x);return x},deg=Array(n).fill(0),on=new Uint8Array(g.E.length);let bad=false;
+    const join=e=>{const[a,b]=ends(e).map(f);if(a===b)return false;q.set(a,b);on[e]=1;deg[g.E[e][0]]++;deg[g.E[e][2]]++;return true};
+    for(const[a,b]of virt){const x=f(a),y=f(b);if(x===y)bad=true;q.set(x,y)}for(const e of keep)if(!join(e))bad=true;if(bad)continue;
+    const okc=(c,x)=>X.has(c)||deg[c]+x<=cap[c];for(let c=0;c<n;c++)if(!okc(c,0))bad=true;if(bad)continue;
+    for(const e of shuffle(g.E.map((_,e)=>e),r))if(!on[e]&&!ban.has(e)&&okc(g.E[e][0],1)&&okc(g.E[e][2],1))join(e);
+    const nodes=n+X.size,cnt=on.reduce((a,b)=>a+b,0);if(cnt+virt.length!==nodes-1)continue;
+    const okAll=()=>deg.every(d=>d>0);if(!okAll())continue;
+    // Path between two nodes in the tree (list of edges), to exchange one edge for another
+    const path=(a,b)=>{const pr=new Map([[a,null]]),st=[a];while(st.length){const x=st.pop();if(x===b)break;const c=x%n;for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||!on[e]||node(c,d)!==x)continue;const y=ends(e)[ends(e)[0]===x?1:0];if(!pr.has(y)){pr.set(y,[x,e]);st.push(y)}}for(const[u,v]of virt){const y=u===x?v:v===x?u:-1;if(y>=0&&!pr.has(y)){pr.set(y,[x,-1]);st.push(y)}}}
+      const l=[];for(let x=b;pr.get(x);x=pr.get(x)[0])l.push(pr.get(x)[1]);return l};
+    const make=()=>{p.t=Array.from({length:n},(_,c)=>{const l=X.get(c)||[g.ce[c].reduce((m,e,d)=>m|(e>=0&&on[e]?1<<d:0),0)];return l.map(m=>turn(m,(K-rot[c])%K,K))});p.sv=rot;
+      if(dset.length){const dp=new Map(p.srv.map(s=>[s,0])),st=[...p.srv];while(st.length){const c=st.pop();for(let d=0;d<K;d++){const e=g.ce[c][d];if(e>=0&&on[e]&&!dp.has(g.nb[c][d])){dp.set(g.nb[c][d],dp.get(c)+1);st.push(g.nb[c][d])}}}p.dio=dset.map((e,i)=>[e,on[e]?(dp.get(g.E[e][0])<dp.get(g.E[e][2])?0:1):i&1])}
+      if(p.srv.length>1){const L=light(p,g,rot).L;p.own=[];for(let c=0;c<n;c++)if(deg[c]===1&&!p.srv.includes(c))p.own.push([c,L[c][0]])}
+      return model(p,g)};
+    let o=logic(make(),lvl),best=o?o.length:1e9;if(!o)continue;const lim=opt.steps||60+n*8;
+    for(let i=0;i<lim&&best;i++){const c=pick(o),d=Math.floor(r()*K),e=g.ce[c][d];if(e<0||on[e]||ban.has(e)||!okc(g.E[e][0],1)||!okc(g.E[e][2],1))continue;
+      const l=path(...ends(e)).filter(x=>x>=0&&!keep.has(x)&&deg[g.E[x][0]]>1&&deg[g.E[x][2]]>1);if(!l.length)continue;const x=pick(l),ch=(e,v)=>{on[e]=v;const z=v?1:-1;deg[g.E[e][0]]+=z;deg[g.E[e][2]]+=z};ch(e,1);ch(x,0);
+      const z=logic(make(),lvl);if(z&&z.length<=best){o=z;best=z.length}else{ch(e,0);ch(x,1)}}
+    if(best)continue;const m=make();if(p.srv.some(s=>deg[s]<2)&&k<60)continue;
+    if(lvl>1&&LVL[lv]>1&&k<80){const z=logic(m,lvl>2?2:1);if(z&&!z.length)continue}
+    // The rule of the variant must be needed: without it cells stay open
+    if((p.walls||p.dio||p.pair)&&k<150){const z=logic(model({...p,walls:null,dio:null,pair:null},g),lvl);if(z&&z.length<n*.1)continue}
+    if(solved(p,g,Array(n).fill(0)))continue;return p}
+  return null}
+return{board,generate,model,logic,count,solved,light,turn,bits}})();
+if(typeof module!=="undefined"&&module.exports)module.exports=NW;
