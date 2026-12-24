@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut Brücken (Single-File-App): bettet Rätsel-Generator und Spielarten aus src/ in bruecken.html ein.
+# Baut Hashi (Single-File-App): bettet Rätsel-Generator und Spielarten aus src/ in bruecken.html ein.
 set -e
 cd "$(dirname "$0")"
 VER="${1:?Version angeben, z. B. 2026-12-22.2}"

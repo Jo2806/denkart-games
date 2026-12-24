@@ -1,4 +1,4 @@
-// Service Worker für „Brücken“: hält die installierte Version fest, bis der blaue Update-Hinweis angetippt wird,
+// Service Worker für „Hashi“ (Ordner und Schlüssel heißen weiter bruecken): hält die installierte Version fest, bis der blaue Update-Hinweis angetippt wird,
 // und lässt die App auch ohne Internet starten.
 // Seite: Cache zuerst (eigener Cache „bruecken-page“), damit Neuladen oder ein Neustart durch iOS die Version nicht
 // von selbst wechselt. Nur ohne Kopie (erster Besuch) kommt sie aus dem Netz und wird gespeichert.
