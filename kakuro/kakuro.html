@@ -1130,7 +1130,7 @@ let pdn=false;
 let pend=-1;function pick(i){hzOff=false;sel=sel===i?-1:i;fdg=0;render()}
 // ---- Zoom (Groß and Mega): two fingers enlarge and move the board, one finger moves it once it is enlarged ----
 // zk: scale, zx/zy: shift in layout px, zp: fingers on the tile, zs: what was selected before the finger came down (a zoom or a move must not change it)
-const ZMAX=2.6,zp=new Map(),zT=document.querySelector(".gs-tile"),zOk=()=>!!P&&!won&&(gSz==="gross"||gSz==="mega")&&ls.get("dk-zoom")!=="0";let zk=1,zx=0,zy=0,zs=null,zmv=false;
+const ZMAX=2.6,zp=new Map(),zT=document.querySelector(".gs-tile"),zOk=()=>ls.get("dk-zoom")!=="0"&&!!P&&!won&&(gSz==="gross"||gSz==="mega");let zk=1,zx=0,zy=0,zs=null,zmv=false;
 function zSet(k,x,y){const b=$("brd"),w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
   b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zo",zk>1)}
 // Point on the screen in layout px, measured from the top left corner of the board at its normal size
@@ -1151,7 +1151,7 @@ zT.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDefault(
 ["gesturestart","gesturechange"].forEach(t=>zT.addEventListener(t,e=>e.preventDefault()));
 $("brd").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;if(zOk())pend=i;else pick(i)});
 // Tap beside the board: deselect, so the digit keys only highlight
-$("bw").addEventListener("pointerdown",e=>{if(won||!P||e.target.closest(".c"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
+$("bw").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1||e.target.closest(".c"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
 $("brd").addEventListener("pointermove",e=>{if(!pdn||zk>1||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==pend&&i!==sel){pend=-1;sel=i;hzOff=false;render()}});
 addEventListener("pointerup",()=>{pdn=false;if(pend>=0){const i=pend;pend=-1;if(P&&!won)pick(i)}});addEventListener("pointercancel",()=>{pdn=false;pend=-1});
 $("brd").addEventListener("animationend",e=>{const c=e.target.closest&&e.target.closest(".c");if(c)c.classList.remove("fl","ad");if(e.target.id==="brd")e.target.classList.remove("vin")});
@@ -1334,7 +1334,7 @@ function help(){
   hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie.")+
   hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die beiden Summen noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
   hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
-  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld.")+
+  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
@@ -1452,6 +1452,7 @@ cfgUI();fitStart();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
   "2026-12-24.5":[{img:()=>'<div class="wnpic"><div class="wms">'+["gt","par","hex"].map(k=>kSvg(PV[k])).join("")+"</div></div>",h:"Acht neue Spielarten",t:"Diagonal, Abstand, Gerade und Ungerade, Größer und Kleiner, Verdeckte Summen, Plus und Mal, Malnehmen und Sechsecke."}],
+  "2026-12-24.4":[{h:"Zoom lässt sich abschalten",t:"Der Schalter steht in den Einstellungen auf der Startseite und gilt für alle Spiele mit großen Rätseln."}],
   "2026-12-24.3":[{img:()=>'<div class="wnpic"><div class="wms big">'+kSvg(PV.classic)+"</div></div>",h:"Kakuro ist da",t:"Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, mit Notizen, Kombinationen, Varianten und Bestenliste."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}

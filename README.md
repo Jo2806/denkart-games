@@ -26,6 +26,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
+  - `dk-zoom`: `"0"` turns off the zoom, anything else leaves it on (Jo, 2026-12-24: on by default)
 - All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`, Slitherlink `rw-`, Kakuro `kk-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - **Start screen** (Jo, 2026-12-23): all games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
   - The title is a large wordmark like the one on the start page: the name with a gold second part, below it the line with the ring and "Denkart".
@@ -40,6 +41,10 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
   - In the installed app on iPhone and iPad (`html.gt`, set from `navigator.standalone`) the head starts 32px below the status bar (22px on low screens, 24px on the iPad), because iOS blurs the zone above. The head is 8px flatter there to give back part of the height.
   - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
+- **Zoom** (Jo, 2026-12-24): two fingers enlarge the board in Groß and Mega, in every game except Wordle; never in Klein and Mittel. The same block "Zoom" stands in Sudoku, Brücken, Schiffe and Slitherlink, what differs is in `ZG` above it; Kakuro has its own older version of it. The duels in Schiffe don't zoom.
+  - A second finger takes back everything the first one has begun, so a zoom never draws. For that the first cell in Sudoku, Kakuro and Schiffe only counts when the finger lifts or reaches the next cell.
+  - One finger moves the enlarged board where it has nothing else to do: Sudoku, Kakuro, and on the water in Brücken. In Schiffe and Slitherlink it always draws, there two fingers move the board.
+  - The numbers at the edge in Schiffe stay in view and move along with their rows and columns.
 - **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle, Schiffe and Slitherlink. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
@@ -54,7 +59,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 
 ## Start page
 
-- **Tiles** (Jo, 2026-12-24): two rows, swiped sideways column by column. In the document the tiles stand column by column: Sudoku, Kakuro | Schiffe, Wordle | Brücken, Slitherlink. The next column peeks in at the edge, and the line with the ring (`#rl`) shows the position; it is hidden when everything fits. On a tablet three columns fit side by side in both orientations. `dk-at` in `sessionStorage` brings the player back to the column of the last game. A new game needs a tile, an entry in `PARTS` and in the pattern of `route()`, and its cards in "Über Denkart" (`KD` counts the variants). `GAMES` stays as it is: it only takes in lists of the four old single games.
+- **Tiles** (Jo, 2026-12-24): two rows, swiped sideways column by column. In the document the tiles stand column by column: Sudoku, Kakuro | Brücken, Slitherlink | Schiffe, Wordle. The next column peeks in at the edge, and the line with the ring (`#rl`) shows the position; it is hidden when everything fits. On a tablet three columns fit side by side in both orientations. `dk-at` in `sessionStorage` brings the player back to the column of the last game. A new game needs a tile, an entry in `PARTS` and in the pattern of `route()`, and its cards in "Über Denkart" (`KD` counts the variants). `GAMES` stays as it is: it only takes in lists of the four old single games.
 - **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens. The game opens the moment these animations end. `dk-tap` in `sessionStorage` tells the game when the tile was tapped, so it ignores a late second tap (script in the head of every game).
 - **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
