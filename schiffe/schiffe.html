@@ -256,7 +256,6 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 #demo.out .dg i>*{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#demo .dg u,#demo .dg s{animation:none}}
 /* Short screens (iPhone SE): everything slightly smaller so the start screen fits without scrolling */
-.sst{font-size:13.5px;line-height:1.55;color:var(--tx2);margin:0 0 10px}.sst b{color:var(--tx);font-weight:600}
 /* Spielart: field in the look of a selected chip, opens a list with a small solved example per game type (as in Brücken and Sudoku) */
 #mdl{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:var(--ovl2);animation:mdf .18s ease-out}
 @keyframes mdf{from{opacity:0}}
@@ -575,8 +574,8 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
   position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
 #start:has(#ct:not([hidden])){--s-gp:22px}
 #start>*{flex:none}
-#start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--line)}
-#start .stt button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}
+#start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
+#start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
 #start h1{align-self:flex-start;margin:auto 0 0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
@@ -643,8 +642,8 @@ html.gs{background:var(--gs-pg)}
 #app,#game{position:relative;z-index:0;padding:0 8px 4px}
 .gs-bar{position:relative;z-index:3;flex:none;display:flex;align-items:center;height:54px;padding:0 6px 0 5px;border-radius:27px;background:var(--gs-bar);color:var(--gs-tx)}
 .gs-bar button,.gs-bar .gs-tm{flex:none;display:flex;align-items:center;justify-content:center;height:44px;padding:0;background:none;border:0;cursor:pointer}
-.gs-bar .gs-i{width:38px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
-#gsm{flex:1;min-width:0;padding:0 8px 0 13px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-bar .gs-i{width:34px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
+#gsm{flex:1;min-width:0;padding:0 4px 0 11px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gsm.two b{font-weight:600;color:var(--gs-tx)}#gsm.two span{font-size:12.5px;color:var(--gs-dim)}
 .gs-bar .gs-tm{gap:4px;min-width:44px;padding:0 11px 0 6px;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gs-g)}.gs-tm.bump{animation:bump .7s ease-out}
 .gs-bar #pen{top:58px;right:4px}
@@ -684,7 +683,7 @@ html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top
 @media(max-height:700px){:root,html.gt{--gs-h:90px}html.gt .gs-tt{padding-top:6px}html.gt.gs body{padding-top:calc(var(--sat) + 22px)}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
 /* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
 body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
-@media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
+@media(max-width:350px){.gs-bar .gs-i{width:28px}#gsm{padding:0 2px 0 8px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
 /* Only this game */
 /* Zoom (Groß and Mega): the block "Zoom" in the script. The numbers at the edge stay in view, they only move along with their row or column */
@@ -696,6 +695,48 @@ html.hc .gs-keys .pr:not(.s) .pb{letter-spacing:-.05em;font-size:8px}
 #app.duel>.gs-tile,#app.duel:not(.end)>.gs-keys{display:none}
 /* Duell: both boards lie on one tile */
 #dz{position:relative;margin:0 8px 4px}#dz::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
+/* ---- Statistics (the same block in every game; Jo, 2026-12-24). Names and variables start with sx- ---- */
+:root{--sx-f:#c9b17a;--sx-1:#83734f;--sx-2:#c9b17a;--sx-3:#f0e2bd;--sx-1t:#fff;--sx-2t:#1b1c1e;--sx-3t:#1b1c1e;--sx-h:#36373b;--sx-hl:#4a4b50;--sx-x:#44464b;--sx-xl:#56585e;--sx-i:#141516;--sx-bw:1px;--sx-bo:0px solid transparent}
+html.lt{--sx-f:#b38a2c;--sx-1:#d9b65f;--sx-2:#a87c1e;--sx-3:#614508;--sx-1t:#1b1c1e;--sx-2t:#fff;--sx-3t:#fff;--sx-h:#e3e4e8;--sx-hl:#cfd0d6;--sx-x:#fff;--sx-xl:#cfd0d6;--sx-i:#fff}
+html.hc{--sx-f:#ffd60a;--sx-1:#fff3b0;--sx-2:#ffd60a;--sx-3:#000;--sx-1t:#000;--sx-2t:#000;--sx-3t:#fff;--sx-h:#dcdcdc;--sx-hl:#000;--sx-x:#fff;--sx-xl:#000;--sx-i:#fff;--sx-bw:2px;--sx-bo:2px solid #000}
+#stx{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:rgba(10,10,11,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 12px calc(var(--bp) + var(--gapb,0px) + 16px)}
+#stx::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
+html.lt #stx{background:rgba(20,21,24,.4)}html.hc #stx{background:rgba(0,0,0,.55)}
+.sx-w{width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;background:var(--bg);border:var(--sx-bw) solid var(--line);border-radius:20px;overflow:hidden;color:var(--tx);text-align:left}
+.sx-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;background:var(--sx-h);border-bottom:var(--sx-bw) solid var(--sx-hl)}
+.sx-h h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.sx-h button{flex:none;width:40px;height:40px;padding:0;border-radius:11px;font-size:16px;background:var(--sx-x);border:var(--sx-bw) solid var(--sx-xl)}
+.sx-s{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:12px}
+.sx-c{flex:none;background:var(--panel);border:var(--sx-bw) solid var(--line);border-radius:16px;padding:14px}
+.sx-c h3{margin:0 0 12px;font-size:15px;font-weight:600;line-height:1.3}.sx-c h3 small{font-weight:400;font-size:12.5px;color:var(--dim);margin-left:7px}
+.sx-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sx-t b{font-size:52px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--gold)}.sx-t span{font-size:16px;font-weight:500}.sx-t small{margin-left:auto;font-size:13px;color:var(--dim)}
+.sx-m{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.sx-m div{padding-left:12px;border-left:1px solid var(--line)}.sx-m div:first-child{padding-left:0;border:0}
+.sx-m small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:3px}.sx-m b{font-size:19px;font-weight:600}
+/* Columns */
+.sx-k,.sx-l{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.sx-k{height:118px;align-items:end;border-bottom:1px solid var(--line)}
+.sx-k div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px;font-weight:600}.sx-k i{display:block;width:24px;background:var(--sx-f);border:var(--sx-bo);border-bottom:0;border-radius:4px 4px 0 0;transform-origin:50% 100%;animation:sxy .5s cubic-bezier(.2,.8,.2,1) both}
+.sx-l{text-align:center;font-size:13px;color:var(--dim);margin-top:6px}
+/* Times: line from the shortest to the longest, dot at the average */
+.sx-r{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px}.sx-r>span{font-size:13.5px;font-weight:500}
+.sx-r>div{position:relative;height:42px;margin:0 56px 0 44px}
+.sx-r u,.sx-r s,.sx-r em{position:absolute}.sx-r u{top:27px;height:6px;border-radius:3px;background:var(--sx-f);opacity:.4}
+.sx-r s{top:23px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sx-f);border:2px solid var(--panel)}
+.sx-r em{top:22px;font-style:normal;font-size:12px;line-height:16px;color:var(--dim);white-space:nowrap;padding:0 9px}.sx-r em.m{top:3px;padding:0;font-size:13px;font-weight:600;color:var(--tx);transform:translateX(-50%)}
+html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{border-color:#000}
+.sx-r .sx-x{height:18px;margin-top:4px}.sx-x::before{content:"";position:absolute;left:-44px;right:-56px;top:0;border-top:1px solid var(--line)}.sx-x span{position:absolute;top:4px;font-size:11.5px;color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+/* Variants: the whole row leads to the numbers of this variant */
+.sx-v{display:grid;grid-template-columns:52px 1fr 12px;gap:12px;align-items:center;width:100%;padding:8px 0;background:none;border:0;border-radius:0;text-align:left;color:inherit}.sx-v+.sx-v{border-top:1px solid var(--line)}.sx-v:active{opacity:.6}
+.sx-v>svg{color:var(--dim)}
+.sx-i{width:52px;height:52px;border-radius:12px;background:var(--sx-i);border:var(--sx-bw) solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}.sx-i svg{width:44px;height:44px;display:block}
+.sx-n{display:block;font-size:15px;font-weight:600}.sx-b{display:flex;align-items:center;gap:7px;margin:5px 0 4px;font-size:13.5px;font-weight:600}.sx-b i{display:block;height:9px;min-width:5px;border-radius:0 4px 4px 0;background:var(--sx-f);border:var(--sx-bo);transform-origin:0 50%;animation:sxx .5s cubic-bezier(.2,.8,.2,1) both}html.hc .sx-b i{height:12px}
+.sx-v small{font-size:12px;color:var(--dim)}.sx-v small b{font-weight:600;color:var(--tx)}
+.sx-a{width:100%;height:42px;margin-top:8px;border:var(--sx-bw) solid var(--line);border-radius:12px;background:var(--tile);font-size:14px;font-weight:600}
+.sx-p{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--dim)}.sx-s>.sx-p{margin:0;padding:0 6px 4px;border:0}
+.sx-o{display:flex;align-items:center;gap:12px}.sx-o>div{min-width:0;flex:1}.sx-o b{display:block;font-size:19px;line-height:1.2;color:var(--gold)}.sx-o small{font-size:13px;color:var(--dim)}.sx-o button{flex:none;height:40px;padding:0 15px;border:var(--sx-bw) solid var(--line);border-radius:999px;background:var(--tile);font-size:14px;font-weight:600}
+/* One bar in parts */
+.sx-g{display:flex;gap:2px}.sx-g div{height:28px;min-width:4px;border-radius:4px;border:var(--sx-bo);display:flex;align-items:center;padding-left:9px;font-size:13.5px;font-weight:600;overflow:hidden}.sx-g .s{padding:0}
+.sx-e{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:13px;color:var(--dim)}.sx-e i{display:inline-block;width:11px;height:11px;border-radius:3px;border:var(--sx-bo);margin-right:6px;vertical-align:-1px}.sx-e b{font-weight:600;color:var(--tx);margin-left:5px}
+@keyframes sxx{from{transform:scaleX(0)}}@keyframes sxy{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){.sx-k i,.sx-b i{animation:none}}
 /* ---- High score lists (the same block in every game; Jo, 2026-12-24). Names and variables start with bl- ---- */
 :root{--bl-h:#36373b;--bl-hl:#4a4b50;--bl-x:#44464b;--bl-xl:#56585e;--bl-m:#c9b17a;--bl-mx:#1b1c1e;--bl-on:#c9b17a;--bl-onx:#1b1c1e;--bl-onb:#c9b17a;--bl-g:linear-gradient(100deg,#2a2519,#40371f);--bl-f:#c9b17a;--bl-p:#1b1c1e;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:1px}
 html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#c79f3f;--bl-1x:#2a2210;--bl-2:#a9acb4;--bl-2x:#1d1e22;--bl-3:#a56f40}
@@ -749,7 +790,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 </head>
 <body>
 <section id="start">
-  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="24"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="24"></span></button></div>
+  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Schiffe"><span class="l1" aria-hidden="true">Schi<i>ffe</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
@@ -770,7 +811,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   <div id="sft"><span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
 </section>
 <div id="app" hidden>
-  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
+  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div id="vt" class="gs-v gs-blur" aria-label="Varianten"></div><div class="gs-wm">Schi<i>ffe</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-tile"><div id="top"><i></i><div id="ch"></div></div>
@@ -841,6 +882,7 @@ const IC=(()=>{let id=0;
     home:()=>[[1.9,cut(home,P(door,'fill="#000" '+N))],[2.5,P(home)+P(door)]],
     help:()=>[[1.9,cut("M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18z",P("M9.5 9.7a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.3 1-1.3 1.9",'stroke="#000" stroke-width="2"')+P("M12 16.8v.01",'stroke="#000" stroke-width="2.6"'))],[2.5,help]],
     cup:()=>[[1.9,P(cup,F+' stroke-width="1"')+P(ears)+P(foot,'stroke-width="2.2"')],[2.5,P(cup)+P(ears)+P(foot)]],
+    stat:()=>[[1.9,'<rect x="3.2" y="12.4" width="4.8" height="8.2" rx="1.5" '+F+" "+N+'/><rect x="9.6" y="3.4" width="4.8" height="17.2" rx="1.5" '+F+" "+N+'/><rect x="16" y="8.2" width="4.8" height="12.4" rx="1.5" '+F+" "+N+"/>"],[2.7,P("M5 19.8v-5.6M12 19.8V4.4M19 19.8V9.6")]],
     undo:()=>[[2.7,P("M8 9h6a5.2 5.2 0 0 1 0 10.4h-3.4")+P("M9.8 3.9v10.2a.7.7 0 0 1-1.1.5L3 9.6a.8.8 0 0 1 0-1.2l5.7-5a.7.7 0 0 1 1.1.5z",F+" "+N)],[2.5,P("M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5")+P("M8.6 4.9 4.5 9l4.1 4.1")]],
     erase:()=>[[1.9,cut(key,P(x,'stroke="#000" stroke-width="2"'))],[2.5,P(key)+P(x)]],
     pen:()=>[[1.9,cut(pen,P("M13.6 7.3l3.1 3.1",'stroke="#000" stroke-width="1.5"'))+P(line,'stroke-width="2.2"')],[2.5,P(pen)+P(line)]],
@@ -859,8 +901,11 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 // ---- Head of the game screen (the same block in every game) ----
 // gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
 if(navigator.standalone===true)document.documentElement.classList.add("gt");
+// A long variant name gets a little smaller instead of being cut off
+function gsFit(){for(const e of document.getElementById("gsm").children){e.style.fontSize="";const w=e.clientWidth,q=e.scrollWidth;if(w&&q>w)e.style.fontSize=Math.max(11,parseFloat(getComputedStyle(e).fontSize)*w/q-.15).toFixed(1)+"px"}}
+if(window.ResizeObserver)new ResizeObserver(gsFit).observe(document.getElementById("gsm"));
 function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
-  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
+  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t);gsFit()}
   if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
   document.getElementById("gsp").style.setProperty("--p",Math.max(0,Math.min(1,p||0)).toFixed(4))}
 // While a game is open, the whole page (also behind the status bar) takes the darker tone behind the tiles
@@ -869,7 +914,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1180,7 +1225,15 @@ function makeGen(z,fl0,diff,o){const deadline=Date.now()+3000;let best=null;
 // Start screen fits on one page: f1 to f4 make it smaller step by step (see the CSS), then the example is scaled into its box
 function fitStart(){const s=$("start"),d=$("demo"),b=d.parentNode;if(s.hidden)return;s.classList.remove("f1","f2","f3","f4");
   for(const c of["f1","f2","f3","f4"]){if(s.scrollHeight<=s.clientHeight+1)break;s.classList.add(c)}
-  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3))}
+  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3));fitTop()}
+// The three buttons at the top right never move the title (Jo, 2026-12-24): about as large as before, with a gold frame, a little smaller where the title needs the room.
+// Only a title too long even for the smallest (Slitherlink on low screens) is drawn smaller, in its place.
+// [button width, height, icon, distance to the top; 0 = as in the CSS]
+function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelector("h1"),r=document.createRange();h1.style.scale="";r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),y=t.top+t.height*.13;
+  for(const[w,h,i,o]of[[44,44,26,0],[42,42,26,6],[40,40,25,2],[38,38,24,2]]){
+    s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px");q.style.top=o?o+"px":"";
+    const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return}
+  h1.style.transformOrigin="0 100%";h1.style.scale=((q.getBoundingClientRect().left-8-t.left)/t.width).toFixed(3)}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
@@ -1636,7 +1689,7 @@ $("ck").onclick=()=>{if(won)return;errs=new Set();for(let i=0;i<Z*Z;i++)if(!giv.
 // Pause between the end of the fireworks and the result dialog (ms)
 const END_WAIT=1350;
 function fin(){if(!won&&solved()){won=true;zOff();ls.del(SAVE_K);if(VAR.length){VAR=[];render()}tEnd=Date.now();const ms=tEnd-t0,k="sv-n-"+gameDiff,b="sv-b-"+gameDiff;
-  ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
+  ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:gameDaily?"daily":gameMd,z:gameSz,l:gameDiff,t:ms});
   const dr=gameDaily?dSolve(gameDaily,ms):null;
   const hkey=gameDaily?"daily":hk(gameMd,gameSz),rank=dr&&!dr.first?0:hsAdd({day:gameDaily||undefined,f:FLs,z:Z,t:ms,d:Date.now(),m:gameMd,g:Array.from({length:Z*Z},(_,i)=>RF.has(i)?9:dt(i)).join(""),c:R2?S.join(""):undefined},hkey);hsCur=gameSz;hsMd=gameDaily?"daily":gameMd;
   const html=gameDaily?'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Tagesrätsel vom '+dTxt(gameDaily)+' ('+MD[gameMd].n+') gelöst in '+fm1(ms)+'.'+(dr.first?' Serie: '+dStreak(dr.o)+(dStreak(dr.o)===1?' Tag':' Tage')+' in Folge.':' Gewertet wird nur die erste Lösung des Tages.')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · Bestenliste Tagesrätsel</div>'+hsTable("daily",gameSz,rank-1):'')+'<button class="main" id="cf">'+HOME_SVG+'Zur Startseite</button>':'<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Schiffe gefunden ('+(gameMd!=="classic"?MD[gameMd].n+', ':'')+'Spielgröße '+SZ[gameSz].n+', Vorgaben '+VG[gameDiff]+', '+Z+'×'+Z+') in '+fm1(ms)+'.'+(LMAX?' Die geheime Flotte: '+fleetTxt(FLs)+'.':'')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gameMd,gameSz)+'</div>'+hsTable(hsMd,hsCur,rank-1)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
@@ -1746,7 +1799,7 @@ function duOp(){const D=DU;if(!D||D.phase!=="play"||D.turn!=="op"||$("app").hidd
   else{D.os[i]=1;D.msg="Daneben.";duRender();duSave();duT=setTimeout(()=>{if(DU!==D||D.phase!=="play")return;D.turn="me";D.focus="me";D.msg="Du bist dran.";duRender();duSave()},1000)}}
 function duEnd(win){const D=DU;D.phase="end";D.win=win;tEnd=Date.now();ls.del(SAVE_K);duRender();
   const k=(D.v3?"sv-duel3-":"sv-duel-")+D.ai,st=(()=>{try{return JSON.parse(ls.get(k))||{w:0,l:0}}catch(e){return{w:0,l:0}}})();if(win)st.w++;else st.l++;ls.set(k,JSON.stringify(st));
-  const ms=tEnd-t0,q=D.shots?Math.round(D.hits/D.shots*100):0;let rank=0,hkey=hk("duel",D.sz);
+  const ms=tEnd-t0;STAT.add({m:D.v3?"duel3":"duel",z:D.sz,l:"",t:ms,nt:!win,win:!!win});const q=D.shots?Math.round(D.hits/D.shots*100):0;let rank=0,hkey=hk("duel",D.sz);
   const turns=D.v3?D.log.filter(e=>e.w==="me").length:D.shots;if(D.v3)hkey=hk("duel3",D.sz);
   if(win)rank=hsAdd({f:D.fl.join(),z:D.z,t:ms,s:turns,d:Date.now(),ai:D.ai},hkey);hsCur=D.sz;hsMd=D.v3?"duel3":"duel";
   const html='<div class="hh"><h2>'+(win?"Gewonnen!":"Verloren")+'</h2><button class="hx">✕</button></div><p>'+(win?"Alle gegnerischen Schiffe versenkt":"Der Computer hat deine Flotte versenkt")+' (Gegner '+D.ai+', '+D.z+'×'+D.z+'). '+(D.v3?turns+" Züge mit "+D.shots+" Schüssen":D.shots+" Schüsse")+', '+q+' % Treffer, '+fm1(ms)+'. Bilanz gegen „'+D.ai+'“: '+st.w+' gewonnen, '+st.l+' verloren.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName("duel",D.sz)+'</div>'+hsTable(hsMd,hsCur,rank-1):"")+'<button class="main" id="nwd">Neues Duell</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
@@ -2137,7 +2190,7 @@ function fireworks(done){
 
 function menu(){const st=d=>{const n=ls.get("sv-n-"+d)||0,b=+ls.get("sv-b-"+d);return VG[d]+": "+n+" gelöst"+(b?" · Bestzeit "+fmt(b):"")};
   showM('<div class="hh"><h2>Menü</h2><button class="hx">✕</button></div><div class="lbl">Vorgaben (gelten ab dem nächsten Rätsel)</div><div class="df">'+VO.map(d=>'<button class="len'+(d===cfg.diff?" on":"")+'" data-d="'+d+'">'+vl(d)+"</button>").join("")+"</div><p>"+VO.map(st).join("<br>")+'</p><button class="main" id="nw">Neues Rätsel</button><button class="main" id="cf" style="background:var(--tile);color:var(--tx);border:1px solid var(--line)">Flotte und Feld ändern</button>')}
-// Settings (gear at the top right of the start screen): clock, opponent, assistance, statistics
+// Settings (gear at the top right of the start screen): opponent, assistance
 // Darstellung: dark, light or high contrast (dk-th), applied at once and before the first paint (script in the head)
 function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
 function thSet(t){const r=document.documentElement;
@@ -2145,13 +2198,11 @@ function thSet(t){const r=document.documentElement;
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f0f0f2":t==="contrast"?"#ffffff":"#1b1c1e";
   const b=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b)b.content=t==="dark"?"black-translucent":"default";
   document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
-function settings(){const st=d=>{const n=ls.get("sv-n-"+d)||0,b=+ls.get("sv-b-"+d);return VG[d]+": "+n+" gelöst"+(b?" · Bestzeit "+fmt(b):"")},
-  rec=(k,a)=>{try{const o=JSON.parse(ls.get(k+a))||{};return a+": "+(o.w||0)+" gewonnen, "+(o.l||0)+" verloren"}catch(e){return a}},
-  tg=(id,on,t)=>'<button class="tgl'+(on?" on":"")+'" id="'+id+'" role="switch" aria-checked="'+(on?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
+function settings(){const tg=(id,on,t)=>'<button class="tgl'+(on?" on":"")+'" id="'+id+'" role="switch" aria-checked="'+(on?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
   showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p>'+
     '<div class="lbl">Duell</div><div class="df" style="margin-bottom:10px">'+AIS.map(a=>'<button class="len'+(a===(cfg.ai||"Mittel")?" on":"")+'" data-sai="'+a+'">'+a+"</button>").join("")+"</div>"+
     '<button class="swr" id="sast" role="switch" aria-checked="'+(cfg.asst!==false)+'"><span><b>Assistenz</b><small>Bei Duell 3 Schüsse: sichere Felder und Wärmekarte.</small></span><i></i></button>'+
-    '<div class="lbl">Statistik</div><p class="sst">'+VO.map(st).join("<br>")+"</p><p class=\"sst\"><b>Duell</b><br>"+AIS.map(a=>rec("sv-duel-",a)).join("<br>")+"</p><p class=\"sst\"><b>Duell 3 Schüsse</b><br>"+AIS.map(a=>rec("sv-duel3-",a)).join("<br>")+"</p>"+(DU&&DU.phase==="play"?'<button class="main ghost" id="dgv" style="margin-top:6px">Laufendes Duell aufgeben</button>':""));thSet(thGet())}
+    (DU&&DU.phase==="play"?'<button class="main ghost" id="dgv" style="margin-top:6px">Laufendes Duell aufgeben</button>':""));thSet(thGet())}
 $("xs0").onclick=settings;
 $("bk").onclick=showStart;
 // ---- Anleitung: game types first (each with its small example), then rules, pieces and tools with icons ----
@@ -2303,8 +2354,86 @@ const WN_PIC={
   gear:wP('<div class="wnw" style="width:200px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><span style="width:26px;height:26px;color:var(--tx);display:flex">'+'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z"/><circle cx="12" cy="12" r="2.8"/></svg>'+'</span><u style="margin:0;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;font-size:10px">v2026-12-20.1</u></div>'),
   ver:wP('<div class="wnw" style="width:170px"><b>Bestenliste</b><i></i><i class="s"></i><u style="text-align:right;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;font-size:10px">v2026-12-19.3</u></div>')
 };
+// What this game puts into the statistics: sizes, levels, the lists and counters that existed before
+const SX={p:"sv-",now:()=>gameDaily?"daily":gameMd,lab:["Spiele","Spiel","Spiele"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Vorgaben",lv:["Leicht","Mittel","Schwer"].map(k=>[k,VG[k]]),icon:k=>exSVG(k),
+  lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},
+  // Duels have their own counters: won and lost per opponent, without the size
+  count:()=>VO.map(l=>({l,n:+ls.get("sv-n-"+l)||0,b:+ls.get("sv-b-"+l)||0})).concat(["duel","duel3"].map(m=>AIS.reduce((s,a)=>{try{const o=JSON.parse(ls.get("sv-"+m+"-"+a))||{};s.w+=+o.w||0;s.n+=(+o.w||0)+(+o.l||0)}catch(e){}return s},{m,n:0,w:0})))};
+// ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
+// Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
+// a and o hold one record per "type|size|level": n games, p playing time, k timed games with s sum, l shortest, h longest, w won, v lost, r tries, x and y words (most, sum).
+// The older counters of the game go on. They know more old games than the lists, so the larger number counts.
+const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top0=0;
+  const wk=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
+  const put=(M,g)=>{const q=g.m+"|"+g.z+"|"+(g.l||""),e=M[q]=M[q]||{n:0,p:0,k:0,s:0};e.n++;e.p+=g.t||0;
+    if(g.t>0&&!g.nt){e.l=Math.min(e.l||1/0,g.t);if(!g.top){e.k++;e.s+=g.t;e.h=Math.max(e.h||0,g.t)}}
+    if(g.win===true)e.w=(e.w||0)+1;if(g.win===false)e.v=(e.v||0)+1;
+    if(g.r)(e.r=e.r||{})[g.r]=(e.r[g.r]||0)+1;if(g.x!==undefined){e.x=Math.max(e.x||0,g.x);e.y=(e.y||0)+g.x}};
+  // A list with 20 places filled holds only the best games: good for the shortest time, not for average and longest
+  const old=()=>{D.o={};D.ow={};D.i=ls.get("dk-imp")||"";for(const[m,z,L]of SX.lists())for(const e of L){if(!e||!(e.t>0)||e.d>=D.d)continue;
+    put(D.o,Object.assign({m,z:SX.one&&SX.one[m]||z,l:e.l,t:e.t,top:L.length>=20},SX.past?SX.past(m,e):{}));if(e.d>0){const w=wk(e.d);D.ow[w]=(D.ow[w]||0)+1}}};
+  const save=()=>ls.set(KEY,JSON.stringify(D));
+  function load(){let x=null;try{x=JSON.parse(ls.get(KEY))}catch(e){}D=x&&x.d&&x.a?x:{d:Date.now(),a:{},w:{}};
+    // First start, or the start page has taken in old lists since
+    if(!D.o||D.i!==(ls.get("dk-imp")||"")){old();save()}}
+  function add(g){try{load();put(D.a,g);const w=wk(Date.now());D.w[w]=(D.w[w]||0)+1;for(const q in D.w)if(q<w-60)delete D.w[q];save()}catch(e){}}
+  const sum=L=>{const s={n:0,p:0,k:0,s:0,w:0,v:0,r:{},x:0,y:0};for(const e of L){for(const f of["n","p","k","s","w","v","y"])s[f]+=e[f]||0;if(e.l)s.l=Math.min(s.l||1/0,e.l);if(e.h)s.h=Math.max(s.h||0,e.h);if(e.x)s.x=Math.max(s.x,e.x);for(const q in e.r||{})s.r[q]=(s.r[q]||0)+e.r[q]}return s};
+  // All records of one type (or of all), joined with the counters
+  function view(f){const R={},C=SX.count?SX.count():[];
+    for(const M of[D.o,D.a])for(const q in M){const[m,z,l]=q.split("|");if(!MD[m]||f&&m!==f)continue;(R[q]=R[q]||{m,z,l,L:[]}).L.push(M[q])}
+    for(const c of C)if(c.m&&c.z&&c.n&&(!f||c.m===f)){const q=c.m+"|"+c.z+"|"+c.l;(R[q]=R[q]||{m:c.m,z:c.z,l:c.l,L:[]}).c=c}
+    const A=Object.values(R).map(r=>{const s=Object.assign(sum(r.L),{m:r.m,z:r.z,lv:r.l});if(r.c){s.n=Math.max(s.n,r.c.n);if(r.c.b)s.l=Math.min(s.l||1/0,r.c.b)}return s});
+    const by=(k,v)=>sum(A.filter(e=>e[k]===v)),types=MDK.map(m=>{const s=by("m",m),c=C.find(c=>c.m===m&&!c.z);if(c){s.n=Math.max(s.n,c.n);s.cw=c.w;s.cv=c.n-c.w}return[m,s]});
+    const lv=SX.lv.map(([k])=>{const s=by("lv",k),c=f?null:C.find(c=>!c.m&&c.l===k);if(c){s.n=Math.max(s.n,c.n);if(c.b)s.l=Math.min(s.l||1/0,c.b)}return s});
+    const T=sum(A.concat(lv.map(s=>({l:s.l})))),du=types.filter(x=>x[1].cw!==undefined),nd=sum(A.filter(e=>!du.some(x=>x[0]===e.m))).n;
+    T.n=Math.max(nd,lv.reduce((x,s)=>x+s.n,0))+du.reduce((x,t)=>x+t[1].n,0);
+    return{T,types,lv,du,sz:SX.sz.map(([k])=>by("z",k)),nd:T.n-du.reduce((x,t)=>x+t[1].n,0)}}
+  // ---- Drawing ----
+  const p2=n=>String(n).padStart(2,"0"),tm=ms=>{if(!ms||!isFinite(ms))return"–";const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?h+":"+p2(m)+":"+p2(s%60):m+":"+p2(s%60)};
+  const dur=ms=>{const m=Math.round(ms/6e4);return m<60?m+" Min.":m<600?Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":""):Math.round(m/60)+" Std."},num=n=>n.toLocaleString("de-DE"),avg=s=>s.k?s.s/s.k:0;
+  const card=(t,sub,h)=>'<section class="sx-c"><h3>'+t+(sub?"<small>"+sub+"</small>":"")+"</h3>"+h+"</section>";
+  const say=L=>'role="img" aria-label="'+L.map(([n,v])=>n+": "+v).join(", ")+'"';
+  const cols=L=>{const mx=Math.max(1,...L.map(x=>x[1]));return'<div class="sx-k" '+say(L)+">"+L.map(([,v])=>"<div>"+(v?num(v)+'<i style="height:'+Math.max(4,88*v/mx)+'px"></i>':"")+"</div>").join("")+'</div><div class="sx-l" aria-hidden="true">'+L.map(x=>"<span>"+x[0]+"</span>").join("")+"</div>"};
+  // F: which of the three shades each part gets. A part too narrow for its number shows it in the legend only
+  const bar=(L,F)=>{const n=L.reduce((x,y)=>x+y[1],0);return'<div class="sx-g" '+say(L)+">"+L.map(([,v],i)=>v?'<div class="'+(v/n<.13?"s":"")+'" style="flex:'+v+" 0 0;background:var(--sx-"+F[i]+");color:var(--sx-"+F[i]+'t)">'+(v/n<.13?"":num(v))+"</div>":"").join("")+'</div><div class="sx-e" aria-hidden="true">'+L.map(([a,v],i)=>'<span><i style="background:var(--sx-'+F[i]+')"></i>'+a+(v/n<.13?"<b>"+num(v)+"</b>":"")+"</span>").join("")+"</div>"};
+  // The scale grows by factors, otherwise Klein would be a dot beside Mega
+  const TK=[[1e4,"10 Sek."],[3e4,"30 Sek."],[6e4,"1 Min."],[12e4,"2 Min."],[3e5,"5 Min."],[6e5,"10 Min."],[12e5,"20 Min."],[36e5,"1 Std."],[108e5,"3 Std."],[36e6,"10 Std."]];
+  const range=L=>{const lo=Math.log(Math.min(...L.map(x=>x[1].l))),hi=Math.log(Math.max(...L.map(x=>x[1].h||x[1].l))),X=t=>hi-lo<.01?50:100*(Math.log(t)-lo)/(hi-lo);let last=-99;
+    const tk=hi-lo<.01?[]:TK.filter(([t])=>{const x=X(t);if(x<-12||x>118||x-last<(innerWidth<370?46:32))return false;last=x;return true});
+    return'<div class="sx-r">'+L.map(([n,s])=>{const a=X(s.l),b=X(s.h||s.l),m=X(avg(s)||s.l),one=!(s.h>s.l);
+      return"<span>"+n+'</span><div role="img" aria-label="'+n+": "+tm(s.l)+(s.k?", Durchschnitt "+tm(avg(s))+", längste "+tm(s.h):"")+'"><u style="left:'+a+"%;width:"+(b-a)+'%"></u>'+(s.k||one?'<s style="left:'+m+'%"></s><em class="m" style="left:'+m+'%">'+(s.k?tm(avg(s)):"ab "+tm(s.l))+"</em>":"")+(one?"":'<em style="right:'+(100-a)+'%">'+tm(s.l)+'</em><em style="left:'+b+'%">'+tm(s.h)+"</em>")+"</div>"}).join("")
+      +(tk.length?'<span></span><div class="sx-x" aria-hidden="true">'+tk.map(([t,n])=>'<span style="left:'+X(t)+'%">'+n+"</span>").join("")+"</div>":"")+"</div>"};
+  const times=s=>s.x?"Meiste Wörter "+s.x+" · Durchschnitt <b>"+(s.y/s.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b>":!s.l?"":s.k>1?tm(s.l)+" bis "+tm(s.h)+" · Durchschnitt <b>"+tm(avg(s))+"</b>":"Kürzeste Zeit <b>"+tm(s.l)+"</b>";
+  function body(){load();const V=view(flt),T=V.T,part=n=>n<T.n?num(n)+" von "+num(T.n):"";let h="";
+    const back=flt?'<section class="sx-c sx-o"><span class="sx-i" aria-hidden="true">'+SX.icon(flt)+"</span><div><b>"+MD[flt].n+"</b><small>"+MD[flt].d+'</small></div><button data-sx="all">Alle</button></section>':"";
+    if(!T.n)return back+'<section class="sx-c"><h3>Noch keine Zahlen</h3><p class="sx-p" style="border:0;margin:0;padding:0">Spiele eine Runde, dann erscheinen hier deine Diagramme.</p></section>';
+    h+='<section class="sx-c"><div class="sx-t"><b>'+num(T.n)+"</b><span>"+(T.n===1?SX.lab[1]:SX.lab[0])+"</span>"+(T.p>=6e4?"<small>"+dur(T.p)+" Spielzeit</small>":"")+"</div>"
+      +(flt&&T.x?'<div class="sx-m"><div><small>Meiste Wörter</small><b>'+T.x+"</b></div><div><small>Durchschnitt</small><b>"+(T.y/T.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b></div></div>"
+      :'<div class="sx-m"><div><small>Kürzeste Zeit</small><b>'+tm(T.l)+"</b></div><div><small>Durchschnitt</small><b>"+tm(avg(T))+"</b></div><div><small>Längste Zeit</small><b>"+tm(T.h)+"</b></div></div>")+"</section>";
+    const sn=V.sz.reduce((x,s)=>x+s.n,0);
+    if(sn&&!(flt&&SX.one&&SX.one[flt]))h+=card(SX.szT,part(sn)||SX.lab[2],cols(SX.sz.map(([,n],i)=>[n,V.sz[i].n])));
+    const tl=SX.sz.map(([,n],i)=>[SX.szU?n+SX.szU:n,V.sz[i]]).filter(x=>x[1].l);
+    if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card("Zeit je "+SX.szT,"kürzeste, Durchschnitt, längste",range(tl));
+    if(!flt){const L=V.types.filter(x=>x[1].n).sort((a,b)=>b[1].n-a[1].n),no=V.types.filter(x=>!x[1].n),S=all||L.length<7?L:L.slice(0,5),mx=L.length?L[0][1].n:1,vn=L.reduce((x,y)=>x+y[1].n,0);
+      if(L.length)h+=card("Spielarten",part(vn)||"nach Häufigkeit",S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
+        +(S.length<L.length?'<button class="sx-a" data-sx="more">Alle '+L.length+" gespielten Spielarten zeigen</button>":no.length?'<p class="sx-p">Noch nicht gespielt: '+no.map(x=>MD[x[0]].n).join(", ")+"</p>":""))}
+    const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?num(ln)+" von "+num(V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
+    const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card("Versuche","bis zum richtigen Wort",cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
+    if(T.w+T.v&&!V.du.length)h+=card("Ergebnis","seit "+new Date(D.d).toLocaleDateString("de-DE"),bar([["Gewonnen",T.w],["Verloren",T.v]],[2,1]));
+    const du=V.du.filter(x=>x[1].n&&(!flt||x[0]===flt));if(du.length)h+=card(flt?"Ergebnis":"Duelle","",bar([["Gewonnen",du.reduce((x,t)=>x+t[1].cw,0)],["Verloren",du.reduce((x,t)=>x+t[1].cv,0)]],[2,1]));
+    if(!flt){const w=wk(Date.now()),q=n=>(D.w[w-n]||0)+((D.ow||{})[w-n]||0);h+=card("Letzte 8 Wochen",SX.lab[2]+" je Woche",cols([7,6,5,4,3,2,1,0].map(n=>[n?"vor "+n:"jetzt",q(n)])))}
+    if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit '+new Date(D.d).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.</p>";
+    return back+h}
+  const draw=y=>{const s=box.querySelector(".sx-s");s.innerHTML=body();s.scrollTop=y||0};
+  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="Statistik"><div class="sx-h"><h2>Statistik</h2><button data-sx="x" aria-label="Schließen">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
+      box.onclick=e=>{const b=e.target.closest("button"),s=box.querySelector(".sx-s");if(e.target===box||b&&b.dataset.sx==="x"){box.hidden=true;return}if(!b)return;
+        if(b.dataset.sxM){top0=s.scrollTop;flt=b.dataset.sxM;draw()}else if(b.dataset.sx==="all"){flt="";draw(top0)}else if(b.dataset.sx==="more"){all=true;draw(s.scrollTop)}}}
+    flt=m||"";all=false;top0=0;box.hidden=false;draw()}
+  try{load()}catch(e){}
+  $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.3":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Vorgaben, dazu deine Duelle. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
   "2026-12-24.2":[{h:"Neue Bestenlisten",t:"Oben wählst du Spielart und Größe, darunter stehen das Podest und die weiteren Plätze. „Spielarten“ zeigt alle Bestzeiten auf einen Blick. Tippe auf einen Platz, um die Lösung zu sehen. Deine bisherigen Einträge sind alle noch da."}],
   "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Mit zwei Fingern verschiebst du es auch, mit einem spielst du weiter. Die Zahlen am Rand bleiben immer sichtbar. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.10":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
@@ -2415,7 +2544,7 @@ $("ver").onclick=()=>showWn(APP_VER,true);
 if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
   const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
-  addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","wn","fz"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
+  addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","stx","wn","fz"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
 {const pv=ls.get("sv-ver");if(pv?verNum(pv)<verNum(APP_VER):SV_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("schiffe"in u)){u.schiffe=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("sv-ver",APP_VER)}
