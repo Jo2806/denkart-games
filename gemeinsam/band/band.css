@@ -7,9 +7,11 @@
 .dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
 html.lt #dkbd{VARSL_}html.hc #dkbd{VARSH_}
 #start #dkbd{flex:none}
-#dkbd{VARS_;--bd-p:calc(var(--bd-c) + var(--bd-g));position:relative;margin:var(--bd-m) -20px 0}
-#dkbd .bd-rw{position:relative;display:flex;height:calc(var(--bd-c) + var(--bd-n)*1.25 + 20px);overflow-x:auto;overflow-y:hidden;padding:8px calc(50% - var(--bd-p)/2) 4px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#dkbd .bd-rw::-webkit-scrollbar{display:none}
+#dkbd{VARS_;--bd-p:calc(var(--bd-c) + var(--bd-g));--bd-u:calc(var(--bd-c)*.25 - 5px);position:relative;margin:var(--bd-m) -20px 0}
+#dkbd .bd-rw{position:relative;display:flex;height:calc(var(--bd-c) + var(--bd-n)*1.25 + 20px + var(--bd-u));margin-top:calc(var(--bd-u)*-1);overflow-x:auto;overflow-y:hidden;padding:calc(8px + var(--bd-u)) calc(50% - var(--bd-p)/2) 4px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#dkbd .bd-rw::-webkit-scrollbar{display:none}
 #dkbd .bd-ti{position:relative;flex:none;width:var(--bd-p);scroll-snap-align:center}
+/* The ring that runs outwards (.bd-rg, 1.5 times the pearl) needs a quarter of the pearl above it. The row cuts off what leaves it,
+   so it reaches up by --bd-u without moving anything; the start buttons lie above it and keep their taps */
 /* The string: one piece per pearl, the pearls lie on it */
 .bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
 #dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -29,8 +31,8 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 #dkbd .play .isl{animation:bdisl .34s calc(.1s + var(--i)*.15s) ease-out}@keyframes bdisl{50%{transform:scale(1.18)}}
 #dkbd .play .flip{animation:bdflip .34s calc(.1s + var(--i)*.08s) ease-out both}@keyframes bdflip{from{opacity:.15;transform:scaleY(0)}}
 #dkbd .play .ship{animation:bdsail .45s calc(.1s + var(--i)*.13s) cubic-bezier(.2,.8,.3,1) both}@keyframes bdsail{from{opacity:0;transform:translateX(-26px)}}#dkbd .play .ship.v{animation-name:bdsink}@keyframes bdsink{from{opacity:0;transform:translateY(-22px)}}
-@media(min-width:600px) and (orientation:portrait){#dkbd{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(min-width:600px) and (orientation:portrait){#dkbd .bd-rw{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 @media(max-width:374px){#dkbd{margin-left:-14px;margin-right:-14px}}
-@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#dkbd{margin-left:0;margin-right:0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#dkbd{margin-left:0;margin-right:0}#dkbd .bd-rw{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 @media(prefers-reduced-motion:reduce){#dkbd .play *,#dkbd .in *{animation:none!important}}
 /* ---- End of the band ---- */
