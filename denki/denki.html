@@ -683,7 +683,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -908,14 +908,14 @@ function calcCS(){const w=$("bd").clientWidth-16,h=$("bd").clientHeight-22,[n,r]
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 // Tap on a switch: on, off, nothing yet. Tap on a gate: note "current", "no current", nothing; on an open gate UND, ODER, nothing;
-// in Fehlersuche the last step marks the faulty gate. Long press (0.45 s): what feeds this gate lights up as long as the finger stays down
-let drag=null,hl=-1,lpT=0;
+// in Fehlersuche the last step marks the faulty gate. Swipe on a switch (Jo, 2026-12-24): to the right = on, to the left = off, like the knob. Long press (0.45 s): what feeds this gate lights up as long as the finger stays down
+let swp=false,drag=null,hl=-1,lpT=0;
 // Element under a point of the screen
 function elAt(x,y){const s=$("brd").querySelector("svg"),r=s.getBoundingClientRect(),D=dims(P,CU,CV),px=(x-r.left)/r.width*D.W,py=(y-r.top)/r.height*D.H;let b=-1,bd=.62;
   P.N.forEach((g,i)=>{const dx=Math.abs(px-D.X(g))/CU,dy=Math.abs(py-D.Y(g))/CV;if(dx>.6||dy>.62)return;const d=Math.max(dx,dy);if(d<bd){bd=d;b=i}});return b}
-// A single finger moves the enlarged board, two fingers zoom and move
-const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>true,
-  stop(){clearTimeout(lpT);drag=null;if(hl>=0){hl=-1;render()}}};
+// A single finger moves the enlarged board (not when it swipes a switch), two fingers zoom and move
+const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:e=>{const i=elAt(e.clientX,e.clientY);return i<0||!isS(i)},
+  stop(){clearTimeout(lpT);drag=null;if(swp){swp=false;st=hist.pop();render();save()}if(hl>=0){hl=-1;render()}}};
 // ---- Zoom (Groß and Mega, the same block in Sudoku, Hashi, Schiffe, Slitherlink and Denki) ----
 // Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
 // What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
@@ -951,10 +951,14 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;clearTimeout(lpT);
-  const i=elAt(e.clientX,e.clientY);if(i<0)return;drag={i,x:e.clientX,y:e.clientY};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
+  const i=elAt(e.clientX,e.clientY);swp=false;if(i<0)return;drag={i,x:e.clientX,y:e.clientY};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
   lpT=setTimeout(()=>{if(!drag)return;hl=drag.i;drag=null;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}render()},450)});
-$("bd").addEventListener("pointermove",e=>{if(drag&&e.isPrimary&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>12*Z){drag=null;clearTimeout(lpT)}});
-function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(hl>=0){hl=-1;render();return}
+$("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,i=drag.i;if(Math.hypot(dx,dy)<=12*Z)return;
+  drag=null;clearTimeout(lpT);if(!isS(i))return;
+  // Up or down: no swipe, the finger may move the enlarged board after all
+  if(Math.abs(dy)>=Math.abs(dx)){z1=true;return}
+  const n=dx>0?1:0;if(st[i]!==n){hist.push(st.slice());setAt(i,n);swp=true;moved()}});
+function up(e){if(!e.isPrimary)return;swp=false;clearTimeout(lpT);if(hl>=0){hl=-1;render();return}
   const d=drag;drag=null;if(d&&e.type==="pointerup")cycle(d.i)}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function moved(){errs=new Set();hin=new Set();render();save();fin()}
@@ -1034,7 +1038,8 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(hIc(kLamp(22,17,11,66,0,-1),44,40),"soll aus bleiben. Ein zweiter Ring zeigt, dass sie sicher aus ist.")+
   hRow(hIc(kLamp(22,17,11,66,1,0),44,40),"In Rot stimmt etwas nicht: Die Lampe ist aus, obwohl sie leuchten soll, oder umgekehrt.")+
   '<h3 class="sc">Bedienung</h3>'+
-  hRow(hIc(kSwitch(22,20,60,1),44,40),"<b>Schalter antippen</b> stellt ihn an. Nochmal antippen stellt ihn aus, beim dritten Mal ist er wieder offen. Der Strom fließt weiter, sobald feststeht, was ein Baustein macht.")+
+  hRow(hIc(kSwitch(22,20,60,1),44,40),"<b>Schalter antippen</b> stellt ihn an. Nochmal antippen stellt ihn aus, beim dritten Mal ist er wieder offen.")+
+  hRow(hIc(kSwitch(22,14,60,-1)+'<path class="o k1" stroke-width="2" d="M7 33H37M12 28L7 33L12 38M32 28L37 33L32 38"/>',44,42),"<b>Schalter wischen</b> stellt ihn direkt: nach rechts an, nach links aus.")+
   hRow(hIc('<rect class="kb k1" x="3" y="9" width="38" height="22" rx="5" stroke-width="1.8" stroke-dasharray="4 4"/><text class="kt" x="22" y="24" font-size="11">UND</text>',44,40),"<b>Baustein antippen</b> macht eine Notiz mit gestrichelter Linie: Gold heißt, hier muss Strom fließen. Nochmal antippen macht sie grau: Hier darf keiner fließen.")+
   hRow(hIc('<path class="kw" style="stroke:var(--cl)" stroke-width="2.6" d="M22 6V14M9 34V24H35V34M22 24V20"/><rect class="kb" style="stroke:var(--cl)" x="7" y="7" width="30" height="13" rx="4" stroke-width="1.8"/>',44,40),"<b>Gedrückt halten</b> zeigt in Blau, was zu einem Baustein führt. Auf einem Schalter siehst du, wohin sein Strom gehen kann.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht dann mit einem Finger. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
@@ -1226,7 +1231,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.2":[{img:"first",h:"Denki ist da",t:"Stelle die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
+  "2026-12-24.3":[{img:"first",h:"Denki ist da",t:"Tippe oder wische die Schalter so, dass der Strom durch UND und ODER zu den richtigen Lampen fließt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
