@@ -2,22 +2,22 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Zielzahl</title>
-<meta name="claude:search" content="Zielzahl for iPhone and iPad (portrait): a number game. Combine the given numbers with plus, minus, times and divide until the target comes out. Ten game types, 4 to 12 numbers with up to three targets, three difficulty levels, delete single lines, hints, pause, daily puzzle, race against the clock, statistics and local highscores.">
+<title>Kazu</title>
+<meta name="claude:search" content="Kazu for iPhone and iPad (portrait): a number game. Combine the given numbers with plus, minus, times and divide until the target comes out. Ten game types, 4 to 12 numbers with up to three targets, three difficulty levels, delete single lines, hints, pause, daily puzzle, race against the clock, statistics and local highscores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="Rechne dich mit 4 bis 12 Zahlen zum Ziel: zehn Spielarten, Tagesrätsel, Zeitrennen und Bestenliste.">
-<meta property="og:title" content="Zielzahl">
+<meta property="og:title" content="Kazu">
 <meta property="og:description" content="Plus, Minus, Mal und Geteilt, bis das Ziel herauskommt: zehn Spielarten, vier Größen, drei Schwierigkeitsstufen.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jo2806.github.io/denkart-games/zielzahl/zielzahl.html">
-<meta property="og:image" content="https://jo2806.github.io/denkart-games/zielzahl/zielzahl-og.png">
+<meta property="og:url" content="https://jo2806.github.io/denkart-games/kazu/kazu.html">
+<meta property="og:image" content="https://jo2806.github.io/denkart-games/kazu/kazu-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Zielzahl">
+<meta name="apple-mobile-web-app-title" content="Kazu">
 <script>
 // Theme (dk-th, shared by all Denkart games: dark, light, contrast): set before the first paint, so nothing flashes in the wrong colors
 (function(){var t="dark";try{t=localStorage.getItem("dk-th")||"dark"}catch(e){}
@@ -25,7 +25,7 @@ var r=document.documentElement,m=document.querySelector('meta[name="theme-color"
 if(t==="light"){r.classList.add("lt");if(m)m.content="#f0f0f2";if(b)b.content="default"}
 else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.content="default"}})();
 </script>
-<link rel="manifest" href="zielzahl.webmanifest">
+<link rel="manifest" href="kazu.webmanifest">
 <link rel="apple-touch-icon" id="icon" href="">
 <link rel="icon" id="fav" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
@@ -548,7 +548,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 <body>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
-  <h1 aria-label="Zielzahl"><span class="l1" aria-hidden="true">Ziel<i>zahl</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <h1 aria-label="Kazu"><span class="l1" aria-hidden="true">Ka<i>zu</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -569,7 +569,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Ziel<i>zahl</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Ka<i>zu</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -771,7 +771,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("zielzahl-sw.js",{scope:"./zielzahl.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -791,7 +791,7 @@ function thSet(t){const r=document.documentElement;
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f0f0f2":t==="contrast"?"#ffffff":"#1b1c1e";
   const b=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b)b.content=t==="dark"?"black-translucent":"default";
   document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
-// Did this device play Zielzahl before? (checked before anything is saved, for the "Was ist neu" note)
+// Did this device play Kazu before? (checked before anything is saved, for the "Was ist neu" note)
 const ZL_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^zl-/.test(localStorage.key(i)))return true}catch(e){}return false})();
 const SC=ZielCore,SG={"+":"+","-":"−","*":"×","/":"÷"};
 // App icon (home screen and browser tab), drawn at runtime: the gold frame of the other games, a gold target 24 above a light 8 and 3
@@ -1324,7 +1324,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-24.1":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","kette","zeichen"].map(mini).join("")+"</div></div>",h:"Zielzahl ist da",t:"Rechne dich mit 4 bis 12 Zahlen zum Ziel: zehn Spielarten, Tagesrätsel, Zeitrennen, Statistik und Bestenliste."}]
+  "2026-12-24.1":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","kette","zeichen"].map(mini).join("")+"</div></div>",h:"Kazu ist da",t:"Rechne dich mit 4 bis 12 Zahlen zum Ziel: zehn Spielarten, Tagesrätsel, Zeitrennen, Statistik und Bestenliste."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
@@ -1337,9 +1337,9 @@ async function checkUpd(force){
 $("upd").onclick=async()=>{const b=$("upd");b.disabled=true;b.querySelector("small").textContent="Wird geladen …";
   // Save the running round; after the reload it opens again right away
   try{if(!$("app").hidden&&P&&!won){save();ls.set("zl-upres","1")}}catch(e){}
-  // Store the new page in the Service Worker cache (zielzahl-sw.js serves it from there), then reload
-  const PG=new URL("zielzahl.html",location.href).href;
-  try{const r=await fetch(PG+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("zielzahl-page")).put(PG,r.clone())}catch(e){}
+  // Store the new page in the Service Worker cache (kazu-sw.js serves it from there), then reload
+  const PG=new URL("kazu.html",location.href).href;
+  try{const r=await fetch(PG+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("kazu-page")).put(PG,r.clone())}catch(e){}
   try{await fetch(PG,{cache:"reload"})}catch(e){}
   location.reload()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
@@ -1369,7 +1369,7 @@ if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 if(ls.get("zl-upres")){ls.del("zl-upres");if(loadGame()){resume(true);toast("Spiel wiederhergestellt")}}
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
-{const pv=ls.get("zl-ver");if(pv?verNum(pv)<verNum(APP_VER):ZL_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("zielzahl"in u)){u.zielzahl=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("zl-ver",APP_VER)}
+{const pv=ls.get("zl-ver");if(pv?verNum(pv)<verNum(APP_VER):ZL_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("kazu"in u)){u.kazu=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("zl-ver",APP_VER)}
 </script>
 </body>
 </html>

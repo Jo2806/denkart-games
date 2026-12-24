@@ -1,13 +1,13 @@
-// Zielzahl Service Worker: keeps the installed version until the player taps the blue update banner,
+// Kazu Service Worker: keeps the installed version until the player taps the blue update banner,
 // and lets the app start without network after the first visit.
-// Page: cache first (own cache "zielzahl-page"), so a reload or iOS restarting the app does not switch
+// Page: cache first (own cache "kazu-page"), so a reload or iOS restarting the app does not switch
 // versions by itself. Only without a copy (first visit) it comes from the network and is cached.
 // A tap on the banner stores the new page in this cache and reloads.
-// The version check (zielzahl.html?v=…) bypasses the Service Worker and goes to the network.
-const CACHE = "zielzahl-v1", PC = "zielzahl-page";
+// The version check (kazu.html?v=…) bypasses the Service Worker and goes to the network.
+const CACHE = "kazu-v1", PC = "kazu-page";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap";
-const CORE = ["zielzahl.webmanifest", "zielzahl-icon-192.png", "zielzahl-icon-512.png"];
-const PAGE = new URL("zielzahl.html", self.location).href;
+const CORE = ["kazu.webmanifest", "kazu-icon-192.png", "kazu-icon-512.png"];
+const PAGE = new URL("kazu.html", self.location).href;
 
 async function fromNet() {
   const res = await fetch(PAGE, { cache: "no-cache" });
@@ -41,7 +41,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith("zielzahl-") && k !== CACHE && k !== PC).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith("kazu-") && k !== CACHE && k !== PC).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
