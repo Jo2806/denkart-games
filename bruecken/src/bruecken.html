@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Brücken</title>
-<meta name="claude:search" content="Brücken, a Hashi (bridges) puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals, wrap-around, buoys, ships, tolls, large islands, two floors and fog.">
+<title>Hashi</title>
+<meta name="claude:search" content="Hashi, a bridges puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals, wrap-around, buoys, ships, tolls, large islands, two floors and fog.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Brücken">
+<meta name="apple-mobile-web-app-title" content="Hashi">
 <script>
 // Darstellung (Dunkel, Hell, Kontrast) vor dem ersten Zeichnen setzen, damit nichts im falschen Modus aufblitzt
 (function(){var t="dark";try{t=localStorage.getItem("dk-th")||"dark"}catch(e){}
@@ -403,7 +403,7 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 #start #demo svg{display:block;width:180px;height:auto;overflow:visible}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
-/* Previews in the list of variants: one rounded tile, same block in Brücken, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
+/* Previews in the list of variants: one rounded tile, same block in Hashi, Wordle and Schiffe (Jo, 2026-12-23). Sudoku has only five variants and keeps its large pictures */
 .mo{min-height:0;padding:8px 9px 8px 14px}.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40;overflow:visible}
 html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
 .mo svg .mbg{fill:transparent}.mo svg .bl{stroke-width:1.5}html:not(.lt):not(.hc) .mo svg{--br:#d8c08a}html:not(.lt):not(.hc) .mo svg .is circle{stroke:#b9b5ab}
@@ -471,7 +471,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 <body>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="24"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="24"></span></button></div>
-  <h1 aria-label="Brücken"><span class="l1" aria-hidden="true">Brü<i>cken</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <h1 aria-label="Hashi"><span class="l1" aria-hidden="true">Ha<i>shi</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -491,7 +491,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Brü<i>cken</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Ha<i>shi</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -581,7 +581,7 @@ function fitGap(){let g=0;try{if(topIn()>0&&Z===1&&navigator.standalone&&screen.
 fitGap();addEventListener("resize",fitGap);addEventListener("pageshow",fitGap);addEventListener("orientationchange",fitGap);if(window.visualViewport)visualViewport.addEventListener("resize",fitGap);
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-// Hat dieses Gerät Brücken schon einmal benutzt? (geprüft, bevor etwas gespeichert wird, für „Was ist neu“)
+// Hat dieses Gerät Hashi (bis 2026-12-24 „Brücken“) schon einmal benutzt? (geprüft, bevor etwas gespeichert wird, für „Was ist neu“)
 const HB_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^hb-/.test(localStorage.key(i)))return true}catch(e){}return false})();
 // App icon (home screen and browser tab), drawn at runtime: a solved mini Hashi (the former Hashi generator logo)
 function drawIcon(c){const S=c.width/180,x=c.getContext("2d");x.setTransform(S,0,0,S,0,0);x.fillStyle="#1b1c1e";x.fillRect(0,0,180,180);
@@ -796,7 +796,7 @@ function edgeDir(i,dx,dy,c){const at=e=>{const q=M.ea[e]===i?M.pa[e]:M.pb[e];ret
 // A single finger that comes down on the water moves the enlarged board, one that comes down on an island draws a bridge
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:e=>!!$("brd").querySelector("svg")&&islandAt(...pt(e))<0,
   stop(){clearTimeout(lpT);tapE=-1;if(drag||hl>=0){drag=null;hl=-1;render()}}};
-// ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe and Slitherlink) ----
+// ---- Zoom (Groß and Mega, the same block in Sudoku, Hashi, Schiffe and Slitherlink) ----
 // Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
 // What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
 // start = remember the state before the first finger, stop = take back what the first finger has begun,
@@ -1038,6 +1038,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Aus Brücken wird Hashi",t:"Das Spiel trägt jetzt seinen japanischen Namen. Hashi heißt Brücke. Bestenlisten, Statistik und angefangene Rätsel bleiben erhalten."}],
   "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Verschieben geht mit zwei Fingern oder mit einem Finger auf dem Wasser. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.15":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
   "2026-12-23.14":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
