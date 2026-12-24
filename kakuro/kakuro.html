@@ -542,6 +542,8 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 html:not(.lt):not(.hc){--c0:#2e2f33;--ar:#2b3846;--vh:#2e2f33}
 html.lt{--k0:#dfe1e6;--kl:#b9bcc5;--kd:#a9adb7;--kx:#7b7f89;--kh:#1f5c9e}
 html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
+/* Zoom with two fingers (Groß and Mega): the board grows inside its tile, the tile keeps its size and cuts it off */
+.gs-tile{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
 /* Digits that fit the two chosen sums */
 #km{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
 #km button{min-width:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:99px;background:var(--gs-bar);font:500 13px Geist,system-ui,sans-serif;color:var(--gs-md);white-space:nowrap;overflow:hidden}
@@ -916,18 +918,19 @@ function makeP(z,lv){const s=SZ[z],l=LVN[lv];if(z==="mega"&&l===1)return fromSto
   return SC.generate(s.W,s.H,l,null,z==="mega"?4000:6000)||(z==="mega"&&l===3?fromStock(3):SC.generate(s.W,s.H,l,null,20000))}
 function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=cfg.md,p=makeP(cfg.sz,cfg.lv);
   if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
-  setup({W:p.W,H:p.H,sol:p.sol,mode:m},cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit")},40)}
+  setup({W:p.W,H:p.H,sol:p.sol,mode:m},cfg.sz,cfg.lv,null,0,0);// The first games in Groß and Mega point to the zoom
+  const zn=+ls.get("kk-zn")||0,zh=zOk()&&zn<3;if(zh)ls.set("kk-zn",zn+1);toast(zh?"Rätsel bereit · mit zwei Fingern vergrößern":"Rätsel bereit")},40)}
 function setup(p,sz,lv,st,el,hn,pz){P=p;W=p.W;H=p.H;n=W*H;if(!MD[P.mode])P.mode="classic";G=SC.geo(W,H,p.sol);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
   v=st?st.cur.v.slice():new Array(n).fill(0);nt=st?st.cur.n.slice():new Array(n).fill(0);ex=st&&st.cur.x?st.cur.x.slice():new Array(n).fill(0);hc=new Set(st?st.cur.h:[]);
   hist=st?st.hist:[];VAR=st?st.VAR:[];nmode=!!(st&&st.nm);sel=-1;fdg=0;errs=new Set();won=false;tEnd=0;hints=hn||0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;vWarnSig="";repN=0;
-  buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
+  zp.clear();zSet(1,0,0);buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
 // Board: one flat grid; clue[k] is the sum of run k
 function buildBoard(){const b=$("brd"),at={};G.at.forEach((i,k)=>{(at[i]=at[i]||[]).push(k)});let h="";
   for(let i=0;i<n;i++){const p='style="grid-area:'+((i/W|0)+1)+"/"+(i%W+1)+'"';if(P.sol[i])h+='<div class="c" data-i="'+i+'" '+p+"></div>";else if(at[i])h+='<div class="k" '+p+">"+at[i].map(k=>'<s class="'+(G.kind[k]==="row"?"a":"d")+'" data-k="'+k+'">'+G.sum[k]+"</s>").join("")+"</div>"}
   b.innerHTML=h;cells=[];clue=[];cache=[];b.querySelectorAll(".c").forEach(e=>cells[+e.dataset.i]=e);b.querySelectorAll("s").forEach(e=>clue[+e.dataset.k]=e)}
 function buildPad(){const p=$("pad");p.style.gridTemplateColumns="repeat(9,1fr)";let h="";for(let d=1;d<10;d++)h+='<button class="nb" data-d="'+d+'"><b>'+d+"</b></button>";p.innerHTML=h}
 // Board size: as large as the free space allows, square cells, whole device pixels so all lines look the same
-let fitK="";function fit(){if(!P)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight+"x"+(Z>1);if(k===fitK)return;fitK=k;
+let fitK="";function fit(){if(!P)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight+"x"+(Z>1);if(k===fitK)return;fitK=k;zSet(1,0,0);
   const q=Math.max(1,Math.round(devicePixelRatio||1)),cs=Math.max(12,Math.floor(Math.min((w.clientWidth-16-W-1)/W,(w.clientHeight-16-H-1)/H)*q)/q),b=$("brd");
   b.style.gridTemplateColumns="repeat("+W+","+cs+"px)";b.style.gridTemplateRows="repeat("+H+","+cs+"px)";b.style.setProperty("--cs",cs+"px");
   b.style.setProperty("--ks",Math.max(8.5,Math.min(Z>1?20:17,cs*.365)).toFixed(1)+"px");
@@ -989,10 +992,31 @@ let AC=null;const shown=i=>v[i]?0:cfg.au?(AC[i]&~ex[i]):nt[i];
 function push(){hist.push(snap());if(hist.length>400){const k=hist.length-400;hist.splice(0,k);VAR.forEach(x=>x.h=Math.max(0,x.h-k))}}
 function cellAt(x,y){const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest(".c"):null;return c&&c.closest("#brd")?+c.dataset.i:-1}
 let pdn=false;
-$("brd").addEventListener("pointerdown",e=>{if(won||!P)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;hzOff=false;if(sel===i){sel=-1;fdg=0;render();return}sel=i;fdg=0;render()});
+// ---- Zoom (Groß and Mega): two fingers enlarge and move the board, one finger moves it once it is enlarged ----
+// zk: scale, zx/zy: shift in layout px, zp: fingers on the tile, zs: what was selected before the finger came down (a zoom or a move must not change it)
+const ZMAX=2.6,zp=new Map(),zT=document.querySelector(".gs-tile"),zOk=()=>!!P&&!won&&(gSz==="gross"||gSz==="mega");let zk=1,zx=0,zy=0,zs=null,zmv=false;
+function zSet(k,x,y){const b=$("brd"),w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
+  b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zo",zk>1)}
+// Point on the screen in layout px, measured from the top left corner of the board at its normal size
+function zPt(x,y){const q=zT.getBoundingClientRect(),b=$("brd");return[(x-q.left)/Z-b.offsetLeft,(y-q.top)/Z-b.offsetTop]}
+function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(x0-zx)*f,y-(y0-zy)*f)}
+function zBack(){if(!zs)return;sel=zs[0];fdg=zs[1];zs=null;render()}
+// Cell i comes into view (hint, arrow keys)
+function zShow(i){if(zk<=1||i<0)return;const c=cells[i],b=$("brd"),m=8,s=c.offsetWidth*zk,f=(z,o,len)=>{const p=o*zk+z;return p<m?z+m-p:p+s>len-m?z-(p+s-len+m):z};zSet(zk,f(zx,c.offsetLeft,b.offsetWidth),f(zy,c.offsetTop,b.offsetHeight))}
+zT.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zs=[sel,fdg];zmv=false}zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){zmv=true;pdn=false;zBack()}},true);
+addEventListener("pointermove",e=>{const o=zp.get(e.pointerId);if(!o||!zOk())return;
+  if(zp.size>=2){const a=[...zp.values()].slice(0,2);if(!a.includes(o))return;const q=a[a[0]===o?1:0],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]),A=zPt((o[0]+q[0])/2,(o[1]+q[1])/2),B=zPt((e.clientX+q[0])/2,(e.clientY+q[1])/2);
+    zAt(zk*d1/d0,B[0],B[1],A[0],A[1]);o[0]=e.clientX;o[1]=e.clientY}
+  else if(zk>1){if(!zmv){if(Math.hypot(e.clientX-o[0],e.clientY-o[1])<9)return;zmv=true;zBack()}
+    zSet(zk,zx+(e.clientX-o[0])/Z,zy+(e.clientY-o[1])/Z);o[0]=e.clientX;o[1]=e.clientY}});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{if(zp.delete(e.pointerId)&&!zp.size&&zk<1.06)zSet(1,0,0)}));
+// Trackpad on the computer (pinch arrives as a wheel event with Ctrl); Safari must not zoom the page itself
+zT.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDefault();const p=zPt(e.clientX,e.clientY);zAt(zk*Math.exp(-e.deltaY*.01),p[0],p[1],p[0],p[1])}else if(zk>1){e.preventDefault();zSet(zk,zx-e.deltaX/Z,zy-e.deltaY/Z)}},{passive:false});
+["gesturestart","gesturechange"].forEach(t=>zT.addEventListener(t,e=>e.preventDefault()));
+$("brd").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;hzOff=false;if(sel===i){sel=-1;fdg=0;render();return}sel=i;fdg=0;render()});
 // Tap beside the board: deselect, so the digit keys only highlight
 $("bw").addEventListener("pointerdown",e=>{if(won||!P||e.target.closest(".c"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
-$("brd").addEventListener("pointermove",e=>{if(!pdn)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==sel){sel=i;hzOff=false;render()}});
+$("brd").addEventListener("pointermove",e=>{if(!pdn||zk>1||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==sel){sel=i;hzOff=false;render()}});
 addEventListener("pointerup",()=>{pdn=false});addEventListener("pointercancel",()=>{pdn=false});
 $("brd").addEventListener("animationend",e=>{const c=e.target.closest&&e.target.closest(".c");if(c)c.classList.remove("fl","ad");if(e.target.id==="brd")e.target.classList.remove("vin")});
 // Digit keys: tap enters the digit (or only highlights it when no editable cell is selected);
@@ -1032,7 +1056,7 @@ $("hi").onclick=()=>{if(won||!P)return;const wrong=[];for(const i of G.cells)if(
     else{const e=[];for(const k of G.cells)if(!v[k])e.push(k);if(e.length){i=e[rnd(e.length)];msg="Ziffer eingetragen"}}}
   if(i<0)return toast("Nichts mehr zu tun");
   push();const d=P.sol[i];v[i]=d;nt[i]=0;hc.add(i);
-  hints++;t0-=30000;penFx();tickT();errs.clear();sel=i;fdg=0;render();flash(i);save();toast(msg);fin()};
+  hints++;t0-=30000;penFx();tickT();errs.clear();sel=i;fdg=0;render();zShow(i);flash(i);save();toast(msg);fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks entered digits that do not match the solution
 $("ck").onclick=()=>{if(won||!P)return;errs=new Set();for(const i of G.cells)if(v[i]&&!fixed(i)&&v[i]!==P.sol[i])errs.add(i);render();
@@ -1049,7 +1073,7 @@ addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hid
   if(k==="Backspace"||k==="Delete"||k==="0")return erase();
   if(k.toLowerCase()==="n")return $("nm").onclick();
   const mv={ArrowUp:-W,ArrowDown:W,ArrowLeft:-1,ArrowRight:1}[k];
-  if(mv){e.preventDefault();if(sel<0)sel=G.cells[0];else{let i=sel+mv;while(i>0&&i<n&&!P.sol[i]&&(Math.abs(mv)>1||i%W))i+=mv;if(i>0&&i<n&&P.sol[i])sel=i}fdg=0;hzOff=false;render()}});
+  if(mv){e.preventDefault();if(sel<0)sel=G.cells[0];else{let i=sel+mv;while(i>0&&i<n&&!P.sol[i]&&(Math.abs(mv)>1||i%W))i+=mv;if(i>0&&i<n&&P.sol[i])sel=i}fdg=0;hzOff=false;render();zShow(sel)}});
 
 // ---- Variants ----
 // A variant saves the current board as a starting point. Everything entered afterwards is shown in the variant color.
@@ -1099,7 +1123,7 @@ $("info").onclick=e=>{if(e.target.closest(".vn")&&VAR.length&&!won)vMenu()};
 // ---- Solved ----
 function solved(){for(const i of G.cells)if(v[i]!==P.sol[i])return false;return true}
 const enc=a=>a.map(x=>x||".").join(""),dec=s=>[...s].map(ch=>ch==="."?0:+ch);
-function fin(){if(won||!solved())return;won=true;tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("kk-game");
+function fin(){if(won||!solved())return;won=true;zSet(1,0,0);tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("kk-game");
   const K=hk(gMd,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;
   const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
@@ -1166,6 +1190,7 @@ function help(){
   hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie.")+
   hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die beiden Summen noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
   hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
+  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
