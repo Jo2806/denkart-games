@@ -290,7 +290,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-24.9';
+const APP_VER='2026-12-24.10';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -473,6 +473,7 @@ sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-24.10":[{h:"Ein Update für alles, überall",t:"Der blaue Hinweis erscheint jetzt auch in jedem Spiel, sobald es irgendwo etwas Neues gibt, und lädt mit einem Tipp alles."}],
   "2026-12-24.9":[{h:"Neues Video",t:"Es zeigt jetzt alle zehn Spiele, auch Kazu, Hanjie, Tsunagi und Denki."},{h:"Rundgang aufgefrischt",t:"Die Namen der Spiele stehen dort jetzt im selben Schriftzug wie auf der Startseite."}],
   "2026-12-24.8":[{h:"Vier neue Spiele: Kazu, Hanjie, Tsunagi und Denki",t:"Rechne dich zum Ziel, male Bilder nach Zahlen, verbinde Computer und bring Lampen zum Leuchten."},{h:"Spiele frei anordnen",t:"Halte eine Kachel gedrückt und zieh sie auf einen anderen Platz. Zurücksetzen kannst du das in den Einstellungen."},{h:"„Schiffe“ heißt jetzt „Bimaru“",t:"Nur der Name ist neu, das Spiel und deine Bestenlisten bleiben gleich."}],
   "2026-12-24.7":[{h:"Statistik in allen Spielen",t:"Jedes Spiel zeigt jetzt auf seinem Startbildschirm Diagramme zu Anzahl und Zeiten. „Über Denkart“ stellt sie vor."}],
@@ -746,6 +747,8 @@ addEventListener('popstate',()=>{if(!$('vd').hidden){film(false);history.pushSta
 
 if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('denkart-sw.js',{scope:'./'}).catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+// Back from a game that has just updated everything: show the new start page, not the old one from the browser's memory
+addEventListener('pageshow',async e=>{if(e.persisted&&num(verOf(await inst(HOME)))>num(APP_VER))location.reload()});
 addEventListener('focus',()=>check());addEventListener('online',()=>check(true));
 addEventListener('pageshow',e=>{if(e.persisted){fresh();check(true)}});
 setInterval(()=>check(true),3e5);setTimeout(()=>check(true),1500);

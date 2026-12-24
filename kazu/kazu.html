@@ -771,7 +771,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1324,24 +1324,40 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Ein Update für alles",t:"Der blaue Hinweis aktualisiert jetzt auch aus dem Spiel heraus die Startseite und alle Spiele. Dein offenes Rätsel geht danach direkt weiter."}],
   "2026-12-24.1":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","kette","zeichen"].map(mini).join("")+"</div></div>",h:"Kazu ist da",t:"Rechne dich mit 4 bis 12 Zahlen zum Ziel: zehn Spielarten, Tagesrätsel, Zeitrennen, Statistik und Bestenliste."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
-let updLast=0,updShown=false;
-function showUpd(){if(updShown)return;updShown=true;$("upd").classList.add("on")}
+// ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.
+// The banner appears when any installed page (start page or game) is older than the one online; a tap stores all newer pages.
+// Only when this game itself is newer does the page reload, and updKeep() makes the running puzzle open again.
+const UPD_ID="kazu",UPD_ALL=["denkart","sudoku","kakuro","bruecken","slitherlink","wordle","kazu","schiffe","hanjie","tsunagi","denki"];
+const updKeep=()=>{if(!$("app").hidden&&P&&!won){save();ls.set("zl-upres","1")}};
+const updUrl=id=>new URL(id==="denkart"?"../":"../"+id+"/"+id+".html",location.href).href;
+const updVer=t=>{const m=/const APP_VER=["']([^"']+)["']/.exec(t||"");return m?verNum(m[1]):0};
+let updLast=0,updShown=false,updErr=false;
+function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent="Tippen zum Aktualisieren";$("upd").classList.add("on")}
+async function updPending(){updErr=false;
+  const a=await Promise.all(UPD_ALL.map(async id=>{try{
+    let v=verNum(APP_VER);
+    // Never opened games have no stored page; they load the newest version anyway
+    if(id!==UPD_ID){const c=window.caches&&await caches.match(updUrl(id),{cacheName:id+"-page"});v=c?updVer(await c.text()):0;if(!v)return""}
+    // no-cache asks the server whether the page changed; an unchanged page is not sent again
+    const r=await fetch(updUrl(id),{cache:"no-cache"});if(!r.ok)throw 0;return updVer(await r.text())>v?id:""}catch(e){updErr=true;return""}}));
+  return a.filter(Boolean)}
 async function checkUpd(force){
   if(updShown||document.hidden||!navigator.onLine&&navigator.onLine!==undefined)return;
   const n=Date.now();if(!force&&n-updLast<30000)return;updLast=n;
-  try{const r=await fetch(location.pathname+"?v="+n,{cache:"no-store"});if(!r.ok)return;
-    const m=/const APP_VER="([^"]+)"/.exec(await r.text());if(m&&verNum(m[1])>verNum(APP_VER))showUpd()}catch(e){}}
-$("upd").onclick=async()=>{const b=$("upd");b.disabled=true;b.querySelector("small").textContent="Wird geladen …";
-  // Save the running round; after the reload it opens again right away
-  try{if(!$("app").hidden&&P&&!won){save();ls.set("zl-upres","1")}}catch(e){}
-  // Store the new page in the Service Worker cache (kazu-sw.js serves it from there), then reload
-  const PG=new URL("kazu.html",location.href).href;
-  try{const r=await fetch(PG+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("kazu-page")).put(PG,r.clone())}catch(e){}
-  try{await fetch(PG,{cache:"reload"})}catch(e){}
-  location.reload()};
+  if((await updPending()).length)showUpd()}
+$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent="Wird geladen …";
+  const l=await updPending();let ok=0,own=false,err=updErr;
+  for(const id of l)try{const u=updUrl(id),r=await fetch(u,{cache:"reload"});if(!r.ok||!updVer(await r.clone().text()))continue;
+    // The Service Worker of that page serves it from this cache
+    if(window.caches)await(await caches.open(id+"-page")).put(u,r);ok++;if(id===UPD_ID)own=true}catch(e){}
+  if(own){try{updKeep()}catch(e){}location.reload();return}
+  b.disabled=false;
+  if(err||ok<l.length){s.textContent="Das hat nicht geklappt. Noch einmal tippen";return}
+  updShown=false;b.classList.remove("on");toast("Alles ist auf dem neuesten Stand")};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
 addEventListener("focus",()=>checkUpd());addEventListener("online",()=>checkUpd(true));
 addEventListener("pageshow",e=>{if(e.persisted)checkUpd(true)});
