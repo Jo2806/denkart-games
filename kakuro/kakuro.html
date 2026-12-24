@@ -615,7 +615,9 @@ html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
 <script>
 // KakuroCore: geometry, human-style logic solver and puzzle generator.
 // A puzzle is its size and its solution: sol[i] = digit 1 to 9, 0 = black cell (the first row and column are always black).
-// Everything else (runs, sums) follows from it. Candidate sets are bit masks (bit d-1 = digit d).
+// Everything else (runs, sums) follows from it. Game types: diag, abst (rules between neighbours), par, gt (marks in x), pm (columns multiply), mal (all runs multiply), hid (some sums hidden),
+// hex (three directions, see runsHex). x[i] = marks of a cell: hid: on the cell with the sums, 1 = the one of the row is hidden, 2 = the one of the column; par: 1 = shows whether the digit is even or odd; gt: 1 = sign to the right, 2 = sign below.
+// Candidate sets are bit masks (bit d-1 = digit d).
 var KakuroCore=(function(){
 "use strict";
 const ALL=511,PC=new Uint8Array(512),SU=new Uint8Array(512);
@@ -626,6 +628,16 @@ for(let m=0;m<512;m++)CB[PC[m]][SU[m]].push(m);
 // For k cells with the sum s and the digits pl already entered: digits that still fit (low 9 bits) and digits every fitting set needs (next 9 bits)
 const FT=new Int32Array(10*46*512).fill(-1);
 function fit(k,s,pl){const x=(k*46+s)*512+pl;let f=FT[x];if(f<0){let un=0,r=ALL;for(const M of CB[k][s])if((M&pl)===pl){un|=M;r&=M}f=FT[x]=(un&~pl)|(un?(r&~pl)<<9:0)}return f}
+// The same for products (game types "Plus und Mal" and "Malnehmen"). list: all digit sets of k cells with the result s (tp 1 = product)
+const PR=new Int32Array(512).fill(1);for(let m=1;m<512;m++)for(let d=0;d<9;d++)if(m>>d&1)PR[m]*=d+1;
+const PB=new Map(),FP=new Map();for(let m=1;m<512;m++){const x=PC[m]*1e6+PR[m];PB.has(x)?PB.get(x).push(m):PB.set(x,[m])}
+// tp 2 = hidden: any set
+const HB=[];for(let k=0;k<10;k++)HB.push(Array.from({length:512},(_,m)=>m).filter(m=>PC[m]===k));
+const list=(k,s,tp)=>tp===2?HB[k]:tp?PB.get(k*1e6+s)||[]:CB[k][s];
+function fitP(k,s,pl){const x=(k*1e6+s)*512+pl;let f=FP.get(x);if(f===undefined){let un=0,r=ALL;for(const M of list(k,s,1))if((M&pl)===pl){un|=M;r&=M}f=(un&~pl)|(un?(r&~pl)<<9:0);FP.set(x,f)}return f}
+// Rules between two cells i and j: 0 = different, 1 = at least 2 apart, 2 = i is larger, 3 = i is smaller.
+// SP[t][c]: digits that are possible in i when j has the candidates c. RV: the same rule seen from j
+const SP=[0,1,2,3].map(t=>Int32Array.from({length:512},(_,c)=>{let o=0;for(let d=0;d<9;d++)for(let e=0;e<9;e++)if(c>>e&1&&(t===0?d!==e:t===1?Math.abs(d-e)>1:t===2?d>e:d<e))o|=1<<d;return o})),RV=[0,1,3,2];
 const bitD=m=>32-Math.clz32(m&-m);
 function rng(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -635,13 +647,31 @@ function runs(W,H,w){const u=[],kind=[],at=[];
   for(let r=1;r<H;r++)for(let c=1,q=[];c<=W;c++){const i=r*W+c;if(c<W&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("row");at.push(q[0]-1);q=[]}}
   for(let c=1;c<W;c++)for(let r=1,q=[];r<=H;r++){const i=r*W+c;if(r<H&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("col");at.push(q[0]-W);q=[]}}
   return{units:u,kind,at}}
-function geo(W,H,sol){const n=W*H,g=runs(W,H,sol),cu=[],peers=[],cells=[];
-  for(let i=0;i<n;i++)cu.push([]);g.units.forEach((u,k)=>u.forEach(i=>cu[i].push(k)));
+// Hexagons: row y, place x along the row; every row lies half a cell further to the right than the one above. Runs go to the right, down right and
+// down left; kinds "e", "se", "sw". The board has W = 2R+3 rows and places: white cells up to R steps from the middle, around them the ring with the sums
+function runsHex(W,w){const u=[],kind=[],at=[];
+  for(const[kd,st]of[["e",1],["se",W],["sw",W-1]])for(let i=0;i<W*W;i++)if(w[i]&&!w[i-st]){const q=[];for(let j=i;w[j];j+=st)q.push(j);u.push(q);kind.push(kd);at.push(i-st)}
+  return{units:u,kind,at}}
+const hexD=(W,i)=>{const c=(W-1)/2,x=i%W-c,y=(i/W|0)-c;return Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y))};
+// tp: 1 = the run multiplies, 2 = its sum is hidden. pair[i]: rules to other cells [j, t], m0[i]: digits that the mark in the cell allows
+function geo(W,H,sol,mode,x){const n=W*H,g=mode==="hex"?runsHex(W,sol):runs(W,H,sol),cu=[],peers=[],cells=[],pair=[];
+  for(let i=0;i<n;i++){cu.push([]);pair.push([])}g.units.forEach((u,k)=>u.forEach(i=>cu[i].push(k)));
   for(let i=0;i<n;i++){if(sol[i])cells.push(i);const s=new Set();cu[i].forEach(k=>g.units[k].forEach(j=>s.add(j)));s.delete(i);peers.push([...s])}
-  return{W,H,n,units:g.units,kind:g.kind,at:g.at,cu,peers,cells,sum:g.units.map(u=>u.reduce((t,i)=>t+sol[i],0))}}
+  const G={W,H,n,mode:mode||"classic",units:g.units,kind:g.kind,at:g.at,cu,peers,cells,pair,m0:new Int32Array(n).fill(ALL),tp:g.kind.map((k,q)=>mode==="mal"||mode==="pm"&&k==="col"?1:mode==="hid"&&x&&x[g.at[q]]&(k==="row"?1:2)?2:0)};
+  if(mode==="diag")for(const i of cells)for(const j of[i+W+1,i+W-1])if(sol[j]){pair[i].push([j,0]);pair[j].push([i,0])}
+  if(mode==="abst")for(const u of g.units)for(let q=1;q<u.length;q++){pair[u[q]].push([u[q-1],1]);pair[u[q-1]].push([u[q],1])}
+  if(mode==="gt"&&x)for(const i of cells)for(const[b,j]of[[1,i+1],[2,i+W]])if(x[i]&b&&sol[j]){pair[i].push([j,2]);pair[j].push([i,3])}
+  marks(G,sol,x);G.sum=g.units.map((u,k)=>res(G,k,u.reduce((m,i)=>m|1<<sol[i]-1,0)));return G}
+// What the marks say depends on the digits: parity masks and the direction of the signs
+function marks(G,v,x){if(!x)return;
+  if(G.mode==="par"){for(const i of G.cells)if(x[i])G.m0[i]=v[i]&1?341:170}
+  else if(G.mode==="gt")for(const i of G.cells)for(const p of G.pair[i])p[1]=v[i]>v[p[0]]?2:3}
+const res=(G,k,m)=>G.tp[k]===1?PR[m]:SU[m],all=(G,k)=>list(G.units[k].length,G.sum[k],G.tp[k]);
+// Digits that the rules to the neighbours and the mark leave for cell i
+function near(G,v,i){let m=G.m0[i];for(const[j,t]of G.pair[i])m&=SP[t][v[j]?1<<v[j]-1:t<2?ALL:G.m0[j]];return m}
 const sees=(G,a,b)=>G.peers[a].includes(b);
 // Digit sets that still fit run k with the digits already entered
-function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;return CB[G.units[k].length][G.sum[k]].filter(M=>(M&pl)===pl)}
+function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;return all(G,k).filter(M=>(M&pl)===pl)}
 
 // ---- Logic solver: only deductions a person can make, in three levels ----
 // Level 1: digit sets that fit the sums with the digits entered so far; only one digit fits, or a needed digit fits in one place only. No notes needed.
@@ -650,21 +680,21 @@ function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;re
 // Exact check of one run: keeps every digit that occurs in at least one way to fill it
 const FW=[];for(let i=0;i<10;i++)FW.push(new Uint8Array(512));
 const FL=[];for(let i=0;i<10;i++)FL.push(new Uint16Array(512));
-function narrow(cd,u,S){const k=u.length,FN=new Array(k+1).fill(0);
+function narrow(cd,u,S,tp){const T=tp?PR:SU;const k=u.length,FN=new Array(k+1).fill(0);
   for(let i=0;i<=k;i++)FW[i].fill(0);
   FW[0][0]=1;FL[0][0]=0;FN[0]=1;
   for(let i=0;i<k;i++){const A=FL[i],B=FL[i+1],F=FW[i+1],c=cd[u[i]],left=k-i-1;let n=0;
-    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m;while(x){const b=x&-x;x^=b;const q=m|b;if(!F[q]&&SU[q]+left<=S){F[q]=1;B[n++]=q}}}FN[i+1]=n}
+    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m;while(x){const b=x&-x;x^=b;const q=m|b;if(!F[q]&&(tp?S%PR[q]===0:SU[q]+left<=S)){F[q]=1;B[n++]=q}}}FN[i+1]=n}
   // Backwards: 2 = the state leads to the sum
-  let ch=0;for(let a=0;a<FN[k];a++)if(SU[FL[k][a]]===S)FW[k][FL[k][a]]=2;
+  let ch=0;for(let a=0;a<FN[k];a++)if(T[FL[k][a]]===S)FW[k][FL[k][a]]=2;
   for(let i=k-1;i>=0;i--){const A=FL[i],F=FW[i+1],c=cd[u[i]];let o=0;
     for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m,ok=0;while(x){const b=x&-x;x^=b;if(F[m|b]===2){ok=1;o|=b}}if(ok)FW[i][m]=2}
     if(o!==c){cd[u[i]]=o;ch|=1<<i}}
   return ch}
 // Level 2 step of one run: digit sets of which every digit has a place and every cell a digit
-function setStep(cd,u,L){let un=0,req=ALL,ch=0;const k=u.length;
+function setStep(cd,u,L,hd){let un=hd?ALL:0,req=hd?0:ALL,ch=0;const k=u.length;
   let any=0;for(let i=0;i<k;i++)any|=cd[u[i]];
-  for(const M of L){if((any&M)!==M)continue;let ok=true;for(let i=0;i<k;i++)if(!(cd[u[i]]&M)){ok=false;break}if(ok){un|=M;req&=M}}
+  if(!hd)for(const M of L){if((any&M)!==M)continue;let ok=true;for(let i=0;i<k;i++)if(!(cd[u[i]]&M)){ok=false;break}if(ok){un|=M;req&=M}}
   for(let i=0;i<k;i++){const m=cd[u[i]]&un;if(m!==cd[u[i]]){cd[u[i]]=m;ch|=1<<i}}
   // A cell with one digit left takes it from the others; a needed digit with one place goes there
   for(let i=0;i<k;i++){const m=cd[u[i]];if(m&&!(m&(m-1)))for(let j=0;j<k;j++)if(j!==i&&cd[u[j]]&m){cd[u[j]]&=~m;ch|=1<<j}}
@@ -672,33 +702,38 @@ function setStep(cd,u,L){let un=0,req=ALL,ch=0;const k=u.length;
   return ch}
 // Returns how much is left open (0 = solved) and the candidates
 function logic(G,lv,part){const U=G.units,cd=new Int32Array(G.n);
-  if(lv===1){const v=new Uint8Array(G.n),pl=new Int32Array(U.length),al=new Int32Array(U.length),rq=new Int32Array(U.length);let left=G.cells.length;
-    const upd=k=>{const f=fit(U[k].length,G.sum[k],pl[k]);al[k]=f&ALL;rq[k]=f>>9};
-    for(let k=0;k<U.length;k++)upd(k);
-    const put=(i,b)=>{v[i]=1;left--;for(const k of G.cu[i]){pl[k]|=b;upd(k)}};
+  const pr=G.pair;if(lv===1){const v=new Uint8Array(G.n),xm=Int32Array.from(G.m0),pl=new Int32Array(U.length),al=new Int32Array(U.length),rq=new Int32Array(U.length);let left=G.cells.length;
+    const upd=k=>{const f=G.tp[k]===2?ALL&~pl[k]:(G.tp[k]?fitP:fit)(U[k].length,G.sum[k],pl[k]);al[k]=f&ALL;rq[k]=f>>9};
+    for(let k=0;k<U.length;k++)upd(k);for(const i of G.cells)for(const[j,t]of pr[i])if(t>1)xm[i]&=SP[t][ALL];
+    const can=i=>{const c=G.cu[i];return al[c[0]]&al[c[1]]&xm[i]&(c.length>2?al[c[2]]:ALL)};
+    const put=(i,b)=>{v[i]=1;left--;for(const k of G.cu[i]){pl[k]|=b;upd(k)}for(const[j,t]of pr[i])xm[j]&=SP[RV[t]][b]};
     for(let go=true;go&&left;){go=false;
-      for(const i of G.cells)if(!v[i]){const m=al[G.cu[i][0]]&al[G.cu[i][1]];if(!m)return{left:left+50,cd};if(!(m&(m-1))){put(i,m);go=true}}
-      if(!go)for(let k=0;k<U.length;k++){let r=rq[k];while(r){const b=r&-r;r^=b;let p=-1,c=0;for(const i of U[k])if(!v[i]&&al[G.cu[i][0]]&al[G.cu[i][1]]&b){c++;p=i}if(c===1){put(p,b);go=true}}}}
-    if(left)for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];
+      for(const i of G.cells)if(!v[i]){const m=can(i);if(!m)return{left:left+50,cd};if(!(m&(m-1))){put(i,m);go=true}}
+      if(!go)for(let k=0;k<U.length;k++){let r=rq[k];while(r){const b=r&-r;r^=b;let p=-1,c=0;for(const i of U[k])if(!v[i]&&can(i)&b){c++;p=i}if(c===1){put(p,b);go=true}}}}
+    if(left)for(const i of G.cells)if(!v[i])cd[i]=can(i);
     return{left,cd}}
-  for(const i of G.cells)cd[i]=ALL;
+  for(const i of G.cells)cd[i]=G.m0[i];
   const q=[],inq=new Uint8Array(U.length);for(let k=0;k<U.length;k++){q.push(k);inq[k]=1}
+  // A change in cell i goes on to the cells that have a rule with it
+  const pp=i=>{for(const[j,t]of pr[i]){const m=cd[j]&SP[RV[t]][cd[i]];if(m!==cd[j]){cd[j]=m;for(const x of G.cu[j])if(!inq[x]){inq[x]=1;q.push(x)}pp(j)}}};
+  for(const i of G.cells)pp(i);
   for(let h=0;h<q.length;h++){const k=q[h],u=U[k];inq[k]=0;
-    const ch=lv===2?setStep(cd,u,CB[u.length][G.sum[k]]):narrow(cd,u,G.sum[k]);
-    for(let i=0;i<u.length;i++)if(ch>>i&1)for(const x of G.cu[u[i]])if((x!==k||lv===2)&&!inq[x]){inq[x]=1;q.push(x)}}
-  let left=0;for(const i of G.cells)left+=PC[cd[i]]-1;return{left,cd}}
+    const ch=lv===2||G.tp[k]===2?setStep(cd,u,all(G,k),G.tp[k]===2):narrow(cd,u,G.sum[k],G.tp[k]);
+    for(let i=0;i<u.length;i++)if(ch>>i&1){for(const x of G.cu[u[i]])if((x!==k||lv===2)&&!inq[x]){inq[x]=1;q.push(x)}pp(u[i])}}
+  let left=0;for(const i of G.cells)left+=cd[i]?PC[cd[i]]-1:50;return{left,cd}}
 
 // ---- Notes and hints during the game ----
 // Digits that fit both sums with the digits entered so far
 function candidates(G,v){const cd=new Int32Array(G.n),al=G.units.map((u,k)=>{let pl=0,un=0;for(const i of u)if(v[i])pl|=1<<v[i]-1;for(const M of sets(G,v,k))un|=M;return un&~pl});
-  for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];return cd}
+  for(const i of G.cells)if(!v[i])cd[i]=G.cu[i].reduce((m,k)=>m&al[k],near(G,v,i));return cd}
 // Next digit for the hint button: only one digit fits (naked), a needed digit has one place (hidden), or it follows from crossing sums (cross)
 function nextSingle(G,v){const cd=candidates(G,v);
   for(const i of G.cells)if(!v[i]&&cd[i]&&!(cd[i]&(cd[i]-1)))return{i,d:bitD(cd[i]),how:"naked"};
   for(let k=0;k<G.units.length;k++){const u=G.units[k];let r=ALL;for(const M of sets(G,v,k))r&=M;for(const i of u)if(v[i])r&=~(1<<v[i]-1);
     while(r){const b=r&-r;r^=b;const ps=u.filter(i=>cd[i]&b);if(ps.length===1)return{i:ps[0],d:bitD(b),how:"hidden",k}}}
-  const x=new Int32Array(G.n);for(const i of G.cells)x[i]=v[i]?1<<v[i]-1:ALL;
-  for(let go=true;go;){go=false;for(let k=0;k<G.units.length;k++)if(narrow(x,G.units[k],G.sum[k])){go=true;const i=G.units[k].find(j=>!v[j]&&x[j]&&!(x[j]&(x[j]-1)));if(i!==undefined)return{i,d:bitD(x[i]),how:"cross"}}}
+  const x=new Int32Array(G.n);for(const i of G.cells)x[i]=v[i]?1<<v[i]-1:G.m0[i];
+  for(let go=true;go;){go=false;for(const i of G.cells)for(const[j,t]of G.pair[i]){const m=x[i]&SP[t][x[j]];if(m!==x[i]){x[i]=m;go=true;if(m&&!(m&(m-1)))return{i,d:bitD(m),how:"cross"}}}
+    for(let k=0;k<G.units.length;k++)if(G.tp[k]===2?setStep(x,G.units[k],null,true):narrow(x,G.units[k],G.sum[k],G.tp[k])){go=true;const i=G.units[k].find(j=>!v[j]&&x[j]&&!(x[j]&(x[j]-1)));if(i!==undefined)return{i,d:bitD(x[i]),how:"cross"}}}
   return null}
 
 // ---- Generator ----
@@ -715,30 +750,58 @@ function layout(W,H,den,mx,r){const w0=W-1,h0=H-1,tg=Math.round(w0*h0*den);
     const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
     if(c===w.reduce((a,b)=>a+b,0))return w}
   return null}
+// Short runs only (products get long): black cells go where a run is still too long. mx = longest row run, my = longest column run
+function layoutS(W,H,mx,my,r){for(let t=0;t<4000;t++){const w=new Uint8Array(W*H);for(let y=1;y<H;y++)for(let x=1;x<W;x++)w[y*W+x]=1;let ok=true;
+    for(let g=0;ok&&g<400;g++){const q=runs(W,H,w),L=q.units.filter((u,k)=>u.length>(q.kind[k]==="row"?mx:my));if(!L.length)break;
+      const u=L[Math.floor(r()*L.length)],c=u.slice().sort(()=>r()-.5);ok=false;
+      for(const i of c){const j=(H-(i/W|0))*W+(W-i%W);w[i]=w[j]=0;if(runs(W,H,w).units.every(z=>z.length>1)){ok=true;break}w[i]=w[j]=1}}
+    if(!ok)continue;const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
+    if(c===w.reduce((a,b)=>a+b,0)&&runs(W,H,w).units.every(z=>z.length>1))return w}
+  return null}
+// Hexagons: black cells in point-symmetric pairs, every run has 2 to mx cells
+function layoutHex(W,den,mx,r){const R=(W-3)/2,c0=[];for(let i=0;i<W*W;i++)if(hexD(W,i)<=R)c0.push(i);const tg=Math.round(c0.length*den);
+  for(let t=0;t<6000;t++){const w=new Uint8Array(W*W);for(const i of c0)w[i]=1;let n=0;
+    for(let g=0;g<200&&n<tg;g++){const i=c0[Math.floor(r()*c0.length)],k=W*W-1-i;if(!w[i])continue;w[i]=w[k]=0;
+      if(runsHex(W,w).units.some(q=>q.length<2))w[i]=w[k]=1;else n+=i===k?1:2}
+    if(runsHex(W,w).units.some(q=>q.length>mx))continue;
+    const st=[w.indexOf(1)],seen=new Uint8Array(W*W);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W,i-W+1,i+W-1])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
+    if(c===w.reduce((a,b)=>a+b,0))return w}
+  return null}
+// Hidden sums: about every sixth to tenth run, no two of them cross, so every cell keeps at least one sum
+function hide(W,H,w,r){const g=geo(W,H,w),x=new Array(W*H).fill(0),hd=new Set(),n=Math.round(g.units.length*(W<10?.16:.1));
+  for(let t=0;t<200&&hd.size<n;t++){const k=Math.floor(r()*g.units.length);if(hd.has(k)||g.units[k].some(i=>g.cu[i].some(q=>hd.has(q))))continue;hd.add(k);x[g.at[k]]|=g.kind[k]==="row"?1:2}return x}
 // Digits are changed one by one until the logic of the level solves the whole grid. That also proves that there is only one solution.
 const CFG={1:{den:[.24,.36,.36,.35],mx:[4,4,5,5]},2:{den:[.2,.32,.34,.32],mx:[5,5,5,6]},3:{den:[.16,.28,.31,.3],mx:[5,7,7,7]}};
-function generate(W,H,lv,seed,ms){const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=W<=6?0:W<=9?1:W<=10?2:3,C=CFG[lv];let back=null;
+// Hexagons per level: share of black cells and longest run for R = 2, 3, 4
+const CFX={1:{den:[.1,.2,.26],mx:[5,5,5]},2:{den:[0,.16,.22],mx:[5,6,6]},3:{den:[0,.1,.18],mx:[5,7,7]}};
+function generate(W,H,lv,seed,ms,mode){mode=mode||"classic";const hx=mode==="hex";const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=hx?(W-7)/2:W<=6?0:W<=9?1:W<=10?2:3,C=(hx?CFX:CFG)[lv];let back=null;
   for(let tr=0;tr<400;tr++){if(Date.now()-T0>(ms||4000))return back;
-    const w=layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;const G=geo(W,H,w),v=new Uint8Array(W*H),pm=new Int32Array(G.units.length);
-    const free=i=>ALL&~(pm[G.cu[i][0]]|pm[G.cu[i][1]]),set=(i,d)=>{for(const k of G.cu[i]){if(v[i])pm[k]&=~(1<<v[i]-1);if(d)pm[k]|=1<<d-1}v[i]=d};
+    const w=hx?layoutHex(W,C.den[z],C.mx[z],r):mode==="pm"?layoutS(W,H,5,z?3:4,r):mode==="mal"?layoutS(W,H,4,4,r):mode==="abst"&&z===3?layout(W,H,.36,5,r):layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;
+    // Marks: some hidden sums, about every third cell (even or odd) or every third border between two cells (larger or smaller)
+    const x=mode==="par"||mode==="gt"?Array.from(w,(c,i)=>!c?0:mode==="par"?+(r()<.32):(w[i+1]&&r()<.3?1:0)|(w[i+W]&&r()<.3?2:0)):mode==="hid"?hide(W,H,w,r):null;
+    const G=geo(W,H,w,mode,x),v=new Uint8Array(W*H),pm=new Int32Array(G.units.length);
+    const ne=mode==="diag"||mode==="abst",free=i=>{const c=G.cu[i];let m=ALL&~(pm[c[0]]|pm[c[1]]|(c.length>2?pm[c[2]]:0));if(ne)for(const[j,t]of G.pair[i])if(v[j])m&=SP[t][1<<v[j]-1];return m},set=(i,d)=>{for(const k of G.cu[i]){if(v[i])pm[k]&=~(1<<v[i]-1);if(d)pm[k]|=1<<d-1}v[i]=d};
     // Large and small digits first: their sums have few digit sets
     const TM=120,TT=.7,RW=lv===1?3:4;let noL=false,bud=20000;const fill=q=>{if(q===G.cells.length)return true;if(!--bud)return false;const i=G.cells[q],m=free(i),ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push([r()*3-Math.abs(d-5),d]);ds.sort((a,b)=>a[0]-b[0]);
       for(const x of ds){set(i,x[1]);if(fill(q+1))return true;if(bud<1)return false}set(i,0);return false};
     if(!fill(0))continue;
     // Every digit set occurs only once in the whole puzzle (Jo's rule): each repetition counts like open cells
     const cnt=new Uint8Array(512),reps=()=>{cnt.fill(0);let q=0;for(const m of pm)if(cnt[m]++)q++;return q};
-    const ev=()=>{const q=reps();if(q&&noL)return{left:q*RW,q,cd:null};G.units.forEach((u,k)=>{G.sum[k]=SU[pm[k]]});const e=logic(G,lv);e.q=q;e.left+=q*RW;return e};
+    const ev=()=>{const q=reps();if(q&&noL)return{left:q*RW,q,cd:null};for(let k=0;k<pm.length;k++)G.sum[k]=res(G,k,pm[k]);marks(G,v,x);const e=logic(G,lv);e.q=q;e.left+=q*RW;return e};
     let b=ev(),still=0,cnt0=cnt.slice();const max=G.cells.length*(lv===1?TM:25);
     for(let t=0;t<max&&b.left&&still<G.cells.length*(lv===1?TM:8);t++){let un=b.q&&(r()<.4||b.left===b.q*RW)?[].concat(...G.units.filter((u,k)=>cnt0[pm[k]]>1)):G.cells.filter(i=>PC[b.cd[i]]>1);const i=(un.length?un:G.cells)[Math.floor(r()*(un.length||G.cells.length))],old=v[i],m=free(i);if(!m)continue;
       const ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push(d);set(i,ds[Math.floor(r()*ds.length)]);const c=ev();still++;
       if(c.left<b.left)still=0;if(c.left<=b.left||r()<(lv===1?Math.exp((b.left-c.left)/TT):.01)){b=c;cnt0.set(cnt)}else set(i,old)}
     if(b.left)continue;ev();
-    const P={W,H,sol:Array.from(v),lv,tr:tr+1};
+    const P={W,H,sol:Array.from(v),lv,tr:tr+1};if(x)P.x=x;
     // Mittel and Schwer must really need their level: enough of the grid stays open one level below
-    if(lv>1){const e=logic(G,lv-1);let op=0;for(const i of G.cells)if(PC[e.cd[i]]>1)op++;P.open=op/G.cells.length;if(P.open<(lv===2?.3:.2)){back=back||P;continue}}
+    const open=(g,l)=>{const e=logic(g,l);let op=0;for(const i of G.cells)if(PC[e.cd[i]]>1)op++;return op/G.cells.length};
+    if(lv>1){P.open=open(G,lv-1);if(P.open<(lv===2?.3:.2)){back=back||P;continue}}
+    // The rule or the marks of the game type must be needed too: without them part of the grid stays open
+    if(G.pair.some(q=>q.length)||mode==="par"){P.need=open(geo(W,H,P.sol),3);if(P.need<.15){back=back||P;continue}}
     return P}
   return back}
-return{geo,sets,logic,candidates,nextSingle,generate,rng,sees,PC,bitD,CB}})();
+return{geo,sets,all,res,near,logic,candidates,nextSingle,generate,rng,sees,PC,bitD,hexD}})();
 
 </script>
 <script>
