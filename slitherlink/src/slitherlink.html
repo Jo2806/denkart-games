@@ -362,9 +362,11 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 .dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
 html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gd:#f8eed5;--cell:#f7f7f9;--br:#7d6a3c;--ok:#4e9a5f;--oc:#c9a133;--oct:#1d1e22;--no:#b9bcc3;--not:#1d1e22;--wa:#6b7c8f;--main:#d6b565;--mt:#2a2210;--sel:#b38a2c;--off:#8f929a;--noc:#7c1f17;--nox:#7c1f17}html.hc #dkbd{--bg:#fff;--panel:#fff;--tile:#fff;--ln:#000;--ln2:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gd:#fff4c2;--cell:#fff;--br:#000;--ok:#178a3a;--oc:#ffc400;--oct:#000;--no:#c4c4c4;--not:#000;--wa:#0b3d91;--main:#ffd60a;--mt:#000;--bw:2px;--sel:#000;--off:#767676;--noc:#6e0f08;--nox:#6e0f08}
 #start #dkbd{flex:none}
-#dkbd{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#c9b17a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--bw:1px;--sel:#c9b17a;--off:#4b4c51;--noc:#8a322a;--nox:#bd6257;--bd-p:calc(var(--bd-c) + var(--bd-g));position:relative;margin:var(--bd-m) -20px 0}
-#dkbd .bd-rw{position:relative;display:flex;height:calc(var(--bd-c) + var(--bd-n)*1.25 + 20px);overflow-x:auto;overflow-y:hidden;padding:8px calc(50% - var(--bd-p)/2) 4px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#dkbd .bd-rw::-webkit-scrollbar{display:none}
+#dkbd{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#c9b17a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--bw:1px;--sel:#c9b17a;--off:#4b4c51;--noc:#8a322a;--nox:#bd6257;--bd-p:calc(var(--bd-c) + var(--bd-g));--bd-u:calc(var(--bd-c)*.25 - 5px);position:relative;margin:var(--bd-m) -20px 0}
+#dkbd .bd-rw{position:relative;display:flex;height:calc(var(--bd-c) + var(--bd-n)*1.25 + 20px + var(--bd-u));margin-top:calc(var(--bd-u)*-1);overflow-x:auto;overflow-y:hidden;padding:calc(8px + var(--bd-u)) calc(50% - var(--bd-p)/2) 4px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#dkbd .bd-rw::-webkit-scrollbar{display:none}
 #dkbd .bd-ti{position:relative;flex:none;width:var(--bd-p);scroll-snap-align:center}
+/* The ring that runs outwards (.bd-rg, 1.5 times the pearl) needs a quarter of the pearl above it. The row cuts off what leaves it,
+   so it reaches up by --bd-u without moving anything; the start buttons lie above it and keep their taps */
 /* The string: one piece per pearl, the pearls lie on it */
 .bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
 #dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -384,9 +386,9 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 #dkbd .play .isl{animation:bdisl .34s calc(.1s + var(--i)*.15s) ease-out}@keyframes bdisl{50%{transform:scale(1.18)}}
 #dkbd .play .flip{animation:bdflip .34s calc(.1s + var(--i)*.08s) ease-out both}@keyframes bdflip{from{opacity:.15;transform:scaleY(0)}}
 #dkbd .play .ship{animation:bdsail .45s calc(.1s + var(--i)*.13s) cubic-bezier(.2,.8,.3,1) both}@keyframes bdsail{from{opacity:0;transform:translateX(-26px)}}#dkbd .play .ship.v{animation-name:bdsink}@keyframes bdsink{from{opacity:0;transform:translateY(-22px)}}
-@media(min-width:600px) and (orientation:portrait){#dkbd{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(min-width:600px) and (orientation:portrait){#dkbd .bd-rw{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 @media(max-width:374px){#dkbd{margin-left:-14px;margin-right:-14px}}
-@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#dkbd{margin-left:0;margin-right:0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#dkbd{margin-left:0;margin-right:0}#dkbd .bd-rw{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 @media(prefers-reduced-motion:reduce){#dkbd .play *,#dkbd .in *{animation:none!important}}
 /* ---- End of the band ---- */
 /* Only this game */
@@ -1120,6 +1122,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
   "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Größe und Schwierigkeit wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
   "2026-12-24.8":[{h:"„Hauptmenü“ in der Kette",t:"Zwischen dem letzten und dem ersten Spiel liegt jetzt eine Perle mit dem Denkart-Logo. Sie führt zur Startseite."}],
   "2026-12-24.7":[{h:"Von Spiel zu Spiel wischen",t:"Unten auf dem Startbildschirm liegen alle Spiele wie Perlen auf einer Kette. Wische zu einem anderen und tippe es an. „Alle Spiele“ führt zur Startseite."},{h:"„Weiterspielen“ daneben",t:"„Neues Spiel“ und „Weiterspielen“ stehen jetzt nebeneinander, so bleibt alles an seinem Platz."}],
