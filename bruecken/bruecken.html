@@ -464,6 +464,8 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 /* Only this game */
 /* The board lies in the middle between head and keys */
 #bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gs-tile{padding:8px}
+/* Zoom (Groß and Mega): the block "Zoom" in the script */
+#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
 </style>
 </head>
 <body>
@@ -951,7 +953,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.15";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1569,7 +1571,7 @@ function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesuc
   // Nebel über ein fertiges klassisches Rätsel legen; passt keine Aufdeckung ohne Raten, ein anderes nehmen
   if(fog&&p){let q=foggy(p,cfg.lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),cfg.lv,250)}catch(e){}p=q}
   if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}
-  setup(p,cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit")},40)}
+  setup(p,cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("hb-zn"))},40)}
 function setup(p,sz,lv,state,el,hn,pz){
   if(!p.sv&&p.solution)p=fromCore(p);
   P=p;gSz=sz;gLv=lv;gMd=MD[p.mode]?p.mode:"classic";M=buildV(p);SOL=Int8Array.from(p.sv);
@@ -1577,7 +1579,7 @@ function setup(p,sz,lv,state,el,hn,pz){
   // Neighbors per island and direction (edge index), and island lookup by cell
   POS=new Map();M.cells.forEach((l,i)=>l.forEach(c=>POS.set(c[1]*p.w+c[0],i)));fogUp();
   hist=[];errs=new Set();blk=new Set();hin=new Set();won=false;endOff();hl=-1;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
-  $("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
+  zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 const deg=i=>M.inc[i].reduce((a,e)=>a+st[e],0);
 function connected(){const n=M.n,p=Array.from({length:n},(_,i)=>i),f=x=>{while(p[x]!==x)x=p[x]=p[p[x]];return x};let c=n;
   for(let e=0;e<M.E;e++)if(st[e]>0){const a=f(M.ea[e]),b=f(M.eb[e]);if(a!==b){p[a]=b;c--}}return c===1}
@@ -1620,7 +1622,44 @@ function preview(){const g=$("brd").querySelector(".pvg");if(!g)return;
 // Bei großen Inseln und Treppen zählt das Feld c, auf dem der Finger begonnen hat (längs einer großen Insel auch ihr Ende)
 function edgeDir(i,dx,dy,c){const at=e=>{const q=M.ea[e]===i?M.pa[e]:M.pb[e];return q[0]===c[0]&&q[1]===c[1]||!P.fl&&(M.dir[e][0]?q[1]===c[1]:q[0]===c[0])};const L=Math.hypot(dx,dy);let best=-1,bd=gMd==="diag"?.9:.7;
   for(const e of M.inc[i]){if(M.cells[i].length>1&&!at(e)||FG&&!FG.open[e])continue;const [ux,uy]=M.dir[e],s=M.ea[e]===i?1:-1,k=(ux*dx+uy*dy)*s/(L*Math.hypot(ux,uy));if(k>bd){bd=k;best=e}}return best}
-$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||!$("brd").querySelector("svg"))return;const [x,y]=pt(e),i=islandAt(x,y);tapE=-1;
+// A single finger that comes down on the water moves the enlarged board, one that comes down on an island draws a bridge
+const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:e=>!!$("brd").querySelector("svg")&&islandAt(...pt(e))<0,
+  stop(){clearTimeout(lpT);tapE=-1;if(drag||hl>=0){drag=null;hl=-1;render()}}};
+// ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe and Slitherlink) ----
+// Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
+// What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
+// start = remember the state before the first finger, stop = take back what the first finger has begun,
+// one = may this single finger move the enlarged board, set = draw the zoom (if the board is more than one element).
+// zk: scale, zx/zy: shift in layout px, zp: fingers on the board, zmv: these fingers zoom or move, z1: a single finger may move the board
+const ZMAX=2.6,zp=new Map(),zOk=()=>ls.get("dk-zoom")!=="0"&&ZG.ok();let zk=1,zx=0,zy=0,zmv=false,z1=false,zsz="";
+function zSet(k,x,y){const b=ZG.brd,w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
+  ZG.tile.classList.toggle("zo",zk>1);if(ZG.set)ZG.set(w,h);else b.style.transform=zk>1?zCss():""}
+const zCss=()=>"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")";
+function zOff(){zp.clear();zmv=false;zSet(1,0,0)}
+// Screen px per layout px (the iPad draws the page larger), and a point on the screen measured from the corner of the board at its normal size
+const zU=()=>ZG.tile.getBoundingClientRect().width/ZG.tile.offsetWidth||1;
+function zPt(x,y){const q=ZG.tile.getBoundingClientRect(),u=zU();return[(x-q.left)/u-ZG.brd.offsetLeft,(y-q.top)/u-ZG.brd.offsetTop]}
+function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(x0-zx)*f,y-(y0-zy)*f)}
+// A part of the board (layout px) comes into view, for hints and arrow keys
+function zShow(l,t,r,b){if(zk<=1)return;const m=8,f=(z,p,q,len)=>p*zk+z<m?m-p*zk:q*zk+z>len-m?len-m-q*zk:z;zSet(zk,f(zx,l,r,ZG.brd.offsetWidth),f(zy,t,b,ZG.brd.offsetHeight))}
+// The first games point to the zoom
+function zTip(k){const n=+ls.get(k)||0;if(!zOk()||n>2)return"";ls.set(k,n+1);return" · mit zwei Fingern vergrößern"}
+const zHold=()=>zp.forEach((_,id)=>{try{ZG.area.setPointerCapture(id)}catch(e){}});
+ZG.area.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zmv=false;z1=ZG.one(e);ZG.start&&ZG.start()}
+  zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){if(!zmv)ZG.stop();zmv=true;zHold()}},true);
+addEventListener("pointermove",e=>{const o=zp.get(e.pointerId);if(!o||!zOk())return;
+  if(zp.size>=2){const a=[...zp.values()].slice(0,2);if(!a.includes(o))return;const q=a[a[0]===o?1:0],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]),A=zPt((o[0]+q[0])/2,(o[1]+q[1])/2),B=zPt((e.clientX+q[0])/2,(e.clientY+q[1])/2);
+    zAt(zk*d1/d0,B[0],B[1],A[0],A[1]);o[0]=e.clientX;o[1]=e.clientY}
+  else if(zk>1&&(zmv||z1)){if(!zmv){if(Math.hypot(e.clientX-o[0],e.clientY-o[1])<9)return;ZG.stop();zmv=true;zHold()}
+    const u=zU();zSet(zk,zx+(e.clientX-o[0])/u,zy+(e.clientY-o[1])/u);o[0]=e.clientX;o[1]=e.clientY}});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{if(zp.delete(e.pointerId)&&!zp.size&&zk>1&&zk<1.06)zSet(1,0,0)}));
+// Trackpad on the computer (pinch arrives as a wheel event with Ctrl); Safari must not zoom the page itself
+ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDefault();const p=zPt(e.clientX,e.clientY);zAt(zk*Math.exp(-e.deltaY*.01),p[0],p[1],p[0],p[1])}else if(zk>1){e.preventDefault();const u=zU();zSet(zk,zx-e.deltaX/u,zy-e.deltaY/u)}},{passive:false});
+["gesturestart","gesturechange"].forEach(t=>ZG.area.addEventListener(t,e=>e.preventDefault()));
+// The board got a new size (device turned): show all of it again
+addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
+// ---- End of the zoom block ----
+$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||zp.size>1||!$("brd").querySelector("svg"))return;const [x,y]=pt(e),i=islandAt(x,y);tapE=-1;
   clearTimeout(lpT);
   if(i>=0){drag={i,e:-1,far:false,c:[Math.round(x),Math.round(y)]};render();try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
     lpT=setTimeout(()=>{if(!drag||drag.i!==i||drag.far)return;drag=null;hl=i;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}render()},450);return}
@@ -1641,7 +1680,7 @@ $("hi").onclick=()=>{if(won)return;const wrong=[],miss=[];for(let e=0;e<M.E;e++)
   const L=wrong.length?wrong:miss;if(!L.length)return toast("Nichts mehr zu tun");
   // Prefer a missing bridge at an island that already has some bridges (closer to where the player is working)
   let e=L[rnd(L.length)];if(!wrong.length){const near=miss.filter(f=>deg(M.ea[f])>0||deg(M.eb[f])>0);if(near.length)e=near[rnd(near.length)]}
-  hist.push(Array.from(st));st[e]=SOL[e];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([e]);fogLift();render();save();
+  hist.push(Array.from(st));st[e]=SOL[e];hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([e]);fogLift();render();save();{const [a,b,c,d]=M.seg[e][0],k=padOf(P)+.5,f=(v,w)=>(v+k+w)*CS;zShow(f(Math.min(a,c),-.5),f(Math.min(b,d),-.5),f(Math.max(a,c),.5),f(Math.max(b,d),.5))}
   toast(wrong.length?"Falsche Brücke korrigiert":"Brücke ergänzt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks bridges that are not part of the solution (too many bridges between two islands)
@@ -1663,7 +1702,7 @@ function sail(){const gs=[...document.querySelectorAll("#brd .sh")];if(!gs.lengt
     const q=Math.min(n-1,Math.floor(a)),u=a-q,dx=r[q+1][0]-r[q][0];if(dx)g._f=dx<0?-1:1;
     g.setAttribute("transform","translate("+((r[q][0]+dx*u+.5)*CS)+" "+((r[q][1]+(r[q+1][1]-r[q][1])*u+.5)*CS)+") scale("+CS*(g._f||1)+" "+CS+")");g.style.opacity=Math.min(1,(n-a)*1.5)});
     if(live&&gs[0].isConnected)requestAnimationFrame(f)})(t1)}
-function fin(){if(won||!solved())return;won=true;tEnd=Date.now();drag=null;render();spinQ();sail();ls.del("hb-game");
+function fin(){if(won||!solved())return;won=true;zOff();tEnd=Date.now();drag=null;render();spinQ();sail();ls.del("hb-game");
   const ms=tEnd-t0,k="hb-n-"+gLv,b="hb-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const hkey=hk(gMd,gSz),rank=hsAdd({l:gLv,w:P.w,h:P.h,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=gMd;
   const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(hkey,rank-1,true)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
@@ -1713,6 +1752,7 @@ function help(){const m=MD[gMd]&&gMd!=="classic"?gMd:"";
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hBr(1),"Von einer Insel zur Nachbarinsel wischen setzt eine Brücke. Antippen des Wassers zwischen zwei Inseln wirkt genauso.")+
   hRow(hBr(2),"Nochmal wischen macht die Brücke doppelt, ein drittes Mal entfernt sie wieder.")+
+  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht mit zwei Fingern oder mit einem Finger auf dem Wasser. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Brücke oder ergänzt eine fehlende. Das kostet 30 Sekunden.",1)+
@@ -1827,6 +1867,7 @@ const WN_PIC={
 };
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Verschieben geht mit zwei Fingern oder mit einem Finger auf dem Wasser. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.15":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
   "2026-12-23.14":[{h:"Spielarten besser zu erkennen",t:"Die Bilder in der Liste der Spielarten sind größer und liegen auf einer eigenen Kachel."}],
   "2026-12-23.13":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],

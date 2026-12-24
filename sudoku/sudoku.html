@@ -556,6 +556,8 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 .gs-keys{padding:8px 6px}#bd{flex:1;min-height:0;display:flex;flex-direction:column}
 /* The board lies in the middle between head and keys */
 #bw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.gs-tile{padding:8px}
+/* Zoom (Groß and Mega): the block "Zoom" in the script */
+#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
 #info{font:500 12px Geist,system-ui,sans-serif}
 html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
 @media(max-height:700px){#pad{margin-bottom:8px}}
@@ -905,7 +907,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-23.7";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1047,12 +1049,12 @@ const isG=i=>P.giv[i]>0,fixed=i=>isG(i)||hc.has(i);
 let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
 function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=szOk(cfg.md,cfg.sz)?cfg.md:"classic",s=SZ[cfg.sz],p=SC.generate(s.N,s.br,s.bc,LVN[cfg.lv],null,null,{mode:m});
   if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
-  setup({N:p.N,br:p.br,bc:p.bc,giv:p.giv,sol:p.sol,mode:m,reg:p.reg,cages:p.cages},cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit")},40)}
+  setup({N:p.N,br:p.br,bc:p.bc,giv:p.giv,sol:p.sol,mode:m,reg:p.reg,cages:p.cages},cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("sd-zn"))},40)}
 function setup(p,sz,lv,st,el,hn,pz){P=p;N=p.N;if(!MD[P.mode])P.mode="classic";G=geoOf(P);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
   XR=xrCells(G);KS=new Set(G.cages?G.cages.map(c=>c.c[0]):[]);
   v=st?st.cur.v.slice():p.giv.slice();nt=st?st.cur.n.slice():new Array(N*N).fill(0);ex=st&&st.cur.x?st.cur.x.slice():new Array(N*N).fill(0);hc=new Set(st?st.cur.h:[]);
   hist=st?st.hist:[];VAR=st?st.VAR:[];nmode=!!(st&&st.nm);sel=-1;fdg=0;errs=new Set();won=false;tEnd=0;hints=hn||0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;vWarnSig="";
-  buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";fit();render();tickT();save()}
+  zOff();buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";fit();render();tickT();save()}
 // Board: boxes as groups with a wider gap; jigsaw as one flat grid with the region borders drawn on top
 function buildBoard(){const b=$("brd");let h="";b.classList.toggle("jg",!!P.reg);b.classList.toggle("kl",!!G.cages);b.classList.toggle("dg",G.mode==="diag");
   if(P.reg){for(let i=0;i<N*N;i++)h+='<div class="c" data-i="'+i+'"></div>';b.style.gridTemplateColumns=b.style.gridTemplateRows="repeat("+N+",1fr)"}
@@ -1123,11 +1125,51 @@ let AC=null;const shown=i=>v[i]?0:cfg.au?(AC[i]&~ex[i]):nt[i];
 function push(){hist.push(snap());if(hist.length>400){const k=hist.length-400;hist.splice(0,k);VAR.forEach(x=>x.h=Math.max(0,x.h-k))}}
 function cellAt(x,y){const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest(".c"):null;return c&&c.closest("#brd")?+c.dataset.i:-1}
 let pdn=false;
-$("brd").addEventListener("pointerdown",e=>{if(won||!P)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;hzOff=false;if(sel===i){sel=-1;fdg=0;render();return}sel=i;fdg=0;render()});
+// Tap on a cell: select it, or deselect it if it is selected already. With the zoom (Groß and Mega) the cell waits in pend until the finger lifts,
+// because a second finger may follow
+let pend=-1,zs=null;function pick(i){hzOff=false;sel=sel===i?-1:i;fdg=0;render()}
+const ZG={area:$("bd"),tile:document.querySelector("#bw .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>true,
+  start(){zs=[sel,fdg]},stop(){pdn=false;pend=-1;if(zs&&(sel!==zs[0]||fdg!==zs[1])){sel=zs[0];fdg=zs[1];render()}}};
+// ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe and Slitherlink) ----
+// Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
+// What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
+// start = remember the state before the first finger, stop = take back what the first finger has begun,
+// one = may this single finger move the enlarged board, set = draw the zoom (if the board is more than one element).
+// zk: scale, zx/zy: shift in layout px, zp: fingers on the board, zmv: these fingers zoom or move, z1: a single finger may move the board
+const ZMAX=2.6,zp=new Map(),zOk=()=>ls.get("dk-zoom")!=="0"&&ZG.ok();let zk=1,zx=0,zy=0,zmv=false,z1=false,zsz="";
+function zSet(k,x,y){const b=ZG.brd,w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
+  ZG.tile.classList.toggle("zo",zk>1);if(ZG.set)ZG.set(w,h);else b.style.transform=zk>1?zCss():""}
+const zCss=()=>"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")";
+function zOff(){zp.clear();zmv=false;zSet(1,0,0)}
+// Screen px per layout px (the iPad draws the page larger), and a point on the screen measured from the corner of the board at its normal size
+const zU=()=>ZG.tile.getBoundingClientRect().width/ZG.tile.offsetWidth||1;
+function zPt(x,y){const q=ZG.tile.getBoundingClientRect(),u=zU();return[(x-q.left)/u-ZG.brd.offsetLeft,(y-q.top)/u-ZG.brd.offsetTop]}
+function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(x0-zx)*f,y-(y0-zy)*f)}
+// A part of the board (layout px) comes into view, for hints and arrow keys
+function zShow(l,t,r,b){if(zk<=1)return;const m=8,f=(z,p,q,len)=>p*zk+z<m?m-p*zk:q*zk+z>len-m?len-m-q*zk:z;zSet(zk,f(zx,l,r,ZG.brd.offsetWidth),f(zy,t,b,ZG.brd.offsetHeight))}
+// The first games point to the zoom
+function zTip(k){const n=+ls.get(k)||0;if(!zOk()||n>2)return"";ls.set(k,n+1);return" · mit zwei Fingern vergrößern"}
+const zHold=()=>zp.forEach((_,id)=>{try{ZG.area.setPointerCapture(id)}catch(e){}});
+ZG.area.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zmv=false;z1=ZG.one(e);ZG.start&&ZG.start()}
+  zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){if(!zmv)ZG.stop();zmv=true;zHold()}},true);
+addEventListener("pointermove",e=>{const o=zp.get(e.pointerId);if(!o||!zOk())return;
+  if(zp.size>=2){const a=[...zp.values()].slice(0,2);if(!a.includes(o))return;const q=a[a[0]===o?1:0],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]),A=zPt((o[0]+q[0])/2,(o[1]+q[1])/2),B=zPt((e.clientX+q[0])/2,(e.clientY+q[1])/2);
+    zAt(zk*d1/d0,B[0],B[1],A[0],A[1]);o[0]=e.clientX;o[1]=e.clientY}
+  else if(zk>1&&(zmv||z1)){if(!zmv){if(Math.hypot(e.clientX-o[0],e.clientY-o[1])<9)return;ZG.stop();zmv=true;zHold()}
+    const u=zU();zSet(zk,zx+(e.clientX-o[0])/u,zy+(e.clientY-o[1])/u);o[0]=e.clientX;o[1]=e.clientY}});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{if(zp.delete(e.pointerId)&&!zp.size&&zk>1&&zk<1.06)zSet(1,0,0)}));
+// Trackpad on the computer (pinch arrives as a wheel event with Ctrl); Safari must not zoom the page itself
+ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDefault();const p=zPt(e.clientX,e.clientY);zAt(zk*Math.exp(-e.deltaY*.01),p[0],p[1],p[0],p[1])}else if(zk>1){e.preventDefault();const u=zU();zSet(zk,zx-e.deltaX/u,zy-e.deltaY/u)}},{passive:false});
+["gesturestart","gesturechange"].forEach(t=>ZG.area.addEventListener(t,e=>e.preventDefault()));
+// The board got a new size (device turned): show all of it again
+addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
+// ---- End of the zoom block ----
+const zCell=i=>{const c=cells[i];if(zk<=1||!c)return;const u=zU()*zk,q=c.getBoundingClientRect(),b=$("brd").getBoundingClientRect(),x=(q.left-b.left)/u,y=(q.top-b.top)/u;zShow(x,y,x+q.width/u,y+q.height/u)};
+$("brd").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;if(zOk())pend=i;else pick(i)});
 // Tap beside the board: deselect, so the digit keys only highlight
-$("bw").addEventListener("pointerdown",e=>{if(won||!P||e.target.closest("#brd"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
-$("brd").addEventListener("pointermove",e=>{if(!pdn)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==sel){sel=i;hzOff=false;render()}});
-addEventListener("pointerup",()=>{pdn=false});addEventListener("pointercancel",()=>{pdn=false});
+$("bw").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1||e.target.closest("#brd"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
+$("brd").addEventListener("pointermove",e=>{if(!pdn||zk>1||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==pend&&i!==sel){pend=-1;sel=i;hzOff=false;render()}});
+addEventListener("pointerup",()=>{pdn=false;if(pend>=0){const i=pend;pend=-1;if(P&&!won)pick(i)}});addEventListener("pointercancel",()=>{pdn=false;pend=-1});
 $("brd").addEventListener("animationend",e=>{const c=e.target.closest&&e.target.closest(".c");if(c)c.classList.remove("fl","ad");if(e.target.id==="brd")e.target.classList.remove("vin")});
 // Digit keys: tap enters the digit (or only highlights it when no editable cell is selected);
 // press and hold only highlights all cells and notes with this digit, without entering it
@@ -1166,7 +1208,7 @@ $("hi").onclick=()=>{if(won||!P)return;const n=N*N,wrong=[];for(let i=0;i<n;i++)
     else{const e=[];for(let k=0;k<n;k++)if(!v[k])e.push(k);if(e.length){i=e[rnd(e.length)];msg="Ziffer eingetragen"}}}
   if(i<0)return toast("Nichts mehr zu tun");
   push();const d=P.sol[i];v[i]=d;nt[i]=0;hc.add(i);
-  hints++;t0-=30000;penFx();tickT();errs.clear();sel=i;fdg=0;render();flash(i);save();toast(msg);fin()};
+  hints++;t0-=30000;penFx();tickT();errs.clear();sel=i;fdg=0;render();zCell(i);flash(i);save();toast(msg);fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks entered digits that do not match the solution
 $("ck").onclick=()=>{if(won||!P)return;errs=new Set();for(let i=0;i<N*N;i++)if(v[i]&&!fixed(i)&&v[i]!==P.sol[i])errs.add(i);render();
@@ -1184,7 +1226,7 @@ addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hid
   if(k==="Backspace"||k==="Delete"||k==="0")return erase();
   if(k.toLowerCase()==="n")return $("nm").onclick();
   const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
-  if(mv){e.preventDefault();if(sel<0)sel=0;else{const r=sel/N|0,c=sel%N;if(k==="ArrowUp"&&r>0||k==="ArrowDown"&&r<N-1||k==="ArrowLeft"&&c>0||k==="ArrowRight"&&c<N-1)sel+=mv}fdg=0;hzOff=false;render()}});
+  if(mv){e.preventDefault();if(sel<0)sel=0;else{const r=sel/N|0,c=sel%N;if(k==="ArrowUp"&&r>0||k==="ArrowDown"&&r<N-1||k==="ArrowLeft"&&c>0||k==="ArrowRight"&&c<N-1)sel+=mv}fdg=0;hzOff=false;render();zCell(sel)}});
 
 // ---- Variants ----
 // A variant saves the current board as a starting point. Everything entered afterwards is shown in the variant color.
@@ -1234,7 +1276,7 @@ $("info").onclick=e=>{if(e.target.closest(".vn")&&VAR.length&&!won)vMenu()};
 // ---- Solved ----
 function solved(){for(let i=0;i<N*N;i++)if(v[i]!==P.sol[i])return false;return true}
 const enc=a=>a.map(x=>x?SYM[x-1]:".").join(""),dec=s=>[...s].map(ch=>ch==="."?0:SYM.indexOf(ch)+1);
-function fin(){if(won||!solved())return;won=true;tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("sd-game");
+function fin(){if(won||!solved())return;won=true;zOff();tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("sd-game");
   const K=hk(gMd,gSz),ms=tEnd-t0,k="sd-n-"+K+"-"+gLv,b="sd-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
   const e={l:gLv,k:hints,t:ms,d:Date.now(),z:N,g:enc(P.giv),s:enc(P.sol),h:[...hc]};if(gMd!=="classic")Object.assign(e,{m:gMd},geoEnc(P));
   const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
@@ -1299,6 +1341,7 @@ function help(){
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie. Unter jeder Taste steht, wie oft die Ziffer noch fehlt.")+
   hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
+  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, dann mit einem Finger verschieben. Zusammenziehen zeigt wieder das ganze Feld. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
@@ -1451,6 +1494,7 @@ const WN_PIC={
 };
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.1":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Mit einem Finger verschiebst du es. Abschalten kannst du den Zoom in den Einstellungen auf der Startseite."}],
   "2026-12-23.7":[{h:"Goldrahmen in der Bestenliste",t:"Auch auf dem letzten Platz folgt der Rahmen jetzt sauber den runden Ecken."}],
   "2026-12-23.6":[{h:"Kopfzeile sitzt tiefer",t:"Auf dem iPhone und iPad reicht sie nicht mehr in den unscharfen Bereich unter der Statusleiste."}],
   "2026-12-23.5":[{h:"Neues Spielfeld",t:"Oben stehen Name und Fortschritt, darunter liegen Spielfeld und Tasten auf eigenen Flächen. Das Gitter sitzt immer genau in der Mitte."},{h:"Neue Icons",t:"Gefüllt in Dunkel, mit kräftigen Linien in Hell und Kontrast."},{h:"„Prüfen“ wird golden, wenn es dran ist",t:"Der Knopf leuchtet, sobald alle Felder ausgefüllt sind. Antippen kannst du ihn jederzeit."}],

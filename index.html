@@ -210,6 +210,8 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 <div class="thm"><button class="tho on" aria-pressed="true" data-th="dark"><span class="thp dk"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Dunkel</b><small>Anthrazit mit Gold</small></button><button class="tho" aria-pressed="false" data-th="light"><span class="thp l0"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Hell</b><small>Hellgrau mit Gold</small></button><button class="tho" aria-pressed="false" data-th="contrast"><span class="thp h0"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Kontrast</b><small>Schwarz auf Weiß</small></button></div>
 <h3>Uhr</h3>
 <button class="sw card" id="clk" role="switch" aria-checked="true"><span><b>Uhr anzeigen</b><small>Aus: Im Spiel siehst du statt der Zeit nur ein Pause-Symbol. Die Zeit läuft trotzdem.</small></span><i class="k k1"></i></button>
+<h3>Zoom</h3>
+<button class="sw card" id="zom" role="switch" aria-checked="true"><span><b>Große Rätsel vergrößern</b><small>In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Gilt für alle Spiele außer Wordle.</small></span><i class="k k1"></i></button>
 <p class="n">Alles Weitere stellst du im jeweiligen Spiel ein.</p>
 <div id="mvs" hidden>
 <h3>Alte Bestenlisten</h3>
@@ -272,9 +274,9 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-24.1';
+const APP_VER='2026-12-24.2';
 const $=i=>document.getElementById(i),root=$('r');
-// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock
+// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Used this app before? Ask before anything is stored
 const SEEN=ls.get('dk-th')!==null;
@@ -346,11 +348,12 @@ $('prefs').addEventListener('click',e=>{if(e.target===$('prefs'))$('prefs').quer
 addEventListener('hashchange',route);route();
 const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
 function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
-function clock(on){$('clk').setAttribute('aria-checked',on);$('clk').querySelector('.k').classList.toggle('k1',on)}
+const sw=(id,on)=>{$(id).setAttribute('aria-checked',on);$(id).querySelector('.k').classList.toggle('k1',on)};
 $('prefs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.th)theme(b.dataset.th);
-  else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');clock(on)}
+  else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');sw('clk',on)}
+  else if(b.id==='zom'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-zoom',on?'1':'0');sw('zom',on)}
 });
 // Scores from the old games. Their home screen icons have separate storage, so the scores arrive as copied text:
 // DENKART1{"g":game,"id":storage it comes from,"k":{key:value}}. Lists are merged, nothing here is overwritten or lost.
@@ -413,12 +416,13 @@ $('mve').onclick=()=>{moveAsk(true);$('mvn').focus({preventScroll:true})};
 $('mvn').onclick=()=>{moveAsk(false);$('mve').focus()};
 $('mvj').onclick=()=>{ls.set('dk-mvd','1');$('mvs').hidden=true;$('prb').scrollTop=0;document.querySelector('#prefs .back').focus()};
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
-clock(ls.get('dk-clk')!=='1');
+sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 
 // ---- One update for everything. The start page and each game keep the installed version in a cache of their own
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer, jetzt in allen Spielen außer Wordle. Den Zoom schaltest du in den Einstellungen ein und aus."}],
   "2026-12-24.1":[{h:"Zwei neue Spiele",t:"Slitherlink und Kakuro sind dazugekommen. „Über Denkart“ stellt sie vor."},{h:"Startseite zum Wischen",t:"Die Spiele stehen in zwei Reihen. Wische nach links, um weitere zu sehen."}],
   "2026-12-23.12":[{h:"Spieltitel zweifarbig",t:"Die Namen der vier Spiele sehen auf der Startseite jetzt so aus wie im Spiel, nur kleiner."}],
   "2026-12-23.11":[{h:"Bild im Rundgang erneuert",t:"Die Bestenliste in „Über Denkart“ zeigt den sauberen Goldrahmen."}],
@@ -532,7 +536,7 @@ async function whatsNew(){
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.
 // When a picture changes, raise PV, otherwise installed apps keep the old one.
-const PV=12,PIC={start:'Startseite mit sechs Spielen','start-kacheln':'Die Spielkacheln der Startseite','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung und Uhr',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-kurz':'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-kurz':'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten',slitherlink:'Slitherlink mitten im Rätsel','slitherlink-kurz':'Slitherlink mitten im Rätsel','slitherlink-waben':'Slitherlink mit Waben','slitherlink-arten':'Liste der Slitherlink-Spielarten',kakuro:'Kakuro mitten im Rätsel','kakuro-kurz':'Kakuro mitten im Rätsel','kakuro-gross':'Kakuro in der Größe 10×13','kakuro-mega':'Kakuro in der Größe 12×16','kakuro-wahl':'Startbildschirm von Kakuro mit Größen und Stufen'};
+const PV=13,PIC={start:'Startseite mit sechs Spielen','start-kacheln':'Die Spielkacheln der Startseite','start-hell':'Startseite in Hell','start-kontrast':'Startseite in Kontrast',ipad:'Startseite auf dem iPad',einstellungen:'Einstellungen mit Darstellung, Uhr und Zoom',neu:'Fenster „Was ist neu“',sudoku:'Sudoku mitten im Spiel','sudoku-kurz':'Sudoku mitten im Spiel','sudoku-wahl':'Startbildschirm von Sudoku','sudoku-killer':'Killer-Sudoku mit Käfigen','sudoku-arten':'Liste der Sudoku-Spielarten','sudoku-geschafft':'Ergebnis nach einem gelösten Sudoku',bruecken:'Brücken mitten im Spiel','bruecken-kurz':'Brücken mitten im Spiel','bruecken-ringwelt':'Brücken als Ringwelt','bruecken-schiffe':'Brücken mit Schiffen','bruecken-arten':'Liste der Brücken-Spielarten',wordle:'Wordle nach zwei Versuchen','wordle-vier':'Vier Wörter gleichzeitig','wordle-arten':'Liste der Wordle-Spielarten',schiffe:'Schiffe mitten im Rätsel','schiffe-duell':'Duell gegen den Computer','schiffe-arten':'Liste der Schiffe-Spielarten',slitherlink:'Slitherlink mitten im Rätsel','slitherlink-kurz':'Slitherlink mitten im Rätsel','slitherlink-waben':'Slitherlink mit Waben','slitherlink-arten':'Liste der Slitherlink-Spielarten',kakuro:'Kakuro mitten im Rätsel','kakuro-kurz':'Kakuro mitten im Rätsel','kakuro-gross':'Kakuro in der Größe 10×13','kakuro-mega':'Kakuro in der Größe 12×16','kakuro-wahl':'Startbildschirm von Kakuro mit Größen und Stufen'};
 // -kurz: taken on a lower screen, so head and whole board fit into a cropped picture; start-kacheln: the start page cut below the wordmark
 // y: which part of a cropped picture shows (0 = top, 100 = bottom)
 const im=(k,y)=>'<img loading="lazy" src="ueber/'+k+'.webp?v='+PV+'" alt="'+PIC[k]+'"'+(k==='ipad'?' class="pad" width="1900" height="1320"':' class="'+(y===undefined?'ph':'')+'" width="860" height="1746"')+(y===undefined?'':' style="object-position:50% '+y+'%"')+'>';
