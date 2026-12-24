@@ -6,9 +6,13 @@ GAMES_
 const box=$("dkbd"),rw=box.firstElementChild;
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
+// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
+const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="9" fill="var(--'+c+')"/></g>';
+GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
+const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="../'+id+"/"+id+'.html"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),cur=n+GM.findIndex(g=>g[0]===CUR);
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
@@ -19,7 +23,7 @@ function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;
 function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
-const open=a=>{try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
+const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
 // Every time the start screen appears, the current game is in the middle again
 function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?cur:on)*p);rest()}}
 rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});

@@ -20,6 +20,7 @@ html.lt #dkbd{VARSL_}html.hc #dkbd{VARSH_}
 /* Arrived in the middle: the pearl swings a little, a ring runs outwards */
 #dkbd .in .bd-pc{animation:bdin .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdin{40%{transform:scale(1.09)}}#dkbd .in b{animation:bdnm .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdnm{40%{transform:scale(1.1)}}
 .bd-rg{position:absolute;left:50%;top:0;width:var(--bd-c);height:var(--bd-c);margin-left:calc(var(--bd-c)/-2);border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}#dkbd .in .bd-rg{animation:bdrg .6s ease-out}@keyframes bdrg{from{opacity:.8}to{opacity:0;transform:scale(1.5)}}
+#dkbd{--dk-g:var(--gold)}html.lt #dkbd{--dk-g:var(--main)}html.hc #dkbd{--dk-g:var(--main)}html.hc #dkbd [data-g=menu]{--dim:#767676}html.hc #dkbd [data-g=menu] rect{stroke:#000;stroke-width:2}
 html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{opacity:1}
 #dkbd svg g,#dkbd svg .dr{transform-box:fill-box;transform-origin:center}
 #dkbd .play .pop{animation:bdpop .36s calc(.1s + var(--i)*.1s) cubic-bezier(.3,1.5,.5,1) both}@keyframes bdpop{from{opacity:0;transform:scale(.2)}}

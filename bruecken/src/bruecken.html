@@ -394,6 +394,7 @@ html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;-
 /* Arrived in the middle: the pearl swings a little, a ring runs outwards */
 #dkbd .in .bd-pc{animation:bdin .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdin{40%{transform:scale(1.09)}}#dkbd .in b{animation:bdnm .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdnm{40%{transform:scale(1.1)}}
 .bd-rg{position:absolute;left:50%;top:0;width:var(--bd-c);height:var(--bd-c);margin-left:calc(var(--bd-c)/-2);border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}#dkbd .in .bd-rg{animation:bdrg .6s ease-out}@keyframes bdrg{from{opacity:.8}to{opacity:0;transform:scale(1.5)}}
+#dkbd{--dk-g:var(--gold)}html.lt #dkbd{--dk-g:var(--main)}html.hc #dkbd{--dk-g:var(--main)}html.hc #dkbd [data-g=menu]{--dim:#767676}html.hc #dkbd [data-g=menu] rect{stroke:#000;stroke-width:2}
 html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{opacity:1}
 #dkbd svg g,#dkbd svg .dr{transform-box:fill-box;transform-origin:center}
 #dkbd .play .pop{animation:bdpop .36s calc(.1s + var(--i)*.1s) cubic-bezier(.3,1.5,.5,1) both}@keyframes bdpop{from{opacity:0;transform:scale(.2)}}
@@ -1255,6 +1256,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.8":[{h:"„Hauptmenü“ in der Kette",t:"Zwischen dem letzten und dem ersten Spiel liegt jetzt eine Perle mit dem Denkart-Logo. Sie führt zur Startseite."}],
   "2026-12-24.7":[{h:"Von Spiel zu Spiel wischen",t:"Unten auf dem Startbildschirm liegen alle Spiele wie Perlen auf einer Kette. Wische zu einem anderen und tippe es an. „Alle Spiele“ führt zur Startseite."},{h:"„Weiterspielen“ daneben",t:"„Neues Spiel“ und „Weiterspielen“ stehen jetzt nebeneinander, so bleibt alles an seinem Platz."}],
   "2026-12-24.6":[{h:"Ein Update für alles",t:"Der blaue Hinweis aktualisiert jetzt auch aus dem Spiel heraus die Startseite und alle Spiele. Dein offenes Rätsel geht danach direkt weiter."}],
   "2026-12-24.5":[{h:"Spiel abbrechen",t:"In der Pause kannst du ein Spiel jetzt auch abbrechen. Nach einer Rückfrage kommst du zurück zum Startbildschirm des Spiels. Bestenlisten und Statistik ändern sich dabei nicht."}],
@@ -1379,9 +1381,13 @@ if(ls.get("hb-upres")){const u=ls.get("hb-upres");ls.del("hb-upres");const o=loa
 const box=$("dkbd"),rw=box.firstElementChild;
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
+// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
+const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="9" fill="var(--'+c+')"/></g>';
+GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
+const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="../'+id+"/"+id+'.html"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),cur=n+GM.findIndex(g=>g[0]===CUR);
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
@@ -1392,7 +1398,7 @@ function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;
 function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
-const open=a=>{try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
+const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
 // Every time the start screen appears, the current game is in the middle again
 function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?cur:on)*p);rest()}}
 rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});
