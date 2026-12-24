@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 /* Colours: a row of keys above the others, only for coloured puzzles */
 #pal .pr{display:flex;gap:4px}#pal .pr[hidden]{display:none}#pal .cb{flex-direction:row}
 .sw0{display:block;width:22px;height:22px;border-radius:5px;background:var(--c)}html.hc .sw0{box-shadow:0 0 0 1.5px #000}
-html.lt .gs-keys .cb.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}html.hc .gs-keys .cb.on{background:#fff4c2;box-shadow:inset 0 0 0 2px #000}
+html:not(.lt):not(.hc) .gs-keys .pb.cb.on{background-color:var(--gold-d);border-color:var(--gold);color:var(--gold)}html.lt .gs-keys .cb.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}html.hc .gs-keys .cb.on{background:#fff4c2;box-shadow:inset 0 0 0 2px #000}
 /* Solved: the cells turn into the painting, its name below */
 .nwn{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 22px 16px}.nwn>b{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--gold);text-align:center;animation:mdf .6s 1.3s both}
 .npc{position:relative}#bd .npc svg{width:100%;height:100%}.npc.im svg{animation:nfo 1.1s .5s ease-in both}@keyframes nfo{to{opacity:0}}
@@ -1059,6 +1059,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.3":[{h:"Ruhigere Farbtasten",t:"Die gewählte Farbe hat jetzt einen Goldrahmen auf dunklem Grund."}],
   "2026-12-24.2":[{h:"Zahlen bleiben beim Vergrößern stehen",t:"In Groß und Mega siehst du die Zahlen am Rand jetzt auch, wenn du das Spielfeld vergrößerst."}],
   "2026-12-24.1":[{img:"first",h:"Hanjie ist da",t:"Die Zahlen verraten, welche Felder du ausmalst. Am Ende verwandeln sie sich in ein gemaltes Bild. Neun Spielarten, vier Größen, drei Stufen."}]
 };
