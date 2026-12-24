@@ -1,0 +1,34 @@
+// ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
+// Swiping only browses, a tap opens a game. Order as on the start page (dk-ord), column by column
+{const CUR="CUR_",GM=[
+GAMES_
+];
+const box=$("dkbd"),rw=box.firstElementChild;
+let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
+if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
+// The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
+const n=GM.length;
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="../'+id+"/"+id+'.html"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+const T=[...rw.children],A=T.map(t=>t.firstChild),cur=n+GM.findIndex(g=>g[0]===CUR);
+let on=null,tm=0,seen=0,go=null;
+const step=()=>T[1].offsetLeft-T[0].offsetLeft;
+const jump=x=>{rw.style.scrollSnapType="none";rw.scrollLeft=x;rw.style.scrollSnapType=""};
+// Pearl and name grow on the way into the middle and shrink on the way out, together with the finger (--bd-a, see the CSS)
+function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;
+  T.forEach((t,i)=>{const d=Math.max(0,1-Math.abs(i-x)),a=d*d*(3-2*d);if(t.a!==a){t.a=a;A[i].style.setProperty("--bd-a",a.toFixed(4));t.style.zIndex=a>.5?1:0}})}
+function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
+  if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
+  if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
+const open=a=>{try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
+// Every time the start screen appears, the current game is in the middle again
+function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?cur:on)*p);rest()}}
+rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});
+rw.addEventListener("pointerdown",()=>{go=null});
+// A neighbour moves into the middle first, then it opens. A tap on the current game only plays its example again
+rw.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const i=A.indexOf(a),p=step();
+  if(i!==Math.round(rw.scrollLeft/p)){go=a.dataset.g===CUR?null:i%n;rw.scrollTo({left:i*p,behavior:"smooth"})}
+  else if(a.dataset.g!==CUR)open(a);else{a.classList.remove("play","in");void a.offsetWidth;a.classList.add("play","in")}});
+// Back from another game: the page may come out of the browser's memory as it was left
+addEventListener("pageshow",e=>{if(e.persisted&&step()){A[on].classList.remove("play","in");on=null;jump(cur*step());rest()}});
+const o=new ResizeObserver(init);o.observe(box);o.observe(T[0]);init()}
+// ---- End of the band ----
