@@ -45,7 +45,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - A second finger takes back everything the first one has begun, so a zoom never draws. For that the first cell in Sudoku, Kakuro and Schiffe only counts when the finger lifts or reaches the next cell.
   - One finger moves the enlarged board where it has nothing else to do: Sudoku, Kakuro, and on the water in Hashi. In Schiffe and Slitherlink it always draws, there two fingers move the board.
   - The numbers at the edge in Schiffe stay in view and move along with their rows and columns.
-- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Hashi, Wordle, Schiffe and Slitherlink. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
+- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Hashi, Wordle, Schiffe, Slitherlink and Kakuro. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
 ## Kakuro

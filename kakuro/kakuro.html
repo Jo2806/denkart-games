@@ -415,7 +415,9 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 .mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
 /* The dialog has a fixed height (mdOpen): entries and previews grow into the free space, and the list scrolls when it is too long */
 .mdb{container-type:size}#mdu,.mdg,.mgc{display:flex;flex-direction:column}.mdg{flex:1 0 auto}.mgc,.mo{flex:1 0 auto}.mgh{flex:none}
-.mo svg{width:clamp(52px,11cqh,88px);height:clamp(52px,11cqh,88px)}
+/* Preview pictures on uniform rounded tiles, as in Hashi, Wordle, Schiffe and Slitherlink */
+.mo svg{box-sizing:border-box;width:66px;height:66px;padding:6px;border-radius:15px;background:#141517;border:1px solid #3b3c40}
+html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:#fff;border:1.5px solid #000}.mo.on svg{border-color:var(--gold)}html.hc .mo.on svg{border-color:#000}
 /* ---- Start screen (Jo, 2026-12-23): the same block in all four games, see README "Rules for a game". Change it in all of them ----
    Title as on the Denkart start page, one block with the game type on top (example, name, rule) and the options below, then the buttons.
    Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll. --ds scales the example into its box */
