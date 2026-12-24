@@ -1,0 +1,69 @@
+/* ---- Start screen (Jo, 2026-12-25): from gemeinsam/start/, put in by einbauen.py. Do not change it here ----
+   Title as on the Denkart start page, a narrow card with the game type on top and the options below as points on a gold line,
+   round buttons on its lower edge. Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll.
+   --ds scales the example into its box. The space left over goes above the title, below it and below the buttons (flex-grow) */
+#start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:var(--dim);--s-sd:var(--gold-d);--s-cd:var(--panel);--s-ed:var(--line);--s-bo:1px;
+  --s-tt:68px;--s-tg:26px;--s-in:26px;--s-bw:112px;--s-lg:13px;--s-lp:9px;--s-lb:13px;--s-pt:28px;--s-rd:62px;--s-pb:46px;
+  position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
+#start>*{flex:none}#start::before{content:"";flex:1.3 0 0px}
+#start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
+#start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
+#start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
+#start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
+#start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+#start h1 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+/* The card */
+#start .blk{margin:0 var(--s-in);border-radius:20px;background:var(--s-cd);border:var(--s-bo) solid var(--s-ed);overflow:hidden}
+#start #md{width:100%;display:flex;align-items:center;gap:14px;margin:0;padding:16px 10px 6px 16px;background:none;border:0;border-radius:0;text-align:left;color:var(--tx)}
+#start .sbx{position:relative;flex:none;width:var(--s-bw);height:var(--s-bw);border-radius:14px;background:var(--s-bx);overflow:hidden}
+#start #demo{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) scale(var(--ds,1))}
+#start .mdt{flex:1;min-width:0}
+#start #mdn{display:block;font-size:min(22px,5.2vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
+#start #mdd{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--s-sub)}
+#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 8px 5px 12px;border:1px solid var(--s-fr);border-radius:99px;color:var(--gold);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+#start .chv{flex:none;width:16px;height:16px;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
+#start .bbd{padding:0 20px var(--s-pb)}
+#start .lbl{margin:var(--s-lg) 0 var(--s-lp);padding:0;font-size:var(--s-lb);font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--s-sub)}
+/* The options: points on a gold line, the chosen one large. They can be tapped and dragged (start.js). Every button draws its piece of the line */
+#start .df,#start .lens{display:grid;align-items:start;width:auto;max-width:none;gap:0;margin:0 -8px;padding:0;background:none;border:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#start .len{position:relative;display:block;min-width:0;height:auto;padding:var(--s-pt) 0 2px;background:none;border:0;border-radius:0;box-shadow:none;font:500 15px/1.1 Geist,-apple-system,system-ui,sans-serif;text-align:center;color:var(--s-sub);-webkit-touch-callout:none}
+#start .len small{display:block;margin-top:1px;font:400 11px/1.1 Geist,sans-serif;opacity:.7}#start .len.on small{opacity:.9}#start .len .dia{display:none}
+#start .len.on{z-index:1;color:var(--tx);font-weight:600}
+#start .len::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--gold);opacity:.6}#start .len:first-child::after{left:50%}#start .len:last-child::after{right:50%}
+#start .len::before{content:"";position:absolute;z-index:1;left:50%;top:6px;width:10px;height:10px;margin-left:-5px;box-sizing:border-box;border-radius:50%;background:var(--s-cd);border:2px solid var(--gold)}
+#start .len.on::before{top:0;width:22px;height:22px;margin-left:-11px;background:var(--s-m);box-shadow:0 0 0 4px var(--s-cd)}
+/* Round buttons on the edge of the card. "Neues Spiel" and "Weiterspielen" share one row (Jo, 2026-12-24), the line below "Weiterspielen"
+   always keeps its place, so nothing moves with and without a saved game */
+#start #two{position:relative;z-index:2;flex:1 0 calc(var(--s-rd) + 43px);display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:calc(var(--s-rd)/-2)}#start #ct{order:2}
+#start #two .main{position:relative;display:block;flex:0 1 152px;width:auto;min-width:0;max-width:none;height:auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font-size:15px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
+#start #two .main[hidden]{display:none}
+#start #two .main::before{content:"";display:block;box-sizing:border-box;width:var(--s-rd);height:var(--s-rd);margin:0 auto 8px;border-radius:50%;background:var(--s-m);border:var(--s-rb,0px solid) var(--s-fr);box-shadow:0 0 0 6px var(--bg);transition:transform .12s}#start #two .main:active::before{transform:scale(.94)}
+#start #two .main::after{content:"";position:absolute;left:50%;top:calc(var(--s-rd)/2 - 14px);width:28px;height:28px;margin-left:-14px;background:var(--s-mx);-webkit-mask:var(--s-ic) center/28px no-repeat;mask:var(--s-ic) center/28px no-repeat}
+#start #two .main{--s-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#start #ct:not([hidden])+#go{--s-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+#start #ct:not([hidden])+#go::before{background:var(--s-sd);border:1.5px solid var(--s-fr)}#start #ct:not([hidden])+#go::after{background:var(--gold)}
+#start #ct small{display:block;margin-top:2px;overflow:hidden;font:400 11.5px/1.25 Geist,sans-serif;color:var(--s-sub)}
+.cr em{font-style:normal;color:var(--gold)}
+#start #sft{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:max(6px,calc(var(--bd-m)*.5)) 0 0}#sft #ver{justify-self:end;margin-right:-6px}.cr br{display:none}@media(max-width:480px){.cr br{display:inline}#sft .cr{font-size:11px}}.cr{font-size:11.5px;line-height:1.3;color:var(--dim);white-space:nowrap}
+#ver{padding:8px 6px;background:transparent;border:0;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}#ver:active{opacity:1;background:var(--panel)}
+/* Less height: step by step */
+#start.f1{--s-tt:60px;--s-tg:18px;--s-bw:104px;--s-lg:11px;--s-lp:8px}
+#start.f2{--s-tt:50px;--s-tg:14px;--s-bw:92px;--s-lg:9px;--s-lp:7px;--s-pt:26px;--s-rd:56px;--s-pb:40px}#start.f2 #md{padding-top:12px}
+#start.f3{--s-tt:40px;--s-tg:10px;--s-bw:74px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 7px 4px 11px;font-size:13.5px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
+#start.f4{--s-tg:8px;--s-bw:62px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
+@media(max-width:374px){#start{--s-in:4px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:12px;padding-right:10px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}#start .chg{font-size:13px}}
+/* Hell and Kontrast */
+html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
+html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len{box-shadow:none}
+html.lt #start .blk,html.lt #start .stt{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff;--s-cd:#fff;--s-ed:#000;--s-bo:2px;--s-rb:2px solid}
+html.hc #start .stt,html.hc #start .sbx,html.hc #start .chg{border:2px solid #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
+html.hc #start #ct:not([hidden])+#go::before{border:2px solid #000}html.hc #start #two .main{border:0}
+html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
+/* Tablet in landscape: title on the left, card and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start{--s-tt:104px;--s-bw:150px;--s-in:20px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
+#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}
+}
+@media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
+/* ---- End of the start screen ---- */

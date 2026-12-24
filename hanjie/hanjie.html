@@ -273,67 +273,80 @@ html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
 html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
 .mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
 .mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
-/* ---- Start screen (Jo, 2026-12-23): the same block in all four games, see README "Rules for a game". Change it in all of them ----
-   Title as on the Denkart start page, one block with the game type on top (example, name, rule) and the options below, then the buttons.
-   Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll. --ds scales the example into its box */
-#start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-hd:linear-gradient(100deg,#2a2519,#40371f);--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:#c9c0a8;--s-sd:var(--gold-d);
-  --s-tt:68px;--s-tg:26px;--s-bw:164px;--s-bh:152px;--s-lg:12px;--s-lb:15px;--s-ln:44px;--s-mb:56px;
+/* ---- Start screen (Jo, 2026-12-25): from gemeinsam/start/, put in by einbauen.py. Do not change it here ----
+   Title as on the Denkart start page, a narrow card with the game type on top and the options below as points on a gold line,
+   round buttons on its lower edge. Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll.
+   --ds scales the example into its box. The space left over goes above the title, below it and below the buttons (flex-grow) */
+#start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:var(--dim);--s-sd:var(--gold-d);--s-cd:var(--panel);--s-ed:var(--line);--s-bo:1px;
+  --s-tt:68px;--s-tg:26px;--s-in:26px;--s-bw:112px;--s-lg:13px;--s-lp:9px;--s-lb:13px;--s-pt:28px;--s-rd:62px;--s-pb:46px;
   position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
-#start>*{flex:none}
+#start>*{flex:none}#start::before{content:"";flex:1.3 0 0px}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
-#start h1{align-self:flex-start;margin:auto 0 0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
+#start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
 #start h1 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
-#start .blk{margin-top:auto;border-radius:20px;background:var(--tile);border:1px solid var(--s-fr);overflow:hidden}
-#start #md{width:100%;display:flex;align-items:center;gap:14px;margin:0;padding:14px;background:var(--s-hd);border:0;border-bottom:1px solid var(--s-fr);border-radius:0;text-align:left;color:var(--tx)}
-#start .sbx{position:relative;flex:none;width:min(var(--s-bw),39vw);height:var(--s-bh);border-radius:14px;background:var(--s-bx);overflow:hidden}
+/* The card */
+#start .blk{margin:0 var(--s-in);border-radius:20px;background:var(--s-cd);border:var(--s-bo) solid var(--s-ed);overflow:hidden}
+#start #md{width:100%;display:flex;align-items:center;gap:14px;margin:0;padding:16px 10px 6px 16px;background:none;border:0;border-radius:0;text-align:left;color:var(--tx)}
+#start .sbx{position:relative;flex:none;width:var(--s-bw);height:var(--s-bw);border-radius:14px;background:var(--s-bx);overflow:hidden}
 #start #demo{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) scale(var(--ds,1))}
 #start .mdt{flex:1;min-width:0}
-#start #mdn{display:block;font-size:min(23px,5.5vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
-#start #mdd{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:var(--s-sub)}
-#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 9px 7px 14px;border-radius:99px;background:var(--s-m);color:var(--s-mx);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
-#start .chv{flex:none;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
-#start .bbd{padding:0 14px 14px}
-#start .lbl{margin:var(--s-lg) 2px 7px;padding:0;font-size:var(--s-lb);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--dim)}
-#start .df,#start .lens{display:grid;width:100%;max-width:none;gap:0;margin:0;padding:4px;border-radius:14px;background:var(--bg)}
-#start .len{min-width:0;height:var(--s-ln);padding:0;border:1px solid transparent;border-radius:11px;background:none;box-shadow:none;font:600 16px/1.1 Geist,-apple-system,system-ui,sans-serif;color:var(--tx)}
-#start .len small{font:400 11.5px/1.1 Geist,sans-serif;opacity:.7}#start .len.on small{opacity:.9}
-#start .len.on{background:var(--s-m);border-color:var(--s-m);color:var(--s-mx)}
-/* "Neues Spiel" and "Weiterspielen" share one row (Jo, 2026-12-24), so everything stays in its place with and without a saved game */
-#start #two{display:flex;gap:10px;margin-top:14px}#start #ct{order:2}
-#start #two .main{display:block;flex:1 1 0;width:auto;min-width:0;max-width:none;height:var(--s-mb);margin:0;padding:0 6px;white-space:nowrap;border-radius:17px;background:var(--s-m);color:var(--s-mx);font-size:17px;font-weight:600;line-height:1.2}
+#start #mdn{display:block;font-size:min(22px,5.2vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
+#start #mdd{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--s-sub)}
+#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 8px 5px 12px;border:1px solid var(--s-fr);border-radius:99px;color:var(--gold);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+#start .chv{flex:none;width:16px;height:16px;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
+#start .bbd{padding:0 20px var(--s-pb)}
+#start .lbl{margin:var(--s-lg) 0 var(--s-lp);padding:0;font-size:var(--s-lb);font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--s-sub)}
+/* The options: points on a gold line, the chosen one large. They can be tapped and dragged (start.js). Every button draws its piece of the line */
+#start .df,#start .lens{display:grid;align-items:start;width:auto;max-width:none;gap:0;margin:0 -8px;padding:0;background:none;border:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#start .len{position:relative;display:block;min-width:0;height:auto;padding:var(--s-pt) 0 2px;background:none;border:0;border-radius:0;box-shadow:none;font:500 15px/1.1 Geist,-apple-system,system-ui,sans-serif;text-align:center;color:var(--s-sub);-webkit-touch-callout:none}
+#start .len small{display:block;margin-top:1px;font:400 11px/1.1 Geist,sans-serif;opacity:.7}#start .len.on small{opacity:.9}#start .len .dia{display:none}
+#start .len.on{z-index:1;color:var(--tx);font-weight:600}
+#start .len::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--gold);opacity:.6}#start .len:first-child::after{left:50%}#start .len:last-child::after{right:50%}
+#start .len::before{content:"";position:absolute;z-index:1;left:50%;top:6px;width:10px;height:10px;margin-left:-5px;box-sizing:border-box;border-radius:50%;background:var(--s-cd);border:2px solid var(--gold)}
+#start .len.on::before{top:0;width:22px;height:22px;margin-left:-11px;background:var(--s-m);box-shadow:0 0 0 4px var(--s-cd)}
+/* Round buttons on the edge of the card. "Neues Spiel" and "Weiterspielen" share one row (Jo, 2026-12-24), the line below "Weiterspielen"
+   always keeps its place, so nothing moves with and without a saved game */
+#start #two{position:relative;z-index:2;flex:1 0 calc(var(--s-rd) + 43px);display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:calc(var(--s-rd)/-2)}#start #ct{order:2}
+#start #two .main{position:relative;display:block;flex:0 1 152px;width:auto;min-width:0;max-width:none;height:auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font-size:15px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
 #start #two .main[hidden]{display:none}
-#start #ct,#start #ct:not([hidden])+#go{font-size:min(17px,4.2vw)}#start #ct small{display:block;margin-top:2px;overflow:hidden;font:500 12px/1.2 Geist,sans-serif;opacity:.8}
-#start #ct:not([hidden])+#go{background:var(--s-sd);border:1px solid var(--s-fr);color:var(--gold)}
+#start #two .main::before{content:"";display:block;box-sizing:border-box;width:var(--s-rd);height:var(--s-rd);margin:0 auto 8px;border-radius:50%;background:var(--s-m);border:var(--s-rb,0px solid) var(--s-fr);box-shadow:0 0 0 6px var(--bg);transition:transform .12s}#start #two .main:active::before{transform:scale(.94)}
+#start #two .main::after{content:"";position:absolute;left:50%;top:calc(var(--s-rd)/2 - 14px);width:28px;height:28px;margin-left:-14px;background:var(--s-mx);-webkit-mask:var(--s-ic) center/28px no-repeat;mask:var(--s-ic) center/28px no-repeat}
+#start #two .main{--s-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#start #ct:not([hidden])+#go{--s-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+#start #ct:not([hidden])+#go::before{background:var(--s-sd);border:1.5px solid var(--s-fr)}#start #ct:not([hidden])+#go::after{background:var(--gold)}
+#start #ct small{display:block;margin-top:2px;overflow:hidden;font:400 11.5px/1.25 Geist,sans-serif;color:var(--s-sub)}
 .cr em{font-style:normal;color:var(--gold)}
 #start #sft{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:max(6px,calc(var(--bd-m)*.5)) 0 0}#sft #ver{justify-self:end;margin-right:-6px}.cr br{display:none}@media(max-width:480px){.cr br{display:inline}#sft .cr{font-size:11px}}.cr{font-size:11.5px;line-height:1.3;color:var(--dim);white-space:nowrap}
 #ver{padding:8px 6px;background:transparent;border:0;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}#ver:active{opacity:1;background:var(--panel)}
 /* Less height: step by step */
-#start.f1{--s-tt:60px;--s-tg:18px;--s-bh:138px;--s-lg:10px}
-#start.f2{--s-tt:50px;--s-tg:14px;--s-bh:122px;--s-lg:8px;--s-lb:14px;--s-ln:41px;--s-mb:50px}#start.f2 #md{padding:11px 14px}#start.f2 .lbl{margin-bottom:5px}#start.f2 .bbd{padding-bottom:11px}#start.f2 #two{margin-top:10px}
-#start.f3{--s-tt:40px;--s-tg:10px;--s-bh:104px;--s-lg:6px;--s-lb:13px;--s-ln:36px;--s-mb:46px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding:9px 14px}#start.f3 .chg{margin-top:7px;padding:5px 8px 5px 12px;font-size:14px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 .lbl{margin-bottom:4px}#start.f3 .bbd{padding-bottom:9px}#start.f3 #two{margin-top:8px}
-#start.f4{--s-tg:8px;--s-bh:84px;--s-ln:32px;--s-mb:42px;--s-lg:4px}#start.f4 h1 .l2{display:none}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:15px}#start.f4 .df,#start.f4 .lens{padding:3px}
-@media(max-width:374px){#start .sbx{width:35vw}#start{padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:10px;padding-right:10px}#start .bbd{padding-left:10px;padding-right:10px}#start .len{font-size:14.5px}#start .chg{padding-left:11px;font-size:13.5px}}
-/* Light: no gold surfaces except the chosen ones. Contrast: black frames, yellow for the chosen ones */
-html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-hd:#f8eed5;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
-html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
+#start.f1{--s-tt:60px;--s-tg:18px;--s-bw:104px;--s-lg:11px;--s-lp:8px}
+#start.f2{--s-tt:50px;--s-tg:14px;--s-bw:92px;--s-lg:9px;--s-lp:7px;--s-pt:26px;--s-rd:56px;--s-pb:40px}#start.f2 #md{padding-top:12px}
+#start.f3{--s-tt:40px;--s-tg:10px;--s-bw:74px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 7px 4px 11px;font-size:13.5px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
+#start.f4{--s-tg:8px;--s-bw:62px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
+@media(max-width:374px){#start{--s-in:4px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:12px;padding-right:10px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}#start .chg{font-size:13px}}
+/* Hell and Kontrast */
+html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
+html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len{box-shadow:none}
 html.lt #start .blk,html.lt #start .stt{box-shadow:0 1px 2px rgba(20,22,30,.06)}
-html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-hd:#fff4c2;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff}
-html.hc #start .stt,html.hc #start .blk,html.hc #start .main,html.hc #start #ct:not([hidden])+#go,html.hc #start .sbx,html.hc #start .chg{border:2px solid #000}html.hc #start #md{border-bottom:2px solid #000}
-html.hc #start .df,html.hc #start .lens{padding:2px;border:2px solid #000}html.hc #start .len{font-weight:700}html.hc #start .len.on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 1px #000}
+html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff;--s-cd:#fff;--s-ed:#000;--s-bo:2px;--s-rb:2px solid}
+html.hc #start .stt,html.hc #start .sbx,html.hc #start .chg{border:2px solid #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
+html.hc #start #ct:not([hidden])+#go::before{border:2px solid #000}html.hc #start #two .main{border:0}
 html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
-/* Tablet in landscape: title on the left, block and buttons on the right */
+/* Tablet in landscape: title on the left, card and buttons on the right */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
-#start{--s-tt:104px;--s-bw:210px;--s-bh:190px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
-#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}#start #sft{margin-top:auto}
+#start{--s-tt:104px;--s-bw:150px;--s-in:20px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
+#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}
 }
-@media(prefers-reduced-motion:reduce){#start .chv{transition:none}}
+@media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
+/* ---- End of the start screen ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, the current one in the middle, "Alle Spiele" below. f1 to f4 (fitStart) make it smaller */
-#start{--bd-c:96px;--bd-n:18px;--bd-m:20px;--bd-g:34px}#start.f1{--bd-c:90px;--bd-m:16px}#start.f2{--bd-c:78px;--bd-n:16px;--bd-m:12px}#start.f3{--bd-c:68px;--bd-n:15px;--bd-m:8px;--bd-g:38px}#start.f4{--bd-c:58px;--bd-n:14px;--bd-m:5px;--bd-g:44px}
-@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:52px;--bd-m:2px}#start.f4 #alle{height:32px}}
+/* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
+#start{--bd-c:80px;--bd-n:18px;--bd-m:20px;--bd-g:50px}#start.f1{--bd-c:75px;--bd-m:16px;--bd-g:49px}#start.f2{--bd-c:66px;--bd-n:16px;--bd-m:12px;--bd-g:46px}#start.f3{--bd-c:58px;--bd-n:15px;--bd-m:8px;--bd-g:48px}#start.f4{--bd-c:50px;--bd-n:14px;--bd-m:5px;--bd-g:52px}
+@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:46px;--bd-m:2px}#start.f4 #alle{height:32px}}
 #alle{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid var(--s-fr);border-radius:99px;background:var(--s-sd);color:var(--gold);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}#alle::after{content:"";position:absolute;inset:-4px}#start.f3 #alle,#start.f4 #alle{height:34px;padding:0 11px;font-size:14px}html.hc #alle{border:2px solid #000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
 .dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
 html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gd:#f8eed5;--cell:#f7f7f9;--br:#7d6a3c;--ok:#4e9a5f;--oc:#c9a133;--oct:#1d1e22;--no:#b9bcc3;--not:#1d1e22;--wa:#6b7c8f;--main:#d6b565;--mt:#2a2210;--sel:#b38a2c;--off:#8f929a;--noc:#7c1f17;--nox:#7c1f17}html.hc #dkbd{--bg:#fff;--panel:#fff;--tile:#fff;--ln:#000;--ln2:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gd:#fff4c2;--cell:#fff;--br:#000;--ok:#178a3a;--oc:#ffc400;--oct:#000;--no:#c4c4c4;--not:#000;--wa:#0b3d91;--main:#ffd60a;--mt:#000;--bw:2px;--sel:#000;--off:#767676;--noc:#6e0f08;--nox:#6e0f08}
@@ -345,10 +358,10 @@ html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;-
 .bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
 #dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* lay() sets --bd-a: 1 in the middle, 0 one place further. Pearl, ring and name follow it while the finger moves */
-.bd-pc{position:relative;display:grid;place-items:center;width:var(--bd-c);height:var(--bd-c);margin:0 auto;border-radius:50%;background:var(--tile);box-shadow:0 0 0 5px var(--bg);transform:scale(calc(.58 + .42*var(--bd-a,0)));will-change:transform}
+.bd-pc{position:relative;display:grid;place-items:center;width:var(--bd-c);height:var(--bd-c);margin:0 auto;border-radius:50%;background:var(--tile);box-shadow:0 0 0 5px var(--bg);transform:scale(calc(.7 + .3*var(--bd-a,0)));will-change:transform}
 .bd-pc::before,.bd-pc::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--ln2)}.bd-pc::after{border:2px solid var(--gold);background:var(--gd);opacity:var(--bd-a,0)}
 #dkbd svg{position:relative;z-index:1;display:block;width:82%}
-#dkbd b{display:block;height:1.25em;margin-top:8px;font-size:var(--bd-n);font-weight:700;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;transform:translateY(calc((1 - var(--bd-a,0))*var(--bd-c)*-.2)) scale(calc(.7 + .3*var(--bd-a,0)));opacity:calc(.72 + .28*var(--bd-a,0));will-change:transform}#dkbd b i{font-style:normal;color:var(--gold)}
+#dkbd b{display:block;height:1.25em;margin-top:8px;font-size:var(--bd-n);font-weight:700;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;transform:translateY(calc((1 - var(--bd-a,0))*var(--bd-c)*-.14)) scale(calc(.7 + .3*var(--bd-a,0)));opacity:calc(.72 + .28*var(--bd-a,0));will-change:transform}#dkbd b i{font-style:normal;color:var(--gold)}
 /* Arrived in the middle: the pearl swings a little, a ring runs outwards */
 #dkbd .in .bd-pc{animation:bdin .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdin{40%{transform:scale(1.09)}}#dkbd .in b{animation:bdnm .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdnm{40%{transform:scale(1.1)}}
 .bd-rg{position:absolute;left:50%;top:0;width:var(--bd-c);height:var(--bd-c);margin-left:calc(var(--bd-c)/-2);border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}#dkbd .in .bd-rg{animation:bdrg .6s ease-out}@keyframes bdrg{from{opacity:.8}to{opacity:0;transform:scale(1.5)}}
@@ -680,7 +693,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -937,7 +950,7 @@ function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelecto
   for(const[w,h,i,o]of[[44,44,26,0],[42,42,26,6],[40,40,25,2],[38,38,24,2]]){
     s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px");q.style.top=o?o+"px":"";
     const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return}
-  h1.style.transformOrigin="0 100%";h1.style.scale=((q.getBoundingClientRect().left-8-t.left)/t.width).toFixed(3)}
+  r.selectNodeContents(h1);h1.style.transformOrigin="0 "+(r.getBoundingClientRect().bottom-h1.getBoundingClientRect().top)+"px";h1.style.scale=((q.getBoundingClientRect().left-8-t.left)/t.width).toFixed(3)}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
@@ -1324,6 +1337,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Größe und Schwierigkeit wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
   "2026-12-24.9":[{h:"„Hauptmenü“ in der Kette",t:"Zwischen dem letzten und dem ersten Spiel liegt jetzt eine Perle mit dem Denkart-Logo. Sie führt zur Startseite."}],
   "2026-12-24.8":[{h:"Von Spiel zu Spiel wischen",t:"Unten auf dem Startbildschirm liegen alle Spiele wie Perlen auf einer Kette. Wische zu einem anderen und tippe es an. „Alle Spiele“ führt zur Startseite."},{h:"„Weiterspielen“ daneben",t:"„Neues Spiel“ und „Weiterspielen“ stehen jetzt nebeneinander, so bleibt alles an seinem Platz."}],
   "2026-12-24.7":[{h:"Das fertige Bild ist jetzt ein Mosaik",t:"Hast du das Rätsel gelöst, zerfallen die Felder in viele kleine Steine und setzen sich zum Bild zusammen."}],
@@ -1391,6 +1405,16 @@ $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="w
 cfgUI();fitStart();
 // After an update the puzzle that was open opens again, paused if it was paused
 if(ls.get("hj-upres")){const u=ls.get("hj-upres");ls.del("hj-upres");const o=loadGame();if(o){resume();try{hist=JSON.parse(u);render()}catch(e){}if(o.pz)pzSet(true);toast("Spiel wiederhergestellt")}}
+// ---- Start screen (Jo, 2026-12-25): from gemeinsam/start/, put in by einbauen.py. Do not change it here ----
+// The options are points on a line. A tap on a point is an ordinary click; whoever drags along the line chooses the nearest point.
+// The row keeps the pointer, because a game draws its points anew after every choice
+{const st=$("start");let row=null,x0=0,id=0,on=false;
+const near=x=>{let b=null,d=1e9;for(const c of row.children){const r=c.getBoundingClientRect(),e=Math.abs(x-r.left-r.width/2);if(!c.disabled&&e<d){d=e;b=c}}return b};
+st.addEventListener("pointerdown",e=>{const r=e.target.closest(".df,.lens");if(!r||e.button)return;row=r;x0=e.clientX;id=e.pointerId;on=false});
+st.addEventListener("pointermove",e=>{if(!row||e.pointerId!==id)return;if(!on){if(Math.abs(e.clientX-x0)<8)return;on=true;row.setPointerCapture(id)}
+  const b=near(e.clientX);if(b&&!b.classList.contains("on"))b.click()});
+for(const t of["pointerup","pointercancel"])st.addEventListener(t,e=>{if(e.pointerId===id)row=null})}
+// ---- End of the start screen ----
 // ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
 // Swiping only browses, a tap opens a game. Order as on the start page (dk-ord), column by column
 {const CUR="hanjie",GM=[
