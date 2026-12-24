@@ -1,4 +1,4 @@
-// Schaltkreis: plan, solver and generator.
+// Denki: plan, solver and generator.
 // A plan has rows from bottom to top. Every element feeds the two elements above it, so no wire ever crosses another.
 // p.N: elements. k: "S" switch, "A" UND, "O" ODER, "X" NUR 1 | r, x: row and column | a, b: element below left and right,
 // ia, ib: inverter in this wire | lamp: has a lamp, t: it has to be on (1) or off (0) | open: the player chooses UND or ODER

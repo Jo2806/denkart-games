@@ -42,7 +42,7 @@ function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=er?"er":
   return"<g"+(pop?' class="kpop"':"")+">"+(on?halo(2.4):"")+ring("fg",0,r)+(on?'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.95)+'" fill="url(#gb)"/>'
     +kP("o fi",u*.032,"M"+X(-.24)+" "+Y(.85)+"V"+Y(.12)+"C"+X(-.62)+" "+Y(-.5)+" "+X(-.08)+" "+Y(-.6)+" "+X(0)+" "+Y(-.05)+"C"+X(.08)+" "+Y(-.6)+" "+X(.62)+" "+Y(-.5)+" "+X(.24)+" "+Y(.12)+"V"+Y(.85)):"")
     +ring("o "+c,lw*.85,r)+kP("o "+c,lw*.8,"M"+X(-.42)+" "+Y(1.1)+"H"+X(.42)+"M"+X(-.32)+" "+Y(1.38)+"H"+X(.32))+"</g>"}
-// st: state per element (see schaltkreis-core.js). opt: u, v = distances, mini (list), hold = element under the finger,
+// st: state per element (see denki-core.js). opt: u, v = distances, mini (list), hold = element under the finger,
 // err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit, cal: calendar sheet
 function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p,u,opt.v||u,mini),{v,bw,bh,lam,W,H,X,Y}=D,N=p.N,val=SK.live(p,st),
     note=i=>val[i]<0&&N[i].k!=="S"&&(st[i]===0||st[i]===1),cls=i=>{const q=val[i]>=0?val[i]:note(i)?st[i]:-1;return q<0?"":q?" k1":" k2"},dash=i=>note(i)?' stroke-dasharray="'+f1(u*.07)+" "+f1(u*.07)+'"':"",

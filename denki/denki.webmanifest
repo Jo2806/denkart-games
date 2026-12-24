@@ -1,29 +1,29 @@
 {
-  "id": "./schaltkreis.html",
-  "name": "Schaltkreis",
-  "short_name": "Schaltkreis",
+  "id": "./denki.html",
+  "name": "Denki",
+  "short_name": "Denki",
   "lang": "de",
-  "start_url": "./schaltkreis.html",
-  "scope": "./schaltkreis.html",
+  "start_url": "./denki.html",
+  "scope": "./denki.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1b1c1e",
   "theme_color": "#1b1c1e",
   "icons": [
     {
-      "src": "schaltkreis-icon-192.png",
+      "src": "denki-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "schaltkreis-icon-512.png",
+      "src": "denki-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "schaltkreis-icon-maskable-512.png",
+      "src": "denki-icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
