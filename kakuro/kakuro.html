@@ -543,7 +543,10 @@ html:not(.lt):not(.hc){--c0:#2e2f33;--ar:#2b3846;--vh:#2e2f33}
 html.lt{--k0:#dfe1e6;--kl:#b9bcc5;--kd:#a9adb7;--kx:#7b7f89;--kh:#1f5c9e}
 html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
 /* Zoom with two fingers (Groß and Mega): the board grows inside its tile, the tile keeps its size and cuts it off */
-.gs-tile{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
+.gs-tile{touch-action:none}#brd{transform-origin:0 0}
+/* The tile and the keys are layers of their own, and the tile cuts off from the start: otherwise Safari on the iPhone repaints parts of
+   the enlarged board over the line above the digits and leaves holes in its text (Jo, 2026-12-24) */
+.gs-tile.zc{overflow:hidden;contain:paint;will-change:transform}#app:has(.zc) .gs-keys{will-change:transform}
 /* Digits that fit the two chosen sums */
 #km{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
 #km button{min-width:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:99px;background:var(--gs-bar);font:500 13px Geist,system-ui,sans-serif;color:var(--gs-md);white-space:nowrap;overflow:hidden}
@@ -996,7 +999,7 @@ let pdn=false;
 // zk: scale, zx/zy: shift in layout px, zp: fingers on the tile, zs: what was selected before the finger came down (a zoom or a move must not change it)
 const ZMAX=2.6,zp=new Map(),zT=document.querySelector(".gs-tile"),zOk=()=>!!P&&!won&&(gSz==="gross"||gSz==="mega");let zk=1,zx=0,zy=0,zs=null,zmv=false;
 function zSet(k,x,y){const b=$("brd"),w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
-  b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zo",zk>1)}
+  b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zc",gSz==="gross"||gSz==="mega")}
 // Point on the screen in layout px, measured from the top left corner of the board at its normal size
 function zPt(x,y){const q=zT.getBoundingClientRect(),b=$("brd");return[(x-q.left)/Z-b.offsetLeft,(y-q.top)/Z-b.offsetTop]}
 function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(x0-zx)*f,y-(y0-zy)*f)}
