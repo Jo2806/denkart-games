@@ -1,4 +1,4 @@
-// Rundweg (Slitherlink): boards, solver and generator, without any drawing.
+// Slitherlink: boards, solver and generator, without any drawing.
 // A board is a graph g of corners (V), edges (E, the possible pieces of the way) and cells (C), so every shape of cell works the same.
 //   g.V [x,y] · g.E [corner,corner] · g.C {v corners, e edges, x,y centre} · g.ec cells per edge (1 or 2) · g.ve edges per corner · g.W, g.H size
 // A puzzle p: mode, size [w,h], cl (number per cell or null), sv (solution per edge, 0/1) and what the variant adds:

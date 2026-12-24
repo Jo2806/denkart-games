@@ -1,19 +1,19 @@
-// Service Worker für „Rundweg“: hält die installierte Version fest, bis der blaue Update-Hinweis angetippt wird,
+// Service Worker für „Slitherlink“: hält die installierte Version fest, bis der blaue Update-Hinweis angetippt wird,
 // und lässt die App auch ohne Internet starten.
-// Seite: Cache zuerst (eigener Cache „rundweg-page“), damit Neuladen oder ein Neustart durch iOS die Version nicht
+// Seite: Cache zuerst (eigener Cache „slitherlink-page“), damit Neuladen oder ein Neustart durch iOS die Version nicht
 // von selbst wechselt. Nur ohne Kopie (erster Besuch) kommt sie aus dem Netz und wird gespeichert.
 // Der Tipp auf den Hinweis legt die neue Seite in diesen Cache und lädt neu.
-// Die Versionsprüfung (rundweg.html?v=…) geht am Service Worker vorbei ins Netz.
-const C="rundweg-v1",PC="rundweg-page";
-const PAGE=new URL("rundweg.html",self.location).href;
-const FILES=["rundweg.webmanifest","rundweg-icon-192.png","rundweg-icon-512.png","rundweg-icon-maskable-512.png"];
+// Die Versionsprüfung (slitherlink.html?v=…) geht am Service Worker vorbei ins Netz.
+const C="slitherlink-v1",PC="slitherlink-page";
+const PAGE=new URL("slitherlink.html",self.location).href;
+const FILES=["slitherlink.webmanifest","slitherlink-icon-192.png","slitherlink-icon-512.png","slitherlink-icon-maskable-512.png"];
 async function fromNet(){const res=await fetch(PAGE,{cache:"no-cache"});if(res.ok){const c=await caches.open(PC);await c.put(PAGE,res.clone())}return res}
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   try{await (await caches.open(C)).addAll(FILES)}catch(err){}
   // Vorhandene Kopie behalten (Update des Service Workers), sonst die aktuelle Seite speichern
   if(!(await (await caches.open(PC)).match(PAGE)))try{await fromNet()}catch(err){}
   await self.skipWaiting()})())});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("rundweg-")&&n!==C&&n!==PC).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slitherlink-")&&n!==C&&n!==PC).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
   if(r.url.split(/[?#]/)[0]===PAGE){
     // Seite öffnen: Cache zuerst. Alle anderen Abrufe der Seite (Versionsprüfung, Hinweis-Tipp) gehen direkt ins Netz.

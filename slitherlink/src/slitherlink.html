@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Rundweg</title>
-<meta name="claude:search" content="Rundweg, a Slitherlink (loop) puzzle game for iPhone: draw one closed line along the grid; each number says how many sides of its cell the line uses. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, daily puzzle, stations, roadworks, sheep and wolves, pearls, large cells, honeycomb, octagon tiles and two loops.">
+<title>Slitherlink</title>
+<meta name="claude:search" content="Slitherlink, a loop puzzle game for iPhone: draw one closed line along the grid; each number says how many sides of its cell the line uses. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, daily puzzle, stations, roadworks, sheep and wolves, pearls, large cells, honeycomb, octagon tiles and two loops.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rundweg">
+<meta name="apple-mobile-web-app-title" content="Slitherlink">
 <script>
 // Darstellung (Dunkel, Hell, Kontrast) vor dem ersten Zeichnen setzen, damit nichts im falschen Modus aufblitzt
 (function(){var t="dark";try{t=localStorage.getItem("dk-th")||"dark"}catch(e){}
@@ -23,7 +23,7 @@ else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.co
 (function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
 ["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
 </script>
-<link rel="manifest" href="rundweg.webmanifest">
+<link rel="manifest" href="slitherlink.webmanifest">
 <link rel="apple-touch-icon" id="icon" href="">
 <link rel="icon" id="fav" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
@@ -172,7 +172,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .mo svg{width:50px;height:50px;flex:none;display:block}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
-/* Board of Rundweg: corners, numbers, crosses, area inside the way, and the marks of the variants */
+/* Board of Slitherlink: corners, numbers, crosses, area inside the way, and the marks of the variants */
 .mbg{fill:var(--mbg)}.mini .gl{stroke:var(--mgl)}.pv{stroke:var(--gold);stroke-linecap:round;opacity:.5}
 .rd{fill:var(--is)}.won .rd{fill:var(--gl)}.rd.ov{fill:var(--red)}
 .rn{fill:var(--tx);font-family:Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}.rn.ok{fill:var(--gold)}.rn.ov{fill:var(--rt)}
@@ -438,7 +438,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 <body>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="24"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="24"></span></button></div>
-  <h1 aria-label="Rundweg"><span class="l1" aria-hidden="true">Rund<i>weg</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <h1 aria-label="Slitherlink"><span class="l1" aria-hidden="true">Slither<i>link</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -461,7 +461,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Rund<i>weg</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Slither<i>link</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -481,157 +481,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 <div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
 <div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
-// Rundweg (Slitherlink): boards, solver and generator, without any drawing.
-// A board is a graph g of corners (V), edges (E, the possible pieces of the way) and cells (C), so every shape of cell works the same.
-//   g.V [x,y] · g.E [corner,corner] · g.C {v corners, e edges, x,y centre} · g.ec cells per edge (1 or 2) · g.ve edges per corner · g.W, g.H size
-// A puzzle p: mode, size [w,h], cl (number per cell or null), sv (solution per edge, 0/1) and what the variant adds:
-//   big [[cell,cell]] joined cells · must [corner] stations · beads [[corner,"w"|"b"]] · an [[cell,"s"|"w"]] sheep and wolves · off [edge] roadworks · two: two ways
-// A state holds one value per edge: -1 open, 0 cross (no way here), 1 way.
-const RW=(()=>{
-const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// ---- Boards ----
-function graph(polys){const V=[],vi=new Map(),E=[],ei=new Map(),C=[],ec=[],ve=[];
-  polys.forEach((p,c)=>{
-    const vs=p.map(([x,y])=>{const k=Math.round(x*100)+","+Math.round(y*100);if(!vi.has(k)){vi.set(k,V.length);V.push([x,y]);ve.push([])}return vi.get(k)});
-    const es=vs.map((a,i)=>{const b=vs[(i+1)%vs.length],k=Math.min(a,b)+","+Math.max(a,b);if(!ei.has(k)){ei.set(k,E.length);ve[a].push(E.length);ve[b].push(E.length);E.push([a,b]);ec.push([])}
-      const e=ei.get(k);ec[e].push(c);return e});
-    C.push({v:vs,e:es,x:p.reduce((s,q)=>s+q[0],0)/p.length,y:p.reduce((s,q)=>s+q[1],0)/p.length})});
-  const xs=V.map(v=>v[0]),ys=V.map(v=>v[1]),x0=Math.min(...xs),y0=Math.min(...ys);
-  V.forEach(v=>{v[0]-=x0;v[1]-=y0});C.forEach(c=>{c.x-=x0;c.y-=y0});
-  return{V,E,C,ec,ve,W:Math.max(...xs)-x0,H:Math.max(...ys)-y0}}
-// Squares; big: pairs of neighbours that form one large cell
-function square(w,h,big){const P=[],two=new Map();for(const[a,b]of big||[]){two.set(a,b);two.set(b,-1)}
-  for(let c=0;c<w*h;c++){const x=c%w,y=Math.floor(c/w),d=two.get(c);if(d===-1)continue;
-    P.push(d===undefined?[[x,y],[x+1,y],[x+1,y+1],[x,y+1]]:d===c+1?[[x,y],[x+1,y],[x+2,y],[x+2,y+1],[x+1,y+1],[x,y+1]]:[[x,y],[x+1,y],[x+1,y+1],[x+1,y+2],[x,y+2],[x,y+1]])}
-  return graph(P)}
-function hexes(w,h){const P=[],s=Math.sqrt(3)/2;
-  for(let y=0;y<h;y++)for(let x=0;x<w-(y&1);x++){const cx=(x+(y&1)/2)*2*s,cy=y*1.5;P.push([[0,-1],[s,-.5],[s,.5],[0,1],[-s,.5],[-s,-.5]].map(q=>[cx+q[0],cy+q[1]]))}
-  return graph(P)}
-// Octagons with small squares between them
-function tiles(w,h){const P=[],a=Math.SQRT1_2,L=1+2*a;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)P.push([[a,0],[a+1,0],[L,a],[L,a+1],[a+1,L],[a,L],[0,a+1],[0,a]].map(q=>[x*L+q[0],y*L+q[1]]));
-  for(let y=1;y<h;y++)for(let x=1;x<w;x++)P.push([[0,-a],[a,0],[0,a],[-a,0]].map(q=>[x*L+q[0],y*L+q[1]]));
-  return graph(P)}
-const board=p=>p.mode==="waben"?hexes(...p.size):p.mode==="fliesen"?tiles(...p.size):square(p.size[0],p.size[1],p.big);
-// ---- Rules ----
-// Number of closed ways of a set of edges, -1 when it does not consist of closed ways only
-function loops(g,on){const n=g.V.length,nx=Array.from({length:n},()=>[]);
-  for(let e=0;e<on.length;e++)if(on[e]===1){const[a,b]=g.E[e];nx[a].push(b);nx[b].push(a)}
-  for(let v=0;v<n;v++)if(nx[v].length&&nx[v].length!==2)return -1;
-  const s=new Uint8Array(n);let c=0;for(let v=0;v<n;v++)if(nx[v].length&&!s[v]){c++;const q=[v];s[v]=1;while(q.length)for(const u of nx[q.pop()])if(!s[u]){s[u]=1;q.push(u)}}
-  return c}
-// Do two edges at a corner run straight on?
-function straight(g,v,e,f){const at=k=>g.V[g.E[k][0]===v?g.E[k][1]:g.E[k][0]],a=g.V[v],p=at(e),q=at(f);return Math.abs((p[0]-a[0])*(q[1]-a[1])-(p[1]-a[1])*(q[0]-a[0]))<1e-6}
-// Which cells lie inside the way
-function inside(g,s){const S=Array(g.C.length).fill(null),q=[],go=(c,v)=>{if(S[c]===null){S[c]=v;q.push(c)}};
-  g.ec.forEach((c,e)=>{if(c.length===1)go(c[0],s[e]===1)});
-  while(q.length){const c=q.pop();for(const e of g.C[c].e)for(const d of g.ec[e])if(d!==c)go(d,s[e]===1?!S[c]:S[c])}
-  return S}
-const sides=(g,s,c)=>{let n=0;for(const e of g.C[c].e)if(s[e]===1)n++;return n};
-// Is the puzzle solved? Crosses don't count, only the way
-function solved(p,g,s){
-  if(loops(g,s)!==(p.two?2:1))return false;
-  for(let c=0;c<g.C.length;c++)if(p.cl[c]!=null&&sides(g,s,c)!==p.cl[c])return false;
-  for(const e of p.off||[])if(s[e]===1)return false;
-  for(const v of p.must||[])if(!g.ve[v].some(e=>s[e]===1))return false;
-  for(const[v,b]of p.beads||[]){const l=g.ve[v].filter(e=>s[e]===1);if(l.length!==2||straight(g,v,l[0],l[1])!==(b==="w"))return false}
-  if(p.an){const S=inside(g,s);for(const[c,k]of p.an)if(S[c]!==(k==="s"))return false}
-  return true}
-// ---- Solver ----
-// m = model(p): the puzzle prepared for the solver
-function model(p,g){const n=g.V.length,must=new Uint8Array(n),bead=Array(n).fill(null);for(const v of p.must||[])must[v]=1;
-  for(const[v,b]of p.beads||[]){const l=g.ve[v],o=[];for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(straight(g,v,l[i],l[j])===(b==="w"))o.push([l[i],l[j]]);bead[v]=o}
-  return{p,g,must,bead,E:g.E.length,ways:p.two?2:1,an:p.an||null}}
-// All consequences of the state s, written into s. false: contradiction.
-// lvl 1: numbers, corners and no way closed too early · lvl 2: also inside and outside. dirty: edges changed since the last call (none: look at everything)
-function prop(m,s,lvl,dirty){const{p,g}=m,cl=p.cl,VQ=[],CQ=[],vq=new Uint8Array(g.V.length),cq=new Uint8Array(g.C.length);
-  const touch=e=>{for(const v of g.E[e])if(!vq[v]){vq[v]=1;VQ.push(v)}for(const c of g.ec[e])if(!cq[c]&&cl[c]!=null){cq[c]=1;CQ.push(c)}};
-  const set=(e,v)=>{s[e]=v;touch(e)};
-  if(dirty)dirty.forEach(touch);else{for(let v=0;v<vq.length;v++){vq[v]=1;VQ.push(v)}for(let c=0;c<cq.length;c++)if(cl[c]!=null){cq[c]=1;CQ.push(c)}}
-  for(;;){
-    while(VQ.length||CQ.length){
-      if(VQ.length){const v=VQ.pop(),l=g.ve[v];vq[v]=0;let a=0,u=0;for(const e of l)if(s[e]===1)a++;else if(s[e]<0)u++;
-        if(a>2||a===1&&!u||m.must[v]&&a+u<2)return false;
-        if(u){const all=a===2?0:a===1&&u===1?1:a===0&&u===1?0:m.must[v]&&a+u===2?1:-1;if(all>=0)for(const e of l)if(s[e]<0)set(e,all)}
-        const b=m.bead[v];if(b){const ok=b.filter(o=>l.every(e=>s[e]<0||(s[e]===1)===o.includes(e)));if(!ok.length)return false;
-          for(const e of l)if(s[e]<0){const k=ok.filter(o=>o.includes(e)).length;if(k===ok.length)set(e,1);else if(!k)set(e,0)}}}
-      else{const c=CQ.pop(),l=g.C[c].e,k=cl[c];cq[c]=0;let a=0,u=0;for(const e of l)if(s[e]===1)a++;else if(s[e]<0)u++;
-        if(a>k||a+u<k)return false;
-        if(u){if(a===k){for(const e of l)if(s[e]<0)set(e,0)}else if(a+u===k)for(const e of l)if(s[e]<0)set(e,1)}}}
-    let ch=false;
-    // Pieces of the way: q = piece of a corner. Closing a piece is only allowed when nothing else is left
-    {const q=g.V.map((_,i)=>i),f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x};let cl0=0;const pc=new Set();
-      for(let e=0;e<m.E;e++)if(s[e]===1){const a=f(g.E[e][0]),b=f(g.E[e][1]);if(a===b)cl0++;else q[a]=b}
-      if(cl0>m.ways)return false;
-      for(let e=0;e<m.E;e++)if(s[e]===1)pc.add(f(g.E[e][0]));
-      if(cl0===m.ways){if(pc.size>m.ways)return false;for(let e=0;e<m.E;e++)if(s[e]<0){set(e,0);ch=true}}
-      else if(cl0===m.ways-1&&pc.size)for(let e=0;e<m.E;e++)if(s[e]<0&&f(g.E[e][0])===f(g.E[e][1])){
-        const t=s.slice();t[e]=1;if(pc.size!==m.ways||!solved(p,g,t)){set(e,0);ch=true}}}
-    if(ch)continue;
-    // Inside and outside: an edge of the way separates, a cross joins (union-find with parity, the last node is the outside)
-    if(lvl>1||m.an){const n=g.C.length,q=Array.from({length:n+1},(_,i)=>i),d=new Uint8Array(n+1),
-        f=x=>{let r=x,o=0;while(q[r]!==r){o^=d[r];r=q[r]}while(q[x]!==x){const y=q[x],k=d[x];q[x]=r;d[x]=o;o^=k;x=y}return r},
-        un=(a,b,k)=>{const x=f(a),y=f(b),i=a===x?0:d[a],j=b===y?0:d[b];if(x===y)return(i^j)===k;q[x]=y;d[x]=i^j^k;return true};
-      for(const[c,k]of m.an||[])if(!un(c,n,k==="s"?1:0))return false;
-      for(let e=0;e<m.E;e++)if(s[e]>=0){const c=g.ec[e];if(!un(c[0],c.length>1?c[1]:n,s[e]))return false}
-      for(let e=0;e<m.E;e++)if(s[e]<0){const c=g.ec[e],a=c[0],b=c.length>1?c[1]:n,x=f(a),y=f(b);if(x===y){set(e,(a===x?0:d[a])^(b===y?0:d[b]));ch=true}}}
-    if(!ch)return true}}
-const start=m=>{const s=new Int8Array(m.E).fill(-1);for(const e of m.p.off||[])s[e]=0;return s};
-// Solve by logic alone. Every step is forced, so a result is the only solution; null: this level is not enough.
-// lvl 3: try both values of an edge, a contradiction decides it
-function logic(m,lvl){const s=start(m);if(!prop(m,s,lvl))return null;
-  if(lvl>2)for(let e=0,n=0;n<=m.E;e=(e+1)%m.E,n++){if(s[e]>=0)continue;
-    for(const v of[1,0]){const t=s.slice();t[e]=v;if(!prop(m,t,2,[e])){s[e]=1-v;if(!prop(m,s,2,[e]))return null;n=0;break}}}
-  return s.includes(-1)?null:s}
-// Independent of logic(): number of solutions by search, stops at lim
-function count(m,lim){let n=0;const go=(s,d)=>{if(!prop(m,s,2,d))return;const e=s.indexOf(-1);if(e<0){if(solved(m.p,m.g,s))n++;return}
-    for(const v of[1,0]){if(n>=lim)return;const t=s.slice();t[e]=v;go(t,[e])}};go(start(m));return n}
-// ---- Generator ----
-const border=(g,S)=>g.ec.map(c=>(c.length===2?S[c[0]]!==S[c[1]]:S[c[0]])?1:0);
-// A winding area, grown cell by cell: cells that would make it wide are mostly skipped
-function area(g,r,fill,thin,two){const N=g.C.length,S=Array(N).fill(false),nb=g.C.map((c,i)=>c.e.flatMap(e=>g.ec[e].filter(d=>d!==i)));
-  const grow=(st,goal,L)=>{S[st]=true;if(loops(g,border(g,S))!==L){S[st]=false;return 0}
-    const mine=[st];let n=1,bad=0;while(n<goal&&bad<20*N){const c=mine[Math.floor(r()*n)],f=nb[c].filter(d=>!S[d]);if(!f.length){bad++;continue}
-      const d=f[Math.floor(r()*f.length)],k=nb[d].filter(x=>S[x]).length;if(k>1&&r()<thin){bad++;continue}
-      S[d]=true;if(loops(g,border(g,S))!==L){S[d]=false;bad++;continue}mine.push(d);n++}return n};
-  if(!two)grow(Math.floor(r()*N),N*fill,1);
-  else{grow(Math.floor(r()*N),N*fill*.55,1);let k=0;for(const c of shuffle([...Array(N).keys()],r))if(!S[c]&&!nb[c].some(d=>S[d])){k=grow(c,N*fill*.45,2);if(k)break}if(k<Math.max(3,N*.1))return null}
-  return S}
-// Share of numbers that stays at least
-const KEEP={leicht:.6,mittel:.42,schwer:0},LVL={leicht:1,mittel:2,schwer:3};
-function dominoes(w,h,n,r){const used=new Set(),B=[];for(const c of shuffle([...Array(w*h).keys()],r)){if(B.length>=n)break;const hz=r()<.5,d=hz?c+1:c+w;if(hz?c%w>w-2:c>=w*(h-1))continue;if(used.has(c)||used.has(d))continue;used.add(c);used.add(d);B.push([c,d])}return B}
-// One puzzle with exactly one solution that logic of this level finds. The same seed gives the same puzzle, unless limit is set:
-// then taking numbers away ends after that many ms (large hard boards)
-function generate(mode,size,lv,seed,limit){const t0=Date.now(),r=rng(seed),two=mode==="two";
-  // Very small boards don't always give the exact level: after 50 attempts a neighbouring one is good enough
-  for(let k=0;k<150;k++){const near=k>=50,lvl=near?Math.max(2,LVL[lv]):LVL[lv],p={mode,size};if(mode==="gross")p.big=dominoes(size[0],size[1],Math.round(size[0]*size[1]*.14),r);if(two)p.two=1;
-    const g=board(p),nc=g.C.length;let S=null,best=1e9;
-    // Of several ways the one that leaves the fewest cells untouched. Small boards sometimes need untouched cells
-    // to be solvable by counting, so after a few attempts any way will do
-    for(let j=k<8?14:k<25?4:1;j>0;j--){const T=area(g,r,two?.62:.56,k<8?.95:.85,two);if(!T||T.filter(x=>x).length<nc*.38)continue;const b=border(g,T);if(loops(g,b)!==(two?2:1))continue;
-      const z=g.C.filter(c=>c.e.every(e=>!b[e])).length;if(z<best){best=z;S=T}}
-    if(!S)continue;const sv=border(g,S);p.sv=sv;p.cl=g.C.map((_,c)=>sides(g,sv,c));
-    const vs=shuffle(g.V.map((_,v)=>v).filter(v=>g.ve[v].some(e=>sv[e])),r);
-    if(mode==="station")p.must=vs.slice(0,Math.round(nc*.14));
-    if(mode==="perlen"){const l={w:[],b:[]},q=Math.round(nc*.09);for(const v of vs)if(g.ve[v].length===4){const[a,b]=g.ve[v].filter(e=>sv[e]);l[straight(g,v,a,b)?"w":"b"].push([v,straight(g,v,a,b)?"w":"b"])}p.beads=[...l.w.slice(0,q),...l.b.slice(0,q)]}
-    if(mode==="bau")p.off=shuffle(sv.map((v,e)=>v?-1:e).filter(e=>e>=0),r).slice(0,Math.round(nc*.2));
-    const ord=shuffle([...Array(nc).keys()],r);
-    if(mode==="tiere"){const q=Math.round(nc*.1),l={s:0,w:0};p.an=[];for(const c of ord){const t=S[c]?"s":"w";if(l[t]<q){l[t]++;p.an.push([c,t]);p.cl[c]=null}}}
-    const m=model(p,g);if(!logic(m,lvl))continue;
-    // Take numbers away as long as the level can still solve it, most of the zeros first
-    const o=ord.filter(c=>p.cl[c]!=null),z=o.filter(c=>!p.cl[c]);z.splice(0,Math.ceil(z.length*.25));let n=o.length;const min=nc*KEEP[lv];
-    for(const c of z.concat(o.filter(c=>!z.includes(c)))){
-      // Mittel goes on until counting alone is no longer enough
-      if(n<=min&&(lvl!==2||m.an||!logic(m,1)))break;
-      if(limit&&Date.now()-t0>limit&&!logic(m,2))break;
-      const v=p.cl[c];p.cl[c]=null;if(logic(m,lvl))n--;else p.cl[c]=v}
-    if(!near&&lvl>1&&(lvl>2||!m.an)&&logic(m,lvl-1))continue;
-    return p}
-  return null}
-return{board,generate,model,logic,count,solved,inside,sides,loops,rng}})();
-if(typeof module!=="undefined"&&module.exports)module.exports=RW;
-
+/*__CORE__*/
 </script>
 <script>
 // ---- Icons (the same block in every game and on the start page) ----
@@ -687,7 +537,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="__VERSION__";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -701,7 +551,7 @@ function fitGap(){let g=0;try{if(topIn()>0&&Z===1&&navigator.standalone&&screen.
 fitGap();addEventListener("resize",fitGap);addEventListener("pageshow",fitGap);addEventListener("orientationchange",fitGap);if(window.visualViewport)visualViewport.addEventListener("resize",fitGap);
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-// Hat dieses Gerät Rundweg schon einmal benutzt? (geprüft, bevor etwas gespeichert wird, für „Was ist neu“)
+// Hat dieses Gerät Slitherlink schon einmal benutzt? (geprüft, bevor etwas gespeichert wird, für „Was ist neu“)
 const RW_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^rw-/.test(localStorage.key(i)))return true}catch(e){}return false})();
 // App icon (home screen and browser tab), drawn at runtime: a small closed way round a number, in the same frame as Brücken
 function drawIcon(c){const S=c.width/180,x=c.getContext("2d");x.setTransform(S,0,0,S,0,0);x.fillStyle="#1b1c1e";x.fillRect(0,0,180,180);
@@ -715,83 +565,7 @@ const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel
 // Difficulty diamond as in the printed booklet: empty = easy, lower half filled = medium, filled = hard
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
-// ---- Game types and drawing of the board ----
-// n: name, d: short line in the list, r: rule at the top of the help
-const MD={
-  classic:{n:"Klassisch",d:"Eine Linie, Zahlen zählen die Seiten",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  station:{n:"Stationen",d:"Der Weg führt durch jeden Ring",r:"Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."},
-  bau:{n:"Baustellen",d:"Gesperrte Strecken sind tabu",r:"Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen."},
-  tiere:{n:"Schafe und Wölfe",d:"Schafe sind innen, Wölfe außen",r:"Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb."},
-  perlen:{n:"Perlen",d:"Gefüllt heißt geradeaus, offen heißt abbiegen",r:"Der Weg führt durch jede Perle. An einer gefüllten Perle läuft er geradeaus weiter, an einer offenen biegt er ab."},
-  gross:{n:"Große Felder",d:"Manche Felder sind doppelt so groß",r:"Manche Felder sind zwei Quadrate groß. Ihre Zahl zählt alle sechs Seiten, und durch das Feld hindurch führt kein Weg."},
-  waben:{n:"Waben",d:"Sechsecke statt Quadrate",r:"Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken."},
-  fliesen:{n:"Fliesen",d:"Achtecke und kleine Quadrate",r:"Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier."},
-  two:{n:"Zwei Wege",d:"Zwei getrennte Rundwege, die sich nie berühren",r:"Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett."}};
-// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Auf dem Weg",["station","bau"]],["Andere Hinweise",["tiere","perlen"]],["Anderes Spielfeld",["gross","waben","fliesen"]],["Ganz anders",["two"]]],MDK=GRP.flatMap(g=>g[1]);
-const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-// Sizes in cells (width x height); portrait format for the larger ones. Types with other cells have their own numbers
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
-const SZX={waben:{klein:[4,5],mittel:[5,6],gross:[6,9],mega:[7,11]},fliesen:{klein:[3,4],mittel:[4,4],gross:[4,6],mega:[5,7]},two:{klein:[6,6]}};
-const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
-// Examples for the start screen, the list and the help: small fixed puzzles
-const EXS={classic:[[4,4],11],station:[[4,4],3],bau:[[4,4],8],tiere:[[4,4],14],perlen:[[4,4],25],gross:[[4,4],6],waben:[[4,4],5],fliesen:[[3,3],3],two:[[5,5],7]},EXP={};
-function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])for(let k=0;k<20&&!EXP[m];k++)EXP[m]=RW.generate(m,EXS[m][0],"leicht",EXS[m][1]+k*100);return EXP[m]}
-// ---- Drawing ----
-// st: state per edge (-1 open, 0 cross, 1 way). opt: u = px per side of a cell, mini (list), won, anim (start screen: the way draws itself),
-// err, hin, cm: sets of edges (wrong, just added by a hint, piece under the finger)
-const padOf=p=>p.mode==="waben"||p.mode==="fliesen"?.21:.16;
-const S_SHEEP='<path class="shp" d="M-.2 .08C-.32 .06-.33-.1-.22-.12C-.22-.25-.06-.29 0-.2C.1-.28 .24-.2 .2-.08C.3 0 .24 .13 .12 .12V.25H.05V.13H-.09V.25H-.16V.1Z"/><ellipse class="shf" cx=".21" cy="-.04" rx=".085" ry=".11"/><ellipse class="shp" cx=".22" cy="-.04" rx=".06" ry=".085"/>',
-  S_WOLF='<path class="wlf" d="M-.26-.3L-.1-.17H.1L.26-.3L.27-.02L.13 .13L.05 .29H-.05L-.13 .13L-.27-.02Z"/><path class="shf" d="M-.16-.03L-.05 .03L-.13 .05ZM.16-.03L.05 .03L.13 .05ZM-.045 .2H.045L0 .25Z"/>';
-// Piece of the way per edge: {id: name of the piece, closed: pieces that are closed ways}
-function pieces(g,st){const q=g.V.map((_,i)=>i),f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x},cl=[];
-  st.forEach((v,e)=>{if(v===1){const a=f(g.E[e][0]),b=f(g.E[e][1]);if(a===b)cl.push(e);else q[a]=b}});
-  return{id:e=>f(g.E[e][0]),closed:cl.map(e=>f(g.E[e][0]))}}
-function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=mini?padOf(p)*2.2:padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2),show=opt.won||opt.anim||mini;let s="";
-  const poly=c=>"M"+c.v.map(v=>X(g.V[v][0])+" "+X(g.V[v][1])).join("L")+"Z",
-    line=(e,c,w,x)=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]];return'<line class="'+c+'" stroke-width="'+w+'" x1="'+X(a[0])+'" y1="'+X(a[1])+'" x2="'+X(b[0])+'" y2="'+X(b[1])+'"'+(x||"")+"/>"},
-    dot=(v,c,r,w)=>'<circle class="'+c+'"'+(w?' stroke-width="'+f(w)+'"':"")+' cx="'+X(g.V[v][0])+'" cy="'+X(g.V[v][1])+'" r="'+f(r)+'"/>',
-    cnt=v=>g.ve[v].filter(e=>st[e]===1).length;
-  if(mini)s+='<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>';
-  // Zwei Wege: the way that was closed first is violet
-  const pc=p.two?pieces(g,st):null,vi=pc&&pc.closed.length?pc.closed[0]:-1,isV=e=>vi>=0&&pc.id(e)===vi;
-  // Solved (and in the examples): the area inside is filled
-  if(show){const S=RW.inside(g,st);let vIn=null;if(vi>=0){vIn=RW.inside(g,st.map((v,e)=>v===1&&isV(e)?1:0))}
-    s+='<g class="ins">'+g.C.map((c,i)=>S[i]?'<path class="rin'+(vIn&&vIn[i]?" vi":"")+'" d="'+poly(c)+'"/>':"").join("")+"</g>"}
-  else if(p.mode==="gross")g.C.forEach(c=>{if(c.e.length>4)s+='<path class="rbg" d="'+poly(c)+'"/>'});
-  const off=new Set(p.off||[]),gw=Math.max(mini?.6:1,u*.028).toFixed(2);
-  g.E.forEach((_,e)=>{if(!off.has(e))s+=line(e,"gl",gw)});
-  // Corners; red where the way would fork
-  if(!mini)g.V.forEach((_,v)=>{s+=dot(v,"rd",.055)});
-  off.forEach(e=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],q=(k,t)=>X(a[k]+(b[k]-a[k])*t),l=(c,d)=>'<line class="'+c+'" stroke-width="'+f(.13)+'" x1="'+q(0,.2)+'" y1="'+q(1,.2)+'" x2="'+q(0,.8)+'" y2="'+q(1,.8)+'"'+(d?' stroke-dasharray="'+f(.12)+'"':"")+"/>";s+=l("rb1")+l("rb2",1)});
-  const an=new Map(p.an||[]);
-  g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(a==="s"?S_SHEEP:S_WOLF)+"</g>";
-    const n=p.cl[i];if(n==null||mini)return;const k=RW.sides(g,st,i),fs=u*(p.mode==="fliesen"?(c.e.length>4?.7:.45):p.mode==="waben"?.7:.5);
-    s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
-  // The way; on the start screen in the order in which one would walk it
-  const ord=[];if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
-      while(left.size){let e=left.values().next().value,v=g.E[e][0];while(e!==undefined){left.delete(e);const r=g.E[e][0]!==v;ord.push([e,r]);v=g.E[e][r?0:1];e=g.ve[v].find(x=>left.has(x))}}}
-    else st.forEach((v,e)=>{if(v===1)ord.push([e])});
-  const has=(q,e)=>q&&q.has(e),dl=Math.min(.12,2.4/(ord.length||1)),bw=f(mini?.15:.11);
-  ord.forEach(([e,r],k)=>{const c="bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":"")+(opt.anim?" dr"+(r?" rv":""):"");
-    s+=line(e,c,bw,opt.anim?' pathLength="1" style="animation-delay:'+(.35+k*dl).toFixed(2)+'s"':"")});
-  if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085;
-    const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+f(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
-  if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});
-  for(const v of p.must||[])s+=dot(v,"rst"+(cnt(v)===2?" ok":""),mini?.27:.16,mini?.09:.06);
-  for(const[v,b]of p.beads||[])s+=dot(v,"rp"+b,mini?.27:.17,mini?.09:.055);
-  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
-  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'"'+(opt.won?' class="won"':mini?' class="mini"':"")+">"+s+"</svg>"}
-// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
-// The order is fixed and separate from GRP, so new types don't change earlier days
-const DTYPES=["classic","station","waben","tiere","bau","gross","perlen","fliesen","two"];
-const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
-function makeDaily(k){let h=1779033703;for(const ch of"rw-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
-  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=RW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}
-
+/*__VARIANTEN__*/
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("rw-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("rw-cfg",JSON.stringify(cfg));
 // Kurztext (d) bzw. Regel (r) einer Spielart; im Kontrast-Modus gibt es kein Gold
@@ -1066,7 +840,7 @@ addEventListener("popstate",()=>{if(!ANDROID||$("app").hidden)return;
   if(!$("mo").hidden||!$("hs").hidden){closeM();$("hs").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
   showStart()});
 // Service Worker: Offline-Start und die installierte Version bleibt, bis der Update-Hinweis angetippt wird
-if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("rundweg-sw.js",{scope:"./rundweg.html"}).catch(()=>{}));
+if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("slitherlink-sw.js",{scope:"./slitherlink.html"}).catch(()=>{}));
 // Neue Version: im Hintergrund prüfen (alle 5 Minuten und bei jeder Rückkehr zur App), Banner zeigen,
 // Antippen speichert die Runde und lädt neu. Nach dem Update erscheint einmal „Was ist neu“.
 // Je Eintrag: {h: kurzer Titel, t: ein kurzer Satz, img: Bild nur bei neuen Funktionen, bei reinen Korrekturen weglassen}
@@ -1075,7 +849,7 @@ const wP=h=>'<div class="wnpic">'+h+'</div>';
 const WN_PIC={first:()=>{const p=exP("classic");return wP(boardSVG(p,RW.board(p),p.sv,{u:40,won:1}))}};
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.1":[{img:"first",h:"Rundweg ist da",t:"Zeichne einen geschlossenen Weg. Die Zahlen sagen, wie viele Seiten eines Feldes er berührt. Zehn Spielarten, vier Größen, drei Stufen."}]
+  "__VERSION__":[{img:"first",h:"Slitherlink ist da",t:"Zeichne einen geschlossenen Weg. Die Zahlen sagen, wie viele Seiten eines Feldes er berührt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 let updLast=0,updShown=false;
@@ -1087,9 +861,9 @@ async function checkUpd(force){
     const m=/const APP_VER="([^"]+)"/.exec(await r.text());if(m&&verNum(m[1])>verNum(APP_VER))showUpd()}catch(e){}}
 $("upd").onclick=async()=>{const b=$("upd");b.disabled=true;b.querySelector("small").textContent="Wird geladen …";
   try{save()}catch(e){}
-  // Neue Seite in den Cache des Service Workers legen (rundweg-sw.js liefert sie von dort), dann neu laden
-  const P=new URL("rundweg.html",location.href).href;
-  try{const r=await fetch(P+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("rundweg-page")).put(P,r.clone())}catch(e){}
+  // Neue Seite in den Cache des Service Workers legen (slitherlink-sw.js liefert sie von dort), dann neu laden
+  const P=new URL("slitherlink.html",location.href).href;
+  try{const r=await fetch(P+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("slitherlink-page")).put(P,r.clone())}catch(e){}
   try{await fetch(P,{cache:"reload"})}catch(e){}
   location.reload()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
@@ -1113,7 +887,7 @@ function showWn(since,hist){
 $("ver").onclick=()=>showWn(APP_VER,true);
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
-{const pv=ls.get("rw-ver");if(pv?verNum(pv)<verNum(APP_VER):RW_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("rundweg"in u)){u.rundweg=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("rw-ver",APP_VER)}
+{const pv=ls.get("rw-ver");if(pv?verNum(pv)<verNum(APP_VER):RW_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("slitherlink"in u)){u.slitherlink=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("rw-ver",APP_VER)}
 cfgUI();fitStart();
 </script>
 </body>
