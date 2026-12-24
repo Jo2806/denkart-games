@@ -1,0 +1,16 @@
+{
+  "id": "./zielzahl.html",
+  "name": "Zielzahl",
+  "short_name": "Zielzahl",
+  "lang": "de",
+  "start_url": "./zielzahl.html",
+  "scope": "./zielzahl.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    { "src": "zielzahl-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "zielzahl-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
