@@ -544,16 +544,17 @@ html.lt{--k0:#dfe1e6;--kl:#b9bcc5;--kd:#a9adb7;--kx:#7b7f89;--kh:#1f5c9e}
 html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
 /* Zoom with two fingers (Groß and Mega): the board grows inside its tile, the tile keeps its size and cuts it off */
 .gs-tile{touch-action:none}#brd{transform-origin:0 0}
-/* The tile and the keys are layers of their own, and the tile cuts off from the start: otherwise Safari on the iPhone repaints parts of
-   the enlarged board over the line above the digits and leaves holes in its text (Jo, 2026-12-24) */
-.gs-tile.zc{overflow:hidden;contain:paint;will-change:transform}#app:has(.zc) .gs-keys{will-change:transform}
+.gs-tile.zo{overflow:hidden}
 /* Digits that fit the two chosen sums */
-#km{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+/* The hint and the two buttons always stay in the page and only fade: when the hint replaced the buttons, Safari on the iPhone
+   repainted just the places of the two old buttons, and the 6px between them stayed empty in the middle of the text (Jo, 2026-12-24) */
+#km{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
 #km button{min-width:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:99px;background:var(--gs-bar);font:500 13px Geist,system-ui,sans-serif;color:var(--gs-md);white-space:nowrap;overflow:hidden}
 #km i{font-style:normal;font-weight:600;color:var(--gs-g)}#km b{font-weight:600;color:var(--gs-tx)}#km em{font:500 13px "Geist Mono",monospace;color:var(--gs-tx);letter-spacing:.02em}
-#km .no{grid-column:1/-1;color:var(--gs-dim);background:none}
-html.lt #km button:not(.no){box-shadow:inset 0 0 0 1px #cfd0d6}html.hc #km button:not(.no){box-shadow:inset 0 0 0 1.5px #000}
-@media(max-width:380px){#km button{font-size:12px;gap:4px}#km em{font-size:12px}}
+#km .no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px Geist,system-ui,sans-serif;color:var(--gs-dim);white-space:nowrap;pointer-events:none;opacity:0;will-change:opacity}
+#km.un .no{opacity:1}#km.un button{opacity:0;pointer-events:none}
+html.lt #km button{box-shadow:inset 0 0 0 1px #cfd0d6}html.hc #km button{box-shadow:inset 0 0 0 1.5px #000}
+@media(max-width:380px){#km .no{font-size:12px}#km button{font-size:12px;gap:4px}#km em{font-size:12px}}
 @media(max-height:700px){#km{margin-bottom:6px}#km button{height:26px}}
 .kml{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:0 0 16px}.kml span{padding:7px 0;border-radius:10px;background:var(--tile);border:1px solid var(--line);text-align:center;font:500 15px "Geist Mono",monospace;letter-spacing:.06em}.kml span.us{opacity:.4;text-decoration:line-through}
 .hbox h3.kmh{margin:0 0 8px;font-size:16px}
@@ -590,7 +591,7 @@ html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
   <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
   <div class="gs-keys">
-  <div id="km" class="ctl"></div>
+  <div id="km" class="ctl un"><button></button><button></button><span class="no">Feld antippen: passende Kombinationen</span></div>
   <div id="pad" class="ctl"></div>
   <div class="pr ctl" id="act">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
@@ -947,12 +948,11 @@ function runState(){const full=G.units.map((u,k)=>setOf(k)),sum=new Set(),rep=ne
 // Combinations that still fit run k: with its digits so far and without the ones used up in other runs
 function kmSets(k,full){const us=new Set(full.filter((m,j)=>m&&j!==k));return SC.sets(G,v,k).filter(m=>!us.has(m))}
 const digs=m=>{let s="";for(let d=1;d<10;d++)if(m>>d-1&1)s+=d;return s};
-let kmH="";function kmUI(full){const e=$("km");e.hidden=!cfg.km;if(!cfg.km)return;let h="";
-  if(sel<0)h='<button class="no" tabindex="-1">Feld antippen: passende Kombinationen</button>';
-  else h=G.cu[sel].map(k=>{const S=kmSets(k,full),t=S.map(digs).join(" · ");return'<button data-k="'+k+'"><i>'+(G.kind[k]==="row"?"→":"↓")+"</i><span><b>"+G.sum[k]+"</b> in "+G.units[k].length+":</span>"+(!S.length?"keine":t.length<=11?"<em>"+t+"</em>":S.length+" Möglichkeiten")+"</button>"}).join("");
-  if(h!==kmH){kmH=h;e.innerHTML=h}}
+function kmUI(full){const e=$("km"),B=e.querySelectorAll("button");e.hidden=!cfg.km;if(!cfg.km)return;e.classList.toggle("un",sel<0);B.forEach(b=>b.tabIndex=sel<0?-1:0);if(sel<0)return;
+  G.cu[sel].forEach((k,q)=>{const S=kmSets(k,full),t=S.map(digs).join(" · "),h="<i>"+(G.kind[k]==="row"?"→":"↓")+"</i><span><b>"+G.sum[k]+"</b> in "+G.units[k].length+":</span>"+(!S.length?"keine":t.length<=11?"<em>"+t+"</em>":S.length+" Möglichkeiten");
+    if(B[q].dataset.h!==h){B[q].dataset.h=h;B[q].innerHTML=h}})}
 // Tap on the line: all combinations of the run, the used up ones crossed out
-$("km").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||won)return;const f=runState().full;
+$("km").onclick=e=>{const b=e.target.closest("button");if(!b||won||sel<0)return;const f=runState().full;
   showM('<div class="hh"><h2>Kombinationen</h2><button class="hx">✕</button></div>'+G.cu[sel].map(k=>{const ok=new Set(kmSets(k,f));return'<h3 class="kmh">'+(G.kind[k]==="row"?"→ ":"↓ ")+G.sum[k]+" in "+G.units[k].length+' Feldern</h3><div class="kml">'+SC.CB[G.units[k].length][G.sum[k]].map(m=>"<span"+(ok.has(m)?"":' class="us"')+">"+digs(m)+"</span>").join("")+"</div>"}).join("")+"<p>Durchgestrichen: passt nicht zu deinen Ziffern oder steht schon an einer anderen Stelle. Jede Kombination kommt im ganzen Rätsel nur einmal vor.</p>")};
 let repN=0;
 function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const focus=fdg||(cfg.hz&&sel>=0&&!hzOff?v[sel]:0),cf=cfg.cf||won?conflicts():null,VL=vLvl(),rs=runState();let filled=0;
@@ -995,32 +995,35 @@ let AC=null;const shown=i=>v[i]?0:cfg.au?(AC[i]&~ex[i]):nt[i];
 function push(){hist.push(snap());if(hist.length>400){const k=hist.length-400;hist.splice(0,k);VAR.forEach(x=>x.h=Math.max(0,x.h-k))}}
 function cellAt(x,y){const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest(".c"):null;return c&&c.closest("#brd")?+c.dataset.i:-1}
 let pdn=false;
+// Tap on a cell: select it, or deselect it if it is selected already. In Groß and Mega the cell waits in pend until the finger lifts,
+// because a second finger may follow to zoom
+let pend=-1;function pick(i){hzOff=false;sel=sel===i?-1:i;fdg=0;render()}
 // ---- Zoom (Groß and Mega): two fingers enlarge and move the board, one finger moves it once it is enlarged ----
 // zk: scale, zx/zy: shift in layout px, zp: fingers on the tile, zs: what was selected before the finger came down (a zoom or a move must not change it)
 const ZMAX=2.6,zp=new Map(),zT=document.querySelector(".gs-tile"),zOk=()=>!!P&&!won&&(gSz==="gross"||gSz==="mega");let zk=1,zx=0,zy=0,zs=null,zmv=false;
 function zSet(k,x,y){const b=$("brd"),w=b.offsetWidth,h=b.offsetHeight;zk=Math.max(1,Math.min(ZMAX,k));zx=Math.min(0,Math.max(w-w*zk,x));zy=Math.min(0,Math.max(h-h*zk,y));
-  b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zc",gSz==="gross"||gSz==="mega")}
+  b.style.transform=zk>1?"translate("+zx.toFixed(1)+"px,"+zy.toFixed(1)+"px) scale("+zk.toFixed(3)+")":"";zT.classList.toggle("zo",zk>1)}
 // Point on the screen in layout px, measured from the top left corner of the board at its normal size
 function zPt(x,y){const q=zT.getBoundingClientRect(),b=$("brd");return[(x-q.left)/Z-b.offsetLeft,(y-q.top)/Z-b.offsetTop]}
 function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(x0-zx)*f,y-(y0-zy)*f)}
 function zBack(){if(!zs)return;sel=zs[0];fdg=zs[1];zs=null;render()}
 // Cell i comes into view (hint, arrow keys)
 function zShow(i){if(zk<=1||i<0)return;const c=cells[i],b=$("brd"),m=8,s=c.offsetWidth*zk,f=(z,o,len)=>{const p=o*zk+z;return p<m?z+m-p:p+s>len-m?z-(p+s-len+m):z};zSet(zk,f(zx,c.offsetLeft,b.offsetWidth),f(zy,c.offsetTop,b.offsetHeight))}
-zT.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zs=[sel,fdg];zmv=false}zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){zmv=true;pdn=false;zBack()}},true);
+zT.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zs=[sel,fdg];zmv=false}zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){zmv=true;pdn=false;pend=-1;zBack()}},true);
 addEventListener("pointermove",e=>{const o=zp.get(e.pointerId);if(!o||!zOk())return;
   if(zp.size>=2){const a=[...zp.values()].slice(0,2);if(!a.includes(o))return;const q=a[a[0]===o?1:0],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]),A=zPt((o[0]+q[0])/2,(o[1]+q[1])/2),B=zPt((e.clientX+q[0])/2,(e.clientY+q[1])/2);
     zAt(zk*d1/d0,B[0],B[1],A[0],A[1]);o[0]=e.clientX;o[1]=e.clientY}
-  else if(zk>1){if(!zmv){if(Math.hypot(e.clientX-o[0],e.clientY-o[1])<9)return;zmv=true;zBack()}
+  else if(zk>1){if(!zmv){if(Math.hypot(e.clientX-o[0],e.clientY-o[1])<9)return;zmv=true;pend=-1;zBack()}
     zSet(zk,zx+(e.clientX-o[0])/Z,zy+(e.clientY-o[1])/Z);o[0]=e.clientX;o[1]=e.clientY}});
 ["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{if(zp.delete(e.pointerId)&&!zp.size&&zk<1.06)zSet(1,0,0)}));
 // Trackpad on the computer (pinch arrives as a wheel event with Ctrl); Safari must not zoom the page itself
 zT.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDefault();const p=zPt(e.clientX,e.clientY);zAt(zk*Math.exp(-e.deltaY*.01),p[0],p[1],p[0],p[1])}else if(zk>1){e.preventDefault();zSet(zk,zx-e.deltaX/Z,zy-e.deltaY/Z)}},{passive:false});
 ["gesturestart","gesturechange"].forEach(t=>zT.addEventListener(t,e=>e.preventDefault()));
-$("brd").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;hzOff=false;if(sel===i){sel=-1;fdg=0;render();return}sel=i;fdg=0;render()});
+$("brd").addEventListener("pointerdown",e=>{if(won||!P||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;if(zOk())pend=i;else pick(i)});
 // Tap beside the board: deselect, so the digit keys only highlight
 $("bw").addEventListener("pointerdown",e=>{if(won||!P||e.target.closest(".c"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
-$("brd").addEventListener("pointermove",e=>{if(!pdn||zk>1||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==sel){sel=i;hzOff=false;render()}});
-addEventListener("pointerup",()=>{pdn=false});addEventListener("pointercancel",()=>{pdn=false});
+$("brd").addEventListener("pointermove",e=>{if(!pdn||zk>1||zp.size>1)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==pend&&i!==sel){pend=-1;sel=i;hzOff=false;render()}});
+addEventListener("pointerup",()=>{pdn=false;if(pend>=0){const i=pend;pend=-1;if(P&&!won)pick(i)}});addEventListener("pointercancel",()=>{pdn=false;pend=-1});
 $("brd").addEventListener("animationend",e=>{const c=e.target.closest&&e.target.closest(".c");if(c)c.classList.remove("fl","ad");if(e.target.id==="brd")e.target.classList.remove("vin")});
 // Digit keys: tap enters the digit (or only highlights it when no editable cell is selected);
 // press and hold only highlights all cells and notes with this digit, without entering it
