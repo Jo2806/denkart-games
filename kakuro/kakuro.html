@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kakuro</title>
+<meta name="claude:search" content="Kakuro for iPhone and iPad (portrait): a crossword with sums instead of words. Digits 1 to 9 in every run add up to its sum, no digit twice in a run, and every combination of digits only once in the whole puzzle. Four sizes (6x6, 9x9, 10x13, 12x16), three difficulty levels, notes, auto notes, possible combinations, hints, check, nested what-if variants, pause, local highscores.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Kakuro von 6×6 bis 12×16 mit Varianten, Notizen und Bestenliste.">
+<meta property="og:title" content="Kakuro">
+<meta property="og:description" content="Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, drei Schwierigkeitsstufen, Notizen und Bestenliste.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jo2806.github.io/denkart-games/kakuro/kakuro.html">
+<meta property="og:image" content="https://jo2806.github.io/denkart-games/kakuro/kakuro-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1c1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kakuro">
+<script>
+// Theme (dk-th, shared by all Denkart games: dark, light, contrast): set before the first paint, so nothing flashes in the wrong colors
+(function(){var t="dark";try{t=localStorage.getItem("dk-th")||"dark"}catch(e){}
+var r=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),b=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+if(t==="light"){r.classList.add("lt");if(m)m.content="#f0f0f2";if(b)b.content="default"}
+else if(t==="contrast"){r.classList.add("hc");if(m)m.content="#ffffff";if(b)b.content="default"}})();
+</script>
+<link rel="manifest" href="kakuro.webmanifest">
+<link rel="apple-touch-icon" id="icon" href="">
+<link rel="icon" id="fav" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+<script>
+// Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the top line gets a minimum (html.iostab)
+(function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
+// Opened from the start page: a late second tap on the tile lands here and must not press a button
+(function(){try{var t=+sessionStorage.getItem("dk-tap"),n=Date.now();sessionStorage.removeItem("dk-tap");if(!t||n-t>8000)return;var u=Math.max(t+1100,n+350);
+["click","pointerdown","pointerup","touchstart","touchend"].forEach(function(k){addEventListener(k,function(e){if(Date.now()<u){e.stopImmediatePropagation();if(k==="click")e.preventDefault()}},{capture:true,passive:k!=="click"})})}catch(e){}})();
+</script>
+<style>
+:root{--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--line:#3b3c40;--tx:#ece8df;--dim:#8d8b86;--gold:#c9b17a;--gold-d:#2a2519;--red:#c0645c;--cu:#7cc4a4;color-scheme:dark;box-sizing:border-box;--z:1;--sab:calc(env(safe-area-inset-bottom,0px) / var(--z));--sat:calc(env(safe-area-inset-top,0px) / var(--z));--st:calc(var(--sat) + 20px);--bp:max(0px,calc(var(--sab) - var(--gapb,0px)))}
+/* Colors of the board, the digits and the gold buttons; the themes Hell (html.lt) and Kontrast (html.hc) at the end of this style set their own */
+:root{--c0:#26272a;--cg:#2e2f33;--gl:#35363a;--gb:#5a5b60;--gr:#63646a;--ow:#c9b17a;--gv:#f1ece1;--bd:#ef8a7e;--er:#b5544c;--er2:#e07a6c;--ar:#24303d;--arg:#2b3846;--sm:#355270;--smg:#3b5b7c;--smt:#e4f0ff;--sl:#2f4257;--sls:#40658c;--sr:#c9b17a;--nt:#a7a39a;--nh:#4d78a3;--fl:#5a4a28;--wc:#c9b17a;--wg:#d8c391;--wb:#8f7c50;--wt:#1b1c1e;--xr:rgba(201,177,122,.12);--xd:rgba(201,177,122,.2);--xm:rgba(201,177,122,.17);--xl:rgba(214,192,140,.28);--xw:rgba(201,177,122,.6);--ct:#ddd7c9;--ml:#3a3b3f;--mb:#66676c;--vh:#28292d;--vt:#17181a;--go:#c9b17a;--gt:#1b1c1e;--bt:#cfcac0;--pp:#232427;--ti:#e2ddd2;--vs:#fff;--ms:#463b26;--cgl:#9c978d;--cgs:#c9b17a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;color:var(--tx);font-family:Geist,-apple-system,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+html{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0.02 0 0 0 0.0959 0.02 0 0 0 0.0998 0.02 0 0 0 0.1076 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{padding-top:calc(var(--sat) + 12px);padding-bottom:var(--bp);background:transparent}
+/* iPad portrait: the whole phone layout is drawn larger (scale --z, set by setZ()), the iPhone stays as it is */
+body.zm{width:calc(100% / var(--z));height:calc(100% / var(--z));transform:scale(var(--z));transform-origin:0 0}
+/* Safe top line (--st): status bar / Dynamic Island + 20px. Banner, lists, popups and toasts at the top edge start there, never higher; the page layout (body) stays at + 12px, an open game in the installed app starts lower (html.gt) */
+html.iostab:not(.zm){--st:max(calc(var(--sat) + 20px),72px)}
+/* Backdrops: an extra strip below, so the dimming always reaches the real bottom edge in the iPhone app, even when iOS reports a too short window */
+#mo::after,#hs::after,#sp::after,#wn::after,#mdl::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+[hidden]{display:none!important}
+/* ---- Start screen ---- */
+/* Way back to the Denkart start page: the four tiles of its app icon, one in gold */
+.sub{color:var(--dim);margin:0 0 14px;font-size:14px;text-align:center}
+#demo .mb{width:var(--dw,200px)}#demo svg{width:var(--dw,200px);display:block}
+svg.ms text.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){svg.ms text.pop{animation:none}}
+/* Short screens (iPhone SE): no subtitle and slightly lower buttons */
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
+.df{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+#szs{grid-template-columns:repeat(4,1fr)}
+.len{height:46px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+.len small{font:500 11px "Geist Mono",monospace;opacity:.65}
+.len.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+.len .dia{margin-bottom:3px}
+.len.off{opacity:.3;pointer-events:none}
+/* Game type: a field in the look of a selected chip, opens a list with a small preview per type */
+#mdl{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));z-index:12;background:rgba(10,10,11,.6);animation:mdf .18s ease-out}
+@keyframes mdf{from{opacity:0}}
+.mdb{position:absolute;background:var(--pp);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow-y:auto;animation:mdu .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes mdu{from{opacity:0;transform:translateY(10px)}}
+.mo{width:100%;display:flex;align-items:center;gap:12px;padding:7px 8px 7px 12px;border-radius:11px;text-align:left;min-height:64px;background:transparent;border:1px solid transparent}
+.mo+.mo{margin-top:2px}
+.mo .t{flex:1;min-width:0;line-height:1.25}.mo b{display:block;font-weight:600;font-size:15.5px}.mo small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.mo svg{width:52px;height:52px;flex:none;display:block}
+.mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
+.main{width:100%;height:50px;border-radius:14px;background:var(--go);color:var(--gt);font-weight:600;font-size:16px;margin-top:6px}
+.main.ghost{background:var(--panel);border:1px solid var(--line);color:var(--tx)}
+.main.dng{background:#8a4a4a;color:#fff}
+/* ---- Game ---- */
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 12px 10px}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:18px;padding:0;display:flex;align-items:center;justify-content:center}
+.ib svg{display:block;flex:none}
+/* Pause: board, keypad and buttons are blurred so nobody can keep solving; the top bar stays usable */
+#pz{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#pz[hidden]{display:none}
+#pzb{display:flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:16px;background:var(--go);color:var(--gt);font-weight:600;font-size:18px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#pz small{color:var(--dim);font:500 13px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+@keyframes bump{0%{transform:scale(1)}18%{transform:scale(1.14);color:#e08a6a}100%{transform:scale(1)}}
+#pen{position:absolute;right:6px;top:44px;z-index:5;pointer-events:none;opacity:0;font:600 13px "Geist Mono",monospace;color:#e8a283;background:#2a2220;border:1px solid #7a4d3c;border-radius:999px;padding:3px 9px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#pen.on{animation:pen 1.7s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pen{0%{opacity:0;transform:translateY(-14px) scale(.6)}14%{opacity:1;transform:translateY(0) scale(1.12)}26%{transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(6px) scale(1)}100%{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){#tm.bump{animation:none}#pen.on{animation:penr 1.4s linear forwards}@keyframes penr{0%,80%{opacity:1}100%{opacity:0}}}
+/* Title, info line and variant strip are centered in the free space above the board */
+/* iPad: slightly tighter around the board, so the board itself gets larger */
+/* Board: boxes with a wider gap than the cells, so the box borders stand out */
+#brd{position:relative;display:grid;gap:1px;padding:1px;touch-action:none;--cs:36px;--ks:12px}
+/* Every cell draws its own line into the gap, so the black cells without a sum stay part of the tile */
+#brd .c,#brd .k{outline:1px solid var(--kl)}
+#brd .c.sel{z-index:1}
+/* Cells with sums: across at the top right, down at the bottom left */
+.k{position:relative;pointer-events:none;background:linear-gradient(to bottom left,transparent calc(50% - .6px),var(--kd) calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px)),var(--k0)}
+.k s{position:absolute;text-decoration:none;font:600 var(--ks)/1 "Geist Mono",ui-monospace,monospace;letter-spacing:-.04em;color:var(--gv);transition:color .25s}
+.k s.a{right:8%;top:9%}.k s.d{left:8%;bottom:9%}
+.k s.dn{color:var(--kx);font-weight:500}.k s.on{color:var(--kh)}.k s.er{color:var(--bd)}
+.c{position:relative;background:var(--c0);display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;min-height:0}
+.c .v{font:500 calc(var(--cs)*.6)/1 "Geist Mono",ui-monospace,monospace;color:var(--ow);pointer-events:none}
+.c.hn .v{color:var(--gv);font-weight:600}
+/* Highlights: row, column and box of the selected cell in a cool slate blue (as the group highlight in Brücken),
+   equal digits in a lighter blue, the selected cell with a gold frame */
+.c.ar{background:var(--ar)}
+.c.sm{background:var(--sm)}
+.c.sm .v{color:var(--smt)}
+.c.sel{background:var(--sl);box-shadow:inset 0 0 0 2px var(--sr)}
+.c.sel.sm{background:var(--sls)}
+.c.cf .v{color:var(--bd)}
+.c.er{box-shadow:inset 0 0 0 2px var(--er)}
+.c.sel.er{box-shadow:inset 0 0 0 2px var(--er2)}
+.nt{position:absolute;inset:1px;display:grid;pointer-events:none}
+.nt i{display:flex;align-items:center;justify-content:center;font:500 var(--nf,10px)/1 "Geist Mono",ui-monospace,monospace;font-style:normal;color:var(--nt)}
+.nt i.h{color:#fff;background:var(--nh);border-radius:3px}
+/* Own note of a digit that is already placed in a row, column or box: stays, but clearly faded */
+.nt i.x{opacity:.28}
+.c.fl{animation:fl .9s ease-out both}
+@keyframes fl{0%{background:var(--fl)}100%{}}
+#brd.won .c .v{color:var(--wt)}
+#brd.won .c{background:var(--wc);transition:background .5s}
+#brd.won .k{opacity:.75;transition:opacity .5s}
+/* Variants: every level has its own jewel tone (amethyst, aqua, rose). Changed cells are hatched, digits glow in the level color,
+   the board gets a glowing frame and the header shows the levels as a branch strip. */
+:root{--v1:#ab93ea;--v1l:#d3c4fb;--v1a:rgba(171,147,234,.34);--v2:#5fbad8;--v2l:#b2e4f3;--v2a:rgba(95,186,216,.32);--v3:#e68ba8;--v3l:#f8c6d6;--v3a:rgba(230,139,168,.32)}
+.c.v1{--c:var(--v1);--cl:var(--v1l);--ca:var(--v1a)}.c.v2{--c:var(--v2);--cl:var(--v2l);--ca:var(--v2a)}.c.v3{--c:var(--v3);--cl:var(--v3l);--ca:var(--v3a)}
+.c.v1,.c.v2,.c.v3{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent) 0 3px,transparent 3px 8px),var(--vh)}
+.c.v1.sel,.c.v2.sel,.c.v3.sel{box-shadow:inset 0 0 0 2px var(--c)}
+/* Helping highlights stay visible inside a variant: the blue tone shows through the hatching */
+.c.v1.ar,.c.v2.ar,.c.v3.ar{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent) 0 3px,transparent 3px 8px),var(--ar)}
+.c.v1.sel,.c.v2.sel,.c.v3.sel{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent) 0 3px,transparent 3px 8px),var(--sl)}
+.c.v1.sm,.c.v2.sm,.c.v3.sm{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent) 0 3px,transparent 3px 8px),var(--sm)}
+.c.v1.sel.sm,.c.v2.sel.sm,.c.v3.sel.sm{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent) 0 3px,transparent 3px 8px),var(--sls)}
+.c.v1.sm .v,.c.v2.sm .v,.c.v3.sm .v{color:var(--vs)}
+.c.v1 .v,.c.v2 .v,.c.v3 .v{color:var(--cl);text-shadow:0 0 10px var(--ca),0 0 2px var(--c)}
+/* Notes: only the note digits added inside a variant take its color */
+.nt i.q1{color:var(--v1)}.nt i.q2{color:var(--v2)}.nt i.q3{color:var(--v3)}
+.nt i.q1,.nt i.q2,.nt i.q3{font-weight:600}
+.c.cf.v1 .v,.c.cf.v2 .v,.c.cf.v3 .v{color:var(--bd);text-shadow:none}
+#brd.vl1{--c:var(--v1);--ca:var(--v1a)}#brd.vl2{--c:var(--v2);--ca:var(--v2a)}#brd.vl3{--c:var(--v3);--ca:var(--v3a)}
+#brd.vl1,#brd.vl2,#brd.vl3{outline:2px solid var(--c);outline-offset:3px;box-shadow:0 0 0 3px var(--bg),0 0 30px 4px var(--ca);transition:box-shadow .4s}
+#brd.vin{animation:vin .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{0%{outline-offset:12px;outline-color:transparent;box-shadow:0 0 0 3px var(--bg),0 0 0 0 transparent}45%{box-shadow:0 0 0 3px var(--bg),0 0 46px 10px var(--ca)}100%{outline-offset:3px}}
+.c.vx .v,.c.vx .nt{animation:vx .32s ease-in forwards}
+@keyframes vx{to{transform:scale(.2) rotate(-8deg);opacity:0;filter:blur(2px)}}
+.c.ad .v{animation:adv .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes adv{0%{color:var(--f);text-shadow:0 0 14px var(--fa);transform:scale(1.35)}100%{transform:scale(1)}}
+.vtr{display:flex;align-items:center;justify-content:center;animation:vtin .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes vtin{from{opacity:0;transform:translateY(-6px)}}
+.vn{--c:var(--gold);--ca:rgba(201,177,122,.3);height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));display:flex;align-items:center;gap:6px;font:500 12px Geist,system-ui,sans-serif;white-space:nowrap;flex:none;transition:.3s}
+.vn i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.vn.cur{background:linear-gradient(155deg,var(--cl,var(--c)),var(--c) 70%);color:var(--vt);font-weight:600;box-shadow:0 0 16px var(--ca);animation:vnin .45s cubic-bezier(.2,.8,.3,1)}
+.vn.cur i{background:var(--vt)}
+.vn.bad{animation:vbad 1.2s ease-in-out 2}
+@keyframes vbad{50%{box-shadow:0 0 0 3px rgba(224,110,96,.55),0 0 18px rgba(224,110,96,.6)}}
+@keyframes vnin{from{transform:scale(.6);opacity:0}}
+.vk{width:18px;height:2px;flex:none;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b));opacity:.85}
+.vn1{--c:var(--v1);--cl:var(--v1l);--ca:var(--v1a)}.vn2{--c:var(--v2);--cl:var(--v2l);--ca:var(--v2a)}.vn3{--c:var(--v3);--cl:var(--v3l);--ca:var(--v3a)}
+/* Variant dialog */
+.vbox{--c:var(--v1);--cl:var(--v1l);--ca:var(--v1a);border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 0 0 1px rgba(0,0,0,.3),0 20px 60px rgba(0,0,0,.6),0 0 40px var(--ca);animation:vbox .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes vbox{from{transform:translateY(14px) scale(.97);opacity:0}}
+.vbox.l2{--c:var(--v2);--cl:var(--v2l);--ca:var(--v2a)}.vbox.l3{--c:var(--v3);--cl:var(--v3l);--ca:var(--v3a)}
+.vbox h2{display:flex;align-items:center;gap:10px;color:var(--c)}
+.vbox .vt2{display:flex;align-items:center;justify-content:center;margin:2px 0 14px}
+.vst{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
+.vst span{font:500 12px "Geist Mono",monospace;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.vst b{color:var(--c);font-weight:600}
+.vb{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:11px 14px;margin-top:8px;border-radius:14px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:16px;font-weight:600}
+.vb svg{flex:none}
+.vb small{display:block;font-size:12.5px;font-weight:400;color:var(--dim);margin-top:2px}
+.vb.pri{background:linear-gradient(155deg,var(--cl),var(--c) 70%);border-color:transparent;color:var(--vt);box-shadow:0 6px 22px var(--ca)}
+.vb.pri small{color:inherit;opacity:.8}
+/* ---- Digit pad and actions ---- */
+#pad{display:grid;gap:4px;flex:none;margin-bottom:14px}
+.nb{-webkit-touch-callout:none;height:52px;min-width:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;position:relative}
+.nb b{font:500 23px/1 "Geist Mono",ui-monospace,monospace;color:var(--tx)}
+.nb.on{border-color:var(--gold);background:var(--gold-d)}
+.nb.on b{color:var(--gold)}
+#pad.nm .nb b{color:var(--gold);font-size:17px;transform:translate(-30%,-18%);font-weight:500}
+#pad.nm .nb{border-style:dashed;border-color:#5a5040}
+#pad.nm .nb.on{border-style:solid;border-color:var(--gold)}
+.pr{display:flex;gap:4px;flex:none}
+.pb{flex:1;min-width:0;height:54px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;letter-spacing:-.02em;color:var(--dim);padding:0;transition:border-color .3s,background .3s,color .3s,box-shadow .3s}
+.pb2{gap:2px}
+.pb2 span{line-height:1.05;text-align:center}
+.pb b{display:flex;align-items:center;justify-content:center;height:24px;color:var(--tx)}
+.pb.on{border-color:var(--gold);background:var(--gold-d);color:var(--gold)}
+.pb.on b{color:var(--gold)}
+#va.vo1{--c:var(--v1);--ca:var(--v1a)}#va.vo2{--c:var(--v2);--ca:var(--v2a)}#va.vo3{--c:var(--v3);--ca:var(--v3a)}
+#va.vo1,#va.vo2,#va.vo3{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel));box-shadow:0 0 14px var(--ca)}
+#va.vo1 b,#va.vo2 b,#va.vo3 b{color:inherit}
+/* ---- Dialogs ---- */
+/* Update banner: appears when a newer version is online; a tap saves the round and reloads */
+#upd{--ut:var(--st);position:fixed;left:50%;top:var(--ut);transform:translate(-50%,calc(-100% - var(--ut) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:40;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s;text-align:left}
+#upd.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+#upd span{white-space:nowrap}#upd small{display:block;font-weight:500;font-size:12px;opacity:.85}
+/* "Was ist neu": button stays at the bottom, only the list scrolls */
+#wn{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(var(--bp) + var(--gapb,0px) + 16px);z-index:16}
+#wn .hbox{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16px;text-align:left}#wnb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -20px;padding:0 20px}
+#wn .wv{font:500 12px "Geist Mono",monospace;color:var(--gold);letter-spacing:.04em;margin:-6px 0 12px}
+#wnok{flex:none;width:100%;height:48px;border-radius:14px;background:var(--go);color:var(--gt);font-weight:600;font-size:16px;margin:12px 0 0}
+.wni{margin:0 0 18px}.wni>b{display:block;font-size:16px;font-weight:600;margin:0 0 4px;color:var(--tx)}#wn .wni p{margin:0;font-size:14.5px;line-height:1.45;color:var(--bt)}
+.wns{margin:0 0 6px}.wns+.wns{border-top:1px solid var(--line);padding-top:16px}.wnh{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}.wnh span{font:600 12.5px "Geist Mono",monospace;color:var(--gold);padding:0;letter-spacing:.02em}.wnh small{font-size:13px;color:var(--dim)}
+details.wns summary{list-style:none;cursor:pointer;flex-wrap:wrap;margin:0}details.wns summary::-webkit-details-marker{display:none}
+details.wns summary em{flex-basis:100%;font-style:normal;font-size:13.5px;color:var(--bt);margin-top:6px;padding-right:24px;position:relative}
+details.wns summary em::after{content:"";position:absolute;right:4px;top:3px;width:7px;height:7px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s}
+details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wns[open] summary{margin-bottom:12px}details.wns:not([open]){padding-bottom:14px}
+.wnh strong{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(58,111,208,.18);color:#8fb0ee;border:1px solid rgba(58,111,208,.5)}.wns:not(.nw) .wnh span{color:var(--dim)}
+.wnpic{display:flex;justify-content:center;align-items:center;gap:12px;min-height:84px;margin:0 0 12px;padding:10px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,rgba(201,177,122,.12),rgba(201,177,122,0) 62%),#1e1f21;overflow:hidden}
+.wnpic img{display:block;max-width:100%;max-height:180px}.wnpic img.wico{width:60px;height:60px;border-radius:14px}.wnpic img.wog{border-radius:8px;max-height:150px}
+.wnb{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12.5px;font-weight:600;line-height:1.2;box-shadow:0 8px 22px rgba(0,0,0,.5);white-space:nowrap}.wnb small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.wnw{width:150px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.wnw b{display:block;font-size:12px;margin-bottom:7px}.wnw i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:5px}.wnw i.s{width:60%}
+.wnw u{display:block;text-decoration:none;font:500 9px "Geist Mono",monospace;color:var(--gold);margin-top:7px}
+/* Pictures in "Was ist neu", built from the game's own cells, boards and buttons */
+.wms svg.ms{width:56px}.wms.big svg.ms{width:130px}
+.wdev{border:2px solid #4a4b50;background:#1b1c1e;display:flex;align-items:center;justify-content:center}.wdev.pad{width:96px;height:124px;border-radius:12px}.wdev.ph{width:58px;height:110px;border-radius:12px}.wdev.pad svg.ms{width:76px}.wdev.ph svg.ms{width:44px}
+.wcol{display:flex;flex-direction:column;gap:4px;align-items:center}.wtag{font:500 10px "Geist Mono",monospace;color:var(--gold)}
+.wpb{display:flex;gap:6px;width:150px}.wpb .pb{height:54px}.wpb .nb{flex:1;height:48px}
+.wtg{width:270px}.wtg .tgl{height:36px;font-size:12.5px;white-space:nowrap;pointer-events:none}
+.wver{font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;padding:4px 0 6px}
+.wapp{display:flex;flex-direction:column;align-items:center;gap:4px}.wapp small{font-size:10px;color:var(--tx)}
+#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:92%;text-align:center}
+html.gt.gs #toast{top:calc(var(--st) + 64px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.vt{border-color:var(--tc)}
+#mo,#hs,#sp{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(var(--bp) + var(--gapb,0px) + 16px);z-index:12}
+#sp{z-index:15}
+.hbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:100%;overflow-y:auto}
+.hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hh h2{margin:0;font-size:24px}
+.hx{width:36px;height:36px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:16px;flex:none}
+.hbox p{color:var(--dim);margin:0 0 14px;font-size:14px;line-height:1.45}
+.hbox p b{color:var(--tx);font-weight:600}
+.hbox p.stt{font-size:13px;margin:0 0 10px}
+.tgl{display:flex;align-items:center;gap:12px;height:40px;width:100%;font-size:14.5px;color:var(--tx);padding:0;background:transparent;border:0;text-align:left}
+.sw{position:relative;width:52px;height:30px;border-radius:999px;background:var(--tile);border:1px solid var(--line);flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--dim);transition:.2s}
+.tgl.on .sw{background:var(--gold-d);border-color:var(--gold)}
+.tgl.on .sw::after{left:25px;background:var(--gold)}
+/* Switch with a title and a short explanation (Uhr anzeigen) */
+.tgl.tx{height:auto;min-height:40px;padding:6px 0;align-items:center}.tgl.tx span.t{display:block;line-height:1.3}.tgl.tx span.t small{display:block;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.35}
+.hbox p.thn{font-size:12.5px;margin:4px 0 6px}
+.hsn{margin-bottom:12px}
+.hsm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px 8px;padding:0 10px}
+.hsm::-webkit-scrollbar{display:none}
+.hsm .len{flex:none;height:34px;padding:0 13px;border-radius:999px;font-size:13.5px}
+.hsz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hsz .len{height:38px;border-radius:10px;font-size:15px}
+.spb svg.ms{width:min(320px,78vw);max-height:66vh;display:block;margin:0 auto}
+#hs{padding:12px 8px}
+#hs .hbox{padding:16px 10px}
+.hst{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow-x:auto;overflow-y:hidden;text-align:center}
+.hst.sm{max-height:min(34vh,250px);overflow-y:auto;margin-top:8px}
+.hs{width:100%;border-collapse:separate;border-spacing:0;font:500 12px "Geist Mono",monospace;white-space:nowrap}
+.hs th{background:var(--panel);font:500 10px Geist,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);height:30px;padding:0 3px;position:sticky;top:0;z-index:1}
+.hs td{height:34px;padding:0 3px;border-top:1px solid var(--line)}
+.hs td .dia{vertical-align:-1px}
+.hs tr.rw{cursor:pointer}
+.hs tr.rw td:nth-child(4){text-decoration:underline dotted var(--dim);text-underline-offset:3px}
+.hs tr.tp td:first-child{color:var(--gold);font-weight:700}
+.hs tr.hl td{background:var(--gold-d);color:var(--gold);font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.hs tr.hl td:first-child{border-left:1px solid var(--gold)}
+.hs tr.hl td:last-child{border-right:1px solid var(--gold)}
+/* Last place: the frame follows the rounded corners of the list (radius of .hst minus its border) */
+.hs tr.hl:last-child td:first-child{border-bottom-left-radius:var(--hr,11px)}
+.hs tr.hl:last-child td:last-child{border-bottom-right-radius:var(--hr,11px)}
+.hsf{margin-top:14px;text-align:center}
+.hsx0{height:34px;padding:0 14px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--dim);font-size:13px}
+.hsq p{color:var(--tx);font-size:14px;line-height:1.4;margin:0 0 10px}
+.hsb2{display:flex;gap:8px}
+.hsb2 .main{margin-top:0;height:46px;font-size:15px;flex:1}
+.hint{margin-top:8px;text-align:center;color:var(--dim);font-size:12px;line-height:1.45}
+.hse{padding:26px 10px;color:var(--dim);font-size:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.nhs{margin-top:2px;color:var(--gold);font-weight:600;font-size:15px}
+.spb{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:center}
+.spt{font:500 13px "Geist Mono",monospace;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+/* Mini board (start screen, solution view, help) */
+.mb{display:grid;gap:2px;padding:2px;background:var(--gb);border-radius:4px;aspect-ratio:1}
+.mb .bx{gap:1px}
+.mb i{display:flex;align-items:center;justify-content:center;background:var(--c0);font:500 var(--mf,12px)/1 "Geist Mono",ui-monospace,monospace;font-style:normal;color:var(--ow);aspect-ratio:1;min-width:0}
+.mb i.g{background:var(--cg);color:var(--gv);font-weight:600}
+.mb i.h{color:var(--bd)}
+.mb i.s{background:var(--ms);box-shadow:inset 0 0 0 1.5px var(--sr)}
+.mb i.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.4) both}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.mb i.pop{animation:none}}
+#sp .mb{width:min(320px,78vw)}
+.ex{display:flex;justify-content:center;margin:2px 0 14px}
+.ex .mb{width:170px}
+/* Anleitung wie bei Brücken: Spielarten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
+#mb.hlp{padding:20px 20px 12px;text-align:left}
+.hlp h3.sc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 10px;font-weight:500}
+.hsp{display:flex;gap:12px;align-items:center;border:1px solid transparent;border-radius:14px;padding:8px 10px;margin:0 -10px 4px}
+.hsp.on{background:var(--gold-d);border-color:var(--gold)}
+.hsp .mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.hsp .mi svg{width:44px;height:44px;display:block}
+.hsp h3{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--tx)}
+.hsp.on h3{color:var(--gold)}
+.hsp h3 small{font-size:12px;font-weight:400;color:var(--dim)}
+.hbox .hsp p{margin:0;font-size:13.5px;line-height:1.4;color:var(--dim)}
+.hbox .hsp.on p{color:var(--tx)}
+.hbox p.hn2{font-size:13px;margin:10px 0 0}
+.hi{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;line-height:1.35;color:var(--dim)}
+.hi b{color:var(--tx);font-weight:600}
+.hi .ic{flex:none;width:44px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--tx)}
+.hi .ic.k{width:40px;border-radius:10px;background:var(--tile);border:1px solid var(--line);margin:0 2px}
+.hi .ic svg{display:block;overflow:visible}
+/* ---- Darstellung: Dunkel, Hell, Kontrast (guide anleitungen/darstellung.md, colors as in Wordle) ---- */
+.thm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:14px;background:var(--tile);border:1px solid var(--line);text-align:left}
+.tho b{font-size:15px;font-weight:600;margin-top:8px}.tho small{font-size:12px;color:var(--dim)}
+.tho.on{background:var(--gold-d);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.tho.on b{color:var(--gold)}
+.thp{width:100%;height:84px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid}
+.thp i{display:block;font-style:normal}.thp .h{font:700 17px Geist,sans-serif;letter-spacing:-.02em}
+.thp>span{display:flex;gap:3px}.thp>span i{width:16px;height:16px;border-radius:4px}.thp i.c{background:#4f7a5a}.thp i.p{background:#a98a3f}
+.thp .b{width:62px;height:11px;border-radius:4px}
+.thp.dk{background:#1b1c1e;border-color:#3b3c40}.thp.dk .h{color:#c9b17a}.thp.dk>span i:last-child{background:#2d2e31;border:1px solid #3b3c40}.thp.dk .b{background:#c9b17a}
+.thp.lt0{background:#f0f0f2;border-color:#cfd0d6}.thp.lt0 .h{color:#876519}.thp.lt0>span i:last-child{background:#fff;border:1px solid #b9bbc3}.thp.lt0 .b{background:#d6b565}.thp.lt0 i.c{background:#4e9a5f}.thp.lt0 i.p{background:#c9a133}
+.thp.hc0{background:#fff;border:2px solid #000}.thp.hc0 .h{color:#000}.thp.hc0>span i:last-child{background:#fff;border:2px solid #000}.thp.hc0 .b{background:#ffd60a;border:1.5px solid #000}.thp.hc0 i.c{background:#178a3a}.thp.hc0 i.p{background:#ffc400}
+.wcog{display:flex;align-items:center;gap:12px}.wcog .thp{width:74px;height:58px;gap:4px}.wcog .thp .h{font-size:12px}.wcog .thp>span i{width:10px;height:10px;border-radius:3px}.wcog .thp .b{width:38px;height:7px}
+/* After the game: result bar and two buttons in place of the digit pad (guide anleitungen/spielende.md) */
+#endb{flex:none;padding:6px 0 4px}
+#res{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:15px;color:var(--dim)}
+#res span{flex:none}#res b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 clamp(15px,4.6vw,20px) "Geist Mono",monospace;color:var(--gold)}
+.finb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.finb .main{height:54px;min-width:0;max-width:none;margin:0;padding:0 8px;white-space:nowrap}
+#finh,#mb #cf{display:flex;align-items:center;justify-content:center;gap:8px}
+#app.end .ctl{display:none!important}
+.finb .wfb{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;font-size:14px}
+/* Settings: "Fertig" stays visible at the bottom, the options above it scroll */
+.xokb{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:4px 20px 20px;background:var(--panel)}
+/* Hell: soft neutral grey and white, dark grey text; gold stays the accent */
+html.lt{--bg:#f0f0f2;--panel:#ffffff;--tile:#ffffff;--line:#cfd0d6;--tx:#1d1e22;--dim:#5e616a;--gold:#8a6516;--gold-d:#f8eed5;--red:#b3402f;color-scheme:light;background:var(--bg);
+  --c0:#ffffff;--cg:#e9eaee;--gl:#c6c8cf;--gb:#6b6e78;--gr:#5e616a;--ow:#8a6516;--gv:#1d1e22;--bd:#b3402f;--er:#a4493d;--er2:#b3402f;--ar:#e0eaf6;--arg:#cfdded;--sm:#a9c9ed;--smg:#98bce4;--smt:#10294a;--sl:#cbdff5;--sls:#8fb7e3;--sr:#b38a2c;--nt:#5e616a;--nh:#3a70ab;--fl:#f3dfa2;--wc:#d6b565;--wg:#e6cf94;--wb:#a07c2c;--wt:#2a2210;--xr:rgba(201,161,51,.2);--xd:rgba(201,161,51,.27);--xm:rgba(201,161,51,.26);--xl:rgba(138,101,22,.45);--xw:#b38a2c;--ct:#33353b;--ml:#cfd0d6;--mb:#6b6e78;--vh:#ffffff;--vt:#ffffff;--go:#d6b565;--gt:#2a2210;--bt:#33353b;--pp:#ffffff;--ti:#1d1e22;--vs:#10294a;--ms:#f8eed5;--cgl:#6b6e78;--cgs:#8a6516;
+  --v1:#7a55d6;--v1l:#5b34bb;--v1a:rgba(122,85,214,.25);--v2:#17809f;--v2l:#0d6480;--v2a:rgba(23,128,159,.25);--v3:#c4436f;--v3l:#a82a58;--v3a:rgba(196,67,111,.25)}
+html.lt .main,html.lt #wnok,html.lt #pzb{box-shadow:0 1px 2px rgba(90,65,10,.22),0 6px 16px rgba(90,65,10,.12)}
+html.lt .main.ghost,html.lt .len,html.lt .ib,html.lt .hx,html.lt .nb,html.lt .pb,html.lt .vb,html.lt #res{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.lt .main.dng{background:#b3402f;box-shadow:none}
+html.lt .len.on,html.lt .mo.on,html.lt .hsp.on,html.lt .nb.on,html.lt .pb.on,html.lt #app.pz #tm{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .hs tr.hl td{border-color:#b38a2c}
+html.lt .hst{background:#f7f7f9}
+html.lt #mo,html.lt #hs,html.lt #sp,html.lt #wn{background:rgba(20,21,24,.4)}html.lt #mdl{background:rgba(20,21,24,.28)}
+html.lt .hbox{box-shadow:0 18px 50px rgba(20,22,30,.22)}
+html.lt .vbox{box-shadow:0 18px 50px rgba(20,22,30,.22),0 0 30px var(--ca)}
+html.lt .mdb,html.lt .spb{box-shadow:0 18px 44px rgba(20,22,30,.22)}
+html.lt .spb{border-color:#b38a2c}
+html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}
+html.lt #pen{color:#b3402f;background:#fff;border-color:#e0a596;box-shadow:0 4px 14px rgba(20,22,30,.15)}
+html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
+html.lt .wnh strong{color:#2456b3}
+html.lt .wnpic{background:#f5f5f7}html.lt .wdev{border-color:#b0b2ba;background:var(--bg)}
+html.lt .wnb{box-shadow:0 6px 16px rgba(40,60,110,.25)}
+html.lt .sw{background:#c4c6cc;border-color:#c4c6cc}html.lt .sw::after{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+html.lt .tgl.on .sw{background:#d6b565;border-color:#d6b565}html.lt .tgl.on .sw::after{background:#fff}
+html.lt .nb.dn:not(.on){background:#b9bcc3;border-color:#b9bcc3;box-shadow:none}html.lt .nb.dn:not(.on) b,html.lt .nb.dn:not(.on) small{color:#fff}
+html.lt #pad.nm .nb{border-color:#b38a2c}
+html.lt .c.sel{box-shadow:inset 0 0 0 3px #b38a2c}
+html.lt .c .v{text-shadow:none!important}
+/* Light backgrounds: no yellow veil over the blue highlights, the mix would turn olive */
+html.lt #brd .c.xr.ar:not(.v1):not(.v2):not(.v3),html.lt #brd .c.xr.sm:not(.v1):not(.v2):not(.v3),html.lt #brd .c.xr.sel:not(.v1):not(.v2):not(.v3),html.hc #brd .c.xr.ar:not(.v1):not(.v2):not(.v3),html.hc #brd .c.xr.sm:not(.v1):not(.v2):not(.v3),html.hc #brd .c.xr.sel:not(.v1):not(.v2):not(.v3){background-image:none!important}
+/* Kontrast: for players who see poorly (white background, black text, black outlines, strong colors, no shadows) */
+html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gold-d:#fff4c2;--red:#a4493d;color-scheme:light;background:#fff;
+  --c0:#ffffff;--cg:#e6e6e6;--gl:#767676;--gb:#000;--gr:#000;--ow:#0b3d91;--gv:#000;--bd:#a4493d;--er:#a4493d;--er2:#a4493d;--ar:#d6e6ff;--arg:#bdd5fa;--sm:#1f5fbf;--smg:#1f5fbf;--smt:#ffffff;--sl:#fff4c2;--sls:#1f5fbf;--sr:#000;--nt:#000;--nh:#1f5fbf;--fl:#ffd60a;--wc:#ffd60a;--wg:#ffe97a;--wb:#000;--wt:#000;--xr:rgba(255,196,0,.32);--xd:rgba(255,196,0,.4);--xm:rgba(255,196,0,.4);--xl:rgba(0,0,0,.6);--xw:#000;--ct:#000;--ml:#9a9a9a;--mb:#000;--vh:#ffffff;--vt:#ffffff;--go:#ffd60a;--gt:#000;--bt:#000;--pp:#fff;--ti:#000;--vs:#fff;--ms:#fff4c2;--cgl:#000;--cgs:#000;
+  --v1:#6a2bd9;--v1l:#4a12b8;--v1a:transparent;--v2:#00738a;--v2l:#005568;--v2a:transparent;--v3:#c2004f;--v3l:#9a0040;--v3a:transparent}
+html.hc .main,html.hc #wnok,html.hc #pzb{border:2px solid #000;font-weight:700;box-shadow:none}
+html.hc .main.ghost,html.hc .len,html.hc .ib,html.hc .hx,html.hc .nb,html.hc .pb,html.hc .vb,html.hc #res,html.hc .hsx0{border:2px solid #000}
+html.hc .main.dng{border-color:#8a4a4a}
+html.hc .len.on,html.hc .mo.on,html.hc .hsp.on,html.hc .nb.on,html.hc .pb.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-spacing:-.04em}html.hc .len small{opacity:1}
+html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
+html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
+html.hc .vbox{border-color:var(--c)}
+html.hc #toast{border:2px solid #000}html.hc #toast.vt{border-color:var(--tc)}
+html.hc #pen{color:#a4493d;background:#fff;border:2px solid #a4493d;box-shadow:none}
+html.hc #pz small{color:#000;font-weight:700}
+html.hc #upd{border:2px solid #000;box-shadow:none}html.hc .wnb{border:2px solid #000;box-shadow:none}
+html.hc .wnh strong{color:#0b3d91}
+html.hc .wnpic{background:#fff}html.hc .wdev{border-color:#000;background:#fff}
+html.hc .sw{border:2px solid #000;background:#fff}html.hc .sw::after{background:#000;top:2px;left:2px}
+html.hc .tgl.on .sw{background:#ffd60a}html.hc .tgl.on .sw::after{left:24px;background:#000}
+html.hc .nb.dn:not(.on){background:#c4c4c4;border-color:#c4c4c4}html.hc .nb.dn:not(.on) b,html.hc .nb.dn:not(.on) small{color:#555}
+html.hc #pad.nm .nb{border-color:#000}
+html.hc .vn{border-width:2px;font-weight:600}
+html.hc .hs{font-weight:600}
+html.hc .c .v{font-weight:600;text-shadow:none!important}html.hc .c.gv .v{font-weight:700}
+html.hc .nt i{font-weight:600}html.hc .nt i.x{opacity:.4}
+html.hc .c.sel,html.hc .c.sel.er{box-shadow:inset 0 0 0 3px #000}html.hc .c.er{box-shadow:inset 0 0 0 3px #a4493d}
+html.hc .c.cf.sm .v{color:#fff;text-decoration:underline}
+/* Kontrast: the solid blue of equal digits carries no hatching or veil, so the white digit stays readable */
+html.hc .c.sm{background:var(--sm)!important}
+html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.lt .tho.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.hc .tho{border:2px solid #000;background:#fff;color:#000}
+html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
+/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+.mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
+.mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
+.mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
+html.lt .mdh{background:#e3e4e8;border-bottom-color:#cfd0d6}html.lt .mdh .hx{background:#fff;border-color:#cfd0d6}
+html.hc .mdh{background:#dcdcdc;border-bottom:2px solid #000}html.hc .mdh .hx{background:#fff;border:2px solid #000}
+#mdu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px}
+.mdm{z-index:2;position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:var(--gold);background:linear-gradient(color-mix(in srgb,var(--dl) 0%,transparent),var(--dl) 82%);pointer-events:none;opacity:0;transition:opacity .2s}.mdb.more .mdm{opacity:1}
+/* Groups: a quiet heading, below it the types of the group on a card of their own */
+.mgh{padding:18px 8px 9px;font-size:14px;font-weight:600;line-height:1.2;color:#b5b2aa}.mgh:empty{padding:14px 0 0}
+.mgc{background:#2b2d31;border:1px solid #393b40;border-radius:16px;padding:4px}
+html.lt .mgh{color:#4d5059}html.lt .mgc{background:#f5f5f7;border-color:#dcdde2}
+html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px solid #767676}
+.mo{min-height:72px;padding:10px 10px 10px 14px;border-radius:13px}.mo+.mo{margin-top:2px}
+.mo b{font-size:16.5px}.mo small{font-size:13px;line-height:1.35;margin-top:3px}
+/* The dialog has a fixed height (mdOpen): entries and previews grow into the free space, and the list scrolls when it is too long */
+.mdb{container-type:size}#mdu,.mdg,.mgc{display:flex;flex-direction:column}.mdg{flex:1 0 auto}.mgc,.mo{flex:1 0 auto}.mgh{flex:none}
+.mo svg{width:clamp(52px,11cqh,88px);height:clamp(52px,11cqh,88px)}
+/* ---- Start screen (Jo, 2026-12-23): the same block in all four games, see README "Rules for a game". Change it in all of them ----
+   Title as on the Denkart start page, one block with the game type on top (example, name, rule) and the options below, then the buttons.
+   Sizes are variables: fitStart() adds f1 to f4 one after another until nothing has to scroll. --ds scales the example into its box */
+#start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-hd:linear-gradient(100deg,#2a2519,#40371f);--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:#c9c0a8;--s-sd:var(--gold-d);
+  --s-tt:68px;--s-tg:26px;--s-bw:164px;--s-bh:152px;--s-lg:12px;--s-lb:15px;--s-ln:44px;--s-mb:56px;--s-dk:58px;--s-gp:48px;
+  position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
+#start:has(#ct:not([hidden])){--s-gp:22px}
+#start>*{flex:none}
+#start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--line)}
+#start .stt button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}
+#start h1{align-self:flex-start;margin:auto 0 0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
+#start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
+#start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+#start h1 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+#start .blk{margin-top:auto;border-radius:20px;background:var(--tile);border:1px solid var(--s-fr);overflow:hidden}
+#start #md{width:100%;display:flex;align-items:center;gap:14px;margin:0;padding:14px;background:var(--s-hd);border:0;border-bottom:1px solid var(--s-fr);border-radius:0;text-align:left;color:var(--tx)}
+#start .sbx{position:relative;flex:none;width:min(var(--s-bw),39vw);height:var(--s-bh);border-radius:14px;background:var(--s-bx);overflow:hidden}
+#start #demo{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) scale(var(--ds,1))}
+#start .mdt{flex:1;min-width:0}
+#start #mdn{display:block;font-size:min(23px,5.5vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
+#start #mdd{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:var(--s-sub)}
+#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 9px 7px 14px;border-radius:99px;background:var(--s-m);color:var(--s-mx);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
+#start .chv{flex:none;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
+#start .bbd{padding:0 14px 14px}
+#start .lbl{margin:var(--s-lg) 2px 7px;padding:0;font-size:var(--s-lb);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--dim)}
+#start .df,#start .lens{display:grid;width:100%;max-width:none;gap:0;margin:0;padding:4px;border-radius:14px;background:var(--bg)}
+#start .len{min-width:0;height:var(--s-ln);padding:0;border:1px solid transparent;border-radius:11px;background:none;box-shadow:none;font:600 16px/1.1 Geist,-apple-system,system-ui,sans-serif;color:var(--tx)}
+#start .len small{font:400 11.5px/1.1 Geist,sans-serif;opacity:.7}#start .len.on small{opacity:.9}
+#start .len.on{background:var(--s-m);border-color:var(--s-m);color:var(--s-mx)}
+#start .main{display:block;width:100%;max-width:none;height:var(--s-mb);margin:14px 0 0;border-radius:17px;background:var(--s-m);color:var(--s-mx);font-size:17px;font-weight:600;line-height:1.2}
+#start .main[hidden]{display:none}
+#start #ct small{display:block;margin-top:2px;font:500 12.5px/1.2 Geist,sans-serif;opacity:.8}
+#start #ct:not([hidden])+#go{height:calc(var(--s-mb) - 4px);margin-top:10px;background:var(--s-sd);border:1px solid var(--s-fr);color:var(--gold)}
+#start #dkh{display:flex;align-items:center;justify-content:center;gap:12px;height:var(--s-dk);margin-top:var(--s-gp);padding:0 8px;border-radius:17px;border:1px solid var(--s-fr);background:var(--s-sd);color:var(--tx);font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap}
+#start #ct:not([hidden])~#dkh{border-color:var(--line);background:var(--panel)}#start #dkh:active{transform:scale(.98)}#dkh em,.cr em{font-style:normal;color:var(--gold)}
+.dkt{display:grid;grid-template-columns:13px 13px;gap:3px;flex:none}.dkt i{height:13px;border-radius:3px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
+#sft{display:flex;align-items:center;justify-content:space-between;margin:8px -6px 0 1px}.cr{font-size:11.5px;color:var(--dim);white-space:nowrap}
+#ver{padding:8px 6px;background:transparent;border:0;border-radius:8px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);opacity:.75;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--dim) 60%,transparent);text-underline-offset:3px}#ver:active{opacity:1;background:var(--panel)}
+/* Less height: step by step */
+#start.f1{--s-tt:60px;--s-tg:18px;--s-bh:138px;--s-lg:10px;--s-gp:34px}#start.f1:has(#ct:not([hidden])){--s-gp:16px}
+#start.f2{--s-tt:50px;--s-tg:14px;--s-bh:122px;--s-lg:8px;--s-lb:14px;--s-ln:41px;--s-mb:50px;--s-dk:54px;--s-gp:18px}#start.f2:has(#ct:not([hidden])){--s-gp:12px}#start.f2 #md{padding:11px 14px}#start.f2 .lbl{margin-bottom:5px}#start.f2 .bbd{padding-bottom:11px}#start.f2 .main{margin-top:10px}
+#start.f3{--s-tt:40px;--s-tg:10px;--s-bh:104px;--s-lg:6px;--s-lb:13px;--s-ln:36px;--s-mb:46px;--s-dk:48px;--s-gp:10px}#start.f3:has(#ct:not([hidden])){--s-gp:8px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding:9px 14px}#start.f3 .chg{margin-top:7px;padding:5px 8px 5px 12px;font-size:14px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 .lbl{margin-bottom:4px}#start.f3 .bbd{padding-bottom:9px}#start.f3 .main{margin-top:8px}#start.f3 #ct:not([hidden])+#go{height:42px;margin-top:7px}#start.f3 #sft{margin-top:2px}
+#start.f4{--s-tg:8px;--s-bh:84px;--s-ln:32px;--s-mb:42px;--s-dk:44px;--s-lg:4px}#start.f4 h1 .l2{display:none}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:15px}#start.f4 .df,#start.f4 .lens{padding:3px}
+@media(max-width:374px){#start .sbx{width:35vw}#start{padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:10px;padding-right:10px}#start .bbd{padding-left:10px;padding-right:10px}#start .len{font-size:14.5px}#start .chg{padding-left:11px;font-size:13.5px}#start #dkh{font-size:15.5px;gap:9px}}
+/* Light: no gold surfaces except the chosen ones. Contrast: black frames, yellow for the chosen ones */
+html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-hd:#f8eed5;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
+html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len.on{background:#f8eed5;border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt #start .blk,html.lt #start .stt,html.lt #start #dkh{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-hd:#fff4c2;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff}
+html.hc #start .stt,html.hc #start .blk,html.hc #start #dkh,html.hc #start #ct:not([hidden])~#dkh,html.hc #start .main,html.hc #start #ct:not([hidden])+#go,html.hc #start .sbx,html.hc #start .chg{border:2px solid #000}html.hc #start #md{border-bottom:2px solid #000}
+html.hc #start .df,html.hc #start .lens{padding:2px;border:2px solid #000}html.hc #start .len{font-weight:700}html.hc #start .len.on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 1px #000}
+html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
+/* Tablet in landscape: title on the left, block and buttons on the right */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+#start{--s-tt:104px;--s-bw:210px;--s-bh:190px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
+#start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}#start #sft{margin-top:auto}#start #dkh{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){#start .chv{transition:none}}
+/* Only this game */
+#start #demo svg{width:136px}
+/* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
+.ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
+/* ---- Game screen (the same block in every game; Jo, 2026-12-23) ----
+   Bar with the gold home button, below it the wordmark with the progress and the line with the ring,
+   then the board on one tile and the keys on another. The page behind is darker, the tiles have the ground colour (--bg),
+   so the board keeps its contrast. Names and variables start with gs-, so they don't get in the way of a game's own */
+:root{--gs-pg:#0e0f10;--gs-bar:#2d2e31;--gs-m:#c9b17a;--gs-mx:#1b1c1e;--gs-tx:#ece8df;--gs-md:#c9c5bb;--gs-dim:#a3a19b;--gs-g:#c9b17a;--gs-ln:#c9b17a;--gs-lq:#46474c;--gs-key:#34353a;--gs-sh:none;--gs-h:134px}
+html.lt{--gs-pg:#d9dbe0;--gs-bar:#fff;--gs-m:#d6b565;--gs-mx:#2a2210;--gs-tx:#1d1e22;--gs-md:#33353b;--gs-dim:#50535b;--gs-g:#7a5810;--gs-ln:#b38a2c;--gs-lq:#b4b7bf;--gs-sh:0 1px 2px rgba(20,22,30,.12)}
+html.hc{--gs-pg:#d6d6d6;--gs-bar:#fff;--gs-m:#ffd60a;--gs-mx:#000;--gs-tx:#000;--gs-md:#000;--gs-dim:#000;--gs-g:#000;--gs-ln:#000;--gs-lq:#8a8a8a;--gs-sh:0 1px 2px rgba(0,0,0,.25)}
+html.gs{background:var(--gs-pg)}
+#app,#game{position:relative;z-index:0;padding:0 8px 4px}
+.gs-bar{position:relative;z-index:3;flex:none;display:flex;align-items:center;height:54px;padding:0 6px 0 5px;border-radius:27px;background:var(--gs-bar);color:var(--gs-tx)}
+.gs-bar button,.gs-bar .gs-tm{flex:none;display:flex;align-items:center;justify-content:center;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.gs-bar .gs-i{width:38px}.gs-bar .gs-hm{width:44px;border-radius:50%;background:var(--gs-m);color:var(--gs-mx)}
+#gsm{flex:1;min-width:0;padding:0 8px 0 13px;font-size:15px;line-height:1.2;color:var(--gs-md)}#gsm>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gsm.two b{font-weight:600;color:var(--gs-tx)}#gsm.two span{font-size:12.5px;color:var(--gs-dim)}
+.gs-bar .gs-tm{gap:4px;min-width:44px;padding:0 11px 0 6px;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gs-g)}.gs-tm.bump{animation:bump .7s ease-out}
+.gs-bar #pen{top:58px;right:4px}
+.gs-tt{flex:none;height:calc(var(--gs-h) - 54px);padding:14px 10px 0}
+.gs-r{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:36px;white-space:nowrap}
+.gs-wm{font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--gs-tx)}.gs-wm i{font-style:normal;color:var(--gold)}
+#gsc{font-size:14px;line-height:18px;padding-bottom:3px;color:var(--gs-dim);font-variant-numeric:tabular-nums}#gsc b{font-weight:600;color:var(--gs-g)}
+#gsp{--p:0;position:relative;height:2px;margin-top:12px;border-radius:2px;background:var(--gs-lq)}
+#gsp s{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:2px;background:var(--gs-ln);transition:width .35s}
+#gsp i{position:absolute;top:-5px;left:calc(var(--p)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:var(--gs-pg);border:2px solid var(--gs-ln);transition:left .35s}
+/* The branch strip of the variants takes the place of the wordmark, so nothing below moves */
+.gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
+.gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
+.gs-keys{flex:none;margin-top:8px;padding:8px}
+/* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
+.pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
+.pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
+/* Result bar and buttons after the game lie on the tile of the keys */
+.gs-keys>#endb,.gs-keys>#fin{padding:0}
+/* Keys */
+.gs-keys .nb,.gs-keys .pb,.gs-keys .k.go,.gs-keys #res,.gs-keys .main{border-radius:16px}.gs-keys .k{border-radius:11px}.gs-keys .pb b{color:var(--tx)}
+html:not(.lt):not(.hc) .gs-keys .nb,html:not(.lt):not(.hc) .gs-keys .pb,html:not(.lt):not(.hc) .gs-keys #res{background-color:var(--gs-key);border-color:transparent}
+html:not(.lt):not(.hc) .gs-keys .nb.on{background-color:var(--gold-d);border-color:var(--gold)}
+html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{background-color:#ece8df;color:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc:not(.an){background:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc.an{border-color:#1b1c1e}
+/* "Prüfen" looks like the other keys and turns gold (class due) once there is something complete to check: the word, the grid, all islands, the fleet */
+.gs-keys #ck,.gs-keys .k.go{transition:background-color .25s,color .25s}
+.gs-keys #ck.due,html:not(.lt):not(.hc) .gs-keys #ck.due{background:var(--gs-m);border-color:var(--gs-m)}.gs-keys #ck.due,.gs-keys #ck.due b{color:var(--gs-mx)}html.lt .gs-keys #ck.due{border-color:#c9a447}html.hc .gs-keys #ck.due{border-color:#000}
+.gs-keys .k.go:not(.due){background:#3d3e43;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due),html.hc .gs-keys .k.go:not(.due){background:#fff;color:var(--gs-tx)}html.lt .gs-keys .k.go:not(.due){border-color:#cfd0d6}
+.gs-keys #va.vo1 b,.gs-keys #va.vo2 b,.gs-keys #va.vo3 b{color:inherit}
+html.lt .gs-bar{box-shadow:0 0 0 1px #cfd0d6,0 1px 2px rgba(20,22,30,.08)}
+html.hc .gs-bar{border:2px solid #000;padding:0 4px 0 3px}html.hc .gs-bar .gs-hm{border:2px solid #000}html.hc #gsm,html.hc #gsc{font-weight:600}html.hc .gs-tm,html.hc #gsc b,html.hc #gsm.two b{font-weight:700}
+html.hc #gsp,html.hc #gsp s{height:4px}html.hc #gsp i{width:16px;height:16px;top:-6px;border-width:3px;background:#ffd60a;left:calc(var(--p)*(100% - 16px))}
+/* App on the iPhone and iPad (html.gt): iOS softens everything up to about 30px below the status bar, so the bar starts lower.
+   A tighter head gives back part of that height (Jo, 2026-12-23) */
+html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top:calc(var(--sat) + 32px)}
+/* Low screens (iPhone SE): a flatter head, so the boards keep their size */
+@media(max-height:700px){:root,html.gt{--gs-h:90px}html.gt .gs-tt{padding-top:6px}html.gt.gs body{padding-top:calc(var(--sat) + 22px)}.gs-bar{height:44px}.gs-bar button,.gs-bar .gs-tm{height:36px}.gs-bar .gs-hm{width:36px}.gs-tt{height:46px;padding-top:6px}.gs-r{height:24px}.gs-wm{font-size:24px}#gsc{font-size:13px;padding-bottom:0}#gsp{margin-top:6px}.gs-bar #pen{top:48px}}
+/* iPad: the page is drawn larger there, a slightly flatter head keeps the largest boards as large as before */
+body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
+@media(max-width:350px){.gs-bar .gs-i{width:32px}#gsm{padding-left:9px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
+/* Only this game */
+/* Board colors: k0 = cell with sums, kl = lines, kd = diagonal, kx = finished sum, kh = sums of the chosen runs */
+:root{--k0:#17181a;--kl:#4a4b50;--kd:#55565c;--kx:#77787d;--kh:#9cc8f5}
+html:not(.lt):not(.hc){--c0:#2e2f33;--ar:#2b3846;--vh:#2e2f33}
+html.lt{--k0:#dfe1e6;--kl:#b9bcc5;--kd:#a9adb7;--kx:#7b7f89;--kh:#1f5c9e}
+html.hc{--k0:#e2e2e2;--kl:#000;--kd:#000;--kx:#6b6b6b;--kh:#0a3fa8}
+/* Digits that fit the two chosen sums */
+#km{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+#km button{min-width:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:99px;background:var(--gs-bar);font:500 13px Geist,system-ui,sans-serif;color:var(--gs-md);white-space:nowrap;overflow:hidden}
+#km i{font-style:normal;font-weight:600;color:var(--gs-g)}#km b{font-weight:600;color:var(--gs-tx)}#km em{font:500 13px "Geist Mono",monospace;color:var(--gs-tx);letter-spacing:.02em}
+#km .no{grid-column:1/-1;color:var(--gs-dim);background:none}
+html.lt #km button:not(.no){box-shadow:inset 0 0 0 1px #cfd0d6}html.hc #km button:not(.no){box-shadow:inset 0 0 0 1.5px #000}
+@media(max-width:380px){#km button{font-size:12px;gap:4px}#km em{font-size:12px}}
+@media(max-height:700px){#km{margin-bottom:6px}#km button{height:26px}}
+.kml{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:0 0 16px}.kml span{padding:7px 0;border-radius:10px;background:var(--tile);border:1px solid var(--line);text-align:center;font:500 15px "Geist Mono",monospace;letter-spacing:.06em}.kml span.us{opacity:.4;text-decoration:line-through}
+.hbox h3.kmh{margin:0 0 8px;font-size:16px}
+.gs-keys{padding:8px 6px}#bd{flex:1;min-height:0;display:flex;flex-direction:column}
+/* The board lies in the middle between head and keys */
+#bw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.gs-tile{padding:8px}
+#info{font:500 12px Geist,system-ui,sans-serif}
+html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
+@media(max-height:700px){#pad{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<section id="start">
+  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="24"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="24"></span></button></div>
+  <h1 aria-label="Kakuro"><span class="l1" aria-hidden="true">Kaku<i>ro</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
+  <!-- The upper part of the block is one button: it opens the list of game types -->
+  <div class="blk">
+  <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
+  <div class="bbd">
+  <div class="lbl">Spielgröße</div>
+  <div class="df" id="szs"></div>
+  <div class="lbl">Schwierigkeit</div>
+  <div class="df" id="lvs"></div>
+  </div>
+  </div>
+  <button class="main" id="ct" hidden></button>
+  <button class="main" id="go">Neues Spiel</button>
+  <a id="dkh" href="../"><span class="dkt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Anderes Denk<em>art</em>-Spiel spielen</span></a>
+  <div id="sft"><span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
+</section>
+<div id="app" hidden>
+  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
+  <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Kaku<i>ro</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
+  <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
+  <div class="gs-keys">
+  <div id="km" class="ctl"></div>
+  <div id="pad" class="ctl"></div>
+  <div class="pr ctl" id="act">
+    <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
+    <button class="pb" id="er"><b><span data-ic="erase" data-w="25"></span></b>Löschen</button>
+    <button class="pb" id="nm" aria-pressed="false"><b><span data-ic="pen" data-w="25"></span></b>Notizen</button>
+    <button class="pb pb2" id="al" aria-label="Auto-Notizen" aria-pressed="false"><b><span data-ic="auto" data-w="25"></span></b><span>Auto<br>Notizen</span></button>
+    <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
+    <button class="pb" id="va" aria-label="Variante"><b><span data-ic="branch" data-w="25"></span></b><span>Variante</span></button>
+    <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
+  </div>
+  <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
+  </div>
+</div>
+<button id="upd" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
+<div id="wn" hidden><div class="hbox"><div class="hh"><h2>Was ist neu</h2><button class="hx" id="wnx">✕</button></div><div class="wv" id="wnv"></div><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
+<div id="toast"></div>
+<div id="mo" hidden><div class="hbox" id="mb"></div></div>
+<div id="hs" hidden><div class="hbox"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx">✕</button></div><div class="hsn" id="hsn"></div><div id="hsbody"></div></div></div>
+<div id="sp" hidden><div class="spb" id="spb"></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
+<script>
+// KakuroCore: geometry, human-style logic solver and puzzle generator.
+// A puzzle is its size and its solution: sol[i] = digit 1 to 9, 0 = black cell (the first row and column are always black).
+// Everything else (runs, sums) follows from it. Candidate sets are bit masks (bit d-1 = digit d).
+var KakuroCore=(function(){
+"use strict";
+const ALL=511,PC=new Uint8Array(512),SU=new Uint8Array(512);
+for(let m=1;m<512;m++)for(let d=0;d<9;d++)if(m>>d&1){PC[m]++;SU[m]+=d+1}
+// CB[k][s]: all sets of k different digits with the sum s
+const CB=[];for(let k=0;k<10;k++){CB.push([]);for(let s=0;s<46;s++)CB[k].push([])}
+for(let m=0;m<512;m++)CB[PC[m]][SU[m]].push(m);
+// For k cells with the sum s and the digits pl already entered: digits that still fit (low 9 bits) and digits every fitting set needs (next 9 bits)
+const FT=new Int32Array(10*46*512).fill(-1);
+function fit(k,s,pl){const x=(k*46+s)*512+pl;let f=FT[x];if(f<0){let un=0,r=ALL;for(const M of CB[k][s])if((M&pl)===pl){un|=M;r&=M}f=FT[x]=(un&~pl)|(un?(r&~pl)<<9:0)}return f}
+const bitD=m=>32-Math.clz32(m&-m);
+function rng(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+// ---- Geometry ----
+// units: the runs (cells), kind: "row" or "col", at: the black cell that carries the sum, sum: the sum, cu: the two runs of a cell
+function runs(W,H,w){const u=[],kind=[],at=[];
+  for(let r=1;r<H;r++)for(let c=1,q=[];c<=W;c++){const i=r*W+c;if(c<W&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("row");at.push(q[0]-1);q=[]}}
+  for(let c=1;c<W;c++)for(let r=1,q=[];r<=H;r++){const i=r*W+c;if(r<H&&w[i])q.push(i);else if(q.length){u.push(q);kind.push("col");at.push(q[0]-W);q=[]}}
+  return{units:u,kind,at}}
+function geo(W,H,sol){const n=W*H,g=runs(W,H,sol),cu=[],peers=[],cells=[];
+  for(let i=0;i<n;i++)cu.push([]);g.units.forEach((u,k)=>u.forEach(i=>cu[i].push(k)));
+  for(let i=0;i<n;i++){if(sol[i])cells.push(i);const s=new Set();cu[i].forEach(k=>g.units[k].forEach(j=>s.add(j)));s.delete(i);peers.push([...s])}
+  return{W,H,n,units:g.units,kind:g.kind,at:g.at,cu,peers,cells,sum:g.units.map(u=>u.reduce((t,i)=>t+sol[i],0))}}
+const sees=(G,a,b)=>G.peers[a].includes(b);
+// Digit sets that still fit run k with the digits already entered
+function sets(G,v,k){let pl=0;for(const i of G.units[k])if(v[i])pl|=1<<v[i]-1;return CB[G.units[k].length][G.sum[k]].filter(M=>(M&pl)===pl)}
+
+// ---- Logic solver: only deductions a person can make, in three levels ----
+// Level 1: digit sets that fit the sums with the digits entered so far; only one digit fits, or a needed digit fits in one place only. No notes needed.
+// Level 2: the same with notes that stay: what is ruled out for a cell also rules out digit sets of the crossing run.
+// Level 3: all ways to spread the digits over a run (pairs, smallest and largest rest).
+// Exact check of one run: keeps every digit that occurs in at least one way to fill it
+const FW=[];for(let i=0;i<10;i++)FW.push(new Uint8Array(512));
+const FL=[];for(let i=0;i<10;i++)FL.push(new Uint16Array(512));
+function narrow(cd,u,S){const k=u.length,FN=new Array(k+1).fill(0);
+  for(let i=0;i<=k;i++)FW[i].fill(0);
+  FW[0][0]=1;FL[0][0]=0;FN[0]=1;
+  for(let i=0;i<k;i++){const A=FL[i],B=FL[i+1],F=FW[i+1],c=cd[u[i]],left=k-i-1;let n=0;
+    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m;while(x){const b=x&-x;x^=b;const q=m|b;if(!F[q]&&SU[q]+left<=S){F[q]=1;B[n++]=q}}}FN[i+1]=n}
+  // Backwards: 2 = the state leads to the sum
+  let ch=0;for(let a=0;a<FN[k];a++)if(SU[FL[k][a]]===S)FW[k][FL[k][a]]=2;
+  for(let i=k-1;i>=0;i--){const A=FL[i],F=FW[i+1],c=cd[u[i]];let o=0;
+    for(let a=0;a<FN[i];a++){const m=A[a];let x=c&~m,ok=0;while(x){const b=x&-x;x^=b;if(F[m|b]===2){ok=1;o|=b}}if(ok)FW[i][m]=2}
+    if(o!==c){cd[u[i]]=o;ch|=1<<i}}
+  return ch}
+// Level 2 step of one run: digit sets of which every digit has a place and every cell a digit
+function setStep(cd,u,L){let un=0,req=ALL,ch=0;const k=u.length;
+  let any=0;for(let i=0;i<k;i++)any|=cd[u[i]];
+  for(const M of L){if((any&M)!==M)continue;let ok=true;for(let i=0;i<k;i++)if(!(cd[u[i]]&M)){ok=false;break}if(ok){un|=M;req&=M}}
+  for(let i=0;i<k;i++){const m=cd[u[i]]&un;if(m!==cd[u[i]]){cd[u[i]]=m;ch|=1<<i}}
+  // A cell with one digit left takes it from the others; a needed digit with one place goes there
+  for(let i=0;i<k;i++){const m=cd[u[i]];if(m&&!(m&(m-1)))for(let j=0;j<k;j++)if(j!==i&&cd[u[j]]&m){cd[u[j]]&=~m;ch|=1<<j}}
+  if(un){let r=req;while(r){const b=r&-r;r^=b;let p=-1,c=0;for(let i=0;i<k;i++)if(cd[u[i]]&b){c++;p=i}if(c===1&&cd[u[p]]!==b){cd[u[p]]=b;ch|=1<<p}}}
+  return ch}
+// Returns how much is left open (0 = solved) and the candidates
+function logic(G,lv,part){const U=G.units,cd=new Int32Array(G.n);
+  if(lv===1){const v=new Uint8Array(G.n),pl=new Int32Array(U.length),al=new Int32Array(U.length),rq=new Int32Array(U.length);let left=G.cells.length;
+    const upd=k=>{const f=fit(U[k].length,G.sum[k],pl[k]);al[k]=f&ALL;rq[k]=f>>9};
+    for(let k=0;k<U.length;k++)upd(k);
+    const put=(i,b)=>{v[i]=1;left--;for(const k of G.cu[i]){pl[k]|=b;upd(k)}};
+    for(let go=true;go&&left;){go=false;
+      for(const i of G.cells)if(!v[i]){const m=al[G.cu[i][0]]&al[G.cu[i][1]];if(!m)return{left:left+50,cd};if(!(m&(m-1))){put(i,m);go=true}}
+      if(!go)for(let k=0;k<U.length;k++){let r=rq[k];while(r){const b=r&-r;r^=b;let p=-1,c=0;for(const i of U[k])if(!v[i]&&al[G.cu[i][0]]&al[G.cu[i][1]]&b){c++;p=i}if(c===1){put(p,b);go=true}}}}
+    if(left)for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];
+    return{left,cd}}
+  for(const i of G.cells)cd[i]=ALL;
+  const q=[],inq=new Uint8Array(U.length);for(let k=0;k<U.length;k++){q.push(k);inq[k]=1}
+  for(let h=0;h<q.length;h++){const k=q[h],u=U[k];inq[k]=0;
+    const ch=lv===2?setStep(cd,u,CB[u.length][G.sum[k]]):narrow(cd,u,G.sum[k]);
+    for(let i=0;i<u.length;i++)if(ch>>i&1)for(const x of G.cu[u[i]])if((x!==k||lv===2)&&!inq[x]){inq[x]=1;q.push(x)}}
+  let left=0;for(const i of G.cells)left+=PC[cd[i]]-1;return{left,cd}}
+
+// ---- Notes and hints during the game ----
+// Digits that fit both sums with the digits entered so far
+function candidates(G,v){const cd=new Int32Array(G.n),al=G.units.map((u,k)=>{let pl=0,un=0;for(const i of u)if(v[i])pl|=1<<v[i]-1;for(const M of sets(G,v,k))un|=M;return un&~pl});
+  for(const i of G.cells)if(!v[i])cd[i]=al[G.cu[i][0]]&al[G.cu[i][1]];return cd}
+// Next digit for the hint button: only one digit fits (naked), a needed digit has one place (hidden), or it follows from crossing sums (cross)
+function nextSingle(G,v){const cd=candidates(G,v);
+  for(const i of G.cells)if(!v[i]&&cd[i]&&!(cd[i]&(cd[i]-1)))return{i,d:bitD(cd[i]),how:"naked"};
+  for(let k=0;k<G.units.length;k++){const u=G.units[k];let r=ALL;for(const M of sets(G,v,k))r&=M;for(const i of u)if(v[i])r&=~(1<<v[i]-1);
+    while(r){const b=r&-r;r^=b;const ps=u.filter(i=>cd[i]&b);if(ps.length===1)return{i:ps[0],d:bitD(b),how:"hidden",k}}}
+  const x=new Int32Array(G.n);for(const i of G.cells)x[i]=v[i]?1<<v[i]-1:ALL;
+  for(let go=true;go;){go=false;for(let k=0;k<G.units.length;k++)if(narrow(x,G.units[k],G.sum[k])){go=true;const i=G.units[k].find(j=>!v[j]&&x[j]&&!(x[j]&(x[j]-1)));if(i!==undefined)return{i,d:bitD(x[i]),how:"cross"}}}
+  return null}
+
+// ---- Generator ----
+// Pattern of black cells, point-symmetric; every run has 2 to mx cells, every row and column is used and all cells hang together
+function layout(W,H,den,mx,r){const w0=W-1,h0=H-1,tg=Math.round(w0*h0*den);
+  for(let t=0;t<3000;t++){const w=new Uint8Array(W*H);for(let y=1;y<H;y++)for(let x=1;x<W;x++)w[y*W+x]=1;let n=0;
+    // Run through a cell in one direction (dx = 1 or W): its length to both sides
+    const len=(i,s,mxs)=>{let k=0;for(let j=i+s,c=0;c<mxs&&w[j];j+=s,c++)k++;return k};
+    for(let g=0;g<500&&n<tg;g++){const y=1+Math.floor(r()*h0),x=1+Math.floor(r()*w0),i=y*W+x,k=(H-y)*W+(W-x);if(!w[i])continue;w[i]=w[k]=0;
+      const L=len(i,-1,x),R=len(i,1,W-1-x),T=len(i,-W,y),B=len(i,W,H-1-y);
+      if((L===1||R===1||T===1||B===1)&&r()<.95){w[i]=w[k]=1}else n+=i===k?1:2}
+    const u=runs(W,H,w).units;if(n<tg||u.some(q=>q.length<2||q.length>mx))continue;
+    let ok=true;for(let y=1;y<H&&ok;y++){let c=0;for(let x=1;x<W;x++)c+=w[y*W+x];if(c<2)ok=false}for(let x=1;x<W&&ok;x++){let c=0;for(let y=1;y<H;y++)c+=w[y*W+x];if(c<2)ok=false}if(!ok)continue;
+    const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
+    if(c===w.reduce((a,b)=>a+b,0))return w}
+  return null}
+// Digits are changed one by one until the logic of the level solves the whole grid. That also proves that there is only one solution.
+const CFG={1:{den:[.24,.36,.36,.35],mx:[4,4,5,5]},2:{den:[.2,.32,.34,.32],mx:[5,5,5,6]},3:{den:[.16,.28,.31,.3],mx:[5,7,7,7]}};
+function generate(W,H,lv,seed,ms){const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=W<=6?0:W<=9?1:W<=10?2:3,C=CFG[lv];let back=null;
+  for(let tr=0;tr<400;tr++){if(Date.now()-T0>(ms||4000))return back;
+    const w=layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;const G=geo(W,H,w),v=new Uint8Array(W*H),pm=new Int32Array(G.units.length);
+    const free=i=>ALL&~(pm[G.cu[i][0]]|pm[G.cu[i][1]]),set=(i,d)=>{for(const k of G.cu[i]){if(v[i])pm[k]&=~(1<<v[i]-1);if(d)pm[k]|=1<<d-1}v[i]=d};
+    // Large and small digits first: their sums have few digit sets
+    const TM=120,TT=.7,RW=lv===1?3:4;let noL=false,bud=20000;const fill=q=>{if(q===G.cells.length)return true;if(!--bud)return false;const i=G.cells[q],m=free(i),ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push([r()*3-Math.abs(d-5),d]);ds.sort((a,b)=>a[0]-b[0]);
+      for(const x of ds){set(i,x[1]);if(fill(q+1))return true;if(bud<1)return false}set(i,0);return false};
+    if(!fill(0))continue;
+    // Every digit set occurs only once in the whole puzzle (Jo's rule): each repetition counts like open cells
+    const cnt=new Uint8Array(512),reps=()=>{cnt.fill(0);let q=0;for(const m of pm)if(cnt[m]++)q++;return q};
+    const ev=()=>{const q=reps();if(q&&noL)return{left:q*RW,q,cd:null};G.units.forEach((u,k)=>{G.sum[k]=SU[pm[k]]});const e=logic(G,lv);e.q=q;e.left+=q*RW;return e};
+    let b=ev(),still=0,cnt0=cnt.slice();const max=G.cells.length*(lv===1?TM:25);
+    for(let t=0;t<max&&b.left&&still<G.cells.length*(lv===1?TM:8);t++){let un=b.q&&(r()<.4||b.left===b.q*RW)?[].concat(...G.units.filter((u,k)=>cnt0[pm[k]]>1)):G.cells.filter(i=>PC[b.cd[i]]>1);const i=(un.length?un:G.cells)[Math.floor(r()*(un.length||G.cells.length))],old=v[i],m=free(i);if(!m)continue;
+      const ds=[];for(let d=1;d<10;d++)if(m>>d-1&1)ds.push(d);set(i,ds[Math.floor(r()*ds.length)]);const c=ev();still++;
+      if(c.left<b.left)still=0;if(c.left<=b.left||r()<(lv===1?Math.exp((b.left-c.left)/TT):.01)){b=c;cnt0.set(cnt)}else set(i,old)}
+    if(b.left)continue;ev();
+    const P={W,H,sol:Array.from(v),lv,tr:tr+1};
+    // Mittel and Schwer must really need their level: enough of the grid stays open one level below
+    if(lv>1){const e=logic(G,lv-1);let op=0;for(const i of G.cells)if(PC[e.cd[i]]>1)op++;P.open=op/G.cells.length;if(P.open<(lv===2?.3:.2)){back=back||P;continue}}
+    return P}
+  return back}
+return{geo,sets,logic,candidates,nextSingle,generate,rng,sees,PC,bitD,CB}})();
+
+</script>
+<script>
+// ---- Icons (the same block in every game and on the start page) ----
+// IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
+// <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
+const IC=(()=>{let id=0;
+  const P=(d,x)=>'<path d="'+d+'"'+(x?" "+x:"")+"/>",F='fill="currentColor"',N='stroke="none"',
+    svg=(c,w,sw,b)=>'<svg class="'+c+'" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+"</svg>",
+    dots=(r,x)=>[[6.3,5.3],[6.3,18.7],[17.7,8]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" '+x+"/>").join(""),
+    // cut: lines that are left out of a filled shape
+    cut=(d,c)=>{const n="icm"+(++id);return'<mask id="'+n+'"><rect width="24" height="24" fill="#fff" stroke="none"/>'+c+'</mask><g mask="url(#'+n+')">'+P(d,F+' stroke-width="1"')+"</g>"};
+  const home="M4 10.7 10.9 4.6a1.7 1.7 0 0 1 2.2 0L20 10.7V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18z",door="M9.7 20.3v-3.8a2.3 2.3 0 0 1 4.6 0v3.8",
+    cup="M7.5 3.8h9v5.7a4.5 4.5 0 0 1-9 0z",ears="M7.3 5.8H4.6v1.3a3.3 3.3 0 0 0 3.2 3.3M16.7 5.8h2.7v1.3a3.3 3.3 0 0 1-3.2 3.3M12 14.2v3",foot="M8.3 20.2h7.4",
+    key="M9 5.5h9.5A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5H9a2.5 2.5 0 0 1-1.9-.9L3.3 13a1.6 1.6 0 0 1 0-2l3.8-4.6A2.5 2.5 0 0 1 9 5.5z",x="M11.4 9.6l4.8 4.8M16.2 9.6l-4.8 4.8",
+    pen="M4.5 19.5l.9-4L15.9 5a2.1 2.1 0 0 1 3 0l.1.1a2.1 2.1 0 0 1 0 3L8.5 18.6z",line="M14 19.7h5.8",
+    aut="M3.2 20.8l.8-3.7 8.7-8.7a1.9 1.9 0 0 1 2.7 0l.2.2a1.9 1.9 0 0 1 0 2.7L6.9 20z",star="M18.6 2c.4 2.3 1.1 3 3.4 3.4-2.3.4-3 1.1-3.4 3.4-.4-2.3-1.1-3-3.4-3.4 2.3-.4 3-1.1 3.4-3.4z",
+    bulb="M12 2.8a6.2 6.2 0 0 0-3.8 11.1c.7.6 1.1 1.2 1.1 2.1v.4h5.4V16c0-.9.4-1.5 1.1-2.1A6.2 6.2 0 0 0 12 2.8z",base="M9.9 19.1h4.2M11 21.5h2",
+    br="M6.3 7.7v8.6M17.7 10.4c0 3.7-5.6 3.3-9.4 6.7",wave="M3 9q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 15.5q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0",
+    gear="M10.33 5.30L10.72 2.89L13.28 2.89L13.67 5.30A6.9 6.9 0 0 1 15.55 6.09L17.54 4.65L19.35 6.46L17.91 8.45A6.9 6.9 0 0 1 18.70 10.33L21.11 10.72L21.11 13.28L18.70 13.67A6.9 6.9 0 0 1 17.91 15.55L19.35 17.54L17.54 19.35L15.55 17.91A6.9 6.9 0 0 1 13.67 18.70L13.28 21.11L10.72 21.11L10.33 18.70A6.9 6.9 0 0 1 8.45 17.91L6.46 19.35L4.65 17.54L6.09 15.55A6.9 6.9 0 0 1 5.30 13.67L2.89 13.28L2.89 10.72L5.30 10.33A6.9 6.9 0 0 1 6.09 8.45L4.65 6.46L6.46 4.65L8.45 6.09A6.9 6.9 0 0 1 10.33 5.30z",
+    help=P("M8.2 8.8a3.8 3.8 0 1 1 5.8 3.2c-1.4.9-2 1.6-2 3")+P("M12 19.2v.01",'stroke-width="3.2"'),
+    bars='<rect x="6.2" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+'/><rect x="13.6" y="4.6" width="4.2" height="14.8" rx="1.8" '+F+" "+N+"/>",
+    play=P("M8.2 6v12a.9.9 0 0 0 1.4.8l9-6a.9.9 0 0 0 0-1.5l-9-6A.9.9 0 0 0 8.2 6z",F+' stroke-width="1"');
+  // One entry: the same drawing in both styles. Two entries: [filled, outline], each [stroke width, content]
+  const D={
+    home:()=>[[1.9,cut(home,P(door,'fill="#000" '+N))],[2.5,P(home)+P(door)]],
+    help:()=>[[1.9,cut("M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18z",P("M9.5 9.7a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.3 1-1.3 1.9",'stroke="#000" stroke-width="2"')+P("M12 16.8v.01",'stroke="#000" stroke-width="2.6"'))],[2.5,help]],
+    cup:()=>[[1.9,P(cup,F+' stroke-width="1"')+P(ears)+P(foot,'stroke-width="2.2"')],[2.5,P(cup)+P(ears)+P(foot)]],
+    undo:()=>[[2.7,P("M8 9h6a5.2 5.2 0 0 1 0 10.4h-3.4")+P("M9.8 3.9v10.2a.7.7 0 0 1-1.1.5L3 9.6a.8.8 0 0 1 0-1.2l5.7-5a.7.7 0 0 1 1.1.5z",F+" "+N)],[2.5,P("M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5")+P("M8.6 4.9 4.5 9l4.1 4.1")]],
+    erase:()=>[[1.9,cut(key,P(x,'stroke="#000" stroke-width="2"'))],[2.5,P(key)+P(x)]],
+    pen:()=>[[1.9,cut(pen,P("M13.6 7.3l3.1 3.1",'stroke="#000" stroke-width="1.5"'))+P(line,'stroke-width="2.2"')],[2.5,P(pen)+P(line)]],
+    auto:()=>[[1.9,cut(aut,P("M10.8 10.3l2.9 2.9",'stroke="#000" stroke-width="1.5"'))+P(star,F+" "+N)],[2.5,P(aut)+P(star,F+' stroke-width=".8"')]],
+    tip:()=>[[1.9,P(bulb,F+' stroke-width="1"')+P(base,'stroke-width="2.2"')],[2.5,P(bulb)+P(base)]],
+    branch:()=>[[2.2,P(br)+dots(3.1,F+" "+N)],[2.5,P(br)+dots(2,"")]],
+    check:()=>[[2,cut("M12 2.7a9.3 9.3 0 1 1 0 18.6a9.3 9.3 0 0 1 0-18.6z",P("M7.6 12.4l3.1 3.1 5.8-6.4",'stroke="#000" stroke-width="2.4"'))],[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    tick:()=>[[2.7,P("M4.8 12.8l4.7 4.7L19.3 7")]],
+    water:()=>[[2.7,P(wave)]],
+    gear:()=>[[1.6,cut(gear,'<circle cx="12" cy="12" r="3.1" fill="#000" stroke="none"/>')],[2.2,P(gear)+'<circle cx="12" cy="12" r="2.7"/>']],
+    load:()=>[[2.6,P("M12 4v10.5M7 10l5 5 5-5M5 20h14")]],
+    pause:()=>[[2,bars]],
+    play:()=>[[2,play]]};
+  return(k,w)=>{const d=D[k]();return'<x-ic class="ic">'+(d.length>1?svg("ic2",w||24,d[0][0],d[0][1])+svg("ic4",w||24,d[1][0],d[1][1]):svg("",w||24,d[0][0],d[0][1]))+"</x-ic>"}})();
+document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e.dataset.w));
+// ---- Head of the game screen (the same block in every game) ----
+// gsHead: t = game type (empty for the original), s = level and size, c = progress as HTML, p = progress from 0 to 1
+if(navigator.standalone===true)document.documentElement.classList.add("gt");
+function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</b>":"")+"<span>"+s+"</span>",ct=document.getElementById("gsc");
+  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;m.classList.toggle("two",!!t)}
+  if(ct.dataset.h!==c){ct.dataset.h=c;ct.innerHTML=c}
+  document.getElementById("gsp").style.setProperty("--p",Math.max(0,Math.min(1,p||0)).toFixed(4))}
+// While a game is open, the whole page (also behind the status bar) takes the darker tone behind the tiles
+{const A=document.getElementById("app")||document.getElementById("game"),R=document.documentElement,f=()=>{const on=!A.hidden,i=R.classList.contains("lt")?1:R.classList.contains("hc")?2:0;R.classList.toggle("gs",on);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=(on?["#0e0f10","#d9dbe0","#d6d6d6"]:["#1b1c1e","#f0f0f2","#ffffff"])[i]};
+  new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
+</script>
+<script>
+const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+// iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
+// Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
+let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
+  document.documentElement.style.setProperty("--z",Z);document.documentElement.classList.toggle("zm",Z>1);document.body.classList.toggle("zm",Z>1)}
+setZ();addEventListener("resize",setZ);
+// Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
+// and then the missing height is that bar, not a gap at the bottom
+function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
+function fitGap(){let g=0;try{if(topIn()>0&&navigator.standalone&&screen.height>innerHeight&&screen.height-innerHeight<120)g=(screen.height-innerHeight)/Z}catch(e){}document.documentElement.style.setProperty("--gapb",g+"px")}
+fitGap();addEventListener("resize",fitGap);addEventListener("pageshow",fitGap);addEventListener("orientationchange",fitGap);if(window.visualViewport)visualViewport.addEventListener("resize",fitGap);
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// Theme "Darstellung": Dunkel (default), Hell, Kontrast; only colors, borders and shadows change
+function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
+function thSet(t){const r=document.documentElement;
+  r.classList.toggle("lt",t==="light");r.classList.toggle("hc",t==="contrast");
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f0f0f2":t==="contrast"?"#ffffff":"#1b1c1e";
+  const b=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b)b.content=t==="dark"?"black-translucent":"default";
+  document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
+// Did this device play Kakuro before? (checked before anything is saved, for the "Was ist neu" note)
+const KK_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^kk-/.test(localStorage.key(i)))return true}catch(e){}return false})();
+const SC=KakuroCore;
+// App icon (home screen and browser tab), drawn at runtime: a 2x2 grid in the gold frame of the other games
+// with a cell for sums (diagonal), a light 7 and a gold 9
+function drawIcon(c){const S=c.width/180,x=c.getContext("2d");x.setTransform(S,0,0,S,0,0);x.fillStyle="#1b1c1e";x.fillRect(0,0,180,180);
+  x.fillStyle="#2d2e31";x.strokeStyle="#c9b17a";x.lineWidth=5;x.beginPath();x.roundRect(28,28,124,124,26);x.fill();x.stroke();
+  x.strokeStyle="#4a4b50";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(90,44);x.lineTo(90,136);x.moveTo(44,90);x.lineTo(136,90);x.stroke();
+  // Each tile sits in the middle of its quarter (centers 67 and 113); the digit is centered by its measured glyph box
+  const tile=(cx,cy,d,gold)=>{const t=40;x.fillStyle=gold?"#c9b17a":"#cdbf9c";x.beginPath();x.roundRect(cx-t/2,cy-t/2,t,t,9);x.fill();
+    x.fillStyle="#1b1c1e";x.font="700 34px Geist,-apple-system,system-ui,sans-serif";x.textAlign="center";x.textBaseline="alphabetic";
+    const m=x.measureText(d),a=m.actualBoundingBoxAscent||24,b=m.actualBoundingBoxDescent||0,l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;
+    x.fillText(d,cx+(l!=null&&r!=null?(l-r)/2:0),cy+(a-b)/2)};
+  x.fillStyle="#17181a";x.beginPath();x.roundRect(47,47,40,40,9);x.fill();x.strokeStyle="#c9b17a";x.lineWidth=3.5;x.beginPath();x.moveTo(53,53);x.lineTo(81,81);x.stroke();
+  tile(113,67,"7");tile(113,113,"9",true)}
+function setIcon(){try{const c=document.createElement("canvas");c.width=c.height=180;drawIcon(c);$("icon").href=$("fav").href=c.toDataURL("image/png")}catch(e){}}
+setIcon();try{document.fonts&&document.fonts.ready.then(setIcon)}catch(e){}
+
+// ---- Settings ----
+// Game sizes: W x H cells including the row and the column that only hold sums
+const SZ={klein:{n:"Klein",W:6,H:6},mittel:{n:"Mittel",W:9,H:9},gross:{n:"Groß",W:10,H:13},mega:{n:"Mega",W:12,H:16}},SZK=["klein","mittel","gross","mega"],dim=z=>SZ[z].W+"×"+SZ[z].H;
+const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
+// Game types with a short explanation for the start screen; sz lists the game sizes a type comes in (default: all)
+const MD={classic:{n:"Klassisch",d:"Jede Reihe ergibt ihre Summe"}};
+// Order in the list, the high scores and the help: from classic to exotic. [heading, types] (gemeinsam/spielarten.md)
+const GRP=[["",["classic"]]],MDK=GRP.flatMap(g=>g[1]);
+const mdSz=m=>MD[m].sz||SZK,szOk=(m,z)=>mdSz(m).includes(z);
+// Storage key of highscores and statistics: the classic lists keep their old names
+const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
+// Difficulty diamond as in Brücken: empty = easy, lower half filled = medium, filled = hard
+function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
+  return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
+// ha: highlight the two runs of the selected cell. hz: highlight equal digits (cells and notes)
+// cf: mark conflicts in red (a digit twice in a run, a wrong sum, a combination used twice). km: show the possible combinations above the digits. an: own notes of a digit already placed in a run are shown faded (they stay, so undo and erase bring them back)
+let cfg={md:"classic",sz:"mittel",lv:"mittel",cf:true,an:true,ha:true,hz:false,km:true,au:false,lp:true};try{const c=JSON.parse(ls.get("kk-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}
+if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
+const saveCfg=()=>ls.set("kk-cfg",JSON.stringify(cfg));
+const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+// With only one type there is nothing to choose yet
+$("mdc").textContent=MDK.length+" Spielarten";$("mdc").parentNode.hidden=$("md").disabled=MDK.length<2;
+function cfgUI(){
+  const m=MD[cfg.md],ms=mdSz(cfg.md);$("mdn").textContent=m.n;$("mdd").textContent=m.d+(ms.length<SZK.length?" · nur "+ms.map(dim).join(", "):"");
+  $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+(ms.includes(k)?"":" off")+'" data-s="'+k+'"'+(ms.includes(k)?"":' disabled')+'>'+SZ[k].n+"<small>"+dim(k)+"</small></button>").join("");
+  $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
+  const sv=loadGame();$("ct").hidden=!sv;
+  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
+  $("go").className=sv?"main ghost":"main"}
+$("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="go"){newGame();return}
+  if(b.id==="ct"){resume();return}
+  if(b.id==="hs0")return;
+  if(b.id==="xs0"){settings();return}
+  if(b.id==="md"){mdOpen();return}
+  if(b.dataset.s)cfg.sz=b.dataset.s;else if(b.dataset.l)cfg.lv=b.dataset.l;else return;
+  saveCfg();cfgUI()};
+// Game type list: opens above the field (it sits low on the screen), a small preview board on the right of every type
+// Safe top line in px, measured from --st (for elements placed by script)
+let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
+function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,w=$("dkh").getBoundingClientRect(),l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+kSvg(PV[k])+"</button>").join("")+"</div></div>").join("");
+  // As wide as the way to the other games (full width), not as the narrower field.
+  // Same size as in Wordle: always from the safe top line down to the safe lower edge, over the title of the start screen
+  const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0);
+  b.style.left=w.left/z+"px";b.style.width=w.width/z+"px";b.style.top=top+"px";b.style.height=vh-top-bot+"px";l.hidden=false;
+  f.classList.add("open");f.setAttribute("aria-expanded","true");
+  // The chosen type is in view: in the middle of the list unless it is near one of the ends
+  const on=u.querySelector(".mo.on");u.scrollTop=0;
+  if(on){on.focus({preventScroll:true});u.scrollTop=(on.getBoundingClientRect().top-u.getBoundingClientRect().top)/z-(u.clientHeight-on.offsetHeight)/2}mdMore()}
+function mdClose(){$("mdl").hidden=true;$("md").classList.remove("open");$("md").setAttribute("aria-expanded","false")}
+function mdMore(){const u=$("mdu");$("mdb").classList.toggle("more",u.scrollHeight-u.scrollTop-u.clientHeight>12)}
+$("mdu").addEventListener("scroll",mdMore,{passive:true});
+$("mdl").onclick=e=>{const o=e.target.closest(".mo");if(o){cfg.md=o.dataset.m;if(!szOk(cfg.md,cfg.sz))cfg.sz=szOk(cfg.md,"mittel")?"mittel":mdSz(cfg.md)[0];saveCfg();cfgUI();showDemo()}if(o||e.target.id==="mdl"||e.target.closest("#mdx"))mdClose()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mdl").hidden)mdClose()});
+function showStart(){save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart()}
+
+// ---- Mini board (start screen example, solution view, help) ----
+// p: puzzle, f(i): [class, delay] for the digit in cell i or null; class h = hint (red), else gold; "pop" lets it pop in
+function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol),T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
+  const X=i=>i%W*C,Y=i=>(i/W|0)*C,R=(i,c)=>'<rect x="'+X(i)+'" y="'+Y(i)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>';let s="",t="";
+  new Set(G.at).forEach(i=>{s+=R(i,"var(--k0)")+'<path d="M'+X(i)+" "+Y(i)+"l"+C+" "+C+'" stroke="var(--kd)" stroke-width=".5"/>'});
+  G.at.forEach((i,k)=>{const a=G.kind[k]==="row";t+=T(X(i)+C*(a?.69:.31),Y(i)+C*(a?.29:.72),4,G.sum[k],"var(--gv)",600)});
+  G.cells.forEach(i=>{const r=f?f(i):["",0];s+=R(i,"var(--c0)");if(r)t+=T(X(i)+C/2,Y(i)+C/2,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
+  return'<svg class="ms" viewBox="-1 -1 '+(W*C+2)+" "+(p.H*C+2)+'" aria-hidden="true">'+s+t+"</svg>"}
+// Small preview per game type
+const PV={classic:{W:3,H:3,sol:[0,0,0,0,1,3,0,4,2]}};
+// Start screen example: a small puzzle in which a few digits are filled in one after another (same seed every time, so the start screen looks the same)
+let DEMO;const demoP=()=>DEMO||(DEMO=SC.generate(6,6,1,4711));
+function showDemo(){try{const m=cfg.md,p=demoP();if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol).cells,r=SC.rng(7),fill=new Map(),nf=11;
+  for(let k=0;k<nf;k++){const j=k+Math.floor(r()*(o.length-k)),t=o[k];o[k]=o[j];o[j]=t;fill.set(o[k],k)}
+  $("demo").innerHTML=kSvg(p,i=>fill.has(i)?["pop",(.5+fill.get(i)*.28).toFixed(2)]:null);fitStart()}catch(e){}}
+showDemo();
+
+// ---- Game state ----
+// v: digits, nt: notes as bit masks, hc: cells filled by a hint (fixed). G.cells: the cells that take a digit
+let hzOff=false,P,G,W=9,H=9,n=81,v,nt,ex,hc=new Set(),sel=-1,fdg=0,nmode=false,hist=[],VAR=[],vBusy=false,errs=new Set(),gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0,cells=[],cache=[],clue=[],vWarnSig="";
+const fixed=i=>hc.has(i);
+let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+// Leicht in Mega takes too long to generate on a phone: a stock of finished puzzles, turned by 180 degrees and with 10 minus digit,
+// which keeps every rule and the level. Schwer in Mega falls back to its stock when the time is up.
+const STOCK={1:".............213...23....769.9347.16.92.6421.239.84.9748.98...398....42....721..78...283.2176.51.59..376..82.12.1798.194...94..957....25....189...47.3142.62.698.9783.79.43.8639.341....31...684|.............69783..21...25461.5963..78..679..24..67.45..163...542...31..4968.6412...28...78954..14..153..58..79328...17...7589.3869..36...279...325..27.25..94..839..69..1593.12735...18..46978|.............213...23....769.9347.16.92.6421.239.84.9748.98...398....42....721..78...283.2176.51.59..376..82.12.1798.194...94..957....25....189...47.3142.62.698.9783.79.43.8639.341....31...684|.............8974...6132.64315.14253.97..147..85...1325..579..9548..189...72.75.29...82...493....31..421..59....789...16...51.81.86...863..8963..892..6241...93..724..89.71286.32614.6257...4528|..............142..789....265.32716...38965...71.549.82...94.86..413.83.....35.7698..9534.1425...321.829.451...6198.5796..1937.36.....47.152..42.18...98.293.29...84637...38597.216....417..948.|...............26...352...3182.49875.76.9421.413.954..925.51..1352..98......83..742..829.19...81.415.739.162.94...54.695..645..14......69..5726..35.821..753.123.9763.87.68931.8759...381...82..|..............21...391...598..86739..26.1275.25..48.739...71..79816.1286...795.384...216..412....95.86947.13....517..198...423.152...4217.24891..96...839.87..58.3126.28..13254..869...179...93.|...............651...21..87946..6837.62..3724.42.31..897.35..98132.125.....59...791....87.438.94.213.726.831.38.631.43....291...19.....524.78569..86.716..16.25.6958..57.9715..14738..98...986..|................83..7896...321..6281.9564.57.46..72...9827...314.56.1589...798.37.28...18.17..35.315.136.517.96..49.47...62.39.423...8349.68.694...2513...41..95.25.9482.7412..983...9783..15...|...............65..53124.1243..76839.85...298....314.75.28....3541..956....97.16.986.72.8137..74.96..679..42.89..2685.91.214.39.76....897..7126....73.48.137....135...13.26341..2189.18426..95..|.............8521..718...9873..865...41.41892.69..93.59.4215...217...938..819..98627.31...971....84..932..71....165...92.47968..943..124...371...3152.78.67..24.14362.43...147..5687...589..1294|.............8725....48..54132.6312...64.48962...189..18.67..49...271.16...673..2139..38579.45....21.251.71....93.87693..9721..584...72.289...89..91.38..842...84167.62...1532.47312..59....8975|..............3281..132..52194..798..26.4315.73....96.2316....46..97583...8749.92.63...5189...51..53.176.67..16...2193...89.49.2315...89256..28....4128.78....68.7926.59..378..48297..153..8937.|..............19.18..794..67.69.8421.3261.379.75.9487.125.42....29..491....736..12....58.51..839.98..821..14.796..65.32....54..425....721..37....34.283.9785.28.569.6512.1523.71.95..896..83.63.|..............84...79.52..612..35.31.8954.54..94.24.136..76..17.37..12.....768..8975..32.91.9658.81.15324.69.6213.93.64..9872..892.....87..16.82..92..597.41.98..47.8793.86.51..512..34.83...36.|.............798...421...176..37986....78569..53..53421..198.86.91..698..3251...98...748.43.87...41.57293.31...94.15.247...21...3879..382..96.26.217..53271..54..59618....76498..938...126...524|...............39.....96..928.31.281.3214.45217..74.78..59...81.53.5342...68.967..73...5743..896.9726...2541.351..2869...19..279.65...8973.12.24...71..29.83..98257.3697.152.89.124..48.....49..|..............57..352.....283.8956...41.6421.473.93..8425.21....891.32...37.26.194...897..92.598.152.974.134.689.56..379...127.16.17...68.139....38.9786..67.498.1725.84...1425.173.....569..95.|.............423...73.92.96847.59.21.84.2469.985.318..24315....394..45.....679...27..41.185...98.97..792..81.85...312.52..23...314.....46..597....12743..261.479.2671.86.13.69.87192.28.15...978|...............16....467...892..3125..96841.86...93..973.21..81....15324.7213.189.58...4162.2136..76.945.89..4132.8927...74.713.4968.98764....79..52.983..15...14.71452..4139..218...894....23..|..............47...1342..62143.47986.91.214...31.57.928...72...68..9346...24..5123...79...12.136.387.824.529.172.93...78...9216..81...8653..63...85...917.51.92...859.43.31254.25189..3695...69.|..................79.784....1723.241...429.851...372.28.7549.16...984.25.895..71.314.28497...758...283.345...843...47968.721.51..129.96.683...13.4123.26.136...126.829...583.7893....975.93.....|.............271.19...13.596.2679.68...213.5214..13567..54...27.59..35...895.....26....67598.396.12.13624.81.594.17364....85.....716...92..14.48...34..69837..1832.987...94.7892.964.32...87.432|.............69783..21...25461.5963..78..679..24..67.45..163...542...31..4968.6412...28...78954..14..153..58..79328...17...7589.3869..36...279...325..27.25..94..839..69..1593.12735...18..46978|..............42..45..59.173.9136.14.48..72.768..2514.87936...9381.512.....496...58..419.91..17..67..561..52..34..87.798..62...213.....847.3481...75136.8925..697.89..68.69.2143.349.18..29..15.",3:".............68..79...96.472.18..541..314.475132...49.1423....967138..53.73.62..3546.85.856.968..241.325.769..695.386.16.9824..34.24.57..657389....9876.13...827913.295..932..14.789.51...78..12|..............637928.57..9458736.498.52196...241.61.253.29...85...92567....48..8479..835976..34..74..389..51..97..915784..6314..26....58796...42...65.931.71.314...42183.621.2153467..59.137859.|.............25..397.948.3789165.716...34.5198.....758..46....49.5721439.92..9348.15.3125..1785...537...697...7164..5682.58.9875..97.3614582.62....48..153.....6218.42...612.2916478.928.876..19|...............8695.56.....9278.1894..34.849..73.89625.59781.52.76.7612...83..42.31..1523678.....64798.38421.....5269374..71.48..79...5217.95.18.68729.24137.23..123.46..5976.1642.....53.4893..|.............27134...69..8941276.23....94.4137...93526.95814.67..14.4921.897..582.73..162..31.....8951.9658.....98..719..35.135..241.1643.64..68.28947.39152...6719.83....58.5127698..17...16254|.............26451...278.153742..124.8769.1253....42...18745..819243.986.62.7614359..81..53.78.......972.......54.98..52..2798536.19.148.921473..35987...32....4351.2481.976..761243.543...93867|..............78.975124..319.8974365.425.24..196.85...61......37...82175...4813.1423.12.625873...968.697.541...234698.95.8974.1245...36421...29......76...13.713..93.657.9468372.135..279456.32.|...............3217..931.8247361.612.7381..43.85....51..5143.37.92..63...96185.986....95.9871.18.132.412.934.64.9736.72....173.31642...38..53.94.4253..89....75.52..7346.861.6925478.987..7142..|...............4687..84..261354.2715.178.1623.21.3152..615...95.4215.81..891.35...71..831.91..94...934.649...37..38.589..98...69.279..92.2176.82...587..7241.68.9584.457.5143.987365..26..6951..|.............59814...476.17623.68341...94.63512...52..84.682..91..981254.58417..289..37.413.75......79846......95.965.27..123..14938.358279..26..297.21..81...24816.96...17596.96378.486...32146|.............97..315..85.4152736.421.7395..9851..624...2513..86.64..49.....9871..729...61.984357.59.43.32.18.982765.17...823..4135.....12..48.56..6412...678..8576..8214.496.3827145.27..596..39|.............59..61.416..167.9468257...14723..43..96783...81..431.893.94.2756..4187..162..8759...78..698..52...6795..798..1864..1236.39.872.498..42...31246..26..21456...1873942.815..512.97..38|..............6948.58.52.29314.14.91.78.231.146..45...213574..37..82.143.1237..69....314652.23.....2975864.....18.794568....29..1253.318.62..84..569274...94..263.351.86.95.17.84132.74.46.9867.|..............79682..96..9873654.627.7682513.819.32.89.9473...35..576.41.214..681.82.94...123.......14352.......254...95.63.369..982.51.498..13...2198.71.26.173.1482769.859.2153648..42..79485.|.............687..431625.1342.795438..98573...69.142.49...17.87...56.59.....42.346...612537.896..739.983.859..657.958731...824.26.....21.35...13.83...28.527.41...95726..958736.9132.749523..359|..............1429..926..35148.98573.12.1587.798.596.75..18...849..1235....23.9738....51..341.96.43.56894.37.68.397..24....5142.48....7948..562...17..62.985.946.6351.92.52341.84361..389..9617.|.............869.25.9827.953.4983756..9738.9421....87..41.36..962....589..751.15.39..48..98621...31.97584.12...87542..49..73.86.197..512....253..32.18..58....8235.2379..3516789.679.8935.27.241|...............21..812....473..95864.57.579..123.896.32.345..35241.76.81.68.8213..79...2786.7895...594.769...8716.2134...96..9548.64.71.83.29386..314.45.178.647..731.53.52384..219....271..49..|..............978.41.26..3615482.48..124.5936.76..12..768.98...36...3154..9684.197...15.91437.61.78..856..94.27.63124.23...982.5698..1274...38...74.958..75..86.3125.321..19.2793568..53.69.763.|.............986..857....741.652398...5269..153..29.28.12869.17.1563.716...7341.51....46..237618.81..389..27.982145..65....74.7952...296.6421.63.47968.83.95..231..5237...315896.789....241..254|.............93..526.63..71.7948.421..2568....58..59...97583..713..52314.28.29685.62.34.5897.94....8153296....13.2136.84.78.17468.65.67124..215..89276...89..14....9827..269.7981.15..52.213..37|.............53..78.49...14.856.681...152.489.68...85.397845.4193.173624.84.47..593..97..93.17...724.416.325...76.29..19..839..23.36.952478.1758.671289.59...83.316.256...695.218.81...61.72..43|.............8479.16..48.6213.753412.21...87693..97.764915...53921...214...8531...69..13.42...23.137.231.538.95...89.87..74...7859...869...31294...295843.62..51837...51.714326.4985.52..19.1473|.............29.584..14..1523764.62..479..781.83...82..98.51.417596..972.84.185.716..95..43612...73..314..23...12689..12..235.271.64.875..487351.49.58..96...13.698..417..19.1256738..43..378.79|.............75..31.2614.124.8643957..612.85.84...971..78....1823...371..27341.1592....652341.36.43..829..52.98.731689....9685.26451..512...9764....53..413...67.59.728..2159874.598.9486.82..46|................128..894.4123576.571.869.195..86.62..35..132.731..3129.....49.64132...134.42..51.14259.59784.69..79.421...61984.74.....2841..971.956..37..82.83..978.697.615.1698425.764..254...|..............7428.48.16..9615327.79.45..94..827.12897...948..1273..1235....34985....5724.57.53..895.421.869..31.98.7215....17463....3417..9583..953...42613.712..25..29.83.5738916..62.63.7695.|...............31.48..86..196524.975.92..91324...64123..3142.7985..81596.85...36..83..73.279685....8319427....172345.54..96..98...17.52138..1452.8479..12734...21689..79.948.835976..53..51.42..|...............86..1295...512.951864.56.913...87.976.92.153....426.32615..9132.15927.562.38.34...48..429..27...52.35.849.96874.6893..43712.457....893.63.217.61...879.26.451263.594...7489..73.."};
+function fromStock(lv){const L=STOCK[lv].split("|");let s=dec(L[rnd(L.length)]);
+  if(rnd(2)){const o=new Array(192).fill(0);for(let y=1;y<16;y++)for(let x=1;x<12;x++)o[(16-y)*12+12-x]=s[y*12+x];s=o}
+  if(rnd(2))s=s.map(d=>d?10-d:0);return{W:12,H:16,sol:s}}
+function makeP(z,lv){const s=SZ[z],l=LVN[lv];if(z==="mega"&&l===1)return fromStock(1);
+  return SC.generate(s.W,s.H,l,null,z==="mega"?4000:6000)||(z==="mega"&&l===3?fromStock(3):SC.generate(s.W,s.H,l,null,20000))}
+function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=cfg.md,p=makeP(cfg.sz,cfg.lv);
+  if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
+  setup({W:p.W,H:p.H,sol:p.sol,mode:m},cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit")},40)}
+function setup(p,sz,lv,st,el,hn,pz){P=p;W=p.W;H=p.H;n=W*H;if(!MD[P.mode])P.mode="classic";G=SC.geo(W,H,p.sol);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
+  v=st?st.cur.v.slice():new Array(n).fill(0);nt=st?st.cur.n.slice():new Array(n).fill(0);ex=st&&st.cur.x?st.cur.x.slice():new Array(n).fill(0);hc=new Set(st?st.cur.h:[]);
+  hist=st?st.hist:[];VAR=st?st.VAR:[];nmode=!!(st&&st.nm);sel=-1;fdg=0;errs=new Set();won=false;tEnd=0;hints=hn||0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;vWarnSig="";repN=0;
+  buildBoard();buildPad();$("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
+// Board: one flat grid; clue[k] is the sum of run k
+function buildBoard(){const b=$("brd"),at={};G.at.forEach((i,k)=>{(at[i]=at[i]||[]).push(k)});let h="";
+  for(let i=0;i<n;i++){const p='style="grid-area:'+((i/W|0)+1)+"/"+(i%W+1)+'"';if(P.sol[i])h+='<div class="c" data-i="'+i+'" '+p+"></div>";else if(at[i])h+='<div class="k" '+p+">"+at[i].map(k=>'<s class="'+(G.kind[k]==="row"?"a":"d")+'" data-k="'+k+'">'+G.sum[k]+"</s>").join("")+"</div>"}
+  b.innerHTML=h;cells=[];clue=[];cache=[];b.querySelectorAll(".c").forEach(e=>cells[+e.dataset.i]=e);b.querySelectorAll("s").forEach(e=>clue[+e.dataset.k]=e)}
+function buildPad(){const p=$("pad");p.style.gridTemplateColumns="repeat(9,1fr)";let h="";for(let d=1;d<10;d++)h+='<button class="nb" data-d="'+d+'"><b>'+d+"</b></button>";p.innerHTML=h}
+// Board size: as large as the free space allows, square cells, whole device pixels so all lines look the same
+let fitK="";function fit(){if(!P)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight+"x"+(Z>1);if(k===fitK)return;fitK=k;
+  const q=Math.max(1,Math.round(devicePixelRatio||1)),cs=Math.max(12,Math.floor(Math.min((w.clientWidth-16-W-1)/W,(w.clientHeight-16-H-1)/H)*q)/q),b=$("brd");
+  b.style.gridTemplateColumns="repeat("+W+","+cs+"px)";b.style.gridTemplateRows="repeat("+H+","+cs+"px)";b.style.setProperty("--cs",cs+"px");
+  b.style.setProperty("--ks",Math.max(8.5,Math.min(Z>1?20:17,cs*.365)).toFixed(1)+"px");
+  b.style.setProperty("--nf",Math.max(5.5,Math.min(Z>1?16:13,cs/3*.84)).toFixed(1)+"px")}
+// Cells with a digit that stands twice in a run
+function conflicts(){const s=new Set();for(const u of G.units){const seen=new Map();for(const i of u)if(v[i]){const j=seen.get(v[i]);if(j!==undefined){s.add(i);s.add(j)}else seen.set(v[i],i)}}return s}
+// Runs: full ones as a set of digits (0 = still open or a digit twice), wrong sums and combinations that stand in the puzzle twice
+const setOf=k=>{let m=0;for(const i of G.units[k]){const b=v[i]?1<<v[i]-1:0;if(!b||m&b)return 0;m|=b}return m};
+function runState(){const full=G.units.map((u,k)=>setOf(k)),sum=new Set(),rep=new Set(),seen=new Map();
+  full.forEach((m,k)=>{if(!m)return;if(G.units[k].reduce((t,i)=>t+v[i],0)!==G.sum[k])sum.add(k);if(seen.has(m)){rep.add(k);rep.add(seen.get(m))}else seen.set(m,k)});return{full,sum,rep}}
+// Combinations that still fit run k: with its digits so far and without the ones used up in other runs
+function kmSets(k,full){const us=new Set(full.filter((m,j)=>m&&j!==k));return SC.sets(G,v,k).filter(m=>!us.has(m))}
+const digs=m=>{let s="";for(let d=1;d<10;d++)if(m>>d-1&1)s+=d;return s};
+let kmH="";function kmUI(full){const e=$("km");e.hidden=!cfg.km;if(!cfg.km)return;let h="";
+  if(sel<0)h='<button class="no" tabindex="-1">Feld antippen: passende Kombinationen</button>';
+  else h=G.cu[sel].map(k=>{const S=kmSets(k,full),t=S.map(digs).join(" · ");return'<button data-k="'+k+'"><i>'+(G.kind[k]==="row"?"→":"↓")+"</i><span><b>"+G.sum[k]+"</b> in "+G.units[k].length+":</span>"+(!S.length?"keine":t.length<=11?"<em>"+t+"</em>":S.length+" Möglichkeiten")+"</button>"}).join("");
+  if(h!==kmH){kmH=h;e.innerHTML=h}}
+// Tap on the line: all combinations of the run, the used up ones crossed out
+$("km").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||won)return;const f=runState().full;
+  showM('<div class="hh"><h2>Kombinationen</h2><button class="hx">✕</button></div>'+G.cu[sel].map(k=>{const ok=new Set(kmSets(k,f));return'<h3 class="kmh">'+(G.kind[k]==="row"?"→ ":"↓ ")+G.sum[k]+" in "+G.units[k].length+' Feldern</h3><div class="kml">'+SC.CB[G.units[k].length][G.sum[k]].map(m=>"<span"+(ok.has(m)?"":' class="us"')+">"+digs(m)+"</span>").join("")+"</div>"}).join("")+"<p>Durchgestrichen: passt nicht zu deinen Ziffern oder steht schon an einer anderen Stelle. Jede Kombination kommt im ganzen Rätsel nur einmal vor.</p>")};
+let repN=0;
+function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const focus=fdg||(cfg.hz&&sel>=0&&!hzOff?v[sel]:0),cf=cfg.cf||won?conflicts():null,VL=vLvl(),rs=runState();let filled=0;
+  for(const i of G.cells){const e=cells[i];let cl="c";
+    if(hc.has(i))cl+=" hn";
+    if(cfg.ha&&sel>=0&&i!==sel&&SC.sees(G,sel,i))cl+=" ar";
+    if(i===sel)cl+=" sel";
+    if(focus&&v[i]===focus)cl+=" sm";
+    if(cf&&!won&&cf.has(i))cl+=" cf";
+    if(errs.has(i))cl+=" er";
+    let lv=0;if(VL&&VL[i]&&v[i])lv=VL[i];
+    const sn=shown(i);
+    if(VL&&!cfg.au&&!v[i]&&nt[i])for(let d=1;d<10;d++)if(nt[i]&(1<<(d-1))){const q=nLvl(i,d);if(q>lv)lv=q}
+    if(lv)cl+=" v"+lv;
+    if(e.classList.contains("fl")&&!won)cl+=" fl";
+    let h="";
+    if(v[i]){filled++;h='<span class="v">'+v[i]+"</span>"}
+    else if(sn){let dn=0;if(cfg.an&&!cfg.au&&nt[i])for(const q of G.peers[i])if(v[q])dn|=1<<(v[q]-1);h=(cfg.au?"<!--a-->":"")+'<div class="nt" style="grid-template:repeat(3,1fr)/repeat(3,1fr)">';
+      for(let d=1;d<10;d++){if(!(sn&(1<<(d-1)))){h+="<i></i>";continue}const q=VL&&!cfg.au?nLvl(i,d):0;h+="<i"+(dn&(1<<(d-1))?' class="x"':d===focus?' class="h"':q?' class="q'+q+'"':"")+">"+d+"</i>"}h+="</div>"}
+    if(cache[i]!==h){cache[i]=h;e.innerHTML=h}
+    if(e.className!==cl)e.className=cl}
+  // Sums: finished ones fade, the two of the chosen cell are blue, wrong ones and repeated combinations red
+  clue.forEach((e,k)=>{const bad=cfg.cf&&!won&&(rs.sum.has(k)||rs.rep.has(k)),c=(G.kind[k]==="row"?"a":"d")+(bad?" er":cfg.ha&&sel>=0&&G.cu[sel].includes(k)?" on":rs.full[k]?" dn":"");if(e.className!==c)e.className=c});
+  if(cfg.cf&&rs.rep.size>repN)setTimeout(()=>toast("Diese Kombination steht schon an anderer Stelle"),0);repN=rs.rep.size;
+  const b=$("brd");b.className=(won?"won":VAR.length?"vl"+VAR.length:"")+(b.classList.contains("vin")?" vin":"");
+  $("pad").classList.toggle("nm",nmode);
+  $("pad").querySelectorAll(".nb").forEach(x=>x.classList.toggle("on",+x.dataset.d===focus));
+  $("nm").classList.toggle("on",nmode);$("al").classList.toggle("on",!!cfg.au);$("al").setAttribute("aria-pressed",cfg.au?"true":"false");$("nm").setAttribute("aria-pressed",nmode?"true":"false");
+  vUI();kmUI(rs.full);
+  // Head: level, size and filled cells; during a variant the branch strip
+  const inf=$("info"),vs=VAR.length&&!won,h=vs?'<div class="vtr">'+vTrail()+"</div>":"",N=G.cells.length;
+  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+W+"×"+H,"<b>"+filled+"</b> von "+N+" Feldern",filled/N);$("ck").classList.toggle("due",!won&&filled===N);inf.classList.toggle("on",!!vs);
+  if(inf.dataset.h!==h){inf.dataset.h=h;inf.innerHTML=h}}
+
+// ---- Input ----
+function snap(){return{v:v.slice(),n:nt.slice(),h:[...hc],x:ex.slice()}}
+function restore(s){v=s.v.slice();nt=s.n.slice();hc=new Set(s.h);ex=s.x?s.x.slice():new Array(n).fill(0)}
+// Notes as shown: own notes, or with auto notes the still possible digits minus the ones crossed out in this mode
+let AC=null;const shown=i=>v[i]?0:cfg.au?(AC[i]&~ex[i]):nt[i];
+function push(){hist.push(snap());if(hist.length>400){const k=hist.length-400;hist.splice(0,k);VAR.forEach(x=>x.h=Math.max(0,x.h-k))}}
+function cellAt(x,y){const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest(".c"):null;return c&&c.closest("#brd")?+c.dataset.i:-1}
+let pdn=false;
+$("brd").addEventListener("pointerdown",e=>{if(won||!P)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;pdn=true;hzOff=false;if(sel===i){sel=-1;fdg=0;render();return}sel=i;fdg=0;render()});
+// Tap beside the board: deselect, so the digit keys only highlight
+$("bw").addEventListener("pointerdown",e=>{if(won||!P||e.target.closest(".c"))return;if(sel>=0||fdg){sel=-1;fdg=0;render()}});
+$("brd").addEventListener("pointermove",e=>{if(!pdn)return;const i=cellAt(e.clientX,e.clientY);if(i>=0&&i!==sel){sel=i;hzOff=false;render()}});
+addEventListener("pointerup",()=>{pdn=false});addEventListener("pointercancel",()=>{pdn=false});
+$("brd").addEventListener("animationend",e=>{const c=e.target.closest&&e.target.closest(".c");if(c)c.classList.remove("fl","ad");if(e.target.id==="brd")e.target.classList.remove("vin")});
+// Digit keys: tap enters the digit (or only highlights it when no editable cell is selected);
+// press and hold only highlights all cells and notes with this digit, without entering it
+let lpT=0,lpDone=false;
+$("pad").addEventListener("pointerdown",e=>{const b=e.target.closest(".nb");if(!b||won||!P||!cfg.lp)return;lpDone=false;clearTimeout(lpT);
+  lpT=setTimeout(()=>{lpDone=true;const d=+b.dataset.d;fdg=fdg===d?0:d;render();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},420)});
+["pointerup","pointercancel","pointerleave"].forEach(t=>$("pad").addEventListener(t,()=>clearTimeout(lpT)));
+$("pad").addEventListener("contextmenu",e=>e.preventDefault());
+$("pad").onclick=e=>{const b=e.target.closest(".nb");if(!b)return;if(lpDone){lpDone=false;return}digit(+b.dataset.d)};
+function digit(d){if(won||!P||d<1||d>9)return;
+  // Without an editable cell the digit is only highlighted on the board
+  if(sel<0||fixed(sel)){fdg=fdg===d&&sel<0?0:d;sel=-1;render();return}
+  const bit=1<<(d-1);
+  if(nmode){if(v[sel]){toast("Notizen gehen nur in leere Felder");return}
+    if(cfg.au){const c=SC.candidates(G,v)[sel];if(!(c&bit)){toast("Die "+d+" ist hier nicht möglich");return}push();ex[sel]^=bit}
+    else{push();nt[sel]^=bit}}
+  else if(v[sel]===d){push();v[sel]=0}
+  else{push();v[sel]=d;nt[sel]=0;hzOff=true;errs.delete(sel)}
+  render();if(!nmode&&v[sel]===d)flash(sel);vWarn();save();fin()}
+function erase(){if(won||sel<0||fixed(sel))return;if(cfg.au&&!v[sel]){if(!ex[sel])return;push();ex[sel]=0;render();save();return}if(!v[sel]&&!nt[sel])return;push();v[sel]=0;nt[sel]=0;errs.delete(sel);render();save()}
+// A finished run with the right sum lights up briefly
+function flash(i){const rs=runState();
+  for(const k of G.cu[i]){if(!rs.full[k]||rs.sum.has(k)||rs.rep.has(k))continue;
+    G.units[k].forEach((j,q)=>{const c=cells[j];c.classList.remove("fl");void c.offsetWidth;c.style.animationDelay=(q*.03).toFixed(2)+"s";c.classList.add("fl")})}}
+$("er").onclick=erase;
+$("nm").onclick=()=>{nmode=!nmode;render();save()};
+$("un").onclick=()=>{if(won||!hist.length)return;if(VAR.length&&hist.length<=VAR[VAR.length-1].h)return toast("Anfang von Variante "+VAR.length+" erreicht. Zum Verwerfen auf „Ebene "+VAR.length+"“ tippen.");
+  restore(hist.pop());errs.clear();render();save()};
+// Hint: corrects the selected or a wrong digit, otherwise fills a cell that can be found with a single step. Costs 30 seconds.
+$("hi").onclick=()=>{if(won||!P)return;const wrong=[];for(const i of G.cells)if(v[i]&&!fixed(i)&&v[i]!==P.sol[i])wrong.push(i);
+  let i=-1,msg="";
+  if(sel>=0&&!fixed(sel)&&v[sel]!==P.sol[sel]){i=sel;msg=v[sel]?"Falsche Ziffer korrigiert":"Ziffer eingetragen"}
+  else if(wrong.length){i=wrong[rnd(wrong.length)];msg="Falsche Ziffer korrigiert"}
+  else{const s=SC.nextSingle(G,v);
+    if(s){i=s.i;msg=s.how==="naked"?"Hier passt nur noch die "+s.d:s.how==="hidden"?"Die "+s.d+" passt in dieser "+(G.kind[s.k]==="row"?"Zeile":"Spalte")+" nur hierhin":"Aus den Summen ringsum folgt hier die "+s.d}
+    else{const e=[];for(const k of G.cells)if(!v[k])e.push(k);if(e.length){i=e[rnd(e.length)];msg="Ziffer eingetragen"}}}
+  if(i<0)return toast("Nichts mehr zu tun");
+  push();const d=P.sol[i];v[i]=d;nt[i]=0;hc.add(i);
+  hints++;t0-=30000;penFx();tickT();errs.clear();sel=i;fdg=0;render();flash(i);save();toast(msg);fin()};
+function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
+// Check: marks entered digits that do not match the solution
+$("ck").onclick=()=>{if(won||!P)return;errs=new Set();for(const i of G.cells)if(v[i]&&!fixed(i)&&v[i]!==P.sol[i])errs.add(i);render();
+  toast(errs.size?errs.size+(errs.size===1?" falsche Ziffer markiert":" falsche Ziffern markiert"):"Bisher alles korrekt")};
+// All notes: every empty cell gets the digits that are still possible there
+// Auto notes (switch): every empty cell shows the digits still possible there and updates with every entry.
+// Own notes stay stored but hidden. A digit crossed out in this mode is remembered as excluded. Switching off shows the own notes again.
+function toggleAuto(){if(won||!P)return;cfg.au=!cfg.au;saveCfg();render();save();toast(cfg.au?"Auto-Notizen an · eigene Notizen sind ausgeblendet":"Auto-Notizen aus · deine eigenen Notizen sind wieder da")}
+// Keyboard (desktop): digits, arrows, Backspace, N for notes, Ctrl+Z
+addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hidden||!P||pzAt)return;const k=e.key;
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==="z"){$("un").onclick();e.preventDefault();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[1-9]$/.test(k))return digit(+k);
+  if(k==="Backspace"||k==="Delete"||k==="0")return erase();
+  if(k.toLowerCase()==="n")return $("nm").onclick();
+  const mv={ArrowUp:-W,ArrowDown:W,ArrowLeft:-1,ArrowRight:1}[k];
+  if(mv){e.preventDefault();if(sel<0)sel=G.cells[0];else{let i=sel+mv;while(i>0&&i<n&&!P.sol[i]&&(Math.abs(mv)>1||i%W))i+=mv;if(i>0&&i<n&&P.sol[i])sel=i}fdg=0;hzOff=false;render()}});
+
+// ---- Variants ----
+// A variant saves the current board as a starting point. Everything entered afterwards is shown in the variant color.
+// Discard returns to the saved board, adopt keeps the moves. Up to three nested levels, each with its own color.
+const VMAX=3,VCOL=["var(--gold)","var(--v1)","var(--v2)","var(--v3)"],VCA=["rgba(201,177,122,.3)","var(--v1a)","var(--v2a)","var(--v3a)"];
+const BR_SVG=(w,c)=>c?'<span style="color:'+c+'">'+IC("branch",w)+"</span>":IC("branch",w);
+// Level per cell: the deepest variant whose starting board differs from the current cell (0 = not changed in any variant)
+function vLvl(){if(!VAR.length)return null;const L=new Uint8Array(n);
+  for(const i of G.cells)for(let k=VAR.length-1;k>=0;k--)if(v[i]!==VAR[k].b.v[i]||nt[i]!==VAR[k].b.n[i]||ex[i]!==(VAR[k].b.x?VAR[k].b.x[i]:0)){L[i]=k+1;break}
+  return L}
+// Level of a note digit: the variant in which it was added (0 = it was there before the first variant)
+function nLvl(i,d){const b=1<<(d-1);for(let k=0;k<VAR.length;k++)if(VAR[k].b.n[i]&b)return k;return VAR.length}
+// Branch strip: Basis — 1 — 2 — 3, the current level as a filled chip with its name
+function vTrail(bad){const n=VAR.length;let h="";
+  for(let k=0;k<=n;k++){if(k)h+='<i class="vk" style="--a:'+VCOL[k-1]+';--b:'+VCOL[k]+'"></i>';
+    h+='<button class="vn'+(k?" vn"+k:"")+(k===n?" cur":"")+(k===n&&bad?" bad":"")+'" data-vl="'+k+'"><i></i>'+(k?(k===n?"Variante "+k:k):"Basis")+"</button>"}
+  return h}
+function vUI(){const b=$("va"),n=VAR.length;b.className="pb"+(n&&!won?" vo"+n:"");b.querySelector("span").textContent=n&&!won?"Ebene "+n:"Variante"}
+function vOpen(){if(vBusy||VAR.length>=VMAX)return;VAR.push({b:snap(),h:hist.length});errs.clear();closeM();vWarnSig="";render();
+  const gg=$("brd");gg.classList.remove("vin");void gg.offsetWidth;gg.classList.add("vin");
+  toast("Variante "+VAR.length+" gestartet · Stand gespeichert",VCOL[VAR.length]);save()}
+// Discard: the variant's digits dissolve, then the saved board comes back
+function vDiscard(){const n=VAR.length;if(!n||vBusy)return;closeM();const L=vLvl();let any=false;
+  cells.forEach((c,i)=>{if(L[i]===n){c.classList.add("vx");any=true}});
+  vBusy=true;setTimeout(()=>{vBusy=false;cells.forEach(c=>c.classList.remove("vx"));const x=VAR.pop();restore(x.b);hist.length=Math.min(hist.length,x.h);errs.clear();vWarnSig="";render();save();
+    toast("Variante "+n+" verworfen · zurück zum gespeicherten Stand",VCOL[n-1])},any?330:0)}
+// Adopt: the variant's digits flash once in their color and settle into the outer level (or the normal look)
+function vAdopt(){const n=VAR.length;if(!n||vBusy)return;const L=vLvl();VAR.pop();errs.clear();closeM();render();
+  cells.forEach((c,i)=>{if(L[i]===n&&v[i]){c.style.setProperty("--f",VCOL[n]);c.style.setProperty("--fa",VCA[n]);c.classList.add("ad")}});
+  toast(n>1?"Variante "+n+" in Ebene "+(n-1)+" übernommen":"Variante übernommen",VCOL[n-1]);save();fin()}
+// Contradiction inside a variant: a repeated digit or combination, a wrong sum or an empty cell without any possible digit. The current chip pulses red once.
+function vWarn(){if(!VAR.length||won)return;const c=SC.candidates(G,v),cf=conflicts(),rs=runState(),bs=rs.sum.size+rs.rep.size;let dead=-1;for(const i of G.cells)if(!v[i]&&!c[i]){dead=i;break}
+  const sig=cf.size||bs||dead>=0?VAR.length+"|"+cf.size+"|"+bs+"|"+dead:"";if(!sig||sig===vWarnSig){vWarnSig=sig;return}vWarnSig=sig;
+  $("info").innerHTML='<div class="vtr">'+vTrail(true)+"</div>";$("info").dataset.h="";
+  toast(cf.size?"Widerspruch: Ziffer doppelt · Variante "+VAR.length+" verwerfen?":rs.sum.size?"Widerspruch: eine Summe stimmt nicht":bs?"Widerspruch: eine Kombination steht zweimal im Rätsel":"Widerspruch: ein Feld hat keine Möglichkeit mehr",VCOL[VAR.length])}
+function vMenu(){const n=VAR.length,L=vLvl();let ch=0,dg=0;for(const i of G.cells)if(L[i]===n){ch++;if(v[i])dg++}
+  showM('<div class="hh"><h2>'+BR_SVG(26)+"Variante "+n+'</h2><button class="hx">✕</button></div>'+
+    '<div class="vt2">'+vTrail()+"</div>"+
+    '<div class="vst"><span><b>'+ch+"</b> "+(ch===1?"Feld":"Felder")+" geändert</span><span><b>"+dg+"</b> Ziffer"+(dg===1?"":"n")+"</span></div>"+
+    '<button class="vb pri" id="vdis">'+IC("undo",24)+"<span>Verwerfen<small>zurück zum gespeicherten Stand</small></span></button>"+
+    '<button class="vb" id="vadp">'+IC("tick",24)+"<span>Übernehmen<small>"+(n>1?"Züge gehören dann zu Ebene "+(n-1):"die farbigen Felder werden normal")+"</small></span></button>"+
+    (n<VMAX?'<button class="vb" id="vnew">'+BR_SVG(24)+"<span>Weitere Variante<small>von hier aus Ebene "+(n+1)+" öffnen</small></span></button>":""));
+  const hb=$("mb");hb.classList.add("vbox");hb.classList.toggle("l2",n===2);hb.classList.toggle("l3",n===3)}
+$("va").onclick=()=>{if(won||!P)return;if(!VAR.length)vOpen();else vMenu()};
+$("info").onclick=e=>{if(e.target.closest(".vn")&&VAR.length&&!won)vMenu()};
+
+// ---- Solved ----
+function solved(){for(const i of G.cells)if(v[i]!==P.sol[i])return false;return true}
+const enc=a=>a.map(x=>x||".").join(""),dec=s=>[...s].map(ch=>ch==="."?0:+ch);
+function fin(){if(won||!solved())return;won=true;tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("kk-game");
+  const K=hk(gMd,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);
+  const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;
+  const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+"Kakuro gelöst ("+SZ[gSz].n+" "+dim(gSz)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(K,rank-1,true,gMd,gSz)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const my=gid;clearTimeout(finT);
+  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
+
+// ---- Saving the running game (board, notes, undo steps and variants) ----
+const e36=a=>a.map(m=>m?m.toString(36):"").join(","),d36=s=>s.split(",").map(x=>x?parseInt(x,36):0);
+const encS=s=>({v:enc(s.v),n:e36(s.n),h:s.h,x:e36(s.x||[])}),decS=o=>({v:dec(o.v),n:d36(o.n),h:o.h||[],x:o.x?d36(o.x):null});
+function save(){if(!P||won)return;const Q=hist.slice(-80),drop=hist.length-Q.length;
+  ls.set("kk-game",JSON.stringify({p:{W,H,sol:enc(P.sol),mode:gMd},sz:gSz,lv:gLv,cur:encS(snap()),hist:Q.map(encS),VAR:VAR.map(x=>({b:encS(x.b),h:Math.max(0,x.h-drop)})),el:(pzAt||Date.now())-t0,k:hints,nm:nmode,pz:pzAt?1:0}))}
+function loadGame(){try{const g=JSON.parse(ls.get("kk-game"));if(g&&g.p&&SZ[g.sz]&&LV[g.lv]&&g.cur&&typeof g.p.sol==="string"&&g.p.sol.length===g.p.W*g.p.H)return g}catch(e){}return null}
+function resume(kp){const g=loadGame();if(!g)return newGame();closeM();
+  try{const p={W:g.p.W,H:g.p.H,sol:dec(g.p.sol),mode:MD[g.p.mode]?g.p.mode:"classic"};
+    setup(p,g.sz,g.lv,{cur:decS(g.cur),hist:(g.hist||[]).map(decS),VAR:(g.VAR||[]).map(x=>({b:decS(x.b),h:x.h})),nm:g.nm},g.el,g.k,kp&&g.pz)}
+  catch(e){ls.del("kk-game");newGame()}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
+addEventListener("pagehide",()=>{if(!$("app").hidden)save()});
+
+// ---- Dialogs ----
+function showM(h){$("mb").className="hbox";$("mb").innerHTML=h;$("mo").hidden=false}
+// End of the game: endOn shows the result window with the bar and the buttons behind it, endOpen shows the same window again (no second highscore entry), endOff brings the controls back
+const HOME_SVG=IC("home",20);
+let endHtml="";
+function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"+o.w+"</b><span>▲ Ergebnis</span>";
+  $("fina").hidden=!o.nw;$("fina").textContent=o.nw||"";$("finh").classList.toggle("ghost",!!o.nw);
+  $("app").classList.add("end");$("endb").hidden=false;fitK="";fit();endOpen()}
+function endOff(){$("app").classList.remove("end");$("endb").hidden=true}
+function endOpen(){showM(endHtml);const h=$("mb").querySelector(".hl");if(h){const p=h.closest(".hst"),r=p.getBoundingClientRect(),z=r.height/p.offsetHeight||1;p.scrollTop=Math.max(0,(h.getBoundingClientRect().top-r.top)/z+p.scrollTop-p.clientHeight/2+17)}}
+$("res").onclick=endOpen;$("finh").onclick=showStart;$("fina").onclick=()=>newGame();
+function closeM(){$("mo").hidden=true}
+// Extended settings (gear on the start screen): the helping highlights and the statistics of the game size
+function settings(){const z=$("app").hidden?cfg.sz:gSz,m=$("app").hidden?cfg.md:gMd,K=hk(m,z),stt=l=>{const n=ls.get("kk-n-"+K+"-"+l)||0,b=+ls.get("kk-b-"+K+"-"+l);return dia(l,11)+" "+LV[l]+": "+n+" gelöst"+(b?" · Bestzeit "+fmt(b):"")};
+  const tg=(k,t)=>'<button class="tgl'+(cfg[k]?" on":"")+'" data-o="'+k+'" role="switch" aria-checked="'+(cfg[k]?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
+  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("km","Mögliche Kombinationen zeigen")+tg("ha","Zeile und Spalte hervorheben")+tg("hz","Gleiche Ziffern hervorheben")+tg("lp","Langes Drücken hebt Ziffer hervor")+tg("cf","Fehler sofort rot markieren")+tg("an","Erledigte Notizen blass zeigen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p><div class="lbl" style="margin-top:12px">Statistik · '+(m!=="classic"?MD[m].n+" ":"")+SZ[z].n+" "+dim(z)+"</div><p class=stt>"+LVK.map(stt).join("<br>")+'</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
+$("al").onclick=toggleAuto;$("bk").onclick=showStart;
+// The digit colors in words: [sums and hints, own digits], they differ per theme
+const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
+const MDR={classic:"Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte."};
+// Help symbols: one cell of the board in its real colors (bg, digit color, optional frame)
+function hCell(t,bg,fg,fr,w){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="'+bg+'"'+(fr?' stroke="'+fr+'" stroke-width="2.4"':' stroke="var(--line)"')+'/><text x="18" y="25" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="20" font-weight="'+(w||500)+'" fill="'+fg+'">'+t+"</text></svg>"}
+function hNotes(){let t="";[1,3,4,7,9].forEach(d=>{const r=Math.floor((d-1)/3),c=(d-1)%3;t+='<text x="'+(8+c*10)+'" y="'+(11.5+r*10)+'" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="8.5" fill="var(--nt)">'+d+"</text>"});return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="5" fill="var(--c0)" stroke="var(--line)"/>'+t+"</svg>"}
+function hPair(a,b){return'<svg viewBox="0 0 46 24" width="46" height="24">'+[a,b].map((d,i)=>'<rect x="'+(1+i*22)+'" y="1" width="22" height="22" fill="var(--c0)" stroke="var(--kl)"/><text x="'+(12+i*22)+'" y="17.2" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="15" fill="var(--'+(a===b?"bd":"ow")+')">'+d+"</text>").join("")+"</svg>"}
+function hClue(){return'<svg viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" fill="var(--k0)" stroke="var(--kl)"/><path d="M1 1L35 35" stroke="var(--kd)"/><g font-family="Geist Mono,ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--gv)" text-anchor="middle"><text x="25" y="14">16</text><text x="10" y="30">7</text></g></svg>'}
+function hDots(){return'<svg viewBox="0 0 40 14" width="40" height="14">'+["var(--v1)","var(--v2)","var(--v3)"].map((c,i)=>'<circle cx="'+(7+i*13)+'" cy="7" r="5" fill="'+c+'"/>').join("")+"</svg>"}
+function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>"}
+function help(){
+  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+
+  '<h3 class="sc" style="margin-top:0">Regeln</h3>'+
+  MDK.map(k=>'<div class="hsp"><div class="mi">'+kSvg(PV[k])+'</div><div><h3>'+MD[k].n+"</h3><p>"+MDR[k]+"</p></div></div>").join("")+
+  hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine 6 in zwei Feldern ist nie 3+3.")+
+  hRow(hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, waagerecht und senkrecht zusammen. Steht 2+4 schon irgendwo für die 6, muss die nächste 6 aus 1+5 bestehen.")+
+  '<p class="hn2">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
+  '<h3 class="sc">Felder</h3>'+
+  hRow(hClue(),"<b>Summen</b>: 16 für die Zeile rechts daneben, 7 für die Spalte darunter. Fertige Summen werden blass.")+
+  hRow(hCell(7,"var(--c0)","var(--gv)",0,600),"<b>Tipp-Ziffer</b>, fest und "+thWords()[0]+".")+
+  hRow(hCell(4,"var(--c0)","var(--ow)"),"<b>Deine Ziffer</b> in "+thWords()[1]+".")+
+  hRow(hCell("","var(--sl)","",'var(--sr)'),"<b>Gewähltes Feld.</b> Seine Zeile und Spalte sind blau hinterlegt, ihre beiden Summen auch blau.")+
+  hRow(hCell(4,"var(--sm)","var(--smt)"),"<b>Gleiche Ziffern</b> sind kräftiger blau, wenn du eine Ziffer gedrückt hältst oder es in den Einstellungen einschaltest.")+
+  hRow(hNotes(),"<b>Notizen</b>: kleine Kandidaten im Feld.")+
+  hRow(hCell(5,"var(--c0)","var(--bd)","var(--er)"),"<b>Rot</b>: doppelte Ziffer, falsche Summe, schon verbrauchte Kombination oder falsche Ziffer nach Prüfen.")+
+  '<h3 class="sc">Bedienung</h3>'+
+  hRow(hCell(3,"var(--sl)","var(--ow)","var(--sr)"),"Feld antippen, dann unten die Ziffer. Dieselbe Ziffer nochmal löscht sie.")+
+  hRow('<b style="font:600 13px Geist Mono,monospace;color:var(--gold)">2 4</b>',"<b>Zeile über den Ziffern</b>: welche Kombinationen für die beiden Summen noch möglich sind. Verbrauchte fallen weg. Antippen zeigt alle. In den Einstellungen abschaltbar.")+
+  hRow(hCell(6,"var(--tile)","var(--tx)",0,600),"Ziffer gedrückt halten, oder tippen, wenn kein Feld gewählt ist: hebt nur alle passenden Felder hervor.")+
+  '<h3 class="sc">Tasten</h3>'+
+  hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
+  hRow(IC("erase",22),"<b>Löschen</b> leert das gewählte Feld.",1)+
+  hRow(IC("pen",22),"<b>Notizen</b> schaltet auf kleine Kandidaten um. Setzt du eine Ziffer, wird sie in den Notizen von Zeile und Spalte blass.",1)+
+  hRow(IC("auto",22),"<b>Auto Notizen</b> zeigt in jedem leeren Feld laufend die Ziffern, die zu beiden Summen passen. Mit Notizen streichst du einzelne weg. Deine eigenen Notizen kommen zurück, wenn du Auto ausschaltest.",1)+
+  hRow(IC("tip",22),"<b>Tipp</b> korrigiert eine falsche Ziffer oder trägt eine ein, die sich gerade finden lässt, und sagt warum. Kostet 30 Sekunden.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> markiert falsche Ziffern rot.",1)+
+  hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
+  '<h3 class="sc">Variante</h3>'+
+  hRow(IC("branch",22),"<b>Variante</b> speichert den Stand, damit du eine Annahme ausprobieren kannst. Neue Einträge erscheinen farbig, oben steht der Zweig.",1)+
+  hRow(hDots(),"Bis zu drei Ebenen in Violett, Blau und Rosa. Tippe auf die Ebene, um sie zu verwerfen, zu übernehmen oder weiter zu verzweigen. Ein Widerspruch lässt sie rot blinken.")+
+  '<h3 class="sc">Schwierigkeit</h3>'+
+  hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer ein Feld, in das nur noch eine Ziffer passt. Notizen brauchst du kaum.")+
+  hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von Zeile und Spalte vergleichen und dir Notizen machen.")+
+  hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Paare und das Rechnen mit dem kleinsten und größten möglichen Rest."));
+  $("mb").classList.add("hlp");$("mb").scrollTop=0}
+$("hp").onclick=help;
+$("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
+  if(t.id==="mo"||t.classList.contains("hx")||t.id==="hpok"||t.id==="xok")closeM();
+  else if(t.dataset&&t.dataset.o){cfg[t.dataset.o]=!cfg[t.dataset.o];saveCfg();settings();if(P){render();fitK="";fit()}}
+  else if(t.closest("#vdis"))vDiscard();
+  else if(t.closest("#vadp"))vAdopt();
+  else if(t.closest("#vnew"))vOpen();
+  else if(t.id==="nw")newGame();
+  else if(t.id==="cf")showStart()};
+
+// ---- Highscores (stored locally): one list of 20 places per game size, ranked by time ----
+const HS_N=20;let hsRs=false,hsCur="mittel",hsMd="classic";
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const hsName=(m,z)=>(m&&m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
+function hsLoad(k){try{const a=JSON.parse(ls.get("kk-hs-"+k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function hsAdd(e,k){const a=hsLoad(k);let i=a.findIndex(x=>e.t<x.t);if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);ls.set("kk-hs-"+k,JSON.stringify(a));return i+1}
+function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
+function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
+// One list of 20 places per game type and size (k = storage key)
+function hsTable(k,hl,sm,m,z){const a=hsLoad(k).slice(0,HS_N);
+  if(!a.length)return'<div class="hse">Noch keine Einträge</div>';
+  return'<div class="hst'+(sm?" sm":"")+'"><table class="hs"><thead><tr><th>Platz</th><th>Stufe</th><th>Tipps</th><th>Zeit</th><th>Datum</th></tr></thead><tbody>'+a.map((e,i)=>'<tr class="'+(i===hl?"hl ":"")+(i<3?"tp ":"")+(typeof e.s==="string"?"rw":"")+'" data-k="'+k+'" data-z="'+z+'" data-i="'+i+'"><td>'+(i+1)+"</td><td>"+(LV[e.l]?dia(e.l,11):"–")+"</td><td>"+(e.k||"–")+"</td><td>"+fm1(e.t)+"</td><td>"+fd(e.d)+"</td></tr>").join("")+"</tbody></table></div>"}
+function hsFoot(ask){const k=hk(hsMd,hsCur);if(!hsRs||!hsLoad(k).length)return"";
+  if(!ask)return'<div class="hsf"><button class="hsx0" id="hsrst">Liste zurücksetzen</button></div>';
+  return'<div class="hsf hsq"><p>Die Liste „Bestenliste '+hsName(hsMd,hsCur)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.</p><div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>'}
+function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;if(!szOk(hsMd,z))z=szOk(hsMd,"mittel")?"mittel":mdSz(hsMd)[0];hsCur=z;const k=hk(hsMd,z),ms=mdSz(hsMd);
+  $("hst").textContent="Bestenliste";
+  $("hsn").innerHTML='<div class="hsm"'+(MDK.length<2?" hidden":"")+">"+MDK.map(q=>'<button class="len'+(q===hsMd?" on":"")+'" data-hm="'+q+'">'+MD[q].n+"</button>").join("")+'</div><div class="hsz">'+SZK.map(q=>'<button class="len'+(q===z?" on":"")+(ms.includes(q)?"":" off")+'" data-n="'+q+'"'+(ms.includes(q)?"":" disabled")+">"+SZ[q].n+"</button>").join("")+"</div>";
+  $("hsbody").innerHTML=hsTable(k,-1,false,hsMd,z)+(hsLoad(k).length?'<div class="hint">Stufe: '+dia("leicht",10)+" leicht · "+dia("mittel",10)+" mittel · "+dia("schwer",10)+" schwer<br>Zeile antippen: gelöstes Rätsel ansehen, Tipp-Ziffern rot</div>":"")+hsFoot(false);$("hs").hidden=false;
+  const on=$("hsn").querySelector(".hsm .on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
+// Solved puzzle of a highscore entry in small: own digits gold, hint digits red
+function showSol(k,i,z){const e=hsLoad(k)[i];if(!e||typeof e.s!=="string"||!SZ[z])return;const s=SZ[z],h=new Set(e.h||[]);
+  $("spb").innerHTML='<div class="spt">'+(LV[e.l]?dia(e.l,11):"")+LV[e.l]+" · "+dim(z)+" · "+fm1(e.t)+"</div>"+kSvg({W:s.W,H:s.H,sol:dec(e.s)},j=>[h.has(j)?"h":"",0])+'<div class="hint">'+thWords()[1]+': deine Ziffern · Rot: Tipps<br>Antippen zum Schließen</div>';$("sp").hidden=false}
+$("sp").onclick=()=>{$("sp").hidden=true};
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("tr.rw");if(r)showSol(r.dataset.k,+r.dataset.i,r.dataset.z)});
+$("hsn").onclick=e=>{const b=e.target.closest("[data-n],[data-hm]");if(!b)return;if(b.dataset.hm)openHs(hsCur,undefined,b.dataset.hm);else openHs(b.dataset.n)};
+$("hsb").onclick=()=>openHs(gSz,false,gMd);
+$("hs0").onclick=()=>openHs(cfg.sz,true,cfg.md);
+$("hsbody").onclick=e=>{const id=e.target.id;
+  if(id==="hsrst")$("hsbody").querySelector(".hsf").outerHTML=hsFoot(true);
+  else if(id==="hsno")openHs(hsCur);
+  else if(id==="hsyes"){ls.set("kk-hs-"+hk(hsMd,hsCur),"[]");const nm=hsName(hsMd,hsCur);openHs(hsCur);toast("Liste „"+nm+"“ zurückgesetzt")}};
+$("hs").onclick=e=>{if(e.target.id==="hs"||e.target.id==="hsx")$("hs").hidden=true};
+function fireworks(done){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){done&&done();return}
+  const c=document.createElement("canvas"),dpr=Math.min(devicePixelRatio||1,2)*Z,W=innerWidth/Z,H=innerHeight/Z;
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30";c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);
+  const x=c.getContext("2d");x.scale(dpr,dpr);
+  const cols=thGet()==="dark"?["#c9b17a","#e8d9a8","#6fa27c","#d4a94a","#f4f0e6"]:["#b38a2c","#d6b565","#4e9a5f","#c9a133","#8a6516"],R=a=>a[Math.floor(Math.random()*a.length)];let ps=[];const s0=performance.now();let last=s0;
+  function burst(){const cx=W*(.2+Math.random()*.6),cy=H*(.1+Math.random()*.35),col=R(cols),n=48;
+    for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,v=70+Math.random()*140;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.8+Math.random()*.7,c:Math.random()<.75?col:R(cols)})}}
+  [0,450,900,1500,2100].forEach(d=>setTimeout(burst,d));
+  (function f(now){const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.vx*=.985;p.vy=p.vy*.985+90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/p.d;if(p.l>0){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.3,0,7);x.fill()}});
+    ps=ps.filter(p=>p.l>0);x.globalAlpha=1;
+    if(now-s0<4200||ps.length)requestAnimationFrame(f);else{c.remove();done&&done()}})(s0);
+}
+// Clock: shows the running time or, if switched off in the settings (dk-clk = "1", set on the Denkart start page), only a pause symbol; the time keeps running.
+// Tapping it pauses the game: time stops, board, keypad and buttons are blurred, the top bar stays usable.
+let clkHide=ls.get("dk-clk")==="1";
+const CLK_SVG=IC("pause",20);
+const PLAY_SVG=IC("play",20);
+const MI_PZ=IC("pause",16);
+const MI_PLAY=IC("play",16);
+function tickT(){const c=$("tm");
+  if(clkHide){const ic=pzAt?"2":"1";if(c.dataset.ic!==ic){c.innerHTML=pzAt?PLAY_SVG:CLK_SVG;c.dataset.ic=ic;c.dataset.mi="-"}return}c.dataset.ic="";
+  // Visible clock: a small round badge on the lower right corner shows that tapping pauses (a play sign while paused); gone after the game is solved
+  const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
+  c.querySelector("span").textContent=fmt((tEnd||pzAt||Date.now())-t0)}
+function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
+  $("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
+$("tm").onclick=()=>pzSet(!pzAt);
+$("pzb").onclick=()=>pzSet(false);
+setInterval(()=>{if(t0&&!$("app").hidden)tickT()},500);
+addEventListener("resize",()=>{if(!$("app").hidden)fit()});
+$("bd").addEventListener("contextmenu",e=>e.preventDefault());
+if(window.ResizeObserver)new ResizeObserver(()=>{if(!$("app").hidden)fit()}).observe($("bw"));
+addEventListener("orientationchange",()=>setTimeout(()=>{if(!$("app").hidden)fit()},300));
+// Hidden diagnostics: tap the title (start screen) or the empty area of the top bar (game) 5 times quickly to toggle the viewport readout
+let dbgOn=false,dbgTaps=[];
+function dbgShow(){let d=$("dbg");if(!dbgOn){if(d)d.remove();return}
+  if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="position:fixed;left:6px;right:6px;bottom:calc(var(--bp) + 6px);z-index:99;margin:0;padding:8px;background:rgba(0,0,0,.88);color:#8f8;font:9px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid #484;border-radius:8px;pointer-events:none;max-height:45vh;overflow:hidden";document.body.appendChild(d)}
+  const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";document.body.appendChild(p);
+  const cs=getComputedStyle(p),vv=window.visualViewport;
+  d.textContent="v"+APP_VER+" | in "+innerWidth+"x"+innerHeight+" vv "+(vv?Math.round(vv.width)+"x"+Math.round(vv.height):"-")+" scr "+screen.width+"x"+screen.height+" ins "+cs.paddingTop+"/"+cs.paddingBottom+" gap "+document.documentElement.style.getPropertyValue("--gapb")+(P&&!$("app").hidden?" brd "+$("brd").clientWidth+" cs "+$("brd").style.getPropertyValue("--cs"):"")+" sa "+(navigator.standalone?1:0);p.remove()}
+document.addEventListener("click",e=>{const el=e.target;if(!(el.closest&&(el.closest("#start h1")||(el.classList&&el.classList.contains("bar")))))return;const n=Date.now();dbgTaps=dbgTaps.filter(t=>n-t<2000);dbgTaps.push(n);if(dbgTaps.length>=5){dbgTaps=[];dbgOn=!dbgOn;dbgShow()}});
+addEventListener("resize",()=>{if(dbgOn)dbgShow()});
+// Start screen fits on one page: f1 to f4 make it smaller step by step (see the CSS), then the example is scaled into its box
+function fitStart(){const s=$("start"),d=$("demo"),b=d.parentNode;if(s.hidden)return;s.classList.remove("f1","f2","f3","f4");
+  for(const c of["f1","f2","f3","f4"]){if(s.scrollHeight<=s.clientHeight+1)break;s.classList.add(c)}
+  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3))}
+addEventListener("resize",()=>requestAnimationFrame(fitStart));
+if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
+cfgUI();fitStart();
+// New version: check in the background (every 5 minutes and when the player comes back to the app),
+// show a banner, a tap saves the round and reloads. After the update "Was ist neu" appears once.
+// Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
+// Newest version first. A player who skipped versions sees every section since the one they last saw.
+const WHATS_NEW={
+  "2026-12-24.1":[{img:()=>'<div class="wnpic"><div class="wms big">'+kSvg(PV.classic)+"</div></div>",h:"Kakuro ist da",t:"Das Kreuzworträtsel mit Summen: 6×6 bis 12×16, mit Notizen, Kombinationen, Varianten und Bestenliste."}]
+};
+function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
+let updLast=0,updShown=false;
+function showUpd(){if(updShown)return;updShown=true;$("upd").classList.add("on")}
+async function checkUpd(force){
+  if(updShown||document.hidden||!navigator.onLine&&navigator.onLine!==undefined)return;
+  const n=Date.now();if(!force&&n-updLast<30000)return;updLast=n;
+  try{const r=await fetch(location.pathname+"?v="+n,{cache:"no-store"});if(!r.ok)return;
+    const m=/const APP_VER="([^"]+)"/.exec(await r.text());if(m&&verNum(m[1])>verNum(APP_VER))showUpd()}catch(e){}}
+$("upd").onclick=async()=>{const b=$("upd");b.disabled=true;b.querySelector("small").textContent="Wird geladen …";
+  // Save the running round; after the reload it opens again right away
+  try{if(!$("app").hidden&&P&&!won){save();ls.set("kk-upres","1")}}catch(e){}
+  // Store the new page in the Service Worker cache (kakuro-sw.js serves it from there), then reload
+  const PG=new URL("kakuro.html",location.href).href;
+  try{const r=await fetch(PG+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("kakuro-page")).put(PG,r.clone())}catch(e){}
+  try{await fetch(PG,{cache:"reload"})}catch(e){}
+  location.reload()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
+addEventListener("focus",()=>checkUpd());addEventListener("online",()=>checkUpd(true));
+addEventListener("pageshow",e=>{if(e.persisted)checkUpd(true)});
+setInterval(()=>checkUpd(true),5*60*1000);setTimeout(()=>checkUpd(true),3000);
+const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function wnDate(v){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v);return m?(+m[3])+". "+MON[+m[2]-1]+" "+m[1]:""}
+function showWn(since,hist){
+  const pic=x=>{try{if(typeof x==="function")x=x()}catch(e){x=""}return!x?"":/^</.test(x)?x:'<div class="wnpic"><img src="'+x+'" alt=""></div>'};
+  // All versions are listed, newest first. The ones since the last version this player saw are marked "Neu".
+  const lo=since?verNum(since):verNum(APP_VER)-1,hi=verNum(APP_VER);
+  const vs=Object.keys(WHATS_NEW).filter(v=>verNum(v)<=hi).sort((a,b)=>verNum(b)-verNum(a)),nNew=vs.filter(v=>verNum(v)>lo).length;
+  const items=v=>WHATS_NEW[v].map(e=>'<div class="wni">'+pic(e.img)+'<b>'+e.h+'</b>'+(e.t?'<p>'+e.t+'</p>':'')+'</div>').join("");
+  const head=v=>'<span>v'+v+'</span><small>'+wnDate(v)+'</small>'+(verNum(v)>lo?'<strong>Neu</strong>':'');
+  // New versions open, the older ones folded (tap to open), so the list stays short
+  const sec=(v,i)=>(i||hist)&&verNum(v)<=lo?'<details class="wns"><summary class="wnh">'+head(v)+'<em>'+WHATS_NEW[v].map(e=>e.h).join(", ")+'</em></summary>'+items(v)+'</details>':'<div class="wns nw"><div class="wnh">'+head(v)+'</div>'+items(v)+'</div>';
+  $("wnv").textContent=hist?"Versionsverlauf · aktuell v"+APP_VER:nNew>1?nNew+" neue Versionen seit deinem letzten Besuch":"Neu in Version v"+APP_VER;
+  $("wnb").innerHTML=vs.map(sec).join("");
+  $("wn").hidden=false;$("wnb").scrollTop=0}
+$("ver").onclick=()=>showWn(APP_VER,true);
+// Android back key: closes an open window first, then leads from the game to the start screen instead of out of the app
+if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
+  const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
+  new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
+  addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
+$("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
+if(ls.get("kk-upres")){ls.del("kk-upres");if(loadGame()){resume(true);toast("Spiel wiederhergestellt")}}
+// After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
+{const pv=ls.get("kk-ver");if(pv?verNum(pv)<verNum(APP_VER):KK_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("kakuro"in u)){u.kakuro=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("kk-ver",APP_VER)}
+</script>
+</body>
+</html>
