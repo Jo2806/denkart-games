@@ -13,6 +13,8 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `bruecken/` | Brücken (Hashi). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
 | `wordle/` | Wordle |
 | `schiffe/` | Schiffe (until 2026-12-22 "Schiffe versenken") |
+| `slitherlink/` | Slitherlink, one closed way (draft name "Rundweg"). Edit the files in `src/`, then run `./build.sh <version>`; it writes `slitherlink.html` |
+| `kakuro/` | Kakuro, so far only the variant Klassisch. Edit `kakuro.html` directly |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
@@ -24,25 +26,33 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
-- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
-- **Start screen** (Jo, 2026-12-23): all four games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
+- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Schiffe `sv-`, Brücken `hb-`, Slitherlink `rw-`, Kakuro `kk-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
+- **Start screen** (Jo, 2026-12-23): all games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
   - The title is a large wordmark like the one on the start page: the name with a gold second part, below it the line with the ring and "Denkart".
   - The trophy (`#hs0`, high scores) and the gear (`#xs0`, settings of the game) sit together at the top right. A link to `../#einstellungen-<game>` opens the shared settings (Wordle has one in its settings); "back" there returns to the game.
   - One block with a gold frame holds everything there is to choose. Its gold head (`#md`) shows the game type: small example, name, rule and the button "15 Spielarten" with a small arrow. The whole head opens the list, and the number comes from the list itself. The options follow below as rows.
   - Buttons: "Neues Spiel" is gold. When a game is saved, "Weiterspielen" stands above it in gold and "Neues Spiel" only keeps a gold outline. "Anderes Denkart-Spiel spielen" (`#dkh`, with the four tiles of the app icon, leads to `../`) follows with a gap that is a little larger when no game is saved.
   - The last row holds "© 2026 Denkart Games" on the left and the version on the right.
   - Nothing scrolls: `fitStart()` adds the classes `f1` to `f4` one after another until everything fits, then scales the example into its box (`--ds`). The variables of the block start with `--s-`, so they don't get in the way of a game's own. On a tablet in landscape the title is on the left and the block on the right.
-- **Game screen** (Jo, 2026-12-23): all four games share the same head and the same CSS block (`/* ---- Game screen`, names and variables start with `gs-`). Change it in all of them.
+- **Game screen** (Jo, 2026-12-23): all games share the same head and the same CSS block (`/* ---- Game screen`, names and variables start with `gs-`). Change it in all of them.
   - Bar with the gold home button, level and size, help, high scores and clock. Below it the wordmark on the left, the progress on the right and the line with the ring. `gsHead(type, size, count, progress)` fills it. While a variant is tested, its strip takes the place of the wordmark, so nothing moves.
   - The board lies on one tile (`.gs-tile`), the keys on another (`.gs-keys`). The page behind is darker and the tiles have the ground colour, so the board keeps its contrast. No black border around the tiles in Kontrast. The elements of the board itself (grids, lines, islands, cells) don't change with the look.
   - Sudoku and Brücken are always centred between the head and the keys. The letters in Wordle always keep a distance to the edge of the tile. The head must not take space from the large boards (Mega); low screens get a flatter one.
   - In the installed app on iPhone and iPad (`html.gt`, set from `navigator.standalone`) the head starts 32px below the status bar (22px on low screens, 24px on the iPad), because iOS blurs the zone above. The head is 8px flatter there to give back part of the height.
   - "Prüfen" looks like the other keys and turns gold (class `due`) once there is something complete to check.
-- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle and Schiffe. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
+- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Brücken, Wordle, Schiffe and Slitherlink. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
+
+## Kakuro
+
+- **Rules of every puzzle** (Jo, 2026-12-24): no digit twice in a run, and every combination of digits only once in the whole puzzle, across and down together and in any order (a 6 as 2+4 only once). Every puzzle has exactly one solution and can be solved without guessing.
+- Leicht in Mega comes from a stock inside the page, because generating it takes too long on a phone. Schwer in Mega falls back to a stock.
+- Groß and Mega can be zoomed with two fingers inside the board tile and moved with one. There a cell is selected when the finger lifts, not when it touches.
+- The line above the digits (`#km`): hint and combination buttons always stay in the page and only fade. Replacing one by the other left holes in the text on the iPhone.
 
 ## Start page
 
+- **Tiles** (Jo, 2026-12-24): two rows, swiped sideways column by column. In the document the tiles stand column by column: Sudoku, Kakuro | Schiffe, Wordle | Brücken, Slitherlink. The next column peeks in at the edge, and the line with the ring (`#rl`) shows the position; it is hidden when everything fits. On a tablet three columns fit side by side in both orientations. `dk-at` in `sessionStorage` brings the player back to the column of the last game. A new game needs a tile, an entry in `PARTS` and in the pattern of `route()`, and its cards in "Über Denkart" (`KD` counts the variants). `GAMES` stays as it is: it only takes in lists of the four old single games.
 - **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens. The game opens the moment these animations end. `dk-tap` in `sessionStorage` tells the game when the tile was tapped, so it ignores a late second tap (script in the head of every game).
 - **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Brücken.
@@ -60,7 +70,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 
 - Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right (start page: on the first card of "Über Denkart"), and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
 - **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
-- **Tablet in landscape:** `(orientation:landscape) and (min-width:900px) and (min-height:600px)` puts title and example on the left and the options on the right (start page: four tiles in one row). iPadOS ignores the manifest's portrait lock, so check both orientations.
+- **Tablet in landscape:** `(orientation:landscape) and (min-width:900px) and (min-height:600px)` puts title and example on the left and the options on the right (start page: three columns of tiles). iPadOS ignores the manifest's portrait lock, so check both orientations.
 - **Android:** the start page shows "App installieren" when Chrome sends `beforeinstallprompt`. `denkart-icon-maskable-512.png` is the icon Android crops itself (all content inside the inner 80 %). In every game the back key closes an open dialog first, then leads to the game's start screen.
 - **One update for everything:** the start page compares the installed pages with the ones online, shows one banner and stores all newer pages with one tap. Nothing opens by itself after that (Jo, 2026-12-23): "Was ist neu" on the first card of "Über Denkart" gets a gold dot, and `dk-neu` remembers what is new until the player looks. It shows one card per game, changed ones first. It follows the rules in `gemeinsam/update-hinweis.md` within every card: all versions back to the first one, those newer than the last one seen (`<prefix>-ver`, start page `dk-ver`) marked "Neu" and open, older ones folded. A game still shows its own banner while it is open and then updates only itself. It does not open its list after that either, but notes in `dk-neu` that there is something new.
 - **Form of the entries:** the start page reads `WHATS_NEW` as text. Each version starts on its own line as `"YYYY-MM-DD.N":[`, the list ends with `};` on its own line, and each entry has `h:"title"` directly followed by `t:"one sentence"` (optional), both in double quotes.

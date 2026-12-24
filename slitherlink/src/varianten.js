@@ -1,0 +1,78 @@
+// ---- Game types and drawing of the board ----
+// n: name, d: short line in the list, r: rule at the top of the help
+const MD={
+  classic:{n:"Klassisch",d:"Eine Linie, Zahlen zählen die Seiten",r:""},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  station:{n:"Stationen",d:"Der Weg führt durch jeden Ring",r:"Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."},
+  bau:{n:"Baustellen",d:"Gesperrte Strecken sind tabu",r:"Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen."},
+  tiere:{n:"Schafe und Wölfe",d:"Schafe sind innen, Wölfe außen",r:"Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb."},
+  perlen:{n:"Perlen",d:"Gefüllt heißt geradeaus, offen heißt abbiegen",r:"Der Weg führt durch jede Perle. An einer gefüllten Perle läuft er geradeaus weiter, an einer offenen biegt er ab."},
+  gross:{n:"Große Felder",d:"Manche Felder sind doppelt so groß",r:"Manche Felder sind zwei Quadrate groß. Ihre Zahl zählt alle sechs Seiten, und durch das Feld hindurch führt kein Weg."},
+  waben:{n:"Waben",d:"Sechsecke statt Quadrate",r:"Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken."},
+  fliesen:{n:"Fliesen",d:"Achtecke und kleine Quadrate",r:"Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier."},
+  two:{n:"Zwei Wege",d:"Zwei getrennte Rundwege, die sich nie berühren",r:"Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett."}};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[["Original",["classic","daily"]],["Auf dem Weg",["station","bau"]],["Andere Hinweise",["tiere","perlen"]],["Anderes Spielfeld",["gross","waben","fliesen"]],["Ganz anders",["two"]]],MDK=GRP.flatMap(g=>g[1]);
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
+// Sizes in cells (width x height); portrait format for the larger ones. Types with other cells have their own numbers
+const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZX={waben:{klein:[4,5],mittel:[5,6],gross:[6,9],mega:[7,11]},fliesen:{klein:[3,4],mittel:[4,4],gross:[4,6],mega:[5,7]},two:{klein:[6,6]}};
+const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
+// Examples for the start screen, the list and the help: small fixed puzzles
+const EXS={classic:[[4,4],11],station:[[4,4],3],bau:[[4,4],8],tiere:[[4,4],14],perlen:[[4,4],25],gross:[[4,4],6],waben:[[4,4],5],fliesen:[[3,3],3],two:[[5,5],7]},EXP={};
+function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])for(let k=0;k<20&&!EXP[m];k++)EXP[m]=RW.generate(m,EXS[m][0],"leicht",EXS[m][1]+k*100);return EXP[m]}
+// ---- Drawing ----
+// st: state per edge (-1 open, 0 cross, 1 way). opt: u = px per side of a cell, mini (list), won, anim (start screen: the way draws itself),
+// err, hin, cm: sets of edges (wrong, just added by a hint, piece under the finger)
+const padOf=p=>p.mode==="waben"||p.mode==="fliesen"?.21:.16;
+const S_SHEEP='<path class="shp" d="M-.2 .08C-.32 .06-.33-.1-.22-.12C-.22-.25-.06-.29 0-.2C.1-.28 .24-.2 .2-.08C.3 0 .24 .13 .12 .12V.25H.05V.13H-.09V.25H-.16V.1Z"/><ellipse class="shf" cx=".21" cy="-.04" rx=".085" ry=".11"/><ellipse class="shp" cx=".22" cy="-.04" rx=".06" ry=".085"/>',
+  S_WOLF='<path class="wlf" d="M-.26-.3L-.1-.17H.1L.26-.3L.27-.02L.13 .13L.05 .29H-.05L-.13 .13L-.27-.02Z"/><path class="shf" d="M-.16-.03L-.05 .03L-.13 .05ZM.16-.03L.05 .03L.13 .05ZM-.045 .2H.045L0 .25Z"/>';
+// Piece of the way per edge: {id: name of the piece, closed: pieces that are closed ways}
+function pieces(g,st){const q=g.V.map((_,i)=>i),f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x},cl=[];
+  st.forEach((v,e)=>{if(v===1){const a=f(g.E[e][0]),b=f(g.E[e][1]);if(a===b)cl.push(e);else q[a]=b}});
+  return{id:e=>f(g.E[e][0]),closed:cl.map(e=>f(g.E[e][0]))}}
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=mini?padOf(p)*2.2:padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2),show=opt.won||opt.anim||mini;let s="";
+  const poly=c=>"M"+c.v.map(v=>X(g.V[v][0])+" "+X(g.V[v][1])).join("L")+"Z",
+    line=(e,c,w,x)=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]];return'<line class="'+c+'" stroke-width="'+w+'" x1="'+X(a[0])+'" y1="'+X(a[1])+'" x2="'+X(b[0])+'" y2="'+X(b[1])+'"'+(x||"")+"/>"},
+    dot=(v,c,r,w)=>'<circle class="'+c+'"'+(w?' stroke-width="'+f(w)+'"':"")+' cx="'+X(g.V[v][0])+'" cy="'+X(g.V[v][1])+'" r="'+f(r)+'"/>',
+    cnt=v=>g.ve[v].filter(e=>st[e]===1).length;
+  if(mini)s+='<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>';
+  // Zwei Wege: the way that was closed first is violet
+  const pc=p.two?pieces(g,st):null,vi=pc&&pc.closed.length?pc.closed[0]:-1,isV=e=>vi>=0&&pc.id(e)===vi;
+  // Solved (and in the examples): the area inside is filled
+  if(show){const S=RW.inside(g,st);let vIn=null;if(vi>=0){vIn=RW.inside(g,st.map((v,e)=>v===1&&isV(e)?1:0))}
+    s+='<g class="ins">'+g.C.map((c,i)=>S[i]?'<path class="rin'+(vIn&&vIn[i]?" vi":"")+'" d="'+poly(c)+'"/>':"").join("")+"</g>"}
+  else if(p.mode==="gross")g.C.forEach(c=>{if(c.e.length>4)s+='<path class="rbg" d="'+poly(c)+'"/>'});
+  const off=new Set(p.off||[]),gw=Math.max(mini?.6:1,u*.028).toFixed(2);
+  g.E.forEach((_,e)=>{if(!off.has(e))s+=line(e,"gl",gw)});
+  // Corners; red where the way would fork
+  if(!mini)g.V.forEach((_,v)=>{s+=dot(v,"rd",.055)});
+  off.forEach(e=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],q=(k,t)=>X(a[k]+(b[k]-a[k])*t),l=(c,d)=>'<line class="'+c+'" stroke-width="'+f(.13)+'" x1="'+q(0,.2)+'" y1="'+q(1,.2)+'" x2="'+q(0,.8)+'" y2="'+q(1,.8)+'"'+(d?' stroke-dasharray="'+f(.12)+'"':"")+"/>";s+=l("rb1")+l("rb2",1)});
+  const an=new Map(p.an||[]);
+  g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(a==="s"?S_SHEEP:S_WOLF)+"</g>";
+    const n=p.cl[i];if(n==null||mini)return;const k=RW.sides(g,st,i),fs=u*(p.mode==="fliesen"?(c.e.length>4?.7:.45):p.mode==="waben"?.7:.5);
+    s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
+  // The way. On the start screen every closed way is one single path, so the line grows evenly from one end;
+  // one animation per side made it look broken (Jo, 2026-12-24)
+  const ord=[],has=(q,e)=>q&&q.has(e),bw=f(mini?.15:.11);
+  if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
+    while(left.size){let e=left.values().next().value,v=g.E[e][0];const c="bl dr"+(isV(e)?" vi":""),at=v=>X(g.V[v][0])+" "+X(g.V[v][1]);let d="M"+at(v);
+      while(e!==undefined){left.delete(e);v=g.E[e][g.E[e][0]===v?1:0];d+="L"+at(v);e=g.ve[v].find(x=>left.has(x))}
+      s+='<path class="'+c+'" stroke-width="'+bw+'" pathLength="1" d="'+d+'"/>'}}
+  else st.forEach((v,e)=>{if(v===1)ord.push(e)});
+  ord.forEach(e=>{s+=line(e,"bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":""),bw)});
+  if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085;
+    const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+f(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
+  if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});
+  for(const v of p.must||[])s+=dot(v,"rst"+(cnt(v)===2?" ok":""),mini?.27:.16,mini?.09:.06);
+  for(const[v,b]of p.beads||[])s+=dot(v,"rp"+b,mini?.27:.17,mini?.09:.055);
+  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'"'+(opt.won?' class="won"':mini?' class="mini"':"")+">"+s+"</svg>"}
+// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
+// The order is fixed and separate from GRP, so new types don't change earlier days
+const DTYPES=["classic","station","waben","tiere","bau","gross","perlen","fliesen","two"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+function makeDaily(k){let h=1779033703;for(const ch of"rw-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=RW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}
