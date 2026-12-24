@@ -15,6 +15,10 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `schiffe/` | Bimaru (called Schiffe until 2026-12-24, before that "Schiffe versenken"; folder and keys keep the old name) |
 | `slitherlink/` | Slitherlink, one closed way (draft name "Rundweg"). Edit the files in `src/`, then run `./build.sh <version>`; it writes `slitherlink.html` |
 | `kakuro/` | Kakuro in nine variants. Edit `kakuro.html` directly |
+| `kazu/` | Kazu, reach a number by calculating (draft name "Zielzahl") |
+| `hanjie/` | Hanjie, pictures from numbers (draft name "Nonogramm"). Edit the files in `src/` |
+| `tsunagi/` | Tsunagi, connect computers with a server (draft name "Netzwerk") |
+| `denki/` | Denki, switches and lamps (draft name "Schaltkreis"). Edit the files in `src/`, then run `./build.sh <version>` |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
 Each game stays in its own folder and is developed on its own. The address of a game is `<folder>/<folder>.html`; the start page relies on that.
@@ -27,7 +31,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
   - `dk-zoom`: `"0"` turns off the zoom, anything else leaves it on (Jo, 2026-12-24: on by default)
-- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Bimaru `sv-`, Hashi `hb-`, Slitherlink `rw-`, Kakuro `kk-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
+- All other settings, scores and saved games belong to the game and keep its own key prefix (Sudoku `sd-`, Wordle `wq-`, Bimaru `sv-`, Hashi `hb-`, Slitherlink `rw-`, Kakuro `kk-`, Kazu `zl-`, Hanjie `hj-`, Tsunagi `ts-`, Denki `sk-`). The prefixes are the same as in the old versions, so keep them: old scores depend on it.
 - **Start screen** (Jo, 2026-12-23): all games share the same layout and the same CSS block (`/* ---- Start screen`). Change it in all of them; what belongs to one game only stands below it under "Only this game".
   - The title is a large wordmark like the one on the start page: the name with a gold second part, below it the line with the ring and "Denkart".
   - The trophy (`#hs0`, high scores), the chart (`#st0`, statistics) and the gear (`#xs0`, settings of the game) sit together at the top right, 44 px each with a 26 px icon and a gold frame (Jo, 2026-12-24; larger buttons and a head with a row of its own were rejected). They never move or shrink the title or anything else: `fitTop()` makes them a little smaller where the title needs the room. Only the long title of Slitherlink is drawn smaller on some low screens, in its place. A link to `../#einstellungen-<game>` opens the shared settings (Wordle, Hashi and Slitherlink have one in their settings); "back" there returns to the game.
@@ -68,7 +72,8 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 
 ## Start page
 
-- **Tiles** (Jo, 2026-12-24): two rows, swiped sideways column by column. In the document the tiles stand column by column: Sudoku, Kakuro | Hashi, Slitherlink | Bimaru, Wordle. The next column peeks in at the edge, and the line with the ring (`#rl`) shows the position; it is hidden when everything fits. On a tablet three columns fit side by side in both orientations. `dk-at` in `sessionStorage` brings the player back to the column of the last game. A new game needs a tile, an entry in `PARTS` and in the pattern of `route()`, and its cards in "Über Denkart" (`KD` counts the variants). `GAMES` stays as it is: it only takes in lists of the four old single games.
+- **Tiles** (Jo, 2026-12-24): ten games in two rows, swiped sideways column by column. In the document the tiles stand column by column: Sudoku, Kakuro | Hashi, Slitherlink | Wordle, Kazu | Bimaru, Hanjie | Tsunagi, Denki. The next column peeks in at the edge, and the line with the ring (`#rl`) shows the position. A tablet shows all ten without swiping: five columns in landscape, rows of 3, 4 and 3 in portrait (`.brk` starts a row). `dk-at` in `sessionStorage` brings the player back to the column of the last game. A new game needs a tile, a switch in `.hs`, an entry in `PARTS` and in the pattern of `route()`, and its cards in "Über Denkart" (`KD` counts the variants). `GAMES` stays as it is: it only takes in lists of the four old single games.
+- **Own order** (Jo, 2026-12-24): holding a tile lifts it, and dragging it onto another place swaps the two games; at the edge the row scrolls along. `dk-ord` in `localStorage` holds the order (folder names), games it does not know yet come last. "Reihenfolge zurücksetzen" in the settings brings the original order back.
 - **Selecting a game** (`pick()`): the tile gives way, gives a short vibration, grows and settles, the example of the game plays once (`.play` rules), then the game opens. The game opens the moment these animations end. `dk-tap` in `sessionStorage` tells the game when the tile was tapped, so it ignores a late second tap (script in the head of every game).
 - **Vibration:** Android uses `navigator.vibrate`. Safari on the iPhone has no such call, so a transparent `<label>` over each tile forwards the real tap to a hidden `<input type="checkbox" switch>`, whose toggle gives the native tick. Calls from script do not work, and iPads have no vibration motor.
 - **Wordmark** (`.logo`): plain text in Geist. "Games" sits under "art"; the line with the ring is an island and a bridge from Hashi.
