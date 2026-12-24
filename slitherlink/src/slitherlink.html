@@ -1070,6 +1070,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-24.6":[{h:"Ein Update für alles",t:"Der blaue Hinweis aktualisiert jetzt auch aus dem Spiel heraus die Startseite und alle Spiele. Dein offenes Rätsel geht danach direkt weiter."}],
   "2026-12-24.5":[{h:"Spiel abbrechen",t:"In der Pause kannst du ein Spiel jetzt auch abbrechen. Nach einer Rückfrage kommst du zurück zum Startbildschirm des Spiels. Bestenlisten und Statistik ändern sich dabei nicht."}],
   "2026-12-24.4":[{h:"Statistik mit Diagrammen",t:"Auf der Startseite des Spiels öffnet das neue Symbol oben rechts deine Statistik: Anzahl und Zeiten nach Spielgröße, Spielart und Schwierigkeit. Tippe auf eine Spielart, um nur ihre Zahlen zu sehen. Auf dem Spielfeld zeigt das Symbol neben der Bestenliste gleich die Spielart, die du gerade spielst. Aus den Einstellungen ist die Statistik dafür verschwunden."},{h:"Größere Symbole",t:"Bestenliste, Statistik und Einstellungen sind auf dem Startbildschirm leichter zu treffen."}],
   "2026-12-24.3":[{h:"Neue Bestenlisten",t:"Oben wählst du Spielart und Größe, darunter stehen das Podest und die weiteren Plätze. „Spielarten“ zeigt alle Bestzeiten auf einen Blick. Deine bisherigen Einträge sind alle noch da."}],
@@ -1077,20 +1078,37 @@ const WHATS_NEW={
   "2026-12-24.1":[{img:"first",h:"Slitherlink ist da",t:"Zeichne einen geschlossenen Weg. Die Zahlen sagen, wie viele Seiten eines Feldes er berührt. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
-let updLast=0,updShown=false;
-function showUpd(){if(updShown)return;updShown=true;$("upd").classList.add("on")}
+// ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.
+// The banner appears when any installed page (start page or game) is older than the one online; a tap stores all newer pages.
+// Only when this game itself is newer does the page reload, and updKeep() makes the running puzzle open again.
+const UPD_ID="slitherlink",UPD_ALL=["denkart","sudoku","kakuro","bruecken","slitherlink","wordle","kazu","schiffe","hanjie","tsunagi","denki"];
+// The undo steps are not part of the saved game, so they travel in the mark
+const updKeep=()=>{if(!$("app").hidden&&P&&!won){save();ls.set("rw-upres",JSON.stringify(hist.slice(-60).map(h=>Array.from(h))))}};
+const updUrl=id=>new URL(id==="denkart"?"../":"../"+id+"/"+id+".html",location.href).href;
+const updVer=t=>{const m=/const APP_VER=["']([^"']+)["']/.exec(t||"");return m?verNum(m[1]):0};
+let updLast=0,updShown=false,updErr=false;
+function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent="Tippen zum Aktualisieren";$("upd").classList.add("on")}
+async function updPending(){updErr=false;
+  const a=await Promise.all(UPD_ALL.map(async id=>{try{
+    let v=verNum(APP_VER);
+    // Never opened games have no stored page; they load the newest version anyway
+    if(id!==UPD_ID){const c=window.caches&&await caches.match(updUrl(id),{cacheName:id+"-page"});v=c?updVer(await c.text()):0;if(!v)return""}
+    // no-cache asks the server whether the page changed; an unchanged page is not sent again
+    const r=await fetch(updUrl(id),{cache:"no-cache"});if(!r.ok)throw 0;return updVer(await r.text())>v?id:""}catch(e){updErr=true;return""}}));
+  return a.filter(Boolean)}
 async function checkUpd(force){
   if(updShown||document.hidden||!navigator.onLine&&navigator.onLine!==undefined)return;
   const n=Date.now();if(!force&&n-updLast<30000)return;updLast=n;
-  try{const r=await fetch(location.pathname+"?v="+n,{cache:"no-store"});if(!r.ok)return;
-    const m=/const APP_VER="([^"]+)"/.exec(await r.text());if(m&&verNum(m[1])>verNum(APP_VER))showUpd()}catch(e){}}
-$("upd").onclick=async()=>{const b=$("upd");b.disabled=true;b.querySelector("small").textContent="Wird geladen …";
-  try{save()}catch(e){}
-  // Neue Seite in den Cache des Service Workers legen (slitherlink-sw.js liefert sie von dort), dann neu laden
-  const P=new URL("slitherlink.html",location.href).href;
-  try{const r=await fetch(P+"?v="+Date.now(),{cache:"no-store"});if(r.ok&&window.caches)await (await caches.open("slitherlink-page")).put(P,r.clone())}catch(e){}
-  try{await fetch(P,{cache:"reload"})}catch(e){}
-  location.reload()};
+  if((await updPending()).length)showUpd()}
+$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent="Wird geladen …";
+  const l=await updPending();let ok=0,own=false,err=updErr;
+  for(const id of l)try{const u=updUrl(id),r=await fetch(u,{cache:"reload"});if(!r.ok||!updVer(await r.clone().text()))continue;
+    // The Service Worker of that page serves it from this cache
+    if(window.caches)await(await caches.open(id+"-page")).put(u,r);ok++;if(id===UPD_ID)own=true}catch(e){}
+  if(own){try{updKeep()}catch(e){}location.reload();return}
+  b.disabled=false;
+  if(err||ok<l.length){s.textContent="Das hat nicht geklappt. Noch einmal tippen";return}
+  updShown=false;b.classList.remove("on");toast("Alles ist auf dem neuesten Stand")};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
 addEventListener("focus",()=>checkUpd());addEventListener("online",()=>checkUpd(true));
 addEventListener("pageshow",e=>{if(e.persisted)checkUpd(true)});
@@ -1114,6 +1132,8 @@ $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="w
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
 {const pv=ls.get("rw-ver");if(pv?verNum(pv)<verNum(APP_VER):RW_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("slitherlink"in u)){u.slitherlink=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("rw-ver",APP_VER)}
 cfgUI();fitStart();
+// After an update the puzzle that was open opens again, paused if it was paused
+if(ls.get("rw-upres")){const u=ls.get("rw-upres");ls.del("rw-upres");const o=loadGame();if(o){resume();try{hist=JSON.parse(u);render()}catch(e){}if(o.pz)pzSet(true);toast("Spiel wiederhergestellt")}}
 </script>
 </body>
 </html>

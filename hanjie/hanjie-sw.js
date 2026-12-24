@@ -21,6 +21,8 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
     return}
   const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(u.origin!==location.origin&&!font)return;
+  // Die anderen Seiten von Denkart Games (Versionsprüfung für alle) gehen immer direkt ins Netz
+  if(!font&&/(\/|\.html)$/.test(u.pathname))return;
   // Motive und gemalte Bilder ändern sich nie unter demselben Namen: einmal geladen, reicht der Cache
   if(/\/(bilder\/\d+\.webp|motive-\d+\.js)$/.test(u.pathname)){e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const k=res.clone();caches.open(C).then(c=>c.put(r,k))}return res})));return}
   // Schriften und Bilder: Cache zuerst, im Hintergrund erneuern
