@@ -368,6 +368,12 @@ html.gs{background:var(--gs-pg)}
 .gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
 .gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
 .gs-keys{flex:none;margin-top:8px;padding:8px}
+/* Pause: "Spiel abbrechen" below "Weiterspielen", then the question (#pzk) takes the place of both (Jo, 2026-12-24) */
+#pzb,#pzx{justify-content:center;width:228px}
+#pzx{height:48px;border-radius:14px;background:var(--gs-bar);border:1px solid var(--gs-lq);color:var(--gs-tx);font-weight:600;font-size:16px}
+#pzk{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzk:not([hidden])~*{display:none}
+#pzk b{font-size:19px;font-weight:600}#pzk p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div{display:flex;gap:10px}#pzk .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
+html.lt #pzk,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzx,html.hc #pzk .main{border:2px solid #000}
 /* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
 .pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
 .pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -571,7 +577,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Ka<i>zu</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
-  <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
+  <div id="pz" hidden><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pad" class="ctl"></div>
   <div class="pr ctl" id="act">
@@ -771,7 +777,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-24.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-24.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1085,7 +1091,7 @@ function closeM(){$("mo").hidden=true}
 const RS_SVG=w=>'<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 9.2a7.6 7.6 0 1 1-.5 4.6"/><path d="M4.6 4.4v5h5"/></svg>'.replace(/="25"/g,'="'+w+'"'),SK_SVG=w=>'<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5l6.5 6.5L5 18.5M12.5 5.5L19 12l-6.5 6.5"/></svg>'.replace(/="25"/g,'="'+w+'"');
 // Extended settings (gear on the start screen)
 function settings(){const tg=(k,t)=>'<button class="tgl'+(cfg[k]?" on":"")+'" data-o="'+k+'" role="switch" aria-checked="'+(cfg[k]?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
-  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("au","Mit dem Ergebnis gleich weiterrechnen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
+  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("au","Mit dem Ergebnis gleich weiterrechnen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
 $("bk").onclick=showStart;
 // The colors in words: own results, the chosen number; they differ per theme
 const thWords=()=>({dark:"Gold",light:"Gold",contrast:"Blau"})[thGet()];
@@ -1112,7 +1118,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",sg=gMd==="zeiche
   hRow(RS_SVG(22),"<b>Von vorn</b> "+(sg?"leert alle Plätze.":"legt alle Zahlen wieder hin."),1)+
   hRow(IC("tip",22),"<b>Tipp</b> "+(sg?"setzt ein richtiges Zeichen":"macht den nächsten richtigen Schritt. Führt dein Weg nicht zum Ziel, nimmt er vorher die letzten Zeilen zurück")+". Kostet 30 Sekunden.",1)+
   (zt?hRow(SK_SVG(22),"<b>Weiter</b> überspringt dieses Ziel. Kostet 15 Sekunden.",1):"")+
-  hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
+  hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. Dort kannst du das Spiel auch abbrechen. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
   '<h3 class="sc">Größe und Schwierigkeit</h3>'+
   hRow(mo("9 12"),"<b>Klein und Mittel</b> haben ein Ziel, <b>Groß</b> hat zwei, <b>Mega</b> drei. In der Zielkette sind es zwei bis fünf.")+
   hRow(dia("leicht",20),sg?"<b>Leicht:</b> ohne Geteilt und mit kleinen Zielen.":"<b>Leicht:</b> Zwei oder drei Zahlen reichen für ein Ziel.")+
@@ -1211,9 +1217,12 @@ function tickT(){const c=$("tm");
   const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
   c.querySelector("span").textContent=zs?fmt(Math.max(0,zRem()+(zRem()>0?999:0))):fmt(elapsed());if(zs&&!won&&!pzAt&&zRem()<=0)zOver()}
 function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
-  $("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
+  $("app").classList.toggle("pz",!!pzAt);$("pzk").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
 $("tm").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
+// "Spiel abbrechen": asks first, then drops the saved game and leads to the start screen; nothing is counted. The delay keeps a double tap from answering.
+let pzqT=0;$("pzx").onclick=()=>{pzqT=Date.now();$("pzk").hidden=false;$("pzn").focus({preventScroll:true})};$("pzn").onclick=()=>{$("pzk").hidden=true};
+$("pzj").onclick=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=true;won=true;pzAt=0;ls.del("zl-game");showStart()};
 setInterval(()=>{if(t0&&!$("app").hidden){tickT();if(zs&&!won)$("gsp").style.setProperty("--p",Math.max(0,zRem()/ZT).toFixed(4))}},250);
 addEventListener("resize",()=>{if(!$("app").hidden)fit()});
 $("bd").addEventListener("contextmenu",e=>e.preventDefault());
@@ -1324,6 +1333,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-24.2":[{h:"Spiel abbrechen",t:"In der Pause kannst du ein Spiel jetzt auch abbrechen. Nach einer Rückfrage kommst du zurück zum Startbildschirm des Spiels. Bestenlisten und Statistik ändern sich dabei nicht."}],
   "2026-12-24.1":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","kette","zeichen"].map(mini).join("")+"</div></div>",h:"Kazu ist da",t:"Rechne dich mit 4 bis 12 Zahlen zum Ziel: zehn Spielarten, Tagesrätsel, Zeitrennen, Statistik und Bestenliste."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
@@ -1365,7 +1375,7 @@ $("ver").onclick=()=>showWn(APP_VER,true);
 if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
   const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
-  addEventListener("popstate",()=>{if(A.hidden)return;const o=["mo","hs","stx","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
+  addEventListener("popstate",()=>{if(A.hidden)return;const o=["pzk","mo","hs","stx","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 if(ls.get("zl-upres")){ls.del("zl-upres");if(loadGame()){resume(true);toast("Spiel wiederhergestellt")}}
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
