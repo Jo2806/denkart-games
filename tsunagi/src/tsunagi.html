@@ -369,6 +369,12 @@ html.gs{background:var(--gs-pg)}
 .gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
 .gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
 .gs-keys{flex:none;margin-top:8px;padding:8px}
+/* Pause: "Spiel abbrechen" below "Weiterspielen", then the question (#pzk) takes the place of both (Jo, 2026-12-24) */
+#pzb,#pzx{justify-content:center;width:228px}
+#pzx{height:48px;border-radius:14px;background:var(--gs-bar);border:1px solid var(--gs-lq);color:var(--gs-tx);font-weight:600;font-size:16px}
+#pzk{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzk:not([hidden])~*{display:none}
+#pzk b{font-size:19px;font-weight:600}#pzk p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div{display:flex;gap:10px}#pzk .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
+html.lt #pzk,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzx,html.hc #pzk .main{border:2px solid #000}
 /* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
 .pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
 .pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -522,7 +528,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Tsu<i>nagi</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
-  <div id="pz" hidden><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><small>Pause</small></div>
+  <div id="pz" hidden><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pal" class="ctl">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
@@ -830,7 +836,7 @@ function thSet(t){const r=document.documentElement;
   $("mdd").textContent=mdTx(cfg.md,"d");
   document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
 // Einstellungen (Zahnrad unten links auf der Startseite): Weg zu den gemeinsamen Einstellungen
-function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen.</p><a class="main ghost" id="setd" href="../#einstellungen-tsunagi">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
+function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen-tsunagi">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
 $("xs0").onclick=settings;$("bk").onclick=showStart;
 function helpEx(){const p=exP("classic");return'<div class="ex">'+boardSVG(p,NW.board(p),solSt(p),{u:40,won:1})+"</div>"}
 // Anleitung: kleine Symbole links neben jeder Zeile
@@ -940,9 +946,12 @@ function tickT(){const c=$("tm");
   const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
   c.querySelector("span").textContent=fmt((tEnd||pzAt||Date.now())-t0)}
 function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now();drag=null;render()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
-  $("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
+  $("app").classList.toggle("pz",!!pzAt);$("pzk").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
 $("tm").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
+// "Spiel abbrechen": asks first, then drops the saved game and leads to the start screen; nothing is counted. The delay keeps a double tap from answering.
+let pzqT=0;$("pzx").onclick=()=>{pzqT=Date.now();$("pzk").hidden=false;$("pzn").focus({preventScroll:true})};$("pzn").onclick=()=>{$("pzk").hidden=true};
+$("pzj").onclick=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=true;won=true;pzAt=0;ls.del("ts-game");showStart()};
 setInterval(()=>{if(t0&&!$("app").hidden)tickT()},500);
 addEventListener("resize",()=>{if(!$("app").hidden)fit()});
 $("bd").addEventListener("contextmenu",e=>e.preventDefault());
@@ -950,7 +959,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(!$("app").hidden)fit()}).obs
 addEventListener("orientationchange",()=>setTimeout(()=>{if(!$("app").hidden)fit()},300));
 // Android-Zurück-Taste (nur Android, iPhone bleibt unverändert): schließt erst offene Fenster, dann zurück zur Startseite (statt die App zu beenden)
 addEventListener("popstate",()=>{if(!ANDROID||$("app").hidden)return;
-  if(!$("mo").hidden||!$("hs").hidden||STAT.on()){closeM();$("hs").hidden=true;if(STAT.on())$("stx").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
+  if(!$("pzk").hidden||!$("mo").hidden||!$("hs").hidden||STAT.on()){$("pzk").hidden=true;closeM();$("hs").hidden=true;if(STAT.on())$("stx").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
   showStart()});
 // Service Worker: Offline-Start und die installierte Version bleibt, bis der Update-Hinweis angetippt wird
 if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("tsunagi-sw.js",{scope:"./tsunagi.html"}).catch(()=>{}));
@@ -1037,7 +1046,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-24.2":[{h:"Ein Update für alles",t:"Der blaue Hinweis aktualisiert jetzt auch aus dem Spiel heraus die Startseite und alle Spiele. Dein offenes Rätsel geht danach direkt weiter."}],
+  "2026-12-24.3":[{h:"Ein Update für alles",t:"Der blaue Hinweis aktualisiert jetzt auch aus dem Spiel heraus die Startseite und alle Spiele. Dein offenes Rätsel geht danach direkt weiter."}],
+  "2026-12-24.2":[{h:"Spiel abbrechen",t:"In der Pause kannst du ein Spiel jetzt auch abbrechen. Nach einer Rückfrage kommst du zurück zum Startbildschirm des Spiels. Bestenlisten und Statistik ändern sich dabei nicht."}],
   "2026-12-24.1":[{img:"first",h:"Tsunagi ist da",t:"Drehe die Kabel, bis alle Computer mit dem Server verbunden sind. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
