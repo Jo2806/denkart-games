@@ -320,11 +320,7 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 #start:has(#ct:not([hidden])){--s-gp:22px}
 #start>*{flex:none}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;padding:0 3px;border-radius:27px;background:var(--panel);border:1px solid var(--gold)}
-#start .stt button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}
-/* The title starts below the buttons. Low screens (f1 to f4) have no room for that: there it stands beside them, and both are smaller */
-@media not all and (orientation:landscape) and (min-width:900px) and (min-height:600px){#start:not(.f1) h1{padding-top:67px}#start.f1:not(.f2) h1{font-size:min(var(--s-tt),14vw)}}
-#start.f1 .stt{padding:0}#start.f1 .stt button{width:44px;height:44px}#start.f1 .stt svg{width:27px;height:27px}
-#start.f1 .stt{padding:0}#start.f1 .stt button{width:44px;height:44px}#start.f1 .stt svg{width:27px;height:27px}
+#start .stt button{width:var(--s-ib,52px);height:var(--s-ih,52px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,30px);height:var(--s-ii,30px)}
 #start h1{align-self:flex-start;margin:auto 0 0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
@@ -374,8 +370,6 @@ html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;bo
 }
 @media(prefers-reduced-motion:reduce){#start .chv{transition:none}}
 /* Only this game */
-/* The longest title: smaller on low screens, so it ends before the buttons */
-#start.f1:not(#a) h1{font-size:min(var(--s-tt),43px,10.2vw)}
 #start #demo svg{display:block;width:180px;height:auto;overflow:visible}
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
@@ -903,7 +897,15 @@ function showDemo(){try{const m=cfg.md;if($("demo").dataset.m===m)return;$("demo
 // Start screen fits on one page: f1 to f4 make it smaller step by step (see the CSS), then the example is scaled into its box
 function fitStart(){const s=$("start"),d=$("demo"),b=d.parentNode;if(s.hidden)return;s.classList.remove("f1","f2","f3","f4");
   for(const c of["f1","f2","f3","f4"]){if(s.scrollHeight<=s.clientHeight+1)break;s.classList.add(c)}
-  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3))}
+  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3));fitTop()}
+// The three buttons at the top right never move the title (Jo, 2026-12-24): they take the largest size that leaves it free.
+// Only a title too long even for the smallest (Slitherlink on low screens) is drawn smaller, in its place.
+// [button width, height, icon, distance to the top; 0 = as in the CSS]
+function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelector("h1"),r=document.createRange();h1.style.scale="";r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),y=t.top+t.height*.13;
+  for(const[w,h,i,o]of[[52,52,30,0],[52,50,30,6],[48,46,28,0],[48,46,28,5],[46,42,27,3],[44,38,26,2],[42,36,26,0],[42,36,26,2],[38,36,26,2]]){
+    s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px");q.style.top=o?o+"px":"";
+    const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return}
+  h1.style.transformOrigin="0 100%";h1.style.scale=((q.getBoundingClientRect().left-8-t.left)/t.width).toFixed(3)}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
