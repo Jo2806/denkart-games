@@ -1,0 +1,34 @@
+/* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
+   The games as pearls on a gold line, the current one in the middle, "Alle Spiele" below. f1 to f4 (fitStart) make it smaller */
+#start{--bd-c:96px;--bd-n:18px;--bd-m:20px;--bd-g:34px}#start.f1{--bd-c:90px;--bd-m:16px}#start.f2{--bd-c:78px;--bd-n:16px;--bd-m:12px}#start.f3{--bd-c:68px;--bd-n:15px;--bd-m:8px;--bd-g:38px}#start.f4{--bd-c:58px;--bd-n:14px;--bd-m:5px;--bd-g:44px}
+@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:52px;--bd-m:2px}#start.f4 #alle{height:32px}}
+#alle{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid var(--s-fr);border-radius:99px;background:var(--s-sd);color:var(--gold);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}#alle::after{content:"";position:absolute;inset:-4px}#start.f3 #alle,#start.f4 #alle{height:34px;padding:0 11px;font-size:14px}html.hc #alle{border:2px solid #000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
+.dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
+html.lt #dkbd{VARSL_}html.hc #dkbd{VARSH_}
+#start #dkbd{flex:none}
+#dkbd{VARS_;--bd-p:calc(var(--bd-c) + var(--bd-g));position:relative;margin:var(--bd-m) -20px 0}
+#dkbd .bd-rw{position:relative;display:flex;height:calc(var(--bd-c) + var(--bd-n)*1.25 + 20px);overflow-x:auto;overflow-y:hidden;padding:8px calc(50% - var(--bd-p)/2) 4px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#dkbd .bd-rw::-webkit-scrollbar{display:none}
+#dkbd .bd-ti{position:relative;flex:none;width:var(--bd-p);scroll-snap-align:center}
+/* The string: one piece per pearl, the pearls lie on it */
+.bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
+#dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* lay() sets --bd-a: 1 in the middle, 0 one place further. Pearl, ring and name follow it while the finger moves */
+.bd-pc{position:relative;display:grid;place-items:center;width:var(--bd-c);height:var(--bd-c);margin:0 auto;border-radius:50%;background:var(--tile);box-shadow:0 0 0 5px var(--bg);transform:scale(calc(.58 + .42*var(--bd-a,0)));will-change:transform}
+.bd-pc::before,.bd-pc::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--ln2)}.bd-pc::after{border:2px solid var(--gold);background:var(--gd);opacity:var(--bd-a,0)}
+#dkbd svg{position:relative;z-index:1;display:block;width:82%}
+#dkbd b{display:block;height:1.25em;margin-top:8px;font-size:var(--bd-n);font-weight:700;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;transform:translateY(calc((1 - var(--bd-a,0))*var(--bd-c)*-.2)) scale(calc(.7 + .3*var(--bd-a,0)));opacity:calc(.72 + .28*var(--bd-a,0));will-change:transform}#dkbd b i{font-style:normal;color:var(--gold)}
+/* Arrived in the middle: the pearl swings a little, a ring runs outwards */
+#dkbd .in .bd-pc{animation:bdin .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdin{40%{transform:scale(1.09)}}#dkbd .in b{animation:bdnm .42s cubic-bezier(.3,.7,.3,1)}@keyframes bdnm{40%{transform:scale(1.1)}}
+.bd-rg{position:absolute;left:50%;top:0;width:var(--bd-c);height:var(--bd-c);margin-left:calc(var(--bd-c)/-2);border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}#dkbd .in .bd-rg{animation:bdrg .6s ease-out}@keyframes bdrg{from{opacity:.8}to{opacity:0;transform:scale(1.5)}}
+html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{opacity:1}
+#dkbd svg g,#dkbd svg .dr{transform-box:fill-box;transform-origin:center}
+#dkbd .play .pop{animation:bdpop .36s calc(.1s + var(--i)*.1s) cubic-bezier(.3,1.5,.5,1) both}@keyframes bdpop{from{opacity:0;transform:scale(.2)}}
+#dkbd .play .dr{stroke-dasharray:1;animation:bddr .32s calc(.1s + var(--i)*.15s) ease-in-out both}@keyframes bddr{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+#dkbd .play .isl{animation:bdisl .34s calc(.1s + var(--i)*.15s) ease-out}@keyframes bdisl{50%{transform:scale(1.18)}}
+#dkbd .play .flip{animation:bdflip .34s calc(.1s + var(--i)*.08s) ease-out both}@keyframes bdflip{from{opacity:.15;transform:scaleY(0)}}
+#dkbd .play .ship{animation:bdsail .45s calc(.1s + var(--i)*.13s) cubic-bezier(.2,.8,.3,1) both}@keyframes bdsail{from{opacity:0;transform:translateX(-26px)}}#dkbd .play .ship.v{animation-name:bdsink}@keyframes bdsink{from{opacity:0;transform:translateY(-22px)}}
+@media(min-width:600px) and (orientation:portrait){#dkbd{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(max-width:374px){#dkbd{margin-left:-14px;margin-right:-14px}}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#dkbd{margin-left:0;margin-right:0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(prefers-reduced-motion:reduce){#dkbd .play *,#dkbd .in *{animation:none!important}}
+/* ---- End of the band ---- */
