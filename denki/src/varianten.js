@@ -36,7 +36,7 @@ function kSwitch(x,y,u,a){const w=u*.62,h=u*.36,sd=Math.max(1,u*.027),c=a===1?"k
   return(a===1?'<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(w*.76)+'" ry="'+f1(h*1.05)+'" fill="url(#gh)"/>':"")+'<rect class="ktr '+c+'" stroke-width="'+f1(sd)+'" x="'+f1(x-w/2)+'" y="'+f1(y-h/2)+'" width="'+f1(w)+'" height="'+f1(h)+'" rx="'+f1(h/2)+'"/>'
     +(a===1?kP("o k1",sd,"M"+f1(x-w*.27)+" "+f1(y)+"H"+f1(x-w*.02),' opacity=".75"'):"")+'<circle class="d '+c+'" cx="'+f1(kx)+'" cy="'+f1(y)+'" r="'+f1(h*.33)+'"/>'}
 // Lamp: t = it has to be on. val = current, pop = it has just been lit
-function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=er?"er":t?"k1":"k2",lw=u*.04,ring=(k,w,q)=>'<circle class="'+k+'" stroke-width="'+f1(w)+'" cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(q)+'"/>',halo=m=>'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*m)+'" fill="url(#gh)"/>';
+function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=er?"er":t?"k1":val===0?"k2":"k3",lw=u*.04,ring=(k,w,q)=>'<circle class="'+k+'" stroke-width="'+f1(w)+'" cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(q)+'"/>',halo=m=>'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*m)+'" fill="url(#gh)"/>';
   if(!t)return(on?halo(1.7):"")+ring("fg",0,r)+ring("o "+c,lw,r)+'<rect class="d '+c+'" x="'+f1(x-r*.42)+'" y="'+f1(y+r*.95)+'" width="'+f1(r*.84)+'" height="'+f1(r*.45)+'" rx="'+f1(r*.15)+'"/>'+(val===0?ring("o k2",lw*.7,r*.62):"")+kP("o "+c,lw,"M"+f1(x-r*.42)+" "+f1(y+r*.42)+"L"+f1(x+r*.42)+" "+f1(y-r*.42));
   const X=q=>f1(x+q*r),Y=q=>f1(y+q*r);
   return"<g"+(pop?' class="kpop"':"")+">"+(on?halo(2.4):"")+ring("fg",0,r)+(on?'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.95)+'" fill="url(#gb)"/>'
@@ -46,20 +46,20 @@ function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=er?"er":
 // err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit, cal: calendar sheet
 function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p,u,opt.v||u,mini),{v,bw,bh,lam,W,H,X,Y}=D,N=p.N,val=SK.live(p,st),
     note=i=>val[i]<0&&N[i].k!=="S"&&(st[i]===0||st[i]===1),cls=i=>{const q=val[i]>=0?val[i]:note(i)?st[i]:-1;return q<0?"":q?" k1":" k2"},dash=i=>note(i)?' stroke-dasharray="'+f1(u*.07)+" "+f1(u*.07)+'"':"",
-    lw=Math.max(mini?1.6:1.8,u*.045),sd=Math.max(1.1,u*.032),feed=opt.hold>=0?SK.feed(p,opt.hold):null,out=N.map(()=>[]);
+    lw=Math.max(mini?1.6:1.8,u*.05),l0=lw*.7,sd=Math.max(1.1,u*.032),feed=opt.hold>=0?SK.feed(p,opt.hold):null,out=N.map(()=>[]);
   // Two layers: b = everything else, h = what lights up blue during a long press
   let b="",h="";const add=(e,f)=>{if(f)h+=e;else b+=e},inF=i=>!!feed&&feed.has(i);
   N.forEach((g,i)=>{if(g.k!=="S"){out[g.a].push([i,0]);out[g.b].push([i,1])}});
   // Wires: up to the middle of the gap, sideways, up into the gate. In a Ringleitung they leave the plan on one side and come back on the other
   N.forEach((g,i)=>{const x=X(g),yo=Y(g)-bh/2,yj=yo-(v-bh)/2,c=cls(i);
-    for(const[j,right]of out[i]){const t=N[j],tx=X(t)+(right?1:-1)*u*.2,ty=yo-(v-bh),f=inF(i)&&inF(j),far=Math.abs(X(t)-x)>u*.6,w=(d,k)=>add(kP("kw"+(k==null?c:k),lw,d,k==null?dash(i):""),f);
+    for(const[j,right]of out[i]){const t=N[j],tx=X(t)+(right?1:-1)*u*.2,ty=yo-(v-bh),f=inF(i)&&inF(j),far=Math.abs(X(t)-x)>u*.6,w=(d,k)=>add(kP("kw"+(k==null?c:k),c?lw:l0,d,k==null?dash(i):""),f);
       if(far){const s=right?-1:1;w("M"+f1(x)+" "+f1(yo)+"V"+f1(yj)+"H"+f1(s>0?W-1:1));w("M"+f1(s>0?1:W-1)+" "+f1(yj)+"H"+f1(tx)+"V"+f1(ty))}
       else if(right?t.ib:t.ia){const ym=(yj+ty)/2;w("M"+f1(x)+" "+f1(yo)+"V"+f1(yj)+"H"+f1(tx)+"V"+f1(ym));w("M"+f1(tx)+" "+f1(ym)+"V"+f1(ty),c===" k1"?" k2":c?" k1":"");
         add('<circle class="kiv" stroke-width="'+f1(u*.03)+'" cx="'+f1(tx)+'" cy="'+f1(ym+(v-bh)*.03)+'" r="'+f1(u*(mini?.1:.085))+'"/>',f)}
       else w("M"+f1(x)+" "+f1(yo)+"V"+f1(yj)+"H"+f1(tx)+"V"+f1(ty))}
-    if(g.lamp&&!out[i].length)add(kP("kw"+c,lw,"M"+f1(x)+" "+f1(yo)+"V"+f1(yj)),inF(i))});
+    if(g.lamp&&!out[i].length)add(kP("kw"+c,c?lw:l0,"M"+f1(x)+" "+f1(yo)+"V"+f1(yj)),inF(i))});
   N.forEach((g,i)=>{const x=X(g),y=Y(g),yo=y-bh/2,yj=yo-(v-bh)/2,c=cls(i);let e="";
-    if(g.k==="S"){const sh=u*.18;if(sh<bh/2&&out[i].length)e+=kP("kw"+c,lw,"M"+f1(x)+" "+f1(yo)+"V"+f1(y-sh));e+=kSwitch(x,y,u,val[i]);
+    if(g.k==="S"){const sh=u*.18;if(sh<bh/2&&out[i].length)e+=kP("kw"+c,c?lw:l0,"M"+f1(x)+" "+f1(yo)+"V"+f1(y-sh));e+=kSwitch(x,y,u,val[i]);
       const q=(p.pairs||[]).findIndex(q=>q.includes(i));if(q>=0){const px=x+u*.29,py=y+u*.16;e+='<circle class="kpl" cx="'+f1(px)+'" cy="'+f1(py)+'" r="'+f1(u*(mini?.17:.15))+'"/><text class="kpt" x="'+f1(px)+'" y="'+f1(py+u*.078)+'" font-size="'+f1(u*(mini?.25:.22))+'">'+"ABCDEFGH"[q]+"</text>"}}
     else{const t=SK.kind(p,st,i),bad=st[i]===4,x0=x-bw/2,x1=x+bw/2,y1=y+bh/2,q=bh*.34,ds=t?dash(i):' stroke-dasharray="'+f1(u*.05)+" "+f1(u*.06)+'"',fs=u*(mini?.235:.225)*(t==="X"?.9:1);
       // UND is a box, ODER a pill, NUR 1 a hexagon
