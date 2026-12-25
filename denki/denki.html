@@ -836,7 +836,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1402,6 +1402,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],
   "2026-12-25.7":[{h:"Deutsche oder japanische Spielnamen",t:"Die Spiele tragen jetzt deutsche Namen, aus Hashi wird zum Beispiel Brücken. Lieber japanisch? Das wählst du in den Einstellungen der Startseite. Bestenlisten und gespeicherte Spiele bleiben gleich."}],
   "2026-12-25.6":[{h:"Spiel abbrechen mit einem Tipp",t:"In der Pause ist „Spiel abbrechen“ jetzt rot und beendet das Spiel sofort, ohne Rückfrage."}],
   "2026-12-25.5":[{h:"Immer im Hochformat",t:"Denki bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
@@ -1497,23 +1498,26 @@ for(const t of["pointerup","pointercancel"])st.addEventListener(t,e=>{if(e.point
 ["denki",`Schalt<i>kreis</i>`,`<svg viewBox="0 0 160 120" width="100%" aria-hidden="true" style="display:block"><path d="M27 90V77H46V64" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:0"/><path d="M80 90V77H62V64" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:0"/><path d="M80 77H98V64" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:0"/><path d="M133 90V77H114V64" fill="none" stroke="var(--noc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:0"/><path d="M54 44V34" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:2"/><path d="M106 44V34" fill="none" stroke="var(--noc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="dr" pathLength="1" style="--i:2"/><rect x="10" y="91" width="34" height="19" rx="9.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.8"/><path d="M17 100.5H24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="100.5" r="6" fill="var(--gold)"/><rect x="63" y="91" width="34" height="19" rx="9.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.8"/><path d="M70 100.5H77" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="87.5" cy="100.5" r="6" fill="var(--gold)"/><rect x="116" y="91" width="34" height="19" rx="9.5" fill="var(--bg)" stroke="var(--noc)" stroke-width="1.8"/><circle cx="125.5" cy="100.5" r="6" fill="var(--noc)"/><g class="pop" style="--i:3"><rect x="32" y="44" width="44" height="21" rx="4.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.8"/><text x="54" y="58.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="var(--gold)">UND</text></g><g class="pop" style="--i:3"><rect x="84" y="44" width="44" height="21" rx="4.5" fill="var(--bg)" stroke="var(--noc)" stroke-width="1.8"/><text x="106" y="58.8" font-family="Geist, sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nox)">UND</text></g><g class="pop" style="--i:5"><circle cx="54" cy="20" r="19" fill="var(--gold)" opacity=".13"/><circle cx="54" cy="20" r="15" fill="var(--gold)" opacity=".12"/><circle cx="54" cy="19" r="10.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><path d="M51.600 28V20C46 13 53 12.500 54 18.500C55 12.500 62 13 56.400 20V28" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31H58M51 34H57" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pop" style="--i:5"><circle cx="106" cy="20" r="10.5" fill="var(--bg)" stroke="var(--noc)" stroke-width="2"/><path d="M101.500 24.500L110.500 15.500M102 32H110" fill="none" stroke="var(--noc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`]
 ];
 const box=$("dkbd"),rw=box.firstElementChild;
+// Only the favourites of the start page (dk-fav; Jo, 2026-12-25). As long as there are none, all games
+{let f=[];try{f=JSON.parse(localStorage.getItem("dk-fav"))||[]}catch(e){}f=Array.isArray(f)?GM.filter(g=>f.includes(g[0])):[];if(f.length)GM.splice(0,GM.length,...f)}
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
 // Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
 const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="9" fill="var(--'+c+')"/></g>';
 GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
-// The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
-const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
-const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
+// The list stands there several times, so the band never ends; after every swipe it jumps back to the middle copy (number C) unseen.
+// With few favourites it takes more copies: at least 10 pearls on each side
+const n=GM.length,C=Math.ceil(10/n);
+rw.innerHTML=[...Array(2*C+1).keys()].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===C?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
+const T=[...rw.children],A=T.map(t=>t.firstChild),home=C*n+n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
 const jump=x=>{rw.style.scrollSnapType="none";rw.scrollLeft=x;rw.style.scrollSnapType=""};
 // Pearl and name grow on the way into the middle and shrink on the way out, together with the finger (--bd-a, see the CSS)
 function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;
   T.forEach((t,i)=>{const d=Math.max(0,1-Math.abs(i-x)),a=d*d*(3-2*d);if(t.a!==a){t.a=a;A[i].style.setProperty("--bd-a",a.toFixed(4));t.style.zIndex=a>.5?1:0}})}
-function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
+function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=C*n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
 const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
