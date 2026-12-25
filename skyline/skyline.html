@@ -581,7 +581,7 @@ html.hc .en{font-weight:700}html.hc .en.on span{color:#000;background:#fff4c2;bo
 /* The view down a street, in the tile of the keys (Jo, 2026-12-25) */
 #vw{position:absolute;inset:0;z-index:4;border-radius:inherit;background:var(--bg);--od:#5f5030;--sh:#8b8c92;--sd:#45464b;--rim:var(--bg);animation:ctin .18s ease-out}
 html.lt #vw{--od:#d3b77c;--sh:#7f828b;--sd:#d3d5da}html.hc #vw{--od:#8fb0e6;--sh:#6b6b6b;--sd:#cfcfcf}
-#vw>svg{display:block;position:absolute;left:0;top:0}#vw .s-n{font:700 24px Geist,-apple-system,system-ui,sans-serif;text-anchor:middle}
+#vw>svg{display:block;position:absolute;left:0;top:0}.s-p{fill:none;stroke:var(--sh);stroke-width:1.1;stroke-dasharray:3 3;stroke-linejoin:round}#vw .s-q{font-family:Geist,-apple-system,system-ui,sans-serif;font-weight:600;text-anchor:middle;fill:var(--sh);paint-order:stroke;stroke:var(--bg);stroke-width:7;stroke-linejoin:round}#vw .s-n{font:700 150px Geist,-apple-system,system-ui,sans-serif;text-anchor:middle}
 .s-g{fill:none;stroke:var(--sg);stroke-width:1.4;stroke-linecap:round}.s-h{fill:var(--c0);stroke:var(--ow);stroke-width:1.5;stroke-linejoin:round}.s-f{fill:var(--f2)}.s-h.o{stroke:var(--sh);stroke-width:1.1}.s-w{fill:var(--ow)}.s-w.o{fill:var(--sd)}
 #vw p{position:absolute;left:16px;right:54px;top:16px;margin:0;font:500 14px/1.35 Geist,system-ui,sans-serif;color:var(--dim)}#vw p b{color:var(--tx);font-weight:600}
 #vw button{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;padding:0;background:var(--gs-bar);color:var(--tx);font:500 16px Geist,sans-serif}
@@ -1009,7 +1009,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("skyline-sw.js",{scope:"./skyline.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("skyline-sw.js",{scope:"./skyline.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1171,20 +1171,20 @@ const kPv=(()=>{const mem={};return k=>{if(mem[k])return mem[k];let s="",W=54,H=
     if(k==="hex"){const c=[[27,27,3],[44,27,1],[35.5,12.3,2],[18.5,12.3,1],[10,27,2],[18.5,41.7,1],[35.5,41.7,2]];s=c.map(q=>'<path d="'+hexO(q[0],q[1],17)+'" fill="var(--c0)" stroke="var(--gb)" stroke-width="1.1"/>').join("")+c.map(q=>T(q[0],q[1],11.5,q[2],"ow")).join("")}
     if(k==="frei")s=grid(1,1,[2,1,1,2],2)+[[48,11],[48,31]].concat([[11,48],[31,48]]).map(q=>'<rect x="'+(q[0]-5.5)+'" y="'+(q[1]-5.5)+'" width="11" height="11" rx="2.5" fill="none" stroke="var(--gb)" stroke-width="1.1"/>'+T(q[0],q[1],9.5,3)).join("");
     return mem[k]='<svg class="ms" viewBox="0 0 '+W+" "+H+'" aria-hidden="true">'+s+"</svg>"}})();
-// The street in 3D with standing numbers, fitted into W x H (Jo, 2026-12-25). S: houses from the viewer on as {h, s = seen}, h -1 = open, 0 = park.
+// The street in 3D, fitted into W x H. The numbers lie flat on the ground in front of the houses, an open cell is an empty plot with a question mark (Jo, 2026-12-25). S: houses from the viewer on as {h, s = seen}, h -1 = open, 0 = park.
 // dir l, r: a row, it lies as on the board. dir o, u: a column, it runs from the lower left (bottom) to the upper right (top).
 // The eye always stands at the end of the number that was tapped
-function streetSvg(S,M,W,H,dir,t){const ob=dir==="o",mi=dir==="r",up=ob||dir==="u";if(ob)S=S.slice().reverse();const n=S.length,l=ob?18:50,rr=ob?52:24,ax=Math.min(60,(W-l-rr)/(n+.45)),bx=Math.min(ax*(up?.26:.1),50/n),ay=ax*.42,by=ax*.27,ns=Math.max(.8,Math.min(1.2,ax/44)),low=by*2.6+7,base=H-low,
+function streetSvg(S,M,W,H,dir,t){const ob=dir==="o",mi=dir==="r",up=ob||dir==="u";if(ob)S=S.slice().reverse();const n=S.length,l=ob?18:50,rr=ob?52:24,ax=Math.min(60,(W-l-rr)/(n+.45)),bx=Math.min(ax*(up?.26:.1),50/n),ay=ax*.26,by=ax*.34,low=by*2.4+6,base=H-low,
   f=Math.min(24,(H-low-n*bx-t-by*.1)/M),lx=(W-(l+rr+(n+.45)*ax))/2+l,X=(x,y)=>mi?W-(lx+x*ax+y*ay):lx+x*ax+y*ay,Y=(x,y,z)=>base-x*bx+y*by-z*f,P=q=>q.map(e=>F2(X(e[0],e[1]))+" "+F2(Y(...e))).join("L");
-  let s='<path class="s-g" d="M'+P([[-.3,2.65,0],[n-.3,2.65,0]])+"M"+P([[-.12,-.1,0],[n+.05,-.1,0]])+'"/>',N="";
-  for(let q=n-1;q>=0;q--){const e=S[q],c=e.s?"":" o",nx=X(q-.2,2.45),ny=Y(q-.2,2.45,0);
-    if(e.h<0){N+='<text class="s-n" x="'+F2(nx)+'" y="'+F2(ny)+'" fill="var(--sh)">?</text>';continue}
+  let s='<path class="s-g" d="M'+P([[-.2,2.3,0],[n-.05,2.3,0]])+"M"+P([[-.12,-.1,0],[n+.05,-.1,0]])+'"/>',N="";
+  for(let q=n-1;q>=0;q--){const e=S[q],c=e.s?"":" o";
+    if(e.h<0){s+='<path class="s-p" d="M'+P([[q+.1,0,0],[q+.66,0,0],[q+.66,.72,0],[q+.1,.72,0]])+'Z"/>';N+='<text class="s-q" x="'+F2(X(q+.38,.36))+'" y="'+F2(Y(q+.38,.36,0)+2)+'" font-size="'+F2(Math.max(17,Math.min(26,ax*.52)))+'">?</text>';continue}
     if(e.h===0){s+=treeAt(X(q+.38,.4),Y(q+.38,.4,0)-ax*.34,ax*.0115);continue}
     const x1=q+.1,x2=q+.66,y1=0,y2=.72,z=e.h,fc=(r,k)=>'<path class="s-h'+c+(k||"")+'" d="M'+P(r)+'Z"/>',wi=r=>s+='<path class="s-w'+c+'" d="M'+P(r)+'Z"/>',g=x2-x1;
     s+=fc([[x1,y1,0],[x1,y2,0],[x1,y2,z],[x1,y1,z]]," s-f")+fc([[x1,y2,0],[x2,y2,0],[x2,y2,z],[x1,y2,z]])+fc([[x1,y1,z],[x2,y1,z],[x2,y2,z],[x1,y2,z]]);
     for(let r=0;r<z;r++){for(const k of[.16,.58])wi([[x1+k*g,y2,r+.3],[x1+(k+.26)*g,y2,r+.3],[x1+(k+.26)*g,y2,r+.74],[x1+k*g,y2,r+.74]]);for(const k of[.18,.6])wi([[x1,k*y2,r+.3],[x1,(k+.22)*y2,r+.3],[x1,(k+.22)*y2,r+.74],[x1,k*y2,r+.74]])}
-    const T=(d,col)=>'<text class="s-n" transform="matrix('+F2(ns)+" "+F2((mi?1:-1)*ns*bx/ax)+" 0 "+F2(ns)+" "+F2(nx-(mi?-1:1)*d*.75)+" "+F2(ny-d*.5)+')" fill="'+col+'" stroke="var(--rim)" stroke-width="'+(d===3?3:0)+'" paint-order="stroke">'+e.h+"</text>";
-    for(let d=3;d>0;d--)N+=T(d,e.s?"var(--od)":"var(--sd)");N+=T(0,e.s?"var(--ow)":"var(--sh)")}
+    // Painted on the ground: the text follows the two directions of the ground, one unit of it is a hundredth of a cell
+    const m=mi?-1:1;N+='<text class="s-n" transform="matrix('+[ax*.0066,-m*bx*.0066,m*ay*.01,by*.01,X(q+.38,2.02),Y(q+.38,2.02,0)].map(x=>x.toFixed(4)).join(" ")+')" fill="var(--'+(e.s?"ow":"sh")+')">'+e.h+"</text>"}
   return'<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" aria-hidden="true">'+s+N+(ob?eyeAt(X(n+.28,.6),Y(n+.28,.6,0)-3):eyeAt(X(-.62,.6),Y(-.62,.6,0)-3))+"</svg>"}
 // The finished city from above at an angle. The houses grow one after another when grow is set
 function citySvg(md,N,sol,grow){const B=SK.board(md,N),M=Math.max(...sol),hx=md==="hex",x0=Math.min(...B.P.map(q=>q[0])),y0=Math.min(...B.P.map(q=>q[1])),C=B.P.map(q=>[q[0]-x0+.5,q[1]-y0+.5]),nx=Math.max(...C.map(q=>q[0]))+.5,ny=Math.max(...C.map(q=>q[1]))+.5,a=24,b=a*.56,f=a*.62,r=SK.rng(sol.reduce((x,y)=>x*7+y|0,5)),
@@ -1767,7 +1767,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-25.1":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Skyline ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielarten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
+  "2026-12-25.2":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Skyline ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielarten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 // ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.
