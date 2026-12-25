@@ -1,0 +1,32 @@
+{
+  "id": "./senro.html",
+  "name": "Gleise",
+  "short_name": "Gleise",
+  "lang": "de",
+  "start_url": "./senro.html",
+  "scope": "./senro.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    {
+      "src": "senro-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "senro-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "senro-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

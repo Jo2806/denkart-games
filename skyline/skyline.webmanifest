@@ -1,0 +1,16 @@
+{
+  "id": "./skyline.html",
+  "name": "Skyline",
+  "short_name": "Skyline",
+  "lang": "de",
+  "start_url": "./skyline.html",
+  "scope": "./skyline.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    { "src": "skyline-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "skyline-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
