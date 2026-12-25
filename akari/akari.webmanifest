@@ -1,0 +1,32 @@
+{
+  "id": "./akari.html",
+  "name": "Akari",
+  "short_name": "Akari",
+  "lang": "de",
+  "start_url": "./akari.html",
+  "scope": "./akari.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    {
+      "src": "akari-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "akari-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "akari-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
