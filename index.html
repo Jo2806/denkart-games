@@ -613,6 +613,7 @@ nam();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-25.10":[{h:"Neues Video",t:"Das Video in „Über Denkart“ zeigt jetzt alle 16 Spiele in 57 Sekunden."}],
   "2026-12-25.9":[{h:"Kleine Gruppen in der Mitte",t:"Hat eine Gruppe nur ein oder zwei Spalten, stehen ihre Kacheln jetzt mittig."}],
   "2026-12-25.8":[{h:"Sechs neue Spiele",t:"Lampen, Gleise, Zahlenweg, Skyline, Spiegel und Roboter: Damit sind es sechzehn Spiele. Die goldene Linie sortiert sie nach Logik, Zahlen und IT."},{h:"Rundgang erweitert",t:"„Über Denkart“ stellt alle sechs mit ihren Spielarten vor."}],
   "2026-12-25.7":[{h:"Rundgang aufgefrischt",t:"Die Bilder zu Nonogramm zeigen die neuen Auswahltasten."}],
@@ -790,7 +791,7 @@ bot=(x,y)=>'<g transform="translate('+x+' '+(y+1)+') scale(27)" fill="none" stro
 const KD=[['Sudoku','sudoku',5],['Wordle','wordle',14],['Rundweg','slitherlink',10],['Brücken','bruecken',15],['Schiffe','schiffe',12],['Nonogramm','hanjie',9],['Lampen','akari',10],['Gleise','senro',10],['Summen','kakuro',9],['Zielzahl','kazu',10],['Zahlenweg','michi',11],['Skyline','skyline',10],['Netzwerk','tsunagi',10],['Schaltkreis','denki',10],['Spiegel','kagami',12],['Roboter','meirei',10]],KN=KD.reduce((n,k)=>n+k[2],0);
 const TOUR=()=>[
 ['Die App',[
-  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">16 Spiele. '+KN+' Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>39 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
+  ['sp cov','<div class="logo" aria-label="Denkart Games"><span class="l1" aria-hidden="true">Denk<i>art</i></span><span class="l2" aria-hidden="true"><s></s><span>Games</span></span></div><p class="cl">16 Spiele. '+KN+' Spielarten.<br><i>Null Werbung.</i></p>'+imgs('imf two','bruecken','start')+'<div class="abb"><button id="vdb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Video ansehen<small>57 Sekunden</small></button><button class="go" id="abg">Rundgang starten</button><button id="ver">Was ist neu</button></div><p class="abv">Version '+APP_VER+' · © 2026 Denkart Games</p>'],
   ['sp',hd('Das Ziel:','Rätsel, die Spaß machen')+wd([['Schön ruhig','Keine Werbung, kein Lärm. Nur das Rätsel.'],['Nie langweilig','Vertraute Regeln, immer neue Ideen.'],['Offen für mehr','Sechzehn Spiele sind erst der Anfang.']])+imgs('im1','bruecken-schiffe')],
   ['',hd('16 Spiele.','Eine App.')+'<div class="q4 q16">'+[['Sudoku','sudoku-kurz',0],['Wordle','wordle',0],['Rundweg','slitherlink-kurz',0],['Brücken','bruecken-kurz',0],['Schiffe','schiffe',0],['Nonogramm','hanjie',0],['Lampen','akari',0],['Gleise','senro',0],['Summen','kakuro-kurz',0],['Zielzahl','kazu',0],['Zahlenweg','michi',0],['Skyline','skyline',0],['Netzwerk','tsunagi',0],['Schaltkreis','denki',0],['Spiegel','kagami',0],['Roboter','meirei',0]].map(([n,k,y])=>'<div>'+im(k,y)+'<b>'+n+'</b></div>').join('')+'</div>'],
   ['',hd(KN+' Spielarten.','Langeweile hat keine Chance.')+'<div class="q4 q16">'+KD.map(([n,k,z])=>'<div><b><i>'+z+'</i>'+n+'</b>'+im(k+'-arten',3)+'</div>').join('')+'</div>'],
@@ -910,7 +911,7 @@ function build(){
 // The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
 // It fills the whole screen (Jo, 2026-12-23): 1080x2192 like an iPhone below the status bar, plain #1b1c1e at its edges so that no bars show elsewhere.
 // After changing the file, raise VV.
-const VV=7;
+const VV=8;
 function film(on){
   const d=$('vd'),t=$('vdt');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
   if(!on){const v=d.querySelector('video');v.onerror=v.onpause=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true});return}
