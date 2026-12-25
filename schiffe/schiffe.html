@@ -122,9 +122,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .pb svg,.ib svg{display:block;flex:none}
 .pr.s .pb{height:44px;flex-direction:row;gap:8px;font-size:13px}
 .pr.s .pb b{height:24px;font-size:18px}
-#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:92%;text-align:center}
-html.gt.gs #toast{top:calc(var(--st) + 64px)}
+/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: just below the line under the title of the game screen (toast() sets the place), elsewhere at the height below. */
+#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);width:max-content;max-width:min(92%,460px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2px solid #000}
+#toast.vt,html.hc #toast.vt{border-color:var(--tc)}
+/* ---- End of the messages ---- */
 #mo,#hs,#sp{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:var(--ovl);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(var(--bp) + 16px + var(--gapb,0px));z-index:12}
 /* Update banner: appears when a newer version is online; a tap reloads (as in Wordle) */
 #upd{position:fixed;left:50%;top:var(--st);transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:40;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s;text-align:left}
@@ -237,7 +240,6 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .vb small{display:block;font-size:12.5px;font-weight:400;color:var(--dim);margin-top:2px}
 .vb.pri{background:linear-gradient(155deg,var(--cl),var(--c) 70%);border-color:transparent;color:var(--ov);box-shadow:0 6px 22px var(--ca)}
 .vb.pri small{color:color-mix(in srgb,var(--ov) 72%,transparent)}
-#toast.vt{border-color:var(--tc)}
 /* Tiny animated example under the title: a 7x4 puzzle that solves itself */
 #demo .dw{display:grid;grid-template-columns:auto auto;gap:calc(var(--c)*.22);padding:calc(var(--c)*.5) calc(var(--c)*.75) calc(var(--c)*.6) calc(var(--c)*.45);border-radius:calc(var(--c)*.9);border:1px solid var(--line);background:linear-gradient(180deg,var(--mb),var(--pp))}
 #demo .dch,#demo .drh,#demo .dg{display:grid}
@@ -525,7 +527,7 @@ html.lt #pen{box-shadow:0 4px 14px rgba(20,22,30,.15)}html.lt #tm .mi{box-shadow
 html.lt .hbox,html.lt .spb{box-shadow:0 18px 50px rgba(20,22,30,.22)}html.lt .mdb{box-shadow:0 18px 44px rgba(20,22,30,.22)}
 html.lt .vbox{box-shadow:0 18px 50px rgba(20,22,30,.22),0 0 40px var(--ca)}
 html.lt .wnpic{background:#f5f5f7}html.lt #demo .dw{background:#fff;box-shadow:0 1px 2px rgba(20,22,30,.06),0 8px 22px rgba(20,22,30,.07)}
-html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
+html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 /* High contrast */
 html.hc{--bg:#fff;--panel:#fff;--tile:#fff;--line:#000;--tx:#000;--dim:#2b2b2b;--gold:#000;--gold-d:#fff4c2;color-scheme:light;background:#fff;
   --p2:#0b57c0;--pg2:#0b57c0;--ilg:#fff;--gf:#ffd60a;--ong:#000;--gx:#000;--cb:#fff;--cgv:#d6d6d6;--cgh:#ececec;--ca2:#e4e4e4;--cv:#fff;--gl:#000;--gl2:#777;--pc:#000;--pg:#000;--onp:#fff;--wa:#0b57c0;--ms:#b4b4b4;--ms2:#b4b4b4;--hn:#a4493d;--ok:#12702e;--er:#c3200f;--er2:#c3200f;--re:#c3200f;--rt:#b01505;--cf:#c3200f;--co:#b03000;--q:#7a4300;--tn:#8a3c00;--qb:#fff4c2;--pv:#fff4c2;--fb:#0b3d91;--fbb:#cfe0ff;--fbs:#0b3d91;--fbp:#ffe14d;--s1:#d6f0f5;--s2:#d6f0f5;--sd:#00566b;--sr:#00566b;--st0:#fff;--ht:#ffc9c0;--ht2:#ffc9c0;--sk:#ffdcd6;--hp:#e8a696;--xx:#a00000;--so2:#7a1008;--r1:#e0e0e0;--r2:#e0e0e0;--r3:#e0e0e0;--k1:#6b6b6b;--k2:#000;--k3:#000;--k4:#fff;--tx2:#000;--lb:#000;--ex:#000;--wi:#fff;--wt:#00507a;--wb:#00507a;--rn:#000;--nt:#000;--wn:#003a80;--ws:#fff;--of:#000;--ck:#0a5c40;--f1:#e4e4e4;--f2:#4a4a4a;--nb:#0b3d91;--mb:#fff;--pp:#fff;--dv:#000;--pt:#a01000;--pb:#fff;--pl:#000;--ov:#fff;--xb:#c3200f;--xf:#fff;--qx:#fff4c2;--dp:#e4e4e4;--dt:#000;--tg:#c3200f;--ovl:rgba(0,0,0,.55);--ovl2:rgba(0,0,0,.55);--rcb:rgba(255,255,255,.95);--ntb:rgba(0,0,0,.18);--ntl:#000;
@@ -538,7 +540,7 @@ html.hc .len,html.hc .ib,html.hc .hx,html.hc #flb,html.hc .pb,html.hc #zsel,html
 html.hc .len,html.hc .pb,html.hc #dz .d3t .tb,html.hc .h,html.hc #demo b{font-weight:700}
 html.hc .len.on,html.hc .mo.on,html.hc .pb.on,html.hc .hv.cur,html.hc .hero,html.hc #dz .d3t .tb.on,html.hc #dz .dtray .sp.on{background:#fff4c2;border:2px solid #000;box-shadow:inset 0 0 0 2px #000}
 html.hc .pb{color:#000}html.hc #dz .d3t .fire.rdy{color:#000}
-html.hc .hbox,html.hc .mdb,html.hc .spb,html.hc #toast,html.hc .hst,html.hc .hv,html.hc .hlv div,html.hc #dz .lgi{border:2px solid #000}html.hc .hbox,html.hc .mdb,html.hc .spb{box-shadow:none}
+html.hc .hbox,html.hc .mdb,html.hc .spb,html.hc .hst,html.hc .hv,html.hc .hlv div,html.hc #dz .lgi{border:2px solid #000}html.hc .hbox,html.hc .mdb,html.hc .spb{box-shadow:none}
 html.hc .vbox{border-color:var(--c)}html.hc .vb.pri{border-color:transparent}
 html.hc .swr{border:2px solid #000}html.hc .swr small{color:#000}html.hc .swr i{background:#fff;border:2px solid #000}html.hc .swr i::after{background:#000;top:1px;left:1px;box-shadow:none}html.hc .swr[aria-checked="true"] i{background:#ffd60a}
 html.hc #pz small{color:#000;font-weight:700}
@@ -1075,7 +1077,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1660,7 +1662,14 @@ const dt=i=>giv.has(i)?T[i]:g[i]%10;
 // Fleet of a ship cell (0 or 1), the value the selected tool enters, and the correct value of a cell
 const fOf=i=>giv.has(i)?S[i]-1:g[i]>=10?1:0,toolV=()=>tool>=2&&colB?tool+10:tool,solV=i=>S[i]?T[i]+(S[i]===2?10:0):1;
 const fmt=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
-let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+// ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
+// c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
+// On the game screen the message lies just below the line under the title (Jo, 2026-12-25), so title and progress stay readable.
+let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=$("gsp"),r=h&&h.getBoundingClientRect();
+  t.textContent=m;t.classList.toggle("vt",!!col);t.style.setProperty("--tc",col);
+  if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.bottom/z+10+"px"}else t.style.top="";
+  t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.max(2200,900+45*String(m).length,+c||0))}
+// ---- End of the messages ----
 function newGame(){closeM();if(cfg.md!=="duel"&&cfg.md!=="duel3")toast("Rätsel wird erzeugt …");setTimeout(build,40)}
 function build(){
   if(cfg.md==="duel"||cfg.md==="duel3"){duStart();return}
@@ -2605,6 +2614,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],
   "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],
