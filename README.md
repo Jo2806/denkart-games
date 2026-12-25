@@ -35,8 +35,8 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-th`: `dark` (default), `light` or `contrast`
   - `dk-clk`: `"1"` hides the clock, anything else shows it
   - `dk-zoom`: `"0"` turns off the zoom, anything else leaves it on (Jo, 2026-12-24: on by default)
-  - `dk-nam`: `"de"` shows the German names of the games, anything else the Japanese ones
-- **Names of the games** (Jo, 2026-12-25): the player chooses Japanese (default) or German names in the settings of the start page. All names stand in `gemeinsam/namen/namen.js`, the part after `|` is gold; a new game needs a line there. After a change run `python3 gemeinsam/namen/einbauen.py`, raise the version of every page and run the `build.sh` of those that have one.
+  - `dk-nam`: `"ja"` shows the Japanese names of the games, anything else the German ones
+- **Names of the games** (Jo, 2026-12-25): the player chooses German (default) or Japanese names in the settings of the start page. All names stand in `gemeinsam/namen/namen.js`, the part after `|` is gold; a new game needs a line there. After a change run `python3 gemeinsam/namen/einbauen.py`, raise the version of every page and run the `build.sh` of those that have one.
   - Never write the name of a game into a text the player sees: use `DKN.n(id)` (plain), `DKN.w(id)` (wordmark) or `<span data-nm="id">`. `DKN.also()` is the line with the other name at the end of the help.
   - Always Japanese (Jo): "Über Denkart", the film and the entries of "Was ist neu". Sudoku and Wordle have the same name in both, Slitherlink stays among the Japanese ones. Folders and storage keys never change.
   - German names must fit the start screen: about 340 px at 390 px width, "Nonogramm" is the longest. "Kreuzsummen" was too long, so Kakuro is "Summen".

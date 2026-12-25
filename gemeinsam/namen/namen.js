@@ -1,5 +1,5 @@
 // ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
-// dk-nam (setting on the start page): "de" = German names, anything else = Japanese ones. The part after | is gold.
+// dk-nam (setting on the start page): "ja" = Japanese names, anything else = German ones (default, Jo). The part after | is gold.
 // Folders, storage keys, "Was ist neu", the tour and the film always keep the Japanese names
 const DKN=(()=>{const CUR="CUR_",L={
   sudoku:["Su|doku","Su|doku"],kakuro:["Kaku|ro","Sum|men"],
@@ -8,7 +8,7 @@ const DKN=(()=>{const CUR="CUR_",L={
   schiffe:["Bima|ru","Schif|fe"],hanjie:["Han|jie","Nono|gramm"],
   tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"]
 };
-const de=()=>{try{return localStorage.getItem("dk-nam")==="de"}catch(e){return false}},
+const de=()=>{try{return localStorage.getItem("dk-nam")!=="ja"}catch(e){return true}},
   pl=s=>s.replace("|",""),
   n=id=>pl(L[id][+de()]),                                                    // plain
   w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
