@@ -4,8 +4,9 @@
 GAMES_
 ];
 const box=$("dkbd"),rw=box.firstElementChild;
-// Only the favourites of the start page (dk-fav; Jo, 2026-12-25). As long as there are none, all games
-{let f=[];try{f=JSON.parse(localStorage.getItem("dk-fav"))||[]}catch(e){}f=Array.isArray(f)?GM.filter(g=>f.includes(g[0])):[];if(f.length)GM.splice(0,GM.length,...f)}
+// Only the favourites of the start page (dk-fav; Jo, 2026-12-25). All games only until the first star was
+// tapped; with all stars taken away again, "Hauptmenü" lies there alone (Jo, 2026-12-25)
+{let f=null;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){}if(Array.isArray(f))GM.splice(0,GM.length,...GM.filter(g=>f.includes(g[0])))}
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
 // Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
@@ -13,12 +14,12 @@ const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'
 GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there several times, so the band never ends; after every swipe it jumps back to the middle copy (number C) unseen.
-// With few favourites it takes more copies: at least 10 pearls on each side
-const n=GM.length,C=Math.ceil(10/n);
+// With few favourites it takes more copies: at least 10 pearls on each side. "Hauptmenü" alone stands there once and does not move
+const n=GM.length,C=n>1?Math.ceil(10/n):0;rw.classList.toggle("one",n<2);
 rw.innerHTML=[...Array(2*C+1).keys()].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===C?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),home=C*n+n-1;
 let on=null,tm=0,seen=0,go=null;
-const step=()=>T[1].offsetLeft-T[0].offsetLeft;
+const step=()=>T[1]?T[1].offsetLeft-T[0].offsetLeft:T[0].offsetWidth;
 const jump=x=>{rw.style.scrollSnapType="none";rw.scrollLeft=x;rw.style.scrollSnapType=""};
 // Pearl and name grow on the way into the middle and shrink on the way out, together with the finger (--bd-a, see the CSS)
 function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;

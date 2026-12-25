@@ -12,6 +12,8 @@ html.lt #dkbd{VARSL_}html.hc #dkbd{VARSH_}
    so it reaches up by --bd-u without moving anything; the start buttons lie above it and keep their taps */
 /* The string: one piece per pearl, the pearls lie on it */
 .bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
+/* "Hauptmenü" alone: nothing to swipe, the string still runs through */
+#dkbd .bd-rw.one{overflow:hidden}.bd-rw.one .bd-ti::before{left:-100vw;right:-100vw}
 #dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* lay() sets --bd-a: 1 in the middle, 0 one place further. Pearl, ring and name follow it while the finger moves */
 .bd-pc{position:relative;display:grid;place-items:center;width:var(--bd-c);height:var(--bd-c);margin:0 auto;border-radius:50%;background:var(--tile);box-shadow:0 0 0 5px var(--bg);transform:scale(calc(.7 + .3*var(--bd-a,0)));will-change:transform}
