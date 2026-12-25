@@ -93,7 +93,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #brd{display:flex;justify-content:center}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
 .gl{stroke:var(--gl)}
-#pal{display:flex;gap:4px;flex:none}#pal .pb{gap:4px;font-size:12.5px}#pal .pb svg{width:22px;height:22px}
+#pal{display:flex;flex-direction:column;gap:6px;flex:none}#pal .pb{gap:4px;font-size:12.5px}#pal .pb svg{width:22px;height:22px}
+/* What a tap enters: lamp or cross as one switch above the keys, as in Hanjie */
+#pal .pr{display:flex;gap:4px}
+#pal #cols{gap:2px;padding:3px;border-radius:14px;background:var(--gs-pg)}
+#cols button{flex:1;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;border:1px solid transparent;border-radius:11px;background:none;font-size:13.5px;font-weight:500;color:var(--dim);transition:background-color .18s,border-color .18s,color .18s}
+#cols svg{display:block;flex:none}
+#cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+.swx{width:19px;height:19px;border-radius:5px;color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px #74757b}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+html.lt #pal #cols{background:#e1e3e8}html.lt #cols button{color:var(--gs-md)}html.lt #cols .on{border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
+html.hc #pal #cols{background:#fff;border:2px solid #000;padding:2px}html.hc #cols button{color:#000;font-weight:600}html.hc #cols .on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .swx,html.hc #cols .on .swx{color:#000;box-shadow:0 0 0 1.5px #000}
+@media(prefers-reduced-motion:reduce){#cols button{transition:none}}
 @media(max-width:374px){#pal .pb{gap:3px;font-size:11px}#pal .pb svg{width:18px;height:18px}}
 .pb{flex:1;min-width:0;height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);padding:0}
 .pb b{display:flex;color:var(--tx)}
@@ -649,9 +659,12 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pal" class="ctl">
+    <div class="pr" id="cols" role="group" aria-label="Was ein Tipp einträgt"></div>
+    <div class="pr">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
     <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
+    </div>
   </div>
   <!-- Nach Spielende statt der Tasten: Ergebnisleiste und die Wege weiter -->
   <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
@@ -802,7 +815,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -841,7 +854,7 @@ const MD={
   weit:{n:"Weitblick",d:"Zahlen zählen alle Lampen in Sichtweite",r:"Eine Zahl zählt alle Lampen, die man von ihr aus sieht: nach oben, unten, links und rechts, bis zur nächsten Mauer."},
   dunkel:{n:"Dunkelkammer",d:"Felder mit Mond müssen dunkel bleiben",r:"Auf ein Feld mit Mond darf kein Licht fallen, und dort steht auch keine Lampe. Alle anderen Felder müssen hell sein."},
   doppel:{n:"Doppellicht",d:"Felder mit Ring brauchen genau zwei Lampen",r:"Ein Feld mit Ring muss von genau zwei Lampen beleuchtet werden. Auf dem Ring selbst steht keine Lampe."},
-  zwei:{n:"Zwei Farben",d:"Rauten zeigen, welches Licht dort ankommt",r:"Es gibt zwei Lampen: Antippen wechselt die Farbe. Auf eine {g} Raute darf nur Licht dieser Farbe fallen, auf eine violette nur violettes. Steht dort selbst eine Lampe, hat auch sie diese Farbe. Zahlen zählen beide Farben, und auch verschiedene Lampen dürfen sich nicht anleuchten."},
+  zwei:{n:"Zwei Farben",d:"Rauten zeigen, welches Licht dort ankommt",r:"Es gibt zwei Lampen, du wählst sie über den Tasten. Auf eine {g} Raute darf nur Licht dieser Farbe fallen, auf eine violette nur violettes. Steht dort selbst eine Lampe, hat auch sie diese Farbe. Zahlen zählen beide Farben, und auch verschiedene Lampen dürfen sich nicht anleuchten."},
   kurz:{n:"Kurzes Licht",d:"Jede Lampe leuchtet nur zwei Felder weit",r:"Das Licht einer Lampe reicht in jede Richtung nur zwei Felder weit. Lampen, die weiter auseinander stehen, stören sich nicht."},
   waben:{n:"Waben",d:"Licht läuft in sechs Richtungen",r:"Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn."},
   randlos:{n:"Randlos",d:"Licht läuft über den Rand weiter",r:"Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg."}};
@@ -1001,7 +1014,7 @@ function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mi
   if(dly)setTimeout(()=>{let p=null;try{p=makeDaily(dKey())}catch(e){console.error(e)}done(p)},40);
   else find([cfg.md,szOf(cfg.md,sz),lv,(Math.random()*4294967296)>>>0,20000],done)}
 function setup(p,sz,lv,state,el,hn,pz){
-  P=p;gSz=sz;gLv=lv;gMd=p.mode;G=AK.grid(p);V=G.v=AK.view(p,G);SOL=solSt(p);foc=null;
+  P=p;gSz=sz;gLv=lv;gMd=p.mode;G=AK.grid(p);V=G.v=AK.view(p,G);SOL=solSt(p);foc=null;tool=col=2;lc=-1;palUI();
   st=Array(G.n).fill(0);if(state&&state.length===st.length)st=state.slice();
   hist=[];errs=new Set();hin=new Set();won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
@@ -1018,7 +1031,14 @@ function render(){
 function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(G.W+2*pd),(bd.clientHeight-16)/(G.H+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
-// Tap: lamp (Zwei Farben: gold, then violet), cross, empty. On a lit cell the cross is left out, because the dot already says it.
+// Tap: the first one enters what the switch above the keys shows, further taps on the same cell go on: lamp, cross, empty.
+// On a lit cell the cross is left out, because the dot already says it.
+// tool: what a tap enters (2 gold lamp, 4 violet lamp, 1 cross), col: lamp chosen last, lc: cell the current taps work on
+let tool=2,col=2,lc=-1;
+function palUI(){const b=(t,n,i)=>'<button data-c="'+t+'">'+i+"<span>"+n+"</span></button>",l=k=>'<svg viewBox="-.4 -.42 .8 .84" width="25" height="26" aria-hidden="true">'+bulb(k)+"</svg>",two=gMd==="zwei";
+  $("cols").innerHTML=b(2,two?(document.documentElement.classList.contains("hc")?"Schwarz":"Gold"):"Lampe",l(2))+(two?b(4,"Violett",l(4)):"")+b(1,"Kreuz",'<svg class="swx" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.200 6.200l6.600 6.600m0-6.600l-6.600 6.600"/></svg>');colUI()}
+function colUI(){for(const b of $("cols").children){const on=+b.dataset.c===tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
+$("cols").onclick=e=>{const b=e.target.closest("button");if(b&&!won&&!pzAt){tool=+b.dataset.c;if(tool>1)col=tool;lc=-1;colUI()}};
 // Swipe: crosses on every empty cell without light; beginning on a cross removes crosses. One swipe is one step for "Zurück"
 // Long press (0.45 s), as long as the finger stays: blue frames, see focOf()
 let drag=null,lpT=0;
@@ -1026,8 +1046,9 @@ function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect(),pd=
 function cellAt(x,y){let b=-1,bd=G.hex?.62:.72;G.P.forEach((q,c)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;b=c}});return b}
 const fixT=c=>(P.moon||[]).includes(c)?"Hier bleibt es dunkel, also steht hier keine Lampe":(P.dbl||[]).includes(c)?"Auf einem Ring steht keine Lampe":"";
 const litAt=c=>V.see[c].some(q=>isLamp(st[q]));
-function tapCell(c){if(V.wall.has(c))return;const f=fixT(c);if(f)return toast(f);const l=litAt(c),s=st[c]===1&&l?0:st[c];hist.push(st.slice());
-  st[c]=s===0?2:s===2&&gMd==="zwei"?4:s>1&&!l?1:0;moved()}
+function tapCell(c){if(V.wall.has(c))return;const f=fixT(c);if(f)return toast(f);const l=litAt(c),s=st[c]===1&&l?0:st[c],first=c!==lc&&s!==tool;
+  if(first&&tool===1&&l&&!s)return toast("Hier ist es schon hell, ein Kreuz ist nicht nötig");
+  hist.push(st.slice());const v=first?tool:s===0?col:isLamp(s)?1:0;st[c]=v===1&&l?0:v;lc=c;moved()}
 // Cells in blue frames: around a number the cells it counts, on a moon the cells without a lamp, otherwise the cells from which this one can get light
 function focOf(c){if(V.wall.has(c))return P.nums.some(([q])=>q===c)?V.near.get(c):[];const a=[c,...V.see[c]];if((P.moon||[]).includes(c)||isLamp(st[c]))return a;return a.filter(q=>isLamp(st[q])||!st[q]&&!fixT(q)&&!litAt(q))}
 // The finger is on cell c. d.on: 1 sets crosses, 0 removes them, unset until the first cell that decides
@@ -1077,7 +1098,7 @@ $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e
   lpT=setTimeout(()=>{if(!drag||drag.sw)return;const f=focOf(drag.c);if(!f.length)return;drag.hold=true;foc=f;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}render()},450)});
 $("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary||drag.hold)return;const q=pt(e);
   // A swipe begins when the finger reaches another cell, so a slightly shaky tap stays a tap
-  if(!drag.sw){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10)return;clearTimeout(lpT);const c=cellAt(...q);if(c===drag.c||c<0)return;drag.sw=true;crossOver(drag,drag.c)}
+  if(!drag.sw){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10)return;clearTimeout(lpT);const c=cellAt(...q);if(c===drag.c||c<0)return;drag.sw=true;lc=-1;crossOver(drag,drag.c)}
   crossTo(drag,...q)});
 function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(!drag)return;const d=drag;drag=null;
   if(d.hold){foc=null;render();return}
@@ -1085,13 +1106,13 @@ function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(!drag)return;const d=
   if(e.type==="pointerup"&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<30)tapCell(d.c)}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function moved(){errs=new Set();hin=new Set();render();save();fin()}
-$("un").onclick=()=>{if(won||drag||!hist.length)return;st=hist.pop();errs=new Set();hin=new Set();render();save()};
+$("un").onclick=()=>{if(won||drag||!hist.length)return;lc=-1;st=hist.pop();errs=new Set();hin=new Set();render();save()};
 // Hint (+30 s): corrects a wrong entry first; otherwise it sets the lamp that follows most directly from what is already there
 $("hi").onclick=()=>{if(won||pzAt||!P||drag)return;const all=[...st.keys()],bad=all.filter(c=>st[c]&&(isLamp(st[c])||isLamp(SOL[c]))&&st[c]!==SOL[c]),miss=all.filter(c=>isLamp(SOL[c])&&st[c]!==SOL[c]);let c=-1,fix=bad.length>0;
   if(fix)c=bad[rnd(bad.length)];
   else{if(!miss.length)return toast("Nichts mehr zu tun");const D=new Uint8Array(G.n);for(const q of all)D[q]=V.wall.has(q)?1:isLamp(st[q])?st[q]:st[q]===1?1:gMd==="zwei"?7:3;
     const E=AK.follow(P,G,D),dir=E?miss.filter(q=>E[q]===SOL[q]):[],a=dir.length?dir:miss;c=a[rnd(a.length)]}
-  hist.push(st.slice());st[c]=isLamp(SOL[c])?SOL[c]:1;if(fix&&st[c]===1&&litAt(c))st[c]=0;
+  lc=-1;hist.push(st.slice());st[c]=isLamp(SOL[c])?SOL[c]:1;if(fix&&st[c]===1&&litAt(c))st[c]=0;
   hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([c]);render();save();{const[x,y]=G.P[c],k=padOf(P),f=v=>(v+k)*CS;zShow(f(x-1),f(y-1),f(x+1),f(y+1))}
   toast(fix?"Fehler korrigiert":"Lampe gesetzt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
@@ -1146,8 +1167,9 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(hSv(hNum(2,"")),"<b>Mauer mit Zahl:</b> So viele Lampen stehen direkt daneben. Ist die Zahl erfüllt, wird sie blasser. Mauern ohne Zahl verraten nichts.")+
   hRow(hSv(bulb("e")),"<b>Rot:</b> Zwei Lampen leuchten sich an, oder an einer Zahl stehen zu viele Lampen.")+
   '<h3 class="sc">Bedienung</h3>'+
-  hRow(hSv('<g transform="translate(-.24 0) scale(.8)">'+bulb(2)+'</g><g transform="translate(.26 0) scale(1.3)">'+S_X+"</g>"),"<b>Antippen</b> setzt eine Lampe, nochmal ein Kreuz, nochmal macht das Feld wieder leer. Ein Kreuz heißt: Hier steht keine Lampe.")+
-  hRow(hSv('<g transform="translate(-.32 0)">'+S_X+"</g>"+S_X+'<g transform="translate(.32 0)">'+S_X+"</g>"),"<b>Wischen</b> setzt Kreuze auf alle leeren Felder unter deinem Finger. Beginnst du auf einem Kreuz, löschst du sie wieder.")+
+  hRow(hSv('<g transform="translate(-.24 0) scale(.8)">'+bulb(2)+'</g><g transform="translate(.26 0) scale(1.3)">'+S_X+"</g>"),"<b>Auswählen</b> über den Tasten, was du einträgst: "+(gMd==="zwei"?"eine der beiden Lampen":"Lampe")+" oder Kreuz. Ein Kreuz heißt: Hier steht keine Lampe.")+
+  hRow(hSv(bulb(2)),"<b>Antippen</b> trägt das Ausgewählte ein. Tippst du dasselbe Feld weiter an, wechselt es zwischen Lampe, Kreuz und leer.")+
+  hRow(hSv('<g transform="translate(-.32 0)">'+S_X+"</g>"+S_X+'<g transform="translate(.32 0)">'+S_X+"</g>"),"<b>Wischen</b> setzt immer Kreuze, und zwar auf alle leeren Felder unter deinem Finger. Beginnst du auf einem Kreuz, löschst du sie wieder.")+
   hRow(hFr,"<b>Gedrückt halten</b> zeigt mit blauen Rahmen, von wo aus ein Feld noch Licht bekommen kann. Auf einer Zahl siehst du die Felder, die sie zählt.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
@@ -1348,6 +1370,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.2":[{h:"Lampe oder Kreuz wählen",t:"Über den Tasten wählst du, was ein Tipp einträgt. Tippst du dasselbe Feld weiter an, geht es von dort aus reihum."}],
   "2026-12-25.1":[{img:"first",h:"Akari ist da",t:"Stelle Lampen auf, bis jedes Feld hell ist. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
