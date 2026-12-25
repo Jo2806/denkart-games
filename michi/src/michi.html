@@ -1142,17 +1142,25 @@ addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWi
 // Where the zoom is possible a tap counts when the finger lifts, because a second finger may follow
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").firstChild)return;const[x,y]=pt(e),c=cellAt(x,y,.75);
   if(c<0){if(selc>=0){selc=-1;render()}return}
-  drag={c,x,y,id:e.pointerId,way:[],h:hist.length,s:snap(),did:false,ok:!nmode&&!P.arr&&gMd!=="springer"};if(!zOk()){drag.did=true;tap(c)}});
+  drag={c,x,y,id:e.pointerId,tr:[],pl:[],dr:dir,back:0,h:hist.length,s:snap(),did:false,ok:!nmode&&!P.arr&&gMd!=="springer"};if(!zOk())first(drag)});
+// The tap at the start of a drag; a number placed by it belongs to the drag
+function first(d){d.did=true;const f=at[d.c]<0;tap(d.c);if(f&&at[d.c]>=0)d.pl.push([d.c,hist.length])}
 addEventListener("pointermove",e=>{const d=drag;if(!d||e.pointerId!==d.id||won||zp.size>1||!d.ok)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];
   for(const v of l.length?l:[e]){const[x,y]=pt(v),m=Math.max(1,Math.ceil(Math.hypot(x-d.x,y-d.y)/.25)),a=d.x,b=d.y;for(let i=1;i<=m&&drag&&!won;i++)over(cellAt(a+(x-a)*i/m,b+(y-b)*i/m,.42));d.x=x;d.y=y}});
-// The finger comes to cell c: the next number goes there; back over the cell before, the last number goes away again
-function over(c){const d=drag,w=d.way;if(c<0||c===d.c)return;
-  if(!d.did){d.did=true;if(at[d.c]<0&&!(selc<0&&cur>=0&&(pick||spots().includes(d.c))))return void(d.ok=false);tap(d.c)}
-  if(w.length&&w[w.length-1]===c){w.pop();restore(hist.pop());errs.clear();d.c=c;strip();render();return saveSoon()}
+// The finger comes to cell c: the next number goes there. Going back along the way deletes the numbers it leaves, also those of an earlier drag (Jo, 2026-12-25); given ones stay.
+// tr: cells of this drag, pl: [cell, length of hist] of the numbers placed in it, dr: direction of the way under the finger, back: direction of going back or 0
+function over(c){const d=drag;if(c<0||c===d.c)return;
+  if(!d.did){if(at[d.c]<0&&!(selc<0&&cur>=0&&(pick||spots().includes(d.c)))){d.did=true;d.ok=false;return}first(d);if(won)return}
   const a=at[d.c];if(a<0)return;
-  if(at[c]>=0){for(const s of[1,-1])if(step(a,s)===at[c]&&can(d.c,c,s)){dir=s;sel=at[c];selc=-1;d.c=c;d.way=[];follow();stCenter();render();return}return}
-  let k=step(a,dir);if(k<0||has(k)){const j=step(a,-dir);if(w.length||j<0||has(j))return;k=j;dir=-dir}
-  if(!can(d.c,c,dir))return;w.push(d.c);d.c=c;sel=a;pick=false;place(k,c)}
+  if(at[c]>=0){const s=[1,-1].find(s=>step(a,s)===at[c]&&can(d.c,c,s));if(!s)return;
+    // Is this the open end of a finished stretch, and does the finger go back into it?
+    const o=step(a,-s),open=o<0||!has(o)||!can(d.c,pos[o],-s),old=d.tr[d.tr.length-1]===c;if(old)d.tr.pop();
+    if(d.back===s||open&&(s<0||d.dr<0)||old&&d.pl.some(q=>q[0]===d.c)){d.back=s;d.dr=-s;
+      if(!fixed(a)){const l=d.pl[d.pl.length-1];if(l&&l[0]===d.c&&l[1]===hist.length){d.pl.pop();restore(hist.pop())}else{push();off(a);d.pl=d.pl.filter(q=>q[0]!==d.c)}errs.clear()}}
+    else{d.back=0;d.dr=s;if(!old)d.tr.push(d.c)}
+    d.c=c;sel=at[c];selc=-1;dir=d.dr;const k=sel;follow();sel=k;strip();render();return saveSoon()}
+  let k=step(a,dir);if(k<0||has(k)){const j=step(a,-dir);if(d.pl.length||d.tr.length||j<0||has(j))return;k=j;dir=-dir}
+  if(!can(d.c,c,dir))return;d.tr.push(d.c);d.back=0;d.dr=dir;d.c=c;sel=a;pick=false;place(k,c);if(drag)drag.pl.push([c,hist.length])}
 for(const t of["pointerup","pointercancel"])addEventListener(t,e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;if(t==="pointerup"&&!d.did&&P&&!won&&!zmv)tap(d.c)});
 $("brd").addEventListener("animationend",e=>{if(e.target.id==="brd")e.target.classList.remove("vin")});
 $("er").onclick=erase;
@@ -1277,7 +1285,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   '<p class="hn2">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hKey("8"),"<b>Zahl antippen</b>: Auf dem Spielfeld geht es von ihr aus weiter. Die goldene Zahl in der Leiste kommt als Nächstes. Tippe auf das Feld, in das sie gehört."+(cfg.dt?" Punkte zeigen, wo sie liegen kann.":""))+
-  (free?"":hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26V9h12v14h12V8" stroke="var(--gold)"/><circle cx="29" cy="8" r="3.4" fill="currentColor"/></svg>',"<b>Weg ziehen</b>: Ziehe von einer Zahl aus über die Felder, dann trägt sich eine nach der anderen ein. Ziehst du zurück, verschwinden sie wieder."))+
+  (free?"":hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26V9h12v14h12V8" stroke="var(--gold)"/><circle cx="29" cy="8" r="3.4" fill="currentColor"/></svg>',"<b>Weg ziehen</b>: Ziehe von einer Zahl aus über die Felder, dann trägt sich eine nach der anderen ein. Fährst du den Weg zurück, verschwinden sie wieder, auch wenn du neu ansetzt. Vorgegebene Zahlen bleiben."))+
   hRow(HAR,"<b>Leiste</b>: Sie enthält alle fehlenden Zahlen. Wische sie oder tippe auf die Doppelpfeile, gedrückt halten lässt sie laufen. Eine Zahl aus der Leiste darf in jedes freie Feld.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34"><rect x="4" y="4" width="26" height="26" rx="3" fill="var(--sl)" stroke="var(--sr)" stroke-width="2.4"/></svg>',"<b>Erst das Feld</b>: Tippe ein freies Feld an und wähle dann die Zahl in der Leiste.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, mit zwei Fingern auch verschieben. Zusammenziehen zeigt wieder das ganze Feld. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
