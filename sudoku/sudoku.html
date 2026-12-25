@@ -545,9 +545,11 @@ html.gs{background:var(--gs-pg)}
 /* Pause: "Spiel abbrechen" below "Weiterspielen", then the question (#pzk) takes the place of both (Jo, 2026-12-24) */
 #pzb,#pzx{justify-content:center;width:228px}
 #pzx{height:48px;border-radius:14px;background:var(--gs-bar);border:1px solid var(--gs-lq);color:var(--gs-tx);font-weight:600;font-size:16px}
-#pzk{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzk:not([hidden])~*{display:none}
-#pzk b{font-size:19px;font-weight:600}#pzk p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div{display:flex;gap:10px}#pzk .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
-html.lt #pzk,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzx,html.hc #pzk .main{border:2px solid #000}
+#pzk,#pzh{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzh[hidden],#pzk:not([hidden])~*,#pzh:not([hidden])~*{display:none}
+#pzk b,#pzh b{font-size:19px;font-weight:600}#pzk p,#pzh p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div,#pzh div{display:flex;gap:10px}#pzk .main,#pzh .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
+html.lt #pzk,html.lt #pzh,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzh,html.hc #pzx,html.hc #pzk .main,html.hc #pzh .main{border:2px solid #000}
+/* The home button asks too: pause, end or go on (#pzh; Jo, 2026-12-25) */
+#pzh div{flex-direction:column}#pzh .main{flex:none;width:100%}
 /* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
 .pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
 .pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -768,7 +770,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Su<i>doku</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
-  <div id="pz" hidden><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
+  <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pad" class="ctl"></div>
   <div class="pr ctl" id="act">
@@ -1093,7 +1095,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.4";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1501,7 +1503,7 @@ function closeM(){$("mo").hidden=true}
 // Extended settings (gear on the start screen): the helping highlights
 function settings(){const tg=(k,t)=>'<button class="tgl'+(cfg[k]?" on":"")+'" data-o="'+k+'" role="switch" aria-checked="'+(cfg[k]?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
   showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("ha","Zeile, Spalte und Box hervorheben")+tg("hz","Gleiche Ziffern hervorheben")+tg("lp","Langes Drücken hebt Ziffer hervor")+tg("cf","Doppelte Ziffern rot markieren")+tg("an","Erledigte Notizen blass zeigen")+'<p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><div class="xokb"><button class="main" id="xok">Fertig</button></div>');thSet(thGet())}
-$("al").onclick=toggleAuto;$("bk").onclick=showStart;
+$("al").onclick=toggleAuto;$("bk").onclick=()=>pzHome();
 // The digit colors in words: [givens, own digits], they differ per theme
 const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
 // Solved example: a small classic board, for the other game types their own board (6x6 when playing 6x6)
@@ -1639,12 +1641,16 @@ function tickT(){const c=$("tm");
   const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
   c.querySelector("span").textContent=fmt((tEnd||pzAt||Date.now())-t0)}
 function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
-  $("app").classList.toggle("pz",!!pzAt);$("pzk").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
+  $("app").classList.toggle("pz",!!pzAt);$("pzk").hidden=$("pzh").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
 $("tm").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
 // "Spiel abbrechen": asks first, then drops the saved game and leads to the start screen; nothing is counted. The delay keeps a double tap from answering.
 let pzqT=0;$("pzx").onclick=()=>{pzqT=Date.now();$("pzk").hidden=false;$("pzn").focus({preventScroll:true})};$("pzn").onclick=()=>{$("pzk").hidden=true};
-$("pzj").onclick=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=true;won=true;pzAt=0;ls.del("sd-game");showStart()};
+const pzEnd=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=$("pzh").hidden=true;won=true;pzAt=0;ls.del("sd-game");showStart()};$("pzj").onclick=$("pzhx").onclick=pzEnd;
+// Home button (and Android's back key): while a game is running it pauses and asks whether to pause, end or go on
+const pzRun=()=>!!(P&&!won);
+function pzHome(){if(!pzRun())return showStart();pzSet(true);if(!pzAt)return showStart();pzqT=Date.now();$("pzk").hidden=true;$("pzh").hidden=false;$("pzhp").focus({preventScroll:true})}
+$("pzhp").onclick=()=>{if(Date.now()-pzqT<400)return;$("pzh").hidden=true;showStart()};$("pzhn").onclick=()=>pzSet(false);
 setInterval(()=>{if(t0&&!$("app").hidden)tickT()},500);
 addEventListener("resize",()=>{if(!$("app").hidden)fit()});
 $("bd").addEventListener("contextmenu",e=>e.preventDefault());
@@ -1792,7 +1798,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-25.4":[{h:"Immer im Hochformat",t:"Sudoku bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
+  "2026-12-25.5":[{h:"Immer im Hochformat",t:"Sudoku bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
+  "2026-12-25.4":[{h:"Nachfrage beim Verlassen",t:"Tippst du im Spiel oben links auf das Haus, wählst du jetzt: Spiel pausieren und später weiterspielen, Spiel beenden oder zurück zum Spiel."}],
   "2026-12-25.3":[{h:"„Hauptmenü“ in der Mitte",t:"Die Perlenkette steht beim Öffnen immer auf „Hauptmenü“, von dort wischst du zu jedem Spiel. Der Knopf „Alle Spiele“ entfällt, alles rückt etwas nach unten."}],
   "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
   "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Größe und Schwierigkeit wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
@@ -1909,7 +1916,7 @@ $("ver").onclick=()=>showWn(APP_VER,true);
 if(/Android/i.test(navigator.userAgent)){const A=$("app"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
   const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
-  addEventListener("popstate",()=>{if(A.hidden)return;const o=["pzk","mo","hs","stx","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("bk").click()})}
+  addEventListener("popstate",()=>{if(A.hidden)return;if(!$("pzh").hidden){pzSet(false);put();return}const o=["pzk","mo","hs","stx","wn"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else{$("bk").click();if(!A.hidden)put()}})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 if(ls.get("sd-upres")){ls.del("sd-upres");if(loadGame()){resume(true);toast("Spiel wiederhergestellt")}}
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"

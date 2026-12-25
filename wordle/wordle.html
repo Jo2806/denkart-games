@@ -527,9 +527,11 @@ html.gs{background:var(--gs-pg)}
 /* Pause: "Spiel abbrechen" below "Weiterspielen", then the question (#pzk) takes the place of both (Jo, 2026-12-24) */
 #pzb,#pzx{justify-content:center;width:228px}
 #pzx{height:48px;border-radius:14px;background:var(--gs-bar);border:1px solid var(--gs-lq);color:var(--gs-tx);font-weight:600;font-size:16px}
-#pzk{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzk:not([hidden])~*{display:none}
-#pzk b{font-size:19px;font-weight:600}#pzk p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div{display:flex;gap:10px}#pzk .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
-html.lt #pzk,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzx,html.hc #pzk .main{border:2px solid #000}
+#pzk,#pzh{width:min(340px,calc(100% - 24px));padding:20px;border-radius:20px;background:var(--gs-bar);border:1px solid var(--gs-lq);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--gs-tx);text-align:center}#pzk[hidden],#pzh[hidden],#pzk:not([hidden])~*,#pzh:not([hidden])~*{display:none}
+#pzk b,#pzh b{font-size:19px;font-weight:600}#pzk p,#pzh p{margin:8px 0 16px;text-wrap:balance;font-size:15px;line-height:1.4;color:var(--gs-md)}#pzk div,#pzh div{display:flex;gap:10px}#pzk .main,#pzh .main{flex:1;margin:0;height:48px;font-size:16px;white-space:nowrap}
+html.lt #pzk,html.lt #pzh,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgba(20,22,30,.12)}html.hc #pzk,html.hc #pzh,html.hc #pzx,html.hc #pzk .main,html.hc #pzh .main{border:2px solid #000}
+/* The home button asks too: pause, end or go on (#pzh; Jo, 2026-12-25) */
+#pzh div{flex-direction:column}#pzh .main{flex:none;width:100%}
 /* Pause: what lies on the tiles is blurred, the tiles and the bar stay sharp */
 .pz>.gs-tile,.pz>*>.gs-tile,.pz>.gs-keys{overflow:hidden}
 .pz .gs-tile>*,.pz .gs-keys>*,.pz .gs-blur{filter:blur(16px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -752,7 +754,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div class="gs-tile"><div id="board"></div></div>
   <div class="gs-keys"><div id="kb"></div>
   <div id="fin" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neue Runde</button></div></div></div>
-  <div id="pz" hidden><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
+  <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><div id="pzk" role="alertdialog" aria-labelledby="pzt" aria-describedby="pzd" hidden><b id="pzt">Spiel wirklich abbrechen?</b><p id="pzd">Dein Spielstand geht dabei verloren. Bestenlisten und Statistik ändern sich nicht.</p><div><button class="main ghost" id="pzn">Nein</button><button class="main dng" id="pzj">Ja, abbrechen</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button id="pzx">Spiel abbrechen</button><small>Pause</small></div>
 </section>
 <button id="upd" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
 <div id="wn" hidden><div class="hbox"><div class="hh"><h2>Was ist neu</h2><button class="hx" id="wnx">✕</button></div><div class="wv" id="wnv"></div><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
@@ -840,7 +842,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -920,7 +922,7 @@ $("go").onclick=()=>newGame();
 // Leaving a running round keeps it paused; the start screen then offers "Weiterspielen"
 const HOME_SVG=IC("home",20);
 function goHome(){if(rows&&!over){save(true)}else ls.set("wq-st","");showStart()}
-$("back").onclick=$("finh").onclick=goHome;$("fina").onclick=()=>newGame();
+$("back").onclick=()=>pzHome();$("finh").onclick=goHome;$("fina").onclick=()=>newGame();
 $("ct").onclick=()=>{const s=loadSt();if(s)resumeRound(s);else showStart()};
 function showStart(){$("modal").hidden=true;$("game").hidden=true;$("start").hidden=false;
   N=+ls.get("wq-len")||4;MAX=+ls.get("wq-max")||8;
@@ -1228,12 +1230,18 @@ function tick(){const c=$("clock");
 const MI_PZ=IC("pause",16);
 const MI_PLAY=IC("play",16);
 function pzSet(on){if(on){if(pzAt||over||busy||!rows)return;pzAt=Date.now()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}
-  $("game").classList.toggle("pz",!!pzAt);$("pzk").hidden=true;$("pz").hidden=!pzAt;$("clock").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tick();save()}
+  $("game").classList.toggle("pz",!!pzAt);$("pzk").hidden=$("pzh").hidden=true;$("pz").hidden=!pzAt;$("clock").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tick();save()}
 $("clock").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
 // "Spiel abbrechen": asks first, then drops the saved game and leads to the start screen; nothing is counted. The delay keeps a double tap from answering.
 let pzqT=0;$("pzx").onclick=()=>{pzqT=Date.now();$("pzk").hidden=false;$("pzn").focus({preventScroll:true})};$("pzn").onclick=()=>{$("pzk").hidden=true};
-$("pzj").onclick=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=true;over=true;pzAt=0;goHome()};
+const pzEnd=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzk").hidden=$("pzh").hidden=true;over=true;pzAt=0;goHome()};$("pzj").onclick=$("pzhx").onclick=pzEnd;
+// Home button (and Android's back key): while a game is running it pauses and asks whether to pause, end or go on
+const pzRun=()=>!!(rows&&!over);
+// A word being checked: wait for the answer, no pause is possible until then
+function pzHome(n){if(!pzRun())return goHome();if(busy&&!(n>20)){setTimeout(()=>{if(!$("game").hidden)pzHome((+n||0)+1)},100);return}
+  pzSet(true);if(!pzAt)return goHome();pzqT=Date.now();$("pzk").hidden=true;$("pzh").hidden=false;$("pzhp").focus({preventScroll:true})}
+$("pzhp").onclick=()=>{if(Date.now()-pzqT<400)return;$("pzh").hidden=true;goHome()};$("pzhn").onclick=()=>pzSet(false);
 setInterval(()=>{if(!$("game").hidden){tick();save()}},gMd==="zeit"?250:1000);
 setInterval(()=>{if(!$("game").hidden&&gMd==="zeit")tick()},250);
 let tt;function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),ms||1600)}
@@ -1568,7 +1576,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-25.4":[{h:"Immer im Hochformat",t:"Wordle bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
+  "2026-12-25.5":[{h:"Immer im Hochformat",t:"Wordle bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
+  "2026-12-25.4":[{h:"Nachfrage beim Verlassen",t:"Tippst du im Spiel oben links auf das Haus, wählst du jetzt: Spiel pausieren und später weiterspielen, Spiel beenden oder zurück zum Spiel."}],
   "2026-12-25.3":[{h:"„Hauptmenü“ in der Mitte",t:"Die Perlenkette steht beim Öffnen immer auf „Hauptmenü“, von dort wischst du zu jedem Spiel. Der Knopf „Alle Spiele“ entfällt, alles rückt etwas nach unten."}],
   "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
   "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Wortlänge und Versuche wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
@@ -1691,7 +1700,7 @@ $("ver").onclick=()=>showWn(APP_VER,true);
 if(/Android/i.test(navigator.userAgent)){const A=$("game"),on=()=>history.state&&history.state.bg,put=()=>{try{history.pushState({bg:1},"")}catch(e){}};
   const sync=()=>{if(!A.hidden&&!on())put();else if(A.hidden&&on())history.back()};
   new MutationObserver(sync).observe(A,{attributes:true,attributeFilter:["hidden"]});sync();
-  addEventListener("popstate",()=>{if(A.hidden)return;const o=["pzk","hm","hs","stx","wn","hpo"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else $("back").click()})}
+  addEventListener("popstate",()=>{if(A.hidden)return;if(!$("pzh").hidden){pzSet(false);put();return}const o=["pzk","hm","hs","stx","wn","hpo"].map($).filter(e=>e&&!e.hidden);if(o.length){o.forEach(e=>e.hidden=true);put()}else{$("back").click();if(!A.hidden)put()}})}
 $("wn").onclick=e=>{if(e.target.id==="wn"||e.target.id==="wnx"||e.target.id==="wnok")$("wn").hidden=true};
 // After an update nothing opens by itself (Jo, 2026-12-23). dk-neu tells the start page since which version there is something new; it shows a gold dot in "Über Denkart"
 {const pv=ls.get("wq-ver");if(pv?verNum(pv)<verNum(APP_VER):WQ_SEEN)try{const u=JSON.parse(ls.get("dk-neu"))||{};if(!("wordle"in u)){u.wordle=pv?verNum(pv):verNum(APP_VER)-1;ls.set("dk-neu",JSON.stringify(u))}}catch(e){}ls.set("wq-ver",APP_VER)}
