@@ -858,7 +858,17 @@ function solver(R){const n=R.n,w=(n+31)>>5,bits=l=>{const a=new Uint32Array(w);f
   for(let ch=1;ch&&!full(A);){ch=0;for(let k=0;k<n&&!ch;k++){const m=cnt(A,k);if(m<2||m>3)continue;for(let c=0;c<n;c++)if(A[k*w+(c>>5)]>>>(c&31)&1){const B=A.slice();B.fill(0,k*w,k*w+w);B[k*w+(c>>5)]=1<<(c&31);if(!run(B,1)){A[k*w+(c>>5)]&=~(1<<(c&31));if(!run(A,1))return null;ch=1;break}}}}return full(A)?A:null};
  return{solve,runs:()=>runs}}
 const LV={leicht:0,mittel:1,schwer:2};
-function generate(m,size,level,seed){const r=rnd(seed*7919+13),[W,H]=size;let hole=null;
+// Leicht: with many neighbours the first solver keeps nearly every second number, so these types use the second one and stop at a share of given numbers
+const EASY={schraeg:.42,waben:.33,springer:.3};
+// How often a player has to think: walks along the known numbers as long as only one cell is free for the next one, and counts how often that ends
+function thinks(p,R){const n=R.n,pos=Array(n).fill(-1),free=Array(n).fill(true),put=k=>{pos[k]=p.sv[k];free[p.sv[k]]=false};p.given.forEach(put);
+ for(let t=0;;){let did=false,w=-1;for(let k=0;k<n;k++)if(pos[k]<0){const a=R.pv[k],b=R.nx[k],A=a>=0&&pos[a]>=0?R.out[pos[a]].filter(c=>free[c]):null,B=b>=0&&pos[b]>=0?R.inn[pos[b]].filter(c=>free[c]):null;if(!A&&!B)continue;if(w<0)w=k;
+   if((A&&B?A.filter(c=>B.includes(c)):A||B).length===1){put(k);did=true}}
+  if(!did){if(w<0)return t;t++;put(w)}}}
+// Mittel and Schwer: the one of several puzzles that asks for the most thinking; Schwer takes longer in the large sizes, so they get fewer tries
+function generate(m,size,level,seed){if(level==='leicht')return make(m,size,level,seed);const c=size[0]*size[1],t=level==='mittel'?3:c<=50?8:c<=70?4:c<=90?2:1;let b=null,v=-1;
+ for(let i=0;i<t;i++){const p=make(m,size,level,seed+i*1000003);if(!p)continue;const q=t>1?thinks(p,rules(p,p.g)):0;if(q>v){v=q;b=p}}return b}
+function make(m,size,level,seed){const r=rnd(seed*7919+13),[W,H]=size;let hole=null;
  for(let tr=0;tr<60;tr++){
   let g=board(m,size),q=null;
   // Holes: a way through the whole board gets shorter where it makes a U-turn; the two cells of the bend become a hole
@@ -871,9 +881,9 @@ function generate(m,size,level,seed){const r=rnd(seed*7919+13),[W,H]=size;let ho
   if(m==='zwei'){const a=(g.n>>1)+((r()*5|0)-2);p.len=[a,g.n-a]}
   if(m==='mauern'){const o=new Set(q.slice(1).flatMap((c,i)=>[c*g.n+q[i],q[i]*g.n+c])),E=[];g.nb.forEach((l,c)=>l.forEach(d=>{if(d>c&&!o.has(c*g.n+d))E.push([c,d])}));mix(E,r);p.wall=E.slice(0,Math.round(E.length*.4))}
   if(m==='wegweiser')p.arr=(()=>{const a=Array(g.n).fill(null);q.forEach((c,i)=>{if(i+1<g.n)a[c]=dir(g,c,q[i+1])});return a})();
-  const R=rules(p,g),S=solver(R),cl=q.slice(),lv=LV[level];if(!S.solve(cl,lv))continue;
+  const R=rules(p,g),S=solver(R),cl=q.slice(),easy=level==='leicht'&&EASY[m],lv=easy?1:LV[level];if(!S.solve(cl,lv))continue;
   const keep=new Set([0,g.n-1]);if(m==='ring')keep.delete(g.n-1);if(m==='zwei'){keep.add(p.len[0]-1);keep.add(p.len[0])}
-  const ord=mix([...Array(g.n).keys()].filter(k=>!keep.has(k)),r),floor=level==='leicht'?Math.round(g.n*.3):0;let left=g.n;
+  const ord=mix([...Array(g.n).keys()].filter(k=>!keep.has(k)),r),floor=level==='leicht'?Math.round(g.n*(easy||.22)):0;let left=g.n;
   // quick first: with the plain solver; the last ones with the strong one
   const cap=g.n>100?5000:20000;for(const l of lv===2?[1,2]:[lv])for(const k of ord){if(cl[k]<0||left<=floor||S.runs()>cap)continue;const c=cl[k];cl[k]=-1;if(S.solve(cl,l))left--;else cl[k]=c}
   return{...p,sv:q,given:cl.map((c,k)=>c>=0?k:-1).filter(k=>k>=0),g}}
@@ -884,7 +894,7 @@ function reach(R,at){const n=R.n,free=[],pos=Array(n).fill(-1);at.forEach((k,c)=
  // once along the way and once back is exact; a ring needs a second round
  for(let t=0;t<2;t++){for(let k=0;k<n;k++)lim(k,R.pv[k],R.out);for(let k=n-1;k>=0;k--)lim(k,R.nx[k],R.inn)}
  return{pos,poss:S}}
-return{generate,board,dir,D8,rules,solver,reach}}
+return{generate,thinks,board,dir,D8,rules,solver,reach}}
 const MI=MIcore();
 if(typeof module!=='undefined')module.exports=MI;
 
@@ -1060,7 +1070,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.2";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1462,9 +1472,10 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(IC("branch",22),"<b>Variante</b> speichert den Stand, damit du eine Annahme ausprobieren kannst. Neue Einträge erscheinen farbig, oben steht der Zweig.",1)+
   hRow(hDots(),"Bis zu drei Ebenen in Violett, Blau und Rosa. Tippe auf die Ebene, um sie zu verwerfen, zu übernehmen oder weiter zu verzweigen. Ein Widerspruch lässt sie rot blinken.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
-  hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer eine Zahl, für die nur noch ein Feld bleibt. Viele Zahlen sind vorgegeben.")+
-  hRow(dia("mittel",20),"<b>Mittel:</b> Manchmal hilft nur der Blick auf ein Feld: Welche Zahl kommt hier überhaupt noch hin?")+
-  hRow(dia("schwer",20),"<b>Schwer:</b> Du musst zusätzlich einen Schritt vorausdenken und Felder ausschließen, die in eine Sackgasse führen.")+DKN.also());
+  hRow(dia("leicht",20),"<b>Leicht:</b> Etwa jede vierte bis fünfte Zahl steht schon da, je nach Spielart auch mehr. Schau, wo die nächste Zahl hinpasst, damit der Weg die folgende vorgegebene Zahl noch erreicht.")+
+  hRow(dia("mittel",20),"<b>Mittel:</b> Weniger Zahlen sind vorgegeben, die Lücken im Weg sind länger. Manchmal hilft die umgekehrte Frage: Welche Zahl kann in dieses Feld überhaupt noch?")+
+  hRow(dia("schwer",20),"<b>Schwer:</b> Die wenigsten Zahlen. Du musst zusätzlich vorausdenken: Was passiert, wenn die Zahl hier liegt? Führt das in eine Sackgasse, scheidet das Feld aus.")+
+  '<p class="hn2">Noch kniffliger wird es ohne die Punkte. Du schaltest sie über das Zahnrad auf dem Startbildschirm dieses Spiels ab.</p>'+DKN.also());
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;

@@ -1301,9 +1301,10 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(IC("branch",22),"<b>Variante</b> speichert den Stand, damit du eine Annahme ausprobieren kannst. Neue Einträge erscheinen farbig, oben steht der Zweig.",1)+
   hRow(hDots(),"Bis zu drei Ebenen in Violett, Blau und Rosa. Tippe auf die Ebene, um sie zu verwerfen, zu übernehmen oder weiter zu verzweigen. Ein Widerspruch lässt sie rot blinken.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
-  hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer eine Zahl, für die nur noch ein Feld bleibt. Viele Zahlen sind vorgegeben.")+
-  hRow(dia("mittel",20),"<b>Mittel:</b> Manchmal hilft nur der Blick auf ein Feld: Welche Zahl kommt hier überhaupt noch hin?")+
-  hRow(dia("schwer",20),"<b>Schwer:</b> Du musst zusätzlich einen Schritt vorausdenken und Felder ausschließen, die in eine Sackgasse führen.")+DKN.also());
+  hRow(dia("leicht",20),"<b>Leicht:</b> Etwa jede vierte bis fünfte Zahl steht schon da, je nach Spielart auch mehr. Schau, wo die nächste Zahl hinpasst, damit der Weg die folgende vorgegebene Zahl noch erreicht.")+
+  hRow(dia("mittel",20),"<b>Mittel:</b> Weniger Zahlen sind vorgegeben, die Lücken im Weg sind länger. Manchmal hilft die umgekehrte Frage: Welche Zahl kann in dieses Feld überhaupt noch?")+
+  hRow(dia("schwer",20),"<b>Schwer:</b> Die wenigsten Zahlen. Du musst zusätzlich vorausdenken: Was passiert, wenn die Zahl hier liegt? Führt das in eine Sackgasse, scheidet das Feld aus.")+
+  '<p class="hn2">Noch kniffliger wird es ohne die Punkte. Du schaltest sie über das Zahnrad auf dem Startbildschirm dieses Spiels ab.</p>'+DKN.also());
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
