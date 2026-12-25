@@ -95,15 +95,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .nx{stroke:var(--nx);stroke-linecap:round;fill:none}
 .ner{fill:none;stroke:var(--red);stroke-width:2.6}.nhi{fill:none;stroke:var(--hin);stroke-width:3;opacity:0;animation:nhi 1.8s ease-out}@keyframes nhi{0%,45%{opacity:1}100%{opacity:0}}
 .pop{animation:pop .3s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:50% 50%}@keyframes pop{from{opacity:0;transform:scale(.4)}}
-/* What a tap enters: colours and cross as one switch above the keys, flatter than these, like the rows of the start screen */
+/* What a tap enters: colours or cross, keys like the ones below (.pb) as in Akari; the chosen one has a gold frame (Jo, 2026-12-25) */
 #pal .pr{display:flex;gap:4px}
-#pal #cols{gap:2px;padding:3px;border-radius:14px;background:var(--gs-pg)}
-#cols button{flex:1;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;border:1px solid transparent;border-radius:11px;background:none;font-size:13.5px;font-weight:500;color:var(--dim);transition:background-color .18s,border-color .18s,color .18s}
-#cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
-.sw0{display:block;flex:none;width:19px;height:19px;border-radius:5px;background:var(--c)}.swx{display:block;flex:none;width:19px;height:19px;border-radius:5px;color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px var(--nh)}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
-html.lt #pal #cols{background:#e1e3e8}html.lt #cols button{color:var(--gs-md)}html.lt #cols .on{border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
-html.hc #pal #cols{background:#fff;border:2px solid #000;padding:2px}html.hc #cols button{color:#000;font-weight:600}html.hc #cols .on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .sw0,html.hc .swx{box-shadow:0 0 0 1.5px #000}
-@media(prefers-reduced-motion:reduce){#cols button{transition:none}}
+#cols .pb{transition:background-color .18s,border-color .18s,color .18s}
+.gs-keys #cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+.sw0,.swx{display:block;flex:none;width:19px;height:19px;border-radius:5px}.sw0{background:var(--c)}#pal #cols .swx{width:19px;height:19px}.swx{color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px var(--nh)}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+html.lt .gs-keys #cols .on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.hc .gs-keys #cols .on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .sw0,html.hc .swx,html.hc #cols .on .swx{color:#000;box-shadow:0 0 0 1.5px #000}
+@media(prefers-reduced-motion:reduce){#cols .pb{transition:none}}
 /* Solved: the cells break up into a fine mosaic, its name below */
 .nwn{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 22px 16px}.nwn>b{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--gold);text-align:center;animation:mdf .6s 1.9s both}
 .npc{position:relative}#bd .npc svg{width:100%;height:100%}.npc.im svg{visibility:hidden}.npc canvas{position:absolute;left:-10%;top:-10%;width:120%;height:120%}
@@ -799,7 +798,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1075,7 +1074,7 @@ function newGame(){closeM();toast("Rätsel wird vorbereitet …");setTimeout(()=
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;col=tool=1;lc=-1;art=mz=null;preload(p.id).then(i=>{if(P===p){art=i;if(won)render()}}).catch(()=>{});
   st=Array(P.v.length).fill(-1);if(state&&state.length===st.length)st=state.slice();clear();
-  {const L=p.pal||[""],b=(t,n,i)=>'<button data-c="'+t+'" aria-label="'+n+'">'+i+(L.length>3?"":"<span>"+n+"</span>")+"</button>";
+  {const L=p.pal||[""],b=(t,n,i)=>'<button class="pb" data-c="'+t+'" aria-label="'+n+'">'+i+(L.length>3?"":"<span>"+n+"</span>")+"</button>";
    $("cols").innerHTML=L.map((c,i)=>b(i+1,c?CN[c]:"Fläche",'<i class="sw0" style="--c:var(--'+(c?"c-"+c:"nf")+')"></i>')).join("")+b(0,"Kreuz",'<svg class="swx" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.200 6.200l6.600 6.600m0-6.600l-6.600 6.600"/></svg>')}colUI();
   hist=[];errs=new Set();hin=new Set();won=false;endOff();drag=null;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
@@ -1450,6 +1449,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.10":[{h:"Ruhigere Auswahltasten",t:"Fläche, Farben und Kreuz sind jetzt Tasten wie Zurück, Tipp und Prüfen. Die gewählte hat einen Goldrahmen."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],
   "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],
   "2026-12-25.7":[{h:"Deutsche oder japanische Spielnamen",t:"Die Spiele tragen jetzt deutsche Namen, aus Hashi wird zum Beispiel Brücken. Lieber japanisch? Das wählst du in den Einstellungen der Startseite. Bestenlisten und gespeicherte Spiele bleiben gleich."}],
