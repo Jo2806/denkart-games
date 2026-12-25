@@ -94,7 +94,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
 .gl{stroke:var(--gl)}
 #bd svg.ts[style]{overflow:hidden}
-#pal{display:flex;gap:4px;flex:none}
+#pal{display:flex;gap:4px;flex:none}#pal .pb{gap:4px;font-size:12.5px}#pal .pb svg{width:22px;height:22px}
+/* The key with the lock: gold frame while it is on (Jo, 2026-12-25) */
+.gs-keys #lo.on,html:not(.lt):not(.hc) .gs-keys #lo.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}.gs-keys #lo.on b,html:not(.lt):not(.hc) .gs-keys #lo.on b{background:none;color:var(--gold)}
+html.lt .gs-keys #lo.on{box-shadow:inset 0 0 0 1px #b38a2c}html.hc .gs-keys #lo.on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 2px #000}html.hc .gs-keys #lo.on b{color:#000}
+@media(max-width:374px){#pal .pb{gap:3px;font-size:11px}#pal .pb svg{width:18px;height:18px}}
 .pb{flex:1;min-width:0;height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);padding:0}
 .pb b{display:flex;color:var(--tx)}
 .pb:disabled{opacity:.3}
@@ -583,6 +587,7 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
   <div class="gs-keys">
   <div id="pal" class="ctl">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
+    <button class="pb" id="lo" aria-pressed="false"><b></b>Sperren</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
     <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
   </div>
@@ -776,7 +781,7 @@ function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesuc
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;G=NW.board(p);SOL=p.sv;CMP=comps(p);trn=null;
   st=Array(G.n).fill(0);if(state&&state.length===st.length)st=state.slice();
-  hist=[];errs=new Set();hin=new Set();won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];errs=new Set();hin=new Set();won=false;lkSet(false);endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
 function render(){
@@ -785,25 +790,38 @@ function render(){
   // Counter = computers connected to their server
   const L=NW.light(P,G,rotOf(st)).L,own=new Map(P.own||[]),n=CMP.length,ok=CMP.filter(c=>L[c][0]>=0&&(!own.has(c)||own.get(c)===L[c][0])).length;
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+ok+"</b> von "+n+" Computern",ok/n);
-  // "Prüfen" turns gold when every computer has a connection but the puzzle is not solved
-  $("ck").classList.toggle("due",!won&&CMP.every(c=>L[c][0]>=0));
+  // "Prüfen" turns gold when every computer has a connection, the puzzle is not solved and there are locked cells to check
+  $("ck").classList.toggle("due",!won&&st.some(v=>v&LK)&&CMP.every(c=>L[c][0]>=0));
   $("un").disabled=!hist.length||won}
 function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(G.W+2*pd),(bd.clientHeight-16)/(G.H+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 // Tap: the cell turns one step clockwise. Swipe across a cell: to the left (or up) turns it back, to the right (or down) forward.
 // Long press (0.45 s): locks the cell so that it can't be turned by accident, or unlocks it. Coupled cells always go together
-let drag=null,lpT=0;
+// Key "Sperren" on (Jo, 2026-12-25): a tap locks or unlocks, a swipe does the same to every cell it crosses. The first cell decides
+// which of the two; one swipe is one step for "Zurück"
+let drag=null,lpT=0,lkOn=false;
+// The lock in the two styles of IC: filled for Dunkel, outline for Hell and Kontrast
+const LOCK=w=>{const v=(c,sw,f)=>'<svg class="'+c+'" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"'+(f?' fill="currentColor"':"")+'/><path d="M8.2 10.5V7.4a3.8 3.8 0 0 1 7.6 0v3.1"/></svg>';return'<x-ic class="ic">'+v("ic2",2.2,1)+v("ic4",2.5)+"</x-ic>"};
+$("lo").firstChild.innerHTML=LOCK(25);
+function lkSet(on){lkOn=on;$("lo").classList.toggle("on",on);$("lo").setAttribute("aria-pressed",on)}
+$("lo").onclick=()=>{if(won||pzAt||!P)return;lkSet(!lkOn);toast(lkOn?"Sperren an: antippen oder über Felder wischen":"Sperren aus: Antippen dreht wieder")};
 function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect(),pd=padOf(P);return[(e.clientX-r.left)/r.width*(G.W+2*pd)-pd,(e.clientY-r.top)/r.height*(G.H+2*pd)-pd]}
 function cellAt(x,y){let b=-1,bd=G.hex?.62:.72;G.P.forEach((q,c)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;b=c}});return b}
 const both=c=>{const b=mate(P,c);return b<0?[c]:[c,b]},isFix=c=>!!P.fix&&P.fix.includes(c);
-function turnCell(c,k){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");if(st[c]&LK)return toast("Gesperrt. Gedrückt halten löst die Sperre");
-  hist.push(st.slice());trn=new Map();for(const q of both(c)){st[q]=((st[q]&15)+k+G.K)%G.K|TC;trn.set(q,k)}moved()}
-function lockCell(c){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");hist.push(st.slice());const on=!(st[c]&LK);for(const q of both(c))st[q]=on?st[q]|LK|TC:st[q]&~LK;
+function turnCell(c,k){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");if(st[c]&LK)return toast("Gesperrt. Gedrückt halten oder „Sperren“ löst die Sperre");
+  hist.push(st.slice());trn=new Map();for(const q of both(c)){st[q]=((st[q]&15)+k+G.K)%G.K;trn.set(q,k)}moved()}
+function lockCell(c){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");hist.push(st.slice());const on=!(st[c]&LK);for(const q of both(c))st[q]=on?st[q]|LK:st[q]&~LK;
   try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}errs=new Set();hin=new Set();render();save()}
-// One finger always turns, also on the enlarged board; two fingers zoom and move
+// Lock mode: the finger is on cell c. d.on: true locks, false unlocks, unset until the first cell that isn't screwed down
+function lockOver(d,c){if(c<0||d.seen.has(c))return;d.seen.add(c);if(isFix(c))return;if(d.on===undefined)d.on=!(st[c]&LK);
+  const q=both(c).filter(b=>!!(st[b]&LK)!==d.on);if(!q.length)return;if(!d.old){d.old=st.slice();errs=new Set();hin=new Set()}
+  for(const b of q)st[b]^=LK;render()}
+// All cells between the last place of the finger and this one; near a corner none is taken, so a slanted swipe hits only what it crosses
+function lockTo(d,x,y){const[a,b]=d.at,n=Math.ceil(Math.hypot(x-a,y-b)/.2);for(let i=1;i<=n;i++){const u=a+(x-a)*i/n,v=b+(y-b)*i/n,c=cellAt(u,v);if(c>=0&&Math.hypot(G.P[c][0]-u,G.P[c][1]-v)<.42)lockOver(d,c)}d.at=[x,y]}
+// One finger always turns (or locks), also on the enlarged board; two fingers zoom and move
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>false,
-  stop(){clearTimeout(lpT);drag=null}};
+  stop(){clearTimeout(lpT);if(drag&&drag.old){st=drag.old;render()}drag=null}};
 // ---- Zoom (Groß and Mega, the same block in Sudoku, Brücken, Schiffe and Slitherlink) ----
 // Two fingers enlarge and move the board. The switch is on the Denkart start page: dk-zoom = "0" turns it off.
 // What belongs to the game stands in ZG: area = where fingers count, tile, brd = what is enlarged, ok = zoom possible now,
@@ -839,25 +857,28 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;const[x,y]=pt(e),c=cellAt(x,y);clearTimeout(lpT);if(c<0)return;
+  if(lkOn){drag={lk:1,seen:new Set(),at:[x,y],c};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}lockOver(drag,c);return}
   drag={c,x:e.clientX,y:e.clientY,dx:0,dy:0};try{$("bd").setPointerCapture(e.pointerId)}catch(_){}
   lpT=setTimeout(()=>{if(!drag||Math.hypot(drag.dx,drag.dy)>10)return;const c=drag.c;drag=null;lockCell(c)},450)});
-$("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;if(Math.hypot(drag.dx,drag.dy)>10)clearTimeout(lpT)});
-function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(!drag)return;const d=drag;drag=null;if(e.type!=="pointerup")return;
+$("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;if(drag.lk)return lockTo(drag,...pt(e));drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;if(Math.hypot(drag.dx,drag.dy)>10)clearTimeout(lpT)});
+function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(!drag)return;const d=drag;drag=null;
+  if(d.lk){if(d.old){hist.push(d.old);render();save()}else if(d.seen.size===1&&isFix(d.c))toast("Dieses Feld ist festgeschraubt");return}
+  if(e.type!=="pointerup")return;
   const m=Math.abs(d.dx)>=Math.abs(d.dy)?d.dx:d.dy;turnCell(d.c,Math.abs(m)>16&&m<0?-1:1)}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function moved(){errs=new Set();hin=new Set();render();save();fin()}
-$("un").onclick=()=>{if(won||!hist.length)return;st=hist.pop();errs=new Set();hin=new Set();render();save()};
+$("un").onclick=()=>{if(won||drag||!hist.length)return;st=hist.pop();errs=new Set();hin=new Set();render();save()};
 // Hint: turns one cell into the right place and locks it (+30 s). First a locked cell that is wrong, otherwise one next to the connected part
 $("hi").onclick=()=>{if(won||pzAt)return;const bad=[...st.keys()].filter(c=>!right(P,G,st,c));if(!bad.length)return toast("Nichts mehr zu tun");
   const lk=bad.filter(c=>st[c]&LK),L=NW.light(P,G,rotOf(st)).L,near=bad.filter(c=>L[c].some(n=>n>=0)||G.nb[c].some(o=>o>=0&&L[o].some(n=>n>=0))),q=lk.length?lk:near.length?near:bad,c=q[rnd(q.length)];
-  hist.push(st.slice());trn=new Map();for(const b of both(c)){let k=SOL[b]-(st[b]&15);if(k>G.K/2)k-=G.K;if(k<-G.K/2)k+=G.K;trn.set(b,k);st[b]=SOL[b]|LK|TC}
+  hist.push(st.slice());trn=new Map();for(const b of both(c)){let k=SOL[b]-(st[b]&15);if(k>G.K/2)k-=G.K;if(k<-G.K/2)k+=G.K;trn.set(b,k);st[b]=SOL[b]|LK}
   hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set(both(c));render();save();{const[x,y]=G.P[c],k=padOf(P),f=v=>(v+k)*CS;zShow(f(x-1),f(y-1),f(x+1),f(y+1))}
   toast(lk.length?"Fehler korrigiert":"Feld richtig gedreht und gesperrt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
-// Check: marks the cells the player has turned or locked and that are not right yet
-$("ck").onclick=()=>{if(won||pzAt)return;const all=[...st.keys()].filter(c=>st[c]&TC);errs=new Set(all.filter(c=>!right(P,G,st,c)));render();
-  toast(!all.length?"Du hast noch kein Feld gedreht":errs.size?errs.size+(errs.size===1?" Feld stimmt":" Felder stimmen")+" noch nicht":"Bisher alles korrekt")};
-function fin(){if(won||!NW.solved(P,G,rotOf(st)))return;won=true;zOff();tEnd=Date.now();drag=null;render();ls.del("ts-game");
+// Check: marks the locked cells that are not right (Jo, 2026-12-25: only locked cells, all others stay out)
+$("ck").onclick=()=>{if(won||pzAt)return;const all=[...st.keys()].filter(c=>st[c]&LK);errs=new Set(all.filter(c=>!right(P,G,st,c)));render();
+  toast(!all.length?"Du hast noch kein Feld gesperrt":errs.size?errs.size+(errs.size===1?" gesperrtes Feld stimmt":" gesperrte Felder stimmen")+" nicht":all.length===1?"Das gesperrte Feld stimmt":"Alle gesperrten Felder stimmen")};
+function fin(){if(won||!NW.solved(P,G,rotOf(st)))return;won=true;lkSet(false);zOff();tEnd=Date.now();drag=null;render();ls.del("ts-game");
   const ms=tEnd-t0,k="ts-n-"+gLv,b="ts-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
   const tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"",n=dr&&dStreak(dr.o);
@@ -908,12 +929,13 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hTn(1),"<b>Antippen</b> dreht ein Feld eine Stellung weiter, im Uhrzeigersinn. Computer und Server drehst du genauso, dabei wandern nur ihre Anschlüsse.")+
   hRow(hTn(-1),"<b>Nach links wischen</b> dreht das Feld zurück.")+
-  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="18" height="13" rx="3"/><path d="M12 15v-4a5 5 0 0 1 10 0v4"/></svg>',"<b>Gedrückt halten</b> sperrt ein Feld, das sicher stimmt. Nochmal halten löst die Sperre.")+
+  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="18" height="13" rx="3"/><path d="M12 15v-4a5 5 0 0 1 10 0v4"/></svg>',"<b>Gedrückt halten</b> sperrt ein Feld, das sicher stimmt. Nochmal halten löst die Sperre. Für viele Felder gibt es unten die Taste „Sperren“.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern, mit einem drehst du weiter. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
+  hRow(LOCK(22),"<b>Sperren</b> schaltest du mit einem Tipp ein, dann ist die Taste "+(hc?"gelb":"gold")+". Jetzt sperrt Antippen ein Feld, und Wischen sperrt alle Felder unter deinem Finger. Beginnst du auf einem gesperrten Feld, löst du die Sperren genauso. Nochmal auf die Taste tippen, dann drehst du wieder.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> dreht ein Feld richtig und sperrt es. Das kostet 30 Sekunden.",1)+
-  hRow(IC("check",22),"<b>Prüfen</b> umrahmt Felder rot, die du schon gedreht oder gesperrt hast und die noch nicht stimmen.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> umrahmt gesperrte Felder rot, die nicht stimmen. Alle anderen Felder bleiben außen vor.",1)+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Der Rand und die Nachbarfelder verraten dir fast alles.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Zusätzlich darauf achten, dass kein Kreis entsteht und nichts vom Server abgeschnitten wird.")+
@@ -1108,6 +1130,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.6":[{h:"Prüfen nur für gesperrte Felder",t:"„Prüfen“ zeigt Fehler jetzt nur noch bei Feldern, die du gesperrt hast. Zu allen anderen verrät es nichts."},{h:"Viele Felder auf einmal sperren",t:"Schalte unten „Sperren“ ein und wische über die Felder. Beginnst du auf einem gesperrten Feld, löst du die Sperren."}],
   "2026-12-25.4":[{h:"Nachfrage beim Verlassen",t:"Tippst du im Spiel oben links auf das Haus, wählst du jetzt: Spiel pausieren und später weiterspielen, Spiel beenden oder zurück zum Spiel."}],
   "2026-12-25.3":[{h:"„Hauptmenü“ in der Mitte",t:"Die Perlenkette steht beim Öffnen immer auf „Hauptmenü“, von dort wischst du zu jedem Spiel. Der Knopf „Alle Spiele“ entfällt, alles rückt etwas nach unten."}],
   "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
