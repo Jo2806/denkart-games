@@ -1,10 +1,8 @@
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
-   The games as pearls on a gold line, the current one in the middle, "Alle Spiele" below. f1 to f4 (fitStart) make it smaller */
+   The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
 #start{--bd-c:80px;--bd-n:18px;--bd-m:20px;--bd-g:50px}#start.f1{--bd-c:75px;--bd-m:16px;--bd-g:49px}#start.f2{--bd-c:66px;--bd-n:16px;--bd-m:12px;--bd-g:46px}#start.f3{--bd-c:58px;--bd-n:15px;--bd-m:8px;--bd-g:48px}#start.f4{--bd-c:50px;--bd-n:14px;--bd-m:5px;--bd-g:52px}
-@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:46px;--bd-m:2px}#start.f4 #alle{height:32px}}
-#alle{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid var(--s-fr);border-radius:99px;background:var(--s-sd);color:var(--gold);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}#alle::after{content:"";position:absolute;inset:-4px}#start.f3 #alle,#start.f4 #alle{height:34px;padding:0 11px;font-size:14px}html.hc #alle{border:2px solid #000}html.hc .dkt i{background:#000}html.hc .dkt i:nth-child(2){background:#ffd60a;box-shadow:0 0 0 1px #000}html.hc .dkt i:nth-child(3){background:#767676}
-.dkt{display:grid;grid-template-columns:7px 7px;gap:2.5px;flex:none}.dkt i{height:7px;border-radius:2px;background:var(--tx)}.dkt i:nth-child(2){background:var(--gold)}.dkt i:nth-child(3){background:var(--dim)}
+@media(max-width:374px) and (max-height:560px){#start.f4{--bd-c:46px;--bd-m:2px}}
 html.lt #dkbd{VARSL_}html.hc #dkbd{VARSH_}
 #start #dkbd{flex:none}
 #dkbd{VARS_;--bd-p:calc(var(--bd-c) + var(--bd-g));--bd-u:calc(var(--bd-c)*.25 - 5px);position:relative;margin:var(--bd-m) -20px 0}
