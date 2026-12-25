@@ -5,7 +5,8 @@
 #start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:var(--dim);--s-sd:var(--gold-d);--s-cd:var(--panel);--s-ed:var(--line);--s-bo:1px;
   --s-tt:68px;--s-tg:26px;--s-in:26px;--s-bw:112px;--s-lg:13px;--s-lp:9px;--s-lb:13px;--s-pt:28px;--s-rd:62px;--s-pb:46px;
   position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
-#start>*{flex:none}#start::before{content:"";flex:1.3 0 10px}
+#start>*{flex:none}/* Title and card sit rather low, close to the band (Jo, 2026-12-25) */
+#start::before{content:"";flex:1.8 0 10px}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
@@ -34,7 +35,7 @@
 #start .len.on::before{top:0;width:22px;height:22px;margin-left:-11px;background:var(--s-m);box-shadow:0 0 0 4px var(--s-cd)}
 /* Round buttons on the edge of the card. "Neues Spiel" and "Weiterspielen" share one row (Jo, 2026-12-24), the line below "Weiterspielen"
    always keeps its place, so nothing moves with and without a saved game */
-#start #two{position:relative;z-index:2;flex:1 0 calc(var(--s-rd) + 43px);display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:calc(var(--s-rd)/-2)}#start #ct{order:2}
+#start #two{position:relative;z-index:2;flex:.5 0 calc(var(--s-rd) + 43px);display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:calc(var(--s-rd)/-2)}#start #ct{order:2}
 #start #two .main{position:relative;display:block;flex:0 1 152px;width:auto;min-width:0;max-width:none;height:auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font-size:15px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
 #start #two .main[hidden]{display:none}
 #start #two .main::before{content:"";display:block;box-sizing:border-box;width:var(--s-rd);height:var(--s-rd);margin:0 auto 8px;border-radius:50%;background:var(--s-m);border:var(--s-rb,0px solid) var(--s-fr);box-shadow:0 0 0 6px var(--bg);transition:transform .12s}#start #two .main:active::before{transform:scale(.94)}
@@ -64,6 +65,7 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 /* Tablet in landscape: title on the left, card and buttons on the right */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
 #start{--s-tt:104px;--s-bw:150px;--s-in:20px;max-width:1120px;padding:84px 40px 14px calc(min(50%,560px) + 20px)}#start .stt{right:40px;top:20px}
+#start::before{flex-grow:1.3}#start #two{flex-grow:1}
 #start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1{position:absolute;left:40px;top:46%;margin:0;padding:0;transform:translateY(-50%);font-size:min(104px,9.4vw)}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
