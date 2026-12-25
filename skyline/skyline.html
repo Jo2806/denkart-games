@@ -203,7 +203,7 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wtg{width:270px}.wtg .tgl{height:36px;font-size:12.5px;white-space:nowrap;pointer-events:none}
 .wver{font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;padding:4px 0 6px}
 .wapp{display:flex;flex-direction:column;align-items:center;gap:4px}.wapp small{font-size:10px;color:var(--tx)}
-/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: over the title of the game screen (toast() sets the place), elsewhere at the height below. Never over the head bar. */
+/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: just below the line under the title of the game screen (toast() sets the place), elsewhere at the height below. */
 #toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);width:max-content;max-width:min(92%,460px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2px solid #000}
@@ -1225,10 +1225,10 @@ const toV=h=>h===0?9:h,hv=()=>v.map((x,i)=>SQ.has(i)?0:x===9?0:x||-1),toM=m=>m>>
 const nmA=d=>d===9?"Der Park":"Die "+d,nmB=d=>d===9?"der Park":"die "+d;
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
-// On the game screen the message lies in the middle of the title, so it covers neither the head bar nor, with one line, the board.
-let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=document.querySelector(".gs-tt"),r=h&&h.getBoundingClientRect();
+// On the game screen the message lies just below the line under the title (Jo, 2026-12-25), so title and progress stay readable.
+let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=$("gsp"),r=h&&h.getBoundingClientRect();
   t.textContent=m;t.classList.toggle("vt",!!col);t.style.setProperty("--tc",col);
-  if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.top/z+Math.max(2,(h.offsetHeight-t.offsetHeight)/2)+"px"}else t.style.top="";
+  if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.bottom/z+10+"px"}else t.style.top="";
   t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.max(2200,900+45*String(m).length,+c||0))}
 // ---- End of the messages ----
 // Mega in Mittel and Schwer can take long on a phone: when the time is up, a finished puzzle from the stock is turned and mirrored.
@@ -1781,7 +1781,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-25.5":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben über dem Namen des Spiels."}],
+  "2026-12-25.5":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.4":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Das Spiel „Skyline“ ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielarten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}

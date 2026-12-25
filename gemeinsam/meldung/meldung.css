@@ -1,4 +1,4 @@
-/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: over the title of the game screen (toast() sets the place), elsewhere at the height below. Never over the head bar. */
+/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: just below the line under the title of the game screen (toast() sets the place), elsewhere at the height below. */
 #toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);width:max-content;max-width:min(92%,460px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2px solid #000}
