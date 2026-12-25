@@ -83,6 +83,15 @@ function logic(p,g,lvl,rest){const m=model(p,g),S={M:m.seg.slice(),D:m.ps.map(()
   if(!hit){if(rest)rest.push(...open(m,S));return null}}}
 // Mirrors still open, those where the light stops first
 const open=(m,S)=>[...new Set([...S.L.flatMap(b=>b.ends.filter(e=>e.t==="open").map(e=>e.c)),...m.p.mir.filter((c,i)=>S.D[i]&S.D[i]-1&&m.ps[i].some(s=>!(S.M[s]&1)))])];
+// Solver 3, the way people play: go to the mirror where the light stops, from the lamp or backwards from the goal, and follow every position with the eyes.
+// dep: how many mirrors one has to think ahead. 1 = the wrong position leads straight to a dead end
+function look(p,g,dep,rest){const h=g.K/2,v=new Map(p.fix||[]),M=new Set([...p.mir,...(p.spl||[])]),at=c=>v.has(c)?v.get(c):M.has(c)?-2:-1,q=[p];let steps=0;
+ if(!p.order&&!p.spl){const e=x=>({c:x.c,d:(x.d+h)%g.K,col:x.col});q.push({...p,lamps:p.goals.map(e),goals:p.lamps.map(e)})}
+ const op=L=>L.flatMap(b=>b.ends.filter(e=>e.t==="open").map(e=>e.c));
+ const dead=(z,k)=>{const L=light(z,g,at),j=judge(z,g,L);if(j)return j<0;if(k<2)return false;const c=op(L)[0];let all=true;for(let o=0;o<g.no&&all;o++){v.set(c,o);all=dead(z,k-1)}v.delete(c);return all};
+ for(;;){let hit=false;const fr=[];for(const z of q){const L=light(z,g,at),j=judge(z,g,L);if(j===1)return{steps};if(j<0)return null;for(const c of new Set(op(L)))fr.push([z,c])}
+  for(const[z,c]of fr){if(v.has(c))continue;const l=[];for(let o=0;o<g.no;o++){v.set(c,o);if(!dead(z,dep))l.push(o)}v.delete(c);if(!l.length)return null;if(l.length===1){v.set(c,l[0]);steps++;hit=true}}
+  if(!hit){if(rest)rest.push(...fr.map(x=>x[1]));return null}}}
 // Take away as many clues as possible, half of them at once first
 function shrink(l,min,ok){if(l.length<=min)return l;for(let k=Math.max(1,l.length>>1);;k=k>>1){for(let i=0;i<l.length&&l.length>min;){const z=Math.min(k,l.length-min),q=l.slice(0,i).concat(l.slice(i+z));if(ok(q))l=q;else i+=z}if(k<=1)return l}}
 // The start: turned at random, but not nearly solved
@@ -108,7 +117,9 @@ function flip(p,how){const[w,h]=p.size,hx=p.mode==="waben",pl=PLACE[p.mode],t=ho
 function fromStock(t,mode,size,lv,r){let p=unpack(t,mode,size,lv);const sq=size[0]===size[1];for(const f of mode==="waben"?(size[1]%2?["v"]:[]):mode==="rand"?(sq?["t"]:[]):sq?["h","v","t"]:["h","v"])if(r()<.5)p=flip(p,f);
  mix(p,board(p),r);return p}
 // ---- Generator ----
-const LVL={leicht:1,mittel:2,schwer:3},CR={leicht:.13,mittel:.1,schwer:.075};
+// Leicht and Mittel: solver 3 with one and two mirrors to think ahead. Schwer: solver 2, and solver 3 gets stuck.
+// CR: crystals per cell, DN: mirrors per cell at the start, COV: part of the board the light passes
+const LVL={leicht:1,mittel:2,schwer:3},CR={leicht:.16,mittel:.12,schwer:.09},DN={leicht:.2,mittel:.27,schwer:.36},COV={leicht:.32,mittel:.42};
 // opt: ms = give up after this time, tries = or after this many attempts (Tagesrätsel: the same on every device)
 function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),ri=n=>Math.floor(r()*n),t0=Date.now(),g=board({mode,size}),K=g.K,n=g.n,lvl=LVL[lv];
  const edge=()=>{for(;;){const c=ri(n),d=ri(K);if(g.nb[c][d]<0)return[c,d]}};
@@ -117,38 +128,40 @@ function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),ri=n=>Mat
   const p={mode,size,mir:[],lamps:[],goals:[],cry:[]},two=mode==="zwei"?2:1,st=Array(n).fill(0);
   if(g.wrap)p.lamps.push({c:ri(n),d:ri(4)});
   else for(let i=0;i<two;i++){let c,d,k=0;do{[c,d]=edge()}while(k++<200&&((mode==="rand"&&d>1)||p.lamps.some(l=>Math.hypot(g.P[l.c][0]-g.P[c][0],g.P[l.c][1]-g.P[c][1])<3)));p.lamps.push({c,d:(d+K/2)%K,col:i})}
-  const dn=mode==="teiler"?.27:g.wrap?.27:.36,M=new Set();
+  const dn=Math.min(DN[lv],mode==="teiler"||g.wrap?.27:1),M=new Set();
   for(let c=0;c<n;c++)if(r()<dn&&!(g.wrap&&c===p.lamps[0].c)){M.add(c);st[c]=ri(g.no)}
   const nSpl=mode==="teiler"?1+(n>40?1:0):0,spl=shuffle([...M],r).slice(0,nSpl);if(nSpl)p.spl=spl;p.mir=[...M].filter(c=>!spl.includes(c));if(p.mir.length<4)continue;
   // Climb: turn or move mirrors as long as the way of the light gets longer
   const ev=()=>{p.goals=[];const L=light(p,g,at0);let s=0;const h=new Set(),ex=new Set();for(const b of L){for(const e of b.ends){if(e.t!=="out"){if(!g.wrap)s-=99;continue}const k=e.c*6+e.d;if(ex.has(k)||p.lamps.some(l=>l.c===e.c&&(l.d+K/2)%K===e.d)||(mode==="rand"&&e.d>1))s-=20;ex.add(k)}for(const x of b.S)h.add(x[0])}
    s+=h.size;for(const c of M)if(h.has(c))s+=2;for(const c of spl)if(h.has(c))s+=8;if(two>1){const a=L.map(b=>new Set(b.S.map(x=>x[0])).size);s-=Math.abs(a[0]-a[1])*1.2}return{s,L}};
   const at0=c=>M.has(c)?st[c]:-1;let B=ev();const mv=[...M];
-  for(let k=0,z=n*(n>100?9:12);k<z;k++){const x=ri(mv.length),c=mv[x],o=st[c],e=ri(n);let un;if(r()<.6||M.has(e)||(g.wrap&&e===p.lamps[0].c)){st[c]=(o+1+ri(g.no-1))%g.no;un=()=>st[c]=o}
+  for(let k=0,z=n*(n>100?9:12);k<z;k++){if(COV[lv]&&B.s>0&&(k&3)===0&&new Set(B.L.flatMap(b=>b.S.map(x=>x[0]))).size>=n*COV[lv]*1.1)break;const x=ri(mv.length),c=mv[x],o=st[c],e=ri(n);let un;if(r()<.6||M.has(e)||(g.wrap&&e===p.lamps[0].c)){st[c]=(o+1+ri(g.no-1))%g.no;un=()=>st[c]=o}
    else{const y=spl.indexOf(c),z=p.mir.indexOf(c),sw=(a,b)=>{M.delete(a);M.add(b);mv[x]=b;if(y>=0)spl[y]=b;else p.mir[z]=b};sw(c,e);st[e]=ri(g.no);st[c]=0;un=()=>{sw(e,c);st[e]=0;st[c]=o}}
    const E=ev();if(E.s>=B.s)B=E;else un()}
   let L=B.L;
   if(g.wrap){// The goal: a free cell the light passes once, late on its way
-   const S=L[0].S,cn=new Map();S.forEach(x=>cn.set(x[0],(cn.get(x[0])||0)+1));let k=S.length-1;while(k>0&&(cn.get(S[k][0])>1||M.has(S[k][0])||S[k][0]===p.lamps[0].c))k--;if(k<n*.4)continue;p.goals=[{c:S[k][0],d:S[k][1]}]}
+   const S=L[0].S,cn=new Map();S.forEach(x=>cn.set(x[0],(cn.get(x[0])||0)+1));let k=S.length-1;while(k>0&&(cn.get(S[k][0])>1||M.has(S[k][0])||S[k][0]===p.lamps[0].c))k--;if(k<n*(COV[lv]||.44)*.9)continue;p.goals=[{c:S[k][0],d:S[k][1]}]}
   else{if(B.s<0)continue;const gl=[];L.forEach(b=>b.ends.forEach(e=>gl.push({c:e.c,d:e.d,col:b.col})));p.goals=gl}
   L=light(p,g,at0);if(judge(p,g,L)!==1)continue;
-  const hit=new Map();L.forEach(b=>b.S.forEach(([c])=>hit.set(c,(hit.get(c)||0)|1<<b.col)));if(hit.size<n*(n>100?.42:g.wrap||g.hex?.45:.52))continue;
+  const hit=new Map();L.forEach(b=>b.S.forEach(([c])=>hit.set(c,(hit.get(c)||0)|1<<b.col)));if(hit.size<n*(COV[lv]?COV[lv]:n>100?.42:g.wrap||g.hex?.45:.52))continue;
   if(spl.some(c=>!hit.has(c)))continue;
   // Mirrors the light doesn't need: a few stay
-  const un=p.mir.filter(c=>!hit.has(c)),keep=Math.round(p.mir.length*.18);p.mir=p.mir.filter(c=>hit.has(c)||un.indexOf(c)<keep).sort((a,b)=>a-b);
+  const un=p.mir.filter(c=>!hit.has(c)),keep=Math.round(p.mir.length*{leicht:0,mittel:.12,schwer:.18}[lv]);p.mir=p.mir.filter(c=>hit.has(c)||un.indexOf(c)<keep).sort((a,b)=>a-b);
   const isM=new Set([...p.mir,...spl]),bx=new Set(g.wrap?[p.lamps[0].c,p.goals[0].c]:[]);
   p.cry=shuffle([...hit.keys()].filter(c=>!isM.has(c)&&!bx.has(c)),r).map(c=>[c,hit.get(c)===2?1:0]);
   if(mode==="schatten"){const z=Math.round(n*.09);p.ice=shuffle([...Array(n).keys()].filter(c=>!hit.has(c)&&!isM.has(c)),r).slice(0,z);if(p.ice.length<Math.min(3,z))continue}
   if(mode==="rand")p.rand=rand(p,g,hit);
-  const ok=nSpl?()=>count(p,g,2,opt.big?25000:3000).n===1:()=>!!logic(p,g,lvl);
+  const ok=lvl<3?()=>!!look(p,g,lvl):nSpl?()=>count(p,g,2,opt.big?25000:3000).n===1:()=>!!logic(p,g,2);
   // Screw down a few mirrors where the light could take another way
   if(!ok()){const mx=Math.max(1,Math.round(p.mir.length*(g.wrap?.75:nSpl?.3:.4)));p.fix=[];let good=false;
-   while(p.fix.length<mx){const q=[];if(nSpl)q.push(...shuffle(p.mir.slice(),r));else logic(p,g,lvl,q);const l=q.filter(c=>hit.has(c)&&!p.fix.some(f=>f[0]===c));if(!l.length)break;const c=l[ri(Math.min(l.length,4))];p.fix.push([c,st[c]]);if(ok()){good=true;break}}
+   while(p.fix.length<mx){const q=[];if(lvl<3)look(p,g,lvl,q);else if(nSpl)q.push(...shuffle(p.mir.slice(),r));else logic(p,g,2,q);const l=q.filter(c=>hit.has(c)&&!spl.includes(c)&&!p.fix.some(f=>f[0]===c));if(!l.length)break;const c=l[ri(Math.min(l.length,4))];p.fix.push([c,st[c]]);if(ok()){good=true;break}}
    if(!good)continue;p.fix=shrink(p.fix,0,q=>{const o=p.fix;p.fix=q;const z=ok();p.fix=o;return z});if(p.fix.length>p.mir.length*(g.wrap?(n>60?.5:.35):.22)+1)continue}
   const min=Math.max(3,Math.round(n*CR[lv]*(mode==="schatten"||mode==="rand"?.75:1)));
   p.cry=shrink(p.cry,min,q=>{const o=p.cry;p.cry=q;const z=ok();p.cry=o;return z});
   if(p.cry.length>min*1.9+1)continue;
-  if(!nSpl&&lvl>1&&logic(p,g,lvl-1))continue;
+  if(lvl>1&&look(p,g,lvl-1))continue;
+  // Not too few mirrors to turn, a round should still be a round
+  if(p.mir.filter(c=>hit.has(c)).length+spl.length-(p.fix||[]).length<(n<30?3:n<60?5:n<100?7:10)*(g.wrap?.4:1))continue;
   if(mode==="reihe"){const S=L[0].S,f=new Map();S.forEach(([c],k)=>{if(!f.has(c))f.set(c,k)});p.cry.sort((a,b)=>f.get(a[0])-f.get(b[0]));p.order=1;
    p.cry=shrink(p.cry,Math.max(4,Math.round(min*.8)),q=>{const o=p.cry;p.cry=q;const z=ok();p.cry=o;return z})}
   p.sv=st.map((v,c)=>isM.has(c)?v:0);mix(p,g,r);
@@ -165,7 +178,7 @@ function countS(p,g,lim,max){const no=new Int8Array(g.n),v=new Int8Array(g.n).fi
   for(const c of tr)if(!--hits[c]&&cr[c])need++};
  const fr=[];const step=(c,d,left)=>{const m=nb[c][d],k=fr.length;if(m<0){if(c===G0.c&&d===G0.d&&!need)n++}else go(m,d,left);while(fr.length>k)v[fr.pop()]=-2};
  go(p.lamps[0].c,p.lamps[0].d,p.k);return steps>max?Infinity:n}
-function setz(g,size,lv,r,ri,big){const n=g.n,k=n<30?4:n<60?5:n<100||lv==="schwer"?5:6,nf=n<30?0:n<60?3:n<100?9:24-k,st=Array(n).fill(0),p={mode:"setzen",size,mir:[],lamps:[],goals:[],cry:[],k};let c,d;do{c=ri(n);d=ri(4)}while(g.nb[c][d]>=0);p.lamps=[{c,d:(d+2)%4}];
+function setz(g,size,lv,r,ri,big){const n=g.n,k={leicht:[2,3,3,4],mittel:[3,4,4,5],schwer:[4,5,5,5]}[lv][n<30?0:n<60?1:n<100?2:3],nf=[4,8,14,24][n<30?0:n<60?1:n<100?2:3]-k,st=Array(n).fill(0),p={mode:"setzen",size,mir:[],lamps:[],goals:[],cry:[],k};let c,d;do{c=ri(n);d=ri(4)}while(g.nb[c][d]>=0);p.lamps=[{c,d:(d+2)%4}];
  const all=shuffle([...Array(n).keys()],r).slice(0,k+nf);for(const c of all)st[c]=1+ri(2);const at=c=>st[c]?st[c]-1:-1;
  const ev=()=>{p.goals=[];const L=light(p,g,at)[0],e=L.ends[0],h=new Set(L.S.map(x=>x[0]));return{s:e&&e.t==="out"&&!(e.c===p.lamps[0].c&&(e.d+2)%4===p.lamps[0].d)?h.size+3*all.filter(c=>h.has(c)).length:-1,h,e}};let B=ev();
  for(let t=0;t<n*9;t++){const x=ri(all.length),c=all[x],o=st[c],e=ri(n);let un;if(r()<.4||st[e]){st[c]=3-o;un=()=>st[c]=o}else{st[c]=0;st[e]=1+ri(2);all[x]=e;un=()=>{st[e]=0;st[c]=o;all[x]=c}}const E=ev();if(E.s>=B.s)B=E;else un()}
@@ -190,10 +203,10 @@ function rooms(g,size,lv,r,ri,big){const n=g.n,k=Math.round(n/(n<60?5:n<100?6.5:
  const st=Array(n).fill(0),R=Array.from({length:k},()=>[]);room.forEach((q,c)=>R[q].push(c));for(const l of R)st[l[ri(l.length)]]=1+ri(2);
  const p={mode:"raeume",size,mir:[],lamps:[],goals:[],cry:[],room,k,pair:1},seen=new Set(),at=c=>st[c]?st[c]-1:-1;let A=[];
  for(let c=0;c<n;c++)for(let d=0;d<4;d++)if(g.nb[c][d]<0&&!seen.has(c*6+d)){let x=c,e=(d+2)%4,t=0;for(;;){const o=at(x);if(o>=0){e=refl(4,o,e);t++}if(g.nb[x][e]<0)break;x=g.nb[x][e]}seen.add(c*6+d);seen.add(x*6+e);A.push([{c,d:(d+2)%4},{c:x,d:e},t])}
- const put=l=>{p.lamps=l.map(x=>x[0]);p.goals=l.map(x=>x[1])},cap=big?6000:3000;put(A);
+ const put=l=>{p.lamps=l.map(x=>x[0]);p.goals=l.map(x=>x[1])},cap={leicht:150,mittel:n>100?1500:700,schwer:big?6000:3000}[lv];put(A);
  // Give away a few mirrors if the letters are not enough
- p.fix=[];for(;;){const q=[];if(logicR(p,g,cap,q))break;if(!q.length||p.fix.length>=k*(n<60?.25:.4))return null;const l=q.filter(c=>st[c]);if(!l.length)return null;const c=l[ri(l.length)];p.fix.push([c,st[c]-1])}
+ p.fix=shuffle([...Array(n).keys()].filter(c=>st[c]),r).slice(0,Math.round(k*{leicht:.35,mittel:.15,schwer:0}[lv])).map(c=>[c,st[c]-1]);for(;;){const q=[];if(logicR(p,g,cap,q))break;if(!q.length||p.fix.length>=k*(lv==="leicht"?.55:n<60?.3:.4))return null;const l=q.filter(c=>st[c]);if(!l.length)return null;const c=l[ri(l.length)];p.fix.push([c,st[c]-1])}
  if(!p.fix.length)delete p.fix;
- A=shrink(shuffle(A,r),Math.ceil(A.length*{leicht:.9,mittel:.75,schwer:.5}[lv]),q=>{put(q);return!!logicR(p,g,cap)});A.sort((a,b)=>(a[0].d%2-b[0].d%2)||a[0].c-b[0].c);put(A);
+ A=shrink(shuffle(A,r),Math.ceil(A.length*{leicht:1,mittel:.8,schwer:.5}[lv]),q=>{put(q);return!!logicR(p,g,cap)});A.sort((a,b)=>(a[0].d%2-b[0].d%2)||a[0].c-b[0].c);put(A);
  p.sv=st;mix(p,g,r);return p}
-return{board,light,judge,solved,count,countS,logicR,pack,unpack,flip,fromStock,finish,mix,logic,generate,cellAt,refl,PLACE,rng}})();
+return{board,light,judge,solved,count,countS,logicR,pack,unpack,flip,fromStock,finish,mix,logic,look,generate,cellAt,refl,PLACE,rng}})();

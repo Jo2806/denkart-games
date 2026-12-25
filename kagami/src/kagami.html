@@ -1061,9 +1061,9 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   '<h3 class="sc">So kommst du ohne Probieren weiter</h3>'+
   '<p>Verfolge das Licht nicht nur von der Lampe aus, sondern auch rückwärts vom Ziel. Liefe es bei einer Stellung aus dem Spielfeld, muss der Spiegel anders stehen. Auch jeder Brillant hilft: Ist waagerecht kein Weg möglich, muss das Licht senkrecht kommen.</p>'+
   '<h3 class="sc">Schwierigkeit</h3>'+
-  (gMd==="raeume"?hRow(dia("leicht",20),"<b>Leicht:</b> Fast jeder Weg hat seine Buchstaben.")+hRow(dia("mittel",20),"<b>Mittel:</b> Einige Buchstaben fehlen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Es gibt nur so viele Buchstaben, wie du unbedingt brauchst."):
-   pl||gMd==="teiler"?hRow(dia("leicht",20),"<b>Leicht:</b> Viele Brillanten zeigen dir den Weg.")+hRow(dia("mittel",20),"<b>Mittel:</b> Es sind weniger Brillanten.")+hRow(dia("schwer",20),"<b>Schwer:</b> Nur wenige Brillanten, du musst länger überlegen."):
-   hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer einen Spiegel, dessen Stellung du direkt erkennst.")+hRow(dia("mittel",20),"<b>Mittel:</b> Dort, wo das Licht endet, musst du einen Schritt vorausdenken.")+hRow(dia("schwer",20),"<b>Schwer:</b> Du bleibst stecken und musst auch mitten auf dem Feld vorausdenken."))+
+  (gMd==="raeume"?hRow(dia("leicht",20),"<b>Leicht:</b> Jeder Weg hat seine Buchstaben, und viele Spiegel stehen schon.")+hRow(dia("mittel",20),"<b>Mittel:</b> Es stehen weniger Spiegel, und einige Buchstaben fehlen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Es gibt nur so viele Buchstaben, wie du unbedingt brauchst."):
+   pl?hRow(dia("leicht",20),"<b>Leicht:</b> Wenige Spiegel, und viele Brillanten zeigen dir den Weg.")+hRow(dia("mittel",20),"<b>Mittel:</b> Mehr Spiegel und weniger Brillanten.")+hRow(dia("schwer",20),"<b>Schwer:</b> Nur wenige Brillanten, du musst länger überlegen."):
+   hRow(dia("leicht",20),"<b>Leicht:</b> Der Weg ist kurz. Folge dem Licht: Steht ein Spiegel falsch, führt es geradewegs in eine Sackgasse.")+hRow(dia("mittel",20),"<b>Mittel:</b> Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.")+hRow(dia("schwer",20),"<b>Schwer:</b> Das Licht läuft über fast das ganze Feld, und du musst weiter vorausdenken."))+
   '<p style="margin-top:16px">Jedes Rätsel hat genau eine Lösung. Weitere Spielarten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
