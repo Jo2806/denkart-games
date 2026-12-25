@@ -677,6 +677,33 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 /*__CORE__*/
 </script>
 <script>
+// ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
+// dk-nam (setting on the start page): "de" = German names, anything else = Japanese ones. The part after | is gold.
+// Folders, storage keys, "Was ist neu", the tour and the film always keep the Japanese names
+const DKN=(()=>{const CUR="slitherlink",L={
+  sudoku:["Su|doku","Su|doku"],kakuro:["Kaku|ro","Sum|men"],
+  bruecken:["Ha|shi","Brü|cken"],slitherlink:["Slither|link","Rund|weg"],
+  wordle:["Word|le","Word|le"],kazu:["Ka|zu","Ziel|zahl"],
+  schiffe:["Bima|ru","Schif|fe"],hanjie:["Han|jie","Nono|gramm"],
+  tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"]
+};
+const de=()=>{try{return localStorage.getItem("dk-nam")==="de"}catch(e){return false}},
+  pl=s=>s.replace("|",""),
+  n=id=>pl(L[id][+de()]),                                                    // plain
+  w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
+  all=(q,f)=>document.querySelectorAll(q).forEach(f);
+// The other name, for the end of the help
+const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?"Der japanische Name dieses Spiels ist „"+j:"Auf Deutsch heißt dieses Spiel „"+d)+"“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.</p>"};
+function put(){
+  if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
+  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",n(g)+" auswählen")});
+  all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
+  all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
+put();
+// Back from the settings the page may come out of the browser's memory with the old names
+addEventListener("pageshow",e=>{if(e.persisted){put();dispatchEvent(new Event("resize"))}});
+return{ids:L,n,w,de,also,put}})();
+// ---- End of the names ----
 // ---- Icons (the same block in every game and on the start page) ----
 // IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
 // <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
@@ -1011,7 +1038,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(dia("leicht",20),"<b>Leicht:</b> Du kommst mit Abzählen ans Ziel.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Zusätzlich überlegen, welche Felder innen und welche außen liegen.")+
   hRow(dia("schwer",20),"<b>Schwer:</b> Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.")+
-  '<p style="margin-top:16px">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt, in jeder Spielart. Weitere Spielarten wählst du auf der Startseite.</p><button class="main" id="hpok">Los geht’s</button>');
+  '<p style="margin-top:16px">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt, in jeder Spielart. Weitere Spielarten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
@@ -1201,6 +1228,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.7":[{h:"Japanische oder deutsche Spielnamen",t:"In den Einstellungen der Startseite wählst du, wie die Spiele heißen, zum Beispiel Hashi oder Brücken. Bestenlisten und gespeicherte Spiele bleiben gleich."}],
   "2026-12-25.6":[{h:"Spiel abbrechen mit einem Tipp",t:"In der Pause ist „Spiel abbrechen“ jetzt rot und beendet das Spiel sofort, ohne Rückfrage."}],
   "2026-12-25.5":[{h:"Immer im Hochformat",t:"Slitherlink bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
   "2026-12-25.4":[{h:"Nachfrage beim Verlassen",t:"Tippst du im Spiel oben links auf das Haus, wählst du jetzt: Spiel pausieren und später weiterspielen, Spiel beenden oder zurück zum Spiel."}],
@@ -1306,7 +1334,7 @@ GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" ari
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;

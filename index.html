@@ -41,7 +41,7 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ft0{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.gear{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 0 0;background:none;border:0;font-size:16px}
 .hd{display:flex;align-items:center;gap:12px}.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--panel);border:var(--bw) solid var(--ln);padding:0;flex:none}
-.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}.nam{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.fr b{margin:0}.fl{flex:none;display:block}
 .on{background:var(--gd)!important;border-color:var(--sel)!important;box-shadow:inset 0 0 0 1px var(--sel)!important}.on b{color:var(--gold)}
 .thp{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid}.thp i{display:block;font-style:normal}.thp .h{font:700 17px Geist,sans-serif}.thp>span{display:flex;gap:3px}.thp>span i{width:16px;height:16px;border-radius:4px}.thp .b{width:62px;max-width:80%;height:11px;border-radius:4px}
 .dk{background:#1b1c1e;border-color:#3b3c40}.dk .h{color:#c9b17a}.dk .c{background:#4f7a5a}.dk .p{background:#a98a3f}.dk .o{background:#2d2e31}.dk .b{background:#c9b17a}.l0{background:#f0f0f2;border-color:#cfd0d6}.l0 .h{color:#876519}.l0 .c{background:#4e9a5f}.l0 .p{background:#c9a133}.l0 .o{background:#fff;border:1px solid #b9bbc3}.l0 .b{background:#d6b565}.h0{background:#fff;border:2px solid #000}.h0 .h{color:#000}.h0 .c{background:#178a3a}.h0 .p{background:#ffc400}.h0 .o{background:#fff;border:2px solid #000}.h0 .b{background:#ffd60a;border:1.5px solid #000}
@@ -89,7 +89,7 @@ summary.wvh::after{content:"";position:absolute;right:6px;top:4px;width:7px;heig
 .l2 s{position:relative;flex:1;height:2px;border-radius:1px;background:var(--gold)}.l2 s::before{content:"";position:absolute;left:0;top:50%;width:.15em;height:.15em;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
 .ud i{font-style:normal;color:var(--gold)}.ft{display:flex;align-items:center;justify-content:space-between}.ft{gap:10px}.hm .gear{flex:0 1 230px;justify-content:center;gap:9px;min-height:58px;padding:0 8px;border-radius:17px;background:var(--panel);border:var(--bw) solid var(--ln);font-size:17px;font-weight:600;white-space:nowrap}.hm .gear>:first-child{flex:none}.hm .gear svg{width:25px;height:25px}.d4{display:grid;grid-template-columns:9px 9px;gap:3.5px}.d4 i{height:9px;border-radius:2.5px;background:var(--tx)}.d4 i:nth-child(2){background:var(--sel)}.d4 i:nth-child(3){background:var(--dim)}
 .tile{position:relative;display:block;padding:10px 10px 14px;border-radius:20px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:center;transition:transform .12s ease-out,opacity .25s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.pic{display:block;padding:6px 2px;border-radius:13px;background:var(--bg);margin-bottom:12px}.tile b{display:block;font-size:22px;font-weight:700;line-height:1;letter-spacing:-.045em}.tile b i{font-style:normal;color:var(--gold)}
+.pic{display:block;padding:6px 2px;border-radius:13px;background:var(--bg);margin-bottom:12px}.tile b{display:block;font-size:22px;font-weight:700;line-height:1;letter-spacing:-.045em}.tile b i{font-style:normal;color:var(--gold)}@media(max-width:359px){.tile b{font-size:17px}}
 .tile button{position:absolute;inset:0;width:100%;border:0;background:none;border-radius:20px}.tile label{position:absolute;inset:0;z-index:1;cursor:pointer}.hs input{position:fixed;left:50%;top:50%;margin:0;opacity:0;pointer-events:none}
 /* 1. finger down: the tile gives way  2. selected: it grows and settles, the others step back */
 .tile.dn{transform:scale(.95)}
@@ -289,10 +289,12 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <div id="prefs" role="dialog" aria-modal="true" aria-labelledby="prh" hidden><div class="wbx"><div class="hd"><h2 id="prh">Einstellungen</h2><button class="ib back" aria-label="Schließen">✕</button></div><div id="prb">
 <h3>Darstellung</h3>
 <div class="thm"><button class="tho on" aria-pressed="true" data-th="dark"><span class="thp dk"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Dunkel</b><small>Anthrazit mit Gold</small></button><button class="tho" aria-pressed="false" data-th="light"><span class="thp l0"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Hell</b><small>Hellgrau mit Gold</small></button><button class="tho" aria-pressed="false" data-th="contrast"><span class="thp h0"><i class="h">D</i><span><i class="c"></i><i class="p"></i><i class="o"></i></span><i class="b"></i></span><b>Kontrast</b><small>Schwarz auf Weiß</small></button></div>
+<h3>Spielnamen</h3>
+<div class="thm nam"><button class="tho" aria-pressed="false" data-nam="ja"><span class="fr"><b>Japanisch</b><svg class="fl" viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><clipPath id="fl-ja"><rect width="30" height="20" rx="4"/></clipPath><g clip-path="url(#fl-ja)"><rect width="30" height="20" fill="#e4dfd3"/><circle cx="15" cy="10" r="5.6" fill="#b0594f"/></g><rect x=".5" y=".5" width="29" height="19" rx="3.5" fill="none" stroke="#77787d" stroke-opacity=".7"/></svg></span><small>Hashi, Kazu, Denki</small></button><button class="tho" aria-pressed="false" data-nam="de"><span class="fr"><b>Deutsch</b><svg class="fl" viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><clipPath id="fl-de"><rect width="30" height="20" rx="4"/></clipPath><g clip-path="url(#fl-de)"><rect width="30" height="20" fill="#2f2f31"/><rect y="6.67" width="30" height="13.4" fill="#a4524a"/><rect y="13.33" width="30" height="6.7" fill="#c9a55a"/></g><rect x=".5" y=".5" width="29" height="19" rx="3.5" fill="none" stroke="#77787d" stroke-opacity=".7"/></svg></span><small>Brücken, Zielzahl, Schaltkreis</small></button></div>
 <h3>Uhr</h3>
 <button class="sw card" id="clk" role="switch" aria-checked="true"><span><b>Uhr anzeigen</b><small>Aus: Im Spiel siehst du statt der Zeit nur ein Pause-Symbol. Die Zeit läuft trotzdem.</small></span><i class="k k1"></i></button>
 <h3>Zoom</h3>
-<button class="sw card" id="zom" role="switch" aria-checked="true"><span><b>Große Rätsel vergrößern</b><small>In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Gilt für alle Spiele außer Wordle und Kazu.</small></span><i class="k k1"></i></button>
+<button class="sw card" id="zom" role="switch" aria-checked="true"><span><b>Große Rätsel vergrößern</b><small>In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Gilt für alle Spiele außer <span data-nm="wordle">Wordle</span> und <span data-nm="kazu">Kazu</span>.</small></span><i class="k k1"></i></button>
 <h3>Reihenfolge der Spiele</h3>
 <p class="n" style="margin:0 0 12px">Halte auf der Startseite eine Kachel gedrückt und zieh sie auf einen anderen Platz. Die beiden Spiele tauschen dann.</p>
 <button class="card bt" id="ordr" disabled>Reihenfolge zurücksetzen</button>
@@ -315,6 +317,33 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnh" hidden><div class="wbx"><div class="hd"><h2 id="wnh">Was ist neu</h2><button class="ib" id="wnx" aria-label="Schließen">✕</button></div><p class="n" id="wnv"></p><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 </div>
 <script>
+// ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
+// dk-nam (setting on the start page): "de" = German names, anything else = Japanese ones. The part after | is gold.
+// Folders, storage keys, "Was ist neu", the tour and the film always keep the Japanese names
+const DKN=(()=>{const CUR="",L={
+  sudoku:["Su|doku","Su|doku"],kakuro:["Kaku|ro","Sum|men"],
+  bruecken:["Ha|shi","Brü|cken"],slitherlink:["Slither|link","Rund|weg"],
+  wordle:["Word|le","Word|le"],kazu:["Ka|zu","Ziel|zahl"],
+  schiffe:["Bima|ru","Schif|fe"],hanjie:["Han|jie","Nono|gramm"],
+  tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"]
+};
+const de=()=>{try{return localStorage.getItem("dk-nam")==="de"}catch(e){return false}},
+  pl=s=>s.replace("|",""),
+  n=id=>pl(L[id][+de()]),                                                    // plain
+  w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
+  all=(q,f)=>document.querySelectorAll(q).forEach(f);
+// The other name, for the end of the help
+const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?"Der japanische Name dieses Spiels ist „"+j:"Auf Deutsch heißt dieses Spiel „"+d)+"“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.</p>"};
+function put(){
+  if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
+  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",n(g)+" auswählen")});
+  all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
+  all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
+put();
+// Back from the settings the page may come out of the browser's memory with the old names
+addEventListener("pageshow",e=>{if(e.persisted){put();dispatchEvent(new Event("resize"))}});
+return{ids:L,n,w,de,also,put}})();
+// ---- End of the names ----
 // ---- Icons (the same block in every game and on the start page) ----
 // IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
 // <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
@@ -359,9 +388,9 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-25.4';
+const APP_VER='2026-12-25.5';
 const $=i=>document.getElementById(i),root=$('r');
-// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega
+// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "de" German names of the games
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Used this app before? Ask before anything is stored
 const SEEN=ls.get('dk-th')!==null;
@@ -467,11 +496,14 @@ document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(from){location.r
 $('prefs').addEventListener('click',e=>{if(e.target===$('prefs'))$('prefs').querySelector('.back').click()});
 addEventListener('hashchange',route);route();
 const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
-function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
+function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho[data-th]'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
+// Names of the games: dk-nam = ja | de, read by DKN
+const nam=()=>mark(document.querySelector('[data-nam="'+(DKN.de()?'de':'ja')+'"]'),document.querySelectorAll('[data-nam]'));
 const sw=(id,on)=>{$(id).setAttribute('aria-checked',on);$(id).querySelector('.k').classList.toggle('k1',on)};
 $('prefs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.th)theme(b.dataset.th);
+  else if(b.dataset.nam){ls.set('dk-nam',b.dataset.nam);DKN.put();nam();chips()}
   else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');sw('clk',on)}
   else if(b.id==='zom'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-zoom',on?'1':'0');sw('zom',on)}
 });
@@ -500,7 +532,7 @@ function imp(text){
   const m=/DENKART1(\{[\s\S]*\})/.exec(text||''),o=m&&js(m[1]),G=o&&Object.hasOwn(GAMES,o.g)&&GAMES[o.g];
   if(!G||typeof o.id!=='string'||!o.k)return'Es ist keine Bestenliste kopiert. Öffne zuerst das alte Spiel und wähle dort „Bestenliste mitnehmen“.';
   if(OLDAPP)return'Füge die Bestenliste erst in der App auf dem Homebildschirm ein. Lege dafür Denkart Games dort ab.';
-  if(o.id===ls.get('dk-xid'))return G[0]+': Die Bestenliste ist schon da, hier ist nichts zu tun.';
+  if(o.id===ls.get('dk-xid'))return DKN.n(o.g)+': Die Bestenliste ist schon da, hier ist nichts zu tun.';
   // Counters are sums, so remember how much of this storage is already included
   const done=js(ls.get('dk-imp'),{}),had=done[o.id]||{},put=[];let n=0,sum=0;
   const plus=(id,now,old)=>{old=Math.max(0,+old||0);const d=Math.max(0,old-(had[id]||0));if(d){had[id]=old;sum+=d}return(+now||0)+d};
@@ -519,14 +551,14 @@ function imp(text){
   const undo=put.map(([k])=>[k,ls.get(k)]);
   for(const[k,v]of put){ls.set(k,v);if(ls.get(k)!==String(v)){undo.forEach(([q,x])=>{try{x===null?localStorage.removeItem(q):localStorage.setItem(q,x)}catch(e){}});return'Der Speicher ist voll, es wurde nichts übernommen.'}}
   $('impm').className='n ok';const g=moved();if(!g.includes(o.g))ls.set('dk-mvg',g.concat(o.g).join());
-  return G[0]+': '+(n?n+(n===1?' Eintrag':' Einträge')+' übernommen.':sum?'Statistik übernommen.':'Deine Bestenliste ist schon vollständig da.');
+  return DKN.n(o.g)+': '+(n?n+(n===1?' Eintrag':' Einträge')+' übernommen.':sum?'Statistik übernommen.':'Deine Bestenliste ist schon vollständig da.');
 }
 
 const say=t=>{$('impm').className='n';const m=imp(t);chips();$('impm').textContent=m+($('impm').classList.contains('ok')&&moved().length===4?' Alle vier sind da.':'');$('impt').hidden=true;$('impt').value='';if($('impm').classList.contains('ok')&&moved().length===4)moveAsk(true)};
 $('imp').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('impt').hidden=false;$('impt').focus();$('impm').className='n';$('impm').textContent='Füge den kopierten Text in das Feld ein.';return}say(t)};
 $('impt').addEventListener('input',()=>{if($('impt').value.includes('}'))say($('impt').value)});
 // Which of the four old lists are in
-function chips(){const g=moved();$('mvg').innerHTML=Object.entries(GAMES).map(([k,v])=>'<span'+(g.includes(k)?' class="y">✓ ':'>')+v[0]+'</span>').join('')}
+function chips(){const g=moved();$('mvg').innerHTML=Object.entries(GAMES).map(([k,v])=>'<span'+(g.includes(k)?' class="y">✓ ':'>')+DKN.n(k)+'</span>').join('')}
 chips();
 // Not every old game has a list, so the player ends the move with "Fertig" (dk-mvd). After a second question the section is gone for good.
 // With all four lists in, the question comes by itself.
@@ -536,12 +568,13 @@ $('mve').onclick=()=>{moveAsk(true);$('mvn').focus({preventScroll:true})};
 $('mvn').onclick=()=>{moveAsk(false);$('mve').focus()};
 $('mvj').onclick=()=>{ls.set('dk-mvd','1');$('mvs').hidden=true;$('prb').scrollTop=0;document.querySelector('#prefs .back').focus()};
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
-sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
+nam();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 
 // ---- One update for everything. The start page and each game keep the installed version in a cache of their own
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-25.5":[{h:"Japanische oder deutsche Spielnamen",t:"In den Einstellungen wählst du jetzt, wie die Spiele heißen, zum Beispiel Hashi oder Brücken. Bestenlisten und gespeicherte Spiele bleiben gleich. Rundgang und Video zeigen weiter die japanischen Namen."}],
   "2026-12-25.4":[{h:"Immer im Hochformat",t:"Denkart bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
   "2026-12-25.3":[{h:"Rundgang aufgefrischt",t:"„Über Denkart“ zeigt die neue Taste „Sperren“ in Tsunagi."}],
   "2026-12-25.2":[{h:"Rundgang aufgefrischt",t:"Die Perlenkette in den Spielen beginnt jetzt immer beim „Hauptmenü“. „Über Denkart“ zeigt neue Bilder davon."}],
@@ -627,7 +660,7 @@ function card(p,ver,list,since){
   const vs=Object.keys(list).filter(v=>num(v)<=num(ver)).sort((a,b)=>num(b)-num(a)),fr=vs.filter(v=>num(v)>since),old=vs.slice(fr.length);if(!vs.length)return null;
   const box=el('details','wg'),h=el('summary','wgh'),l=el('div','wgl');let i;
   if(p===HOME){i=el('span','wgi d');for(let k=0;k<4;k++)i.append(el('i'))}else{i=el('span','wgi');i.append(document.querySelector('.tile[data-g="'+p.id+'"] svg').cloneNode(true))}
-  const n=el('div','wgn');n.append(el('b','',p.n),el('small','','Version '+ver));h.append(i,n);if(fr.length){h.append(el('em','','Neu'));box.open=true}
+  const n=el('div','wgn');n.append(el('b','',p.id in DKN.ids?DKN.n(p.id):p.n),el('small','','Version '+ver));h.append(i,n);if(fr.length){h.append(el('em','','Neu'));box.open=true}
   const row=(v,nw)=>{
     const d=el(nw?'div':'details','wv'+(nw?' nw':'')),t=el(nw?'div':'summary','wvh');t.append(el('b','','v'+v),el('span','',day(v)));
     t.append(nw?el('em','','Neu'):el('i','',list[v].map(e=>e[0]).join(', ')));d.append(t);

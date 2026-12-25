@@ -1006,6 +1006,33 @@ return{geo,hideIn,sets,all,res,near,logic,candidates,nextSingle,generate,rng,see
 
 </script>
 <script>
+// ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
+// dk-nam (setting on the start page): "de" = German names, anything else = Japanese ones. The part after | is gold.
+// Folders, storage keys, "Was ist neu", the tour and the film always keep the Japanese names
+const DKN=(()=>{const CUR="kakuro",L={
+  sudoku:["Su|doku","Su|doku"],kakuro:["Kaku|ro","Sum|men"],
+  bruecken:["Ha|shi","Brü|cken"],slitherlink:["Slither|link","Rund|weg"],
+  wordle:["Word|le","Word|le"],kazu:["Ka|zu","Ziel|zahl"],
+  schiffe:["Bima|ru","Schif|fe"],hanjie:["Han|jie","Nono|gramm"],
+  tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"]
+};
+const de=()=>{try{return localStorage.getItem("dk-nam")==="de"}catch(e){return false}},
+  pl=s=>s.replace("|",""),
+  n=id=>pl(L[id][+de()]),                                                    // plain
+  w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
+  all=(q,f)=>document.querySelectorAll(q).forEach(f);
+// The other name, for the end of the help
+const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?"Der japanische Name dieses Spiels ist „"+j:"Auf Deutsch heißt dieses Spiel „"+d)+"“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.</p>"};
+function put(){
+  if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
+  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",n(g)+" auswählen")});
+  all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
+  all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
+put();
+// Back from the settings the page may come out of the browser's memory with the old names
+addEventListener("pageshow",e=>{if(e.persisted){put();dispatchEvent(new Event("resize"))}});
+return{ids:L,n,w,de,also,put}})();
+// ---- End of the names ----
 // ---- Icons (the same block in every game and on the start page) ----
 // IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
 // <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
@@ -1063,7 +1090,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.6";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.7";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1452,7 +1479,7 @@ function fin(){if(won||!solved())return;won=true;zSet(1,0,0);tEnd=Date.now();VAR
   const K=hk(gMd,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:gMd,z:gSz,l:gLv,t:ms});
   const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;if(P.x)e.x=P.x.join("");
   const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+"Kakuro gelöst ("+SZ[gSz].n+" "+dim(gSz,gMd)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(gMd,gSz,rank-1)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+DKN.n("kakuro")+" gelöst ("+SZ[gSz].n+" "+dim(gSz,gMd)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(gMd,gSz,rank-1)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
 
@@ -1537,7 +1564,7 @@ function help(){const m=gMd!=="classic"?gMd:"",hx=m==="hex",ml=m==="mal",pm=m===
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Es gibt immer ein Feld, in das nur noch eine Ziffer passt. Notizen brauchst du kaum.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Du musst Kombinationen von "+(hx?"sich kreuzenden Reihen":"Zeile und Spalte")+" vergleichen und dir Notizen machen.")+
-  hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Paare und das Rechnen mit dem kleinsten und größten möglichen Rest."));
+  hRow(dia("schwer",20),"<b>Schwer:</b> zusätzlich Paare und das Rechnen mit dem kleinsten und größten möglichen Rest.")+DKN.also());
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
@@ -1753,6 +1780,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-25.7":[{h:"Japanische oder deutsche Spielnamen",t:"In den Einstellungen der Startseite wählst du, wie die Spiele heißen, zum Beispiel Hashi oder Brücken. Bestenlisten und gespeicherte Spiele bleiben gleich."}],
   "2026-12-25.6":[{h:"Spiel abbrechen mit einem Tipp",t:"In der Pause ist „Spiel abbrechen“ jetzt rot und beendet das Spiel sofort, ohne Rückfrage."}],
   "2026-12-25.5":[{h:"Immer im Hochformat",t:"Kakuro bleibt auf dem Handy aufrecht, auch wenn du es drehst. Nach dem Zurückdrehen sitzt alles wieder an seinem Platz."}],
   "2026-12-25.4":[{h:"Nachfrage beim Verlassen",t:"Tippst du im Spiel oben links auf das Haus, wählst du jetzt: Spiel pausieren und später weiterspielen, Spiel beenden oder zurück zum Spiel."}],
@@ -1861,7 +1889,7 @@ GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" ari
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
