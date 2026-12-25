@@ -22,8 +22,8 @@ const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p
 const EXS={classic:3,firewall:4,einbahn:6,zwei:9,funk:5,randlos:7,waben:3,kreuz:5,gekoppelt:8},EXP={};
 function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])for(let k=0;k<20&&!EXP[m];k++)EXP[m]=NW.generate(m,[4,4],"leicht",EXS[m]+k*100);return EXP[m]}
 // ---- State ----
-// One number per cell: turns since the start (0 to K-1), LK = locked by the player, TC = the player has turned or locked it
-const LK=16,TC=32,rotOf=s=>s.map(v=>v&15),solSt=p=>p.sv.slice();
+// One number per cell: turns since the start (0 to K-1), LK = locked by the player (or by a hint). Games saved before 2026-12-25.5 can also hold a 32, it has no meaning any more
+const LK=16,rotOf=s=>s.map(v=>v&15),solSt=p=>p.sv.slice();
 // Does cell c show the picture of the solution? (a straight cable looks the same after half a turn)
 const pic=(p,g,c,r)=>p.t[c].map(m=>NW.turn(m,r%g.K,g.K)).sort((a,b)=>a-b).join(),right=(p,g,s,c)=>pic(p,g,c,s[c]&15)===pic(p,g,c,p.sv[c]);
 const mate=(p,c)=>{for(const[a,b]of p.pair||[]){if(a===c)return b;if(b===c)return a}return -1},radioOf=p=>new Map((p.radio||[]).flatMap(([a,b],i)=>[[a,i+1],[b,i+1]]));
