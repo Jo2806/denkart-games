@@ -490,6 +490,9 @@ html:not(.lt):not(.hc){--c0:#26272a}
 .zp div{color:var(--gv)!important}
 #brd .zp button.on{background:var(--sl);box-shadow:inset 0 0 0 2px var(--sr)}#brd .zp button.dp{background:var(--ar)}
 /* Zeichen setzen: numbers in a fixed row, round places for the signs */
+/* "Prüfen": from the line with the red frame on it does not work out any more; a target that is out of reach gets a cross */
+#brd .zp button.bad{background:color-mix(in srgb,var(--er) 20%,transparent)}#brd .zp button.bad.b1{box-shadow:inset 0 0 0 2px var(--er2)}#brd .zp button.bad.on{box-shadow:inset 0 0 0 2px var(--sr)}
+.zg .bad{border-color:var(--er2)}.zg .bad svg{color:var(--er2)}#brd .zr button.bad{border-color:var(--er2);box-shadow:inset 0 0 0 1.5px var(--er2);color:var(--er2)}
 .zr{display:flex;flex-direction:column;gap:8px;align-items:center;padding:10px 4px;border-radius:14px;background:var(--c0);border:1px solid var(--ze)}
 .zr>p{margin:0;display:flex;align-items:center;justify-content:center;gap:var(--g)}
 .zr .n{width:var(--nw);height:var(--zt);display:flex;align-items:center;justify-content:center;border-radius:12px;font:500 min(calc(var(--zt)*.5),calc(var(--nw)*.6))/1 "Geist Mono",ui-monospace,monospace;color:var(--gv)}
@@ -710,6 +713,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
     <button class="pb" id="er"><b><span data-ic="erase" data-w="25"></span></b>Löschen</button>
     <button class="pb" id="rs"><b><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 9.2a7.6 7.6 0 1 1-.5 4.6"/><path d="M4.6 4.4v5h5"/></svg></b>Von vorn</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
+    <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
     <button class="pb" id="nx" hidden><b><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5l6.5 6.5L5 18.5M12.5 5.5L19 12l-6.5 6.5"/></svg></b>Weiter</button>
   </div>
   <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
@@ -775,6 +779,48 @@ function solveBud(L,T,c){if(T.length>1||L.length>6)return null;const t=T[0],end=
         const Q=L.filter((_,k)=>k!==i&&k!==j);Q.push(v);const r=go(Q,Object.assign({},B,{[o]:B[o]-1}),d-1,st.concat([[a,o,b,v]]));if(r)return r}}
     return null};
   for(let d=1;d<=4&&d<L.length;d++){const r=go(L,c.bud,d,[]);if(r)return r}return null}
+
+// ---- "Prüfen": can the targets still be reached? ----
+// Exact, unlike solve(). Numbers in groups of up to 4 are worked out completely, larger groups are searched backwards from the target.
+// L, T, c as in solve(); in a chain T holds the targets that were not calculated yet, with all every target, and max is the number of steps left.
+// {each: [...], all}: true, false, or null when the time was not enough. In a chain each[j] means: all targets up to j, together
+const TOP=9999999;
+function can(L,T,c){const end=Date.now()+(c.ms||1500),PS=new Map(),B=c.bud,lim=c.max===undefined?99:c.max;let tick=0;
+  const late=()=>{if(!(++tick&1023)&&Date.now()>end)throw late},one=o=>B?1<<4*OPS.indexOf(o):0,bl=B?[...OPS].map(o=>Math.max(0,B[o])):0;
+  // How often each sign was used, 4 bits per sign; without a limit always 0
+  const fits=k=>!B||bl.every((b,i)=>(k>>4*i&15)<=b),op=[...OPS].map(o=>c.ops.includes(o)?one(o):-1),NONE=new Set();
+  function pool(L){const key=L.slice().sort((a,b)=>a-b).join();let Q=PS.get(key);if(Q)return Q;L=key.split(",").map(Number);const F=[],M=new Map(),n=L.length;
+    // Every value of the numbers in m with the signs it takes
+    const full=m=>{if(F[m])return F[m];const R=new Map();if(!(m&(m-1)))R.set(L[31-Math.clz32(m)],new Set([0]));
+      else{const put=(v,p,q,o)=>{if(op[o]<0||v>TOP)return;let e=R.get(v);for(const i of p)for(const j of q){const k=i+j+op[o];if(fits(k)){if(!e)R.set(v,e=new Set());e.add(k)}}};
+        for(let a=(m-1)&m;a;a=(a-1)&m){const b=m^a;if(a<b)continue;for(const[x,p]of full(a)){late();for(const[y,q]of full(b)){put(x+y,p,q,0);if(x!==y)put(Math.abs(x-y),p,q,1);put(x*y,p,q,2);if(x%y===0)put(x/y,p,q,3);else if(y%x===0)put(y/x,p,q,3)}}}}
+      return F[m]=R};
+    // Signs with which exactly the numbers in m make t
+    const get=(m,t)=>{const k=pc(m);if(k<5)return full(m).get(t)||NONE;const id=m+":"+t;let r=M.get(id);if(r)return r;r=new Set();
+      const S=[];for(let b=(m-1)&m;b;b=(b-1)&m){const q=pc(b);if(q*2<k||q*2===k&&b<(m^b))S.push([q,b])}S.sort((a,b)=>a[0]-b[0]);
+      go:for(const[,b]of S){const a=m^b;for(const[y,q]of full(b)){const tr=(x,o)=>{late();if(op[o]<0||x<1||x>TOP||!Number.isInteger(x))return false;for(const i of get(a,x))for(const j of q){const u=i+j+op[o];if(fits(u)){r.add(u);if(!B)return true}}return false};
+        if(tr(t-y,0)||tr(t+y,1)||tr(y-t,1)||tr(t/y,2)||tr(t*y,3)||tr(y/t,3))break go}}
+      M.set(id,r);return r};
+    const all=[];for(let m=1;m<1<<n;m++)all.push(m);all.sort((a,b)=>pc(a)-pc(b)||a-b);
+    Q={key,L:L,n,get,all};PS.set(key,Q);return Q}
+  // Separate groups for all targets. mx: largest group that is tried
+  function split(Q,T,mx){const bad=new Set(),rec=(j,free,left,used)=>{if(j===T.length)return!c.all||!free;const id=j+":"+free+":"+left+":"+used;if(bad.has(id))return false;const last=c.all&&j===T.length-1;
+      for(const m of last?[free]:Q.all){late();const k=pc(m);if(k>mx||k-1>left)break;if((m&free)!==m||!c.all&&k<2)continue;
+        for(const u of Q.get(m,T[j]))if(fits(used+u)&&rec(j+1,free&~m,left-k+1,used+u))return true}
+      bad.add(id);return false};return rec(0,(1<<Q.n)-1,lim,0)}
+  // A chain: every target that was calculated is a number again. The order is free, because a later target counts as soon as the ones before it are there
+  function link(L,T,mx,any){const bad=new Set(),rec=(L,T)=>{if(!T.length)return true;const Q=pool(L),id=Q.key+"|"+T;if(bad.has(id))return false;
+      for(const t of any?T:[T[0]])for(const m of Q.all){late();const k=pc(m);if(k>mx)break;if(k<2||!Q.get(m,t).size)continue;if(rec(Q.L.filter((_,i)=>!(m>>i&1)).concat(t),T.filter(x=>x!==t)))return true}
+      bad.add(id);return false};return rec(L,T)}
+  // Small groups first: with many numbers left they nearly always do
+  const ask=f=>{try{return f()}catch(e){if(e!==late)throw e;return null}},n=L.length;
+  if(!T.length)return{each:[],all:c.all?!n:true};
+  if(!n)return{each:T.map(()=>false),all:false};
+  if(c.chain){const each=T.map(()=>false);let r=null;const f=T=>ask(()=>link(L,T,3)||n>4&&link(L,T,4)||link(L,T,99,true));
+    r=f(T);if(r)return{each:T.map(()=>true),all:true};for(let j=0;j<T.length-1;j++){each[j]=f(T.slice(0,j+1));if(!each[j])return{each,all:each[j]===null?null:false}}each[T.length-1]=r;return{each,all:r}}
+  const Q=pool(L),r=ask(()=>split(Q,T,4)||n>4&&split(Q,T,99));if(r)return{each:T.map(()=>true),all:true};
+  const spare=c.all?T.length-1:0,each=T.map(t=>ask(()=>{for(const m of Q.all){late();const k=pc(m);if(k-1>lim||k>n-spare)break;if((k>1||c.all)&&Q.get(m,t).size)return true}return false}));
+  return{each,all:each.includes(false)?false:r}}
 
 // ---- Zeichen setzen ----
 // Value of a row of numbers with signs, multiplication and division first
@@ -842,7 +888,7 @@ function tryOne(z,lv,mode,r){const S=SIZE[z],P={mode};
   return P}
 // Always the same puzzle for the same seed: the number of attempts counts, not the time
 function generate(z,lv,mode,seed){const r=rng(seed==null?Math.random()*2**32:seed);for(let i=0;i<4000;i++){const p=tryOne(z,lv,mode==="tag"||mode==="zeit"?"classic":mode,r);if(p){p.mode=mode;return p}}return null}
-return{OPS,rng,calc,reach,path,fewest,solve,evalRow,generate,SIZE}})();
+return{OPS,rng,calc,reach,path,fewest,solve,can,evalRow,generate,SIZE}})();
 </script>
 <script>
 // ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
@@ -932,7 +978,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.11";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.12";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1073,8 +1119,9 @@ showDemo();
 // S: steps {i: id from 100 up, a and b: ids of the two numbers, o: sign, x and y: their values, v: result}. Ids below 100 are the given numbers, a step's id is also the id of its result.
 // sa: chosen number, op: chosen sign, sr: chosen line. Zeichen setzen has G (signs, "" = open) and sr = chosen place instead.
 // zs: Zeitrennen, targets reached with their solution
+// chk: what "Prüfen" marked, until the next move: ln = first line from which it does not work out, t = targets out of reach, p = wrong signs (Zeichen setzen)
 const ZT=300000,ZSKIP=15000;
-let P,S=[],G=[],sa=-1,op="",sr=-1,hist=[],sid=100,popI=-1,zs=null,zlock=false,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+let P,S=[],G=[],sa=-1,op="",sr=-1,chk=null,hist=[],sid=100,popI=-1,zs=null,zlock=false,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
 // On the game screen the message lies in the middle of the title, so it covers neither the head bar nor, with one line, the board.
@@ -1090,8 +1137,8 @@ function setup(p,sz,lv,st,el,hn,pz){gSz=sz;gLv=lv;gMd=p.mode;gid++;clearTimeout(
   zs=gMd==="zeit"?st&&st.zs||{n:0,q:[]}:null;load(p,st);$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("nx").hidden=gMd!=="zeit";$("rs").hidden=false;
   $("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
 // Puts a puzzle on the board (a new game, or the next target in Zeitrennen)
-function load(p,st){P=p;S=st?st.S:[];G=st&&st.G?st.G:p.sg?p.sg.map(()=>""):[];hist=st?st.hist:[];sid=S.concat(...hist.filter(h=>h[0]&&h[0].i)).reduce((m,s)=>Math.max(m,s.i+1),100);sa=-1;op="";popI=-1;sr=P.sg?G.indexOf(""):-1}
-const chain=()=>gMd==="kette",budget=()=>{const B={"+":0,"-":0,"*":0,"/":0};if(gMd==="einmal"){for(const o in B)B[o]=P.T.length;for(const s of S)B[s.o]--}return B};
+function load(p,st){P=p;chk=null;S=st?st.S:[];G=st&&st.G?st.G:p.sg?p.sg.map(()=>""):[];hist=st?st.hist:[];sid=S.concat(...hist.filter(h=>h[0]&&h[0].i)).reduce((m,s)=>Math.max(m,s.i+1),100);sa=-1;op="";popI=-1;sr=P.sg?G.indexOf(""):-1}
+const chain=()=>gMd==="kette",budget=L=>{const B={"+":0,"-":0,"*":0,"/":0};if(gMd==="einmal"){for(const o in B)B[o]=P.T.length;for(const s of L||S)B[s.o]--}return B};
 const linesN=()=>gMd==="kurz"?P.max:gMd==="einmal"?Math.min(P.N.length-P.T.length,4*P.T.length):P.N.length-(chain()?1:P.T.length);
 // Everything that follows from the steps: at[place] = the number lying there {id, v, r: result} or null, hit[j] = step that reached target j (-1 = open)
 function view(L){L=L||S;const used=new Set(),place={},at=P.N.map((v,i)=>{place[i]=i;return{id:i,v,r:false}}),hit=P.T.map(()=>-1);
@@ -1111,9 +1158,10 @@ function solved(){if(P.sg)return rowsOf().every(r=>r.ok);const V=view();return V
 const TICK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5l3.6 3.6L12 3.6"/></svg>';
 const deps=id=>{const D=new Set([id]);for(const s of S)if(D.has(s.a)||D.has(s.b))D.add(s.i);return D};
 function render(){if(!P)return;const b=$("brd"),k=P.T.length;let h="",cnt,pr;
-  const goals=hit=>'<div class="zg'+(chain()?" ch":"")+(k>1?" n"+Math.max(3,k):"")+'">'+P.T.map((t,j)=>'<div class="'+(hit[j]?"ok":chain()&&j&&!hit[j-1]?"wt":"")+'"><small>'+(k>1?(k>3?"":"Ziel ")+(j+1):"Ziel")+"</small><b>"+t+"</b>"+(hit[j]?TICK:"")+"</div>").join("")+"</div>";
+  const CROSS='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>',no=j=>chk&&chk.t.includes(j);
+  const goals=hit=>'<div class="zg'+(chain()?" ch":"")+(k>1?" n"+Math.max(3,k):"")+'">'+P.T.map((t,j)=>'<div class="'+(hit[j]?"ok":chain()&&j&&!hit[j-1]?"wt":"")+(no(j)?" bad":"")+'"><small>'+(k>1?(k>3?"":"Ziel ")+(j+1):"Ziel")+"</small><b>"+t+"</b>"+(no(j)?CROSS:hit[j]?TICK:"")+"</div>").join("")+"</div>";
   if(P.sg){const Q=rowsOf(),n=G.filter(Boolean).length;h=goals(Q.map(r=>r.ok));
-    Q.forEach((r,j)=>{const it=[];r.N.forEach((v,i)=>{it.push('<span class="n">'+v+"</span>");if(i<r.N.length-1){const s=r.s0+i;it.push('<button data-p="'+s+'" class="'+(s===sr&&!won?"on":"")+'" aria-label="Zeichen '+(i+1)+(G[s]?": "+SG[G[s]]:", leer")+'">'+(SG[G[s]]||"")+"</button>")}});
+    Q.forEach((r,j)=>{const it=[];r.N.forEach((v,i)=>{it.push('<span class="n">'+v+"</span>");if(i<r.N.length-1){const s=r.s0+i;it.push('<button data-p="'+s+'" class="'+(s===sr&&!won?"on":"")+(chk&&chk.p.includes(s)?" bad":"")+'" aria-label="Zeichen '+(i+1)+(G[s]?": "+SG[G[s]]:", leer")+'">'+(SG[G[s]]||"")+"</button>")}});
       const L=r.N.length>5?[it.slice(0,6),it.slice(6)]:[it];
       h+='<div class="zr" data-n="'+Math.min(r.N.length,5)+'">'+L.map(l=>"<p>"+l.join("")+"</p>").join("")+'<em class="'+(r.ok?"ok":r.full?"no":"")+'">= '+(r.full?Number.isInteger(r.v)?r.v:r.v.toLocaleString("de-DE",{maximumFractionDigits:2}):"?")+"</em></div>"});
     h+='<p class="zq">Mal und Geteilt zuerst, dann Plus und Minus</p>';cnt="<b>"+n+"</b> von "+G.length+" Zeichen";pr=n/G.length}
@@ -1121,7 +1169,7 @@ function render(){if(!P)return;const b=$("brd"),k=P.T.length;let h="",cnt,pr;
     h=goals(V.hit.map(x=>x>=0))+'<div class="zn" style="--k:'+SZ[gSz].c+";grid-template-columns:repeat("+SZ[gSz].c+',1fr)">'+V.at.map(q=>q?'<button data-t="'+q.id+'" class="'+(q.r?"r":"")+(q.id===sa&&!won?" on":"")+(q.id===popI?" new":"")+'" style="--n:'+Math.max(1.5,String(q.v).length)+'">'+q.v+"</button>":"<i></i>").join("")+"</div>";
     h+='<div class="zp'+(two?" two":"")+'" style="--r:'+r+'">';
     for(let i=0;i<n;i++){const s=S[i],u="<u>"+(i+1)+"</u>";
-      if(s){const g=V.hit.includes(s.i);h+='<button data-r="'+s.i+'" class="'+(s.i===sr&&!won?"on":mk.has(s.i)?"dp":"")+'">'+u+'<span class="l">'+s.x+" "+SG[s.o]+" "+s.y+'</span><span class="e">=</span><span class="v'+(g?" g":"")+'">'+s.v+(g?TICK:"")+"</span></button>"}
+      if(s){const g=V.hit.includes(s.i);h+='<button data-r="'+s.i+'" class="'+(s.i===sr&&!won?"on":mk.has(s.i)?"dp":"")+(chk&&chk.ln>=0&&i>=chk.ln?i===chk.ln?" bad b1":" bad":"")+'">'+u+'<span class="l">'+s.x+" "+SG[s.o]+" "+s.y+'</span><span class="e">=</span><span class="v'+(g?" g":"")+'">'+s.v+(g?TICK:"")+"</span></button>"}
       else if(i===S.length&&sa>=0&&!won){const q=V.live.find(q=>q.id===sa);h+="<div>"+u+'<span class="l">'+(q?q.v:"")+(op?" "+SG[op]+" ?":"")+'</span><span class="e">'+(op?"=":"")+"</span><span></span></div>"}
       else h+="<div>"+u+"</div>"}
     h+="</div>";
@@ -1145,7 +1193,7 @@ let fitK="";function fit(){if(!P||$("app").hidden)return;const w=$("bw"),b=$("br
 // ---- Input ----
 $("pad").innerHTML=Object.keys(SG).map(o=>'<button class="nb" data-o="'+o+'" aria-label="'+{"+":"Plus","-":"Minus","*":"Mal","/":"Geteilt"}[o]+'"><b>'+SG[o]+"</b><small></small></button>").join("");
 const free=()=>P&&!won&&!pzAt&&!zlock;
-function push(){hist.push(P.sg?G.slice():S.slice());if(hist.length>300)hist.shift()}
+function push(){chk=null;hist.push(P.sg?G.slice():S.slice());if(hist.length>300)hist.shift()}
 $("brd").onclick=e=>{if(!free())return;const b=e.target.closest("button"),d=b&&b.dataset;
   if(!b){if(sa>=0||sr>=0&&!P.sg){sa=sr=-1;op="";render()}return}
   if(d.p!==undefined){sr=sr===+d.p?-1:+d.p;render()}
@@ -1182,14 +1230,16 @@ $("er").onclick=()=>{if(!free())return;
   const id=sr>=0?sr:sa>=100&&!op?sa:-1;if(id<0)return toast(S.length?"Tippe zuerst eine Rechenzeile an":"Es gibt noch keine Rechenzeile");
   const D=deps(id);push();S=S.filter(s=>!D.has(s.i));sa=sr=-1;op="";render();save();if(D.size>1)toast(D.size+" Zeilen gelöscht")};
 $("un").onclick=()=>{if(!free())return;if(!hist.length){if(sa>=0||op){sa=-1;op="";render()}return}
-  const h=hist.pop();if(P.sg)G=h;else S=h;sa=-1;op="";sr=P.sg?G.indexOf(""):-1;render();save()};
+  const h=hist.pop();chk=null;if(P.sg)G=h;else S=h;sa=-1;op="";sr=P.sg?G.indexOf(""):-1;render();save()};
 $("rs").onclick=()=>{if(!free()||!(P.sg?G.some(Boolean):S.length))return;push();if(P.sg){G=G.map(()=>"");sr=0}else{S=[];sr=-1}sa=-1;op="";render();save();toast("Von vorn · „Zurück“ holt alles wieder")};
 // ---- Hint: does the next right step. When the way leads nowhere, it first takes back lines. Costs 30 seconds ----
+// Are all these lines steps of the stored solution? rest: its steps, the ones in L are taken out
+function onWay(L,rest){return L.every(s=>{const i=rest.findIndex(q=>q[1]===s.o&&q[3]===s.v&&(q[0]===s.x&&q[2]===s.y||q[0]===s.y&&q[2]===s.x));if(i<0)return false;rest.splice(i,1);return true})}
 function nextStep(L){const V=view(L),T=P.T.filter((_,j)=>V.hit[j]<0),vals=V.live.map(q=>q.v),rest=P.sol.slice();
   // Still on the stored way: its next step
-  if(L.every(s=>{const i=rest.findIndex(q=>q[1]===s.o&&q[3]===s.v&&(q[0]===s.x&&q[2]===s.y||q[0]===s.y&&q[2]===s.x));if(i<0)return false;rest.splice(i,1);return true}))
+  if(onWay(L,rest))
     for(const q of rest){const A=vals.slice(),i=A.indexOf(q[0]);if(i<0)continue;A.splice(i,1);if(A.includes(q[2]))return q}
-  const B=budget();if(gMd==="einmal"){for(const o in B)B[o]=P.T.length;for(const s of L)B[s.o]--}
+  const B=budget(L);
   if(gMd==="alle"){for(let j=0;j<P.T.length;j++)if(V.hit[j]>=0)return V.live.length===P.T.length?null:(SC.solve(vals,P.T,{ops:SC.OPS,all:true})||[])[0]||null}
   const r=SC.solve(vals,T,{ops:SC.OPS.replace(P.no||"_",""),chain:chain(),all:gMd==="alle",max:gMd==="kurz"?P.max-L.length:undefined,bud:gMd==="einmal"?B:null});return r&&r[0]||null}
 $("hi").onclick=()=>{if(!free())return;let msg="";
@@ -1199,6 +1249,26 @@ $("hi").onclick=()=>{if(!free())return;let msg="";
     const sz=hist.length;sa=sr=-1;op="";if(!step(A.id,q[1],B.id,true))return;if(back)hist.length=sz;
     msg=(back?(back===1?"Eine Zeile":back+" Zeilen")+" zurück, weiter mit ":"Nächster Schritt: ")+q[0]+" "+SG[q[1]]+" "+q[2]+" = "+q[3]}
   hints++;t0-=30000;penFx("+30″","−30″");tickT();if(!won&&!zlock){render();save()}toast(msg);if(P.sg)fin()};
+// ---- "Prüfen" (Jo, 2026-12-25): can the targets still be reached with the numbers that are left? Marks the lines from which it does not work out. Free, as in the other games ----
+// After the lines L: {all: true, false or null (not sure), t: open targets out of reach}
+function reachable(L,ms){if(onWay(L,P.sol.slice()))return{all:true,t:[]};
+  const V=view(L),al=gMd==="alle",J=P.T.map((_,j)=>j).filter(j=>al||(chain()?!L.some(s=>s.v===P.T[j]):V.hit[j]<0)),
+    r=SC.can(V.live.map(q=>q.v),J.map(j=>P.T[j]),{ops:SC.OPS.replace(P.no||"_",""),chain:chain(),all:al,max:gMd==="kurz"?P.max-L.length:undefined,bud:gMd==="einmal"?budget(L):null,ms});
+  return{all:r.all,t:J.filter((_,i)=>r.each[i]===false)}}
+// Zeichen setzen: {t, p}. A sign is wrong when the row works out without it; if no single one is to blame, all signs of the row are marked
+function signsOk(){const t=[],p=[];rowsOf().forEach((r,j)=>{const n=r.N.length-1,g=G.slice(r.s0,r.s0+n),ok=g=>{const i=g.indexOf("");return i<0?SC.evalRow(r.N,g)===r.t:[...SC.OPS].some(o=>ok(g.map((x,k)=>k===i?o:x)))};
+    if(ok(g))return;t.push(j);const f=g.map((_,i)=>i).filter(i=>g[i]),w=f.filter(i=>ok(g.map((x,k)=>k===i?"":x)));p.push(...(w.length?w:f).map(i=>r.s0+i))});return{t,p}}
+$("ck").onclick=()=>{if(!free())return;const k=P.T.length,and=a=>a.length>1?a.slice(0,-1).join(", ")+" und "+a[a.length-1]:a[0]+"";
+  if(P.sg){const r=signsOk();chk=r.t.length?{ln:-1,t:r.t,p:r.p}:null;sr=G.indexOf("");render();
+    return toast(!r.t.length?"Bisher passt alles":k>1?"So geht Ziel "+and(r.t.map(j=>j+1))+" nicht mehr auf":"So geht es nicht mehr auf")}
+  // With many numbers left it can take a moment: say so first, and drop the answer when the player went on
+  const S0=S,my=gid,go=()=>{if(S!==S0||gid!==my||!free())return;const now=reachable(S,2500);chk=null;sa=sr=-1;op="";
+    if(now.all!==false){render();return toast(now.all===null?"Das kann ich hier nicht sicher sagen, es gibt zu viele Wege":k>1?"Alle Ziele sind noch erreichbar":"Das Ziel ist noch erreichbar")}
+    // Once it is lost it stays lost: the first bad line lies between a (still good) and b
+    let a=0,b=S.length,sure=true;while(b-a>1){const m=a+b>>1,r=reachable(S.slice(0,m),600).all;if(r===false)b=m;else{a=m;sure=r!==null}}
+    chk={ln:b-1,t:now.t,p:[]};render();
+    toast((sure?"Ab":"Spätestens ab")+" Zeile "+b+" geht es nicht mehr auf")};
+  if(view().live.length>8){toast("Ich prüfe …");setTimeout(go,50)}else go()};
 function penFx(a,z){const p=$("pen"),t=$("tm");p.textContent=gMd==="zeit"?z:a;[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Keyboard (desktop): signs, Backspace, Ctrl+Z
 addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hidden||STAT.on()||!P||pzAt)return;const k=e.key;
@@ -1279,6 +1349,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",sg=gMd==="zeiche
   hRow(IC("erase",22),sg?"<b>Löschen</b> leert den gewählten Platz.":"<b>Löschen</b> nimmt die gewählte Rechenzeile weg. Ihre Zahlen liegen wieder oben, alle anderen Zeilen bleiben.",1)+
   hRow(RS_SVG(22),"<b>Von vorn</b> "+(sg?"leert alle Plätze.":"legt alle Zahlen wieder hin."),1)+
   hRow(IC("tip",22),"<b>Tipp</b> "+(sg?"setzt ein richtiges Zeichen":"macht den nächsten richtigen Schritt. Führt dein Weg nicht zum Ziel, nimmt er vorher die letzten Zeilen zurück")+". Kostet 30 Sekunden.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> sagt dir, ob "+(sg?"es mit deinen Zeichen noch aufgeht. Falsche Zeichen werden rot":"du "+(P.T.length>1?"alle Ziele":"das Ziel")+" mit den übrigen Zahlen noch erreichst. Wenn nicht, sind die Rechenzeilen <b>rot</b>, ab denen es nicht mehr geht"+(P.T.length>1?". Ein Kreuz zeigt Ziele, die nicht mehr erreichbar sind":""))+". Kostet keine Zeit.",1)+
   (zt?hRow(SK_SVG(22),"<b>Weiter</b> überspringt dieses Ziel. Kostet 15 Sekunden.",1):"")+
   hRow(IC("pause",22),"<b>Pause</b>: Tippe oben rechts auf die Uhr. Die Zeit hält an und das Spielfeld wird verdeckt, bis du weiterspielst. Dort kannst du das Spiel auch abbrechen. In den Einstellungen auf der Startseite kannst du die Uhr ausblenden.",1)+
   '<h3 class="sc">Größe und Schwierigkeit</h3>'+
@@ -1503,7 +1574,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben über dem Namen des Spiels."}],
+  "2026-12-25.12":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben über dem Namen des Spiels."}],
+  "2026-12-25.11":[{h:"Neue Taste „Prüfen“",t:"Sie sagt dir, ob du die Ziele mit den übrigen Zahlen noch erreichst. Wenn nicht, werden die Rechenzeilen rot, ab denen es nicht mehr geht."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],
   "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],
