@@ -12,7 +12,7 @@ GM.push(["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" ari
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there three times, so the band never ends; after every swipe it jumps back to the middle copy unseen
 const n=GM.length;
-rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+name+"</b></a></div>").join("")).join("");
+rw.innerHTML=[0,1,2].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===1?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
 const T=[...rw.children],A=T.map(t=>t.firstChild),home=2*n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1].offsetLeft-T[0].offsetLeft;
