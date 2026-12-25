@@ -245,10 +245,12 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wtg{width:270px}.wtg .tgl{height:36px;font-size:12.5px;white-space:nowrap;pointer-events:none}
 .wver{font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px;padding:4px 0 6px}
 .wapp{display:flex;flex-direction:column;align-items:center;gap:4px}.wapp small{font-size:10px;color:var(--tx)}
-#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:92%;text-align:center}
-html.gt.gs #toast{top:calc(var(--st) + 64px)}
+/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: over the title of the game screen (toast() sets the place), elsewhere at the height below. Never over the head bar. */
+#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);width:max-content;max-width:min(92%,460px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast.vt{border-color:var(--tc)}
+html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2px solid #000}
+#toast.vt,html.hc #toast.vt{border-color:var(--tc)}
+/* ---- End of the messages ---- */
 #mo,#hs,#sp{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(var(--bp) + var(--gapb,0px) + 16px);z-index:12}
 #sp{z-index:15}
 .hbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:100%;overflow-y:auto}
@@ -338,7 +340,6 @@ html.lt .hbox{box-shadow:0 18px 50px rgba(20,22,30,.22)}
 html.lt .vbox{box-shadow:0 18px 50px rgba(20,22,30,.22),0 0 30px var(--ca)}
 html.lt .mdb,html.lt .spb{box-shadow:0 18px 44px rgba(20,22,30,.22)}
 html.lt .spb{border-color:#b38a2c}
-html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}
 html.lt #pen{color:#b3402f;background:#fff;border-color:#e0a596;box-shadow:0 4px 14px rgba(20,22,30,.15)}
 html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
 html.lt .wnh strong{color:#2456b3}
@@ -364,7 +365,6 @@ html.hc .len,html.hc .nb b{font-weight:700}html.hc .pb{font-weight:600;letter-sp
 html.hc #mo,html.hc #hs,html.hc #sp,html.hc #wn,html.hc #mdl{background:rgba(0,0,0,.55)}
 html.hc .hbox,html.hc .mdb,html.hc .spb{border:2px solid #000;box-shadow:none}
 html.hc .vbox{border-color:var(--c)}
-html.hc #toast{border:2px solid #000}html.hc #toast.vt{border-color:var(--tc)}
 html.hc #pen{color:#a4493d;background:#fff;border:2px solid #a4493d;box-shadow:none}
 html.hc #pz small{color:#000;font-weight:700}
 html.hc #upd{border:2px solid #000;box-shadow:none}html.hc .wnb{border:2px solid #000;box-shadow:none}
@@ -1130,7 +1130,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.10";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.11";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1269,7 +1269,14 @@ showDemo();
 // v: digits (givens included), nt: notes as bit masks, hc: cells filled by a hint (fixed like givens)
 let hzOff=false,P,G,N=9,v,nt,ex,hc=new Set(),sel=-1,fdg=0,nmode=false,hist=[],VAR=[],vBusy=false,errs=new Set(),gSz="mittel",gLv="mittel",gMd="classic",XR=new Set(),KS=new Set(),t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0,cells=[],cache=[],vWarnSig="";
 const isG=i=>P.giv[i]>0,fixed=i=>isG(i)||hc.has(i);
-let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.classList.toggle("vt",!!c);t.style.setProperty("--tc",c||"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+// ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
+// c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
+// On the game screen the message lies in the middle of the title, so it covers neither the head bar nor, with one line, the board.
+let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=document.querySelector(".gs-tt"),r=h&&h.getBoundingClientRect();
+  t.textContent=m;t.classList.toggle("vt",!!col);t.style.setProperty("--tc",col);
+  if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.top/z+Math.max(2,(h.offsetHeight-t.offsetHeight)/2)+"px"}else t.style.top="";
+  t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.max(2200,900+45*String(m).length,+c||0))}
+// ---- End of the messages ----
 function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=szOk(cfg.md,cfg.sz)?cfg.md:"classic",s=SZ[cfg.sz],p=SC.generate(s.N,s.br,s.bc,LVN[cfg.lv],null,null,{mode:m});
   if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
   setup({N:p.N,br:p.br,bc:p.bc,giv:p.giv,sol:p.sol,mode:m,reg:p.reg,cages:p.cages},cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("sd-zn"))},40)}
@@ -1833,6 +1840,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben über dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],
   "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],

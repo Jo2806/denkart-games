@@ -153,9 +153,12 @@ details.wns[open] summary em::after{transform:rotate(-135deg);top:7px}details.wn
 .wnw{width:150px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.wnw b{display:block;font-size:12px;margin-bottom:7px}.wnw i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:5px}.wnw i.s{width:60%}
 #wn .wv{font:500 12px "Geist Mono",monospace;color:var(--gold);letter-spacing:.04em;margin:-6px 0 12px}
 #wnok{width:100%;height:48px;border-radius:14px;background:var(--gold);color:#1b1c1e;font-weight:600;font-size:16px;margin:4px 0 8px}
-#toast{position:fixed;width:max-content;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:calc(90vw / var(--z,1));text-align:center}
-html.gt.gs #toast{top:calc(var(--st) + 64px)}
+/* ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/. Short notes like "Rätsel bereit" always appear at the top: over the title of the game screen (toast() sets the place), elsewhere at the height below. Never over the head bar. */
+#toast{position:fixed;left:50%;top:calc(var(--st) + 44px);transform:translate(-50%,-10px);width:max-content;max-width:min(92%,460px);background:var(--panel);border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2px solid #000}
+#toast.vt,html.hc #toast.vt{border-color:var(--tc)}
+/* ---- End of the messages ---- */
 #modal{position:fixed;inset:0;bottom:calc(-1*var(--gapb,0px));background:rgba(10,10,11,.72);display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:9}
 .card{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:12px 22px calc(22px + var(--bp) + var(--gapb,0px));width:100%;max-width:480px;text-align:center;animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .card.down{animation:dn .24s ease forwards}
@@ -377,7 +380,6 @@ html.lt .wnpic{background:#f5f5f7}
 html.lt .wdev{border-color:#b0b2ba;background:var(--bg)}
 html.lt .k1{background:var(--kb);color:#1d1e22}html.lt .k1.w{background:#c5c7ce}html.lt .k1.cp,html.lt .k1.pp{color:#fff}
 html.lt .k1.st{background:linear-gradient(135deg,#d6d8dd 0 40%,#d9c58f 40% 60%,#d6d8dd 60%)}
-html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}
 html.lt .hp{box-shadow:0 10px 30px rgba(20,22,30,.22)}
 html.lt .hl-h,html.lt .card .w .no{color:#b3402f}
 html.lt #upd{box-shadow:0 10px 30px rgba(40,60,110,.3)}
@@ -877,7 +879,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1279,7 +1281,14 @@ function pzHome(n){if(!pzRun())return goHome();if(busy&&!(n>20)){setTimeout(()=>
 $("pzhp").onclick=()=>{if(Date.now()-pzqT<400)return;$("pzh").hidden=true;goHome()};$("pzhn").onclick=()=>pzSet(false);
 setInterval(()=>{if(!$("game").hidden){tick();save()}},gMd==="zeit"?250:1000);
 setInterval(()=>{if(!$("game").hidden&&gMd==="zeit")tick()},250);
-let tt;function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),ms||1600)}
+// ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
+// c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
+// On the game screen the message lies in the middle of the title, so it covers neither the head bar nor, with one line, the board.
+let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=document.querySelector(".gs-tt"),r=h&&h.getBoundingClientRect();
+  t.textContent=m;t.classList.toggle("vt",!!col);t.style.setProperty("--tc",col);
+  if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.top/z+Math.max(2,(h.offsetHeight-t.offsetHeight)/2)+"px"}else t.style.top="";
+  t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.max(2200,900+45*String(m).length,+c||0))}
+// ---- End of the messages ----
 // Highscores (stored locally in the browser): one list of 20 places per game type and word length.
 // Klassisch keeps the old keys (word length only), the other game types use "type:length".
 const HS_N=20;
@@ -1611,6 +1620,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben über dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],
   "2026-12-25.8":[{h:"Deine Favoriten in der Perlenkette",t:"Auf der Startseite markierst du Spiele mit dem Stern. Die Kette unten zeigt dann nur noch sie und das Hauptmenü."}],
