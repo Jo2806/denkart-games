@@ -491,8 +491,9 @@ html.lt #dkbd{--bg:#f0f0f2;--panel:#fff;--tile:#fff;--ln:#cfd0d6;--ln2:#85888f;-
 .bd-ti::before{content:"";position:absolute;left:0;right:0;top:calc(var(--bd-c)/2 - 1px);height:2px;background:var(--gold);opacity:.75}
 /* "Hauptmenü" alone: nothing to swipe, no string (Jo, 2026-12-25) */
 #dkbd .bd-rw.one{overflow:hidden}.bd-rw.one .bd-ti::before{content:none}
-/* "Hauptmenü" and a single favourite: the string only joins the two. ::after instead of the right padding, which some browsers leave out when scrolling */
-#dkbd .bd-rw.two{padding-right:0}.bd-rw.two::after{content:"";flex:none;width:calc(100% - var(--bd-p))}.bd-rw.two .bd-ti:first-child::before{left:50%}.bd-rw.two .bd-ti:last-child::before{right:50%}
+/* "Hauptmenü" and a single favourite: the string runs through to both edges (Jo, 2026-12-25). ::after stands for the right padding, which some
+   browsers leave out when scrolling, and carries the string on; its shadow does not make the row longer */
+#dkbd .bd-rw.two{padding-right:0}.bd-rw.two::after{content:"";flex:none;width:calc(100% - var(--bd-p));height:2px;margin-top:calc(var(--bd-c)/2 - 1px);background:var(--gold);box-shadow:100vw 0 var(--gold);opacity:.75}.bd-rw.two .bd-ti:first-child::before{left:-100vw}
 #dkbd a{position:relative;display:block;color:var(--tx);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* lay() sets --bd-a: 1 in the middle, 0 one place further. Pearl, ring and name follow it while the finger moves */
 .bd-pc{position:relative;display:grid;place-items:center;width:var(--bd-c);height:var(--bd-c);margin:0 auto;border-radius:50%;background:var(--tile);box-shadow:0 0 0 5px var(--bg);transform:scale(calc(.7 + .3*var(--bd-a,0)));will-change:transform}
