@@ -6,7 +6,10 @@ const DKN=(()=>{const CUR="CUR_",L={
   bruecken:["Ha|shi","Brü|cken"],slitherlink:["Slither|link","Rund|weg"],
   wordle:["Word|le","Word|le"],kazu:["Ka|zu","Ziel|zahl"],
   schiffe:["Bima|ru","Schif|fe"],hanjie:["Han|jie","Nono|gramm"],
-  tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"]
+  tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"],
+  michi:["Mi|chi","Zahlen|weg"],skyline:["Sky|line","Sky|line"],
+  akari:["Aka|ri","Lam|pen"],senro:["Sen|ro","Glei|se"],
+  kagami:["Kaga|mi","Spie|gel"],meirei:["Mei|rei","Robo|ter"]
 };
 const de=()=>{try{return localStorage.getItem("dk-nam")!=="ja"}catch(e){return true}},
   pl=s=>s.replace("|",""),
