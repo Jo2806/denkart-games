@@ -93,7 +93,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
 .gl{stroke:var(--gl);fill:none}
 @keyframes hin{0%,35%{stroke:var(--hin)}}
-#pal{display:flex;gap:4px;flex:none}
+/* Two rows as in Bimaru: what a tap sets, and below it the three keys */
+#pal{display:flex;flex-direction:column;gap:6px;flex:none}.pr{display:flex;gap:4px}.pr>.pb{padding:0}
+#pls .pb{height:54px;flex-direction:column;gap:4px;font-size:8.5px;letter-spacing:-.01em}#pls .pb b{height:24px;align-items:center}
+.pb.on{border-color:var(--gold);background:var(--gold-d)}html.lt #pls .pb.on b{color:var(--gold)}
+#pls svg.tk{width:27px;height:27px;display:block;fill:none;stroke-linecap:round}#pls .tk path{fill:none;stroke:currentColor}#pls .tk .ti{opacity:.55}
 .pb{flex:1;min-width:0;height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);padding:0}
 .pb b{display:flex;color:var(--tx)}
 .pb:disabled{opacity:.3}
@@ -246,7 +250,7 @@ html.hc .main.ghost,html.hc #res{background:#fff;color:#000;border:2px solid #00
 html.hc #mb #cf.ghost{border:2px solid #000}
 html.hc .main.dng{color:#fff}
 html.hc .len,html.hc .ib,html.hc .pb,html.hc .hx,html.hc .hsx0,html.hc .tho{border:2px solid #000;background:#fff;color:#000}
-html.hc .pb{font-weight:600}html.hc .len small{opacity:1}
+html.hc .pb{font-weight:600}html.hc #pls .pb{font-size:8px;letter-spacing:-.05em}html.hc #pls .pb.on{background:#fff4c2;box-shadow:inset 0 0 0 2px #000}html.hc #pls .pb.on b{color:#000}html.lt #pls .pb.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}html.hc .len small{opacity:1}
 html.hc .len.on,html.hc .tho.on,html.hc .mo.on,html.hc .hmd,html.hc .wmenu div.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
 html.hc .len.on{font-weight:700}
  /* gleicht den dickeren Rahmen aus */
@@ -648,9 +652,12 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
   <div id="pal" class="ctl">
+    <div class="pr" id="pls" role="group" aria-label="Was ein Tipp setzt"></div>
+    <div class="pr">
     <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
     <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
+    </div>
   </div>
   <!-- Nach Spielende statt der Tasten: Ergebnisleiste und die Wege weiter -->
   <div id="endb" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neues Rätsel</button></div></div>
@@ -855,7 +862,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-25.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1095,7 +1102,7 @@ function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesuc
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;SOL=p.sv;FIX=fixOf(p);
   st=fresh(p);if(state&&state.length===st.length)st=state.map((v,c)=>FIX[c]||v);
-  hist=[];errs=new Set();hin=new Set();won=false;endOff();hl=-1;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];errs=new Set();hin=new Set();won=false;setTool(TT);endOff();hl=-1;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
 function render(){
@@ -1122,10 +1129,17 @@ function stick(){const e=$("stk"),b=$("brd");stZ=null;if(!P||zk<=1||won){if(e.fi
     +["r","c"].map(k=>'<g clip-path="url(#sk'+k+')">'+N.map(([q,n],i)=>(i<P.w)===(k==="c")?numTx(q,n,false,fs,k==="c"?at(zx,i):(z.r/2).toFixed(1),k==="c"?(z.b/2).toFixed(1):at(zy,i-P.w)):"").join("")+"</g>").join("")
     +(P.mode==="kurven"?curveIc(z.r/2,z.b/2,CS*.5*f):"")+'<path d="M'+z.r+" "+(h+8)+"V"+z.b+"H"+(w+8)+'" fill="none" stroke="var(--is)" stroke-width="1.4"/>'}
 // ---- Input ----
-// Tap: cross, sleepers, empty (the cross first, as in Slitherlink; Jo, 2026-12-24). A tap on track takes this piece away.
+// Keys for the shapes as in Bimaru (Jo, 2026-12-25): the first tap on a cell sets the chosen piece, more taps on it go on through the row.
 // Swipe from cell to cell: lays track, also over crosses and sleepers. Swiping along the track takes it away again; going back undoes the swipe.
+// With "Kreuz" a swipe puts crosses into empty cells, with "Löschen" it empties the cells.
 // Long press (0.45 s) on track: the whole piece lights up as long as the finger stays down
-let drag=null,hl=-1,lpT=0;
+let drag=null,hl=-1,lpT=0,tool=TT,lastCyc=-1;
+// [state of the cell, label, name for screen readers], in the order of the row and of the taps
+const TOOLS=[[XX,"Kreuz","Kreuz, hier liegt nichts"],[TT,"Gleis","Schwellen, Gleis in unbekannter Richtung"],[5,"Gerade","Gerade senkrecht"],[10,"Gerade","Gerade waagerecht"],[6,"Kurve","Kurve rechts und unten"],[12,"Kurve","Kurve links und unten"],[9,"Kurve","Kurve links und oben"],[3,"Kurve","Kurve rechts und oben"],[0,"Löschen","Löschen"]];
+const toolIc=v=>v?'<svg class="tk" viewBox="-.53 -.53 1.06 1.06" aria-hidden="true">'+(v===XX?'<path stroke-width=".09" d="M-.24-.24L.24 .24M.24-.24L-.24 .24"/>':v===TT?'<path stroke-width=".09" d="'+SLEEP+'"/>':track(v))+"</svg>":IC("erase",25);
+$("pls").innerHTML=TOOLS.map(([v,l,a])=>'<button class="pb" data-t="'+v+'" aria-label="'+a+'"><b>'+toolIc(v)+"</b>"+l+"</button>").join("");
+function setTool(v){tool=v;lastCyc=-1;$("pls").querySelectorAll(".pb").forEach(b=>{const on=+b.dataset.t===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+$("pls").onclick=e=>{const b=e.target.closest(".pb");if(b&&!won&&!pzAt)setTool(+b.dataset.t)};
 function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect();return[(e.clientX-r.left)/r.width*(P.w+PL+PE)-PL,(e.clientY-r.top)/r.height*(P.h+PL+PE)-PL]}
 const cellAt=(x,y)=>{x=Math.floor(x);y=Math.floor(y);return x<0||y<0||x>=P.w||y>=P.h?-1:y*P.w+x};
 const opp=d=>d^2;
@@ -1147,6 +1161,8 @@ function swipe(x,y){for(let n=0;n<4;n++){const v=drag.v,dx=x-v%P.w-.5,dy=y-(v/P.
     if(drag.del){if(on)unlink(v,d)}
     else{join(v,d,drag.came);if(!FIX[e])st[e]=maxOf(P,e)===1?(st[e]&15&&!(st[e]>>opp(d)&1)&&[0,1,2,3].forEach(k=>st[e]>>k&1&&unlink(e,k)),1<<opp(d)):st[e]&15|1<<opp(d)}
     drag.v=e;drag.came=opp(d);drag.ch=true}}
+// One point of a swipe with "Kreuz" or "Löschen"
+function paint(x,y){const c=cellAt(x,y);if(c<0||FIX[c]||(tool?st[c]||P.sp[c]:!st[c]))return;put(c,tool);drag.ch=drag.pnt=true}
 // One finger always draws, also on the enlarged board; two fingers zoom and move
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>false,
   set:()=>{$("brd").style.transform=zk>1?zCss():"";stick()},
@@ -1192,12 +1208,14 @@ $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e
 $("bd").addEventListener("pointermove",e=>{if(!drag||!e.isPrimary)return;
   for(const q of e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]){const [x,y]=pt(q);
     if(!drag.far){if(Math.hypot(x-drag.x,y-drag.y)<.3)continue;drag.far=true;clearTimeout(lpT)}
-    const n=Math.ceil(Math.hypot(x-drag.lx,y-drag.ly)/.12);for(let k=1;k<=n;k++)swipe(drag.lx+(x-drag.lx)*k/n,drag.ly+(y-drag.ly)*k/n);drag.lx=x;drag.ly=y}
+    const n=Math.ceil(Math.hypot(x-drag.lx,y-drag.ly)/.12),go=tool===XX||!tool?paint:swipe;if(go===paint)paint(drag.x,drag.y);for(let k=1;k<=n;k++)go(drag.lx+(x-drag.lx)*k/n,drag.ly+(y-drag.ly)*k/n);drag.lx=x;drag.ly=y}
   if(drag.ch){drag.ch=false;errs=new Set();hin=new Set();render()}});
 function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(hl>=0){hl=-1;render();return}
   if(!drag)return;const d=drag;drag=null;
   if(e.type!=="pointerup"){st=d.old;render();return}
-  if(!d.path.length){if(!d.far)cycle(d.c);return}
+  if(d.far)lastCyc=-1;
+  if(d.pnt){hist.push(d.old);moved();return}
+  if(!d.path.length){if(!d.far)tap(d.c);return}
   // The swipe ended in a cell that is already full: the last step does not count
   if(!d.del&&SR.PC(st[d.v]&15)>maxOf(P,d.v))st=d.path.pop().st;
   if(!d.del){for(const q of d.path)snap(q.v);snap(d.v)}
@@ -1205,20 +1223,31 @@ function up(e){if(!e.isPrimary)return;clearTimeout(lpT);if(hl>=0){hl=-1;render()
   hist.push(d.old);moved()}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 function moved(){errs=new Set();hin=new Set();render();save();fin()}
-function cycle(c){if(FIX[c])return toast(P.sp[c]&&P.sp[c].t==="x"?"Die Brücke ist vorgegeben":"Dieses Stück ist vorgegeben");
-  const old=st.slice();
-  if(st[c]&15)for(let d=0;d<4;d++){if(st[c]>>d&1)unlink(c,d)}
-  else if(P.sp[c])return toast("Hier liegt auf jeden Fall ein Gleis. Wische darüber");
-  else st[c]=st[c]&XX?TT:st[c]&TT?0:XX;
-  hist.push(old);moved()}
-$("un").onclick=()=>{if(won||!hist.length)return;st=hist.pop();errs=new Set();hin=new Set();render();save()};
+// Signs with a free end (A, B, tunnel, switch) turn towards the piece beside them, and away again when it goes
+const isEnd=c=>P.sp[c]&&P.sp[c].t!=="st"&&P.sp[c].t!=="x"&&!FIX[c];
+const inside=(c,v)=>[0,1,2,3].every(d=>!(v>>d&1)||SR.nb(P,c,d)>=0);
+function put(c,v){st[c]=v;for(let d=0;d<4;d++){const e=SR.nb(P,c,d);if(e<0||!isEnd(e))continue;
+    if(!((v&15)>>d&1))st[e]&=~(1<<opp(d));else if(SR.PC(st[e]&15)<maxOf(P,e))st[e]|=1<<opp(d)}}
+function tap(c){if(FIX[c])return toast(P.sp[c]&&P.sp[c].t==="x"?"Die Brücke ist vorgegeben":"Dieses Stück ist vorgegeben");
+  const old=st.slice(),q=P.sp[c];let v;
+  if(q&&(tool===XX||tool===TT&&q.t==="st"&&c!==lastCyc))return toast("Hier liegt auf jeden Fall ein Gleis. Wähle eine Form");
+  if(isEnd(c)){
+    // A sign: every tap turns its track to the next possible side; a half connected switch is completed first
+    const L=[0];for(let m=1;m<16;m++)if(SR.PC(m)===maxOf(P,c)&&inside(c,m))L.push(m);
+    const m=st[c]&15,i=L.indexOf(m);v=!tool?0:i<0?L.find(x=>(x&m)===m)||0:L[(i+1)%L.length]}
+  else{const L=TOOLS.map(t=>t[0]).filter(v=>inside(c,v&15)&&!(q&&v>15));
+    if(c===lastCyc||st[c]===tool)v=L[(L.indexOf(st[c])+1)%L.length];
+    else if(!L.includes(tool))return toast("Diese Form würde aus dem Feld führen");
+    else v=tool}
+  lastCyc=c;if(v===st[c])return;put(c,v);hist.push(old);moved()}
+$("un").onclick=()=>{if(won||!hist.length)return;lastCyc=-1;st=hist.pop();errs=new Set();hin=new Set();render();save()};
 const isBad=(v,c)=>!!((st[c]&15&~v)||(v&&st[c]&XX)||(!v&&st[c]&TT));
 // Hint: first corrects a mistake, otherwise lays a missing piece (+30 s)
 $("hi").onclick=()=>{if(won||pzAt)return;const wrong=[],miss=[];SOL.forEach((v,c)=>{if(isBad(v,c))wrong.push(c);else if(v&&(st[c]&15)!==v)miss.push(c)});
   const L=wrong.length?wrong:miss;if(!L.length)return toast("Nichts mehr zu tun");
   // Prefer a missing piece that continues the track
   let c=L[rnd(L.length)];if(!wrong.length){const near=miss.filter(c=>[0,1,2,3].some(d=>{const e=SR.nb(P,c,d);return SOL[c]>>d&1&&st[e]>>opp(d)&1}));if(near.length)c=near[rnd(near.length)]}
-  hist.push(st.slice());
+  lastCyc=-1;hist.push(st.slice());
   if(wrong.length){for(let d=0;d<4;d++)if((st[c]&15&~SOL[c])>>d&1)unlink(c,d);if(!SOL[c])st[c]=XX;else if(!(st[c]&15))st[c]=TT}
   else for(let d=0;d<4;d++)if(SOL[c]>>d&1){join(c,d,-1);const e=SR.nb(P,c,d);join(e,opp(d),-1);snap(e)}
   hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set([c]);render();save();{const f=v=>(v+PL)*CS,x=c%P.w,y=c/P.w|0;zShow(f(x-1.3),f(y-1.3),f(x+1.5),f(y+1.5))}
@@ -1274,9 +1303,12 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow(hNr(3,"ok"),"ist erreicht: "+(gMd==="kurven"?"Genau so viele Kurven liegen dort.":"Auf genau so vielen Feldern liegt Gleis.")+(hc?" Die Zahl wird grau.":" Die Zahl wird gold."))+
   hRow(hNr(3,"ov"),"ist überschritten: Dort liegt schon zu viel.")+
   '<h3 class="sc">Bedienung</h3>'+
-  hRow(hSv(hSq+track(6)),"<b>Wischen</b> von Feld zu Feld verlegt das Gleis, auch um Ecken und über Kreuze. Wischst du über ein Gleis, verschwindet es wieder.")+
-  hRow(hSv(hSq+'<path class="xx" stroke-width=".07" d="'+CROSSP+'"/>'),"<b>Antippen</b> setzt ein Kreuz: Hier liegt nichts.")+
-  hRow(hSv(hSq+'<path class="ti" stroke-width=".075" d="'+SLEEP+'"/>'),"<b>Nochmal antippen</b> legt Schwellen: Hier liegt Gleis, du weißt nur noch nicht, in welche Richtung. Beim dritten Mal ist das Feld wieder leer. Antippen auf einem Gleis nimmt es weg.")+
+  hRow(hSv(hSq+track(5)),"<b>Antippen</b> setzt das Teil, das du unten gewählt hast. Tippst du dasselbe Feld nochmal an, kommt das nächste Teil der Reihe.")+
+  hRow(hSv(hSq+track(6)),"<b>Wischen</b> von Feld zu Feld verlegt das Gleis am Stück, auch um Ecken und über Kreuze. Wischst du über ein Gleis, verschwindet es wieder.")+
+  hRow(hSv(hSq+'<path class="xx" stroke-width=".07" d="'+CROSSP+'"/>'),"<b>Kreuz:</b> Hier liegt nichts. Mit dieser Taste setzt Wischen Kreuze in alle leeren Felder.")+
+  hRow(hSv(hSq+'<path class="ti" stroke-width=".075" d="'+SLEEP+'"/>'),"<b>Gleis:</b> Hier liegt Gleis, du weißt nur noch nicht, in welche Richtung.")+
+  hRow(hSv('<rect class="sg" stroke-width=".055" x="-.31" y="-.31" width=".62" height=".62" rx=".17"/><text class="bt" font-size=".42" y=".15">A</text>'),"<b>Schilder</b> verbinden sich mit dem Gleis daneben. Antippen dreht ihren Anschluss.")+
+  hRow(IC("erase",22),"<b>Löschen</b> leert ein Feld, beim Wischen auch mehrere.",1)+
   hRow(hSv(hSq+'<g class="cm">'+track(6)+"</g>"),"<b>Gedrückt halten</b> auf einem Gleis zeigt in Blau, was schon zusammenhängt, und oben rechts, wie viele Felder es sind.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern, mit einem verlegst du weiter. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
@@ -1477,7 +1509,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-25.1":[{img:"first",h:"Das Spiel „Gleise“ ist da",t:"Verlege ein Gleis von A nach B. Die Zahlen am Rand sagen, wie viele Felder je Zeile und Spalte belegt sind. Zehn Spielarten, vier Größen, drei Stufen."}]
+  "2026-12-25.2":[{img:"first",h:"Das Spiel „Gleise“ ist da",t:"Verlege ein Gleis von A nach B. Die Zahlen am Rand sagen, wie viele Felder je Zeile und Spalte belegt sind. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 // ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.
