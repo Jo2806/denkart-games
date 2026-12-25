@@ -94,16 +94,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #bd svg{display:block;touch-action:none;overflow:visible;-webkit-touch-callout:none}
 .gl{stroke:var(--gl)}
 #pal{display:flex;flex-direction:column;gap:6px;flex:none}#pal .pb{gap:4px;font-size:12.5px}#pal .pb svg{width:22px;height:22px}
-/* What a tap enters: lamp or cross as one switch above the keys, as in Hanjie */
+/* What a tap enters: lamp or cross, keys like the ones below (.pb); the chosen one has a gold frame */
 #pal .pr{display:flex;gap:4px}
-#pal #cols{gap:2px;padding:3px;border-radius:14px;background:var(--gs-pg)}
-#cols button{flex:1;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;border:1px solid transparent;border-radius:11px;background:none;font-size:13.5px;font-weight:500;color:var(--dim);transition:background-color .18s,border-color .18s,color .18s}
-#cols svg{display:block;flex:none}
-#cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
-.swx{width:19px;height:19px;border-radius:5px;color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px #74757b}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
-html.lt #pal #cols{background:#e1e3e8}html.lt #cols button{color:var(--gs-md)}html.lt #cols .on{border-color:#b38a2c;color:var(--gold);box-shadow:inset 0 0 0 1px #b38a2c}
-html.hc #pal #cols{background:#fff;border:2px solid #000;padding:2px}html.hc #cols button{color:#000;font-weight:600}html.hc #cols .on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .swx,html.hc #cols .on .swx{color:#000;box-shadow:0 0 0 1.5px #000}
-@media(prefers-reduced-motion:reduce){#cols button{transition:none}}
+#cols svg{display:block;flex:none}#cols .pb{transition:background-color .18s,border-color .18s,color .18s}
+.gs-keys #cols .on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+#pal #cols .pb{gap:7px}#pal #cols .swx{width:19px;height:19px}.swx{border-radius:5px;color:var(--gs-tx);box-shadow:inset 0 0 0 1.5px #74757b}#cols .on .swx{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+html.lt .gs-keys #cols .on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.hc .gs-keys #cols .on{background:#fff4c2;border-color:#000;color:#000;box-shadow:inset 0 0 0 1px #000}html.hc .swx,html.hc #cols .on .swx{color:#000;box-shadow:0 0 0 1.5px #000}
+@media(prefers-reduced-motion:reduce){#cols .pb{transition:none}}
 @media(max-width:374px){#pal .pb{gap:3px;font-size:11px}#pal .pb svg{width:18px;height:18px}}
 .pb{flex:1;min-width:0;height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);padding:0}
 .pb b{display:flex;color:var(--tx)}
@@ -443,8 +441,8 @@ html.lt #pzh,html.lt #pzx{box-shadow:0 1px 2px rgba(20,22,30,.12),0 6px 16px rgb
 /* Keys */
 .gs-keys .nb,.gs-keys .pb,.gs-keys .k.go,.gs-keys #res,.gs-keys .main{border-radius:16px}.gs-keys .k{border-radius:11px}.gs-keys .pb b{color:var(--tx)}
 html:not(.lt):not(.hc) .gs-keys .nb,html:not(.lt):not(.hc) .gs-keys .pb,html:not(.lt):not(.hc) .gs-keys #res{background-color:var(--gs-key);border-color:transparent}
-html:not(.lt):not(.hc) .gs-keys .nb.on{background-color:var(--gold-d);border-color:var(--gold)}
-html:not(.lt):not(.hc) .gs-keys .pb.on,html:not(.lt):not(.hc) .gs-keys .pb.on b{background-color:#ece8df;color:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc:not(.an){background:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc.an{border-color:#1b1c1e}
+html:not(.lt):not(.hc) .gs-keys .nb.on,html:not(.lt):not(.hc) .gs-keys #cols .on{background-color:var(--gold-d);border-color:var(--gold)}
+html:not(.lt):not(.hc) .gs-keys .pb.on:not([data-c]),html:not(.lt):not(.hc) .gs-keys .pb.on b{background-color:#ece8df;color:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc:not(.an){background:#1b1c1e}html:not(.lt):not(.hc) .gs-keys .pb.on .pc.an{border-color:#1b1c1e}
 /* "Prüfen" looks like the other keys and turns gold (class due) once there is something complete to check: the word, the grid, all islands, the fleet */
 .gs-keys #ck,.gs-keys .k.go{transition:background-color .25s,color .25s}
 .gs-keys #ck.due,html:not(.lt):not(.hc) .gs-keys #ck.due{background:var(--gs-m);border-color:var(--gs-m)}.gs-keys #ck.due,.gs-keys #ck.due b{color:var(--gs-mx)}html.lt .gs-keys #ck.due{border-color:#c9a447}html.hc .gs-keys #ck.due{border-color:#000}
@@ -879,7 +877,7 @@ let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").
 // On a lit cell the cross is left out, because the dot already says it.
 // tool: what a tap enters (2 gold lamp, 4 violet lamp, 1 cross), col: lamp chosen last, lc: cell the current taps work on
 let tool=2,col=2,lc=-1;
-function palUI(){const b=(t,n,i)=>'<button data-c="'+t+'">'+i+"<span>"+n+"</span></button>",l=k=>'<svg viewBox="-.4 -.42 .8 .84" width="25" height="26" aria-hidden="true">'+bulb(k)+"</svg>",two=gMd==="zwei";
+function palUI(){const b=(t,n,i)=>'<button class="pb" data-c="'+t+'">'+i+"<span>"+n+"</span></button>",l=k=>'<svg viewBox="-.4 -.42 .8 .84" width="25" height="26" aria-hidden="true">'+bulb(k)+"</svg>",two=gMd==="zwei";
   $("cols").innerHTML=b(2,two?(document.documentElement.classList.contains("hc")?"Schwarz":"Gold"):"Lampe",l(2))+(two?b(4,"Violett",l(4)):"")+b(1,"Kreuz",'<svg class="swx" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.200 6.200l6.600 6.600m0-6.600l-6.600 6.600"/></svg>');colUI()}
 function colUI(){for(const b of $("cols").children){const on=+b.dataset.c===tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
 $("cols").onclick=e=>{const b=e.target.closest("button");if(b&&!won&&!pzAt){tool=+b.dataset.c;if(tool>1)col=tool;lc=-1;colUI()}};
@@ -1214,7 +1212,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-25.2":[{h:"Lampe oder Kreuz wählen",t:"Über den Tasten wählst du, was ein Tipp einträgt. Tippst du dasselbe Feld weiter an, geht es von dort aus reihum."}],
+  "2026-12-25.3":[{h:"Lampe oder Kreuz wählen",t:"Über den Tasten wählst du, was ein Tipp einträgt. Tippst du dasselbe Feld weiter an, geht es von dort aus reihum."}],
   "2026-12-25.1":[{img:"first",h:"Akari ist da",t:"Stelle Lampen auf, bis jedes Feld hell ist. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
