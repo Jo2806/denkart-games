@@ -783,8 +783,8 @@ function render(){
   // Counter = computers connected to their server
   const L=NW.light(P,G,rotOf(st)).L,own=new Map(P.own||[]),n=CMP.length,ok=CMP.filter(c=>L[c][0]>=0&&(!own.has(c)||own.get(c)===L[c][0])).length;
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+ok+"</b> von "+n+" Computern",ok/n);
-  // "Prüfen" turns gold when every computer has a connection but the puzzle is not solved
-  $("ck").classList.toggle("due",!won&&CMP.every(c=>L[c][0]>=0));
+  // "Prüfen" turns gold when every computer has a connection, the puzzle is not solved and there are locked cells to check
+  $("ck").classList.toggle("due",!won&&st.some(v=>v&LK)&&CMP.every(c=>L[c][0]>=0));
   $("un").disabled=!hist.length||won}
 function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(G.W+2*pd),(bd.clientHeight-16)/(G.H+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
@@ -796,8 +796,8 @@ function pt(e){const r=$("brd").querySelector("svg").getBoundingClientRect(),pd=
 function cellAt(x,y){let b=-1,bd=G.hex?.62:.72;G.P.forEach((q,c)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;b=c}});return b}
 const both=c=>{const b=mate(P,c);return b<0?[c]:[c,b]},isFix=c=>!!P.fix&&P.fix.includes(c);
 function turnCell(c,k){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");if(st[c]&LK)return toast("Gesperrt. Gedrückt halten löst die Sperre");
-  hist.push(st.slice());trn=new Map();for(const q of both(c)){st[q]=((st[q]&15)+k+G.K)%G.K|TC;trn.set(q,k)}moved()}
-function lockCell(c){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");hist.push(st.slice());const on=!(st[c]&LK);for(const q of both(c))st[q]=on?st[q]|LK|TC:st[q]&~LK;
+  hist.push(st.slice());trn=new Map();for(const q of both(c)){st[q]=((st[q]&15)+k+G.K)%G.K;trn.set(q,k)}moved()}
+function lockCell(c){if(isFix(c))return toast("Dieses Feld ist festgeschraubt");hist.push(st.slice());const on=!(st[c]&LK);for(const q of both(c))st[q]=on?st[q]|LK:st[q]&~LK;
   try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}errs=new Set();hin=new Set();render();save()}
 // One finger always turns, also on the enlarged board; two fingers zoom and move
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>false,
@@ -848,13 +848,13 @@ $("un").onclick=()=>{if(won||!hist.length)return;st=hist.pop();errs=new Set();hi
 // Hint: turns one cell into the right place and locks it (+30 s). First a locked cell that is wrong, otherwise one next to the connected part
 $("hi").onclick=()=>{if(won||pzAt)return;const bad=[...st.keys()].filter(c=>!right(P,G,st,c));if(!bad.length)return toast("Nichts mehr zu tun");
   const lk=bad.filter(c=>st[c]&LK),L=NW.light(P,G,rotOf(st)).L,near=bad.filter(c=>L[c].some(n=>n>=0)||G.nb[c].some(o=>o>=0&&L[o].some(n=>n>=0))),q=lk.length?lk:near.length?near:bad,c=q[rnd(q.length)];
-  hist.push(st.slice());trn=new Map();for(const b of both(c)){let k=SOL[b]-(st[b]&15);if(k>G.K/2)k-=G.K;if(k<-G.K/2)k+=G.K;trn.set(b,k);st[b]=SOL[b]|LK|TC}
+  hist.push(st.slice());trn=new Map();for(const b of both(c)){let k=SOL[b]-(st[b]&15);if(k>G.K/2)k-=G.K;if(k<-G.K/2)k+=G.K;trn.set(b,k);st[b]=SOL[b]|LK}
   hints++;t0-=30000;penFx();tickT();errs=new Set();hin=new Set(both(c));render();save();{const[x,y]=G.P[c],k=padOf(P),f=v=>(v+k)*CS;zShow(f(x-1),f(y-1),f(x+1),f(y+1))}
   toast(lk.length?"Fehler korrigiert":"Feld richtig gedreht und gesperrt");fin()};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
-// Check: marks the cells the player has turned or locked and that are not right yet
-$("ck").onclick=()=>{if(won||pzAt)return;const all=[...st.keys()].filter(c=>st[c]&TC);errs=new Set(all.filter(c=>!right(P,G,st,c)));render();
-  toast(!all.length?"Du hast noch kein Feld gedreht":errs.size?errs.size+(errs.size===1?" Feld stimmt":" Felder stimmen")+" noch nicht":"Bisher alles korrekt")};
+// Check: marks the locked cells that are not right (Jo, 2026-12-25: only locked cells, all others stay out)
+$("ck").onclick=()=>{if(won||pzAt)return;const all=[...st.keys()].filter(c=>st[c]&LK);errs=new Set(all.filter(c=>!right(P,G,st,c)));render();
+  toast(!all.length?"Du hast noch kein Feld gesperrt":errs.size?errs.size+(errs.size===1?" gesperrtes Feld stimmt":" gesperrte Felder stimmen")+" nicht":all.length===1?"Das gesperrte Feld stimmt":"Alle gesperrten Felder stimmen")};
 function fin(){if(won||!NW.solved(P,G,rotOf(st)))return;won=true;zOff();tEnd=Date.now();drag=null;render();ls.del("ts-game");
   const ms=tEnd-t0,k="ts-n-"+gLv,b="ts-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
@@ -911,7 +911,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> dreht ein Feld richtig und sperrt es. Das kostet 30 Sekunden.",1)+
-  hRow(IC("check",22),"<b>Prüfen</b> umrahmt Felder rot, die du schon gedreht oder gesperrt hast und die noch nicht stimmen.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> umrahmt gesperrte Felder rot, die nicht stimmen. Alle anderen Felder bleiben außen vor.",1)+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Der Rand und die Nachbarfelder verraten dir fast alles.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Zusätzlich darauf achten, dass kein Kreis entsteht und nichts vom Server abgeschnitten wird.")+
@@ -1099,6 +1099,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-25.5":[{h:"Prüfen nur für gesperrte Felder",t:"„Prüfen“ zeigt Fehler jetzt nur noch bei Feldern, die du gesperrt hast. Zu allen anderen verrät es nichts."}],
   "2026-12-25.3":[{h:"„Hauptmenü“ in der Mitte",t:"Die Perlenkette steht beim Öffnen immer auf „Hauptmenü“, von dort wischst du zu jedem Spiel. Der Knopf „Alle Spiele“ entfällt, alles rückt etwas nach unten."}],
   "2026-12-25.2":[{h:"Ring in der Perlenkette",t:"Der Ring, der beim Wischen nach außen läuft, ist oben nicht mehr abgeschnitten."}],
   "2026-12-25.1":[{h:"Neuer Startbildschirm",t:"Alles ist kleiner und luftiger. Größe und Schwierigkeit wählst du jetzt auf einer Linie: Punkt antippen oder daran entlangziehen. Darunter starten zwei runde Knöpfe das Spiel."}],
