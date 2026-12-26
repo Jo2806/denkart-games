@@ -36,51 +36,60 @@ const icS=(k,w)=>'<svg width="'+(w||28)+'" height="'+(w?w*.857:24)+'" viewBox="-
 const cmdS=c=>'<svg width="46" height="24" viewBox="-23 -12 46 24" aria-hidden="true">'+cmdG(c)+"</svg>";
 // ---- The board ----
 // Chip with a command. st: "" from the start, back = from the target, free, cur = next, gap, fix; bad, hin = marks
-function chip(x,y,w,h,c,q,a){if(q.st==="no")return'<g transform="translate('+f2(x)+" "+f2(y)+')" color="var(--m-e)">'+lnP("M-7-3H7M-7 4H7M4-9L-4 10",2.4)+"</g>";
+function chip(x,y,w,h,c,q,a){
   const st=q.st,e=!c,g=st==="back"||st==="cur"||st==="gap",on=q.bad?"var(--m-e)":g||q.hin?"var(--m-g)":e?"var(--m-c)":st==="fix"?"var(--m-0)":"var(--m-kl)";
   return'<g class="'+(q.hin?"hin":"")+(q.nw?" nw":"")+'"'+(a||"")+'><g transform="translate('+f2(x)+" "+f2(y)+')" color="'+(q.bad?"var(--m-e)":st==="back"||e&&g?"var(--m-g)":"var(--tx)")+'"><rect x="'+f2(-w/2)+'" y="'+f2(-h/2)+'" width="'+f2(w)+'" height="'+f2(h)+'" rx="10" fill="'+(e?(st==="cur"?"var(--m-gf)":"transparent"):st==="fix"?"none":"var(--m-k)")+'" stroke="'+on+'" stroke-width="'+(st==="cur"||q.bad||q.hin?2:1.4)+'"'+(e&&st!=="cur"?' stroke-dasharray="4 4"':"")+"/>"
     +(c?"<g"+(h<28&&w>40?' transform="scale('+f2(h/29)+')"':"")+">"+cmdG(c,h>w)+"</g>":st==="gap"||q.sel?tx("?",16):"")+"</g></g>"}
 // Row of cells. v: 0 and 1, or null while unknown
 function cells(x,y,cw,ch,gap,v,n,col){let s="";const p=Math.max(1.1,cw*.07);for(let i=0;i<n;i++){const X=x+i*cw+(i>=n/2?gap:0),on=v&&v[i];
   s+='<rect x="'+f2(X+p)+'" y="'+f2(y-ch/2)+'" width="'+f2(cw-2*p)+'" height="'+f2(ch)+'" rx="'+f2(Math.min(cw*.2,8))+'" fill="'+(on?col:"none")+'" stroke="'+(on?col:v?"var(--m-0)":"var(--m-c)")+'" stroke-width="'+(cw<18?1.1:1.4)+'"'+(v?"":' stroke-dasharray="3 4"')+"/>"}return s}
+// The last command is used and the pattern does not fit: one cell shows both, own pattern above (a), wanted one below (b), so the board keeps its rows. b null = only the upper half
+function duo(x,y,w,h,a,b){const g=Math.max(1.2,h*.05),k=(h-g)/2,q=(Y,on,c)=>'<rect x="'+f2(x)+'" y="'+f2(Y)+'" width="'+f2(w)+'" height="'+f2(k)+'" rx="'+f2(Math.min(w,k)*.2)+'" fill="'+(on?c:"none")+'" stroke="'+(on?c:"var(--m-0)")+'" stroke-width="1.1"/>';
+  return q(y,a,"var(--m-1)")+(b==null?"":q(y+k+g,b,"var(--m-g)")+(a!==b?'<rect x="'+f2(x-1)+'" y="'+f2(y-1)+'" width="'+f2(w+2)+'" height="'+f2(h+2)+'" rx="'+f2(Math.min(w*.2,8)+1)+'" fill="none" stroke="var(--m-e)" stroke-width="1.8"/>':""))}
 const sTx=(x,y,t,c,s)=>'<text x="'+f2(x)+'" y="'+f2(y)+'" font-size="'+(s||14)+'" font-weight="600" text-anchor="middle" font-family="Geist,sans-serif" fill="'+c+'">'+t+"</text>";
 const frame=(x,y,w,h,c,d)=>'<rect x="'+f2(x)+'" y="'+f2(y)+'" width="'+f2(w)+'" height="'+f2(h)+'" rx="12" fill="none" stroke="'+c+'" stroke-width="1.8"'+(d?' stroke-dasharray="5 4"':"")+"/>";
-// What there is to see: rows [{v: pattern or null, t: f start side, b target side, e unknown, side, meet}], chips between them [{c, st, i, side}], cur: active row
+// What there is to see: rows [{v: pattern or null, t: f start side, b target side, e unknown, side, meet}], chips between them [{c, st, i, side}], cur: active row. x: own pattern and wanted one [a, b] in the row where they do not fit
 function view(p,R,o){o=o||{};const{F,B}=BM.sides(p,R),won=!!o.won,Q=[],C=[];
   if(R.c){const N=R.c.length,all=R.c.every(Boolean);for(let i=0;i<=N;i++){const f=i<F.length,b=i>=N+1-B.length;Q.push(i===N?{v:p.g,t:"b"}:f?{v:F[i],t:"f"}:b?{v:B[i-(N+1-B.length)],t:"b"}:{v:null,t:"e"})}
-    R.c.forEach((c,i)=>C.push({c,i,sel:!won&&i===R.sel,st:p.pre[i]?"fix":!won&&i===R.sel&&!c?"cur":c?"":"gap",gap:!p.pre[i]}));return{Q,C,cur:null,off:all&&!won&&F[N]!==p.g}}
-  const nf=R.f.length,nb=R.b.length,fr=Math.max(0,p.lim-nf-nb),side=R.side||"f",cm=q=>BM.cmdOf(p,q);
+    R.c.forEach((c,i)=>C.push({c,i,sel:!won&&i===R.sel,st:p.pre[i]?"fix":!won&&i===R.sel&&!c?"cur":c?"":"gap",gap:!p.pre[i]}));if(all&&!won)Q[N].x=[F[N],p.g];return{Q,C,cur:null}}
+  const B0={},nf=R.f.length,nb=R.b.length,fr=Math.max(0,p.lim-nf-nb),side=R.side||"f",cm=q=>BM.cmdOf(p,q);
   F.forEach(v=>Q.push({v,t:"f",side:"f"}));R.f.forEach((c,i)=>C.push({c:cm(c),st:"",side:"f",i}));
   if(won){// both sides have met: the pattern stands there once
     if(nb)B.shift();else Q.pop();if(!nb)Q.push({v:p.g,t:"b"})}
   else{for(let i=0;i<fr-1;i++)Q.push({v:null,t:"e"});for(let i=0;i<fr;i++)C.push({st:i===(side==="b"?fr-1:0)?"cur":"free"});
-    // No command left, and the two sides differ
-    if(!fr)C.push({st:"no"})}
-  if(!won||nb)B.forEach(v=>Q.push({v,t:"b",side:"b"}));R.b.forEach((c,i)=>C.push({c:cm(c),st:"back",side:"b",i}));
+    // No command left, and the two sides differ: they share one row, so nothing moves
+    if(!fr){const x=[F[nf],B[0]];if(nb)B.shift();else Q.pop();(nb?Q[nf]:B0).x=x}}
+  if(!won||nb)B.forEach((v,i)=>Q.push(i||!B0.x?{v,t:"b",side:"b"}:{...B0,v,t:"b",side:"b"}));R.b.forEach((c,i)=>C.push({c:cm(c),st:"back",side:"b",i}));
   return{Q,C,cur:won?null:side==="b"?Q.length-1-nb:nf}}
 // W, H: room; o: won, bad {f,b} or {c}, hin [side, number], nw = the newest command comes in softly
 function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length,mark=q=>{const x=o.bad,s=q.side;q.bad=x&&(x.c?x.c.includes(q.i):s==="f"&&q.c&&q.i>=x.f||s==="b"&&q.i<R.b.length-x.b);q.hin=o.hin&&o.hin[1]===q.i&&(R.c?true:o.hin[0]===s&&!!q.c);q.nw=o.nw&&o.nw[1]===q.i&&o.nw[0]===s;return q};
   C.forEach(mark);let s="";const att=q=>q.gap?' data-g="'+q.i+'"':q.side?' data-sd="'+q.side+'"':"";
   if(p.mode==="quad"){const per=3,L=Math.ceil(N/per),gx=46,S=Math.min((W-gx*(per-1)-14)/per,(H-22)/L-46,118),u=S/n,x0=(W-S*per-gx*(per-1))/2,pt=Math.min((H-14)/L,S+62),hh=8+L*pt-(pt-S)+28;
-    Q.forEach((r,i)=>{const X=x0+i%per*(S+gx),Y=8+(i/per|0)*pt,v=r.v&&BM.bits(p,r.v),col=r.t==="b"?"var(--m-g)":"var(--m-1)",g=u*.08;let h="";
-      for(let k=0;k<n*n;k++){const on=v&&v[k];h+='<rect x="'+f2(X+k%n*u+g)+'" y="'+f2(Y+(k/n|0)*u+g)+'" width="'+f2(u-2*g)+'" height="'+f2(u-2*g)+'" rx="'+f2(u*.2)+'" fill="'+(on?col:"none")+'" stroke="'+(on?col:v?"var(--m-0)":"var(--m-c)")+'" stroke-width="1.2"'+(v?"":' stroke-dasharray="3 3"')+"/>"}
-      if(cur===i)h+=frame(X-5,Y-5,S+10,S+10,"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,i?"Ziel":"Start",i?"var(--m-g)":"var(--gs-dim)");
+    Q.forEach((r,i)=>{const X=x0+i%per*(S+gx),Y=8+(i/per|0)*pt,v=r.v&&BM.bits(p,r.v),col=r.t==="b"?"var(--m-g)":"var(--m-1)",g=u*.08,[xa,xb]=r.x?r.x.map(q=>BM.bits(p,q)):[];let h="";
+      for(let k=0;k<n*n;k++){const on=v&&v[k];if(xa){h+=duo(X+k%n*u+g,Y+(k/n|0)*u+g,u-2*g,u-2*g,xa[k],xb[k]);continue}h+='<rect x="'+f2(X+k%n*u+g)+'" y="'+f2(Y+(k/n|0)*u+g)+'" width="'+f2(u-2*g)+'" height="'+f2(u-2*g)+'" rx="'+f2(u*.2)+'" fill="'+(on?col:"none")+'" stroke="'+(on?col:v?"var(--m-0)":"var(--m-c)")+'" stroke-width="1.2"'+(v?"":' stroke-dasharray="3 3"')+"/>"}
+      if(cur===i||r.x)h+=frame(X-5,Y-5,S+10,S+10,r.x?"var(--m-e)":"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,(ne(r)?"≠ ":"")+(i?"Ziel":"Start"),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");
       s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(X-8)+'" y="'+f2(Y-8)+'" width="'+f2(S+16)+'" height="'+f2(S+30)+'" fill="transparent"/>'+h+"</g>";
       if(i<N-1){const q=C[i],m=i%per<per-1;s+=m?chip(X+S+gx/2,Y+S/2,33,48,q.c,q,att(q)):chip(X+S/2,Y+S+(pt-S)/2,54,30,q.c,q,att(q))}});
     return svgOf(W,hh,s)}
   const two=p.k===2,vals=p.mode==="zahl",hd=p.mask!=null?p.mask:p.mid,hv=hd!=null,side=two&&n>8?58:68,cwC=side-12,gap=two?0:Math.max(4,W*.016),tg=two?(n>8?12:18):0,cols=two?2*n:n,cw=Math.min((W-side-gap-tg-10)/cols,56),bw=cw*cols+gap+tg,x0=(W-bw-side)/2+4,top=(vals?22:3)+(hv?60:0),
     pt=Math.min((H-top-6)/N,66),ch=Math.max(12,Math.min(cw*1.5,pt-13,46)),Y=i=>top+pt*(i+.5),cx=x0+bw+side/2+4,hh=top+pt*N+5,cen=two?0:gap;
   if(vals)for(let i=0;i<n;i++)s+=sTx(x0+i*cw+(i>=n/2?gap:0)+cw/2,top-7,2**(n-1-i),"var(--gs-dim)",Math.min(13,cw*.36).toFixed(1));
-  if(hv)s+=cells(x0,25,cw,Math.min(ch,34),gap,BM.bits(p,hd),n,"var(--m-b)")+sTx(cx,30,p.mask!=null?"Maske":"Zwischen",'var(--m-b)',p.mask!=null?14:12.5)+'<path d="M'+f2(x0)+" 54H"+f2(cx+cwC/2)+'" stroke="var(--m-c)" stroke-width="1.2"/>';
+  const ms=Q.some(r=>r.x&&!ne(r));// both sides fit, but the pattern on the way is missing
+  if(hv)s+=cells(x0,25,cw,Math.min(ch,34),gap,BM.bits(p,hd),n,"var(--m-b)")+sTx(cx,30,p.mask!=null?"Maske":ms?"fehlt":"Zwischen",ms?"var(--m-e)":"var(--m-b)",p.mask!=null?14:12.5)+'<path d="M'+f2(x0)+" 54H"+f2(cx+cwC/2)+'" stroke="var(--m-c)" stroke-width="1.2"/>';
   Q.forEach((r,i)=>{const y=Y(i),col=r.t==="b"?"var(--m-g)":"var(--m-1)",last=i===N-1;let h="";
-    if(vals&&last&&!o.won)h+='<rect x="'+f2(x0+1)+'" y="'+f2(y-ch/2)+'" width="'+f2(bw-2)+'" height="'+f2(ch)+'" rx="11" fill="var(--m-gf)" stroke="var(--m-g)" stroke-width="1.6"/>'+sTx(x0+bw/2,y+Math.min(9,ch*.3),p.g,"var(--m-g)",Math.min(26,ch*.8));
+    if(r.x){const H=Math.min(ch+8,pt-8),p1=Math.max(1.1,cw*.07),nr=vals&&last,A=BM.parts(p,r.x[0]),Z=BM.parts(p,r.x[1]);
+      for(let t=0;t<(two?2:1);t++){const a=BM.bits(p,A[t]),b=BM.bits(p,Z[t]);for(let k=0;k<n;k++)h+=duo(x0+t*(n*cw+tg)+k*cw+(k>=n/2?cen:0)+p1,y-H/2,cw-2*p1,H,a[k],nr?null:b[k])}
+      if(nr)h+='<rect x="'+f2(x0+1)+'" y="'+f2(y+1)+'" width="'+f2(bw-2)+'" height="'+f2(H/2)+'" rx="7" fill="var(--m-gf)" stroke="var(--m-e)" stroke-width="1.6"/>'+sTx(x0+bw/2,y+1+H/4+Math.min(6,H*.14),r.x[0]+" ≠ "+p.g,"var(--m-g)",Math.min(17,H*.38))
+      h+=frame(x0-4.5,y-H/2-4.5,bw+9,H+9,"var(--m-e)")}
+    else if(vals&&last&&!o.won)h+='<rect x="'+f2(x0+1)+'" y="'+f2(y-ch/2)+'" width="'+f2(bw-2)+'" height="'+f2(ch)+'" rx="11" fill="var(--m-gf)" stroke="var(--m-g)" stroke-width="1.6"/>'+sTx(x0+bw/2,y+Math.min(9,ch*.3),p.g,"var(--m-g)",Math.min(26,ch*.8));
     else if(r.v==null){h+=cells(x0,y,cw,ch,cen,null,n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,null,n,col)}
     else{const[a,b]=BM.parts(p,r.v);h+=cells(x0,y,cw,ch,cen,BM.bits(p,a),n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,BM.bits(p,b),n,col)}
-    const F=(c,d)=>frame(x0-4.5,y-ch/2-4.5,bw+9,ch+9,c,d);if(r.v!=null&&r.v===p.mid)h+=F("var(--m-b)",cur===i);if(cur===i&&!(r.v===p.mid&&p.mid!=null))h+=F("var(--m-g)");else if(cur===i)h+=frame(x0-7.5,y-ch/2-7.5,bw+15,ch+15,"var(--m-g)");
-    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),i?"Ziel":"Start",i?"var(--m-g)":"var(--gs-dim)");
+    const F=(c,d)=>frame(x0-4.5,y-ch/2-4.5,bw+9,ch+9,c,d);if(r.x);else{if(r.v!=null&&r.v===p.mid)h+=F("var(--m-b)",cur===i);if(cur===i&&!(r.v===p.mid&&p.mid!=null))h+=F("var(--m-g)");else if(cur===i)h+=frame(x0-7.5,y-ch/2-7.5,bw+15,ch+15,"var(--m-g)")}
+    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),(ne(r)?"≠ ":"")+(i?"Ziel":"Start"),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");else if(ne(r))h+=sTx(cx,y+5,"≠","var(--m-e)",15);
     s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(x0-6)+'" y="'+f2(y-pt/2)+'" width="'+f2(bw+side+4)+'" height="'+f2(pt)+'" fill="transparent"/>'+h+"</g>"});
   C.forEach((q,i)=>{s+=chip(cx,Y(i)+pt/2+(i===0?2:i===N-2?-3:0),cwC,Math.min(32,pt*.62),q.c,q,att(q))});
   return svgOf(W,hh,s)}
+const ne=r=>r.x&&r.x[0]!==r.x[1];
 const svgOf=(w,h,s)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+f2(w)+'" height="'+f2(h)+'" viewBox="0 0 '+f2(w)+" "+f2(h)+'">'+s+"</svg>";
 // ---- Pictures of the game types ----
 function pic(k,no){const n=4,I="var(--m-1)",G="var(--m-g)",a=[0,1,1,0],b=[1,1,0,0],c=[1,1,0,1];let s="";
