@@ -871,7 +871,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -947,11 +947,12 @@ function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.
 // Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
 // bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.
-// Below the sum stands small what is still missing, or with a plus what is too much (Jo, 2026-12-26); not before the first weight
+// Below the sum stands small what is still missing, or with a plus what is too much (Jo, 2026-12-26); not before the first weight.
+// nd: without this number (setting of the game)
 const RR=.4,arcS=(q,c,w)=>{const a=2*Math.PI*q;return'<path class="ga" d="M0 '+-RR+"A"+RR+" "+RR+" 0 "+(q>.5?1:0)+" 1 "+(RR*Math.sin(a)).toFixed(4)+" "+(-RR*Math.cos(a)).toFixed(4)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'};
 function ring(cur,s,o={}){const col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"",ci=(c,w,x)=>'<circle r="'+RR+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(x||"")+"/>";
   if(s==null)return ci("var(--gwr)",.04,' stroke-dasharray=".09 .08"')+gt(0,0,"?",.34,"var(--gwl)");
-  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−"),d=!cur||cur===s||o.u?"":cur<s?s-cur:"+"+(cur-s);
+  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−"),d=o.nd||!cur||cur===s||o.u?"":cur<s?s-cur:"+"+(cur-s);
   return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,d?-.085:0,n,n.length>2?.29:d?.34:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")+(d?gt(0,.2,d,.24,bad?"var(--gwe)":"var(--gwd)").replace('class="gwt"','class="gwt gd"'):"")}
 // Can no weight make the sum smaller again? Only then too much is really too much
 const tooMuch=(l,a,s)=>s!=null&&a>s&&!l.w.some(x=>x<0);
@@ -971,7 +972,7 @@ function boardSVG(p,st,opt){opt=opt||{};const u=opt.u||40,[w,h]=p.size,n=w*h,[W,
   const band=(sd,x,y,a,b)=>{e+='<rect class="eb" data-s="'+sd+'" x="'+gf(x)+'" y="'+gf(y)+'" width="'+gf(a)+'" height="'+gf(b)+'" fill="none"/>'},er=erOf(p);
   band("l",0,0,EL,H);band("r",EL+w,0,er,H);
   for(let r=0;r<h;r++){ei("l",r,.45,EL+r+.44,iron(wt(p.hr,r,p.rw[r],n+w),mx,{on:foc.r===r||sel.i>=h,own:p.hr&&p.hr.includes(r),err:has(opt.err,n+w+r)}))}
-  const sums=(i)=>{const l=lineOf(p,i,st),f=(k,s,col)=>{const q=sumOf(l,st,k);return ring(q.a,s,{u:q.u&&!opt.won,col,bad:tooMuch(l,q.a,s),sel:sel.i===i&&(sel.k||0)===k})};
+  const sums=(i)=>{const l=lineOf(p,i,st),f=(k,s,col)=>{const q=sumOf(l,st,k);return ring(q.a,s,{nd:opt.nd,u:q.u&&!opt.won,col,bad:tooMuch(l,q.a,s),sel:sel.i===i&&(sel.k||0)===k})};
     return two?[f(2,l.s),f(4,l.s2,"var(--gw2)")]:[opt.won&&l.s!=null?ring(l.s,l.s):f(0,l.s)]},z=two?.86:.96;
   for(let r=0;r<h;r++)sums(r).forEach((t,k)=>ei("r"+(k||""),r,EL+w+.55+.82*k,EL+r+.5,'<g transform="scale('+z+')">'+t+"</g>"));
   band("t",0,0,W,EL);band("b",0,EL+h,W,er);
@@ -1014,7 +1015,7 @@ function waysOf(p,i,k,st){const seen=new Map(),[w,h]=p.size,row=i<h,o=w*h+(row?0
   const a=[...seen.values()].map(([t,f])=>[t.length?t.map(([x,m],q)=>(q?x<0?" − ":" + ":x<0?"−":"")+(m>1?m+"·":"")+Math.abs(x)).join(""):"nichts",f,t.length]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]);
   return{a,n:a.filter(x=>x[1]).length}}
 
-let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("gw-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
+let cfg={md:"classic",sz:"mittel",lv:"mittel",df:true};try{const c=JSON.parse(ls.get("gw-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("gw-cfg",JSON.stringify(cfg));
 // Kurztext (d) bzw. Regel (r) einer Spielart; im Kontrast-Modus gibt es kein Gold
 const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replaceAll("{g}","Schwarz"):MD[k][f].replaceAll("{g}","Gold");
@@ -1123,7 +1124,7 @@ let CS=30;
 // Cells and sums of the puzzle: how many of the sums that can be seen are reached
 function sumsOk(){let n=0,ok=0;const two=gMd==="farben";for(let i=0;i<P.size[0]+P.size[1];i++){const l=lineOf(P,i,st);for(const[k,s]of two?[[2,l.s],[4,l.s2]]:[[0,l.s]])if(s!=null){const q=sumOf(l,st,k);n++;if(won||q.a===s&&!q.u)ok++}}return[ok,n]}
 function render(){
-  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,st,{u:CS,err:errs,hin,won,foc,sel});
+  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,st,{u:CS,err:errs,hin,won,foc,sel,nd:!cfg.df});
   const sv=bd.querySelector("svg"),d=dimOf(P);sv.setAttribute("width",Math.round(CS*d[0]));sv.setAttribute("height",Math.round(CS*d[1]));stick();
   const[ok,n]=sumsOk();
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+ok+"</b> von "+n+" Summen",ok/n);
@@ -1286,7 +1287,8 @@ function thSet(t){const r=document.documentElement;
   $("mdd").textContent=mdTx(cfg.md,"d");
   document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
 // Einstellungen (Zahnrad unten links auf der Startseite): Weg zu den gemeinsamen Einstellungen
-function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
+function settings(){const tg=(k,t)=>'<button class="tgl'+(cfg[k]?" on":"")+'" data-o="'+k+'" role="switch" aria-checked="'+(cfg[k]?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
+  showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><div class="lbl">Hilfen</div>'+tg("df","Fehlenden Rest im Ring anzeigen")+'<p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
 $("xs0").onclick=settings;$("bk").onclick=()=>pzHome();
 // Example of the help: a small solved board
 const HEX={mode:"classic",size:[4,4],cw:[1,2,3,4],rw:[1,2,3,4],rs:[5,8,3,7],cs:[6,5,9,6],sol:[0,1,1,0,1,0,1,1,0,0,1,0,1,1,0,1]};
@@ -1298,14 +1300,14 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   '<p>Setze Gewichte auf die Plätze, bis jede Summe am Rand stimmt. In einer Zeile zählt ein Gewicht so viel, wie oben über seiner Spalte steht. In einer Spalte zählt es so viel, wie links vor seiner Zeile steht.</p>'+helpEx()+
   '<p>In der ersten Zeile des Beispiels liegen Gewichte unter der 2 und der 3, also ist die Summe 5.</p>'+
-  hRow(hSv(ring(6,12)),"<b>Ring:</b> Er zeigt genau, wie viel von der Summe schon liegt. Bei 6 von 12 ist er halb voll. Die kleine Zahl darunter sagt, wie viel noch fehlt. Mit einem Plus ist es zu viel.")+
+  hRow(hSv(ring(6,12,{nd:!cfg.df})),"<b>Ring:</b> Er zeigt genau, wie viel von der Summe schon liegt. Bei 6 von 12 ist er halb voll."+(cfg.df?" Die kleine Zahl darunter sagt, wie viel noch fehlt. Mit einem Plus ist es zu viel. Du kannst sie in den Einstellungen ausschalten.":""))+
   hRow(hSv(ring(9,9)),"<b>Geschlossener Ring:</b> Die Summe stimmt. Trotzdem können es noch die falschen Gewichte sein.")+
-  hRow(hSv(ring(10,9,{bad:true})),"<b>Roter Ring:</b> Es liegt zu viel in der Zeile oder Spalte.")+
+  hRow(hSv(ring(10,9,{bad:true,nd:!cfg.df})),"<b>Roter Ring:</b> Es liegt zu viel in der Zeile oder Spalte.")+
   '<h3 class="sc">Bedienung</h3>'+
   hRow(hSv(hG(-.24,.62,weightS(2))+hG(.26,1.3,G_X)),"<b>Auswählen</b> über den Tasten, was du einträgst: "+(gMd==="farben"?"eine der beiden Farben":"Gewicht")+" oder Leer. Ein Kreuz heißt: Hier bleibt es leer.")+
   hRow(hSv(weightS(2)),"<b>Antippen</b> trägt das Ausgewählte ein. Tippst du denselben Platz weiter an, wechselt er zwischen Gewicht, "+(gMd==="stapel"?"zwei Gewichten, ":"")+"Kreuz und frei.")+
   hRow(hSv(hG(-.33,.42,weightS(2))+hG(0,.42,weightS(2))+hG(.33,.42,weightS(2))),"<b>Wischen</b> trägt das Ausgewählte auf allen freien Plätzen unter deinem Finger ein. Beginnst du auf einem Platz, der es schon zeigt, löschst du es wieder.")+
-  hRow(hSv(ring(5,9,{sel:true}),.55),"<b>Summe antippen</b> zeigt alle Möglichkeiten für diese Zeile oder Spalte. Durchgestrichene gehen nicht mehr. Ein Gewicht, das in jeder Möglichkeit vorkommt, ist sicher."+(gMd==="stapel"||gMd==="schwer"?" 2·5 heißt: Die 5 zählt doppelt.":""))+
+  hRow(hSv(ring(5,9,{sel:true,nd:!cfg.df}),.55),"<b>Summe antippen</b> zeigt alle Möglichkeiten für diese Zeile oder Spalte. Durchgestrichene gehen nicht mehr. Ein Gewicht, das in jeder Möglichkeit vorkommt, ist sicher."+(gMd==="stapel"||gMd==="schwer"?" 2·5 heißt: Die 5 zählt doppelt.":""))+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
@@ -1320,6 +1322,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
 $("hp").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
   if(t.id==="mo"||t.classList.contains("hx")||t.id==="hpok"||t.id==="xok")closeM();
+  else if(t.dataset&&t.dataset.o){cfg[t.dataset.o]=!cfg[t.dataset.o];saveCfg();settings();if(P)render()}
   else if(t.id==="nw")newGame();
   else if(t.id==="cf")showStart()};
 // ---- Highscores (stored locally): one list of 20 places per game size, ranked by time ----
