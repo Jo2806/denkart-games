@@ -1008,7 +1008,7 @@ function fin(){if(won||st.some((x,c)=>x!==SOL[c]))return;won=true;foc=null;zOff(
   const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):"Alle Galaxien gefunden"+" ("+(gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+tip+".")+"</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+"Zur Startseite</button>";
   const my=gid;clearTimeout(finT);
   DUST.start();
-  // The firework waits a moment, so that one sees the galaxies break up
+  // The firework waits a moment, so that one sees the galaxies begin to change
   setTimeout(()=>gid===my&&!$("app").hidden&&fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)}),matchMedia("(prefers-reduced-motion: reduce)").matches?0:900)}
 // ---- Saving the running game ----
 function save(){if(!P||won)return;ls.set("tn-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
