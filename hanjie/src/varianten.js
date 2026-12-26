@@ -13,7 +13,7 @@ const MD={
 };
 const GRP=[["Original",["classic","daily"]],["Mit Farbe",["zwei","bunt"]],["Andere Hinweise",["frei","luecke","nebel"]],["Ganz anders",["mosaik","waben"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const SZ={klein:{n:"Klein",w:5,s:3},mittel:{n:"Mittel",w:10,s:4},gross:{n:"Groß",w:15,s:5},mega:{n:"Mega",w:20,s:6}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:"Klein",w:7,s:3},mittel:{n:"Mittel",w:10,s:4},gross:{n:"Groß",w:15,s:5},mega:{n:"Mega",w:20,s:6}},SZK=["klein","mittel","gross","mega"];
 const hexN=s=>3*s*(s-1)+1,szTx=(m,z)=>m==="waben"?hexN(SZ[z].s)+" Waben":SZ[z].w+"×"+SZ[z].w,dimTx=p=>p.hex?p.v.length+" Waben":p.w+"×"+p.h;
 
 // ---- Puzzles ----
@@ -110,7 +110,7 @@ function flat(p){const G=p.hex?20:p.w;let s="";if(p.hex){const k=19.4/(2*p.hex-1
 const wonHTML=(p,w)=>'<div class="nwn"><div class="npc" role="img" aria-label="'+NAMES[p.id]+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+"</div><b>"+NAMES[p.id]+"</b></div>";
 
 // ---- The finished picture as a fine mosaic (Jo, 2026-12-24): every cell breaks up into many small stones that take on the colours of the picture ----
-const MZ_END=2500,MZN={5:8,10:4,15:4,20:4};
+const MZ_END=2500,MZN={5:8,7:6,10:4,15:4,20:4};
 // Average colour of the picture around x, y (0 to 1, half side h): [r, g, b, opacity]
 function mzPixels(img,id){const S=img.naturalWidth/4,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,id%4*S,(id%12/4|0)*S,S,S,0,0,S,S);const d=x.getImageData(0,0,S,S).data;
   return(a,b,h)=>{const X=t=>Math.round((t*20+1)/22*S),x0=Math.max(0,X(a-h)),x1=Math.min(S,X(a+h)),y0=Math.max(0,X(b-h)),y1=Math.min(S,X(b+h)),q=[0,0,0,0];let n=0;
