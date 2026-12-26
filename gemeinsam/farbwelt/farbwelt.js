@@ -10,7 +10,8 @@ const DKF=(()=>{const W=window,D=document,R=D.documentElement,get=k=>{try{return
 const T={saphir:{n:262,nc:.052,a:262,ac:.115,al:-.02,g:262,gc:.13,gl:.40,w:.012},smaragd:{n:168,nc:.036,a:88,ac:.095,al:.02,g:160,gc:.085,gl:.36,w:.010},
   amethyst:{n:305,nc:.050,a:315,ac:.110,al:.01,g:308,gc:.13,gl:.41,w:.011},petrol:{n:215,nc:.040,a:190,ac:.095,al:.03,g:215,gc:.080,gl:.40,w:.011},
   espresso:{n:48,nc:.026,a:86,ac:.100,al:.03,g:62,gc:.062,gl:.34,w:.010,nl:78},titan:{n:245,nc:.009,a:245,ac:.080,al:-.01,g:248,gc:.085,gl:.42,w:.004,dk:.035}};
-const LIST=["anthrazit",...Object.keys(T),"kontrast"];
+// Order in the settings (Jo, 2026-12-27)
+const LIST=["anthrazit","titan","saphir","smaragd","amethyst","petrol","espresso","kontrast"];
 // OKLab, so a color keeps its lightness when the hue changes
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055,PI=Math.PI/180;
 function ok([r,g,b]){[r,g,b]=[r,g,b].map(x=>lin(x/255));const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),
