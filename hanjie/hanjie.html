@@ -1606,7 +1606,7 @@ const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><butto
 const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2>'+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>Spiele</div><div><b>"+NUM[1]+"</b>Spielvarianten</div><div><b>"+NUM[2]+"</b>Größen</div></div>":"")+"<ul>"+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 4,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
 host().append(h,s);
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
-const hint=n=>say(n+":","nur in der Vollversion",true);
+const hint=n=>say(n,"Nur in der Vollversion",true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
 v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
 s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
