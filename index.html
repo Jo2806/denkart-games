@@ -663,7 +663,7 @@ nam();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
-  "2026-12-26.4":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster: Damit sind es zweiundzwanzig Spiele, jedes mit eigenen Spielvarianten, vier Größen und Tagesrätsel."},{h:"Neu sortiert",t:"Skyline steht jetzt bei den Logikrätseln, und die Spalten haben eine neue Reihenfolge."},{h:"Rundgang erweitert",t:"„Über Denkart“ erklärt auch die sechs neuen Spiele."}],
+  "2026-12-26.4":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster: Damit sind es zweiundzwanzig Spiele, jedes mit eigenen Spielvarianten, vier Größen und Tagesrätsel."},{h:"Neu sortiert",t:"Skyline steht jetzt bei den Logikrätseln, und die Spalten haben eine neue Reihenfolge."},{h:"Rundgang erweitert",t:"„Über Denkart“ erklärt auch die sechs neuen Spiele."},{h:"Neues Video",t:"Das Video in „Über Denkart“ zeigt jetzt alle 22 Spiele in 76 Sekunden."}],
   "2026-12-26.3":[{h:"Demoversion zum Ausprobieren",t:"In den Einstellungen ganz unten wählst du zwischen Vollversion und Demoversion. In der Demoversion ist jedes Spiel in Klein frei, dazu jeden Tag ein anderes Tagesrätsel."},{h:"Alte Bestenlisten",t:"Der Abschnitt zum Einfügen ist weg, alle Listen sind übernommen."}],
   "2026-12-26.2":[{h:"Sudoku mit sechs neuen Spielvarianten",t:"„Über Denkart“ zeigt König, Springer, Abstand, Gerade und Ungerade, Größer und Kleiner sowie Punkte und Ringe."}],
   "2026-12-26.1":[{h:"Tagesrätsel in allen 16 Spielen",t:"Jetzt haben auch Sudoku, Brücken und Summen ein Tagesrätsel. Es steht überall in der Liste der Spielvarianten direkt unter Klassisch, in Wordle heißt es Wort des Tages."}],
@@ -1003,7 +1003,7 @@ function build(){
 // The short film (video/): fetched only after a tap and not kept by the Service Worker, because Safari asks for videos in parts.
 // It fills the whole screen (Jo, 2026-12-23): 1080x2192 like an iPhone below the status bar, plain #1b1c1e at its edges so that no bars show elsewhere.
 // After changing the file, raise VV.
-const VV=8;
+const VV=9;
 function film(on){
   const d=$('vd'),t=$('vdt');if(on===!d.hidden)return;d.hidden=!on;$('ab').inert=on;$('vde').hidden=true;
   if(!on){const v=d.querySelector('video');v.onerror=v.onpause=null;v.pause();v.removeAttribute('src');v.load();v.remove();$('vdb').focus({preventScroll:true});return}
