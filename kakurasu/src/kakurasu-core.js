@@ -47,15 +47,15 @@ const KS=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,60,100,200,500,1e9];
 function score(p){const s=start(p);for(const k of KS){const r=deduce(p,s,k);if(!r)return null;if(r.ok)return 100*Math.min(k,900)+Math.min(r.n,99)}return null}
 // Range of the difficulty per type and side length, for Leicht, Mittel, Schwer
 const LEVELS={
-  "abstand":{5:[[0,102],[103,103],[104,1e6]],6:[[0,102],[103,103],[104,1e6]],8:[[0,104],[105,203],[204,1e6]],10:[[0,205],[206,306],[308,1e6]]},
-  "classic":{5:[[0,103],[104,104],[204,1e6]],6:[[0,199],[200,299],[300,1e6]],8:[[0,299],[300,499],[500,1e6]],10:[[0,399],[400,599],[600,1e6]]},
-  "eigen":{5:[[0,102],[103,103],[104,1e6]],6:[[0,102],[103,103],[104,1e6]],8:[[0,207],[208,308],[311,1e6]],10:[[0,311],[312,512],[516,1e6]]},
-  "farben":{5:[[0,102],[103,103],[202,1e6]],6:[[0,104],[105,203],[204,1e6]],8:[[0,405],[406,509],[608,1e6]],10:[[0,2010],[2011,2514],[4012,1e6]]},
-  "gegen":{5:[[0,102],[103,103],[104,1e6]],6:[[0,104],[105,205],[206,1e6]],8:[[0,210],[211,313],[410,1e6]],10:[[0,312],[313,415],[513,1e6]]},
-  "geheim":{5:[[0,204],[205,306],[405,1e6]],6:[[0,610],[611,1208],[1210,1e6]],8:[[0,1216],[1217,2016],[2510,1e6]],10:[[0,2099],[2100,2999],[3000,1e6]]},
-  "schwer":{5:[[0,102],[103,103],[104,1e6]],6:[[0,104],[105,204],[205,1e6]],8:[[0,307],[308,411],[514,1e6]],10:[[0,510],[511,813],[1013,1e6]]},
-  "stapel":{4:[[0,204],[205,205],[306,1e6]],5:[[0,207],[208,407],[412,1e6]],6:[[0,309],[310,508],[611,1e6]],7:[[0,406],[407,611],[1013,1e6]]},
-  "verdeckt":{5:[[0,104],[105,205],[206,1e6]],6:[[0,205],[206,208],[209,1e6]],8:[[0,309],[310,410],[413,1e6]],10:[[0,399],[400,515],[516,1e6]]}};
+  "abstand":{5:[[0,102],[103,103],[202,1e6]],6:[[0,102],[103,103],[202,1e6]],8:[[0,104],[105,203],[305,1e6]],10:[[0,205],[206,306],[408,1e6]]},
+  "classic":{5:[[0,103],[104,104],[207,1e6]],6:[[0,199],[200,299],[311,1e6]],8:[[0,299],[300,499],[514,1e6]],10:[[0,399],[400,599],[811,1e6]]},
+  "eigen":{5:[[0,102],[103,103],[203,1e6]],6:[[0,102],[103,103],[204,1e6]],8:[[0,207],[208,308],[508,1e6]],10:[[0,311],[312,512],[810,1e6]]},
+  "farben":{5:[[0,102],[103,103],[203,1e6]],6:[[0,104],[105,203],[302,1e6]],8:[[0,405],[406,509],[1006,1e6]],10:[[0,2010],[2011,2514],[4012,1e6]]},
+  "gegen":{5:[[0,102],[103,103],[205,1e6]],6:[[0,104],[105,205],[210,1e6]],8:[[0,210],[211,313],[508,1e6]],10:[[0,312],[313,415],[812,1e6]]},
+  "geheim":{5:[[0,204],[205,306],[407,1e6]],6:[[0,610],[611,1208],[2007,1e6]],8:[[0,1216],[1217,2016],[2515,1e6]],10:[[0,2099],[2100,2999],[3018,1e6]]},
+  "schwer":{5:[[0,102],[103,103],[203,1e6]],6:[[0,104],[105,204],[304,1e6]],8:[[0,307],[308,411],[1010,1e6]],10:[[0,510],[511,813],[1511,1e6]]},
+  "stapel":{4:[[0,204],[205,205],[405,1e6]],5:[[0,207],[208,407],[510,1e6]],6:[[0,309],[310,508],[1010,1e6]],7:[[0,406],[407,611],[1510,1e6]]},
+  "verdeckt":{5:[[0,104],[105,205],[208,1e6]],6:[[0,205],[206,208],[306,1e6]],8:[[0,309],[310,410],[510,1e6]],10:[[0,399],[400,515],[610,1e6]]}};
 const near=(g,w,n,c)=>!!(c%w&&g[c-1]||c%w<w-1&&g[c+1]||c>=w&&g[c-w]||c<n-w&&g[c+w]);
 // One attempt: a random filling is changed where the deduction gets stuck, until nothing stays open
 function attempt(mode,[w,h],R){const n=w*h,mx=mode==="stapel"||mode==="farben"?2:1,pick=(A,k)=>shuf(A,R).slice(0,k),up=k=>Array.from({length:k},(_,i)=>i+1),p={mode,size:[w,h],cw:up(w),rw:up(h)};
@@ -78,9 +78,21 @@ function attempt(mode,[w,h],R){const n=w*h,mx=mode==="stapel"||mode==="farben"?2
   // Hidden weights: three per side, two on 5x5
   if(mode==="geheim"){let ok=false;for(let i=0;i<8&&!ok;i++){q.hc=pick([...Array(w).keys()],w<6?2:3);q.hr=pick([...Array(h).keys()],h<6?2:3);ok=deduce(q,start(q),1e9).ok}if(!ok)return null}
   const s=score(q);if(s===null)return null;q.k=s;return q}
+// Makes the puzzle p harder: changes one cell after another, or two in one line, and keeps what is still solvable step by step and at least as hard,
+// until the difficulty k is reached (Schwer, Jo 2026-12-26: a little harder). The hidden sums and weights stay the same ones
+function harden(p,k,R,tries){const[w,h]=p.size,n=w*h,mx=maxOf(p),gap=p.mode==="abstand";
+  for(let t=0;t<tries&&p.k<k;t++){const g=p.sol.slice(),c=R()*n|0,ch=[c];if(R()<.5)ch.push(R()<.5?(c/w|0)*w+(R()*w|0):(R()*h|0)*w+c%w);
+    for(const x of new Set(ch))g[x]=mx>1?(g[x]+1+(R()*2|0))%3:1-g[x];
+    if(gap&&g.some((x,i)=>x&&near(g,w,n,i)))continue;const f=g.filter(Boolean).length/n;if(f<(gap?.2:.25)||f>.72)continue;
+    let e=false;for(let r=0;r<h;r++)if(!g.slice(r*w,r*w+w).some(Boolean))e=true;for(let q=0;q<w;q++)if(!g.some((x,i)=>x&&i%w===q))e=true;if(e)continue;
+    const q={...p,sol:g},A=sums(p,g,p.mode==="farben"?1:0),hide=(a,b)=>a.map((x,i)=>b[i]==null?null:x);q.rs=hide(A[0],p.rs);q.cs=hide(A[1],p.cs);if(p.mode==="farben")[q.rs2,q.cs2]=sums(p,g,2);
+    const r=deduce(q,start(q),1e9);if(!r||!r.ok)continue;const s=score(q);if(s>=p.k){q.k=s;p=q}}
+  return p}
+// Zwei Farben in Mega stays as it was: it is the hardest already, and each step takes too long there
 // Same seed, same puzzle. If no attempt has the wanted difficulty, the nearest one counts
 function gen(mode,size,lv,seed,limit){const R=rng(seed),b=((LEVELS[mode]||{})[size[0]]||[[0,1e9],[0,1e9],[0,1e9]])[{leicht:0,mittel:1,schwer:2}[lv]];let best=null,bd=1e9;
-  for(let i=0,f=0;i<(limit||4000)&&f<(size[0]>9?mode==="geheim"?5:14:size[0]>7?40:250);i++){const p=attempt(mode,size,R);if(!p)continue;f++;const x=p.k<b[0]?b[0]-p.k:p.k>b[1]?p.k-b[1]:0;if(x<bd){best=p;bd=x}if(!x)break}
+  const hard=lv==="schwer"&&!(mode==="farben"&&size[0]>9),mf=size[0]>9?hard||mode==="geheim"?5:14:size[0]>7?hard?15:40:250;
+  for(let i=0,f=0;i<(limit||4000)&&f<mf;i++){let p=attempt(mode,size,R);if(!p)continue;f++;if(hard)p=harden(p,b[0],R,60);const x=p.k<b[0]?b[0]-p.k:p.k>b[1]?p.k-b[1]:0;if(x<bd){best=p;bd=x}if(!x)break}
   return best}
 // Cells that follow from the state D of the player with the fewest fillings to compare: [[cell, value]], null = contradiction
 function follow(p,D){for(const k of KS){const r=deduce(p,D,k,1);if(!r)return null;const a=[];r.d.forEach((x,c)=>{if(x!==D[c]&&one(x))a.push([c,val(x)])});if(a.length)return a;const f=deduce(p,D,k);if(f){const z=[];f.d.forEach((x,c)=>{if(x!==D[c]&&one(x))z.push([c,val(x)])});if(z.length)return z}}return[]}
