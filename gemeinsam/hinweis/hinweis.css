@@ -1,0 +1,6 @@
+/* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
+.hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
+@keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#toast.hn-t b{display:block;font-size:15.5px;font-weight:600}#toast.hn-t span{display:inline-flex;vertical-align:-4px;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
+/* ---- End of the pointer to the help ---- */

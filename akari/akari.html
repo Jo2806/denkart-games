@@ -409,6 +409,12 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 .hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
 .hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
 /* ---- End of the help ---- */
+/* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
+.hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
+@keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#toast.hn-t b{display:block;font-size:15.5px;font-weight:600}#toast.hn-t span{display:inline-flex;vertical-align:-4px;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
+/* ---- End of the pointer to the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
@@ -955,7 +961,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1377,6 +1383,27 @@ const HELP=(()=>{
       const S=sc.getBoundingClientRect(),o=Math.min(c.getBoundingClientRect().bottom-S.bottom+10*z,b.getBoundingClientRect().top-S.top-6*z)/z;if(o>0)sc.scrollBy({top:o,behavior:still()?"auto":"smooth"})}}
   return{open,stop,zoom,zic,now,gold}})();
 // ---- End of the help ----
+// ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ----
+// The "?" lights up on the start screen, with a message, and at the start of every new puzzle, without one.
+// It ends in this game once the help was opened here, or after as many games as chosen on the start page.
+// dk-hin: number of games, "0" = off, missing = 5. dk-hn-<prefix>: games started so far, "x" = help was opened
+// Wordle names the button on the game screen "help"
+{const GB=$("hp")||$("help"),key=()=>"dk-hn-"+SX.p,most=()=>{const v=ls.get("dk-hin");return v===null?5:+v||0},done=()=>ls.get(key())==="x",count=()=>+ls.get(key())||0;
+const glow=b=>{b.classList.remove("hn-p");void b.offsetWidth;b.classList.add("hn-p");setTimeout(()=>b.classList.remove("hn-p"),3700)};
+// Is the button in sight, with no window above it? If not, look again later
+const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&b.contains(e)};
+let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
+const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
+const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
+const ts=toast;toast=function(){$("toast").classList.remove("hn-t");return ts.apply(this,arguments)};
+const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine Anleitung und Bedienhilfen";glow($("hp0"))};
+const ng=newGame;newGame=function(){hush();if(!done()&&!(typeof busy!=="undefined"&&busy===true)){const n=count()+1,m=most();ls.set(key(),n);clearTimeout(tm);
+    // After "Rätsel bereit"
+    if(n<=m)tm=setTimeout(()=>when(GB,()=>true,()=>glow(GB)),1700)}
+  return ng.apply(this,arguments)};
+if(most())when($("hp0"),()=>!$("start").hidden&&count()<most(),hello)}
+// ---- End of the pointer to the help ----
 // The pictures of the help: always the small example of Klassisch, drawn like the board
 function helpData(){const p=exP("classic"),g=AK.grid(p),V=AK.view(p,g),pd=padOf(p),F=c=>[(c%5+.5+pd)/(5+2*pd),((c/5|0)+.5+pd)/(5+2*pd)],B=(s,o)=>boardSVG(p,g,s,Object.assign({u:40},o)),set=(l,x=[])=>{const s=Array(p.size[0]*p.size[1]).fill(0);l.forEach(c=>s[c]=2);x.forEach(c=>s[c]=1);return s},e=set([]),K=[hSv(bulb(2)),hSv('<g transform="scale(1.3)">'+S_X+"</g>")];
   return{goal:["Stelle Lampen auf, bis jedes freie Feld hell ist und keine Lampe eine andere anleuchtet.","Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.","Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.","<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich."],
@@ -1584,6 +1611,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.7":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
   "2026-12-26.6":[{h:"Ruhiger beim Drehen",t:"Drehst du das Handy, erscheint keine Queransicht mehr. Das Bild blendet kurz aus und steht dann wieder aufrecht."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
