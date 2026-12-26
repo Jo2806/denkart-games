@@ -957,26 +957,33 @@ html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl
 // ---- Portrait only (Jo, 2026-12-25): from gemeinsam/hochformat/, put in by einbauen.py. Do not change it here ----
 // A phone always shows the portrait layout. iOS can't lock the orientation of a web app, so when the phone lies on its side, body is turned
 // back: it stays where it was on the device, like in an app with a fixed orientation. Tablets and computers keep their landscape layout.
-// The page itself notices nothing: sizes, touch points and rectangles are converted here, and the style sheet is rewritten for the turned
-// page (vh, vw, safe areas, media queries). In portrait everything is the original.
+// The style sheet is rewritten once, at the start: it holds both cases, so the very first picture after a turn is already right and the page
+// is never drawn in landscape (Jo, 2026-12-26). iOS turns the window with an animation; meanwhile the page is blank and then fades in (veil).
+// The scripts of the page notice nothing: sizes, touch points and rectangles are converted here
 (()=>{const W=window,D=document,R=D.documentElement,phone=Math.min(screen.width,screen.height)<600&&(navigator.maxTouchPoints>0||"ontouchstart"in W);if(!phone)return;
 const own=(o,k)=>Object.getOwnPropertyDescriptor(o,k),dw=own(W,"innerWidth"),dh=own(W,"innerHeight");if(!dw||!dw.get||!dh||!dh.get)return;
 const iw=()=>dw.get.call(W),ih=()=>dh.get.call(W);
-let rot=0,vw=0,vh=0,key="";// rot: 90 = top of the phone on the left, -90 = on the right. vw, vh: the real window
-const st=[...D.querySelectorAll("style")].map(e=>[e,e.textContent]);
+// Turned = at least 560px wide. The width decides, not the orientation: a keyboard makes an upright window wider than high
+const UP="(max-width:559.98px)",LY="(min-width:560px)";
+let rot=0,vw=0,vh=0;// rot: 90 = top of the phone on the left, -90 = on the right. vw, vh: the real window
 const lx=(x,y)=>rot>0?vh-y:y,ly=(x,y)=>rot>0?x:vw-x;// window to page
 const angle=()=>{let a=W.orientation;if(typeof a!=="number")a=screen.orientation?screen.orientation.angle:0;return a===270?-90:a};
-function css(t){const w=vh,h=vw,a=rot>0?["left","right"]:["right","left"];
-  return t.replace(/@media[^{]+\{/g,m=>m.replace(/\((min|max)-(width|height):\s*([\d.]+)px\)/g,(_,k,s,n)=>{const v=s==="width"?w:h;return(k==="min"?v>=+n:v<=+n)?"(min-width:0)":"(max-width:0)"})
-      .replace(/\(max-aspect-ratio:\s*(\d+)\/(\d+)\)/g,(_,p,q)=>w/h<=p/q?"(min-width:0)":"(max-width:0)")
-      .replace(/\(orientation:\s*(\w+)\)/g,(_,o)=>o==="portrait"?"(min-width:0)":"(max-width:0)"))
-    .replace(/([\s(,:])(\d*\.?\d+)[sdl]?v([wh])\b/g,(_,p,n,s)=>p+"calc("+n+"*"+(s==="w"?w:h)/100+"px)")
-    .replace(/env\(safe-area-inset-bottom,\s*0px\)/g,"min(34px,env(safe-area-inset-"+a[1]+",0px))").replace(/safe-area-inset-top/g,"safe-area-inset-"+a[0])
-    .replace(/touch-action:(none|pan-y)/g,(_,v)=>"--own:"+v)+"html,body{--own:no}*{touch-action:none!important}"}
-function turn(){const a=angle(),w=iw(),h=ih(),r=Math.abs(a)===90&&w>h?a:0,k=r?r+"|"+w+"|"+h:"";if(k===key)return false;
-  key=k;rot=r;vw=w;vh=h;R.toggleAttribute("data-turned",!!r);
-  for(const[e,t]of st)e.textContent=r?"body{overflow:hidden auto}"+css(t)+"html{overflow:hidden!important}body{position:absolute!important;left:0;top:0;margin:0!important;width:"+h+"px!important;height:"+w+"px!important;transform:"+(r>0?"translateY("+h+"px) rotate(-90deg)":"translateX("+w+"px) rotate(90deg)")+"!important;transform-origin:0 0!important}":t;
-  return true}
+// A media query that asks for a size gets a second half with width and height exchanged
+const flip=q=>q.replace(/\((min|max)-(width|height):/g,(_,k,s)=>"("+k+"-"+(s==="width"?"height":"width")+":").replace(/\((min|max)-aspect-ratio:\s*(\d+)\/(\d+)\)/g,(_,k,a,b)=>"("+(k==="min"?"max":"min")+"-aspect-ratio:"+b+"/"+a+")")
+  .replace(/\(orientation:\s*(\w+)\)/g,(_,o)=>o==="portrait"?"(min-width:0)":"(max-width:0)");
+const css=t=>t.replace(/@media([^{]+)\{/g,(m,q)=>/width:|height:|ratio:|orientation:/.test(q)?"@media "+q.split(",").map(c=>UP+" and "+c.trim()+","+LY+" and "+flip(c.trim())).join(",")+"{":m)
+  .replace(/([\s(,:])(\d*\.?\d+)([sdl]?v[wh])\b/g,(_,p,n,u)=>p+"calc("+n+"*var(--u-"+u+"))")
+  .replace(/env\(safe-area-inset-(top|bottom),\s*0px\)/g,"var(--u-$1)").replace(/touch-action:(none|pan-y)/g,(m,v)=>m+";--own:"+v);
+const U=["","s","d","l"],uv=f=>U.map(k=>"--u-"+k+"vw:"+f(k,"w")+";--u-"+k+"vh:"+f(k,"h")+";").join("");
+for(const e of D.querySelectorAll("style"))e.textContent=":root{"+uv((k,s)=>"1"+k+"v"+s)+"--u-top:env(safe-area-inset-top,0px);--u-bottom:env(safe-area-inset-bottom,0px)}html,body{--own:no}"+
+  "@media "+LY+"{:root{"+uv((k,s)=>s==="w"?"1dvh":"1vw")+"--u-top:env(safe-area-inset-left,0px);--u-bottom:min(34px,env(safe-area-inset-right,0px))}:root[data-turned=\"-90\"]{--u-top:env(safe-area-inset-right,0px);--u-bottom:min(34px,env(safe-area-inset-left,0px))}body{overflow:hidden auto}}"+css(e.textContent)+
+  "@media "+LY+"{html{overflow:hidden!important}body{position:absolute!important;left:0;top:0;margin:0!important;width:100dvh!important;height:100vw!important;transform:translateY(100dvh) rotate(-90deg)!important;transform-origin:0 0!important}html[data-turned=\"-90\"] body{transform:translateX(100vw) rotate(90deg)!important}*{touch-action:none!important}}"+
+  "html[data-veil] body{opacity:0!important;transition:none!important}html[data-unveil] body{transition:opacity .16s ease-out!important}";
+function turn(){const w=iw(),h=ih(),r=w>=560?angle()===-90?-90:90:0,c=r!==rot||w!==vw||h!==vh,t=r!==rot;rot=r;vw=w;vh=h;
+  if(t){if(r)R.setAttribute("data-turned",r);else R.removeAttribute("data-turned")}return t?2:c?1:0}
+// Blank while iOS turns the window, so nobody sees the page swing or jump
+let vt=0;function veil(){clearTimeout(vt);R.removeAttribute("data-unveil");R.setAttribute("data-veil","");
+  vt=setTimeout(()=>{R.setAttribute("data-unveil","");R.removeAttribute("data-veil");vt=setTimeout(()=>R.removeAttribute("data-unveil"),220)},420)}
 // What the page reads
 Object.defineProperty(W,"innerWidth",{configurable:true,get:()=>rot?vh:iw(),set:dw.set});
 Object.defineProperty(W,"innerHeight",{configurable:true,get:()=>rot?vw:ih(),set:dh.set});
@@ -1012,9 +1019,9 @@ function level(last){if(!app)return;const f=D.activeElement;if(f&&/^(INPUT|TEXTA
   if(rot||s<=0)s=0;else if(!last)return;
   if(s!==sh){sh=s;D.body.style.translate=s?"0 "+s+"px":""}}
 let tm=[];
-function check(e){const c=turn();if(D.body)level(false);
+function check(e){const c=turn();if(c===2||(e&&e.type==="orientationchange"))veil();if(D.body)level(false);
   // Only a resize reaches the page by itself
-  if(c&&!(e&&e.type==="resize"&&e.target===W))W.dispatchEvent(new Event("resize"));
+  if(c===2&&!(e&&e.type==="resize"&&e.target===W))W.dispatchEvent(new Event("resize"));
   if(e){tm.forEach(clearTimeout);tm=[60,150,300,500,800,1200,2000].map(t=>setTimeout(()=>{check();level(t>=500)},t))}}
 turn();
 addEventListener("resize",e=>{if(e.isTrusted)check(e)});addEventListener("orientationchange",check);addEventListener("pageshow",check);
@@ -1181,7 +1188,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2790,7 +2797,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-26.7":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
+  "2026-12-26.8":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
+  "2026-12-26.7":[{h:"Ruhiger beim Drehen",t:"Drehst du das Handy, erscheint keine Queransicht mehr. Das Bild blendet kurz aus und steht dann wieder aufrecht."}],
   "2026-12-26.6":[{h:"„Prüfen“ sagt es klarer",t:"Hast du noch nichts eingetragen, steht das jetzt auch da. Und die Meldungen lauten in allen Spielen gleich."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
