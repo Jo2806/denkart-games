@@ -49,10 +49,12 @@ function map(t,lt,c,mark){const h0=hex(c);if(KEEP.has(h0))return null;const[L,C,
   if(L>.9)return rgb(.945,.028,t.g);return rgb(L>.6?L-.1:C<.062&&L>.5?L+.03:Math.min(L,t.nl?.42:.47),t.gc*(L>.6?.8:C<.062?.45:1),t.g)}
 // By the name of a variable: the soft bubble that points to the "?" (hb); given cells of a solved board (wg), which carry light digits in Hell; the flash of a finished row (fl), three marks that need their own way in blue themes
 function mapVar(t,lt,n,c){if(FIX.test(n))return null;if(/^--(fb|nb|mk)$/.test(n)&&Math.abs((lt?t.g:t.a)-255)<20){const o=ok(c);return rgb(o[0],o[1],305)}
+  // Fulfilled numbers beside the board (Schiffe): small, so darker than the fresh green of a mark
+  if(n==="--okn"&&lt&&t.g===160)return rgb(.42,.12,148);
   if(n==="--hb"&&lt)return rgb(.89,.032,t.g);if(n==="--wg"&&lt)return rgb(t.gl+.13,t.gc*.8,t.g);if(n==="--fl")return lt?rgb(.90,.085,t.nl?205:88):rgb(.43,.075,t.nl?205:82);return map(t,lt,c,OWN.test(n))}
 const CX=/(--[\w-]+):\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?=\s*[;}])|(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?![\w-])|(rgba?\()(\d+),\s*(\d+),\s*(\d+)/g;
 let M=new Map(),SRC=new Set(),OUT=new Set();// M: what each color became; SRC, OUT: colors of the page before and after, so nothing is mapped twice
-function one(t,lt,h,n){h=h.toLowerCase();const k=(n&&(FIX.test(n)||/^--(fb|nb|mk|fl|wg|hb|tp[lvt])$/.test(n))?n:"")+h;if(!M.has(k)){const o=k===h?map(t,lt,num(h)):mapVar(t,lt,n,num(h));M.set(k,o?hex(o):h)}return M.get(k)}
+function one(t,lt,h,n){h=h.toLowerCase();const k=(n&&(FIX.test(n)||/^--(fb|nb|mk|fl|wg|hb|okn|tp[lvt])$/.test(n))?n:"")+h;if(!M.has(k)){const o=k===h?map(t,lt,num(h)):mapVar(t,lt,n,num(h));M.set(k,o?hex(o):h)}return M.get(k)}
 // A style sheet. #abc can also be the id in a selector: then a { follows before any ; or }
 function sheet(s,t,lt){return s.replace(/var\(--bg\) url\("data:[^"]*"\)/g,"var(--bg)").replace(CX,(m,n,h,x,f,r,g,b,at,all)=>{
   if(n){const o=one(t,lt,h,n);SRC.add(h.toLowerCase());OUT.add(o);return n+":"+o}
@@ -60,14 +62,17 @@ function sheet(s,t,lt){return s.replace(/var\(--bg\) url\("data:[^"]*"\)/g,"var(
   // The ochre of Wordle, see-through: a tint of the accent in the other games
   let h0=hex([+r,+g,+b]);if(h0==="#c9a133"&&PG!=="wordle")h0="#b38a2c";const o=one(t,lt,h0);return o===h0?m:f+num(o)})}
 // Kontrast in Dunkel: the rules of hc turned round. Black on yellow stays black, dark colors become light ones, pale tints dark ones
-const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1x bl-2x dmx wt gt sx-2t".split(" ").map(x=>"--"+x));
+const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1x bl-2x dmx wt gt sx-1t sx-2t".split(" ").map(x=>"--"+x));
 const HM={"#000":"#fff","#000000":"#ffffff","#fff":"#000","#ffffff":"#000000","#fff4c2":"#3a3000","#a4493d":"#ff8a7a","#b3402f":"#ff8a7a","#0b3d91":"#8fc3ff","#d6e6ff":"#10294a","#bdd5fa":"#1b3f70","#e6e6e6":"#1c1c1c","#d6d6d6":"#000","#2b2b2b":"#dedede","#555":"#bbb","#767676":"#8a8a8a","#8a8a8a":"#8a8a8a","#9a9a9a":"#777","#c4c4c4":"#4a4a4a","#e4e4e4":"#1c1c1c","#dcdcdc":"#2a2a2a","#6e0f08":"#ff8a7a"};
 function turn(h,n){h=h.toLowerCase();if(n==="--gc"||n==="--wg"||n==="--ok"&&/^(index)?$/.test(PG)||/^#(ffd60a|ffc400|fff3b0)$/.test(h))return h;const[L,C,H]=ok(num(h));if(/^--(sm|smg|sl|sls|ar|arg)$/.test(n)&&!HM[h]&&L<.7)return h;if(HM[h])return HM[h];if(C>.05&&H>55&&H<100&&L<.7)return"#ffd60a";
   if(C<.02)return hex(rgb(Math.max(0,Math.min(1,1.12-L)),0,0));if(L>.84)return hex(rgb(.30,Math.min(.09,C*1.6),H));return L<.7?hex(rgb(H<48?.76:.80,Math.min(.14,C),H)):h}
 const YE=/^--(gold|sel|gs-g|gs-ln|dmg|dmm|br|cgs|sr|bl-f|bl-onb|bl-onx|a2|gw1)$/;
+// A softer yellow than in Hell (Jo: too glaring on black)
+const SY=s=>s.replace(/#ffd60a/gi,"#f0cd62").replace(/#ffc400/gi,"#ecba45");
 function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.hc\b/.test(sel.replace(/:not\(\.hc\)/g,"")))return m;const y=/background[^;]*(#ffd60a|--gs-m\b|--main|--gold\b)/.test(body)&&!/^\s*--/.test(body)||/(\.m-|\.dt\.|\bi\.|\.s-)[cp]\b/.test(sel);
-  return sel+"{"+body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";")+"}"})}
-const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#ffd60a}.r.hc .day .rib{background:#ffd60a;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}";
+  return sel+"{"+SY(body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";"))+"}"})}
+// Chosen keys as in Anthrazit: a tool is filled, a color or a digit gets a frame
+const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#f0cd62}.r.hc .day .rib{background:#f0cd62;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}html.hc{--okn:#7fe39a;--okt:#5fd08040}html.hc .kt.k1{fill:#000}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *){--tx:#000;--gold:#000;background:#f0cd62;border-color:#f0cd62;color:#000;box-shadow:none}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *) b{color:#000}html.hc:not(#x) :is(#cols .on,.nb.on,.pb.on[data-c],#lo.on){background:#3a3000;border-color:#f0cd62;box-shadow:inset 0 0 0 2px #f0cd62}";
 // Titan: brushed metal around the board, the board itself stays plain so its grid is easy to see (Jo). Keys that can be used are raised, used ones lie flat
 function metal(l){const br=l?"repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,rgba(90,100,115,.05) 1px 2px,transparent 2px 4px)":"repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px)",
   bg=l?"linear-gradient(155deg,#f4f6f8 0%,#d3d8de 24%,#eef1f4 46%,#c9cfd6 72%,#e6eaee 100%)":"linear-gradient(155deg,#3d434b 0%,#23272d 24%,#363c44 46%,#1d2126 72%,#30363d 100%)",
