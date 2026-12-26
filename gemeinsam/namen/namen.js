@@ -9,7 +9,10 @@ const DKN=(()=>{const CUR="CUR_",L={
   tsunagi:["Tsu|nagi","Netz|werk"],denki:["Den|ki","Schalt|kreis"],
   michi:["Mi|chi","Zahlen|weg"],skyline:["Sky|line","Sky|line"],
   akari:["Aka|ri","Lam|pen"],senro:["Sen|ro","Glei|se"],
-  kagami:["Kaga|mi","Spie|gel"],meirei:["Mei|rei","Robo|ter"]
+  kagami:["Kaga|mi","Spie|gel"],meirei:["Mei|rei","Robo|ter"],
+  tentai:["Ten|tai","Gala|xien"],gattai:["Gat|tai","Ver|schmelzen"],
+  kakurasu:["Kaku|rasu","Ge|wichte"],to:["T|ō","Zehner|paare"],
+  paketto:["Pa|ketto","Daten|pakete"],bitto:["Bit|to","Bit|muster"]
 };
 const de=()=>{try{return localStorage.getItem("dk-nam")!=="ja"}catch(e){return true}},
   pl=s=>s.replace("|",""),

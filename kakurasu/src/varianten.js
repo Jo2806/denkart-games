@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help. {g} = "Gold", in Kontrast "Schwarz"
 const MD={
   classic:{n:"Klassisch",d:"Gewichte setzen, bis alle Summen stimmen",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   eigen:{n:"Freie Gewichte",d:"Am Rand stehen Gewichte von 1 bis 12",r:"Am Rand stehen nicht die Zahlen der Reihe nach, sondern beliebige Gewichte von 1 bis 12. Auf jeder Seite kommt jedes Gewicht höchstens einmal vor."},
   gegen:{n:"Gegengewichte",d:"Manche Gewichte ziehen etwas ab",r:"Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein. Ein gestrichelter Ring heißt: Im Moment zählt es zu viel, aber das lässt sich noch ausgleichen."},
   verdeckt:{n:"Verdeckte Summen",d:"Einige Summen am Rand fehlen",r:"Ringe mit Fragezeichen verraten ihre Summe nicht. Die übrigen Summen reichen für genau eine Lösung."},

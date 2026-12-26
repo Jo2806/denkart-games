@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Mit wenigen Befehlen ans Ziel",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Muster",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Muster",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   sperr:{n:"Gesperrter Befehl",d:"Ein Befehl fehlt, finde einen Umweg",r:"Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden."},
   kasten:{n:"Baukasten",d:"Alle Befehle liegen bereit, du ordnest sie",r:"Die Befehle liegen fertig bereit. Du brauchst jeden genau einmal, und nur eine Reihenfolge führt zum Ziel."},
   luecke:{n:"Lücken",d:"Ein Teil der Befehle steht schon da",r:"Einige Befehle stehen schon da, die anderen fehlen. Tippe eine Lücke an und wähle den Befehl. Sobald eine Zeile feststeht, siehst du ihr Muster."},

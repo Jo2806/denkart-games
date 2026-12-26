@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Schiebe Zahlen ins Ziel",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Feld",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Feld",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   sperr:{n:"Gesperrtes Zeichen",d:"Ein Rechenzeichen fehlt",r:"Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen."},
   vorrat:{n:"Zeichenvorrat",d:"Jedes Zeichen reicht nur begrenzt",r:"Auf jeder Zeichentaste steht, wie oft du sie noch benutzen darfst. Am Ende ist der Vorrat genau verbraucht. Trennst du eine Zahl wieder, bekommst du ihre Zeichen zurück."},
   fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort. Blasse Zeichen gelten erst, wenn im Goldfeld eine Zahl liegt."},

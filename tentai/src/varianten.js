@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Jede Galaxie sieht auf dem Kopf genauso aus",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   loch:{n:"Schwarze Löcher",d:"Diese Felder gehören zu keiner Galaxie",r:"Ein schwarzes Loch gehört zu keiner Galaxie. Liegt gegenüber von einem Feld ein schwarzes Loch, kann auch dieses Feld nicht dazugehören."},
   planet:{n:"Planeten",d:"Jede Galaxie hat genau einen Planeten",r:"In jeder Galaxie liegt genau ein Planet. Zwei Planeten gehören also nie zum selben Stern."},
   gurt:{n:"Asteroiden",d:"An einem Gürtel endet immer eine Galaxie",r:"Ein Asteroidengürtel ist immer eine Grenze: Die beiden Felder links und rechts davon (oder darüber und darunter) gehören zu verschiedenen Galaxien."},

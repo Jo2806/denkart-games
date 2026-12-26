@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Räume das Feld leer, immer zwei Zahlen mit Summe 10",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   summe:{n:"Andere Summe",d:"Jedes Rätsel hat seine eigene Summe, 12 bis 16",r:"Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16."},
   mal:{n:"Malpaare",d:"Zwei Zahlen passen, wenn ihr Produkt stimmt",r:"Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60."},
   mauer:{n:"Mauern",d:"Durch eine Mauer sieht keine Zahl hindurch",r:"Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch."},

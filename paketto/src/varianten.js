@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Weichen stellen, bis jedes Paket ankommt",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   fern:{n:"Fernweichen",d:"Manche Weichen überspringen eine Linie",r:"Manche Weichen verbinden zwei Linien, zwischen denen noch eine dritte liegt. Die mittlere Linie läuft unter der Karte hindurch und bleibt, wo sie ist."},
   koppel:{n:"Gekoppelt",d:"Weichen mit gleicher Zahl stehen immer gleich",r:"Weichen mit derselben Zahl stehen immer gleich: beide gerade oder beide gekreuzt. Stellst du die eine, stellt sich die andere mit."},
   firewall:{n:"Firewall",d:"Manche Stellen sperren ein Paket",r:"Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon."},

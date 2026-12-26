@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut Kakurasu (Single-File-App): bettet Rätsel-Generator und Spielarten aus src/ in kakurasu.html ein.
+# Baut Kakurasu (Single-File-App): bettet Rätsel-Generator und Spielvarianten aus src/ in kakurasu.html ein.
 set -e
 cd "$(dirname "$0")"
 VER="${1:?Version angeben, z. B. 2026-12-24.1}"
