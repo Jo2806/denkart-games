@@ -776,16 +776,21 @@ const HELP=new Set("#24303d #2b3846 #355270 #3b5b7c #2f4257 #40658c #4d78a3 #e0e
 // Always the same: right (green) and almost right (ochre) in Wordle, the yellow of Kontrast. Red is never mapped, so wrong stays red
 const KEEP=new Set("#4f7a5a #4e9a5f #a98a3f #c9a133 #ffc400 #ffd60a #fff4c2 #000000 #e8b21e".split(" "));
 // Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water
-const FIX=/^--(c-[a-z]+|k[0-9x]|g[0-9]|ck|wa)$/;
-function map(t,lt,c){const h0=hex(c);if(KEEP.has(h0))return null;const[L,C,H]=ok(c);
-  if(HELP.has(h0))return lt?rgb(L,C*(t.nl?.6:.95),t.nl||t.n):rgb(L,Math.max(C*(t.nl?.8:.95),Math.max(.024,t.nc*1.3)),L>.5&&t.nl?92:t.n);
+const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",FIX=PG==="paketto"?/^--(k[0-9x]|ck|wa)$/:/^--(c-[a-z]+|g[0-9]|ck|wa)$/;
+// Variables whose blue is a mark with a name in the rules (Zehnerpaare: "Blau sind alle Zahlen, die dazu passen"), not a help
+const OWN=/^--tp[lvt]$/;
+function map(t,lt,c,mark){const h0=hex(c);if(KEEP.has(h0))return null;const[L,C,H]=ok(c);
+  if(!mark&&HELP.has(h0))return lt?rgb(L,C*(t.nl?.6:.95),t.nl||t.n):rgb(L,Math.max(C*(t.nl?.8:.95),Math.max(.024,t.nc*1.3)),L>.5&&t.nl?92:t.n);
+  // Dark red would look like the brown of Espresso in Hell
+  if(lt&&t.nl&&h0==="#7c1f17")return[184,32,24];
   const X=lt?t.g:t.a,near=(h,w)=>Math.abs((X-h+540)%360-180)<w;
-  // Second colors of the game types: whoever comes too close to the accent moves away. Violet turns gold, blue turns turquoise (Petrol in Hell: gold)
-  if(!lt&&L>.85&&C>.02&&C<=.045&&H>=215&&H<290&&near(250,45)&&!near(190,12))return rgb(L,Math.max(C,.05),190);
+  // Second colors of the game types: whoever comes too close to the accent moves away. Violet turns gold, blue turns turquoise (Petrol in Hell: gold), also for people who hardly tell red from green
+  const lila=near(311,12);
+  if(!lt&&L>.85&&C>.02&&C<=.045&&H>=215&&H<290&&(lila||near(250,45)&&!near(190,12)))return rgb(L,Math.max(C,.05),190);
   if(C>.13&&H>60&&H<75)return null;
   const gold=()=>lt?rgb(L>.8?L:L+.05,Math.min(C,L>.8?.06:.13),90):rgb(L+.04,Math.max(.10,C),82);
-  if(C>.04&&H>=280&&H<325){if(near(300,58))return gold()}
-  else if(C>.045&&H>=215&&H<280){if(near(250,45))return near(215,12)&&lt?gold():lt?rgb(L>.8?L:L+.02,L>.8?C:Math.max(C*.8,.09),188):rgb(L+.03,Math.max(C,.1),190);if(near(190,12))return rgb(L,Math.max(C,.1),260)}
+  if(C>.04&&H>=280&&H<325){if(near(300,58)||!lt&&near(190,12))return gold()}
+  else if(C>.045&&H>=215&&H<280){if(lila||near(250,45))return near(215,12)&&lt?gold():lt?rgb(L>.8?L:L+.02,L>.8?C:Math.max(C*.8,.09),188):rgb(L+.03,Math.max(C,.1),190);if(near(190,12))return rgb(L,Math.max(C,.1),260)}
   // Smaragd in Hell: "right" gets a fresher green, so it does not look like an own entry
   if(lt&&t.g===160&&C>.05&&H>125&&H<178&&L<.75)return rgb(Math.max(L,.58),.16,136);
   const warm=H>60&&H<108&&C>.022,neu=C<.022;if(!warm&&!neu)return null;
@@ -794,26 +799,27 @@ function map(t,lt,c){const h0=hex(c);if(KEEP.has(h0))return null;const[L,C,H]=ok
   if(h0==="#d6b565"||h0==="#c79f3f"||h0==="#c9a447")return rgb(t.gl,t.gc,t.g);if(h0==="#2a2210")return[255,255,255];
   if(neu)return L>.995?null:rgb(L,L>.9?t.w:L>.6?.02:.03,t.nl||t.n);
   if(L>.9)return rgb(.945,.028,t.g);return rgb(L>.6?L-.1:C<.062&&L>.5?L+.03:Math.min(L,t.nl?.42:.47),t.gc*(L>.6?.8:C<.062?.45:1),t.g)}
-// By the name of a variable: the flash of a finished row (fl), three marks that need their own way in blue themes
+// By the name of a variable: the soft bubble that points to the "?" (hb); given cells of a solved board (wg), which carry light digits in Hell; the flash of a finished row (fl), three marks that need their own way in blue themes
 function mapVar(t,lt,n,c){if(FIX.test(n))return null;if(/^--(fb|nb|mk)$/.test(n)&&Math.abs((lt?t.g:t.a)-255)<20){const o=ok(c);return rgb(o[0],o[1],305)}
-  if(n==="--fl")return lt?rgb(.90,.085,t.nl?205:88):rgb(.43,.075,t.nl?205:82);return map(t,lt,c)}
+  if(n==="--hb"&&lt)return rgb(.89,.032,t.g);if(n==="--wg"&&lt)return rgb(t.gl+.13,t.gc*.8,t.g);if(n==="--fl")return lt?rgb(.90,.085,t.nl?205:88):rgb(.43,.075,t.nl?205:82);return map(t,lt,c,OWN.test(n))}
 const CX=/(--[\w-]+):\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?=\s*[;}])|(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?![\w-])|(rgba?\()(\d+),\s*(\d+),\s*(\d+)/g;
 let M=new Map(),SRC=new Set(),OUT=new Set();// M: what each color became; SRC, OUT: colors of the page before and after, so nothing is mapped twice
-function one(t,lt,h,n){h=h.toLowerCase();const k=(n&&(FIX.test(n)||/^--(fb|nb|mk|fl)$/.test(n))?n:"")+h;if(!M.has(k)){const o=k===h?map(t,lt,num(h)):mapVar(t,lt,n,num(h));M.set(k,o?hex(o):h)}return M.get(k)}
+function one(t,lt,h,n){h=h.toLowerCase();const k=(n&&(FIX.test(n)||/^--(fb|nb|mk|fl|wg|hb|tp[lvt])$/.test(n))?n:"")+h;if(!M.has(k)){const o=k===h?map(t,lt,num(h)):mapVar(t,lt,n,num(h));M.set(k,o?hex(o):h)}return M.get(k)}
 // A style sheet. #abc can also be the id in a selector: then a { follows before any ; or }
 function sheet(s,t,lt){return s.replace(/var\(--bg\) url\("data:[^"]*"\)/g,"var(--bg)").replace(CX,(m,n,h,x,f,r,g,b,at,all)=>{
   if(n){const o=one(t,lt,h,n);SRC.add(h.toLowerCase());OUT.add(o);return n+":"+o}
   if(x){if(/^#[a-f]+$/i.test(x)&&/^[^;}]*\{/.test(all.slice(at,at+400)))return m;const o=one(t,lt,x);SRC.add(x.toLowerCase());OUT.add(o);return o}
-  const h0=hex([+r,+g,+b]),o=one(t,lt,h0);return o===h0?m:f+num(o)})}
+  // The ochre of Wordle, see-through: a tint of the accent in the other games
+  let h0=hex([+r,+g,+b]);if(h0==="#c9a133"&&PG!=="wordle")h0="#b38a2c";const o=one(t,lt,h0);return o===h0?m:f+num(o)})}
 // Kontrast in Dunkel: the rules of hc turned round. Black on yellow stays black, dark colors become light ones, pale tints dark ones
-const KV=new Set("smt oct not-x mt gs-mx bl-mx bl-1x bl-2x dmx wt gt sx-2t".split(" ").map(x=>"--"+x));
+const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1x bl-2x dmx wt gt sx-2t".split(" ").map(x=>"--"+x));
 const HM={"#000":"#fff","#000000":"#ffffff","#fff":"#000","#ffffff":"#000000","#fff4c2":"#3a3000","#a4493d":"#ff8a7a","#b3402f":"#ff8a7a","#0b3d91":"#8fc3ff","#d6e6ff":"#10294a","#bdd5fa":"#1b3f70","#e6e6e6":"#1c1c1c","#d6d6d6":"#000","#2b2b2b":"#dedede","#555":"#bbb","#767676":"#8a8a8a","#8a8a8a":"#8a8a8a","#9a9a9a":"#777","#c4c4c4":"#4a4a4a","#e4e4e4":"#1c1c1c","#dcdcdc":"#2a2a2a","#6e0f08":"#ff8a7a"};
-function turn(h,n){h=h.toLowerCase();if(n==="--gc"||n==="--ok"&&!PG||/^#(ffd60a|ffc400|fff3b0)$/.test(h))return h;const[L,C,H]=ok(num(h));if(/^--(sm|smg|sl|sls|ar|arg)$/.test(n)&&!HM[h]&&L<.7)return h;if(HM[h])return HM[h];
+function turn(h,n){h=h.toLowerCase();if(n==="--gc"||n==="--wg"||n==="--ok"&&/^(index)?$/.test(PG)||/^#(ffd60a|ffc400|fff3b0)$/.test(h))return h;const[L,C,H]=ok(num(h));if(/^--(sm|smg|sl|sls|ar|arg)$/.test(n)&&!HM[h]&&L<.7)return h;if(HM[h])return HM[h];if(C>.05&&H>55&&H<100&&L<.7)return"#ffd60a";
   if(C<.02)return hex(rgb(Math.max(0,Math.min(1,1.12-L)),0,0));if(L>.84)return hex(rgb(.30,Math.min(.09,C*1.6),H));return L<.7?hex(rgb(H<48?.76:.80,Math.min(.14,C),H)):h}
 const YE=/^--(gold|sel|gs-g|gs-ln|dmg|dmm|br|cgs|sr|bl-f|bl-onb|bl-onx|a2|gw1)$/;
-function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.hc\b/.test(sel.replace(/:not\(\.hc\)/g,"")))return m;const y=/background[^;]*(#ffd60a|--gs-m\b|--main|--gold\b)/.test(body)&&!/^\s*--/.test(body);
+function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.hc\b/.test(sel.replace(/:not\(\.hc\)/g,"")))return m;const y=/background[^;]*(#ffd60a|--gs-m\b|--main|--gold\b)/.test(body)&&!/^\s*--/.test(body)||/(\.m-|\.dt\.|\bi\.|\.s-)[cp]\b/.test(sel);
   return sel+"{"+body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";")+"}"})}
-const HCX="html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc .t.m-p,html.hc .k:is(.s-p,.s-pm){color:#000}";
+const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#ffd60a}.r.hc .day .rib{background:#ffd60a;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}";
 // Titan: brushed metal around the board, the board itself stays plain so its grid is easy to see (Jo). Keys that can be used are raised, used ones lie flat
 function metal(l){const br=l?"repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,rgba(90,100,115,.05) 1px 2px,transparent 2px 4px)":"repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px)",
   bg=l?"linear-gradient(155deg,#f4f6f8 0%,#d3d8de 24%,#eef1f4 46%,#c9cfd6 72%,#e6eaee 100%)":"linear-gradient(155deg,#3d434b 0%,#23272d 24%,#363c44 46%,#1d2126 72%,#30363d 100%)",
@@ -821,20 +827,20 @@ function metal(l){const br=l?"repeating-linear-gradient(90deg,rgba(255,255,255,.
   edge=l?"inset 0 1px 0 #fff,inset 0 -1px 0 rgba(60,70,85,.22),0 2px 5px rgba(30,40,55,.18)":"inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.35)",
   ac=l?"linear-gradient(170deg,#6f93b8 0%,#24486e 45%,#3d6892 55%,#18375a 100%)":"linear-gradient(170deg,#dcefff 0%,#7fb0dc 46%,#a5cdf0 54%,#5c8fbd 100%)",
   key=l?"linear-gradient(180deg,#fff,#eef1f4)":"linear-gradient(180deg,#6d7884,#48515b)",H="html[data-dkt=titan][data-dkt] ",ln=l?"#b4bdc7":"#505964",off=l?"#7f8a96":"#68727d",sel=l?"#dcebf8":"#20405c",st=l?"#18375a":"#dcefff",
-  used=":is(.dn,.no,.us,.gone):not(.on)";
+  used=":is(.dn,.no,.us,.gone,.u):not(.on)";
   return "html,body{background:"+br+","+bg+" fixed!important}.r.hm,.r,#start,#app,#game{background:none!important}"+
   ".tile,.hm .gear,.gs-bar{background:"+tile+"!important;border-color:"+(l?"#b4bcc6":"#5b646f")+"!important;box-shadow:"+edge+"!important}.pic{background:"+(l?"#eef1f4":"#1b1f24")+"!important;box-shadow:inset 0 1px 3px rgba(0,0,0,"+(l?.18:.5)+")}"+
   ".gs-tile{background:"+(l?"#f4f6f8":"#23272c")+"!important;box-shadow:"+edge+"!important;--gl:"+ln+";--gr:"+ln+"}.gs-keys{background:"+br+","+(l?tile:"linear-gradient(165deg,#30363d,#1f2328)")+"!important;box-shadow:"+edge+"!important}"+
-  H+'.gs-keys :is(.nb,.pb,.k:not([class*=" s-"]):not([style*="ackground"])){background:'+key+";box-shadow:"+edge+";border-color:transparent}"+
-  H+".gs-keys .k:is(.s-a,.s-x),"+H+".gs-keys .nb"+used+"{background:"+(l?"#ccd3da":"#262b31")+";box-shadow:none;border-color:transparent;color:"+off+"}"+H+".gs-keys .nb"+used+" :is(b,small){color:"+off+"}"+
+  H+".gs-keys :is(.nb,.pb),"+H+'.gs-keys .k:not([class*=" s-"]):not([style*="ackground"]){background:'+key+";box-shadow:"+edge+";border-color:transparent}"+H+".gs-keys :is(.nb,.pb):not(.on):not(:disabled),"+H+".gs-keys .pb:not(.on) :is(small,span:not([class])){color:"+(l?"#46505b":"#dde3e9")+"}"+
+  H+".gs-keys .k:is(.s-a,.s-x),"+H+".gs-keys :is(.nb,.pb)"+used+"{background:"+(l?"#ccd3da":"#262b31")+";box-shadow:none;border-color:transparent;color:"+off+"}"+H+".gs-keys :is(.nb,.pb)"+used+" :is(b,small,span:not([class])){color:"+off+"}"+
   H+".gs-keys :is(.nb,.pb).on{background:"+sel+";color:"+st+";border-color:"+(l?"#3d6892":"#8fc0ea")+"}"+H+".gs-keys .pb.on b{background:none;color:"+st+"}"+H+".gs-keys .pb.on .pc:not(.an){background:"+st+"}"+H+".gs-keys .pb.on .pc.an{border-color:"+st+"}"+
   H+".gs-keys :is(.pb,.nb):disabled{background:none;box-shadow:none}"+
   ".logo i,.tile b i,.gs-wm i,.ud i{background:"+ac+";-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:.04em}"+
   ".gs-bar .gs-hm,.grp [aria-pressed=true] i{background:"+ac+"!important;border:0!important}.grp i,.grp button i{box-shadow:none!important}.grp button:not([aria-pressed=true]) i{background:"+(l?"#e3e7ec":"#2b3037")+"!important}"}
 // Words for colors: "Gold", "Violett" and "Blau" in rules, helps and on keys follow the theme [Dunkel, Hell]. Not in "Was ist neu", the tour and the pictures of Hanjie
-const WD={saphir:[["Blau","Gold","Türkis"],["Blau","Gold","Türkis"]],smaragd:[["Gold","Violett","Blau"],["Grün","Violett","Blau"]],amethyst:[["Violett","Gold","Blau"],["Violett","Gold","Blau"]],
-  petrol:[["Türkis","Violett","Blau"],["Petrol","Violett","Gold"]],espresso:[["Gold","Violett","Blau"],["Braun","Violett","Blau"]],titan:[["Blau","Gold","Türkis"],["Blau","Gold","Türkis"]]};
-const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",WX=/(^|[^\wäöüßÄÖÜ])(gold(?:en)?|violett|blau|schwarz)(e[nrsm]?)?(?![\wäöüßÄÖÜ])/gi;
+const WD={saphir:[["Blau","Gold","Türkis"],["Blau","Gold","Türkis"]],smaragd:[["Gold","Violett","Blau"],["Grün","Violett","Blau"]],amethyst:[["Violett","Gold","Türkis"],["Violett","Gold","Türkis"]],
+  petrol:[["Türkis","Gold","Blau"],["Petrol","Violett","Gold"]],espresso:[["Gold","Violett","Blau"],["Braun","Violett","Blau"]],titan:[["Blau","Gold","Türkis"],["Blau","Gold","Türkis"]]};
+const WX=/(^|[^\wäöüßÄÖÜ])(gold(?:en)?|violett|blau|schwarz)(e[nrsm]?)?(?![\wäöüßÄÖÜ])/gi;
 const SW=/^(schiffe|sudoku|kakuro|skyline)$/.test(PG)?"Weiß":/^(akari|bruecken|kagami|denki|kakurasu|paketto|to|tsunagi)$/.test(PG)?"Gelb":"";
 function word(s){const st=now;return s.replace(WX,(m,p,w,e)=>{const i={g:0,v:1,b:2,s:3}[w[0].toLowerCase()];let o;if(st.t==="kontrast"){if(i!==3||!SW)return m;o=SW}else{if(i===3)return m;o=WD[st.t][st.lt?1:0][i];if("gvb"[i]===o[0].toLowerCase()&&o!=="Grün"&&["Gold","Violett","Blau"][i]===o)return m}
   if(e)o=({Gold:"Golden",Türkis:"Türkisfarben",Petrol:"Petrolfarben"}[o]||o)+e;return p+(w[0]===w[0].toUpperCase()?o:o.toLowerCase())})}
@@ -1117,7 +1123,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.13";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1844,6 +1850,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.1":[{h:"Acht Themes, hell und dunkel",t:"In den Einstellungen der Startseite wählst du dein Theme, zum Beispiel Saphir, Smaragd oder Titan, jeweils dunkel oder hell. Es gilt auch hier."}],
   "2026-12-26.13":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
   "2026-12-26.12":[{h:"Schwer ist etwas schwerer",t:"In der Stufe Schwer musst du jetzt mehr Möglichkeiten miteinander vergleichen. Leicht, Mittel und das Tagesrätsel bleiben gleich."}],
   "2026-12-26.10":[{h:"„Zur Startseite“ geht wieder",t:"Auf Android schloss die Taste im Fenster „Geschafft!“ nur das Fenster. Jetzt führt sie sofort zur Startseite."}],

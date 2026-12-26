@@ -37,6 +37,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `gemeinsam/hinweis/` | The pointer to the help: the "?" lights up for new players, one source for all games |
 | `gemeinsam/demo/` | The demo version: locks, hint, purchase window, one source for the start page and all games |
 | `gemeinsam/namen/` | The Japanese and German names of all games, one source for the start page and all games |
+| `gemeinsam/farbwelt/` | The eight themes (Anthrazit, Saphir, Smaragd ...), one source for the start page and all games |
 | `gemeinsam/hochformat/` | Keeps the page upright when a phone is turned, one source for the start page and all games |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
 
@@ -47,7 +48,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 ## Rules for a game
 
 - **Shared settings** are set only on the start page and stored in `localStorage`. A game reads them and shows no control for them:
-  - `dk-th`: `dark` (default), `light` or `contrast`
+  - `dk-thm`: the theme, for example `saphir` (missing: `anthrazit`); `dk-th`: `dark` (default), `light` or `contrast` (theme Kontrast); `dk-hcd`: `"1"` shows Kontrast in Dunkel. A game only needs `dk-th`, see "Themes"
   - `dk-clk`: `"1"` hides the clock, anything else shows it
   - `dk-zoom`: `"0"` turns off the zoom, anything else leaves it on (Jo, 2026-12-24: on by default)
   - `dk-demo`: `"1"` shows the demo version, anything else the full one (default)
@@ -138,6 +139,11 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 
 - Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right (start page: on the first card of "Über Denkart"), and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
 - **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
+- **Themes** (Jo, 2026-12-26): eight themes, each in Dunkel and Hell: Anthrazit (default, as before), Saphir, Smaragd, Amethyst, Petrol, Espresso, Titan, Kontrast. The choice is on the start page ("Theme", below it "Darstellung"). Games are still written in black and gold with the modes Dunkel, Hell (`lt`) and Kontrast (`hc`); `gemeinsam/farbwelt/` maps every color of the page, also those that a script writes, and the words "Gold", "Violett" and "Blau" in rules and on keys. Change `farbwelt.js`, run `python3 gemeinsam/farbwelt/einbauen.py`, then raise the version of every page and run the `build.sh` of those that have one.
+  - Red for wrong is never mapped, neither are green and ochre in Wordle. Own entries, selection and helps follow the theme.
+  - A new variant uses the known colors (accent gold, second color violet, blue as a mark), so the themes work by themselves. Colors that must stay the same in every theme (pictures, packets, stars) are listed by the name of their variable (`FIX`).
+  - Keys: the chosen one stands out most, then those that can be used, then used-up ones (class `dn`, `no`, `us`, `gone` or `u`), then locked ones. In Titan keys that can be used are raised metal, used-up ones lie flat. The board of Titan stays plain, so its grid is easy to see.
+  - Two things that differ only by color need a second sign (shape, line, symbol).
 - **Portrait only on phones** (Jo, 2026-12-25; tablets keep their landscape layout): iOS ignores the portrait lock of the manifest, so `gemeinsam/hochformat/` turns `body` back when a phone lies on its side. Change `hochformat.js`, run `python3 gemeinsam/hochformat/einbauen.py`, then raise the version of every page and run the `build.sh` of those that have one.
   - While turned, the block converts what the script reads (`innerWidth`, `innerHeight`, `clientX`, `clientY`, `getBoundingClientRect()`, `elementFromPoint()`) and holds both cases in the `<style>`, which it rewrites once at the start (`vh`, `vw`, safe areas, media queries). So the first picture after a turn is already right, and the landscape layout is never drawn (Jo, 2026-12-26). iOS still turns the window with an animation, which a web app can't stop; `veil()` leaves the page blank for that moment and then fades it in. A phone counts as turned from a width of 560 px. It does not cover `screenX`, `pageX`, `offsetX`, `matchMedia()` for sizes, or `vh` and `vw` in inline styles: don't use those for the layout. Whatever is `position:fixed` has to lie inside `body`.
   - Swiping is done by the block itself while turned. A board that handles the finger itself needs `touch-action:none` in the style sheet, as before.
