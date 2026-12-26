@@ -8,6 +8,7 @@ node -e '
 const fs=require("fs");let t=fs.readFileSync("src/tentai.html","utf8");
 t=t.replace("/*__CORE__*/",()=>fs.readFileSync("src/tentai-core.js","utf8"))
    .replace("/*__VARIANTEN__*/",()=>fs.readFileSync("src/varianten.js","utf8"))
+   .replace("/*__STAUB__*/",()=>fs.readFileSync("src/sternenstaub.js","utf8"))
    .replaceAll("__VERSION__",process.argv[1]);
 fs.writeFileSync(process.argv[2],t);' "$VER" "$OUT"
 echo "gebaut: $OUT (v$VER)"

@@ -462,7 +462,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 /* The board lies in the middle between head and keys */
 #bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gs-tile{padding:8px}
 /* Zoom (Groß and Mega): the block "Zoom" in the script */
-#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
+#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0;position:relative}.dust{position:absolute;left:50%;top:50%;pointer-events:none}
 /* ---- Statistics (the same block in every game; Jo, 2026-12-24). Names and variables start with sx- ---- */
 :root{--sx-f:#c9b17a;--sx-1:#83734f;--sx-2:#c9b17a;--sx-3:#f0e2bd;--sx-1t:#fff;--sx-2t:#1b1c1e;--sx-3t:#1b1c1e;--sx-h:#36373b;--sx-hl:#4a4b50;--sx-x:#44464b;--sx-xl:#56585e;--sx-i:#141516;--sx-bw:1px;--sx-bo:0px solid transparent}
 html.lt{--sx-f:#b38a2c;--sx-1:#d9b65f;--sx-2:#a87c1e;--sx-3:#614508;--sx-1t:#1b1c1e;--sx-2t:#fff;--sx-3t:#fff;--sx-h:#e3e4e8;--sx-hl:#cfd0d6;--sx-x:#fff;--sx-xl:#cfd0d6;--sx-i:#fff}
@@ -880,7 +880,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -968,8 +968,8 @@ function boardSVG(p,g,st,opt){opt=opt||{};const{C,S}=g,u=opt.u||40,m=opt.mini,pa
       for(const v of q.core)if(D(v)>.1)ln+="M"+X(q.x)+" "+X(q.y)+"L"+X(C[v].x)+" "+X(C[v].y);
       while(L.length){L.sort((a,b)=>D(a)-D(b));const v=L.shift();for(const w of g.nb[v])if(R.has(w)&&!seen.has(w)){const a=[[v,w]];if(im(w)!==w)a.push([im(v),im(w)]);for(const[x,y]of a)if(!seen.has(y)){seen.add(y);L.push(y);ln+="M"+X(C[x].x)+" "+X(C[x].y)+"L"+X(C[y].x)+" "+X(C[y].y)}}}
       for(const v of R)if(D(v)>.1)dt+='<circle cx="'+X(C[v].x)+'" cy="'+X(C[v].y)+'" r="'+f1(u*(.055+.04*hash(Math.min(v,im(v))*77+i)))+'"/>';
-      h+='<path d="'+ln+'" fill="none" stroke="'+c+'" stroke-width="'+f1(Math.max(1,u*.024))+'" opacity=".55"/><g fill="'+c+'">'+dt+"</g>"}
-    s+=opt.anim?'<g class="lo" style="--w:'+(.3+i*.22).toFixed(2)+'s">'+h+"</g>":h});
+      h+='<g><path d="'+ln+'" fill="none" stroke="'+c+'" stroke-width="'+f1(Math.max(1,u*.024))+'" opacity=".55"/><g fill="'+c+'">'+dt+"</g></g>"}
+    s+=opt.anim?'<g class="lo" style="--w:'+(.3+i*.22).toFixed(2)+'s">'+h+"</g>":m?h:'<g data-gx="'+i+'">'+h+"</g>"});
   if(p.link)p.link.forEach(([a,b],k)=>s+=linkS(C[a],C[b],u,m,br.link.has(k)));
   if(p.wall)for(const[a,b]of p.wall)s+=beltS(C[a],C[b],u,m,a*19+b);
   if(p.pl)for(const v of p.pl)s+=planetS(C[v].x*u,C[v].y*u,u,m);
@@ -990,6 +990,53 @@ const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES
 const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"tn-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=TN.gen(m,szOf(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}
+
+// ---- Solved: every galaxy turns into stardust ----
+// The outline and the constellation break into grains, the grains swirl round their star and form a small spiral galaxy with two arms
+// (the same turned by 180 degrees, like the rule). It lies in an ellipse with the length, width and slant of the area, turns ever slower and comes to rest.
+// Every place is a pure function of the time, so the board can be drawn again at any moment (turned device, result bar). Lengths are in cells.
+const DUST=(()=>{const LEN=9,M=.7;let on=false,t0=0,A=[],cv=null,raf=0,at=null;
+  const ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x),out=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
+  // The ellipse with the same spread as the cells of the area
+  function disc(C){const n=C.length,cx=C.reduce((a,p)=>a+p[0],0)/n,cy=C.reduce((a,p)=>a+p[1],0)/n;let xx=1/12,yy=1/12,xy=0;
+    for(const[x,y]of C){xx+=(x-cx)**2/n;yy+=(y-cy)**2/n;xy+=(x-cx)*(y-cy)/n}
+    const h=(xx+yy)/2,d=Math.hypot((xx-yy)/2,xy),w=Math.atan2(2*xy,xx-yy)/2;return{cx,cy,a:1.8*Math.sqrt(h+d),b:Math.max(.44,1.8*Math.sqrt(Math.max(.01,h-d))),c:Math.cos(w),s:Math.sin(w)}}
+  function build(){const R=Math.random,svg=$("brd").querySelector("svg"),mx=G.W/2,my=G.H/2,far=Math.hypot(mx,my);
+    A=G.S.map((q,i)=>{const C=[];SOL.forEach((x,c)=>{if(x===i)C.push(G.P[c])});const d=disc(C),g=svg.querySelector('[data-gx="'+i+'"]'),src=[];
+      // Where the grains come from: along the outline and the thin lines
+      if(g)g.querySelectorAll("path").forEach(p=>{const l=p.getTotalLength(),st=CS*.13;for(let s=0;s<l;s+=st){const a=p.getPointAtLength(s);src.push([a.x/CS,a.y/CS])}});
+      if(!src.length)src.push([q.x,q.y]);
+      const n=Math.min(900,90+C.length*66),L=[];
+      for(let k=0;k<n;k++){const o=src[Math.floor(R()*src.length)],x=o[0]+(R()-.5)*.07-d.cx,y=o[1]+(R()-.5)*.07-d.cy,u=(x*d.c+y*d.s)/d.a,v=(-x*d.s+y*d.c)/d.b,
+          r=.1+.92*R()**1.15,arm=R()<.86,w=arm?(k%2)*Math.PI-r*4.3+(R()+R()+R()-1.5)*(.34+.16/r):R()*6.283,a=Math.atan2(v,u);
+        // The shortest way round, plus one turn in the direction of the spin
+        let da=(w-a)%6.283;if(da<0)da+=6.283;const z=R();
+        L.push({r0:Math.hypot(u,v),a0:a,r,da:da+(R()<.5?6.283:0),d:R()*.45,l:1.25+R()*.8,k:R()*6.283,n:.06+.22*R(),s:z>.985?.04:z>.86?.026:.0165,h:R(),f:1.5+R()*3})}
+      return{i,g:d,L,at:.35+Math.hypot(d.cx-mx,d.cy-my)/far*.95}})}
+  function pal(){const m=thGet(),dk=m==="dark";return{dk,
+    c:dk?["#f7efd9","#ecd9a0","#d9b866","#c9a254","#9cc0ea","#e3a78e"]:m==="contrast"?["#5b3b00","#7a5200","#a06a00","#000","#0b4fc0","#c03000"]:["#7a5710","#96700f","#b38a2c","#c9a133","#2f6db0","#b8552c"]}}
+  const tone=(h,P,own)=>own?h<.3?P.c[0]:own:h<.22?P.c[0]:h<.5?P.c[1]:h<.74?P.c[2]:h<.88?P.c[3]:h<.95?P.c[4]:P.c[5];
+  function draw(t){if(!cv||!cv.isConnected)return;const x=cv.getContext("2d"),u=cv._u,F=pal(),pd=padOf(P)+M,cs=getComputedStyle(document.documentElement);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";x.clearRect(0,0,cv.width,cv.height);
+    x.setTransform(u,0,0,u,pd*u,pd*u);if(F.dk)x.globalCompositeOperation="lighter";
+    const svg=$("brd").querySelector("svg");
+    for(const g of A){const q=G.S[g.i],num=P.cnt&&P.cnt[g.i],s=t-g.at,d=g.g,el=svg.querySelector('[data-gx="'+g.i+'"]');
+      // The lines go while the grains leave; at rest the outline comes back thin, so the solution stays readable
+      if(el){el.style.opacity=s<0?1:Math.max(1-ez(s/.6),.34*ez((s-3.4)/1.6));el.lastChild.style.opacity=s<.6?1:0}
+      if(s<0)continue;const own=P.col?cs.getPropertyValue("--g"+P.col[g.i]).trim():"",spin=4.6*out(s/(LEN-1.4)),gl=ez((s-.9)/1.3);
+      // A faint light round the star. Numbers in stars stay free of grains
+      if(F.dk&&gl>0){x.save();x.transform(d.c*d.a,d.s*d.a,-d.s*d.b,d.c*d.b,d.cx,d.cy);const o=x.createRadialGradient(0,0,0,0,0,.95),c=own||"#d9b866";o.addColorStop(0,c);o.addColorStop(1,c+"00");x.globalAlpha=.24*gl;x.fillStyle=o;x.beginPath();x.arc(0,0,.95,0,7);x.fill();x.restore()}
+      for(const p of g.L){const e=ez((s-p.d)/p.l),r=p.r0+(p.r-p.r0)*e,a=p.a0+p.da*e+spin*e,m=Math.sin(Math.PI*e)*p.n,
+          X=r*Math.cos(a)*d.a+Math.cos(p.k+s*1.7)*m,Y=r*Math.sin(a)*d.b+Math.sin(p.k+s*1.7)*m,z=p.s*(1+.5*Math.sin(Math.PI*e));
+        x.globalAlpha=Math.min(1,s/.25)*(.55+.45*e*(1-p.r*.45))*(.78+.22*Math.sin(p.k+s*p.f));x.fillStyle=tone(p.h,F,own);
+        const px=d.cx+X*d.c-Y*d.s,py=d.cy+X*d.s+Y*d.c;if(num&&Math.hypot(px-q.x,py-q.y)<.35)continue;if(z<.026)x.fillRect(px-z,py-z,2*z,2*z);else{x.beginPath();x.arc(px,py,z,0,7);x.fill()}}}
+    x.globalAlpha=1}
+  function run(){cancelAnimationFrame(raf);(function f(){if(!on)return;const t=(performance.now()-t0)/1000;draw(Math.min(t,LEN));if(t<LEN)raf=requestAnimationFrame(f)})()}
+  // render() has drawn the board anew: lay the canvas over it again
+  function lay(){if(!on)return;const b=$("brd"),pd=padOf(P)+M,k=Math.min(devicePixelRatio||1,2)*Z;cv=document.createElement("canvas");cv.className="dust";const w=(G.W+2*pd)*CS,h=(G.H+2*pd)*CS;cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv._u=CS*k;
+    cv.style.cssText="width:"+w+"px;height:"+h+"px;margin:"+(-h/2)+"px 0 0 "+(-w/2)+"px";b.appendChild(cv);at!=null?draw(at):draw(Math.min((performance.now()-t0)/1000,LEN))}
+  return{start(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;on=true;at=null;t0=performance.now();build();lay();run()},stop(){on=false;cancelAnimationFrame(raf);A=[];cv=null},lay,
+    // Stand still at one moment (for pictures)
+    show(t){cancelAnimationFrame(raf);at=t;draw(t)}}})();
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("tn-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("tn-cfg",JSON.stringify(cfg));
@@ -1094,12 +1141,13 @@ function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mi
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;G=TN.view(p);SOL=p.sol;foc=null;sel=-1;
   st=TN.start(G);if(state&&state.length===st.length)st=state.slice();
-  hist=[];errs=new Set();hin=new Set();won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];errs=new Set();hin=new Set();won=false;DUST.stop();endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
 function render(){
   const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,err:errs,hin,won,foc,sel:won?-1:sel});
   const sv=bd.querySelector("svg"),pd=padOf(P);sv.setAttribute("width",Math.round(CS*(G.W+2*pd)));sv.setAttribute("height",Math.round(CS*(G.H+2*pd)));
+  DUST.lay();
   // Counter = cells the player has to give to a star; those a star touches belong to it from the start
   const co=G.S.reduce((a,q)=>a+q.core.length,0),n=G.n-co,ok=st.filter(x=>x>=0).length-co;
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+ok+"</b> von "+n+" Feldern",ok/n);
@@ -1203,7 +1251,9 @@ function fin(){if(won||st.some((x,c)=>x!==SOL[c]))return;won=true;foc=null;zOff(
   const tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"",n=dr&&dStreak(dr.o);
   const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):"Alle Galaxien gefunden"+" ("+(gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+tip+".")+"</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+"Zur Startseite</button>";
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
+  DUST.start();
+  // The firework waits a moment, so that one sees the galaxies break up
+  setTimeout(()=>gid===my&&!$("app").hidden&&fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)}),matchMedia("(prefers-reduced-motion: reduce)").matches?0:900)}
 // ---- Saving the running game ----
 function save(){if(!P||won)return;ls.set("tn-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("tn-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&Array.isArray(g.st))return g}catch(e){}return null}

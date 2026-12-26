@@ -462,7 +462,7 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 /* The board lies in the middle between head and keys */
 #bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gs-tile{padding:8px}
 /* Zoom (Groß and Mega): the block "Zoom" in the script */
-#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
+#bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0;position:relative}.dust{position:absolute;left:50%;top:50%;pointer-events:none}
 /* ---- Statistics (the same block in every game; Jo, 2026-12-24). Names and variables start with sx- ---- */
 :root{--sx-f:#c9b17a;--sx-1:#83734f;--sx-2:#c9b17a;--sx-3:#f0e2bd;--sx-1t:#fff;--sx-2t:#1b1c1e;--sx-3t:#1b1c1e;--sx-h:#36373b;--sx-hl:#4a4b50;--sx-x:#44464b;--sx-xl:#56585e;--sx-i:#141516;--sx-bw:1px;--sx-bo:0px solid transparent}
 html.lt{--sx-f:#b38a2c;--sx-1:#d9b65f;--sx-2:#a87c1e;--sx-3:#614508;--sx-1t:#1b1c1e;--sx-2t:#fff;--sx-3t:#fff;--sx-h:#e3e4e8;--sx-hl:#cfd0d6;--sx-x:#fff;--sx-xl:#cfd0d6;--sx-i:#fff}
@@ -793,6 +793,7 @@ const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
 /*__VARIANTEN__*/
+/*__STAUB__*/
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("tn-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("tn-cfg",JSON.stringify(cfg));
 // Kurztext (d) bzw. Regel (r) einer Spielart
@@ -896,12 +897,13 @@ function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mi
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;G=TN.view(p);SOL=p.sol;foc=null;sel=-1;
   st=TN.start(G);if(state&&state.length===st.length)st=state.slice();
-  hist=[];errs=new Set();hin=new Set();won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];errs=new Set();hin=new Set();won=false;DUST.stop();endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
 function render(){
   const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,err:errs,hin,won,foc,sel:won?-1:sel});
   const sv=bd.querySelector("svg"),pd=padOf(P);sv.setAttribute("width",Math.round(CS*(G.W+2*pd)));sv.setAttribute("height",Math.round(CS*(G.H+2*pd)));
+  DUST.lay();
   // Counter = cells the player has to give to a star; those a star touches belong to it from the start
   const co=G.S.reduce((a,q)=>a+q.core.length,0),n=G.n-co,ok=st.filter(x=>x>=0).length-co;
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+ok+"</b> von "+n+" Feldern",ok/n);
@@ -1005,7 +1007,9 @@ function fin(){if(won||st.some((x,c)=>x!==SOL[c]))return;won=true;foc=null;zOff(
   const tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"",n=dr&&dStreak(dr.o);
   const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):"Alle Galaxien gefunden"+" ("+(gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+tip+".")+"</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+"Zur Startseite</button>";
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
+  DUST.start();
+  // The firework waits a moment, so that one sees the galaxies break up
+  setTimeout(()=>gid===my&&!$("app").hidden&&fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)}),matchMedia("(prefers-reduced-motion: reduce)").matches?0:900)}
 // ---- Saving the running game ----
 function save(){if(!P||won)return;ls.set("tn-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("tn-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&Array.isArray(g.st))return g}catch(e){}return null}

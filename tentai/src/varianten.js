@@ -57,8 +57,8 @@ function boardSVG(p,g,st,opt){opt=opt||{};const{C,S}=g,u=opt.u||40,m=opt.mini,pa
       for(const v of q.core)if(D(v)>.1)ln+="M"+X(q.x)+" "+X(q.y)+"L"+X(C[v].x)+" "+X(C[v].y);
       while(L.length){L.sort((a,b)=>D(a)-D(b));const v=L.shift();for(const w of g.nb[v])if(R.has(w)&&!seen.has(w)){const a=[[v,w]];if(im(w)!==w)a.push([im(v),im(w)]);for(const[x,y]of a)if(!seen.has(y)){seen.add(y);L.push(y);ln+="M"+X(C[x].x)+" "+X(C[x].y)+"L"+X(C[y].x)+" "+X(C[y].y)}}}
       for(const v of R)if(D(v)>.1)dt+='<circle cx="'+X(C[v].x)+'" cy="'+X(C[v].y)+'" r="'+f1(u*(.055+.04*hash(Math.min(v,im(v))*77+i)))+'"/>';
-      h+='<path d="'+ln+'" fill="none" stroke="'+c+'" stroke-width="'+f1(Math.max(1,u*.024))+'" opacity=".55"/><g fill="'+c+'">'+dt+"</g>"}
-    s+=opt.anim?'<g class="lo" style="--w:'+(.3+i*.22).toFixed(2)+'s">'+h+"</g>":h});
+      h+='<g><path d="'+ln+'" fill="none" stroke="'+c+'" stroke-width="'+f1(Math.max(1,u*.024))+'" opacity=".55"/><g fill="'+c+'">'+dt+"</g></g>"}
+    s+=opt.anim?'<g class="lo" style="--w:'+(.3+i*.22).toFixed(2)+'s">'+h+"</g>":m?h:'<g data-gx="'+i+'">'+h+"</g>"});
   if(p.link)p.link.forEach(([a,b],k)=>s+=linkS(C[a],C[b],u,m,br.link.has(k)));
   if(p.wall)for(const[a,b]of p.wall)s+=beltS(C[a],C[b],u,m,a*19+b);
   if(p.pl)for(const v of p.pl)s+=planetS(C[v].x*u,C[v].y*u,u,m);
