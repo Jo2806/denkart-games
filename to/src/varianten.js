@@ -38,7 +38,7 @@ function lineS(L,p,a,b,w,cl,bow,cut){let x0=L.X(a),y0=L.Y(a),x1=L.X(b),y1=L.Y(b)
   if(w&&w.wrap){x0=L.X(w.a);y0=L.Y(w.a);x1=L.X(w.b);y1=L.Y(w.b);const l=.03,t=L.T+.03;return'<path class="'+cl+'" d="'+(w.d?"M"+fx(x0)+" "+fx(y0+cut)+"V"+fx(L.H-.03)+"M"+fx(x1)+" "+fx(y1-cut)+"V"+fx(t):"M"+fx(x0+cut)+" "+fx(y0)+"H"+fx(L.W-l)+"M"+fx(x1-cut)+" "+fx(y1)+"H"+l)+'"/>'}
   const D=Math.hypot(x1-x0,y1-y0),ex=(x1-x0)/D,ey=(y1-y0)/D;x0+=ex*cut;y0+=ey*cut;x1-=ex*cut;y1-=ey*cut;
   return'<path class="'+cl+'" d="M'+fx(x0)+" "+fx(y0)+(bow?"Q"+fx((x0+x1)/2-ey*bow)+" "+fx((y0+y1)/2+ex*bow)+" ":"L")+fx(x1)+" "+fx(y1)+'"/>'}
-// st: {r: pairs that are gone, n: pairs noted for later}. opt: u = px per cell, mini (list), sel: chosen cell, bad: set of cells in red,
+// st: {r: pairs that are gone, n: pairs noted for later}. opt: u = px per cell, mini (list), sel: chosen cell in gold, the numbers that fit it are blue (filled = in sight, frame only = something lies between), bad: set of cells in red,
 // hot: pair in gold, out: pair that is just vanishing, won: show all pairs as lines, anim: lines of the end are drawn one after another
 function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layOf(p,mini),o=TO.empty(p,g),by=new Map(),key=(a,b)=>Math.min(a,b)*g.n+Math.max(a,b);
   const E=TO.edges(p,g);for(const e of E)by.set(key(e.a,e.b),e);
@@ -49,14 +49,14 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
   if(opt.won){st.r.forEach(([a,b],i)=>{const w=way(a,b),n=w?w.bt.length:0;lines+='<g'+(opt.anim?' class="tl" style="--w:'+(i*Math.min(.06,1.6/st.r.length)).toFixed(2)+'s"':"")+">"+lineS(L,p,a,b,w,"te",n?.2+n*.13:0,0)+"</g>";o[a]=o[b]=1})}
   else{for(const[a,b]of st.r)o[a]=o[b]=1;
     for(const[a,b]of st.n){const e=by.get(key(a,b));if(!e||o[a]||o[b])continue;const ok=TO.can(p,o,e),bad=opt.bad&&(opt.bad.has(a)&&opt.bad.has(b));lines+=lineS(L,p,a,b,way(a,b),bad?"tn tb":ok?"tn":"tn tf",0,.43);cls.set(a," nt");cls.set(b," nt")}
-    if(opt.sel>=0){for(const e of E){if(e.a!==opt.sel&&e.b!==opt.sel)continue;const j=e.a===opt.sel?e.b:e.a;if(o[j])continue;cls.set(j," vi");if(TO.can(p,o,e))lines+=lineS(L,p,opt.sel,j,way(opt.sel,j),"tn",0,.43)}cls.set(opt.sel," se")}
+    if(opt.sel>=0){for(const e of E){if(e.a!==opt.sel&&e.b!==opt.sel)continue;const j=e.a===opt.sel?e.b:e.a;if(!o[j])cls.set(j,TO.can(p,o,e)?" pv":" pv no")}cls.set(opt.sel," se")}
     if(opt.hot){const[a,b]=opt.hot;cls.set(a," vi");cls.set(b," vi");if(a!==b)lines+='<g class="'+(opt.anim?"th":"")+'">'+lineS(L,p,a,b,way(a,b),"tn",0,.43)+"</g>"}}
   if(opt.bad)for(const c of opt.bad)cls.set(c," bad");
   const num=(c,x,y,cl)=>'<text class="tx'+cl+(p.v[c]>9?" t2":"")+'" x="'+fx(x)+'" y="'+fx(y)+'" dy="'+(p.v[c]>9?".137":".17")+'">'+p.v[c]+"</text>";
   for(let c=0;c<g.n;c++){const x=L.X(c),y=L.Y(c);
     if(p.wall&&p.wall[c]){h+=wallS(x,y);continue}
     if(p.v[c]==null||o[c]){dots+='<circle class="'+(opt.won&&p.v[c]!=null?"tp":"td")+'" cx="'+fx(x)+'" cy="'+fx(y)+'" r="'+(opt.won&&p.v[c]!=null?.085:mini?.06:.035)+'"/>';
-      if(opt.out&&opt.out.includes(c)&&!opt.won)tx+='<g class="to" style="transform-origin:'+fx(x)+"px "+fx(y)+'px">'+tileS(L.hex,x,y,"tc vi",.05)+num(c,x,y," vi")+"</g>";continue}
+      if(opt.out&&opt.out.includes(c)&&!opt.won)tx+='<g class="to" style="transform-origin:'+fx(x)+"px "+fx(y)+'px">'+tileS(L.hex,x,y,"tc se",.05)+num(c,x,y," se")+"</g>";continue}
     const k=cls.get(c)||(opt.won?" vi":"");h+=tileS(L.hex,x,y,"tc"+k,(k&&k!==" nt"?.05:.025)*lw);
     if(c===p.last)h+='<circle class="tr" cx="'+fx(x)+'" cy="'+fx(y)+'" r=".335"/>';
     tx+=num(c,x,y,k)}

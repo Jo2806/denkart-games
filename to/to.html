@@ -157,18 +157,18 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 .mo svg{width:50px;height:50px;flex:none;display:block}
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
-/* Board of Zehnerpaare: .tc tile, .se chosen, .vi partner, .nt noted for later, .bad does not work out; .tn line of a pair, .tf no free sight yet; .te lines at the end */
-:root{--tc:#2b2d31;--tcl:#45484e;--tcs:#1b1c1e;--ta:#c9b17a;--td:#4a4d53;--tw:#74767d}
-html.lt{--tc:#fff;--tcl:#b9bdc7;--tcs:#f8eed5;--ta:#8f6712;--td:#a9adb7;--tw:#8a8d96}
-html.hc{--tc:#fff;--tcl:#000;--tcs:#ffd60a;--ta:#000;--td:#777;--tw:#5a5a5a}
+/* Board of Zehnerpaare: .tc tile, .se chosen, .pv number that fits the chosen one, in blue (.no = no free sight yet), .vi pair in an example, .nt noted for later, .bad does not work out; .tn line of a pair, .tf no free sight yet; .te lines at the end */
+:root{--tc:#2b2d31;--tcl:#45484e;--tcs:#c9b17a;--tsx:#1b1c1e;--tpv:#355270;--tpl:#6f9ccb;--tpt:#e4f0ff;--ta:#c9b17a;--td:#4a4d53;--tw:#74767d}
+html.lt{--tc:#fff;--tcl:#b9bdc7;--tcs:#d6b565;--tsx:#1d1e22;--tpv:#a9c9ed;--tpl:#4a80bd;--tpt:#10294a;--ta:#8f6712;--td:#a9adb7;--tw:#8a8d96}
+html.hc{--tc:#fff;--tcl:#000;--tcs:#ffd60a;--tsx:#000;--tpv:#1f5fbf;--tpl:#1f5fbf;--tpt:#fff;--ta:#000;--td:#777;--tw:#5a5a5a}
 .mbg{fill:var(--mbg)}.len.off{opacity:.35}
 /* Red ring on the progress line: up to here the board still worked out (Jo, 2026-12-26) */
 #wm{position:absolute;top:-6px;left:calc(var(--w)*(100% - 14px));width:14px;height:14px;border-radius:50%;background:var(--gs-pg);border:3px solid var(--rt);animation:wm .5s ease-out}
 html.hc #wm{width:18px;height:18px;top:-7px;left:calc(var(--w)*(100% - 18px));border-width:4px}
 @keyframes wm{from{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){#wm{animation:none}}
-.tc{fill:var(--tc);stroke:var(--tcl)}.tc.se{fill:var(--tcs);stroke:var(--ta)}.tc.vi{stroke:var(--ta)}.tc.nt{stroke:var(--ta);stroke-opacity:.55}.tc.bad{stroke:var(--rt)}
+.tc{fill:var(--tc);stroke:var(--tcl)}.tc.se{fill:var(--tcs);stroke:var(--ta)}.tc.vi{stroke:var(--ta)}.tc.pv{fill:var(--tpv);stroke:var(--tpl)}.tc.pv.no{fill:var(--tc)}.tc.nt{stroke:var(--ta);stroke-opacity:.55}.tc.bad{stroke:var(--rt)}
 html.hc .tc.vi{fill:#fff4c2}html.hc .tc.nt{stroke-opacity:1}
-.tx{font:600 .47px Geist,-apple-system,sans-serif;text-anchor:middle;fill:var(--tx)}.tx.t2{font-size:.38px}.tx.se,.tx.vi{fill:var(--ta)}.tx.bad{fill:var(--rt)}
+.tx{font:600 .47px Geist,-apple-system,sans-serif;text-anchor:middle;fill:var(--tx)}.tx.t2{font-size:.38px}.tx.vi{fill:var(--ta)}.tx.se{fill:var(--tsx)}.tx.pv{fill:var(--tpt)}.tx.no{fill:var(--tx)}.tx.bad{fill:var(--rt)}
 .tt{font:500 .29px Geist,-apple-system,sans-serif;text-anchor:middle;fill:var(--ptx)}.tt tspan{font-weight:700;font-size:.37px;fill:var(--ta)}
 .td{fill:var(--td)}.tp{fill:var(--ta)}.tr{fill:none;stroke:var(--ta);stroke-width:.045}
 .tw{fill:none;stroke:var(--tw);stroke-width:.035}
@@ -845,7 +845,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -916,7 +916,7 @@ function lineS(L,p,a,b,w,cl,bow,cut){let x0=L.X(a),y0=L.Y(a),x1=L.X(b),y1=L.Y(b)
   if(w&&w.wrap){x0=L.X(w.a);y0=L.Y(w.a);x1=L.X(w.b);y1=L.Y(w.b);const l=.03,t=L.T+.03;return'<path class="'+cl+'" d="'+(w.d?"M"+fx(x0)+" "+fx(y0+cut)+"V"+fx(L.H-.03)+"M"+fx(x1)+" "+fx(y1-cut)+"V"+fx(t):"M"+fx(x0+cut)+" "+fx(y0)+"H"+fx(L.W-l)+"M"+fx(x1-cut)+" "+fx(y1)+"H"+l)+'"/>'}
   const D=Math.hypot(x1-x0,y1-y0),ex=(x1-x0)/D,ey=(y1-y0)/D;x0+=ex*cut;y0+=ey*cut;x1-=ex*cut;y1-=ey*cut;
   return'<path class="'+cl+'" d="M'+fx(x0)+" "+fx(y0)+(bow?"Q"+fx((x0+x1)/2-ey*bow)+" "+fx((y0+y1)/2+ex*bow)+" ":"L")+fx(x1)+" "+fx(y1)+'"/>'}
-// st: {r: pairs that are gone, n: pairs noted for later}. opt: u = px per cell, mini (list), sel: chosen cell, bad: set of cells in red,
+// st: {r: pairs that are gone, n: pairs noted for later}. opt: u = px per cell, mini (list), sel: chosen cell in gold, the numbers that fit it are blue (filled = in sight, frame only = something lies between), bad: set of cells in red,
 // hot: pair in gold, out: pair that is just vanishing, won: show all pairs as lines, anim: lines of the end are drawn one after another
 function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layOf(p,mini),o=TO.empty(p,g),by=new Map(),key=(a,b)=>Math.min(a,b)*g.n+Math.max(a,b);
   const E=TO.edges(p,g);for(const e of E)by.set(key(e.a,e.b),e);
@@ -927,14 +927,14 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
   if(opt.won){st.r.forEach(([a,b],i)=>{const w=way(a,b),n=w?w.bt.length:0;lines+='<g'+(opt.anim?' class="tl" style="--w:'+(i*Math.min(.06,1.6/st.r.length)).toFixed(2)+'s"':"")+">"+lineS(L,p,a,b,w,"te",n?.2+n*.13:0,0)+"</g>";o[a]=o[b]=1})}
   else{for(const[a,b]of st.r)o[a]=o[b]=1;
     for(const[a,b]of st.n){const e=by.get(key(a,b));if(!e||o[a]||o[b])continue;const ok=TO.can(p,o,e),bad=opt.bad&&(opt.bad.has(a)&&opt.bad.has(b));lines+=lineS(L,p,a,b,way(a,b),bad?"tn tb":ok?"tn":"tn tf",0,.43);cls.set(a," nt");cls.set(b," nt")}
-    if(opt.sel>=0){for(const e of E){if(e.a!==opt.sel&&e.b!==opt.sel)continue;const j=e.a===opt.sel?e.b:e.a;if(o[j])continue;cls.set(j," vi");if(TO.can(p,o,e))lines+=lineS(L,p,opt.sel,j,way(opt.sel,j),"tn",0,.43)}cls.set(opt.sel," se")}
+    if(opt.sel>=0){for(const e of E){if(e.a!==opt.sel&&e.b!==opt.sel)continue;const j=e.a===opt.sel?e.b:e.a;if(!o[j])cls.set(j,TO.can(p,o,e)?" pv":" pv no")}cls.set(opt.sel," se")}
     if(opt.hot){const[a,b]=opt.hot;cls.set(a," vi");cls.set(b," vi");if(a!==b)lines+='<g class="'+(opt.anim?"th":"")+'">'+lineS(L,p,a,b,way(a,b),"tn",0,.43)+"</g>"}}
   if(opt.bad)for(const c of opt.bad)cls.set(c," bad");
   const num=(c,x,y,cl)=>'<text class="tx'+cl+(p.v[c]>9?" t2":"")+'" x="'+fx(x)+'" y="'+fx(y)+'" dy="'+(p.v[c]>9?".137":".17")+'">'+p.v[c]+"</text>";
   for(let c=0;c<g.n;c++){const x=L.X(c),y=L.Y(c);
     if(p.wall&&p.wall[c]){h+=wallS(x,y);continue}
     if(p.v[c]==null||o[c]){dots+='<circle class="'+(opt.won&&p.v[c]!=null?"tp":"td")+'" cx="'+fx(x)+'" cy="'+fx(y)+'" r="'+(opt.won&&p.v[c]!=null?.085:mini?.06:.035)+'"/>';
-      if(opt.out&&opt.out.includes(c)&&!opt.won)tx+='<g class="to" style="transform-origin:'+fx(x)+"px "+fx(y)+'px">'+tileS(L.hex,x,y,"tc vi",.05)+num(c,x,y," vi")+"</g>";continue}
+      if(opt.out&&opt.out.includes(c)&&!opt.won)tx+='<g class="to" style="transform-origin:'+fx(x)+"px "+fx(y)+'px">'+tileS(L.hex,x,y,"tc se",.05)+num(c,x,y," se")+"</g>";continue}
     const k=cls.get(c)||(opt.won?" vi":"");h+=tileS(L.hex,x,y,"tc"+k,(k&&k!==" nt"?.05:.025)*lw);
     if(c===p.last)h+='<circle class="tr" cx="'+fx(x)+'" cy="'+fx(y)+'" r=".335"/>';
     tx+=num(c,x,y,k)}
@@ -1072,7 +1072,7 @@ const stuck=()=>!E.some(e=>TO.can(P,O,e));
 function calcCS(){const bd=$("bd"),L=layOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/L.W,(bd.clientHeight-24)/L.H,Z>1?92:76))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
-// Tap a number: it is chosen, and every number that fits gets a frame, those in sight a line. Tap one in sight: both are gone.
+// Tap a number: it turns gold, the numbers that fit turn blue like equal digits in Sudoku (Jo, 2026-12-26: in gold they looked as if they were chosen too). Tap one in sight: both are gone.
 // Tap one that is still hidden behind others: the pair is noted (pale line) or the note is taken away again. Tap the chosen one: nothing is chosen.
 let drag=null;
 function cellAt(e){const r=$("brd").querySelector("svg").getBoundingClientRect(),L=layOf(P),x=(e.clientX-r.left)/r.width*L.W,y=(e.clientY-r.top)/r.height*L.H;let b=-1,m=.62;for(let c=0;c<G.n;c++){const d=Math.hypot(L.X(c)-x,L.Y(c)-y);if(d<m){m=d;b=c}}return b}
@@ -1192,12 +1192,12 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   "<p>Räume das Feld leer. Nimm immer zwei Zahlen weg, die zusammen <b>10</b> ergeben und sich sehen: in derselben Zeile oder Spalte, und dazwischen liegen nur leere Felder.</p>"+helpEx()+
   '<h3 class="sc">So planst du</h3>'+
-  hRow(hSv(hT(6,0," se")),"<b>Nur ein Partner:</b> Suche Zahlen, zu denen in ihrer Zeile und Spalte nur eine einzige andere passt. Diese beiden gehören sicher zusammen.")+
+  hRow(hSv(hT(6,0," vi")),"<b>Nur ein Partner:</b> Suche Zahlen, zu denen in ihrer Zeile und Spalte nur eine einzige andere passt. Diese beiden gehören sicher zusammen.")+
   hRow(hSv(hL(-.5,.5,"")+hT(4,-.5," vi")+hT(6,.5," vi"),2),"<b>Falle:</b> Zwei Zahlen passen und sehen sich, aber danach bleibt eine andere allein. Schau vorher, wer den Partner noch braucht.")+
   hRow(hSv(hT(4,-.5," vi")+hT(9,.5,""),2),"<b>Reihenfolge:</b> Steht etwas dazwischen, muss es zuerst weg, mit seinem eigenen Partner.")+
   '<h3 class="sc">Bedienung</h3>'+
-  hRow(hSv(hT(3,0," se")),"<b>Antippen</b> wählt eine Zahl. Alle Zahlen, die passen, bekommen einen Rahmen. Eine Linie zeigt, wer freie Sicht hat.")+
-  hRow(hSv(hL(-.5,.5,"")+hT(3,-.5," se")+hT(7,.5," vi"),2),"<b>Partner antippen:</b> Mit freier Sicht verschwinden beide.")+
+  hRow(hSv(hT(3,0," se")),"<b>Antippen</b> wählt eine Zahl, sie wird "+(hc?"gelb":"gold")+". Alle passenden Zahlen werden blau: Gefüllt heißt freie Sicht, nur ein blauer Rand heißt, dass noch etwas dazwischensteht.")+
+  hRow(hSv(hT(3,-.5," se")+hT(7,.5," pv"),2),"<b>Partner antippen:</b> Mit freier Sicht verschwinden beide.")+
   hRow(hSv(hL(-.5,.5," tf")+hT(3,-.5," nt")+hT(7,.5," nt"),2),"<b>Vormerken:</b> Ohne freie Sicht merkt sich das Spiel dein Paar mit einer "+(hc?"gepunkteten":"blassen")+" Linie. Sie wird kräftig, sobald der Weg frei ist. Tippst du beide noch einmal an, ist die Vormerkung wieder weg.")+
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen, mit einem Finger verschieben. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Tasten</h3>'+
@@ -1398,6 +1398,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.3":[{h:"Auswahl klarer",t:"Die angetippte Zahl ist golden, passende Zahlen sind blau. Nur ein blauer Rand heißt: Da steht noch etwas dazwischen."}],
   "2026-12-26.2":[{h:"„Prüfen“ zeigt den Weg zurück",t:"Die Meldung nennt, wie oft du auf „Zurück“ tippen musst, und ein roter Kreis auf der Linie oben zeigt die Stelle."}],
   "2026-12-26.1":[{img:"first",h:"Das Spiel „Zehnerpaare“ ist da",t:"Räume das Feld leer, immer zwei Zahlen mit Summe 10. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
