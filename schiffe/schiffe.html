@@ -2046,11 +2046,11 @@ function duRender(){if(DU&&DU.v3&&DU.phase!=="setup")return du3Render();gsDu();c
   if(D.phase==="setup"){const need=duNeed(),miss=Object.keys(need).filter(L=>need[L]>0).sort((a,b)=>b-a),done=!miss.length,have={};duShips(D.me,z).forEach(cs=>have[cs.length]=(have[cs.length]||0)+1);
     // Editor: the board over the full width, below it the fleet as a row (missing ships dark, placed ones gold), tools, start button at the bottom
     const chips=D.fl.slice().sort((a,b)=>b-a).map(L=>{const f=have[L]>0;if(f)have[L]--;return'<span class="sp'+(f?" on":"")+'">'+"<span></span>".repeat(L)+"</span>"}).join("");
-    if(dz.dataset.ph!=="setup"){dz.dataset.ph="setup";dz.innerHTML='<div class="dst">Stell deine Flotte auf</div><div class="dsub" id="dsb"></div><div class="dbd big ed" id="dmb"></div><div class="dtray" id="dtr"></div><div class="dmiss" id="dms"></div><div id="dtl" style="width:100%"></div><div class="dbtn"><button class="main" id="dgo">Los geht’s</button></div>'}
+    if(dz.dataset.ph!=="setup"){dz.dataset.ph="setup";dz.innerHTML='<div class="dst">Stell deine Flotte auf</div><div class="dsub" id="dsb"></div><div class="dbd big ed" id="dmb"></div><div class="dtray" id="dtr"></div><div class="dmiss" id="dmi"></div><div id="dtl" style="width:100%"></div><div class="dbtn"><button class="main" id="dgo">Los geht’s</button></div>'}
     dz.classList.add("su");
     $("dsb").textContent=D.tool==="erase"?"Schiffe antippen oder darüberwischen, um sie zu entfernen.":"Über die Felder wischen zeichnet ein Schiff, Antippen entfernt es.";
     $("dmb").style.gridTemplateColumns="repeat("+z+",1fr)";$("dmb").innerHTML=[...Array(N).keys()].map(i=>cell(true,i)).join("");$("dtr").innerHTML=chips;
-    $("dms").className="dmiss"+(done?" ok":"");$("dms").textContent=done?"Alle Schiffe stehen · Gegner "+D.ai:"Fehlt noch: "+miss.map(L=>(need[L]>1?need[L]+"× ":"")+L+"er").join(", ");
+    $("dmi").className="dmiss"+(done?" ok":"");$("dmi").textContent=done?"Alle Schiffe stehen · Gegner "+D.ai:"Fehlt noch: "+miss.map(L=>(need[L]>1?need[L]+"× ":"")+L+"er").join(", ");
     $("dtl").innerHTML=tools;$("dgo").className="main"+(done?"":" off");duFit();return}
   dz.classList.remove("su");
   // Both boards the same size, one above the other, each with its fleet on the right; the side whose turn it is has the focus,
@@ -2664,7 +2664,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
+  "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."},{h:"Duell repariert",t:"Beide Duelle lassen sich wieder spielen."}],
   "2026-12-26.2":[{h:"Demoversion zum Ausprobieren",t:"Schaltest du sie in den Einstellungen von Denkart ein, tragen gesperrte Größen und Spielvarianten ein kleines Schloss. In der Vollversion bleibt alles, wie es war."}],
   "2026-12-26.1":[{h:"Tagesrätsel in allen Spielen gleich",t:"Das Kalenderblatt mit dem heutigen Tag sieht in der Liste der Spielvarianten jetzt überall gleich aus."}],
   "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
