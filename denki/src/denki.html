@@ -1076,7 +1076,7 @@ $("hi").onclick=()=>{if(won||pzAt)return;const w=wrongs();let i=-1;
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks switches, gates and notes that don't fit the solution
 $("ck").onclick=()=>{if(won||pzAt)return;errs=new Set(wrongs());hin=new Set();render();
-  toast(errs.size?errs.size+" Fehler markiert":P.bad!=null&&!st.includes(4)&&st.every((x,i)=>!isS(i)||x>=0)?"Schalter stimmen, markiere noch den defekten Baustein":"Bisher alles korrekt")};
+  toast(!st.some(x=>x>=0)?"Du hast noch nichts eingetragen":errs.size?errs.size+(errs.size===1?" Eintrag stimmt nicht":" Einträge stimmen nicht"):P.bad!=null&&!st.includes(4)&&st.every((x,i)=>!isS(i)||x>=0)?"Schalter stimmen, markiere noch den defekten Baustein":"Bisher stimmt alles")};
 function fin(){if(won||!SK.solved(P,st))return;won=true;zOff();tEnd=Date.now();drag=null;render();ls.del("sk-game");
   const ms=tEnd-t0,k="sk-n-"+gLv,b="sk-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
@@ -1393,6 +1393,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.6":[{h:"„Prüfen“ sagt es klarer",t:"Hast du noch nichts eingetragen, steht das jetzt auch da. Und die Meldungen lauten in allen Spielen gleich."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],

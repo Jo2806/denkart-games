@@ -1205,7 +1205,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.6";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1558,7 +1558,7 @@ $("hi").onclick=()=>{if(won||!P)return;const wrong=[];for(const i of G.cells)if(
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks entered digits that do not match the solution
 $("ck").onclick=()=>{if(won||!P)return;errs=new Set();for(const i of G.cells)if(v[i]&&!fixed(i)&&v[i]!==P.sol[i])errs.add(i);render();
-  toast(errs.size?errs.size+(errs.size===1?" falsche Ziffer markiert":" falsche Ziffern markiert"):"Bisher alles korrekt")};
+  toast(!G.cells.some(i=>v[i]&&!fixed(i))?"Du hast noch nichts eingetragen":errs.size?errs.size+(errs.size===1?" Eintrag stimmt nicht":" Einträge stimmen nicht"):"Bisher stimmt alles")};
 // All notes: every empty cell gets the digits that are still possible there
 // Auto notes (switch): every empty cell shows the digits still possible there and updates with every entry.
 // Own notes stay stored but hidden. A digit crossed out in this mode is remembered as excluded. Switching off shows the own notes again.
@@ -2035,6 +2035,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.6":[{h:"„Prüfen“ sagt es klarer",t:"Hast du noch nichts eingetragen, steht das jetzt auch da. Und die Meldungen lauten in allen Spielen gleich."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],

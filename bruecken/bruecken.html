@@ -1291,7 +1291,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2073,7 +2073,7 @@ $("hi").onclick=()=>{if(won)return;const wrong=[],miss=[];for(let e=0;e<M.E;e++)
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: marks bridges that are not part of the solution (too many bridges between two islands)
 $("ck").onclick=()=>{if(won)return;errs=new Set();for(let e=0;e<M.E;e++)if(st[e]>SOL[e])errs.add(e);render();
-  toast(errs.size?errs.size+(errs.size===1?" falsche Brücke markiert":" falsche Brücken markiert"):"Bisher alles korrekt")};
+  toast(!st.some(x=>x>0)?"Du hast noch nichts eingetragen":errs.size?errs.size+(errs.size===1?" Eintrag stimmt nicht":" Einträge stimmen nicht"):"Bisher stimmt alles")};
 // „?“-Inseln drehen sich nach dem Lösen mehrfach um die eigene Achse, erst schnell, dann immer langsamer, und bleiben auf ihrer Zahl stehen
 function spinQ(){const gs=[...document.querySelectorAll("#brd .is.rv")];if(!gs.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const D=3000,HT=9,st0=performance.now(),dl=Math.min(250,1000/gs.length);
@@ -2428,6 +2428,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.6":[{h:"„Prüfen“ sagt es klarer",t:"Hast du noch nichts eingetragen, steht das jetzt auch da. Und die Meldungen lauten in allen Spielen gleich."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],

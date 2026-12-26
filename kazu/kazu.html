@@ -514,6 +514,10 @@ html.gs{background:var(--gs-pg)}
 #gsp{--p:0;position:relative;height:2px;margin-top:12px;border-radius:2px;background:var(--gs-lq)}
 #gsp s{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:2px;background:var(--gs-ln);transition:width .35s}
 #gsp i{position:absolute;top:-5px;left:calc(var(--p)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:var(--gs-pg);border:2px solid var(--gs-ln);transition:left .35s}
+/* Ring on the line of progress after "Prüfen": up to here it still works out (Jo, 2026-12-26; first in Tō) */
+#wm{--rt:#e48a80;position:absolute;top:-6px;left:calc(var(--w)*(100% - 14px));width:14px;height:14px;border-radius:50%;background:var(--gs-pg);border:3px solid var(--rt);animation:wm .5s ease-out}html.lt #wm{--rt:#b3402f}
+html.hc #wm{--rt:#b00015;width:18px;height:18px;top:-7px;left:calc(var(--w)*(100% - 18px));border-width:4px}
+@keyframes wm{from{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){#wm{animation:none}}
 /* The branch strip of the variants takes the place of the wordmark, so nothing below moves */
 .gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
 .gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
@@ -798,7 +802,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielvariante"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Ziel<i>zahl</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Ziel<i>zahl</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i><u id="wm" hidden></u></div></div>
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -1076,7 +1080,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.6";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1223,7 +1227,7 @@ showDemo();
 // zs: Zeitrennen, targets reached with their solution
 // chk: what "Prüfen" marked, until the next move: ln = first line from which it does not work out, t = targets out of reach, p = wrong signs (Zeichen setzen)
 const ZT=300000,ZSKIP=15000;
-let P,S=[],G=[],sa=-1,op="",sr=-1,chk=null,hist=[],sid=100,popI=-1,zs=null,zlock=false,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+let P,S=[],G=[],sa=-1,op="",sr=-1,chk=null,mark=null,hist=[],sid=100,popI=-1,zs=null,zlock=false,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
 // On the game screen the message lies just below the line under the title (Jo, 2026-12-25), so title and progress stay readable.
@@ -1239,7 +1243,7 @@ function setup(p,sz,lv,st,el,hn,pz){gSz=sz;gLv=lv;gMd=p.mode;gid++;clearTimeout(
   zs=gMd==="zeit"?st&&st.zs||{n:0,q:[]}:null;load(p,st);$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;$("nx").hidden=gMd!=="zeit";$("rs").hidden=false;
   $("start").hidden=true;$("app").hidden=false;fitK="";render();fit();tickT();save()}
 // Puts a puzzle on the board (a new game, or the next target in Zeitrennen)
-function load(p,st){P=p;chk=null;S=st?st.S:[];G=st&&st.G?st.G:p.sg?p.sg.map(()=>""):[];hist=st?st.hist:[];sid=S.concat(...hist.filter(h=>h[0]&&h[0].i)).reduce((m,s)=>Math.max(m,s.i+1),100);sa=-1;op="";popI=-1;sr=P.sg?G.indexOf(""):-1}
+function load(p,st){P=p;chk=mark=null;S=st?st.S:[];G=st&&st.G?st.G:p.sg?p.sg.map(()=>""):[];hist=st?st.hist:[];sid=S.concat(...hist.filter(h=>h[0]&&h[0].i)).reduce((m,s)=>Math.max(m,s.i+1),100);sa=-1;op="";popI=-1;sr=P.sg?G.indexOf(""):-1}
 const chain=()=>gMd==="kette",budget=L=>{const B={"+":0,"-":0,"*":0,"/":0};if(gMd==="einmal"){for(const o in B)B[o]=P.T.length;for(const s of L||S)B[s.o]--}return B};
 const linesN=()=>gMd==="kurz"?P.max:gMd==="einmal"?Math.min(P.N.length-P.T.length,4*P.T.length):P.N.length-(chain()?1:P.T.length);
 // Everything that follows from the steps: at[place] = the number lying there {id, v, r: result} or null, hit[j] = step that reached target j (-1 = open)
@@ -1283,7 +1287,9 @@ function render(){if(!P)return;const b=$("brd"),k=P.T.length;let h="",cnt,pr;
   b.innerHTML=h;b.classList.toggle("won",won&&gMd!=="zeit");popI=-1;
   const B=budget();$("pad").querySelectorAll(".nb").forEach(e=>{const o=e.dataset.o,us=gMd==="einmal"&&B[o]<1;e.className="nb"+(o===op||P.sg&&sr>=0&&G[sr]===o?" on":"")+(P.no===o?" no":"")+(us?" us":"");e.disabled=us||P.no===o;e.querySelector("small").textContent=gMd==="einmal"&&k>1?B[o]+"×":""});
   $("er").classList.toggle("on",!won&&!P.sg&&sr>=0);
-  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dim(gSz),cnt,pr);fit()}
+  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dim(gSz),cnt,pr);ringUI();fit()}
+// Place of a position on the line of progress, counted as in render()
+const progOf=q=>{if(P.sg)return q.filter(Boolean).length/q.length;if(gMd==="kurz")return q.length/P.max;const V=view(q);return P.T.length>1?V.done/P.T.length:(P.N.length-V.live.filter(x=>!x.r).length)/P.N.length};
 // Heights: targets, tiles and lines as large as the free space allows
 let fitK="";function fit(){if(!P||$("app").hidden)return;const w=$("bw"),b=$("brd"),H=w.clientHeight-16,W=w.clientWidth-16,k=[H,W,gMd,gSz,gid,P.T.length,b.childElementCount].join();if(k!==fitK){fitK=k;const low=H<420,g=low?8:12,m=P.T.length,x=(n,v)=>b.style.setProperty(n,v+"px");
     let zh=m>1?(low?54:72):(low?70:104);
@@ -1295,7 +1301,7 @@ let fitK="";function fit(){if(!P||$("app").hidden)return;const w=$("bw"),b=$("br
 // ---- Input ----
 $("pad").innerHTML=Object.keys(SG).map(o=>'<button class="nb" data-o="'+o+'" aria-label="'+{"+":"Plus","-":"Minus","*":"Mal","/":"Geteilt"}[o]+'"><b>'+SG[o]+"</b><small></small></button>").join("");
 const free=()=>P&&!won&&!pzAt&&!zlock;
-function push(){chk=null;hist.push(P.sg?G.slice():S.slice());if(hist.length>300)hist.shift()}
+function push(){chk=mark=null;hist.push(P.sg?G.slice():S.slice());if(hist.length>300)hist.shift()}
 $("brd").onclick=e=>{if(!free())return;const b=e.target.closest("button"),d=b&&b.dataset;
   if(!b){if(sa>=0||sr>=0&&!P.sg){sa=sr=-1;op="";render()}return}
   if(d.p!==undefined){sr=sr===+d.p?-1:+d.p;render()}
@@ -1332,7 +1338,7 @@ $("er").onclick=()=>{if(!free())return;
   const id=sr>=0?sr:sa>=100&&!op?sa:-1;if(id<0)return toast(S.length?"Tippe zuerst eine Rechenzeile an":"Es gibt noch keine Rechenzeile");
   const D=deps(id);push();S=S.filter(s=>!D.has(s.i));sa=sr=-1;op="";render();save();if(D.size>1)toast(D.size+" Zeilen gelöscht")};
 $("un").onclick=()=>{if(!free())return;if(!hist.length){if(sa>=0||op){sa=-1;op="";render()}return}
-  const h=hist.pop();chk=null;if(P.sg)G=h;else S=h;sa=-1;op="";sr=P.sg?G.indexOf(""):-1;render();save()};
+  const h=hist.pop(),m=mark;chk=null;if(m&&hist.length<=m.n)mark=null;if(P.sg)G=h;else S=h;sa=-1;op="";sr=P.sg?G.indexOf(""):-1;render();save();backTold(m)};
 $("rs").onclick=()=>{if(!free()||!(P.sg?G.some(Boolean):S.length))return;push();if(P.sg){G=G.map(()=>"");sr=0}else{S=[];sr=-1}sa=-1;op="";render();save();toast("Von vorn · „Zurück“ holt alles wieder")};
 // ---- Hint: does the next right step. When the way leads nowhere, it first takes back lines. Costs 30 seconds ----
 // Are all these lines steps of the stored solution? rest: its steps, the ones in L are taken out
@@ -1351,6 +1357,18 @@ $("hi").onclick=()=>{if(!free())return;let msg="";
     const sz=hist.length;sa=sr=-1;op="";if(!step(A.id,q[1],B.id,true))return;if(back)hist.length=sz;
     msg=(back?(back===1?"Eine Zeile":back+" Zeilen")+" zurück, weiter mit ":"Nächster Schritt: ")+q[0]+" "+SG[q[1]]+" "+q[2]+" = "+q[3]}
   hints++;t0-=30000;penFx("+30″","−30″");tickT();if(!won&&!zlock){render();save()}toast(msg);if(P.sg)fin()};
+// ---- After "Prüfen": how many taps on "Zurück" lead to where it still works out (Jo, 2026-12-26; first in Tō) ----
+// mark: {n: length of hist to go back to, w: place of the ring on the line of progress, sure: false when that position could not be checked in time}
+const taps=k=>k===1?"einmal":k+"-mal";
+// ok(position): true, false or null (not sure). Goes back step by step; when that takes too long, it looks for the border by halves
+function markBack(ok,prog){mark=null;let a=hist.length,b=0;if(!a)return"";let s=ok(hist[0]);if(s===false)return"";const T=Date.now();
+  while(a-b>1&&Date.now()-T<500){const r=ok(hist[hist.length-b-1]);if(r===false)b++;else{a=b+1;s=r}}
+  while(a-b>1){const m=a+b>>1,r=ok(hist[hist.length-m]);if(r===false)b=m;else{a=m;s=r}}
+  mark={n:hist.length-a,w:Math.max(0,Math.min(1,prog(hist[hist.length-a])||0)),sure:s!==null};
+  return". Tippe "+(mark.sure?"":"mindestens ")+taps(a)+" auf „Zurück“"}
+function ringUI(){const e=$("wm"),on=mark&&!won&&mark.w!=null&&gMd!=="zeit";e.hidden=!on;if(on)e.style.setProperty("--w",mark.w.toFixed(4))}
+// After a tap on "Zurück"; m: the mark before it
+function backTold(m){if(!m)return;const k=hist.length-m.n;toast(k>0?"Noch "+taps(k)+" „Zurück“":m.sure?"Geschafft: Ab hier geht es wieder auf":"Tippe jetzt noch einmal auf „Prüfen“")}
 // ---- "Prüfen" (Jo, 2026-12-25): can the targets still be reached with the numbers that are left? Marks the lines from which it does not work out. Free, as in the other games ----
 // After the lines L: {all: true, false or null (not sure), t: open targets out of reach}
 function reachable(L,ms){if(onWay(L,P.sol.slice()))return{all:true,t:[]};
@@ -1358,18 +1376,21 @@ function reachable(L,ms){if(onWay(L,P.sol.slice()))return{all:true,t:[]};
     r=SC.can(V.live.map(q=>q.v),J.map(j=>P.T[j]),{ops:SC.OPS.replace(P.no||"_",""),chain:chain(),all:al,max:gMd==="kurz"?P.max-L.length:undefined,bud:gMd==="einmal"?budget(L):null,ms});
   return{all:r.all,t:J.filter((_,i)=>r.each[i]===false)}}
 // Zeichen setzen: {t, p}. A sign is wrong when the row works out without it; if no single one is to blame, all signs of the row are marked
-function signsOk(){const t=[],p=[];rowsOf().forEach((r,j)=>{const n=r.N.length-1,g=G.slice(r.s0,r.s0+n),ok=g=>{const i=g.indexOf("");return i<0?SC.evalRow(r.N,g)===r.t:[...SC.OPS].some(o=>ok(g.map((x,k)=>k===i?o:x)))};
+function signsOk(q=G){const t=[],p=[];rowsOf().forEach((r,j)=>{const n=r.N.length-1,g=q.slice(r.s0,r.s0+n),ok=g=>{const i=g.indexOf("");return i<0?SC.evalRow(r.N,g)===r.t:[...SC.OPS].some(o=>ok(g.map((x,k)=>k===i?o:x)))};
     if(ok(g))return;t.push(j);const f=g.map((_,i)=>i).filter(i=>g[i]),w=f.filter(i=>ok(g.map((x,k)=>k===i?"":x)));p.push(...(w.length?w:f).map(i=>r.s0+i))});return{t,p}}
 $("ck").onclick=()=>{if(!free())return;const k=P.T.length,and=a=>a.length>1?a.slice(0,-1).join(", ")+" und "+a[a.length-1]:a[0]+"";
-  if(P.sg){const r=signsOk();chk=r.t.length?{ln:-1,t:r.t,p:r.p}:null;sr=G.indexOf("");render();
-    return toast(!r.t.length?"Bisher passt alles":k>1?"So geht Ziel "+and(r.t.map(j=>j+1))+" nicht mehr auf":"So geht es nicht mehr auf")}
+  if(P.sg){const r=signsOk();chk=r.t.length?{ln:-1,t:r.t,p:r.p}:null;sr=G.indexOf("");mark=null;
+    const m=chk?(k>1?"Ziel "+and(r.t.map(j=>j+1))+" geht so nicht mehr auf":"So geht es nicht mehr auf")+markBack(q=>!signsOk(q).t.length,progOf):G.some(Boolean)?"Bisher stimmt alles, es geht noch auf":"Du hast noch keinen Zug gemacht";render();return toast(m,3200)}
+  if(!S.length)return toast("Du hast noch keinen Zug gemacht");
   // With many numbers left it can take a moment: say so first, and drop the answer when the player went on
-  const S0=S,my=gid,go=()=>{if(S!==S0||gid!==my||!free())return;const now=reachable(S,2500);chk=null;sa=sr=-1;op="";
-    if(now.all!==false){render();return toast(now.all===null?"Das kann ich hier nicht sicher sagen, es gibt zu viele Wege":k>1?"Alle Ziele sind noch erreichbar":"Das Ziel ist noch erreichbar")}
+  const S0=S,my=gid,go=()=>{if(S!==S0||gid!==my||!free())return;const now=reachable(S,2500);chk=mark=null;sa=sr=-1;op="";
+    if(now.all!==false){render();return toast(now.all===null?"Das lässt sich hier noch nicht sicher sagen":"Bisher stimmt alles, es geht noch auf")}
     // Once it is lost it stays lost: the first bad line lies between a (still good) and b
     let a=0,b=S.length,sure=true;while(b-a>1){const m=a+b>>1,r=reachable(S.slice(0,m),600).all;if(r===false)b=m;else{a=m;sure=r!==null}}
-    chk={ln:b-1,t:now.t,p:[]};render();
-    toast((sure?"Ab":"Spätestens ab")+" Zeile "+b+" geht es nicht mehr auf")};
+    chk={ln:b-1,t:now.t,p:[]};
+    // Lines up to a are known to be good (or not sure), from b on they are bad; anything else in hist is worked out
+    const pre=(q,n)=>q.length>=n&&S.slice(0,n).every((s,i)=>s.i===q[i].i),m=(sure?"Ab":"Spätestens ab")+" Zeile "+b+" geht es nicht mehr auf"+markBack(q=>pre(q,b)?false:q.length<=a&&pre(S,q.length)&&q.every((s,i)=>s.i===S[i].i)?sure||null:reachable(q,400).all,progOf);
+    render();toast(m,3200)};
   if(view().live.length>8){toast("Ich prüfe …");setTimeout(go,50)}else go()};
 function penFx(a,z){const p=$("pen"),t=$("tm");p.textContent=gMd==="zeit"?z:a;[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Keyboard (desktop): signs, Backspace, Ctrl+Z
@@ -1519,7 +1540,7 @@ function helpData(){const T=(x,y,z,t,c,w,a)=>'<text x="'+x+'" y="'+y+'" font-siz
       {ic:mo("50−3"),n:"Einen Schritt zurücknehmen",s:"Rechenzeile antippen und löschen",
         film:{keys:[IC("erase",20)],w:220,st:[{b:B([3,null,20,9],{r:[2],L:[l1]}),t:"Jeder Schritt steht in einer Rechenzeile."},{b:B([3,null,20,9],{r:[2],L:[l1],l:0}),p:[.5,.63],t:"Tippe auf die Zeile, die du nicht mehr willst."},{b:B(n0),k:0,on:[0],t:"Tippe auf Löschen. Ihre Zahlen liegen wieder oben. Zeilen, die darauf aufbauen, verschwinden mit."}]}}],
     signs:[[hNum(47,"var(--ow)","var(--cg)","var(--gb)"),"<b>Ergebnis:</b> Zahlen, die du gerechnet hast, erscheinen in "+thWords()+"."],[mo("9 12"),"<b>Ziele:</b> Klein und Mittel haben eins, Groß hat zwei, Mega drei. Ein erreichtes Ziel bekommt einen Haken."],[mo("7÷2","var(--bd)"),"<b>Geht nicht:</b> 7 lässt sich nicht glatt durch 2 teilen."]],
-    keys:[[IC("erase",24),"<b>Löschen</b> nimmt die gewählte Rechenzeile weg."],[RS_SVG(24),"<b>Von vorn</b> legt alle Zahlen wieder hin."],[IC("tip",24),"<b>Tipp</b> macht den nächsten richtigen Schritt. Führt dein Weg nicht zum Ziel, nimmt er vorher die letzten Zeilen zurück. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob du das Ziel noch erreichen kannst. Wenn nicht, werden die Zeilen rot, ab denen es nicht mehr geht. Das kostet nichts."],[SK_SVG(24),"<b>Weiter</b> gibt es nur im Zeitrennen. Es überspringt ein Ziel und kostet 15 Sekunden."]],
+    keys:[[IC("erase",24),"<b>Löschen</b> nimmt die gewählte Rechenzeile weg."],[RS_SVG(24),"<b>Von vorn</b> legt alle Zahlen wieder hin."],[IC("tip",24),"<b>Tipp</b> macht den nächsten richtigen Schritt. Führt dein Weg nicht zum Ziel, nimmt er vorher die letzten Zeilen zurück. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob du das Ziel noch erreichen kannst. Wenn nicht, werden die Zeilen rot, ab denen es nicht mehr geht, und du erfährst, wie oft du auf Zurück tippen musst. Der rote Kreis oben zeigt, bis wohin alles stimmt. Das kostet nichts."],[SK_SVG(24),"<b>Weiter</b> gibt es nur im Zeitrennen. Es überspringt ein Ziel und kostet 15 Sekunden."]],
     undo:"nimmt das Letzte zurück, auch ein Löschen.",
     lv:["Zwei oder drei Zahlen reichen für ein Ziel.","Du brauchst meist vier Zahlen für ein Ziel.","Du brauchst mehr Zahlen, die Ziele sind größer, und es gibt weniger Wege."],
     end:"Jedes Rätsel geht auf. Oft gibt es mehrere Wege, und jeder zählt."}}
@@ -1795,6 +1816,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.6":[{h:"„Prüfen“ zählt mit",t:"Geht es nicht mehr auf, sagt „Prüfen“ dir jetzt, wie oft du auf „Zurück“ tippen musst, und zählt beim Tippen herunter. Ein roter Kreis oben auf der goldenen Linie zeigt, bis wohin alles stimmt."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],

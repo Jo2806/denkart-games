@@ -956,7 +956,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1288,7 +1288,7 @@ function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove(
 // Check: red frames around switches that are set wrong. In Fehlersuche only those the player has changed get a frame, for the others it says just how many are left
 $("ck").onclick=()=>{if(won||pzAt||!P||drag)return;const all=[...st.keys()].filter(i=>st[i]!=null),bad=all.filter(i=>st[i]!==P.sv[i]);hin=new Set();
   errs=new Set(P.st0?bad.filter(i=>st[i]!==P.st0[i]):bad);render();
-  toast(!all.length?"Du hast noch nichts gestellt":!bad.length?"Bisher stimmt alles":P.st0?(bad.length===1?"Noch eine Weiche ist falsch":"Noch "+bad.length+" Weichen sind falsch"):bad.length===1?"Eine Weiche stimmt nicht":bad.length+" Weichen stimmen nicht")};
+  toast(!all.length?"Du hast noch nichts eingetragen":!bad.length?"Bisher stimmt alles":P.st0?(bad.length===1?"Noch eine Weiche ist falsch":"Noch "+bad.length+" Weichen sind falsch"):bad.length+(bad.length===1?" Eintrag stimmt nicht":" Einträge stimmen nicht"))};
 function fin(){if(won||!st.every((x,i)=>x===P.sv[i]))return;won=true;zOff();tEnd=Date.now();drag=null;const slow=!still();if(slow)wonAt=performance.now()+850;render();ls.del("pk-game");
   const ms=tEnd-t0,k="pk-n-"+gLv,b="pk-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,n:P.n,m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
@@ -1603,6 +1603,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.9":[{h:"Gleiche Meldungen bei „Prüfen“",t:"Die Meldungen lauten jetzt in allen Spielen gleich."}],
   "2026-12-26.8":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.7":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.6":[{img:"first",h:"Das Spiel „Datenpakete“ ist da",t:"Stelle die Weichen, bis jedes Paket bei seinem Computer ankommt. Zehn Spielvarianten, vier Größen, drei Stufen."}]
