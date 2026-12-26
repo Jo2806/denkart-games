@@ -1311,7 +1311,7 @@ const geoOf=p=>SC.geo(p.N,p.br,p.bc,{mode:p.mode,reg:p.reg,cages:p.cages,mk:p.mk
 const chev=(x,y,z,d,w)=>{const p='<path transform="translate('+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+d*90+')" d="M'+(-z*.28).toFixed(2)+" "+(-z*.5).toFixed(2)+"L"+(z*.32).toFixed(2)+" 0L"+(-z*.28).toFixed(2)+" "+(z*.5).toFixed(2)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';return p+' stroke="var(--c0)" stroke-width="'+w*3+'"/>'+p+' stroke="var(--mk)" stroke-width="'+w+'"/>'};
 // All marks of a puzzle on the borders of its cells, cs = cell size, R(i) gives the cell box [x,y,w,h]
 function markSvg(g,R,cs){let s="";for(let i=0;i<g.n;i++)for(const k of [0,1]){const q=+g.mk[2*i+k];if(!q)continue;const a=R(i),b=R(k?i+g.N:i+1),x=k?a[0]+a[2]/2:(a[0]+a[2]+b[0])/2,y=k?(a[1]+a[3]+b[1])/2:a[1]+a[3]/2;
-    s+=g.mode==="gt"?chev(x,y,cs*.27,k+(q===1?0:2),Math.max(.6,cs*.055)):'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(cs*.095).toFixed(2)+'" fill="var(--'+(q===1?"mk":"c0")+')" stroke="var(--'+(q===1?"c0":"mk")+')" stroke-width="'+Math.max(.5,cs*.045).toFixed(2)+'"/>'}return s}
+    s+=g.mode==="gt"?chev(x,y,cs*.17,k+(q===1?0:2),Math.max(.6,cs*.036)):'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(cs*.095).toFixed(2)+'" fill="var(--'+(q===1?"mk":"c0")+')" stroke="var(--'+(q===1?"c0":"mk")+')" stroke-width="'+Math.max(.5,cs*.045).toFixed(2)+'"/>'}return s}
 // Cells of the extra units (diagonals, Windoku blocks), shown with a champagne veil
 function xrCells(g){const s=new Set();g.units.forEach((u,k)=>{if(g.kind[k]==="diag"||g.kind[k]==="win")u.forEach(i=>s.add(i))});return s}
 // Killer cages: a dashed line just inside the cage border and the sum in the cage's first cell. R(i) gives the cell box [x,y,w,h].
@@ -1342,7 +1342,7 @@ function mbSvg(p,f,o){o=o||{};const N=p.N,C=10,W=N*C,g=geoOf(p),XR=xrCells(g),bo
   const NEAR={king:[[1,1],[1,-1],[-1,1],[-1,-1]],knight:[[1,2],[2,1],[1,-2],[2,-1],[-1,2],[-2,1],[-1,-2],[-2,-1]],abst:[[0,1],[1,0],[0,-1],[-1,0]]}[g.mode];
   if(NEAR&&!o.nosum){const c=(N>>1)*C;s+='<rect x="'+(c+.8)+'" y="'+(c+.8)+'" width="'+(C-1.6)+'" height="'+(C-1.6)+'" rx="1.6" fill="var(--mk)" fill-opacity=".34" stroke="var(--mk)" stroke-width="1"/>'+NEAR.map(([a,b])=>'<rect x="'+(c+b*C+.8)+'" y="'+(c+a*C+.8)+'" width="'+(C-1.6)+'" height="'+(C-1.6)+'" rx="1.6" fill="var(--mk)" fill-opacity=".42"/>').join("")}
   if(g.mode==="par")for(let i=0;i<N*N;i++)if(+g.mk[i])s+='<rect x="'+(i%N*C+1.1)+'" y="'+((i/N|0)*C+1.1)+'" width="'+(C-2.2)+'" height="'+(C-2.2)+'" rx="'+(g.mk[i]==="1"?C/2:1.4)+'" fill="none" stroke="var(--mk)" stroke-width="'+(o.small?1:.6)+'"/>';
-  if(g.rel&&g.mk)tx+=markSvg(g,R,o.small?C*(g.mode==="gt"?1.45:1.9):C);
+  if(g.rel&&g.mk)tx+=markSvg(g,R,o.small?C*(g.mode==="gt"?2.1:1.9):C);
   s+='<rect x=".5" y=".5" width="'+(W-1)+'" height="'+(W-1)+'" rx="3" fill="none" stroke="var(--gb)" stroke-width="1.2"/>';
   return'<svg class="ms" viewBox="-1 -1 '+(W+2)+" "+(W+2)+'" aria-hidden="true">'+s+tx+"</svg>"}
 // Example puzzles per game type (same seed every time, so the start screen looks the same)
