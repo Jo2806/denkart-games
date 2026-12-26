@@ -364,6 +364,57 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
 /* ---- End of the start screen ---- */
+/* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
+:is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
+:is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
+.hf-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px}
+.hf-ft{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}.hf-ft .main{width:100%;max-width:none;margin:0}
+/* Headings with the ring and line of the game titles, so they differ from bold text (Jo, 2026-12-26) */
+.hf h3{display:flex;align-items:center;gap:10px;text-transform:none;margin:34px 0 14px;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tx)}.hf h3::before{content:"";order:1;flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--gold);border-radius:50%;margin-top:3px}.hf h3::after{content:"";order:2;flex:1;height:1.5px;margin:3px 0 0 -10px;background:var(--gold);opacity:.55}.hf h3:first-child{margin-top:0}
+.hf .hf-sc p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--tx)}.hf p.hf-q{color:var(--dim);font-size:14px}
+/* Rule of the chosen variant, dark like the lists below (Jo, 2026-12-26) */
+.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
+.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--gold)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--tx)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
+.hf-ex{display:flex;justify-content:center;margin:4px 0 0}.hf-ex>*{width:190px;height:auto;overflow:visible}
+/* Controls: name and one sentence always in sight, the moving picture opens below */
+.hf-ls{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.hf-it+.hf-it{border-top:1px solid var(--line)}
+.hf-hd{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:10px 12px;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font:inherit;text-align:left}
+.hf-hd .ic{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.hf-hd .ic svg{display:block;max-width:44px;max-height:44px;overflow:visible}
+.hf-hd span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:var(--dim)}.hf-hd b{display:block;font-size:16px;font-weight:600;color:var(--tx)}
+.hf-hd .cv{flex:none;color:var(--gold);transition:transform .2s}.hf-hd[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hf-bd{padding:0 12px 14px}.hf-bd[hidden]{display:none}
+/* Moving picture */
+.hf-st{border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:12px 10px 8px}
+.hf-vp{position:relative;width:var(--fw,200px);max-width:100%;margin:0 auto;overflow:hidden;border-radius:6px;touch-action:pan-y}.hf-vp.open{overflow:visible}
+.hf-b{transform-origin:50% 50%;transition:transform .7s ease}.hf-b svg,.hf-b .mb{display:block;width:100%;height:auto;overflow:visible}
+.hf-ks{display:flex;justify-content:center;gap:5px;margin-top:10px}.hf-ks span{flex:1 1 0;max-width:44px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font:500 16px/1 Geist,system-ui,sans-serif}.hf-ks span.on{background:var(--gold);border-color:var(--gold);color:var(--panel)}.hf-ks span{overflow:hidden}.hf-ks svg{display:block;max-width:100%;max-height:30px}
+html.hc .hf-ks span.on{background:#ffd60a;color:#000}
+/* o: keys that choose what is entered keep their picture, only the frame turns gold; w: keys with words */
+.hf-ks.o span.on{background:var(--gold-d);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}html.hc .hf-ks.o span.on{background:#fff4c2;color:#000}.hf-ks.w span{max-width:none;flex:0 1 auto;padding:0 12px;font-size:14px}
+.hf-fg{position:absolute;z-index:3;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.45);opacity:0;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .25s;pointer-events:none;box-sizing:border-box}
+.hf-fg.vis{opacity:1}.hf-fg::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .18s}.hf-fg.dn::after{transform:scale(1)}html.hc .hf-fg::after{background:#ffd60a}
+.hf-fg.hold::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--gold);animation:hfh 1.1s ease-out infinite}@keyframes hfh{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hf .hf-sc .hf-cp{margin:10px 2px 4px;font-size:14.5px;line-height:1.4;text-align:center}
+.hf-nv{display:flex;align-items:center;justify-content:space-between}.hf-nv button{width:44px;height:40px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--gold)}
+.hf-dt{display:flex;gap:7px}.hf-dt i{width:7px;height:7px;border-radius:50%;background:var(--line)}html.hc .hf-dt i:not(.on){background:#aaa}.hf-dt i.on{background:var(--gold)}
+/* Signs and keys */
+.hf-r{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--tx)}.hf-r b{font-weight:600}
+.hf-r .ic{flex:none;width:44px;min-height:40px;display:flex;align-items:center;justify-content:center}.hf-r .ic svg{display:block;overflow:visible}
+.hf-r .ic.k{height:44px;box-sizing:border-box;border-radius:11px;background:var(--tile);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hf-b,.hf-fg,.hf-fg::after{transition:none}.hf-fg.hold::before{animation:none}}
+/* Goal: one sentence that says it all, then the rules, then when it is done */
+.hf .hf-sc p.hf-g{font-size:17px;line-height:1.42;font-weight:450}
+.hf-gl{margin:0 0 12px;padding:0;list-style:none}.hf-gl li{position:relative;margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--tx)}.hf-gl li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* Variants: the current one open in its own box, all of them in a list below */
+.hf-v{flex-wrap:wrap}.hf-v>div:nth-child(2){flex:1;min-width:0}.hf-v .hf-vx{flex:0 0 100%;min-width:0}
+.hf-vx .hf-ex{margin:2px 0 0}.hf .hf-vx p{margin:10px 0 0;font-size:14.5px;line-height:1.42}.hf-vx .hf-fl{margin-top:12px}.hf .hf-vx p.hf-l{margin:0 0 10px}
+.hf-al{margin-bottom:12px}.hf-al>.hf-hd{min-height:56px;padding-left:16px}.hf-al>.hf-hd b{color:var(--gold)}
+.hf-gp{padding:12px 14px 6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);background:var(--panel)}.hf-gp+.hf-it{border-top:1px solid var(--line)}
+.hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
+.hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
+/* ---- End of the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
@@ -686,7 +737,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </head>
 <body>
 <section id="start">
-  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
+  <div class="stt"><button id="hp0" aria-label="Anleitung"><span data-ic="help" data-w="26"></span></button><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Spiegel"><span class="l1" aria-hidden="true">Spie<i>gel</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
@@ -1035,7 +1086,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1425,7 +1476,7 @@ function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"
 function endOff(){$("app").classList.remove("end");$("endb").hidden=true}
 function endOpen(){showM(endHtml);const h=$("mb").querySelector(".hl");if(h){const p=h.closest(".hst"),r=p.getBoundingClientRect(),z=r.height/p.offsetHeight||1;p.scrollTop=Math.max(0,(h.getBoundingClientRect().top-r.top)/z+p.scrollTop-p.clientHeight/2+17)}}
 $("res").onclick=endOpen;$("finh").onclick=showStart;$("fina").onclick=()=>newGame();
-function closeM(){$("mo").hidden=true}
+function closeM(){HELP.stop();$("mb").className="hbox";$("mo").hidden=true}
 // Darstellung wie in Wordle: Dunkel (Standard), Hell, Kontrast; wirkt sofort, gespeichert in dk-th. Die Vorschaukarten zeigen immer die festen Farben ihres Modus
 function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
 function thSet(t){const r=document.documentElement;
@@ -1437,39 +1488,107 @@ function thSet(t){const r=document.documentElement;
 // Einstellungen (Zahnrad unten links auf der Startseite): Weg zu den gemeinsamen Einstellungen
 function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen-kagami">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
 $("xs0").onclick=settings;$("bk").onclick=()=>pzHome();
-function helpEx(){const p=exP("classic");return'<div class="ex">'+boardSVG(p,KG.board(p),solSt(p),{u:40,won:1})+"</div>"}
 // Anleitung: kleine Symbole links neben jeder Zeile
 const hSv=h=>'<svg class="kg" viewBox="-.5 -.45 1 .9" width="44" height="40">'+h+"</svg>",hBm='<path class="kbm l0" stroke-width=".066" d="M-.5 0H.5"/>',hMr=(a,on)=>'<g class="'+(on?"on":"")+'" transform="rotate('+a+')">'+S_MIR(.37)+"</g>";
 // Mirror with an arrow round it, k: 1 forward, -1 back
 const hTn=k=>hSv('<g transform="scale('+k+' 1)">'+hMr(-45,1)+'<path class="cf" style="stroke:var(--gold);stroke-width:.05" d="M-.12-.34A.37 .37 0 0 1 .36-.02"/><path style="fill:var(--gold)" d="M.24-.06L.48-.06L.36 .12Z"/></g>');
-const hRow=(ic,tx,k)=>'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><span>"+tx+"</span></div>";
-function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div class="hmd"><div class="mi">'+mini(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+mdTx(k,"r")+"</p></div></div>",hc=document.documentElement.classList.contains("hc"),pl=!!KG.PLACE[gMd],dk=gMd==="dunkel";
-  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielvariante: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
-  '<p>Aus einer Lampe am Rand kommt ein Lichtstrahl. Spiegel lenken ihn um die Ecke. Drehe die Spiegel, bis das Licht jeden Brillanten trifft und im Ziel ankommt. Nicht jeder Spiegel wird gebraucht.</p>'+helpEx()+
-  hRow(hSv('<g class="l0">'+S_LAMP+"</g>"),"<b>Lampe:</b> Hier startet das Licht.")+
-  hRow(hSv('<g class="gz l0 on">'+S_GOAL+"</g>"),"<b>Ziel:</b> Hier muss das Licht ankommen.")+
-  hRow(hSv('<g class="kr l0">'+S_BR+"</g>"),"<b>Brillant</b> ohne Licht. Über einen Brillanten läuft das Licht geradeaus hinweg, es darf auch zweimal kommen.")+
-  hRow(hSv(hBm+'<g class="kr l0 on">'+S_BR+"</g>"),"<b>Getroffen:</b> Der Brillant leuchtet "+(hc?"schwarz":"gold")+".")+
-  hRow(hSv('<rect class="nt" x="-.44" y="-.44" width=".88" height=".88" rx=".1"/>'+hMr(-45)+[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>'<circle class="scw" cx="'+i*.37+'" cy="'+j*.37+'" r=".04"/>').join("")),"<b>Festgeschraubt:</b> Ein Spiegel mit vier Schrauben steht schon richtig und lässt sich nicht drehen.")+
-  '<h3 class="sc">Bedienung</h3>'+
-  hRow(hTn(1),pl?"<b>Antippen</b> setzt einen Spiegel. Nochmal tippen dreht ihn, das dritte Mal nimmt ihn wieder weg.":"<b>Antippen</b> dreht einen Spiegel. Du musst nur sein Feld treffen.")+
-  (pl?hRow(hTn(-1),"<b>Schräg wischen</b> setzt den Spiegel gleich in dieser Richtung."):gMd==="waben"?hRow(hTn(-1),"<b>Nach links wischen</b> dreht zurück."):hRow(hTn(-1),"<b>Schräg wischen</b> stellt den Spiegel in diese Richtung."))+
-  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="18" height="13" rx="3"/><path d="M12 15v-4a5 5 0 0 1 10 0v4"/></svg>',"<b>Gedrückt halten</b> sperrt "+(pl?"ein Feld, bei dem du sicher bist. Ein leeres Feld bekommt einen Punkt: Hier kommt kein Spiegel hin.":"einen Spiegel, der sicher stimmt.")+" Nochmal halten löst die Sperre. Für viele Felder gibt es unten die Taste „Sperren“.")+
-  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Verschieben geht auch mit zwei Fingern, mit einem drehst du weiter. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
-  '<h3 class="sc">Tasten</h3>'+
-  hRow(IC("undo",22),"<b>Zurück</b> nimmt den letzten Zug zurück.",1)+
-  hRow(LOCK(22),"<b>Sperren</b> schaltest du mit einem Tipp ein, dann ist die Taste "+(hc?"gelb":"gold")+". Jetzt sperrt Antippen ein Feld, und Wischen sperrt alle Felder unter deinem Finger. Beginnst du auf einem gesperrten Feld, löst du die Sperren genauso. Nochmal auf die Taste tippen, dann drehst du wieder.",1)+
-  hRow(IC("tip",22),"<b>Tipp</b> stellt einen Spiegel richtig und sperrt ihn. Das kostet 30 Sekunden.",1)+
-  (dk?hRow(LIGHT(22),"<b>Licht</b> schaltet die Lampe zur Probe ein. Dreimal ist frei, danach kostet es jedes Mal 30 Sekunden.",1):hRow(IC("check",22),"<b>Prüfen</b> umrahmt gesperrte Felder rot, die nicht stimmen. Alle anderen Felder bleiben außen vor.",1))+
-  '<h3 class="sc">So kommst du ohne Probieren weiter</h3>'+
-  '<p>Verfolge das Licht nicht nur von der Lampe aus, sondern auch rückwärts vom Ziel. Liefe es bei einer Stellung aus dem Spielfeld, muss der Spiegel anders stehen. Auch jeder Brillant hilft: Ist waagerecht kein Weg möglich, muss das Licht senkrecht kommen.</p>'+
-  '<h3 class="sc">Schwierigkeit</h3>'+
-  (gMd==="raeume"?hRow(dia("leicht",20),"<b>Leicht:</b> Jeder Weg hat seine Buchstaben, und viele Spiegel stehen schon.")+hRow(dia("mittel",20),"<b>Mittel:</b> Es stehen weniger Spiegel, und einige Buchstaben fehlen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Es gibt nur so viele Buchstaben, wie du unbedingt brauchst."):
-   pl?hRow(dia("leicht",20),"<b>Leicht:</b> Wenige Spiegel, und viele Brillanten zeigen dir den Weg.")+hRow(dia("mittel",20),"<b>Mittel:</b> Mehr Spiegel und weniger Brillanten.")+hRow(dia("schwer",20),"<b>Schwer:</b> Nur wenige Brillanten, du musst länger überlegen."):
-   hRow(dia("leicht",20),"<b>Leicht:</b> Der Weg ist kurz. Folge dem Licht: Steht ein Spiegel falsch, führt es geradewegs in eine Sackgasse.")+hRow(dia("mittel",20),"<b>Mittel:</b> Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.")+hRow(dia("schwer",20),"<b>Schwer:</b> Das Licht läuft über fast das ganze Feld, und du musst weiter vorausdenken."))+
-  '<p style="margin-top:16px">Jedes Rätsel hat genau eine Lösung. Weitere Spielvarianten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
-  $("mb").classList.add("hlp");$("mb").scrollTop=0}
-$("hp").onclick=help;
+// ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ----
+// HELP.open(d) shows the help. What belongs to the game is in d (helpData() of the game):
+// now: HELP.now() = {cur: the variant now chosen or played (of the day in the daily puzzle), day: true if it is the daily puzzle},
+// goal: [sentence that says it all, ...rules, when it is done], ex: solved example of Klassisch,
+// vp(k): small picture, vr(k): rule, vx(k): larger example (html, only drawn when opened), vm: {k: {t: more text, film}} where a variant is played in another way,
+// same: vx is only vp enlarged, so the box of the current variant shows it once,
+// how: the controls in one sentence, ops: controls [{ic, n: name, s: one sentence, film}], zb: board for the film on zooming, signs: [[icon, text]],
+// keys: [[icon, text]] (Zurück stands in front and Pause at the end by themselves, undo: other text for Zurück, 0: the game has no such key), lv: texts of the three levels (or lvr: [[icon, text]] with the heading lvh), lvx: more on the levels, end: last line
+// film: {keys: [html of the keys below the board], kc: "o" chosen key with a gold frame, "w" keys with words, w: width, st: steps}; step: {b: board (kept from the step before if missing), t: text,
+//   p: [x,y] finger on the board, 0 to 1 (two fingers: [x,y,x2,y2]), k: finger on this key, m: "tap" (default), "down", "drag", "hold", on: [keys lit up], z: enlarged}
+const HELP=(()=>{
+  const chev='<svg class="cv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    arr=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>',
+    still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const row=k=>([ic,t])=>'<div class="hf-r"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>";
+  let run=null;
+  const stop=()=>{if(run)run.off();run=null};
+  // Plays a film in el, again and again; the arrows go step by step and end the automatic run
+  function film(el,f){stop();const S=[];let b="";for(const s of f.st){b=s.b||b;S.push(Object.assign({},s,{b}))}
+    el.innerHTML='<div class="hf-st"><div class="hf-vp"'+(f.w?' style="--fw:'+f.w+'px"':"")+'><div class="hf-b"></div>'+(f.keys?'<div class="hf-ks'+(f.kc?" "+f.kc:"")+'">'+f.keys.map(k=>"<span>"+k+"</span>").join("")+"</div>":"")+'<i class="hf-fg"></i><i class="hf-fg"></i></div><p class="hf-cp" aria-live="polite"></p><div class="hf-nv"><button data-hf="-1" aria-label="Schritt zurück">'+arr(-1)+'</button><div class="hf-dt">'+S.map(()=>"<i></i>").join("")+'</div><button data-hf="1" aria-label="Nächster Schritt">'+arr(1)+"</button></div></div>";
+    const q=s=>el.querySelector(s),bd=q(".hf-b"),vp=q(".hf-vp"),cp=q(".hf-cp"),F=el.querySelectorAll(".hf-fg"),K=[...el.querySelectorAll(".hf-ks span")],T=new Set();let i=-1,auto=!still();
+    if(!S.some(s=>s.z))vp.classList.add("open");
+    // The text keeps the height of the longest step, so nothing below it moves
+    let h=0;for(const s of S){cp.innerHTML=s.t;h=Math.max(h,cp.offsetHeight)}cp.style.minHeight=h+"px";
+    const at=(ms,fn)=>{const t=setTimeout(()=>{T.delete(t);fn()},ms);T.add(t)};
+    const draw=s=>{if(bd.dataset.n!==s.b){bd.innerHTML=s.b;bd.dataset.n=s.b}bd.style.transform=s.z?"scale("+s.z+")":"";K.forEach((k,j)=>k.classList.toggle("on",!!s.on&&s.on.includes(j)))};
+    const move=(e,x,y)=>{e.style.transform="translate("+x+"px,"+y+"px)"};
+    function go(n){if(!el.isConnected||el.closest("[hidden]"))return stop();T.forEach(clearTimeout);T.clear();i=(n+S.length)%S.length;const s=S[i],a=S[i-1];cp.innerHTML=s.t;el.querySelectorAll(".hf-dt i").forEach((d,j)=>d.classList.toggle("on",j===i));
+      const P=s.k!=null?[K[s.k].offsetLeft+K[s.k].offsetWidth/2,K[s.k].offsetTop+K[s.k].offsetHeight/2]:s.p?s.p.map((v,j)=>v*(j%2?bd.offsetHeight:bd.offsetWidth)):[],drag=s.m==="drag";
+      if(a)draw(a);
+      F.forEach((e,j)=>{const on=P.length>j*2,was=e.classList.contains("vis");if(!was&&on){e.style.transition="none";const w=vp.offsetWidth;move(e,drag||j||s.z?P[j*2]:w*.86,drag||j||s.z?P[j*2+1]:vp.offsetHeight*.96);e.offsetWidth;e.style.transition=""}
+        e.classList.toggle("vis",on);e.classList.toggle("dn",on&&drag);e.classList.remove("hold");if(on)move(e,P[j*2],P[j*2+1])});
+      at(P.length&&!still()?drag?380:650:0,()=>{draw(s);F.forEach((e,j)=>{if(P.length<=j*2)return;e.classList.add("dn");if(s.m==="hold")e.classList.add("hold")});if(P.length&&(!s.m||s.m==="tap"))at(420,()=>F.forEach(e=>e.classList.remove("dn")))});
+      if(auto)at(Math.max(2300,1300+42*cp.textContent.length)+(i===S.length-1?1400:0),()=>go(i+1))}
+    q(".hf-nv").onclick=e=>{const b=e.target.closest("button");if(!b)return;auto=false;go(i+ +b.dataset.hf)};
+    run={off(){T.forEach(clearTimeout);T.clear()}};draw(S[0]);go(0)}
+  // Films every game needs in the same way
+  const zoom=b=>({st:[{b,t:"Setze zwei Finger auf das Spielfeld."},{b,p:[.4,.5,.6,.5],m:"down",t:"Lege sie nebeneinander."},{b,p:[.14,.5,.86,.5],m:"drag",z:1.9,t:"Ziehe sie auseinander. Das Spielfeld wird größer."},{b,p:[.4,.5,.6,.5],m:"drag",t:"Ziehe sie zusammen. Du siehst wieder alles. Abschalten kannst du das in den Einstellungen auf der Startseite."}]});
+  const zic='<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>';
+  // The variant the help starts with: on the start screen the chosen one, in a game the one being played
+  const now=()=>{const s=!$("start").hidden,a=s?cfg.md:P&&P.day?"daily":gMd;return{day:a==="daily",cur:a==="daily"?s?dType(dKey()):gMd:a}},
+    gold=()=>document.documentElement.classList.contains("hc")?"gelb":"gold";
+  const END="Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten.",safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
+  function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl="Hier gelten nur die Grundregeln.",{cur,day}=d.now||now();stop();mo.hidden=false;
+    if(d.zb)d.ops.push({ic:zic,n:"Vergrößern",s:"Mit zwei Fingern, in Groß und Mega",film:zoom(d.zb)});
+    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>Zurück</b> "+(d.undo||"nimmt den letzten Zug zurück.")]]),...d.keys,[IC("pause",24),"<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen."]];m.className="hbox hf";m.scrollTop=0;
+    const head=(n,s,ic,at,p)=>'<button class="hf-hd" aria-expanded="false" '+at+'>'+(ic?'<div class="ic'+(p?" p":"")+'">'+ic+"</div>":"")+"<span><b>"+n+"</b>"+s+"</span>"+chev+'</button><div class="hf-bd" hidden></div>',
+      // What a variant has beyond its rule: larger example, text, moving picture
+      more=(k,b)=>{const x=k==="classic"||b&&d.same?"":safe(()=>d.vx(k)),e=d.vm&&d.vm[k]||{};return(x?'<div class="hf-ex">'+x+"</div>":"")+(e.t?"<p>"+e.t+"</p>":"")+(e.film?'<div class="hf-fl"></div>':"")},
+      box=(k,s,x)=>'<div class="hf-v"><div class="mi">'+safe(()=>d.vp(k))+"</div><div><small>"+s+"</small><b>"+MD[k].n+"</b><p>"+(d.vr(k)||nl)+"</p></div>"+(x&&more(k,1)?'<div class="hf-vx hf-cu">'+more(k,1)+"</div>":"")+"</div>",
+      own=day?"daily":cur,[g,...rs]=d.goal;
+    m.innerHTML='<div class="hh"><h2>Anleitung</h2><button class="hx" aria-label="Schließen">✕</button></div><div class="hf-sc"><h3>Ziel</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>Spielvarianten</h3>"+
+      (day?box("daily","Gewählt",0)+box(cur,"Heute",1):box(cur,"Gewählt",1))+
+      '<div class="hf-ls hf-al">'+head("Alle "+all.length+" Spielvarianten","Zum Nachlesen aufklappen","",'data-hf="all"')+'</div><h3>Bedienung</h3><p>'+d.how+'</p><p class="hf-q">Tippe auf eine Zeile, dann siehst du, wie es geht.</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
+      "</div><h3>Auf dem Spielfeld</h3>"+d.signs.map(row()).join("")+"<h3>Tasten</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||"Schwierigkeit")+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+["Leicht","Mittel","Schwer"][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">Los geht’s</button></div>';
+    const sc=m.querySelector(".hf-sc"),cu=m.querySelector(".hf-cu .hf-fl"),mine=()=>{if(cu)film(cu,d.vm[cur].film)};mine();
+    const shut=b=>{b.setAttribute("aria-expanded","false");b.nextSibling.hidden=true;b.nextSibling.innerHTML=""};
+    sc.onclick=e=>{const b=e.target.closest(".hf-hd");if(!b)return;const was=b.getAttribute("aria-expanded")==="true",k=b.dataset.hf,all=k==="all",y=b.getBoundingClientRect().top,c=b.nextSibling;
+      // Only one row is open at a time; the list of the variants stays open around its rows
+      m.querySelectorAll('.hf-hd[aria-expanded="true"]').forEach(x=>{if(x===b||!x.nextSibling.contains(b))shut(x)});let played=false;
+      if(!was){b.setAttribute("aria-expanded","true");c.hidden=false;
+        if(all){c.style.padding=0;c.innerHTML=GRP.map(([h,q])=>'<div class="hf-gp">'+h+"</div>"+q.map(v=>'<div class="hf-it">'+head(MD[v].n+(v===own||v===cur?"<em>"+(v===own?"gewählt":"heute")+"</em>":""),MD[v].d,safe(()=>d.vp(v)),'data-hf="v-'+v+'"',1)+"</div>").join("")).join("")}
+        else if(k.startsWith("v-")){const v=k.slice(2);c.innerHTML='<div class="hf-vx"><p class="hf-l">'+(d.vr(v)||nl)+"</p>"+(v==="daily"?"":more(v))+"</div>";const f=c.querySelector(".hf-fl");if(f){film(f,d.vm[v].film);played=true}}
+        else{film(c,d.ops[k].film);played=true}}
+      if(!played)mine();
+      // The tapped line stays under the finger; what it opens comes into view as a whole
+      const z=sc.getBoundingClientRect().height/sc.offsetHeight||1;sc.scrollTop+=(b.getBoundingClientRect().top-y)/z;if(was||all)return;
+      const S=sc.getBoundingClientRect(),o=Math.min(c.getBoundingClientRect().bottom-S.bottom+10*z,b.getBoundingClientRect().top-S.top-6*z)/z;if(o>0)sc.scrollBy({top:o,behavior:still()?"auto":"smooth"})}}
+  return{open,stop,zoom,zic,now,gold}})();
+// ---- End of the help ----
+// The pictures of the help: always the small example of Klassisch, drawn like the board
+function helpData(){const p=exP("classic"),g=KG.board(p),pd=padOf(p),F=(c,dx=0,dy=0)=>[(c%4+.5+dx+pd)/(4+2*pd),((c/4|0)+.5+dy+pd)/(4+2*pd)],B=(s,o)=>boardSVG(p,g,s,Object.assign({u:40},o)),S=(...f)=>{const s=solSt(p);f.forEach(c=>s[c]^=1);return s},lk=(s,...c)=>{s=s.slice();c.forEach(q=>s[q]|=LK);return s},a=S(2,6,4),b=S(6,4),c=S(4),
+    LKI='<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="18" height="13" rx="3"/><path d="M12 15v-4a5 5 0 0 1 10 0v4"/></svg>',
+    // Placing mirrors oneself: the example of the variant, first without the mirror
+    pl=k=>{const q=exP(k),h=KG.board(q),d=padOf(q),sv=solSt(q),fx=fixOf(q),i=sv.findIndex((v,j)=>v&&!fx.has(j)),W=h.W+2*d,H=h.H+2*d,f=[(h.P[i][0]+d)/W,(h.P[i][1]+d)/H],o=v=>{const s=sv.slice();s[i]=v;return boardSVG(q,h,s,{u:40})},v=sv[i]&15;
+      return{st:[{b:o(0),t:"Hier fehlt noch ein Spiegel."},{b:o(1),p:f,t:"Tippe auf ein leeres Feld, und dort steht ein Spiegel."},{b:o(2),p:f,t:"Der zweite Tipp dreht ihn."},{b:o(0),p:f,t:"Der dritte nimmt ihn wieder weg."},{b:o(v),t:"Wischst du schräg über ein Feld, steht er gleich in dieser Richtung."}]}},
+    lead="Halte ein leeres Feld gedrückt, wenn dort sicher kein Spiegel hinkommt. Es bekommt einen Punkt.";
+  return{goal:["Drehe die Spiegel, bis das Licht jeden Brillanten trifft und im Ziel ankommt.","Der Strahl kommt aus der Lampe am Rand und läuft geradeaus. Ein Spiegel lenkt ihn um die Ecke, über einen Brillanten läuft er geradeaus hinweg.","Jeder Spiegel steht schräg und hat zwei Stellungen. Du drehst nur, du verschiebst nichts. Nicht jeder Spiegel wird gebraucht.","<b>Geschafft:</b> Alle Brillanten leuchten, und das Licht ist im Ziel."],
+    ex:B(solSt(p),{won:1}),vp:mini,vr:k=>mdTx(k,"r"),vx:k=>(q=>boardSVG(q,KG.board(q),solSt(q),{u:40,won:1}))(exP(k)),
+    vm:{setzen:{t:lead,film:pl("setzen")},raeume:{t:lead,film:pl("raeume")},waben:{t:"Antippen dreht einen Spiegel eine Stellung weiter, nach links wischen dreht ihn zurück."},dunkel:{t:"Statt „Prüfen“ gibt es unten die Taste „Licht“."}},
+    how:"Tippe auf einen Spiegel, und er dreht sich.",
+    ops:[{ic:hTn(1),n:"Spiegel drehen",s:"Ein Tipp auf sein Feld",
+        film:{st:[{b:B(a),t:"Das Licht ist im Ziel, aber zwei Brillanten sind noch dunkel."},{b:B(b),p:F(2),t:"Tippe auf den ersten Spiegel, den das Licht trifft. Er dreht sich, und das Licht läuft anders weiter."},{b:B(c),p:F(6),t:"Dann kommt der nächste Spiegel dran."},{b:B(solSt(p)),p:F(4),t:"So führst du das Licht über alle Brillanten bis ins Ziel."}]}},
+      {ic:hTn(-1),n:"Schräg wischen",s:"Die Richtung direkt vorgeben",
+        film:{st:[{b:B(b),p:F(6,-.3,-.3),m:"down",t:"Dieser Spiegel soll andersherum stehen."},{b:B(c),p:F(6,.3,.3),m:"drag",t:"Wische schräg über ihn, und er stellt sich in diese Richtung."}]}},
+      {ic:LKI,n:"Spiegel sperren",s:"Gedrückt halten, wenn er sicher stimmt",
+        film:{st:[{b:B(b),t:"Dieser Spiegel steht sicher richtig."},{b:B(lk(b,2)),p:F(2),m:"hold",t:"Halte ihn gedrückt. Er ist gesperrt und dreht sich nicht mehr aus Versehen."},{b:B(b),p:F(2),m:"hold",t:"Noch einmal halten löst die Sperre."}]}},
+      {ic:LOCK(30),n:"Viele Felder sperren",s:"Mit der Taste Sperren",
+        film:{keys:[LOCK(22)],st:[{b:B(c),k:0,on:[0],t:"Schalte unten Sperren ein."},{b:B(lk(c,2)),p:F(2),m:"down",on:[0],t:"Jetzt sperrt ein Tipp ein Feld."},{b:B(lk(c,2,6)),p:F(6),m:"drag",on:[0],t:"Wischen sperrt alle Spiegel unter deinem Finger."},{b:B(lk(c,2,6)),k:0,t:"Schalte Sperren wieder aus, dann drehst du weiter."}]}}],
+    zb:B(b),
+    signs:[[hSv('<g class="l0">'+S_LAMP+"</g>"),"<b>Lampe:</b> Hier startet das Licht."],[hSv('<g class="gz l0 on">'+S_GOAL+"</g>"),"<b>Ziel:</b> Hier muss es ankommen."],[hSv('<g class="kr l0">'+S_BR+"</g>"),"<b>Brillant</b> ohne Licht. Der Strahl darf auch zweimal über ihn laufen."],[hSv(hBm+'<g class="kr l0 on">'+S_BR+"</g>"),"<b>Getroffen:</b> Der Brillant leuchtet."],
+      [hSv('<rect class="nt" x="-.44" y="-.44" width=".88" height=".88" rx=".1"/>'+hMr(-45)+[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>'<circle class="scw" cx="'+i*.37+'" cy="'+j*.37+'" r=".04"/>').join("")),"<b>Festgeschraubt:</b> Dieser Spiegel steht schon richtig und dreht sich nicht."]],
+    keys:[[LOCK(24),"<b>Sperren</b> schaltet um: Antippen und Wischen sperren jetzt Felder, statt sie zu drehen."],[IC("tip",24),"<b>Tipp</b> stellt einen Spiegel richtig und sperrt ihn. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> umrahmt gesperrte Felder rot, die nicht stimmen. Andere Felder prüft es nicht."],[LIGHT(24),"<b>Licht</b> gibt es nur in der Dunkelkammer. Es schaltet die Lampe zur Probe ein."]],
+    lv:["Der Weg ist kurz, oder es gibt viele Hinweise.","Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.","Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise."],
+    lvx:"Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.",end:"Jedes Rätsel hat genau eine Lösung."}}
+const help=()=>HELP.open(helpData());
+$("hp").onclick=$("hp0").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
   if(t.id==="mo"||t.classList.contains("hx")||t.id==="hpok"||t.id==="xok")closeM();
   else if(t.id==="nw")newGame();
@@ -1657,6 +1776,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-26.2":[{h:"Demoversion zum Ausprobieren",t:"Schaltest du sie in den Einstellungen von Denkart ein, tragen gesperrte Größen und Spielvarianten ein kleines Schloss. In der Vollversion bleibt alles, wie es war."}],
   "2026-12-26.1":[{h:"Tagesrätsel in allen Spielen gleich",t:"Das Kalenderblatt mit dem heutigen Tag sieht in der Liste der Spielvarianten jetzt überall gleich aus."}],

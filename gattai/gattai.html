@@ -334,6 +334,57 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
 /* ---- End of the start screen ---- */
+/* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
+:is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
+:is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
+.hf-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px}
+.hf-ft{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}.hf-ft .main{width:100%;max-width:none;margin:0}
+/* Headings with the ring and line of the game titles, so they differ from bold text (Jo, 2026-12-26) */
+.hf h3{display:flex;align-items:center;gap:10px;text-transform:none;margin:34px 0 14px;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tx)}.hf h3::before{content:"";order:1;flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--gold);border-radius:50%;margin-top:3px}.hf h3::after{content:"";order:2;flex:1;height:1.5px;margin:3px 0 0 -10px;background:var(--gold);opacity:.55}.hf h3:first-child{margin-top:0}
+.hf .hf-sc p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--tx)}.hf p.hf-q{color:var(--dim);font-size:14px}
+/* Rule of the chosen variant, dark like the lists below (Jo, 2026-12-26) */
+.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
+.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--gold)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--tx)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
+.hf-ex{display:flex;justify-content:center;margin:4px 0 0}.hf-ex>*{width:190px;height:auto;overflow:visible}
+/* Controls: name and one sentence always in sight, the moving picture opens below */
+.hf-ls{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.hf-it+.hf-it{border-top:1px solid var(--line)}
+.hf-hd{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:10px 12px;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font:inherit;text-align:left}
+.hf-hd .ic{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.hf-hd .ic svg{display:block;max-width:44px;max-height:44px;overflow:visible}
+.hf-hd span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:var(--dim)}.hf-hd b{display:block;font-size:16px;font-weight:600;color:var(--tx)}
+.hf-hd .cv{flex:none;color:var(--gold);transition:transform .2s}.hf-hd[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hf-bd{padding:0 12px 14px}.hf-bd[hidden]{display:none}
+/* Moving picture */
+.hf-st{border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:12px 10px 8px}
+.hf-vp{position:relative;width:var(--fw,200px);max-width:100%;margin:0 auto;overflow:hidden;border-radius:6px;touch-action:pan-y}.hf-vp.open{overflow:visible}
+.hf-b{transform-origin:50% 50%;transition:transform .7s ease}.hf-b svg,.hf-b .mb{display:block;width:100%;height:auto;overflow:visible}
+.hf-ks{display:flex;justify-content:center;gap:5px;margin-top:10px}.hf-ks span{flex:1 1 0;max-width:44px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font:500 16px/1 Geist,system-ui,sans-serif}.hf-ks span.on{background:var(--gold);border-color:var(--gold);color:var(--panel)}.hf-ks span{overflow:hidden}.hf-ks svg{display:block;max-width:100%;max-height:30px}
+html.hc .hf-ks span.on{background:#ffd60a;color:#000}
+/* o: keys that choose what is entered keep their picture, only the frame turns gold; w: keys with words */
+.hf-ks.o span.on{background:var(--gold-d);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}html.hc .hf-ks.o span.on{background:#fff4c2;color:#000}.hf-ks.w span{max-width:none;flex:0 1 auto;padding:0 12px;font-size:14px}
+.hf-fg{position:absolute;z-index:3;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.45);opacity:0;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .25s;pointer-events:none;box-sizing:border-box}
+.hf-fg.vis{opacity:1}.hf-fg::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .18s}.hf-fg.dn::after{transform:scale(1)}html.hc .hf-fg::after{background:#ffd60a}
+.hf-fg.hold::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--gold);animation:hfh 1.1s ease-out infinite}@keyframes hfh{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hf .hf-sc .hf-cp{margin:10px 2px 4px;font-size:14.5px;line-height:1.4;text-align:center}
+.hf-nv{display:flex;align-items:center;justify-content:space-between}.hf-nv button{width:44px;height:40px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--gold)}
+.hf-dt{display:flex;gap:7px}.hf-dt i{width:7px;height:7px;border-radius:50%;background:var(--line)}html.hc .hf-dt i:not(.on){background:#aaa}.hf-dt i.on{background:var(--gold)}
+/* Signs and keys */
+.hf-r{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--tx)}.hf-r b{font-weight:600}
+.hf-r .ic{flex:none;width:44px;min-height:40px;display:flex;align-items:center;justify-content:center}.hf-r .ic svg{display:block;overflow:visible}
+.hf-r .ic.k{height:44px;box-sizing:border-box;border-radius:11px;background:var(--tile);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hf-b,.hf-fg,.hf-fg::after{transition:none}.hf-fg.hold::before{animation:none}}
+/* Goal: one sentence that says it all, then the rules, then when it is done */
+.hf .hf-sc p.hf-g{font-size:17px;line-height:1.42;font-weight:450}
+.hf-gl{margin:0 0 12px;padding:0;list-style:none}.hf-gl li{position:relative;margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--tx)}.hf-gl li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* Variants: the current one open in its own box, all of them in a list below */
+.hf-v{flex-wrap:wrap}.hf-v>div:nth-child(2){flex:1;min-width:0}.hf-v .hf-vx{flex:0 0 100%;min-width:0}
+.hf-vx .hf-ex{margin:2px 0 0}.hf .hf-vx p{margin:10px 0 0;font-size:14.5px;line-height:1.42}.hf-vx .hf-fl{margin-top:12px}.hf .hf-vx p.hf-l{margin:0 0 10px}
+.hf-al{margin-bottom:12px}.hf-al>.hf-hd{min-height:56px;padding-left:16px}.hf-al>.hf-hd b{color:var(--gold)}
+.hf-gp{padding:12px 14px 6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);background:var(--panel)}.hf-gp+.hf-it{border-top:1px solid var(--line)}
+.hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
+.hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
+/* ---- End of the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
@@ -655,7 +706,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </head>
 <body>
 <section id="start">
-  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
+  <div class="stt"><button id="hp0" aria-label="Anleitung"><span data-ic="help" data-w="26"></span></button><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Verschmelzen"><span class="l1" aria-hidden="true">Ver<i>schmelzen</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
@@ -961,7 +1012,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.7";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1345,7 +1396,7 @@ function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"
 function endOff(){$("app").classList.remove("end");$("endb").hidden=true}
 function endOpen(){showM(endHtml);const h=$("mb").querySelector(".hl");if(h){const p=h.closest(".hst"),r=p.getBoundingClientRect(),z=r.height/p.offsetHeight||1;p.scrollTop=Math.max(0,(h.getBoundingClientRect().top-r.top)/z+p.scrollTop-p.clientHeight/2+17)}}
 $("res").onclick=endOpen;$("finh").onclick=showStart;$("fina").onclick=()=>newGame();
-function closeM(){$("mo").hidden=true}
+function closeM(){HELP.stop();$("mb").className="hbox";$("mo").hidden=true}
 // Darstellung wie in Wordle: Dunkel (Standard), Hell, Kontrast; wirkt sofort, gespeichert in dk-th. Die Vorschaukarten zeigen immer die festen Farben ihres Modus
 function thGet(){const t=ls.get("dk-th");return t==="light"||t==="contrast"?t:"dark"}
 function thSet(t){const r=document.documentElement;
@@ -1357,35 +1408,98 @@ function thSet(t){const r=document.documentElement;
 // Einstellungen (Zahnrad unten links auf der Startseite): Weg zu den gemeinsamen Einstellungen
 function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen-gattai">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
 $("xs0").onclick=settings;$("bk").onclick=()=>pzHome();
-const hRow=(ic,tx,k)=>'<div class="hi"><div class="ic'+(k===2?" g":k?" k":"")+'">'+ic+"</div><span>"+tx+"</span></div>";
 // Example for the help: a small board after some pushes
 const hBd=(sh,a,T,L,o,t)=>'<div class="hcm">'+boardSVG({mode:"classic",sh,a,T},L,230,sh[1]*62+18,{max:62,...o})+"</div><p>"+t+"</p>";
-function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div class="hmd"><div class="mi">'+mini(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+mdTx(k,"r")+"</p></div></div>",fx=gMd==="fest",sl=gMd==="rutschen",fr=gMd==="frei",gl=gMd==="gleich",on=gMd==="ein",
-    A=[3,9,4,2,5,-1],TT=[{r:5,k:5,v:20}],A3=[[0,1,"-"],[1,2,"+"],[2,5,""]],B=[4,-1,7,5,-1,3],T2=[{r:1,k:2,v:21},{r:4,k:2,v:9}];
-  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielvariante: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
-  "<p>"+(on?"Schiebe alle Zahlen zusammen, bis nur noch das Goldfeld übrig ist und die Zahl auf seinem Schild zeigt.":fr?"Schiebe Zahlen zusammen und rechne, bis genau die Zielzahlen übrig sind, die oben stehen. Jede Zahl wird gebraucht.":gl?"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und alle dieselbe Zahl zeigen. Jede Zahl wird gebraucht.":"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und jedes seine Zielzahl zeigt. Jede Zahl wird gebraucht.")+"</p>"+
-  '<h3 class="sc">Schieben und rechnen</h3>'+
-  hBd([3,2],A,TT,[[0,1,"-"]],{push:[1,2,fx?"+":null]},fx?"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Gerechnet wird mit dem Zeichen, das zwischen den beiden Feldern steht.":"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Dann wählst du plus, minus, mal oder geteilt.")+
-  "<p>Bei minus und geteilt steht immer die größere Zahl vorn. Das Ergebnis muss eine ganze Zahl über null und unter 1000 sein.</p>"+
-  '<h3 class="sc">'+(sl?"Rutschen":"Lücken trennen")+"</h3>"+
-  (sl?"<p>Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken gleiten die Zahlen hinweg bis zur nächsten Zahl. Goldfelder halten jede Zahl auf.</p>"
-  :hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"]],{},"Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken kommt keine Zahl mehr. Eine feine Linie zeigt, woher die Zahlen kamen."))+
-  (fr?"":'<h3 class="sc">Goldfelder</h3>'+hBd([3,2],A,TT,[],{},"Ein Goldfeld ist am Anfang leer. "+(gl?"":"Oben steht die Zielzahl, die darin entstehen muss. ")+(on?"Darunter steht, wie viele Zahlen hineingehören.":"Jeder Kreis steht für eine Zahl, die hineingehört. Hier sind es fünf."))
-   +hBd([3,2],A,TT,[...A3,[3,4,"*"]],{push:[4,5,"+"]},"Die erste Zahl rutscht einfach hinein, ohne zu rechnen. Jede weitere wird mit der Zahl verrechnet, die schon darin liegt. Hier macht 10 + 10 die 20 fertig. Goldfelder selbst bewegen sich nicht."))+
-  (on?'<h3 class="sc">Planen statt probieren</h3><p>Räume zuerst die Ecken und Ränder, sonst bleibt dort eine Zahl allein zurück. Heb dir das Malnehmen für zwei große Zahlen auf, damit kommst du schnell in die Nähe des Ziels.</p>'
-  :'<h3 class="sc">Planen statt probieren</h3>'+(fr||gl?"<p>Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an.</p>":hBd([3,2],B,T2,[],{sel:5,arr:[2]},"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Hier gehören in jedes Goldfeld zwei. Die 21 geht nur mit 7 × 3, und für die 9 bleiben 4 + 5.")))+
-  '<h3 class="sc">Tasten</h3>'+
-  hRow('<b style="font-size:13px;color:var(--v-g)">24</b>',"<b>Trennen:</b> Tippe eine zusammengeschobene Zahl an. Unter dem Feld steht, wie sie entstanden ist, und mit „Trennen“ zerlegst du nur diese wieder.",1)+
-  hRow(IC("undo",22),"<b>Zurück</b> nimmt die letzte Änderung zurück.",1)+
-  hRow(IC("tip",22),"<b>Tipp</b> trennt, was nicht aufgeht, oder macht den nächsten Schritt. Das kostet 30 Sekunden.",1)+
-  hRow(IC("check",22),"<b>Prüfen</b> sagt dir, ob das Rätsel noch lösbar ist. Was nicht mehr aufgeht, wird rot. Das kostet nichts.",1)+
-  hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
-  '<h3 class="sc">Schwierigkeit</h3>'+
-  (on?hRow(dia("leicht",20),"<b>Leicht:</b> Meist plus, wenig mal.")+hRow(dia("mittel",20),"<b>Mittel:</b> Alle Zeichen können vorkommen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Viel mal und geteilt.")
-  :LVK.map(l=>{const[a,b]=GT.perOf(gMd,gSz,l);return hRow(dia(l,20),"<b>"+LV[l]+":</b> "+(a===b?a:a+" bis "+b)+" Zahlen je Ziel"+(l==="schwer"&&gSz==="klein"&&!fr?", größere Zielzahlen.":"."))}).join(""))+
-  '<p style="margin-top:16px">Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder. Weitere Spielvarianten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
-  $("mb").classList.add("hlp");$("mb").scrollTop=0}
-$("hp").onclick=help;
+// ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ----
+// HELP.open(d) shows the help. What belongs to the game is in d (helpData() of the game):
+// now: HELP.now() = {cur: the variant now chosen or played (of the day in the daily puzzle), day: true if it is the daily puzzle},
+// goal: [sentence that says it all, ...rules, when it is done], ex: solved example of Klassisch,
+// vp(k): small picture, vr(k): rule, vx(k): larger example (html, only drawn when opened), vm: {k: {t: more text, film}} where a variant is played in another way,
+// same: vx is only vp enlarged, so the box of the current variant shows it once,
+// how: the controls in one sentence, ops: controls [{ic, n: name, s: one sentence, film}], zb: board for the film on zooming, signs: [[icon, text]],
+// keys: [[icon, text]] (Zurück stands in front and Pause at the end by themselves, undo: other text for Zurück, 0: the game has no such key), lv: texts of the three levels (or lvr: [[icon, text]] with the heading lvh), lvx: more on the levels, end: last line
+// film: {keys: [html of the keys below the board], kc: "o" chosen key with a gold frame, "w" keys with words, w: width, st: steps}; step: {b: board (kept from the step before if missing), t: text,
+//   p: [x,y] finger on the board, 0 to 1 (two fingers: [x,y,x2,y2]), k: finger on this key, m: "tap" (default), "down", "drag", "hold", on: [keys lit up], z: enlarged}
+const HELP=(()=>{
+  const chev='<svg class="cv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    arr=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>',
+    still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const row=k=>([ic,t])=>'<div class="hf-r"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>";
+  let run=null;
+  const stop=()=>{if(run)run.off();run=null};
+  // Plays a film in el, again and again; the arrows go step by step and end the automatic run
+  function film(el,f){stop();const S=[];let b="";for(const s of f.st){b=s.b||b;S.push(Object.assign({},s,{b}))}
+    el.innerHTML='<div class="hf-st"><div class="hf-vp"'+(f.w?' style="--fw:'+f.w+'px"':"")+'><div class="hf-b"></div>'+(f.keys?'<div class="hf-ks'+(f.kc?" "+f.kc:"")+'">'+f.keys.map(k=>"<span>"+k+"</span>").join("")+"</div>":"")+'<i class="hf-fg"></i><i class="hf-fg"></i></div><p class="hf-cp" aria-live="polite"></p><div class="hf-nv"><button data-hf="-1" aria-label="Schritt zurück">'+arr(-1)+'</button><div class="hf-dt">'+S.map(()=>"<i></i>").join("")+'</div><button data-hf="1" aria-label="Nächster Schritt">'+arr(1)+"</button></div></div>";
+    const q=s=>el.querySelector(s),bd=q(".hf-b"),vp=q(".hf-vp"),cp=q(".hf-cp"),F=el.querySelectorAll(".hf-fg"),K=[...el.querySelectorAll(".hf-ks span")],T=new Set();let i=-1,auto=!still();
+    if(!S.some(s=>s.z))vp.classList.add("open");
+    // The text keeps the height of the longest step, so nothing below it moves
+    let h=0;for(const s of S){cp.innerHTML=s.t;h=Math.max(h,cp.offsetHeight)}cp.style.minHeight=h+"px";
+    const at=(ms,fn)=>{const t=setTimeout(()=>{T.delete(t);fn()},ms);T.add(t)};
+    const draw=s=>{if(bd.dataset.n!==s.b){bd.innerHTML=s.b;bd.dataset.n=s.b}bd.style.transform=s.z?"scale("+s.z+")":"";K.forEach((k,j)=>k.classList.toggle("on",!!s.on&&s.on.includes(j)))};
+    const move=(e,x,y)=>{e.style.transform="translate("+x+"px,"+y+"px)"};
+    function go(n){if(!el.isConnected||el.closest("[hidden]"))return stop();T.forEach(clearTimeout);T.clear();i=(n+S.length)%S.length;const s=S[i],a=S[i-1];cp.innerHTML=s.t;el.querySelectorAll(".hf-dt i").forEach((d,j)=>d.classList.toggle("on",j===i));
+      const P=s.k!=null?[K[s.k].offsetLeft+K[s.k].offsetWidth/2,K[s.k].offsetTop+K[s.k].offsetHeight/2]:s.p?s.p.map((v,j)=>v*(j%2?bd.offsetHeight:bd.offsetWidth)):[],drag=s.m==="drag";
+      if(a)draw(a);
+      F.forEach((e,j)=>{const on=P.length>j*2,was=e.classList.contains("vis");if(!was&&on){e.style.transition="none";const w=vp.offsetWidth;move(e,drag||j||s.z?P[j*2]:w*.86,drag||j||s.z?P[j*2+1]:vp.offsetHeight*.96);e.offsetWidth;e.style.transition=""}
+        e.classList.toggle("vis",on);e.classList.toggle("dn",on&&drag);e.classList.remove("hold");if(on)move(e,P[j*2],P[j*2+1])});
+      at(P.length&&!still()?drag?380:650:0,()=>{draw(s);F.forEach((e,j)=>{if(P.length<=j*2)return;e.classList.add("dn");if(s.m==="hold")e.classList.add("hold")});if(P.length&&(!s.m||s.m==="tap"))at(420,()=>F.forEach(e=>e.classList.remove("dn")))});
+      if(auto)at(Math.max(2300,1300+42*cp.textContent.length)+(i===S.length-1?1400:0),()=>go(i+1))}
+    q(".hf-nv").onclick=e=>{const b=e.target.closest("button");if(!b)return;auto=false;go(i+ +b.dataset.hf)};
+    run={off(){T.forEach(clearTimeout);T.clear()}};draw(S[0]);go(0)}
+  // Films every game needs in the same way
+  const zoom=b=>({st:[{b,t:"Setze zwei Finger auf das Spielfeld."},{b,p:[.4,.5,.6,.5],m:"down",t:"Lege sie nebeneinander."},{b,p:[.14,.5,.86,.5],m:"drag",z:1.9,t:"Ziehe sie auseinander. Das Spielfeld wird größer."},{b,p:[.4,.5,.6,.5],m:"drag",t:"Ziehe sie zusammen. Du siehst wieder alles. Abschalten kannst du das in den Einstellungen auf der Startseite."}]});
+  const zic='<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>';
+  // The variant the help starts with: on the start screen the chosen one, in a game the one being played
+  const now=()=>{const s=!$("start").hidden,a=s?cfg.md:P&&P.day?"daily":gMd;return{day:a==="daily",cur:a==="daily"?s?dType(dKey()):gMd:a}},
+    gold=()=>document.documentElement.classList.contains("hc")?"gelb":"gold";
+  const END="Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten.",safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
+  function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl="Hier gelten nur die Grundregeln.",{cur,day}=d.now||now();stop();mo.hidden=false;
+    if(d.zb)d.ops.push({ic:zic,n:"Vergrößern",s:"Mit zwei Fingern, in Groß und Mega",film:zoom(d.zb)});
+    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>Zurück</b> "+(d.undo||"nimmt den letzten Zug zurück.")]]),...d.keys,[IC("pause",24),"<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen."]];m.className="hbox hf";m.scrollTop=0;
+    const head=(n,s,ic,at,p)=>'<button class="hf-hd" aria-expanded="false" '+at+'>'+(ic?'<div class="ic'+(p?" p":"")+'">'+ic+"</div>":"")+"<span><b>"+n+"</b>"+s+"</span>"+chev+'</button><div class="hf-bd" hidden></div>',
+      // What a variant has beyond its rule: larger example, text, moving picture
+      more=(k,b)=>{const x=k==="classic"||b&&d.same?"":safe(()=>d.vx(k)),e=d.vm&&d.vm[k]||{};return(x?'<div class="hf-ex">'+x+"</div>":"")+(e.t?"<p>"+e.t+"</p>":"")+(e.film?'<div class="hf-fl"></div>':"")},
+      box=(k,s,x)=>'<div class="hf-v"><div class="mi">'+safe(()=>d.vp(k))+"</div><div><small>"+s+"</small><b>"+MD[k].n+"</b><p>"+(d.vr(k)||nl)+"</p></div>"+(x&&more(k,1)?'<div class="hf-vx hf-cu">'+more(k,1)+"</div>":"")+"</div>",
+      own=day?"daily":cur,[g,...rs]=d.goal;
+    m.innerHTML='<div class="hh"><h2>Anleitung</h2><button class="hx" aria-label="Schließen">✕</button></div><div class="hf-sc"><h3>Ziel</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>Spielvarianten</h3>"+
+      (day?box("daily","Gewählt",0)+box(cur,"Heute",1):box(cur,"Gewählt",1))+
+      '<div class="hf-ls hf-al">'+head("Alle "+all.length+" Spielvarianten","Zum Nachlesen aufklappen","",'data-hf="all"')+'</div><h3>Bedienung</h3><p>'+d.how+'</p><p class="hf-q">Tippe auf eine Zeile, dann siehst du, wie es geht.</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
+      "</div><h3>Auf dem Spielfeld</h3>"+d.signs.map(row()).join("")+"<h3>Tasten</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||"Schwierigkeit")+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+["Leicht","Mittel","Schwer"][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">Los geht’s</button></div>';
+    const sc=m.querySelector(".hf-sc"),cu=m.querySelector(".hf-cu .hf-fl"),mine=()=>{if(cu)film(cu,d.vm[cur].film)};mine();
+    const shut=b=>{b.setAttribute("aria-expanded","false");b.nextSibling.hidden=true;b.nextSibling.innerHTML=""};
+    sc.onclick=e=>{const b=e.target.closest(".hf-hd");if(!b)return;const was=b.getAttribute("aria-expanded")==="true",k=b.dataset.hf,all=k==="all",y=b.getBoundingClientRect().top,c=b.nextSibling;
+      // Only one row is open at a time; the list of the variants stays open around its rows
+      m.querySelectorAll('.hf-hd[aria-expanded="true"]').forEach(x=>{if(x===b||!x.nextSibling.contains(b))shut(x)});let played=false;
+      if(!was){b.setAttribute("aria-expanded","true");c.hidden=false;
+        if(all){c.style.padding=0;c.innerHTML=GRP.map(([h,q])=>'<div class="hf-gp">'+h+"</div>"+q.map(v=>'<div class="hf-it">'+head(MD[v].n+(v===own||v===cur?"<em>"+(v===own?"gewählt":"heute")+"</em>":""),MD[v].d,safe(()=>d.vp(v)),'data-hf="v-'+v+'"',1)+"</div>").join("")).join("")}
+        else if(k.startsWith("v-")){const v=k.slice(2);c.innerHTML='<div class="hf-vx"><p class="hf-l">'+(d.vr(v)||nl)+"</p>"+(v==="daily"?"":more(v))+"</div>";const f=c.querySelector(".hf-fl");if(f){film(f,d.vm[v].film);played=true}}
+        else{film(c,d.ops[k].film);played=true}}
+      if(!played)mine();
+      // The tapped line stays under the finger; what it opens comes into view as a whole
+      const z=sc.getBoundingClientRect().height/sc.offsetHeight||1;sc.scrollTop+=(b.getBoundingClientRect().top-y)/z;if(was||all)return;
+      const S=sc.getBoundingClientRect(),o=Math.min(c.getBoundingClientRect().bottom-S.bottom+10*z,b.getBoundingClientRect().top-S.top-6*z)/z;if(o>0)sc.scrollBy({top:o,behavior:still()?"auto":"smooth"})}}
+  return{open,stop,zoom,zic,now,gold}})();
+// ---- End of the help ----
+// The pictures of the help: always the same small board, drawn like the real one
+function helpData(){const M=62,H=2*M+18,q={mode:"classic",sh:[3,2],a:[3,9,4,2,5,-1],T:[{r:5,k:5,v:20}]},G=geom(q,230,H,M),F=i=>[G.X(i)/230,G.Y(i)/G.H],B=(L,o)=>boardSVG(q,L,230,H,Object.assign({max:M},o)),A=[[0,1,"-"],[1,2,"+"],[2,5,""],[3,4,"*"],[4,5,"+"]],K=["+","-","*","/"].map(o=>'<svg viewBox="-12 -12 24 24" width="22" height="22">'+sign(0,0,o,6.5,"currentColor",2.4)+"</svg>");
+  return{goal:["Schiebe die Zahlen zusammen und rechne dabei, bis in jedem Goldfeld seine Zielzahl steht.","Du schiebst eine Zahl auf ihre Nachbarzahl und wählst plus, minus, mal oder geteilt. Aus zwei Zahlen wird eine.","Hinter der geschobenen Zahl bleibt eine Lücke. Über Lücken kommt keine Zahl mehr hinweg.","Ein Goldfeld ist am Anfang leer. Oben steht die Zielzahl, und die Kreise zeigen, aus wie vielen Zahlen sie entstehen muss.","<b>Geschafft:</b> Alle Zahlen sind verbraucht, und jedes Goldfeld zeigt seine Zielzahl."],
+    ex:B(A),same:1,vp:mini,vr:k=>mdTx(k,"r"),vx:k=>pic(k),
+    vm:{fest:{t:"Du musst kein Zeichen wählen: Schieben genügt."},rutschen:{t:"Goldfelder halten jede Zahl auf."},gleich:{t:"Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an."},ein:{t:"Räume zuerst die Ecken und Ränder, sonst bleibt dort eine Zahl allein zurück. Heb dir das Malnehmen für zwei große Zahlen auf."}},
+    how:"Ziehe eine Zahl auf ihre Nachbarzahl und wähle dann das Rechenzeichen.",
+    ops:[{ic:'<svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="11" width="17" height="18" rx="4"/><rect x="25" y="11" width="17" height="18" rx="4" stroke="var(--v-g)"/><path d="M9 20H33M28 15l5 5-5 5" stroke="var(--v-g)"/></svg>',n:"Schieben und rechnen",s:"Auf die Nachbarzahl ziehen",
+        film:{w:230,keys:K,st:[{b:B([],{sel:0}),p:F(0),m:"down",t:"Lege den Finger auf eine Zahl."},{b:B([],{push:[0,1,null]}),p:F(1),m:"drag",t:"Ziehe sie auf ihre Nachbarzahl. Du kannst auch beide nacheinander antippen."},{b:B(A.slice(0,1)),k:1,on:[1],t:"Wähle ein Rechenzeichen, hier minus. 9 − 3 = 6."},{b:B(A.slice(0,1),{push:[1,2,null]}),p:F(2),t:"Mit dem Ergebnis geht es weiter."},{b:B(A.slice(0,2)),k:0,on:[0],t:"6 + 4 = 10."}]}},
+      {ic:'<svg viewBox="0 0 44 40" width="44" height="40"><rect x="7" y="5" width="30" height="30" rx="7" fill="var(--v-gf)" stroke="var(--v-g)" stroke-width="2"/><text x="22" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="var(--v-g)" font-family="Geist,sans-serif">20</text></svg>',n:"Ins Goldfeld schieben",s:"Hier entsteht die Zielzahl",
+        film:{w:230,keys:K,st:[{b:B(A.slice(0,2)),t:"Hier soll 20 entstehen, aus fünf Zahlen."},{b:B(A.slice(0,3)),p:F(5),t:"Die erste Zahl rutscht einfach hinein, ohne zu rechnen. In der 10 stecken schon drei."},{b:B(A.slice(0,4)),k:2,on:[2],t:"Links wird aus 2 und 5 mit mal ebenfalls 10."},{b:B(A.slice(0,4),{push:[4,5,null]}),p:F(5),t:"Schiebe sie auch ins Goldfeld."},{b:B(A),k:0,on:[0],t:"10 + 10 = 20. Fertig."}]}},
+      {ic:'<b style="font-size:17px;color:var(--v-g)">10</b>',n:"Wieder trennen",s:"Nur eine Zahl zerlegen",
+        film:{w:230,kc:"w",keys:["Trennen"],st:[{b:B(A.slice(0,2)),t:"Diese 10 war doch nicht richtig?"},{b:B(A.slice(0,2),{sel:2}),p:F(2),t:"Tippe sie an. Unter dem Spielfeld steht, wie sie entstanden ist."},{b:B(A.slice(0,1)),k:0,on:[0],t:"Tippe auf Trennen. Nur diese Zahl wird wieder zerlegt, alles andere bleibt."}]}}],
+    zb:B(A.slice(0,2)),
+    signs:[['<b style="font-size:17px">−</b>',"<b>Minus und geteilt:</b> Die größere Zahl steht immer vorn. Das Ergebnis ist eine ganze Zahl über null und unter 1000."],['<svg viewBox="0 0 44 40" width="44" height="40"><circle cx="13" cy="20" r="4" fill="var(--v-g)"/><circle cx="24" cy="20" r="4" fill="var(--v-g)"/><circle cx="35" cy="20" r="4" fill="none" stroke="var(--v-g)" stroke-width="1.6"/></svg>',"<b>Kreise:</b> Jeder steht für eine Zahl vom Anfang. Volle Kreise sind schon im Goldfeld."],['<svg viewBox="0 0 44 40" width="44" height="40"><rect x="7" y="5" width="30" height="30" rx="7" fill="none" stroke="var(--v-r)" stroke-width="2.4"/></svg>',"<b>Rot:</b> Nach „Prüfen“ siehst du, was nicht mehr aufgeht."]],
+    undo:"nimmt die letzte Änderung zurück.",
+    keys:[[IC("tip",24),"<b>Tipp</b> trennt, was nicht aufgeht, oder macht den nächsten Schritt. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Rätsel noch lösbar ist. Das kostet nichts."]],
+    lv:["Wenige Zahlen je Ziel.","Mehr Zahlen je Ziel.","Viele Zahlen je Ziel oder größere Zielzahlen."],lvx:"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.",
+    end:"Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder."}}
+const help=()=>HELP.open(helpData());
+$("hp").onclick=$("hp0").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
   if(t.id==="mo"||t.classList.contains("hx")||t.id==="hpok"||t.id==="xok")closeM();
   else if(t.id==="nw")newGame();
@@ -1573,6 +1687,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.7":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.6":[{img:"first",h:"Das Spiel „Verschmelzen“ ist da",t:"Schiebe Zahlen auf ihre Nachbarn, wähle das Rechenzeichen und bringe jedes Goldfeld auf seine Zielzahl. Elf Spielvarianten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}

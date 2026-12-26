@@ -261,11 +261,6 @@ html.hc #demo .dt.fo{background:#fff;border-color:#000;color:#000}
 .card .w.ws{font-size:18px;letter-spacing:.08em;line-height:1.5}
 .card .w .no{color:#d0574a}
 /* Help: the rule of the current game type in its own gold box with the small preview */
-#hmd:empty{display:none}
-#hmd{display:flex;gap:12px;align-items:flex-start;background:var(--gold-d);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px}
-#hmd svg{width:54px;height:54px;flex:none}
-#hmd h3{margin:0 0 6px;color:var(--gold);font-size:13px;letter-spacing:.1em}
-#hmd p{color:var(--tx);margin:0;font-size:14px;line-height:1.45}
 #demo .dbs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:300px}
 #demo .db{display:flex;flex-direction:column;gap:4px;align-items:center}
 #demo.k2 .dbs,#demo.k4 .dbs{gap:8px}#demo.k4 .dbs{max-width:200px}
@@ -322,7 +317,7 @@ html.lt .main,html.lt .k.go,html.lt #wnok,html.lt .wbtn.gold{background:#d6b565;
 html.lt .main.ghost{background:var(--panel);color:var(--tx);border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .main.dng{background:#b3402f;color:#fff}
 html.lt .len,html.lt header .back,html.lt #clock,html.lt .hx,html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
-html.lt .len.on,html.lt .tho.on,html.lt .mo.on,html.lt #hmd,html.lt .top i{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
+html.lt .len.on,html.lt .tho.on,html.lt .mo.on,html.lt .top i{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 /* Empty tiles stand out more from the light background */
 html.lt #board .row:not(.done) .t:not(.act){border:1.5px solid #9a9da6}html.lt #board .row.fut .t{opacity:.85}
 html.lt .t.act{border-color:#b38a2c;box-shadow:0 0 0 3px rgba(179,138,44,.25)}
@@ -457,6 +452,57 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}}
 /* ---- End of the start screen ---- */
+/* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
+:is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
+:is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
+.hf-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px}
+.hf-ft{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}.hf-ft .main{width:100%;max-width:none;margin:0}
+/* Headings with the ring and line of the game titles, so they differ from bold text (Jo, 2026-12-26) */
+.hf h3{display:flex;align-items:center;gap:10px;text-transform:none;margin:34px 0 14px;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tx)}.hf h3::before{content:"";order:1;flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--gold);border-radius:50%;margin-top:3px}.hf h3::after{content:"";order:2;flex:1;height:1.5px;margin:3px 0 0 -10px;background:var(--gold);opacity:.55}.hf h3:first-child{margin-top:0}
+.hf .hf-sc p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--tx)}.hf p.hf-q{color:var(--dim);font-size:14px}
+/* Rule of the chosen variant, dark like the lists below (Jo, 2026-12-26) */
+.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
+.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--gold)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--tx)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
+.hf-ex{display:flex;justify-content:center;margin:4px 0 0}.hf-ex>*{width:190px;height:auto;overflow:visible}
+/* Controls: name and one sentence always in sight, the moving picture opens below */
+.hf-ls{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.hf-it+.hf-it{border-top:1px solid var(--line)}
+.hf-hd{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:10px 12px;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font:inherit;text-align:left}
+.hf-hd .ic{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.hf-hd .ic svg{display:block;max-width:44px;max-height:44px;overflow:visible}
+.hf-hd span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:var(--dim)}.hf-hd b{display:block;font-size:16px;font-weight:600;color:var(--tx)}
+.hf-hd .cv{flex:none;color:var(--gold);transition:transform .2s}.hf-hd[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hf-bd{padding:0 12px 14px}.hf-bd[hidden]{display:none}
+/* Moving picture */
+.hf-st{border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:12px 10px 8px}
+.hf-vp{position:relative;width:var(--fw,200px);max-width:100%;margin:0 auto;overflow:hidden;border-radius:6px;touch-action:pan-y}.hf-vp.open{overflow:visible}
+.hf-b{transform-origin:50% 50%;transition:transform .7s ease}.hf-b svg,.hf-b .mb{display:block;width:100%;height:auto;overflow:visible}
+.hf-ks{display:flex;justify-content:center;gap:5px;margin-top:10px}.hf-ks span{flex:1 1 0;max-width:44px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font:500 16px/1 Geist,system-ui,sans-serif}.hf-ks span.on{background:var(--gold);border-color:var(--gold);color:var(--panel)}.hf-ks span{overflow:hidden}.hf-ks svg{display:block;max-width:100%;max-height:30px}
+html.hc .hf-ks span.on{background:#ffd60a;color:#000}
+/* o: keys that choose what is entered keep their picture, only the frame turns gold; w: keys with words */
+.hf-ks.o span.on{background:var(--gold-d);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}html.hc .hf-ks.o span.on{background:#fff4c2;color:#000}.hf-ks.w span{max-width:none;flex:0 1 auto;padding:0 12px;font-size:14px}
+.hf-fg{position:absolute;z-index:3;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.45);opacity:0;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .25s;pointer-events:none;box-sizing:border-box}
+.hf-fg.vis{opacity:1}.hf-fg::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .18s}.hf-fg.dn::after{transform:scale(1)}html.hc .hf-fg::after{background:#ffd60a}
+.hf-fg.hold::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--gold);animation:hfh 1.1s ease-out infinite}@keyframes hfh{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hf .hf-sc .hf-cp{margin:10px 2px 4px;font-size:14.5px;line-height:1.4;text-align:center}
+.hf-nv{display:flex;align-items:center;justify-content:space-between}.hf-nv button{width:44px;height:40px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--gold)}
+.hf-dt{display:flex;gap:7px}.hf-dt i{width:7px;height:7px;border-radius:50%;background:var(--line)}html.hc .hf-dt i:not(.on){background:#aaa}.hf-dt i.on{background:var(--gold)}
+/* Signs and keys */
+.hf-r{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--tx)}.hf-r b{font-weight:600}
+.hf-r .ic{flex:none;width:44px;min-height:40px;display:flex;align-items:center;justify-content:center}.hf-r .ic svg{display:block;overflow:visible}
+.hf-r .ic.k{height:44px;box-sizing:border-box;border-radius:11px;background:var(--tile);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hf-b,.hf-fg,.hf-fg::after{transition:none}.hf-fg.hold::before{animation:none}}
+/* Goal: one sentence that says it all, then the rules, then when it is done */
+.hf .hf-sc p.hf-g{font-size:17px;line-height:1.42;font-weight:450}
+.hf-gl{margin:0 0 12px;padding:0;list-style:none}.hf-gl li{position:relative;margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--tx)}.hf-gl li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* Variants: the current one open in its own box, all of them in a list below */
+.hf-v{flex-wrap:wrap}.hf-v>div:nth-child(2){flex:1;min-width:0}.hf-v .hf-vx{flex:0 0 100%;min-width:0}
+.hf-vx .hf-ex{margin:2px 0 0}.hf .hf-vx p{margin:10px 0 0;font-size:14.5px;line-height:1.42}.hf-vx .hf-fl{margin-top:12px}.hf .hf-vx p.hf-l{margin:0 0 10px}
+.hf-al{margin-bottom:12px}.hf-al>.hf-hd{min-height:56px;padding-left:16px}.hf-al>.hf-hd b{color:var(--gold)}
+.hf-gp{padding:12px 14px 6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);background:var(--panel)}.hf-gp+.hf-it{border-top:1px solid var(--line)}
+.hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
+.hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
+/* ---- End of the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
@@ -783,7 +829,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </head>
 <body>
 <section id="start" class="screen">
-  <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
+  <div class="stt"><button id="hp0" aria-label="Anleitung"><span data-ic="help" data-w="26"></span></button><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Wordle"><span class="l1" aria-hidden="true">Word<i>le</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
@@ -811,21 +857,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <div id="wn" hidden><div class="hbox"><div class="hh"><h2>Was ist neu</h2><button class="hx" id="wnx">✕</button></div><div class="wv" id="wnv"></div><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 <div id="toast"></div>
 <div id="modal" hidden><div class="card" id="card"></div></div>
-<div id="hm" hidden><div class="hbox"><div class="hh"><h2>Anleitung</h2><button class="hx" id="hx">✕</button></div>
-<div id="hmd"></div>
-<p>Errate das gesuchte Substantiv. Jeder Tipp hat genau so viele Buchstaben wie das Lösungswort. Umlaute schreibst du als AE, OE, UE und ß als SS. Plural-Wörter zählen nur, wenn du sie in den Einstellungen erlaubst.</p>
-<div class="hx0"><div class="t m-p">N</div><div class="t m-a">U</div><div class="t m-a">D</div><div class="t m-c">E</div><div class="t m-a">L</div></div>
-<div class="hi"><div class="t m-c">E</div><span>steht an der richtigen Stelle.</span></div>
-<div class="hi"><div class="t m-p">N</div><span>ist zwar im Lösungswort enthalten, aber an einer anderen Stelle.</span></div>
-<div class="hi"><div class="t m-a">U</div><span>ist nicht im Lösungswort enthalten.</span></div>
-<h3>Markierungen in der Tastatur</h3>
-<div class="hi"><div class="k s-pm">E</div><span>kommt im Lösungswort mehrfach vor, steht aber noch nirgends an der richtigen Stelle.</span></div>
-<div class="hi"><div class="k s-m">E</div><span>kommt mehrfach vor. Mindestens ein E steht schon an der richtigen Stelle, aber noch nicht alle. Sind alle E an ihrer Stelle gefunden, wird die Taste ganz grün.</span></div>
-<div class="hi"><div class="k s-hm">E</div><span>wurde per Hinweis aufgedeckt, kommt aber noch an weiteren Stellen vor, die du noch nicht gefunden hast.</span></div>
-<h3>Hinweis</h3>
-<div class="hi"><div class="k w hk"><span data-ic="tip" data-w="26"></span></div><span>Die Hinweis-Taste links unten deckt in der aktuellen Zeile einen Buchstaben des Lösungsworts an der richtigen Stelle auf. Die übrigen leeren Felder bekommen ein „?“, bereits eingegebene Buchstaben werden ganz normal ausgewertet. Der Versuch ist damit verbraucht und es gibt 1 Minute Zeitstrafe.</span></div>
-<div class="hi"><div class="t m-h">E</div><span>wurde per Hinweis aufgedeckt und steht an der richtigen Stelle.</span></div>
-</div></div>
+<div id="hm" hidden><div class="hbox"></div></div>
 <div id="set" hidden><div class="hbox"><div class="hh"><h2>Einstellungen</h2><button class="hx" id="setx">✕</button></div>
 <h3>Spiel</h3>
 <button class="swr" id="plb" role="switch" aria-checked="false"><span><b>Plural-Wörter erlauben</b><small>Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.</small></span><i></i></button>
@@ -926,7 +958,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1471,8 +1503,98 @@ $("res").addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:tru
 $("res").addEventListener("touchend",e=>{if(y0-e.changedTouches[0].clientY>25){e.preventDefault();openSheet()}});
 $("card").addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});
 $("card").addEventListener("touchend",e=>{if(e.changedTouches[0].clientY-y0>40)closeSheet()});
-$("help").onclick=()=>{$("hmd").innerHTML=gMd!=="classic"?miniSVG(gMd)+"<div><h3>Spielvariante: "+MD[gMd].n+"</h3><p>"+MD[gMd].r+"</p></div>":"";$("hm").hidden=false;$("hm").querySelector(".hbox").scrollTop=0};
-$("hm").onclick=e=>{if(e.target.id==="hm"||e.target.id==="hx")$("hm").hidden=true};
+// ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ----
+// HELP.open(d) shows the help. What belongs to the game is in d (helpData() of the game):
+// now: HELP.now() = {cur: the variant now chosen or played (of the day in the daily puzzle), day: true if it is the daily puzzle},
+// goal: [sentence that says it all, ...rules, when it is done], ex: solved example of Klassisch,
+// vp(k): small picture, vr(k): rule, vx(k): larger example (html, only drawn when opened), vm: {k: {t: more text, film}} where a variant is played in another way,
+// same: vx is only vp enlarged, so the box of the current variant shows it once,
+// how: the controls in one sentence, ops: controls [{ic, n: name, s: one sentence, film}], zb: board for the film on zooming, signs: [[icon, text]],
+// keys: [[icon, text]] (Zurück stands in front and Pause at the end by themselves, undo: other text for Zurück, 0: the game has no such key), lv: texts of the three levels (or lvr: [[icon, text]] with the heading lvh), lvx: more on the levels, end: last line
+// film: {keys: [html of the keys below the board], kc: "o" chosen key with a gold frame, "w" keys with words, w: width, st: steps}; step: {b: board (kept from the step before if missing), t: text,
+//   p: [x,y] finger on the board, 0 to 1 (two fingers: [x,y,x2,y2]), k: finger on this key, m: "tap" (default), "down", "drag", "hold", on: [keys lit up], z: enlarged}
+const HELP=(()=>{
+  const chev='<svg class="cv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    arr=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>',
+    still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const row=k=>([ic,t])=>'<div class="hf-r"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>";
+  let run=null;
+  const stop=()=>{if(run)run.off();run=null};
+  // Plays a film in el, again and again; the arrows go step by step and end the automatic run
+  function film(el,f){stop();const S=[];let b="";for(const s of f.st){b=s.b||b;S.push(Object.assign({},s,{b}))}
+    el.innerHTML='<div class="hf-st"><div class="hf-vp"'+(f.w?' style="--fw:'+f.w+'px"':"")+'><div class="hf-b"></div>'+(f.keys?'<div class="hf-ks'+(f.kc?" "+f.kc:"")+'">'+f.keys.map(k=>"<span>"+k+"</span>").join("")+"</div>":"")+'<i class="hf-fg"></i><i class="hf-fg"></i></div><p class="hf-cp" aria-live="polite"></p><div class="hf-nv"><button data-hf="-1" aria-label="Schritt zurück">'+arr(-1)+'</button><div class="hf-dt">'+S.map(()=>"<i></i>").join("")+'</div><button data-hf="1" aria-label="Nächster Schritt">'+arr(1)+"</button></div></div>";
+    const q=s=>el.querySelector(s),bd=q(".hf-b"),vp=q(".hf-vp"),cp=q(".hf-cp"),F=el.querySelectorAll(".hf-fg"),K=[...el.querySelectorAll(".hf-ks span")],T=new Set();let i=-1,auto=!still();
+    if(!S.some(s=>s.z))vp.classList.add("open");
+    // The text keeps the height of the longest step, so nothing below it moves
+    let h=0;for(const s of S){cp.innerHTML=s.t;h=Math.max(h,cp.offsetHeight)}cp.style.minHeight=h+"px";
+    const at=(ms,fn)=>{const t=setTimeout(()=>{T.delete(t);fn()},ms);T.add(t)};
+    const draw=s=>{if(bd.dataset.n!==s.b){bd.innerHTML=s.b;bd.dataset.n=s.b}bd.style.transform=s.z?"scale("+s.z+")":"";K.forEach((k,j)=>k.classList.toggle("on",!!s.on&&s.on.includes(j)))};
+    const move=(e,x,y)=>{e.style.transform="translate("+x+"px,"+y+"px)"};
+    function go(n){if(!el.isConnected||el.closest("[hidden]"))return stop();T.forEach(clearTimeout);T.clear();i=(n+S.length)%S.length;const s=S[i],a=S[i-1];cp.innerHTML=s.t;el.querySelectorAll(".hf-dt i").forEach((d,j)=>d.classList.toggle("on",j===i));
+      const P=s.k!=null?[K[s.k].offsetLeft+K[s.k].offsetWidth/2,K[s.k].offsetTop+K[s.k].offsetHeight/2]:s.p?s.p.map((v,j)=>v*(j%2?bd.offsetHeight:bd.offsetWidth)):[],drag=s.m==="drag";
+      if(a)draw(a);
+      F.forEach((e,j)=>{const on=P.length>j*2,was=e.classList.contains("vis");if(!was&&on){e.style.transition="none";const w=vp.offsetWidth;move(e,drag||j||s.z?P[j*2]:w*.86,drag||j||s.z?P[j*2+1]:vp.offsetHeight*.96);e.offsetWidth;e.style.transition=""}
+        e.classList.toggle("vis",on);e.classList.toggle("dn",on&&drag);e.classList.remove("hold");if(on)move(e,P[j*2],P[j*2+1])});
+      at(P.length&&!still()?drag?380:650:0,()=>{draw(s);F.forEach((e,j)=>{if(P.length<=j*2)return;e.classList.add("dn");if(s.m==="hold")e.classList.add("hold")});if(P.length&&(!s.m||s.m==="tap"))at(420,()=>F.forEach(e=>e.classList.remove("dn")))});
+      if(auto)at(Math.max(2300,1300+42*cp.textContent.length)+(i===S.length-1?1400:0),()=>go(i+1))}
+    q(".hf-nv").onclick=e=>{const b=e.target.closest("button");if(!b)return;auto=false;go(i+ +b.dataset.hf)};
+    run={off(){T.forEach(clearTimeout);T.clear()}};draw(S[0]);go(0)}
+  // Films every game needs in the same way
+  const zoom=b=>({st:[{b,t:"Setze zwei Finger auf das Spielfeld."},{b,p:[.4,.5,.6,.5],m:"down",t:"Lege sie nebeneinander."},{b,p:[.14,.5,.86,.5],m:"drag",z:1.9,t:"Ziehe sie auseinander. Das Spielfeld wird größer."},{b,p:[.4,.5,.6,.5],m:"drag",t:"Ziehe sie zusammen. Du siehst wieder alles. Abschalten kannst du das in den Einstellungen auf der Startseite."}]});
+  const zic='<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>';
+  // The variant the help starts with: on the start screen the chosen one, in a game the one being played
+  const now=()=>{const s=!$("start").hidden,a=s?cfg.md:P&&P.day?"daily":gMd;return{day:a==="daily",cur:a==="daily"?s?dType(dKey()):gMd:a}},
+    gold=()=>document.documentElement.classList.contains("hc")?"gelb":"gold";
+  const END="Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten.",safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
+  function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl="Hier gelten nur die Grundregeln.",{cur,day}=d.now||now();stop();mo.hidden=false;
+    if(d.zb)d.ops.push({ic:zic,n:"Vergrößern",s:"Mit zwei Fingern, in Groß und Mega",film:zoom(d.zb)});
+    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>Zurück</b> "+(d.undo||"nimmt den letzten Zug zurück.")]]),...d.keys,[IC("pause",24),"<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen."]];m.className="hbox hf";m.scrollTop=0;
+    const head=(n,s,ic,at,p)=>'<button class="hf-hd" aria-expanded="false" '+at+'>'+(ic?'<div class="ic'+(p?" p":"")+'">'+ic+"</div>":"")+"<span><b>"+n+"</b>"+s+"</span>"+chev+'</button><div class="hf-bd" hidden></div>',
+      // What a variant has beyond its rule: larger example, text, moving picture
+      more=(k,b)=>{const x=k==="classic"||b&&d.same?"":safe(()=>d.vx(k)),e=d.vm&&d.vm[k]||{};return(x?'<div class="hf-ex">'+x+"</div>":"")+(e.t?"<p>"+e.t+"</p>":"")+(e.film?'<div class="hf-fl"></div>':"")},
+      box=(k,s,x)=>'<div class="hf-v"><div class="mi">'+safe(()=>d.vp(k))+"</div><div><small>"+s+"</small><b>"+MD[k].n+"</b><p>"+(d.vr(k)||nl)+"</p></div>"+(x&&more(k,1)?'<div class="hf-vx hf-cu">'+more(k,1)+"</div>":"")+"</div>",
+      own=day?"daily":cur,[g,...rs]=d.goal;
+    m.innerHTML='<div class="hh"><h2>Anleitung</h2><button class="hx" aria-label="Schließen">✕</button></div><div class="hf-sc"><h3>Ziel</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>Spielvarianten</h3>"+
+      (day?box("daily","Gewählt",0)+box(cur,"Heute",1):box(cur,"Gewählt",1))+
+      '<div class="hf-ls hf-al">'+head("Alle "+all.length+" Spielvarianten","Zum Nachlesen aufklappen","",'data-hf="all"')+'</div><h3>Bedienung</h3><p>'+d.how+'</p><p class="hf-q">Tippe auf eine Zeile, dann siehst du, wie es geht.</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
+      "</div><h3>Auf dem Spielfeld</h3>"+d.signs.map(row()).join("")+"<h3>Tasten</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||"Schwierigkeit")+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+["Leicht","Mittel","Schwer"][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">Los geht’s</button></div>';
+    const sc=m.querySelector(".hf-sc"),cu=m.querySelector(".hf-cu .hf-fl"),mine=()=>{if(cu)film(cu,d.vm[cur].film)};mine();
+    const shut=b=>{b.setAttribute("aria-expanded","false");b.nextSibling.hidden=true;b.nextSibling.innerHTML=""};
+    sc.onclick=e=>{const b=e.target.closest(".hf-hd");if(!b)return;const was=b.getAttribute("aria-expanded")==="true",k=b.dataset.hf,all=k==="all",y=b.getBoundingClientRect().top,c=b.nextSibling;
+      // Only one row is open at a time; the list of the variants stays open around its rows
+      m.querySelectorAll('.hf-hd[aria-expanded="true"]').forEach(x=>{if(x===b||!x.nextSibling.contains(b))shut(x)});let played=false;
+      if(!was){b.setAttribute("aria-expanded","true");c.hidden=false;
+        if(all){c.style.padding=0;c.innerHTML=GRP.map(([h,q])=>'<div class="hf-gp">'+h+"</div>"+q.map(v=>'<div class="hf-it">'+head(MD[v].n+(v===own||v===cur?"<em>"+(v===own?"gewählt":"heute")+"</em>":""),MD[v].d,safe(()=>d.vp(v)),'data-hf="v-'+v+'"',1)+"</div>").join("")).join("")}
+        else if(k.startsWith("v-")){const v=k.slice(2);c.innerHTML='<div class="hf-vx"><p class="hf-l">'+(d.vr(v)||nl)+"</p>"+(v==="daily"?"":more(v))+"</div>";const f=c.querySelector(".hf-fl");if(f){film(f,d.vm[v].film);played=true}}
+        else{film(c,d.ops[k].film);played=true}}
+      if(!played)mine();
+      // The tapped line stays under the finger; what it opens comes into view as a whole
+      const z=sc.getBoundingClientRect().height/sc.offsetHeight||1;sc.scrollTop+=(b.getBoundingClientRect().top-y)/z;if(was||all)return;
+      const S=sc.getBoundingClientRect(),o=Math.min(c.getBoundingClientRect().bottom-S.bottom+10*z,b.getBoundingClientRect().top-S.top-6*z)/z;if(o>0)sc.scrollBy({top:o,behavior:still()?"auto":"smooth"})}}
+  return{open,stop,zoom,zic,now,gold}})();
+// ---- End of the help ----
+// The pictures of the help: real tiles and keys. Marks: c right place, p other place, a not in the word, h shown by the hint, q empty after a hint
+function helpData(){const O=document.documentElement.classList.contains("hc")?"Gelb":"Ocker",R=(w,m="",n=5)=>'<div style="display:flex;gap:5px;justify-content:center;margin-bottom:5px">'+[...w.padEnd(n)].map((l,i)=>'<div class="t'+(m[i]?" m-"+m[i]:"")+'" style="--s:34px">'+l+"</div>").join("")+"</div>",B=(...r)=>'<div style="padding-top:2px">'+[0,1,2].map(i=>R(...(r[i]||[""]))).join("")+"</div>",
+    k=(l,c)=>'<div class="k '+c+'" style="width:36px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:9px">'+l+"</div>",t=(l,m)=>'<div class="t m-'+m+'" style="--s:36px">'+l+"</div>",a=["NUDEL","apapp"],b=["BLUSE","cccac"],K=["B","L","U","M","E",'<small style="font-size:11px">Prüfen</small>'],KH=[IC("tip",20),"Prüfen"];
+  return{now:{day:false,cur:$("start").hidden?gMd:cfgMd},
+    goal:["Errate das gesuchte Hauptwort. Nach jedem Versuch zeigen Farben, welche Buchstaben stimmen.","Du gibst ein Wort ein, das genauso lang ist wie das gesuchte. Es muss ein echtes Hauptwort sein.","Grün heißt: richtiger Buchstabe am richtigen Platz. "+O+" heißt: Der Buchstabe kommt vor, aber woanders. Grau heißt: Er kommt nicht vor.","Mit diesen Hinweisen wählst du das nächste Wort. Umlaute schreibst du als AE, OE und UE, das ß als SS.","<b>Geschafft:</b> Alle Buchstaben sind grün, bevor deine Versuche verbraucht sind."],
+    ex:'<div>'+B(a,b,["BLUME","ccccc"])+"</div>",vp:miniSVG,vr:q=>MD[q].r,vx:miniSVG,same:1,
+    how:"Tippe die Buchstaben ein und dann auf „Prüfen“.",
+    ops:[{ic:t("N","n"),n:"Wort eingeben",s:"Buchstaben tippen, dann prüfen",
+        film:{w:270,keys:K,st:[{b:B(a,b),t:"Zwei Versuche sind gemacht. B, L, U und E stehen schon richtig, nur der vierte Buchstabe fehlt."},{b:B(a,b,["BLU"]),k:2,on:[2],t:"Tippe das nächste Wort Buchstabe für Buchstabe."},{b:B(a,b,["BLUME"]),k:4,on:[4],t:"Vertippt? Die Löschtaste unten rechts nimmt den letzten Buchstaben weg."},{b:B(a,b,["BLUME","ccccc"]),k:5,on:[5],t:"Tippe auf „Prüfen“. Alles ist grün, das Wort ist gefunden."}]}},
+      {ic:t("U","p"),n:"Farben lesen",s:"Was dir ein Versuch verrät",
+        film:{w:240,st:[{b:B(a),t:"U, E und L sind "+O.toLowerCase()+": Sie kommen vor, aber an einem anderen Platz."},{b:B(a),t:"N und D sind grau: Diese Buchstaben kannst du weglassen."},{b:B(a,b),t:"Im nächsten Versuch stehen U, E und L an neuen Plätzen und werden grün. Nur das S kommt nicht vor."}]}},
+      {ic:IC("tip",30),n:"Hinweis holen",s:"Einen Buchstaben aufdecken",
+        film:{w:270,keys:KH,kc:"w",st:[{b:B(a),t:"Du kommst nicht weiter?"},{b:B(a,["B????","hqqqq"]),k:0,on:[0],t:"Die Taste mit der Glühbirne zeigt einen Buchstaben am richtigen Platz. Das kostet einen Versuch und 1 Minute."}]}}],
+    signs:[[t("E","c"),"<b>Grün:</b> Der Buchstabe steht am richtigen Platz."],[t("N","p"),"<b>"+O+":</b> Er kommt vor, aber an einem anderen Platz."],[t("U","a"),"<b>Grau:</b> Er kommt nicht vor."],[t("E","h"),"<b>Rot:</b> Diesen Buchstaben hat dir der Hinweis gezeigt. Er steht richtig."],
+      [k("E","s-pm"),"<b>Taste mit Strich:</b> Der Buchstabe kommt mehrfach vor, steht aber noch nirgends richtig."],[k("E","s-m"),"<b>Halb grün, halb "+O.toLowerCase()+":</b> Er kommt mehrfach vor. Einer steht schon richtig, es fehlt noch einer."],[k("E","s-hm"),"<b>Halb rot, halb "+O.toLowerCase()+":</b> Der Hinweis hat ihn gezeigt, und er kommt noch einmal vor."]],
+    undo:0,
+    keys:[[IC("tip",24),"<b>Hinweis</b> zeigt einen Buchstaben am richtigen Platz. Er kostet einen Versuch und 1 Minute."],[IC("erase",24),"<b>Löschen</b> nimmt den letzten Buchstaben weg."]],
+    lvh:"Länge und Versuche",lvr:[['<b style="font:600 15px Geist,sans-serif">5</b>',"<b>Wortlänge:</b> Sie wählst du auf dem Startbildschirm. Lange Wörter verraten mit jedem Versuch mehr, sind aber schwerer zu finden."],['<b style="font:600 15px Geist,sans-serif">8×</b>',"<b>Versuche:</b> Je weniger du wählst, desto kniffliger wird es."]],
+    end:"Wörter in der Mehrzahl zählen nur, wenn du sie in den Einstellungen erlaubst. Gesucht wird nie eines."}}
+const help=()=>HELP.open(helpData());
+$("help").onclick=$("hp0").onclick=help;
+$("hm").onclick=e=>{if(e.target.id==="hm"||e.target.closest(".hx,#hpok")){HELP.stop();$("hm").hidden=true}};
 addEventListener("resize",()=>{if(!$("game").hidden)render()});
 if(window.ResizeObserver){let lh=0,lw=0;new ResizeObserver(()=>{if($("game").hidden)return;const b=$("board"),h=b.clientHeight,w=b.clientWidth;if(h!==lh||w!==lw){lh=h;lw=w;render()}}).observe($("board"))}
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!$("game").hidden)render()});
@@ -1726,6 +1848,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.4":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.3":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-26.2":[{h:"Demoversion zum Ausprobieren",t:"Schaltest du sie in den Einstellungen von Denkart ein, tragen gesperrte Größen und Spielvarianten ein kleines Schloss. In der Vollversion bleibt alles, wie es war."}],
   "2026-12-26.1":[{h:"Kalenderblatt beim Wort des Tages",t:"In der Liste der Spielvarianten zeigt es jetzt ein Kalenderblatt mit dem heutigen Datum, wie das Tagesrätsel in allen Spielen."}],
