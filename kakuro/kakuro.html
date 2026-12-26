@@ -528,7 +528,7 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 /* Hint after a tap on a lock */
 #dmh{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(420px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:13px;box-sizing:border-box;padding:12px 6px 12px 14px;border-radius:18px;background:var(--dmb);border:var(--dmw) solid var(--dmu);box-shadow:0 12px 30px rgba(0,0,0,.4);color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
 #dmh[hidden],#dms[hidden]{display:none}#dmh .dmk{width:23px;height:31px;color:var(--dmg)}#dmh div{flex:1;min-width:0}#dmh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}#dmh span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--dms)}
-#dmh button{flex:none;min-height:44px;padding:0 10px;background:none;border:0;font:600 14.5px Geist,-apple-system,system-ui,sans-serif;color:var(--dmg)}.hc #dmh button{text-decoration:underline}
+#dmh span:empty{display:none}#dmh button{flex:none;min-height:44px;padding:0 10px;background:none;border:0;font:600 14.5px Geist,-apple-system,system-ui,sans-serif;color:var(--dmg)}.hc #dmh button{text-decoration:underline}
 /* Purchase window, comes from below */
 #dms{position:fixed;z-index:90;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:rgba(10,10,11,.7);font-family:Geist,-apple-system,system-ui,sans-serif}
 .dms{box-sizing:border-box;width:100%;max-width:480px;max-height:100%;overflow-y:auto;padding:12px 26px calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:30px 30px 0 0;background:var(--dmp);border-top:var(--dmw) solid var(--dml);color:var(--dmt);text-align:center;animation:dms .28s cubic-bezier(.2,.8,.3,1)}@keyframes dms{from{transform:translateY(60px);opacity:0}}
@@ -1805,7 +1805,7 @@ const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><butto
 const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2><div class="dmz"><div><b>16</b>Spiele</div><div><b>176</b>Spielvarianten</div><div><b>4</b>Größen</div></div><ul>'+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 7,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
 host().append(h,s);
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
-const hint=n=>say(n+": in der Vollversion","Heute gratis: "+(day()==="wordle"?"Wort des Tages":"Tagesrätsel")+(day()===CUR?"":" in "+DKN.n(day())),true);
+const hint=n=>say(n+": nur in der Vollversion","",true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
 v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
 s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
