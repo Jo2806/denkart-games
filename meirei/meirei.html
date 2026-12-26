@@ -610,8 +610,8 @@ html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{bo
 @keyframes sxx{from{transform:scaleX(0)}}@keyframes sxy{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){.sx-k i,.sx-b i{animation:none}}
 /* ---- High score lists (the same block in every game; Jo, 2026-12-24). Names and variables start with bl- ---- */
 :root{--bl-h:#36373b;--bl-hl:#4a4b50;--bl-x:#44464b;--bl-xl:#56585e;--bl-m:#c9b17a;--bl-mx:#1b1c1e;--bl-on:#c9b17a;--bl-onx:#1b1c1e;--bl-onb:#c9b17a;--bl-g:linear-gradient(100deg,#2a2519,#40371f);--bl-f:#c9b17a;--bl-p:#1b1c1e;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:1px}
-html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#c79f3f;--bl-1x:#2a2210;--bl-2:#a9acb4;--bl-2x:#1d1e22;--bl-3:#a56f40}
-html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl-mx:#000;--bl-on:#fff4c2;--bl-onx:#000;--bl-onb:#000;--bl-g:#fff4c2;--bl-f:#000;--bl-p:#fff;--bl-1:#ffd60a;--bl-1x:#000;--bl-2:#d6d6d6;--bl-2x:#000;--bl-3:#fff;--bl-3x:#000;--bl-w:2px}
+html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45}
+html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl-mx:#000;--bl-on:#fff4c2;--bl-onx:#000;--bl-onb:#000;--bl-g:#fff4c2;--bl-f:#000;--bl-p:#fff;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:2px}
 /* The dialog keeps its upper edge, so nothing moves under the finger when the lists differ in length */
 #hs{padding:calc(var(--st) + 8px) 12px calc(var(--bp) + var(--gapb,0px) + 16px);align-items:flex-start}
 #hs .hbox{display:flex;flex-direction:column;max-width:480px;padding:0;overflow:hidden;background:var(--bg);text-align:left}
@@ -759,8 +759,8 @@ const hex=a=>"#"+a.map(x=>x.toString(16).padStart(2,"0")).join(""),num=h=>{let x
 const HELP=new Set("#24303d #2b3846 #355270 #3b5b7c #2f4257 #40658c #4d78a3 #e0eaf6 #cfdded #a9c9ed #98bce4 #cbdff5 #8fb7e3 #3a70ab #e4f0ff #10294a".split(" "));
 // Always the same: right (green) and almost right (ochre) in Wordle, the yellow of Kontrast. Red is never mapped, so wrong stays red
 const KEEP=new Set("#4f7a5a #4e9a5f #a98a3f #c9a133 #ffc400 #ffd60a #fff4c2 #000000 #e8b21e".split(" "));
-// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water
-const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",FIX=PG==="paketto"?/^--(k[0-9x]|ck|wa)$/:/^--(c-[a-z]+|g[0-9]|ck|wa)$/;
+// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water; and gold, silver and bronze of the high score lists (bl-1 to bl-3), the same everywhere (Jo, 2026-12-27)
+const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",FIX=PG==="paketto"?/^--(k[0-9x]|ck|wa|bl-[123]x?)$/:/^--(c-[a-z]+|g[0-9]|ck|wa|bl-[123]x?)$/;
 // Variables whose blue is a mark with a name in the rules (Zehnerpaare: "Blau sind alle Zahlen, die dazu passen"), not a help
 const OWN=/^--tp[lvt]$/;
 function map(t,lt,c,mark){const h0=hex(c);if(KEEP.has(h0))return null;const[L,C,H]=ok(c);
@@ -798,7 +798,7 @@ function sheet(s,t,lt){return s.replace(/var\(--bg\) url\("data:[^"]*"\)/g,"var(
   // The ochre of Wordle, see-through: a tint of the accent in the other games
   let h0=hex([+r,+g,+b]);if(h0==="#c9a133"&&PG!=="wordle")h0="#b38a2c";const o=one(t,lt,h0);return o===h0?m:f+num(o)})}
 // Kontrast in Dunkel: the rules of hc turned round. Black on yellow stays black, dark colors become light ones, pale tints dark ones
-const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1x bl-2x dmx wt gt sx-1t sx-2t".split(" ").map(x=>"--"+x));
+const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1 bl-1x bl-2 bl-2x bl-3 bl-3x dmx wt gt sx-1t sx-2t".split(" ").map(x=>"--"+x));
 const HM={"#000":"#fff","#000000":"#ffffff","#fff":"#000","#ffffff":"#000000","#fff4c2":"#3a3000","#a4493d":"#ff8a7a","#b3402f":"#ff8a7a","#0b3d91":"#8fc3ff","#d6e6ff":"#10294a","#bdd5fa":"#1b3f70","#e6e6e6":"#1c1c1c","#d6d6d6":"#000","#2b2b2b":"#dedede","#555":"#bbb","#767676":"#8a8a8a","#8a8a8a":"#8a8a8a","#9a9a9a":"#777","#c4c4c4":"#4a4a4a","#e4e4e4":"#1c1c1c","#dcdcdc":"#2a2a2a","#6e0f08":"#ff8a7a"};
 function turn(h,n){h=h.toLowerCase();if(n==="--gc"||n==="--wg"||n==="--ok"&&/^(index)?$/.test(PG)||/^#(ffd60a|ffc400|fff3b0)$/.test(h))return h;const[L,C,H]=ok(num(h));if(/^--(sm|smg|sl|sls|ar|arg)$/.test(n)&&!HM[h]&&L<.7)return h;if(HM[h])return HM[h];if(C>.05&&H>55&&H<100&&L<.7)return"#ffd60a";
   if(C<.02)return hex(rgb(Math.max(0,Math.min(1,1.12-L)),0,0));if(L>.84)return hex(rgb(.30,Math.min(.09,C*1.6),H));return L<.7?hex(rgb(H<48?.76:.80,Math.min(.14,C),H)):h}
@@ -1873,7 +1873,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."}],
+  "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."},{h:"Podest in Gold, Silber und Bronze",t:"In den Bestenlisten sehen die ersten drei Plätze jetzt in jedem Theme gleich aus."}],
   "2026-12-27.1":[{h:"Acht Themes, hell und dunkel",t:"In den Einstellungen der Startseite wählst du dein Theme, zum Beispiel Saphir, Smaragd oder Titan, jeweils dunkel oder hell. Es gilt auch hier."}],
   "2026-12-26.9":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
   "2026-12-26.8":[{h:"„Zur Startseite“ geht wieder",t:"Auf Android schloss die Taste im Fenster „Geschafft!“ nur das Fenster. Jetzt führt sie sofort zur Startseite."}],
