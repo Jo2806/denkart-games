@@ -1,0 +1,21 @@
+// ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ----
+// The "?" lights up on the start screen, with a message, and at the start of every new puzzle, without one.
+// It ends in this game once the help was opened here, or after as many games as chosen on the start page.
+// dk-hin: number of games, "0" = off, missing = 5. dk-hn-<prefix>: games started so far, "x" = help was opened
+// Wordle names the button on the game screen "help"
+{const GB=$("hp")||$("help"),key=()=>"dk-hn-"+SX.p,most=()=>{const v=ls.get("dk-hin");return v===null?5:+v||0},done=()=>ls.get(key())==="x",count=()=>+ls.get(key())||0;
+const glow=b=>{b.classList.remove("hn-p");void b.offsetWidth;b.classList.add("hn-p");setTimeout(()=>b.classList.remove("hn-p"),3700)};
+// Is the button in sight, with no window above it? If not, look again later
+const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&b.contains(e)};
+let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
+const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
+const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
+const ts=toast;toast=function(){$("toast").classList.remove("hn-t");return ts.apply(this,arguments)};
+const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine Anleitung und Bedienhilfen";glow($("hp0"))};
+const ng=newGame;newGame=function(){hush();if(!done()&&!(typeof busy!=="undefined"&&busy===true)){const n=count()+1,m=most();ls.set(key(),n);clearTimeout(tm);
+    // After "Rätsel bereit"
+    if(n<=m)tm=setTimeout(()=>when(GB,()=>true,()=>glow(GB)),1700)}
+  return ng.apply(this,arguments)};
+if(most())when($("hp0"),()=>!$("start").hidden&&count()<most(),hello)}
+// ---- End of the pointer to the help ----

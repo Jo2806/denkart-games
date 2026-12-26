@@ -41,7 +41,7 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ft0{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.gear{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 0 0;background:none;border:0;font-size:16px}
 .hd{display:flex;align-items:center;gap:12px}.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--panel);border:var(--bw) solid var(--ln);padding:0;flex:none}
-.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}.nam{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.fr b{margin:0}.fl{flex:none;display:block}.lo{flex:none;display:block;color:var(--dim)}.on .lo{color:var(--gold)}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}.nam{grid-template-columns:repeat(2,minmax(0,1fr))}.hin{grid-template-columns:repeat(4,minmax(0,1fr))}.hin .tho{align-items:center;justify-content:center;min-height:60px;padding:8px 4px;text-align:center}.hin b{margin:0;font-size:17px}.fr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.fr b{margin:0}.fl{flex:none;display:block}.lo{flex:none;display:block;color:var(--dim)}.on .lo{color:var(--gold)}
 .on{background:var(--gd)!important;border-color:var(--sel)!important;box-shadow:inset 0 0 0 1px var(--sel)!important}.on b{color:var(--gold)}
 .thp{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid}.thp i{display:block;font-style:normal}.thp .h{font:700 17px Geist,sans-serif}.thp>span{display:flex;gap:3px}.thp>span i{width:16px;height:16px;border-radius:4px}.thp .b{width:62px;max-width:80%;height:11px;border-radius:4px}
 .dk{background:#1b1c1e;border-color:#3b3c40}.dk .h{color:#c9b17a}.dk .c{background:#4f7a5a}.dk .p{background:#a98a3f}.dk .o{background:#2d2e31}.dk .b{background:#c9b17a}.l0{background:#f0f0f2;border-color:#cfd0d6}.l0 .h{color:#876519}.l0 .c{background:#4e9a5f}.l0 .p{background:#c9a133}.l0 .o{background:#fff;border:1px solid #b9bbc3}.l0 .b{background:#d6b565}.h0{background:#fff;border:2px solid #000}.h0 .h{color:#000}.h0 .c{background:#178a3a}.h0 .p{background:#ffc400}.h0 .o{background:#fff;border:2px solid #000}.h0 .b{background:#ffd60a;border:1.5px solid #000}
@@ -361,6 +361,9 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <button class="sw card" id="clk" role="switch" aria-checked="true"><span><b>Uhr anzeigen</b><small>Aus: Im Spiel siehst du statt der Zeit nur ein Pause-Symbol. Die Zeit läuft trotzdem.</small></span><i class="k k1"></i></button>
 <h3>Zoom</h3>
 <button class="sw card" id="zom" role="switch" aria-checked="true"><span><b>Große Rätsel vergrößern</b><small>In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer. Gilt für alle Spiele außer <span data-nm="wordle">Wordle</span> und <span data-nm="kazu">Zielzahl</span>.</small></span><i class="k k1"></i></button>
+<h3>Hinweis auf die Anleitung</h3>
+<div class="thm hin" role="group" aria-label="Wie lange der Hinweis kommt"><button class="tho" aria-pressed="false" data-hin="0" aria-label="Aus"><b>Aus</b><small>nie</small></button><button class="tho" aria-pressed="false" data-hin="5" aria-label="5 Spiele"><b>5</b><small>Spiele</small></button><button class="tho" aria-pressed="false" data-hin="10" aria-label="10 Spiele"><b>10</b><small>Spiele</small></button><button class="tho" aria-pressed="false" data-hin="20" aria-label="20 Spiele"><b>20</b><small>Spiele</small></button></div>
+<p class="n" style="margin:10px 0 0">In jedem Spiel leuchtet das Fragezeichen auf, bis du dort die Anleitung einmal geöffnet oder so viele Spiele begonnen hast. Wählst du hier etwas aus, zählt es überall wieder von vorn.</p>
 <h3>Reihenfolge der Spiele</h3>
 <p class="n" style="margin:0 0 12px">Halte auf der Startseite eine Kachel gedrückt und zieh sie auf einen anderen Platz. Die beiden Spiele tauschen dann.</p>
 <button class="card bt" id="ordr" disabled>Reihenfolge zurücksetzen</button>
@@ -452,9 +455,9 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-26.6';
+const APP_VER='2026-12-26.7';
 const $=i=>document.getElementById(i),root=$('r');
-// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version
+// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Used this app before? Ask before anything is stored
 const SEEN=ls.get('dk-th')!==null;
@@ -640,12 +643,14 @@ const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribut
 function theme(t){root.className='r'+(t==='light'?' lt':t==='contrast'?' hc':'');mark(document.querySelector('.tho[data-th="'+t+'"]'),document.querySelectorAll('.tho[data-th]'));document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f0f0f2':t==='contrast'?'#ffffff':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;ls.set('dk-th',t)}
 // Names of the games: dk-nam = ja | de, read by DKN
 const nam=()=>mark(document.querySelector('[data-nam="'+(DKN.de()?'de':'ja')+'"]'),document.querySelectorAll('[data-nam]'));
+const hin=()=>mark(document.querySelector('[data-hin="'+(ls.get('dk-hin')||5)+'"]'),document.querySelectorAll('[data-hin]'));
 const sw=(id,on)=>{$(id).setAttribute('aria-checked',on);$(id).querySelector('.k').classList.toggle('k1',on)};
 $('prefs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.th)theme(b.dataset.th);
   else if(b.dataset.nam){ls.set('dk-nam',b.dataset.nam);DKN.put();star();nam()}
   else if(b.dataset.dem){ls.set('dk-demo',b.dataset.dem);demo()}
+  else if(b.dataset.hin){ls.set('dk-hin',b.dataset.hin);try{Object.keys(localStorage).filter(k=>k.startsWith('dk-hn-')).forEach(k=>localStorage.removeItem(k))}catch(e){}hin()}
   else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');sw('clk',on)}
   else if(b.id==='zom'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-zoom',on?'1':'0');sw('zom',on)}
 });
@@ -657,12 +662,13 @@ let dmDay='';function demo(){const o=DM.on();dmDay=o?DM.day():'';DM.look();mark(
 DM.ui=demo;demo();
 // Back on the page: another game may be free by now, or the demo was left in a game
 const dmNow=()=>{if(!document.hidden&&(DM.on()?DM.day():'')!==dmDay)demo()};addEventListener('pageshow',dmNow);document.addEventListener('visibilitychange',dmNow);
-nam();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
+nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 
 // ---- One update for everything. The start page and each game keep the installed version in a cache of their own
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-26.7":[{h:"Hinweis auf die Anleitung",t:"In jedem Spiel leuchtet am Anfang das Fragezeichen auf. In den Einstellungen wählst du, ob und wie viele Spiele lang."}],
   "2026-12-26.6":[{h:"Rundgang aufgefrischt",t:"Die Bilder zu Roboter in „Über Denkart“ zeigen die neue Taste „Prüfen“."}],
   "2026-12-26.5":[{h:"Bitmuster mit Einsen und Nullen",t:"Auf den Feldern von Bitmuster stehen jetzt 1 und 0, auch auf der Kachel und in „Über Denkart“."}],
   "2026-12-26.4":[{h:"Sechs neue Spiele",t:"Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster: Damit sind es zweiundzwanzig Spiele, jedes mit eigenen Spielvarianten, vier Größen und Tagesrätsel."},{h:"Neu sortiert",t:"Skyline steht jetzt bei den Logikrätseln, und die Spalten haben eine neue Reihenfolge."},{h:"Neue Anleitungen",t:"Jedes Spiel erklärt jetzt Ziel, Spielvarianten und Bedienung ausführlich, mit Bildern zum Aufklappen. Das Fragezeichen findest du auch auf dem Startbildschirm der Spiele."},{h:"Rundgang erweitert",t:"„Über Denkart“ erklärt auch die sechs neuen Spiele."},{h:"Neues Video",t:"Das Video in „Über Denkart“ zeigt jetzt alle 22 Spiele in 76 Sekunden."}],
