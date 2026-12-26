@@ -4,7 +4,7 @@
 // Nothing can be bought yet, the button of the purchase window only switches to the full version.
 const DM=(()=>{const CUR="CUR_",H=document.documentElement,host=()=>document.querySelector("body>.r")||document.body;
 // Order of the game of the day. Changing it changes every day
-const DAYS=["sudoku","kakuro","tsunagi","slitherlink","kazu","denki","hanjie","michi","kagami","bruecken","meirei","wordle","akari","skyline","schiffe","senro"];
+const DAYS=["sudoku","kakuro","tsunagi","slitherlink","kazu","denki","hanjie","gattai","paketto","tentai","michi","kagami","bruecken","kakurasu","bitto","meirei","wordle","akari","to","skyline","schiffe","senro"];
 const on=()=>ls.get("dk-demo")==="1",day=()=>{const d=new Date();return DAYS[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%DAYS.length]};
 const LOCK='<svg class="dmk" viewBox="0 0 46 63" aria-hidden="true"><path d="M11.700 32V15.100a11.300 11.300 0 0 1 22.700 0V20.600" fill="none" stroke="currentColor" stroke-width="4.800" stroke-linecap="round"/><path fill-rule="evenodd" fill="currentColor" d="M8 30.200H38a6 6 0 0 1 6 6V56a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V36.200a6 6 0 0 1 6-6ZM23 40a3.700 3.700 0 0 0-1.700 7L20.300 52.500H25.700L24.700 47A3.700 3.700 0 0 0 23 40Z"/></svg>';
 const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg>';

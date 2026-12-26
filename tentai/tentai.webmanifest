@@ -1,0 +1,32 @@
+{
+  "id": "./tentai.html",
+  "name": "Galaxien",
+  "short_name": "Galaxien",
+  "lang": "de",
+  "start_url": "./tentai.html",
+  "scope": "./tentai.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    {
+      "src": "tentai-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tentai-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tentai-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

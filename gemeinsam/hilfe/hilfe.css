@@ -1,0 +1,51 @@
+/* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
+:is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
+:is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
+.hf-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px}
+.hf-ft{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}.hf-ft .main{width:100%;max-width:none;margin:0}
+/* Headings with the ring and line of the game titles, so they differ from bold text (Jo, 2026-12-26) */
+.hf h3{display:flex;align-items:center;gap:10px;text-transform:none;margin:34px 0 14px;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tx)}.hf h3::before{content:"";order:1;flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--gold);border-radius:50%;margin-top:3px}.hf h3::after{content:"";order:2;flex:1;height:1.5px;margin:3px 0 0 -10px;background:var(--gold);opacity:.55}.hf h3:first-child{margin-top:0}
+.hf .hf-sc p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--tx)}.hf p.hf-q{color:var(--dim);font-size:14px}
+/* Rule of the chosen variant, dark like the lists below (Jo, 2026-12-26) */
+.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
+.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--gold)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--tx)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
+.hf-ex{display:flex;justify-content:center;margin:4px 0 0}.hf-ex>*{width:190px;height:auto;overflow:visible}
+/* Controls: name and one sentence always in sight, the moving picture opens below */
+.hf-ls{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.hf-it+.hf-it{border-top:1px solid var(--line)}
+.hf-hd{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:10px 12px;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);font:inherit;text-align:left}
+.hf-hd .ic{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.hf-hd .ic svg{display:block;max-width:44px;max-height:44px;overflow:visible}
+.hf-hd span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:var(--dim)}.hf-hd b{display:block;font-size:16px;font-weight:600;color:var(--tx)}
+.hf-hd .cv{flex:none;color:var(--gold);transition:transform .2s}.hf-hd[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hf-bd{padding:0 12px 14px}.hf-bd[hidden]{display:none}
+/* Moving picture */
+.hf-st{border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:12px 10px 8px}
+.hf-vp{position:relative;width:var(--fw,200px);max-width:100%;margin:0 auto;overflow:hidden;border-radius:6px;touch-action:pan-y}.hf-vp.open{overflow:visible}
+.hf-b{transform-origin:50% 50%;transition:transform .7s ease}.hf-b svg,.hf-b .mb{display:block;width:100%;height:auto;overflow:visible}
+.hf-ks{display:flex;justify-content:center;gap:5px;margin-top:10px}.hf-ks span{flex:1 1 0;max-width:44px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font:500 16px/1 Geist,system-ui,sans-serif}.hf-ks span.on{background:var(--gold);border-color:var(--gold);color:var(--panel)}.hf-ks span{overflow:hidden}.hf-ks svg{display:block;max-width:100%;max-height:30px}
+html.hc .hf-ks span.on{background:#ffd60a;color:#000}
+/* o: keys that choose what is entered keep their picture, only the frame turns gold; w: keys with words */
+.hf-ks.o span.on{background:var(--gold-d);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}html.hc .hf-ks.o span.on{background:#fff4c2;color:#000}.hf-ks.w span{max-width:none;flex:0 1 auto;padding:0 12px;font-size:14px}
+.hf-fg{position:absolute;z-index:3;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.45);opacity:0;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .25s;pointer-events:none;box-sizing:border-box}
+.hf-fg.vis{opacity:1}.hf-fg::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .18s}.hf-fg.dn::after{transform:scale(1)}html.hc .hf-fg::after{background:#ffd60a}
+.hf-fg.hold::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--gold);animation:hfh 1.1s ease-out infinite}@keyframes hfh{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hf .hf-sc .hf-cp{margin:10px 2px 4px;font-size:14.5px;line-height:1.4;text-align:center}
+.hf-nv{display:flex;align-items:center;justify-content:space-between}.hf-nv button{width:44px;height:40px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--gold)}
+.hf-dt{display:flex;gap:7px}.hf-dt i{width:7px;height:7px;border-radius:50%;background:var(--line)}html.hc .hf-dt i:not(.on){background:#aaa}.hf-dt i.on{background:var(--gold)}
+/* Signs and keys */
+.hf-r{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--tx)}.hf-r b{font-weight:600}
+.hf-r .ic{flex:none;width:44px;min-height:40px;display:flex;align-items:center;justify-content:center}.hf-r .ic svg{display:block;overflow:visible}
+.hf-r .ic.k{height:44px;box-sizing:border-box;border-radius:11px;background:var(--tile);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hf-b,.hf-fg,.hf-fg::after{transition:none}.hf-fg.hold::before{animation:none}}
+/* Goal: one sentence that says it all, then the rules, then when it is done */
+.hf .hf-sc p.hf-g{font-size:17px;line-height:1.42;font-weight:450}
+.hf-gl{margin:0 0 12px;padding:0;list-style:none}.hf-gl li{position:relative;margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--tx)}.hf-gl li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* Variants: the current one open in its own box, all of them in a list below */
+.hf-v{flex-wrap:wrap}.hf-v>div:nth-child(2){flex:1;min-width:0}.hf-v .hf-vx{flex:0 0 100%;min-width:0}
+.hf-vx .hf-ex{margin:2px 0 0}.hf .hf-vx p{margin:10px 0 0;font-size:14.5px;line-height:1.42}.hf-vx .hf-fl{margin-top:12px}.hf .hf-vx p.hf-l{margin:0 0 10px}
+.hf-al{margin-bottom:12px}.hf-al>.hf-hd{min-height:56px;padding-left:16px}.hf-al>.hf-hd b{color:var(--gold)}
+.hf-gp{padding:12px 14px 6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);background:var(--panel)}.hf-gp+.hf-it{border-top:1px solid var(--line)}
+.hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
+.hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
+/* ---- End of the help ---- */
