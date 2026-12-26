@@ -83,7 +83,6 @@ function boardSVG(p,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,show=opt
   if(lab){const N=counts(p,st);s+='<g class="num">'+N.map(([k,z],i)=>numTx(k,z,show,f(mini?.62:.4),i<p.w?X(i+.5):X(-L*.52),i<p.w?X(-L*.52):X(i-p.w+.5))).join("");
     // Reminder in the corner: here the numbers count curves
     if(p.mode==="kurven")s+=curveIc(X(-L*.52),X(-L*.5),u*(mini?.75:.5));s+="</g>"}
-  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="sr'+(opt.won?" won":mini?" mini":"")+'">'+s+"</svg>"}
 const numTx=(k,z,show,fs,x,y)=>'<text class="nm'+(k==null?" no":show||z===k?" ok":z>k?" ov":"")+'" font-size="'+fs+'" x="'+x+'" y="'+(+y+fs*.36).toFixed(1)+'">'+(k==null?"?":k)+"</text>";
 const curveIc=(x,y,k)=>'<path class="cui" d="M-.38 .38V.1A.5 .5 0 0 1 .1-.38H.38" stroke-width=".13" transform="translate('+x+" "+y+") scale("+(+k).toFixed(1)+')"/>';

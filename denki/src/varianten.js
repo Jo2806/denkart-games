@@ -45,7 +45,7 @@ function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=t?"k1":v
     +kP("o fi",u*.032,"M"+X(-.24)+" "+Y(.85)+"V"+Y(.12)+"C"+X(-.62)+" "+Y(-.5)+" "+X(-.08)+" "+Y(-.6)+" "+X(0)+" "+Y(-.05)+"C"+X(.08)+" "+Y(-.6)+" "+X(.62)+" "+Y(-.5)+" "+X(.24)+" "+Y(.12)+"V"+Y(.85)):"")
     +ring("o "+c,lw*.85,r)+kP("o "+c,lw*.8,"M"+X(-.42)+" "+Y(1.1)+"H"+X(.42)+"M"+X(-.32)+" "+Y(1.38)+"H"+X(.32))+"</g>"}
 // st: state per element (see denki-core.js). opt: u, v = distances, mini (list), hold = element under the finger,
-// err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit, cal: calendar sheet
+// err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit
 function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p,u,opt.v||u,mini),{v,bw,bh,lam,W,H,X,Y}=D,N=p.N,val=SK.live(p,st),
     note=i=>val[i]<0&&N[i].k!=="S"&&(st[i]===0||st[i]===1),cls=i=>{const q=val[i]>=0?val[i]:note(i)?st[i]:-1;return q<0?"":q?" k1":" k2"},dash=i=>note(i)?' stroke-dasharray="'+f1(u*.07)+" "+f1(u*.07)+'"':"",
     lw=Math.max(mini?1.6:1.8,u*.05),l0=lw*.7,sd=Math.max(1.1,u*.032),feed=opt.hold>=0?SK.feed(p,opt.hold):null,out=N.map(()=>[]);
@@ -76,7 +76,6 @@ function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p
   if(mini){// square picture
     const q=Math.max(W,H)+2,x0=(W-q)/2,y0=(H-q)/2,tag=(t,h)=>'<g transform="translate('+f1(x0+q-19)+" "+f1(y0+1)+') scale(.8)">'+h+'<text x="11" y="'+(h.includes("path")?18:15.5)+'" font-size="'+(h.includes("path")?11:14)+'" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+t+"</text></g>";
     vb=[x0,y0,q,q].map(f1).join(" ");
-    if(opt.cal)s+=tag(new Date().getDate(),'<rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/>');
     if(p.sum!=null)s+=tag(p.sum,'<rect width="22" height="20" rx="5" fill="#f4f1ea" stroke="#1b1c1e"/>')}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'"'+(mini?' class="mini"':' width="'+f1(W)+'" height="'+f1(H)+'"')+">"+s+"</svg>"}
 // Example on the start screen: first the plan without current, then the solution fades in

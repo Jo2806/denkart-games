@@ -60,7 +60,11 @@ function partsSVG(T){const u=26,c0=35;let s='<rect x="1" y="1" width="68" height
       +(typeof c==="string"?'<text x="'+(x+z/2)+'" y="'+(y+z/2+5.6)+'" font-size="16" font-weight="700" text-anchor="middle" font-family="Geist,sans-serif" fill="'+k+'">'+(bad?"!":c)+"</text>":'<g color="var(--tx)" transform="translate('+(x+z/2-(c.f?17:8.5))+" "+(y+z/2-(c.f?17:8.5))+')">'+(c.f?IFA(c.f[0],c.f[1],34):AR(c,17)).replace("<svg ",'<svg class="in" ')+"</g>")}));
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70">'+s+"</svg>"}
 function pic(m,tr){if(EXK[m])return partsSVG(EXK[m]);const[x,t]=EXP[m]||[{},EXT],E={...EXB,...x};return boardSVG(E,17,{mini:1,tr:tr?t:null})}
-function mini(m){const h=pic(m,true);return m!=="daily"?h:h.replace("</svg>",'<g transform="translate(48 0)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g></svg>")}
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
+function mini(m){const h=pic(m,true);return m==="daily"?calTag(h):h}
 // Example on the start screen: first the field, then the walked way fades in
 const demoSVG=m=>EXK[m]||m==="weg"?pic(m):pic(m).replace("<svg ",'<svg class="dl" ')+pic(m,true).replace("<svg ",'<svg class="dl on" ');
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----

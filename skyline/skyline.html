@@ -1016,7 +1016,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("skyline-sw.js",{scope:"./skyline.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("skyline-sw.js",{scope:"./skyline.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1161,14 +1161,17 @@ function bSvg(p,f,o){o=o||{};const C=20,B=p.B,md=p.mode,hx=md==="hex",M=SK.top(m
 // The market square: a diamond with one number for each street that starts there
 const plaza=(p,i,x,y,C)=>{const[k,l]=p.B.of[i];let s='<rect x="'+F2(x-C*.17)+'" y="'+F2(y-C*.17)+'" width="'+F2(C*.34)+'" height="'+F2(C*.34)+'" rx="'+F2(C*.06)+'" transform="rotate(45 '+F2(x)+" "+F2(y)+')" fill="none" stroke="var(--gb)" stroke-width="'+F2(C*.04)+'"/>';
   for(const[t,a,b]of[[p.a[k],-1,0],[p.b[k],1,0],[p.a[l],0,-1],[p.b[l],0,1]])if(t!=null)s+='<text x="'+F2(x+a*C*.37)+'" y="'+F2(y+b*C*.36+C*.1)+'" font-size="'+F2(C*.28)+'" fill="var(--tx)" font-family="Geist,sans-serif" font-weight="600" text-anchor="middle">'+t+"</text>";return s};
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 // Pictures of the variants: a corner of a city with large numbers
-const kPv=(()=>{const mem={};return k=>{if(mem[k])return mem[k];let s="",W=54,H=54;const T=(x,y,z,t,c)=>'<text x="'+x+'" y="'+F2(y+z*.355)+'" font-size="'+z+'" fill="var(--'+(c||"tx")+')" font-family="Geist,sans-serif" font-weight="600" text-anchor="middle">'+t+"</text>",
+const kPic=(()=>{const mem={};return k=>{if(mem[k])return mem[k];let s="",W=54,H=54;const T=(x,y,z,t,c)=>'<text x="'+x+'" y="'+F2(y+z*.355)+'" font-size="'+z+'" fill="var(--'+(c||"tx")+')" font-family="Geist,sans-serif" font-weight="600" text-anchor="middle">'+t+"</text>",
     ho=(x,y,h,M,c)=>{const f=15/M;let q="";for(let j=0;j<h;j++)q+='<rect x="'+(x-8)+'" y="'+F2(y+7.6-f*(j+1)+f*.3)+'" width="4" height="'+F2(f*.7)+'" rx=".8" fill="var(--'+(c||"ow")+')"/>';return q+T(x+2.6,y,14,h,c||"ow")},
     box=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="20" height="20" fill="var(--c0)" stroke="var(--gl)" stroke-width="1"/>',
     grid=(x,y,v,M)=>{let q="";v.forEach((h,i)=>{const a=x+i%2*20,b=y+(i>>1)*20;q+=box(a,b)});v.forEach((h,i)=>{const a=x+10+i%2*20,b=y+10+(i>>1)*20;q+=h===0?treeAt(a,b,.26):h<0?ho(a,b,-h,M,"dim"):ho(a,b,h,M)});return q+'<rect x="'+x+'" y="'+y+'" width="40" height="40" rx="1.5" fill="none" stroke="var(--gb)" stroke-width="1.6"/>'},
     edge=(l,t)=>T(6,23,13,l[0])+T(6,43,13,l[1])+T(23,6.5,13,t[0])+T(43,6.5,13,t[1]);
     if(k==="classic"||k==="daily")s=grid(13,13,[1,2,2,1],2)+edge([2,1],[2,1]);
-    if(k==="daily")s+='<g transform="translate(29 29)"><rect x="-1.5" y="-1.5" width="28" height="28" rx="6" fill="var(--c0)"/><rect width="25" height="25" rx="5" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M5 0h15a5 5 0 0 1 5 5v3H0V5a5 5 0 0 1 5-5z" fill="#c9b17a"/><text x="12.5" y="21" font-size="12" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">1</text></g>';
     if(k==="stock")s=grid(13,13,[2,3,3,2],3)+edge([5,3],[5,3]);
     if(k==="sonne")s=grid(13,13,[1,2,2,-1],2)+'<g transform="translate(6 33) scale(.062)" style="color:var(--gold)" fill="currentColor">'+SUN+"</g>"+T(23,6.5,13,2)+T(43,6.5,13,1);
     if(k==="luege")s=grid(13,13,[1,2,2,1],2)+edge([2,2],[2,2])+'<path d="M1 48L11 38M38 11.500L48 1.5" stroke="var(--bd)" stroke-width="2" stroke-linecap="round"/>';
@@ -1178,6 +1181,8 @@ const kPv=(()=>{const mem={};return k=>{if(mem[k])return mem[k];let s="",W=54,H=
     if(k==="hex"){const c=[[27,27,3],[44,27,1],[35.5,12.3,2],[18.5,12.3,1],[10,27,2],[18.5,41.7,1],[35.5,41.7,2]];s=c.map(q=>'<path d="'+hexO(q[0],q[1],17)+'" fill="var(--c0)" stroke="var(--gb)" stroke-width="1.1"/>').join("")+c.map(q=>T(q[0],q[1],11.5,q[2],"ow")).join("")}
     if(k==="frei")s=grid(1,1,[2,1,1,2],2)+[[48,11],[48,31]].concat([[11,48],[31,48]]).map(q=>'<rect x="'+(q[0]-5.5)+'" y="'+(q[1]-5.5)+'" width="11" height="11" rx="2.5" fill="none" stroke="var(--gb)" stroke-width="1.1"/>'+T(q[0],q[1],9.5,3)).join("");
     return mem[k]='<svg class="ms" viewBox="0 0 '+W+" "+H+'" aria-hidden="true">'+s+"</svg>"}})();
+// The sheet stays outside the memory, its number changes at midnight
+const kPv=k=>k==="daily"?calTag(kPic(k)):kPic(k);
 // The street in 3D, fitted into W x H. The numbers lie flat on the ground in front of the houses, an open cell is an empty plot with a question mark (Jo, 2026-12-25). S: houses from the viewer on as {h, s = seen}, h -1 = open, 0 = park.
 // dir l, r: a row, it lies as on the board. dir o, u: a column, it runs from the lower left (bottom) to the upper right (top).
 // The eye always stands at the end of the number that was tapped
@@ -1781,6 +1786,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Kalenderblatt mit dem richtigen Tag",t:"Das Tagesrätsel zeigt in der Liste der Spielarten jetzt den heutigen Tag und nicht mehr immer die 1."}],
   "2026-12-25.5":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.4":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Das Spiel „Skyline“ ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielarten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
 };

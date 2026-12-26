@@ -1269,8 +1269,10 @@ function cageSvg(g,R,ins,fs,col,lc){let p="",t="";const N=g.N,co=g.cageOf;
     if(!L)p+="M"+(x+ins).toFixed(1)+" "+y0.toFixed(1)+"V"+y1.toFixed(1);if(!Rt)p+="M"+(x+w-ins).toFixed(1)+" "+y0.toFixed(1)+"V"+y1.toFixed(1)}
   if(fs)g.cages.forEach(cg=>{const [x,y]=R(cg.c[0]);t+='<text x="'+(x+ins+fs*.18).toFixed(1)+'" y="'+(y+ins+fs*1.02).toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="'+lc+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="600">'+cg.s+"</text>"});
   return'<path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="'+(fs?Math.max(.8,ins*.32):.7).toFixed(2)+'" stroke-dasharray="'+(fs?(ins*1.1).toFixed(1)+" "+(ins*.8).toFixed(1):"1.4 1")+'" stroke-linecap="butt"/>'+t}
-// Calendar sheet with today's date in the upper right corner of a preview, W: its width
-const calSvg=W=>'<g transform="translate('+(W*.6).toFixed(1)+" "+(W*.03).toFixed(1)+") scale("+(W/60).toFixed(3)+')"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 // Small board as SVG in the look of the mini board: f(i) returns [text, class, delay]; class g = given, h = hint (red), else gold; "pop" lets it pop in
 function mbSvg(p,f,o){o=o||{};const N=p.N,C=10,W=N*C,g=geoOf(p),XR=xrCells(g),bo=g.boxOf,sums=g.cages&&!o.small&&!o.nosum,KC=new Set(sums?g.cages.map(c=>c.c[0]):[]);let s='<rect width="'+W+'" height="'+W+'" rx="3" fill="var(--c0)"/>',d="",tx="";
   const R=i=>[i%N*C,(i/N|0)*C,C,C];
@@ -1283,11 +1285,11 @@ function mbSvg(p,f,o){o=o||{};const N=p.N,C=10,W=N*C,g=geoOf(p),XR=xrCells(g),bo
   if(g.mode==="windoku")g.units.forEach((u,k)=>{if(g.kind[k]==="win")s+='<rect x="'+(u[0]%N*C+.6)+'" y="'+((u[0]/N|0)*C+.6)+'" width="'+(3*C-1.2)+'" height="'+(3*C-1.2)+'" rx="1.5" fill="none" stroke="var(--xw)" stroke-width="'+(o.small?1.1:.8)+'"/>'});
   if(g.cages)s+=cageSvg(g,R,o.small?1.4:1.25,sums?2.9:0,o.small?"var(--cgs)":"var(--cgl)","var(--ct)");
   s+='<rect x=".5" y=".5" width="'+(W-1)+'" height="'+(W-1)+'" rx="3" fill="none" stroke="var(--gb)" stroke-width="1.2"/>';
-  return'<svg class="ms" viewBox="-1 -1 '+(W+2)+" "+(W+2)+'" aria-hidden="true">'+s+tx+(o.cal?calSvg(W):"")+"</svg>"}
+  return'<svg class="ms" viewBox="-1 -1 '+(W+2)+" "+(W+2)+'" aria-hidden="true">'+s+tx+"</svg>"}
 // Example puzzles per game type (same seed every time, so the start screen looks the same)
 const DEMO={};function demoP(m){if(m==="daily")m=dType(dKey());if(!DEMO[m])DEMO[m]=SC.generate(9,3,3,1,4711,400,{mode:m});return DEMO[m]}
 // Preview of a type in the lists; the Tagesrätsel shows the type of the day with a calendar sheet
-const pvSvg=m=>mbSvg(demoP(m),null,{small:1,cal:m==="daily"});
+const pvSvg=m=>{const s=mbSvg(demoP(m),null,{small:1});return m==="daily"?calTag(s):s};
 // Start screen example: a small puzzle in which a few digits are filled in one after another
 function showDemo(){try{const m=cfg.md==="daily"?dType(dKey()):cfg.md,p=demoP(m),order=[];if($("demo").dataset.m===m)return;$("demo").dataset.m=m;for(let i=0;i<81;i++)if(!p.giv[i])order.push(i);
   const r=SC.rng(7),fill=new Map(),nf=m==="killer"?6:14;for(let k=0;k<nf;k++){const j=k+Math.floor(r()*(order.length-k)),t=order[k];order[k]=order[j];order[j]=t;fill.set(order[k],k)}

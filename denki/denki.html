@@ -846,7 +846,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -924,7 +924,7 @@ function kLamp(x,y,r,u,t,val,pop){const on=val===1,er=val>=0&&val!==t,c=t?"k1":v
     +kP("o fi",u*.032,"M"+X(-.24)+" "+Y(.85)+"V"+Y(.12)+"C"+X(-.62)+" "+Y(-.5)+" "+X(-.08)+" "+Y(-.6)+" "+X(0)+" "+Y(-.05)+"C"+X(.08)+" "+Y(-.6)+" "+X(.62)+" "+Y(-.5)+" "+X(.24)+" "+Y(.12)+"V"+Y(.85)):"")
     +ring("o "+c,lw*.85,r)+kP("o "+c,lw*.8,"M"+X(-.42)+" "+Y(1.1)+"H"+X(.42)+"M"+X(-.32)+" "+Y(1.38)+"H"+X(.32))+"</g>"}
 // st: state per element (see denki-core.js). opt: u, v = distances, mini (list), hold = element under the finger,
-// err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit, cal: calendar sheet
+// err, hin: sets of elements (wrong, just set by a hint), pop: set of lamps that have just been lit
 function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p,u,opt.v||u,mini),{v,bw,bh,lam,W,H,X,Y}=D,N=p.N,val=SK.live(p,st),
     note=i=>val[i]<0&&N[i].k!=="S"&&(st[i]===0||st[i]===1),cls=i=>{const q=val[i]>=0?val[i]:note(i)?st[i]:-1;return q<0?"":q?" k1":" k2"},dash=i=>note(i)?' stroke-dasharray="'+f1(u*.07)+" "+f1(u*.07)+'"':"",
     lw=Math.max(mini?1.6:1.8,u*.05),l0=lw*.7,sd=Math.max(1.1,u*.032),feed=opt.hold>=0?SK.feed(p,opt.hold):null,out=N.map(()=>[]);
@@ -955,7 +955,6 @@ function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,u=opt.u||60,D=dims(p
   if(mini){// square picture
     const q=Math.max(W,H)+2,x0=(W-q)/2,y0=(H-q)/2,tag=(t,h)=>'<g transform="translate('+f1(x0+q-19)+" "+f1(y0+1)+') scale(.8)">'+h+'<text x="11" y="'+(h.includes("path")?18:15.5)+'" font-size="'+(h.includes("path")?11:14)+'" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+t+"</text></g>";
     vb=[x0,y0,q,q].map(f1).join(" ");
-    if(opt.cal)s+=tag(new Date().getDate(),'<rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/>');
     if(p.sum!=null)s+=tag(p.sum,'<rect width="22" height="20" rx="5" fill="#f4f1ea" stroke="#1b1c1e"/>')}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'"'+(mini?' class="mini"':' width="'+f1(W)+'" height="'+f1(H)+'"')+">"+s+"</svg>"}
 // Example on the start screen: first the plan without current, then the solution fades in
@@ -1001,7 +1000,12 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 const ANDROID=/Android/i.test(navigator.userAgent);
 function showStart(){if(ANDROID&&history.state&&history.state.bg){history.back();return}save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart()}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines gelöstes Beispiel
-function mini(m){const p=exP(m);return boardSVG(p,SK.answer(p).map(x=>m==="offen"&&x>1?-1:x),{u:30,v:33,mini:1,cal:m==="daily"})}
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
+function mini(m){const p=exP(m);const s=boardSVG(p,SK.answer(p).map(x=>m==="offen"&&x>1?-1:x),{u:30,v:33,mini:1});// The gate moves a little to the left so that the sheet does not cover its name
+  return m==="daily"?calTag(s.replace(/viewBox="(\S+) (\S+) (\S+)/,(_,a,b,c)=>'viewBox="'+(+a+c*.1).toFixed(1)+" "+b+" "+c)):s}
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,fw=$("two").offsetWidth,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
   // Breite des Dialogs: die volle Spalte (wie der unterste Knopf), nicht das schmalere Feld
@@ -1419,6 +1423,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Tagesrätsel in allen Spielen gleich",t:"Das Kalenderblatt mit dem heutigen Tag sieht in der Liste der Spielarten jetzt überall gleich aus."}],
   "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],

@@ -1236,9 +1236,11 @@ const hxO=(x,y,p)=>"M"+[[0,-.5774],[.5,-.2887],[.5,.2887],[0,.5774],[-.5,.2887],
 // Lines in a hexagon with sums: they split it into the parts for the three directions
 const hxY=(x,y,p)=>"M"+x.toFixed(2)+" "+(y-.5774*p).toFixed(2)+"V"+(y+.5774*p).toFixed(2)+"M"+x.toFixed(2)+" "+y.toFixed(2)+"H"+(x+.5*p).toFixed(2);
 const cTx=(G,k)=>G.tp[k]===2?"?":G.sum[k];
-// Calendar sheet with today's date in the upper right corner of a preview, W: its width
-const calSvg=W=>'<g transform="translate('+(W*.6).toFixed(1)+" "+(W*.03).toFixed(1)+") scale("+(W/60).toFixed(3)+')"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
-function kSvg(p,f,cal){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.mode==="hex",T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
+function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.mode==="hex",T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
   const M=i=>hx?hxP(W,i,C):[i%W*C+C/2,(i/W|0)*C+C/2],R=(i,c)=>{const[x,y]=M(i);return hx?'<path d="'+hxO(x,y,C)+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>':'<rect x="'+(x-C/2)+'" y="'+(y-C/2)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>'};let s="",t="",mk="";
   new Set(G.at).forEach(i=>{const[x,y]=M(i);s+=R(i,"var(--k0)")+'<path d="'+(hx?hxY(x,y,C):"M"+(x-C/2)+" "+(y-C/2)+"l"+C+" "+C)+'" stroke="var(--kd)" stroke-width=".5" fill="none"/>'});
   G.at.forEach((i,k)=>{const[x,y]=M(i),q={row:[1.8,-2.2],col:[-1.8,2.3],e:[1.7,-2.2],se:[1.8,2],sw:[-2.2,.7]}[G.kind[k]],c=String(cTx(G,k));t+=T(x+q[0],y+q[1],hx?3.1:c.length>3?2.9:c.length>2?3.6:4.3,c,G.tp[k]===1&&p.mode==="pm"?"var(--gold)":"var(--gv)",600)});
@@ -1247,7 +1249,7 @@ function kSvg(p,f,cal){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.
     if(p.x&&p.mode==="gt")for(const[b,j]of[[1,i+1],[2,i+W]])if(p.x[i]&b)mk+=chev(x+(b===1?C/2:0),y+(b===2?C/2:0),3,b-1+(p.sol[i]>p.sol[j]?0:2),.7);
     if(r)t+=T(x,y,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
   const S=hx?hxS(W,C):[W*C,p.H*C];
-  return'<svg class="ms" viewBox="-1 -1 '+(S[0]+2).toFixed(1)+" "+(S[1]+2).toFixed(1)+'" aria-hidden="true">'+s+(p.ov||"")+t+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+mk+"</g>"+(cal?calSvg(S[0]):"")+"</svg>"}
+  return'<svg class="ms" viewBox="-1 -1 '+(S[0]+2).toFixed(1)+" "+(S[1]+2).toFixed(1)+'" aria-hidden="true">'+s+(p.ov||"")+t+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+mk+"</g>"+"</svg>"}
 // Small preview per game type
 const P3=(mode,a,b,c,d,x,ov)=>({W:3,H:3,sol:[0,0,0,0,a,b,0,c,d],mode,x,ov});
 const PV={classic:P3("classic",1,3,4,2),
@@ -1256,7 +1258,7 @@ const PV={classic:P3("classic",1,3,4,2),
   par:P3("par",1,3,4,2,[0,0,0,0,1,0,0,1,0]),gt:P3("gt",1,3,4,2,[0,0,0,0,3,0,0,1,0]),hid:P3("hid",1,3,4,2,[0,0,0,1,0,0,0,0,0]),pm:P3("pm",1,3,4,2),mal:P3("mal",5,3,4,2),
   hex:{W:5,H:5,sol:[0,0,0,0,0,0,0,4,5,0,0,9,1,2,0,0,6,8,0,0,0,0,0,0,0],mode:"hex"}};
 // Preview of a type in the lists; the Tagesrätsel shows the type of the day with a calendar sheet
-const pvSvg=m=>m==="daily"?kSvg(PV[dType(dKey())],null,1):kSvg(PV[m]);
+const pvSvg=m=>m==="daily"?calTag(kSvg(PV[dType(dKey())])):kSvg(PV[m]);
 // Start screen example: a small puzzle in which a few digits are filled in one after another (same seed every time, so the start screen looks the same)
 const DEMO={};const demoP=m=>DEMO[m]||(DEMO[m]=Object.assign(m==="hex"?SC.generate(7,7,1,4711,4000,m):SC.generate(6,6,1,4711,4000,m),{mode:m}));
 function showDemo(){try{const m=cfg.md==="daily"?dType(dKey()):cfg.md,p=demoP(m);if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol,m,p.x).cells,r=SC.rng(7),fill=new Map(),nf=11;

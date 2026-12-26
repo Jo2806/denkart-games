@@ -41,7 +41,7 @@ const A_R=1/Math.sqrt(3),hexP=r=>"M"+[0,1,2,3,4,5].map(i=>{const a=(i*60-90)*Mat
 // Which lamps shine on every cell: [{c: cell of the lamp, k: colour, i: distance - 1}]
 function lightOf(g,v,st){const lit=Array.from({length:g.n},()=>[]);for(let c=0;c<g.n;c++)if(isLamp(st[c]))for(const r of v.rays[c])r.forEach((q,i)=>{if(q!==c&&!lit[q].some(z=>z.c===c))lit[q].push({c,k:st[c],i})});return lit}
 // st: state per cell. opt: u = px per cell, mini (list), won, anim (start screen: one lamp after another goes on),
-// err, hin: sets of cells (wrong, just set by a hint), foc: set of cells in a blue frame (long press), cal: calendar sheet of the daily puzzle
+// err, hin: sets of cells (wrong, just set by a hint), foc: set of cells in a blue frame (long press)
 function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,v=g.v||(g.v=AK.view(p,g)),pd=mini?.12:padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,has=(q,c)=>q&&q.has(c);
   const lit=lightOf(g,v,st),moon=new Set(p.moon||[]),dbl=new Set(p.dbl||[]),dot=new Map(p.dot||[]),lw=((mini?.6:1.1)/u).toFixed(3);
   const at=(c,h,x)=>'<g transform="translate('+g.P[c][0].toFixed(3)+" "+g.P[c][1].toFixed(3)+')">'+(x?"<g"+x+">"+h+"</g>":h)+"</g>";
@@ -66,8 +66,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,v=g.v|
   if(opt.foc)for(const c of opt.foc)h+=box(c,"afo",.06,.05);
   if(opt.hin)for(const c of opt.hin)h+=box(c,"ahi",.05,.05);
   if(opt.err)for(const c of opt.err)h+=box(c,"aer",.05,.055);
-  const cal=opt.cal?'<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>":"";
-  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ak'+(mini?" mini":"")+'">'+(mini?'<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>':"")+'<g transform="scale('+u+") translate("+pd+" "+pd+')">'+h+"</g>"+cal+"</svg>"}
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ak'+(mini?" mini":"")+'">'+(mini?'<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>':"")+'<g transform="scale('+u+") translate("+pd+" "+pd+')">'+h+"</g>"+"</svg>"}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
 // The order is fixed and separate from GRP, so new types don't change earlier days
 const DTYPES=["classic","rundum","waben","dunkel","zwei","weit","randlos","doppel","kurz"];
