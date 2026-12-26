@@ -506,10 +506,11 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 /* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
 .hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
 @keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
-/* A speech bubble in the reversed colours, without a frame and with a tip to the "?", so that it does not look like a button (Jo, 2026-12-26) */
-#toast.hn-t,html.hc #toast.hn-t{max-width:none;white-space:nowrap;padding:12px 18px 13px;border:0;border-radius:22px;background:var(--tx);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#toast.hn-t::before{content:"";position:absolute;left:var(--hx);top:-13px;width:26px;height:14px;margin-left:-13px;background:var(--tx);clip-path:path("M0 14C7 14 10 8 13 0C16 8 19 14 26 14Z")}
-#toast.hn-t b{display:block;margin-bottom:1px;font-size:16px;font-weight:650}#toast.hn-t span{display:inline-flex;vertical-align:-4px}
+/* A speech bubble in a soft warm grey (white was too hard, Jo), without a frame and with a tip to the "?", so that it does not look like a button (Jo, 2026-12-26) */
+#toast.hn-t{--hb:#4c4a45;--hf:var(--tx);--hi:#dcc58e}html.lt #toast.hn-t{--hb:#e3dac5;--hf:#2b2a27;--hi:#7a5c14}html.hc #toast.hn-t{--hb:#000;--hf:#fff;--hi:#ffd60a}
+#toast.hn-t,html.hc #toast.hn-t{max-width:none;white-space:nowrap;padding:12px 18px 13px;border:0;border-radius:22px;background:var(--hb);color:var(--hf);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#toast.hn-t::before{content:"";position:absolute;left:var(--hx);top:-13px;width:26px;height:14px;margin-left:-13px;background:var(--hb);clip-path:path("M0 14C7 14 10 8 13 0C16 8 19 14 26 14Z")}
+#toast.hn-t b{display:block;margin-bottom:1px;font-size:16px;font-weight:650}#toast.hn-t span{color:var(--hi);display:inline-flex;vertical-align:-4px}
 @media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
 /* ---- End of the pointer to the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
