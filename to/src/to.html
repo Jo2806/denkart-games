@@ -947,8 +947,8 @@ function tapCell(c){if(P.wall&&P.wall[c])return;if(c<0||P.v[c]==null||O[c]){if(s
   // A number can only be noted with one partner
   st.n=st.n.filter(q=>!q.includes(a)&&!q.includes(c));if(!had)st.n.push([a,c]);sel=-1;render();save();
   if(!had&&(a===P.last||c===P.last)&&TO.free(e,O))toast("Die Zahl im Ring geht als letzte. Das Paar ist vorgemerkt");else noteTip(had)}
-// The first notes explain themselves
-function noteTip(had){const n=+ls.get("to-nt")||0;if(had||n>2)return;ls.set("to-nt",n+1);toast("Noch keine freie Sicht: Das Paar ist vorgemerkt")}
+// Every new note says why the pair stays (Jo, 2026-12-26: every time, not only the first times)
+function noteTip(had){if(!had)toast("Noch keine freie Sicht: Das Paar ist vorgemerkt")}
 function take(a,b){hist.push(cp(st));const q=[a,b];st.r=[...st.r,q];st.n=st.n.filter(z=>!z.includes(a)&&!z.includes(b));sel=-1;bad=null;render(q);save();fin();
   if(!won&&stuck())toast("Kein Paar hat mehr freie Sicht. „Prüfen“ zeigt, woran es liegt")}
 // One finger moves the enlarged board, a tap chooses
@@ -1261,6 +1261,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.4":[{h:"Hinweis beim Vormerken",t:"Verbindest du zwei Zahlen ohne freie Sicht, sagt dir das Spiel jetzt jedes Mal, dass das Paar nur vorgemerkt ist."}],
   "2026-12-26.3":[{h:"Auswahl klarer",t:"Die angetippte Zahl ist golden, passende Zahlen sind blau. Nur ein blauer Rand heißt: Da steht noch etwas dazwischen."}],
   "2026-12-26.2":[{h:"„Prüfen“ zeigt den Weg zurück",t:"Die Meldung nennt, wie oft du auf „Zurück“ tippen musst, und ein roter Kreis auf der Linie oben zeigt die Stelle."}],
   "2026-12-26.1":[{img:"first",h:"Das Spiel „Zehnerpaare“ ist da",t:"Räume das Feld leer, immer zwei Zahlen mit Summe 10. Zehn Spielarten, vier Größen, drei Stufen."}]
