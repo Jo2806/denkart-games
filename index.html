@@ -41,7 +41,7 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ft0{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.gear{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 0 0;background:none;border:0;font-size:16px}
 .hd{display:flex;align-items:center;gap:12px}.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--panel);border:var(--bw) solid var(--ln);padding:0;flex:none}
-.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}.nam{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.fr b{margin:0}.fl{flex:none;display:block}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);text-align:left}.tho b{margin-top:7px;font-size:15px}.nam{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.fr b{margin:0}.fl{flex:none;display:block}.lo{flex:none;display:block;color:var(--dim)}.on .lo{color:var(--gold)}
 .on{background:var(--gd)!important;border-color:var(--sel)!important;box-shadow:inset 0 0 0 1px var(--sel)!important}.on b{color:var(--gold)}
 .thp{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid}.thp i{display:block;font-style:normal}.thp .h{font:700 17px Geist,sans-serif}.thp>span{display:flex;gap:3px}.thp>span i{width:16px;height:16px;border-radius:4px}.thp .b{width:62px;max-width:80%;height:11px;border-radius:4px}
 .dk{background:#1b1c1e;border-color:#3b3c40}.dk .h{color:#c9b17a}.dk .c{background:#4f7a5a}.dk .p{background:#a98a3f}.dk .o{background:#2d2e31}.dk .b{background:#c9b17a}.l0{background:#f0f0f2;border-color:#cfd0d6}.l0 .h{color:#876519}.l0 .c{background:#4e9a5f}.l0 .p{background:#c9a133}.l0 .o{background:#fff;border:1px solid #b9bbc3}.l0 .b{background:#d6b565}.h0{background:#fff;border:2px solid #000}.h0 .h{color:#000}.h0 .c{background:#178a3a}.h0 .p{background:#ffc400}.h0 .o{background:#fff;border:2px solid #000}.h0 .b{background:#ffd60a;border:1.5px solid #000}
@@ -49,8 +49,6 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 .k{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative;transition:background .15s}.k::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.k1{background:var(--main)}.k1::after{transform:translateX(20px)}.hc .k{border:2px solid #000}.hc .k::after{top:1px;left:1px;background:#000}.hc .k:not(.k1){background:#fff}
 @media(prefers-reduced-motion:reduce){.r *{transition:none!important}}
 .bt:disabled{opacity:.45}.bt{min-height:50px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);font-weight:600!important}
-#impt{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--tile);border:var(--bw) solid var(--ln);color:var(--tx);font:16px/1.4 Geist,sans-serif;resize:none}
-#impm.ok{color:var(--tx);font-weight:600}
 /* update banner and "Was ist neu", same look and rules as in the games (gemeinsam/update-hinweis.md) */
 /* Upper edge for everything shown on top of the page: safe area + 20px; a Safari tab on iOS may report 0, so it gets a minimum */
 :root{--st:calc(env(safe-area-inset-top,0px) + 20px)}html.iostab{--st:max(calc(env(safe-area-inset-top,0px) + 20px),72px)}
@@ -127,10 +125,11 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 /* An extra button above the footer: take its height from the gap */
 @media(max-height:900px){.hm:has(>#inst:not([hidden])) .gw{padding-bottom:16px}}
 @media(max-height:760px) and (max-width:699px){.hm:has(>#inst:not([hidden])) .logo{font-size:44px;margin-bottom:14px}.hm:has(>#inst:not([hidden])) .pic svg{height:auto;max-height:clamp(44px,calc((100svh - 480px)/2),118px)}.hm:has(>#inst:not([hidden])) #inst{margin-bottom:12px}}
-/* Taking in a score list copied in an old game, one tap on the start page (iPhone home screen app only) */
-#mvq{margin-top:14px;scroll-margin-bottom:28px;padding:14px;border-radius:16px;background:var(--tile);border:var(--bw) solid var(--ln)}#mvq p{margin:4px 0 12px;font-size:14px;line-height:1.4;color:var(--dim)}#mvq div{display:flex;gap:10px}#mvq button{flex:1;min-height:46px;border-radius:13px;border:var(--bw) solid var(--ln2);background:none;color:var(--tx);font-size:15px;font-weight:600}#mvq #mvj{border-color:var(--sel);background:var(--gd);color:var(--gold)}
-#ordr,#imp,#impt{width:100%;box-sizing:border-box}#mve{display:block;min-height:44px;margin:4px auto 0;padding:0 24px;border:0;background:none;color:var(--gold);font-size:15px;font-weight:600}
-#mvg{display:flex;gap:6px;margin:0 0 10px}#mvg span{flex:1;text-align:center;padding:5px 2px;border-radius:9px;border:1px dashed var(--ln2);font-size:13px;color:var(--dim);white-space:nowrap}#mvg .y{border:1px solid var(--sel);background:var(--gd);color:var(--gold);font-weight:600}
+#ordr{width:100%;box-sizing:border-box}
+/* Demo version: the group "Vollversion freischalten" (#dmv) stands in the middle between the groups and the footer, the game of the day is gold and comes first */
+.dm-on .hm .gw{margin-bottom:0;padding-bottom:0}.dm-on .hm #dmv{position:relative;top:-3px;margin:auto 0}
+@media(max-height:680px){.dm-on .hm .pic svg{max-height:clamp(44px,calc((100svh - 450px)/2),118px)}}
+.rib{display:none}.day{border-color:var(--sel);background:linear-gradient(var(--gd),var(--gd)),var(--tile)}.day .rib{position:absolute;z-index:2;left:50%;top:-12px;transform:translateX(-50%);display:block;padding:4px 11px;border-radius:99px;background:var(--main);color:var(--mt);font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none}.hc .day{background:#ffd60a}.hc .day .rib{background:#000;color:#fff}
 /* "Über Denkart": one screen per card, swiped sideways. Every size is in em, so the font size of #ab scales the cards to the screen */
 #ab{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;padding:var(--st) 0 calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--bg);font-size:clamp(12.5px,min(4.1vw,1.95vh),27px)}#ab::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
 #ab{--fd:Outfit,Geist,sans-serif;--px:max(1.4em,calc((100vw - 34em)/2))}
@@ -198,6 +197,48 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .vg{grid-template-columns:repeat(5,1fr)}.vg .vi,.vg.few .vi{width:5em;height:5em}.vg.few,.vg.many{grid-template-columns:repeat(6,1fr)}.vg.few .vi{width:9em;height:9em}.vg.few button:last-child:nth-child(odd),.vg:not(.few,.many) button:last-child:nth-child(3n+1){grid-column:auto}
 .fin{justify-content:center}.fin h3{font-size:5em}.fin .wi{font-size:1.8em;max-width:26em}.fin .wo2{margin-top:1.5em;font-size:1.3em}.gs{grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:0;gap:.7em;max-width:58em}
 }
+/* ---- Demo version (Jo, 2026-12-26): from gemeinsam/demo/, put in by einbauen.py. Do not change it here ----
+   html.dm-on: the demo version is shown, dm-day: this is the game of the day, dm-tag: in Wordle while "Wort des Tages" is chosen.
+   Names start with dm. The locks are drawn by the style sheet alone, demo.js only catches the taps on them */
+:root{--dmg:#c9b17a;--dmk:#6b6046;--dmt:#ece8df;--dms:#b9b5ab;--dmu:#6d6143;--dmp:#232427;--dmb:#1b1c1e;--dml:#4a463c;--dmm:#c9b17a;--dmx:#1b1c1e;--dmw:1px;
+  --dmi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11' fill='none' stroke='%23000' stroke-width='2.600'/%3E%3Crect x='4' y='10.500' width='16' height='12' rx='2.800'/%3E%3C/svg%3E")}
+.lt{--dmg:#8a6a1c;--dmk:#cdb277;--dmt:#1d1f24;--dms:#5e616a;--dmu:#cdb98a;--dmp:#fff;--dmb:#fff;--dml:#d9d3c4;--dmm:#d6b565;--dmx:#2a2210}
+.hc{--dmg:#000;--dmk:#000;--dmt:#000;--dms:#000;--dmu:#000;--dmp:#fff;--dmb:#fff;--dml:#000;--dmm:#ffd60a;--dmx:#000;--dmw:2px}
+/* "Vollversion freischalten": lock and text are centred together as one group. Small in the games, with the numbers on the start page */
+#dmv{display:flex;align-items:center;align-self:center;justify-content:center;gap:9px;min-height:44px;margin:0;padding:0 12px;background:none;border:0;color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
+#dmv[hidden]{display:none}#dmv:active{opacity:.6}
+.dmk{flex:none;color:var(--dmk)}#dmv .dmk{width:20px;height:27px}
+.dmn{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:700;letter-spacing:-.04em;line-height:1.15;white-space:nowrap}.dmn i,.dms h2 i{font-style:normal;color:var(--dmg)}
+.dmn svg{flex:none;width:15px;height:15px;margin-left:4px;color:var(--dmg)}#dmv small{display:none}
+.hm #dmv{gap:11px;min-height:56px}.hm #dmv .dmk{width:34px;height:47px}.hm .dmn{font-size:18.5px}
+.hm #dmv small{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:12px;font-weight:400;line-height:1.2;color:var(--dms);white-space:nowrap}.hm #dmv small b{font-weight:700;color:var(--dmt)}.hm #dmv small u{width:1px;height:12px;margin:0 3px;background:var(--dmu)}
+/* Locks: sizes, game types, the button of the list */
+.dm-on #szs .len:not(:first-child),.dm-on:not(.dm-tag) #lens .len:nth-child(n+3){opacity:.62}
+.dm-on #start #szs .len:not(:first-child)::before,.dm-on:not(.dm-tag) #start #lens .len:nth-child(n+3)::before{top:3px;width:15px;height:15px;margin-left:-7.5px;border:0;border-radius:0;background:var(--dmg);box-shadow:none;-webkit-mask:var(--dmi) center/15px no-repeat;mask:var(--dmi) center/15px no-repeat}
+.dm-on #start #szs .len::after{left:15px;right:15px}.dm-on #start #szs .len:not(:first-child)::after{left:0;right:0;background:linear-gradient(90deg,var(--dmg) calc(50% - 14px),transparent 0 calc(50% + 14px),var(--dmg) 0)}
+.dm-on #start #szs .len:first-child::after{left:50%;right:0}.dm-on #start #szs .len:last-child::after{right:50%}.dm-on #start #szs .len:last-child:not(:first-child)::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 14px),transparent 0)}
+.dm-on:not(.dm-tag) #start #lens .len:nth-child(n+3)::after{background:linear-gradient(90deg,var(--dmg) calc(50% - 11px),transparent 0 calc(50% + 11px),var(--dmg) 0)}.dm-on:not(.dm-tag) #start #lens .len:last-child::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 11px),transparent 0)}
+.dm-on #start .chg::before,.dm-on #flb .t b::before,.dm-on #mdl .mo:not([data-m=classic]) b::after{content:"";display:inline-block;flex:none;width:13px;height:13px;background:var(--dmg);-webkit-mask:var(--dmi) center/contain no-repeat;mask:var(--dmi) center/contain no-repeat}
+/* The lock stands instead of the arrow, both together are too wide for a phone */
+.dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
+.dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
+.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
+/* Hint after a tap on a lock */
+#dmh{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(420px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:13px;box-sizing:border-box;padding:12px 6px 12px 14px;border-radius:18px;background:var(--dmb);border:var(--dmw) solid var(--dmu);box-shadow:0 12px 30px rgba(0,0,0,.4);color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
+#dmh[hidden],#dms[hidden]{display:none}#dmh .dmk{width:23px;height:31px;color:var(--dmg)}#dmh div{flex:1;min-width:0}#dmh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}#dmh span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--dms)}
+#dmh button{flex:none;min-height:44px;padding:0 10px;background:none;border:0;font:600 14.5px Geist,-apple-system,system-ui,sans-serif;color:var(--dmg)}.hc #dmh button{text-decoration:underline}
+/* Purchase window, comes from below */
+#dms{position:fixed;z-index:90;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:rgba(10,10,11,.7);font-family:Geist,-apple-system,system-ui,sans-serif}
+.dms{box-sizing:border-box;width:100%;max-width:480px;max-height:100%;overflow-y:auto;padding:12px 26px calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:30px 30px 0 0;background:var(--dmp);border-top:var(--dmw) solid var(--dml);color:var(--dmt);text-align:center;animation:dms .28s cubic-bezier(.2,.8,.3,1)}@keyframes dms{from{transform:translateY(60px);opacity:0}}
+.dms::before{content:"";display:block;width:38px;height:4px;margin:0 auto 20px;border-radius:2px;background:var(--dms);opacity:.4}
+.dms .dmk{width:46px;height:63px;color:var(--dmg)}.lt .dms .dmk{color:var(--dmm)}.dms h2{margin:12px 0 0;padding:0;border:0;font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;color:inherit}
+.dmz{display:grid;grid-template-columns:1fr 1.25fr 1fr;margin:22px 0 20px;font-size:13px;line-height:1.25;color:var(--dms)}.dmz div+div{border-left:1px solid var(--dml)}.dmz b{display:block;margin-bottom:5px;font-size:31px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--dmt)}
+.dms ul{list-style:none;width:max-content;max-width:100%;margin:0 auto 20px;padding:0;text-align:left;font-size:15.5px;line-height:1.2}.dms h2+ul{margin-top:20px}.dms li{display:flex;align-items:center;gap:10px;padding:5.5px 0}.dms li svg{flex:none;width:17px;height:17px;color:var(--dmg)}
+.dms .dmy{display:block;width:100%;min-height:58px;margin:0;border:var(--dmw) solid var(--dmm);border-radius:18px;background:var(--dmm);color:var(--dmx);font:700 18px Geist,-apple-system,system-ui,sans-serif;letter-spacing:-.01em}.hc .dms .dmy{border-color:#000}
+.dms p{margin:10px 0 0;font-size:13px;line-height:1.35;color:var(--dms)}.dmf{display:flex;justify-content:space-between;margin-top:4px}.dmf button{min-height:44px;padding:0;background:none;border:0;font:400 14.5px Geist,-apple-system,system-ui,sans-serif;color:var(--dms)}
+@media(max-height:620px){.dms .dmk{width:32px;height:44px}.dms h2{font-size:30px}.dmz{margin:14px 0 12px}.dms ul{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.dms{animation:none}}
+/* ---- End of the demo version ---- */
 /* ---- Icons (the same block in every game and on the start page): filled in Dunkel, outlined in Hell and Kontrast ---- */
 .ic,.ic svg{display:block;flex:none}.ic svg{overflow:visible}.ic svg.ic4,.lt .ic svg.ic2,.hc .ic svg.ic2{display:none}.lt .ic svg.ic4,.hc .ic svg.ic4{display:block}
 </style>
@@ -315,16 +356,8 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <p class="n" style="margin:0 0 12px">Halte auf der Startseite eine Kachel gedrückt und zieh sie auf einen anderen Platz. Die beiden Spiele tauschen dann.</p>
 <button class="card bt" id="ordr" disabled>Reihenfolge zurücksetzen</button>
 <p class="n">Alles Weitere stellst du im jeweiligen Spiel ein.</p>
-<div id="mvs" hidden>
-<h3>Alte Bestenlisten</h3>
-<p class="n" style="margin:0 0 12px">Wähle im alten Spiel „Bestenliste mitnehmen“ und füge sie danach hier ein. Tippe auf „Fertig“, wenn du keine weitere Liste hast.</p>
-<div id="mvg"></div>
-<button class="card bt" id="imp">Bestenliste einfügen</button>
-<textarea class="card" id="impt" rows="3" hidden aria-label="Kopierte Bestenliste" placeholder="Hier gedrückt halten und „Einsetzen“ wählen"></textarea>
-<p class="n" id="impm" role="status"></p>
-<button id="mve">Fertig</button>
-<div class="card" id="mvq" role="group" aria-labelledby="mvh" hidden><b id="mvh">Umzug abschließen?</b><p>Dieser Abschnitt verschwindet dann endgültig. Aus den alten Spielen kannst du danach keine Bestenliste mehr übernehmen.</p><div><button id="mvn">Abbrechen</button><button id="mvj">Ja, abschließen</button></div></div>
-</div>
+<h3>Version</h3>
+<div class="thm nam"><button class="tho" aria-pressed="false" data-dem="0"><span class="fr"><b>Vollversion</b><svg class="lo" viewBox="0 0 46 63" width="19" height="26" aria-hidden="true"><path d="M11.700 32V15.100a11.300 11.300 0 0 1 22.700 0V20.600" fill="none" stroke="currentColor" stroke-width="4.800" stroke-linecap="round"/><path fill-rule="evenodd" fill="currentColor" d="M8 30.200H38a6 6 0 0 1 6 6V56a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V36.200a6 6 0 0 1 6-6ZM23 40a3.700 3.700 0 0 0-1.700 7L20.300 52.500H25.700L24.700 47A3.700 3.700 0 0 0 23 40Z"/></svg></span><small>Alles ist frei</small></button><button class="tho" aria-pressed="false" data-dem="1"><span class="fr"><b>Demoversion</b><svg class="lo" viewBox="0 0 46 63" width="19" height="26" aria-hidden="true"><path d="M11.700 32V21.100a11.300 11.300 0 0 1 22.700 0V32" fill="none" stroke="currentColor" stroke-width="4.800" stroke-linecap="round"/><path fill-rule="evenodd" fill="currentColor" d="M8 30.200H38a6 6 0 0 1 6 6V56a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V36.200a6 6 0 0 1 6-6ZM23 40a3.700 3.700 0 0 0-1.700 7L20.300 52.500H25.700L24.700 47A3.700 3.700 0 0 0 23 40Z"/></svg></span><small>Klein ist frei, dazu jeden Tag ein Tagesrätsel</small></button></div>
 </div></div></div>
 <div id="ab" role="dialog" aria-modal="true" aria-labelledby="abt" hidden><div class="abh"><h2 id="abt" aria-label="Über Denkart">Über Denk<i>art</i></h2><div class="pg"><button id="abp" aria-label="Zurück blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button><b id="abc" aria-live="polite"></b><button id="abf" aria-label="Weiter blättern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button></div><button id="abx" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div id="abs" tabindex="-1"></div><nav id="abn" aria-label="Kapitel"></nav></div>
 <div id="vd" role="dialog" aria-modal="true" aria-label="Video über Denkart Games" hidden><button id="vdt" aria-label="Video anhalten"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><b>Nochmal ansehen</b></span></button><div id="vdl" aria-hidden="true"><i></i></div><button id="vdx" aria-label="Video schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><p id="vde" role="alert" hidden>Das Video lässt sich gerade nicht laden. Bitte prüfe deine Internetverbindung.</p></div>
@@ -407,9 +440,9 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-26.2';
+const APP_VER='2026-12-26.3';
 const $=i=>document.getElementById(i),root=$('r');
-// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games
+// Shared settings, read by the games: dk-th = dark | light | contrast, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Used this app before? Ask before anything is stored
 const SEEN=ls.get('dk-th')!==null;
@@ -422,12 +455,67 @@ function pick(t){
   if(root.classList.contains('busy'))return;
   if(navigator.vibrate)navigator.vibrate(14);
   const pic=t.querySelector('.pic'),g=t.dataset.g;
-  try{sessionStorage.setItem('dk-tap',Date.now());sessionStorage.setItem('dk-at',g)}catch(e){} // the game ignores a late second tap; dk-at: come back to the same column
+  try{sessionStorage.setItem('dk-tap',Date.now());sessionStorage.setItem('dk-at',g);if(t.classList.contains('day'))sessionStorage.setItem('dk-day',g);else sessionStorage.removeItem('dk-day')}catch(e){} // the game ignores a late second tap; dk-at: come back to the same column
   root.classList.add('busy');t.classList.remove('dn');t.classList.add('sel');pic.classList.add('play');
   // Open the game the moment the animation ends (0.8 to 1.1 s); the timer covers reduced motion and browsers that report no animation
   const go=()=>{location.href=g+'/'+g+'.html'},an=pic.getAnimations?pic.getAnimations({subtree:true}):[];
   if(an.length)Promise.race([Promise.all(an.map(a=>a.finished)),new Promise(z=>setTimeout(z,1400))]).then(go,go);else setTimeout(go,120);
 }
+// ---- Demo version (Jo, 2026-12-26): from gemeinsam/demo/, put in by einbauen.py. Do not change it here ----
+// dk-demo = "1": demo version, anything else: full version (default). Set in the settings of the start page, so far only for trying it out.
+// Free in the demo: every game in Klassisch and Klein (Wordle up to 4 letters) with all difficulties, and one Tagesrätsel a day: the game changes daily.
+// Nothing can be bought yet, the button of the purchase window only switches to the full version.
+const DM=(()=>{const CUR="start",H=document.documentElement,host=()=>document.querySelector("body>.r")||document.body;
+// Order of the game of the day. Changing it changes every day
+const DAYS=["sudoku","kakuro","tsunagi","slitherlink","kazu","denki","hanjie","michi","kagami","bruecken","meirei","wordle","akari","skyline","schiffe","senro"];
+const on=()=>ls.get("dk-demo")==="1",day=()=>{const d=new Date();return DAYS[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%DAYS.length]};
+const LOCK='<svg class="dmk" viewBox="0 0 46 63" aria-hidden="true"><path d="M11.700 32V15.100a11.300 11.300 0 0 1 22.700 0V20.600" fill="none" stroke="currentColor" stroke-width="4.800" stroke-linecap="round"/><path fill-rule="evenodd" fill="currentColor" d="M8 30.200H38a6 6 0 0 1 6 6V56a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V36.200a6 6 0 0 1 6-6ZM23 40a3.700 3.700 0 0 0-1.700 7L20.300 52.500H25.700L24.700 47A3.700 3.700 0 0 0 23 40Z"/></svg>';
+const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg>';
+const el=(tag,id,html)=>{const e=document.createElement(tag);e.id=id;e.innerHTML=html;e.hidden=true;return e};
+// Games, variants, sizes: einbauen.py counts them for the start page, which notes them for the games. A game that finds none shows none, never an old number.
+const NUM=[16,176,4]||(ls.get("dk-num")||"").split(",").filter(Boolean);if([16,176,4])ls.set("dk-num",NUM.join());
+const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>Voll<i>version</i> freischalten</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small><b>"+NUM[0]+"</b> Spiele<u></u><b>"+NUM[1]+"</b> Spielvarianten<u></u><b>"+NUM[2]+"</b> Größen</small>":"")+'</span>');
+const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>Ansehen</button>');
+const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2>'+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>Spiele</div><div><b>"+NUM[1]+"</b>Spielvarianten</div><div><b>"+NUM[2]+"</b>Größen</div></div>":"")+"<ul>"+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 4,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
+host().append(h,s);
+let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
+const hint=n=>say(n,"Nur in der Vollversion",true);
+const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
+v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
+s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
+s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say("Die Vollversion ist frei","Zurück zur Demoversion: in den Einstellungen ganz unten.")};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden){shut();e.stopImmediatePropagation()}},true);
+let ui=()=>{};const look=()=>{const o=on();H.classList.toggle("dm-on",o);H.classList.toggle("dm-day",o&&day()===CUR);v.hidden=!o;if(!o)h.hidden=true};
+if(CUR!=="start"){
+  // The choice of the game: cfg everywhere, in Wordle cfgMd and N
+  const W=CUR==="wordle",D=W?"tag":"daily",md=()=>W?cfgMd:cfg.md,free=m=>m==="classic"||m===D&&day()===CUR;
+  // Takes back what the demo doesn't include, e.g. chosen earlier in the full version
+  const fix=()=>{look();H.classList.toggle("dm-tag",W&&md()==="tag");if(!on())return false;let c=false;
+    if(!free(md())){c=true;if(W){cfgMd="classic";ls.set("wq-md",cfgMd)}else cfg.md="classic"}
+    if(W){if(md()!=="tag"&&N>4){c=true;N=4;ls.set("wq-len",4)}}
+    else if(md()==="classic"&&(cfg.sz!=="klein"||cfg.auto===false)){c=true;cfg.sz="klein";if(cfg.cnt){cfg.cnt=Object.assign({},SZ.klein.cnt);cfg.auto=true}}
+    if(c&&!W)saveCfg();H.classList.toggle("dm-tag",W&&md()==="tag");return c};
+  const draw=()=>{if($("start").hidden)return;if(W)showStart();else{cfgUI();if(typeof showDemo==="function")showDemo()}fitStart()};
+  ui=()=>{fix();draw()};
+  $("two").after(v);
+  // Taps on a lock never reach the game
+  document.addEventListener("click",e=>{if(!on()||!e.target.closest)return;const b=e.target.closest("#szs .len,#lens .len,#mdl .mo,#flb");if(!b)return;let n="";
+    if(b.id==="flb")n="Eigene Flotte";else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
+    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=b.textContent+" Buchstaben";
+    if(n){e.preventDefault();e.stopImmediatePropagation();hint(n)}},true);
+  document.addEventListener("click",e=>{if(on()&&e.target.closest&&e.target.closest("#mdl .mo")&&fix())draw()});
+  // Every other way to a new puzzle (end of a game, after a continued one) keeps to the demo too
+  const n0=newGame;newGame=function(){fix();return n0.apply(this,arguments)};
+  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint("Duell");return}return d0.apply(this,arguments)}}
+  // The gold tile on the start page leads straight to the Tagesrätsel
+  let t="";try{t=sessionStorage.getItem("dk-day");sessionStorage.removeItem("dk-day")}catch(e){}
+  if(t===CUR&&on()&&free(D)){if(W){cfgMd=D;ls.set("wq-md",D)}else{cfg.md=D;saveCfg()}}
+  ui();const o0=on();addEventListener("pageshow",e=>{if(e.persisted&&on()!==o0)location.reload()});
+  // Midnight: another game is free
+  let k=day();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&on()&&day()!==k){k=day();ui()}});
+}
+return{on,day,v,look,set ui(f){ui=f}}})();
+// ---- End of the demo version ----
 // ---- Order of the tiles (Jo, 2026-12-24): hold a tile and drag it onto another place, the two games swap. dk-ord = folders in order; new games join at the end
 let held=false;
 const G0=[...document.querySelectorAll('.tc')].map(c=>c.firstElementChild.dataset.g),tcs=()=>[...$('g').querySelectorAll('.tc')],gid=c=>c.firstElementChild.dataset.g;
@@ -435,9 +523,11 @@ function arrange(o){ // puts the tiles into the places, the .brk between them st
   const by=Object.fromEntries(tcs().map(c=>[gid(c),c])),slots=tcs().map(c=>{const m=document.createComment('');c.replaceWith(m);return m});
   slots.forEach((m,i)=>m.replaceWith(by[o[i]]))}
 const saved=()=>{let a;try{a=JSON.parse(ls.get('dk-ord'))}catch(e){}a=Array.isArray(a)?[...new Set(a)].filter(g=>G0.includes(g)):[];return a.length?[...a,...G0.filter(g=>!a.includes(g))]:G0};
-const ordOn=()=>{$('ordr').disabled=tcs().every((c,i)=>gid(c)===G0[i])};
-arrange(saved());ordOn();
-$('ordr').onclick=()=>{try{localStorage.removeItem('dk-ord')}catch(e){}arrange(G0);ordOn();$('g').scrollLeft=0};
+const ordOn=()=>{const o=saved();$('ordr').disabled=o.every((g,i)=>g===G0[i])};
+// In the demo version the game of the day comes first, the order of the player stays as it is
+const shown=()=>{const o=saved();return DM.on()?[DM.day(),...o.filter(g=>g!==DM.day())]:o};
+arrange(shown());ordOn();
+$('ordr').onclick=()=>{try{localStorage.removeItem('dk-ord')}catch(e){}arrange(shown());ordOn();$('g').scrollLeft=0};
 {let D=null,wait=0,P0=null;const row=$('g'),home=$('home');
  const place=c=>{let x=0,y=0;for(let e=c;e&&e!==home;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x-row.scrollLeft,y]};
  const move=()=>{D.f.style.transform='translate('+(D.x-D.x0)/D.z+'px,'+(D.y-D.y0)/D.z+'px) scale(1.07)'};
@@ -453,7 +543,7 @@ $('ordr').onclick=()=>{try{localStorage.removeItem('dk-ord')}catch(e){}arrange(G
   d.f.classList.add('end');d.f.style.transform='translate('+(x-a)+'px,'+(y-b)+'px)';
   if(d.to&&!to)d.to.firstElementChild.style.transform='';
   setTimeout(()=>{d.f.remove();root.classList.remove('drag');d.t.classList.remove('gone');const q=d.to&&d.to.firstElementChild;if(q){d.to.classList.remove('to');q.style.transition='none';q.style.transform=''}
-   if(to){const o=tcs().map(gid),i=o.indexOf(gid(d.c)),j=o.indexOf(gid(to)),s=row.scrollLeft;[o[i],o[j]]=[o[j],o[i]];arrange(o);row.scrollLeft=s;ls.set('dk-ord',JSON.stringify(o));ordOn()}if(q){q.offsetWidth;q.style.transition=''}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:200)};
+   if(to){const o=[...saved()],i=o.indexOf(gid(d.c)),j=o.indexOf(gid(to)),s=row.scrollLeft;[o[i],o[j]]=[o[j],o[i]];ls.set('dk-ord',JSON.stringify(o));arrange(shown());row.scrollLeft=s;ordOn()}if(q){q.offsetWidth;q.style.transition=''}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:200)};
  row.addEventListener('pointerdown',e=>{clearTimeout(wait);if(D||!e.isPrimary||e.button||root.classList.contains('busy')||root.classList.contains('drag'))return;held=false;const t=e.target.closest('.tile');if(!t)return;
   const p={x:e.clientX,y:e.clientY,pointerId:e.pointerId};P0=p;wait=setTimeout(()=>{P0=null;lift(t,p)},420)});
  addEventListener('pointermove',e=>{const p=P0;if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>9){clearTimeout(wait);P0=null}if(D&&e.pointerId===D.id){D.x=e.clientX;D.y=e.clientY;move();aim()}});
@@ -501,7 +591,7 @@ star();group();addEventListener('resize',group);document.fonts.ready.then(group)
 {let a=null;try{a=sessionStorage.getItem('dk-at')}catch(e){}const t=a&&row.querySelector('.tc:not(.off)>.tile[data-g="'+a+'"]');if(t){const x=t.offsetLeft+t.offsetWidth-row.clientWidth;if(x>row.scrollLeft)row.scrollLeft=x+20}}
 // Back from a game (the browser may show the frozen page): reset the tiles
 addEventListener('pageshow',()=>{root.classList.remove('busy');document.querySelectorAll('.tile').forEach(t=>{t.classList.remove('sel','dn');t.querySelector('.pic').classList.remove('play')})});
-$('gear').onclick=()=>{moveAsk(false);$('impm').textContent='';show('prefs')};
+$('gear').onclick=()=>show('prefs');
 // Android (and Chrome on a computer) offers the installation with an event. Safari does not, so there the button explains the steps.
 // The old single games link here with #hinzu: the steps open by themselves unless the app is already running from its icon.
 let ask=null;
@@ -511,7 +601,7 @@ const IOS=OLDAPP||document.documentElement.classList.contains('iostab'),AND=/And
 const COMPASS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" role="img" aria-label="Safari"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></svg>';
 const SHARE='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Teilen" style="vertical-align:-3px"><path d="M12 15V3.5M8 7l4-3.8L16 7M8.5 10.5H6V21h12V10.5h-2.5"/></svg>';
 function guide(){
-  const li=IOS?[['Auf Teilen '+SHARE+' tippen','Meist unten in der Leiste. Nicht zu sehen? Tippe zuerst auf •••.'],['„Zum Home-Bildschirm“ wählen','Eventuell nach unten wischen oder „Mehr anzeigen“ antippen.'+(OLDAPP?' Fehlt der Eintrag, öffne die Seite mit dem Kompass '+COMPASS+' in Safari und tippe dort auf Teilen.':'')],['Auf „Hinzufügen“ tippen',''],['Denkart Games über das neue Symbol starten',MOVE||OLDAPP?'Für deine Bestenliste dort „Einstellungen“ und dann „Bestenliste einfügen“ antippen.':'']]
+  const li=IOS?[['Auf Teilen '+SHARE+' tippen','Meist unten in der Leiste. Nicht zu sehen? Tippe zuerst auf •••.'],['„Zum Home-Bildschirm“ wählen','Eventuell nach unten wischen oder „Mehr anzeigen“ antippen.'+(OLDAPP?' Fehlt der Eintrag, öffne die Seite mit dem Kompass '+COMPASS+' in Safari und tippe dort auf Teilen.':'')],['Auf „Hinzufügen“ tippen',''],['Denkart Games über das neue Symbol starten','']]
     :ask?[['Auf „Jetzt installieren“ tippen','und die Frage von Chrome bestätigen.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']]
     :[['Oben rechts auf ⋮ tippen',''],['„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen','Fehlt der Eintrag, wähle zuerst „In Chrome öffnen“.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']];
   $('hzh').textContent=IOS?'Zum Homebildschirm':'App installieren';
@@ -542,83 +632,32 @@ const sw=(id,on)=>{$(id).setAttribute('aria-checked',on);$(id).querySelector('.k
 $('prefs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.th)theme(b.dataset.th);
-  else if(b.dataset.nam){ls.set('dk-nam',b.dataset.nam);DKN.put();star();nam();chips()}
+  else if(b.dataset.nam){ls.set('dk-nam',b.dataset.nam);DKN.put();star();nam()}
+  else if(b.dataset.dem){ls.set('dk-demo',b.dataset.dem);demo()}
   else if(b.id==='clk'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-clk',on?'0':'1');sw('clk',on)}
   else if(b.id==='zom'){const on=b.getAttribute('aria-checked')!=='true';ls.set('dk-zoom',on?'1':'0');sw('zom',on)}
 });
-// Scores from the old games. Their home screen icons have separate storage, so the scores arrive as copied text:
-// DENKART1{"g":game,"id":storage it comes from,"k":{key:value}}. Lists are merged, nothing here is overwritten or lost.
-const GAMES={sudoku:['Sudoku',/^sd-(hs|n|b)-[\w-]+$/],bruecken:['Hashi',/^hb-(hs|n|b)-[\w-]+$/],wordle:['Wordle',/^wq-(hs|ser)$/],schiffe:['Bimaru',/^sv-((hs|n|b|duel|duel3)-[\w-]+|daily)$/]};
-const js=(t,d)=>{try{const v=JSON.parse(t);return v&&typeof v==='object'?v:d}catch(e){return d}};
-// Only the four games that existed on their own: newer ones have no old lists.
-// The games put entries into their pages as HTML, so an entry with markup in it is dropped
-const safe=v=>typeof v==='string'?!/[<>"'&`]/.test(v):v===null||typeof v!=='object'?true:Object.entries(v).every(([k,x])=>safe(k)&&safe(x));
-// Same order as hsAdd in the games: k is the list name
-function order(g,k){
-  if(g==='wordle'){const m=k.split(':');if(m[1]&&m[0]==='zeit')return(a,b)=>b.n-a.n||a.r-b.r;if(!(m[1]&&m[0]==='rueck'))return(a,b)=>a.r-b.r||a.t-b.t}
-  if(g==='schiffe'&&/^duel/.test(k))return(a,b)=>a.s-b.s||a.t-b.t;
-  return(a,b)=>a.t-b.t;
-}
-function lists(g,k,now,old){
-  const seen=new Set(now.map(e=>JSON.stringify(e))),add=(Array.isArray(old)?old:[]).filter(e=>e&&typeof e==='object'&&Number.isFinite(e.t)&&safe(e)&&!seen.has(JSON.stringify(e)));
-  const all=now.concat(add).sort(order(g,k)).slice(0,20);
-  return[all,all.filter(e=>add.includes(e)).length];
-}
-// Old games whose list has been taken in: dk-mvg. Before that existed only the counters in dk-imp tell (not for Wordle)
-function moved(){const a=(ls.get('dk-mvg')||'').split(',').filter(g=>Object.hasOwn(GAMES,g)),k=Object.values(js(ls.get('dk-imp'),{})).flatMap(o=>Object.keys(o||{}));
-  for(const[g,p]of[['sudoku','sd-'],['bruecken','hb-'],['schiffe','sv-']])if(!a.includes(g)&&k.some(x=>x.startsWith(p)))a.push(g);return a}
-function imp(text){
-  const m=/DENKART1(\{[\s\S]*\})/.exec(text||''),o=m&&js(m[1]),G=o&&Object.hasOwn(GAMES,o.g)&&GAMES[o.g];
-  if(!G||typeof o.id!=='string'||!o.k)return'Es ist keine Bestenliste kopiert. Öffne zuerst das alte Spiel und wähle dort „Bestenliste mitnehmen“.';
-  if(OLDAPP)return'Füge die Bestenliste erst in der App auf dem Homebildschirm ein. Lege dafür Denkart Games dort ab.';
-  if(o.id===ls.get('dk-xid'))return DKN.n(o.g)+': Die Bestenliste ist schon da, hier ist nichts zu tun.';
-  // Counters are sums, so remember how much of this storage is already included
-  const done=js(ls.get('dk-imp'),{}),had=done[o.id]||{},put=[];let n=0,sum=0;
-  const plus=(id,now,old)=>{old=Math.max(0,+old||0);const d=Math.max(0,old-(had[id]||0));if(d){had[id]=old;sum+=d}return(+now||0)+d};
-  for(const[k,v]of Object.entries(o.k)){
-    if(!G[1].test(k))continue;
-    const kind=k.split('-')[1],cur=ls.get(k);
-    if(k==='wq-hs'){const a=js(cur,{});for(const[l,x]of Object.entries(js(v,{}))){if(!/^[\w:]+$/.test(l))continue;const q=lists(o.g,l,Array.isArray(a[l])?a[l]:[],x);a[l]=q[0];n+=q[1]}put.push([k,JSON.stringify(a)])}
-    else if(k==='wq-ser'){const a=js(cur,{});for(const[l,x]of Object.entries(js(v,{}))){if(!/^\d+$/.test(l)||!x||!safe(x))continue;const c=a[l];if(!c||String(x.l)>String(c.l)||(x.l===c.l&&+x.n>+c.n))a[l]={l:String(x.l),n:+x.n||0}}put.push([k,JSON.stringify(a)])}
-    else if(k==='sv-daily'){const a=js(cur,{d:{},streak:0,last:''}),b=js(v,{});if(!b.d||!safe(b))continue;if(String(b.last)>String(a.last)||(b.last===a.last&&+b.streak>+a.streak)){a.last=String(b.last);a.streak=+b.streak||0}a.d=Object.assign({},b.d,a.d);put.push([k,JSON.stringify(a)])}
-    else if(kind==='hs'){if(k==='sv-hs-m')continue;const l=k.slice(6),a=js(cur,[]),q=lists(o.g,l,Array.isArray(a)?a:[],js(v,[]));n+=q[1];put.push([k,JSON.stringify(q[0])])}
-    else if(kind==='n')put.push([k,plus(k,cur,v)]);
-    else if(kind==='b'){const x=+v;if(x>0&&(!(+cur)||x<+cur))put.push([k,x])}
-    else{const a=js(cur,{w:0,l:0}),b=js(v,{});put.push([k,JSON.stringify({w:plus(k+'.w',a.w,b.w),l:plus(k+'.l',a.l,b.l)})])}
-  }
-  done[o.id]=had;put.push(['dk-imp',JSON.stringify(done)]);
-  const undo=put.map(([k])=>[k,ls.get(k)]);
-  for(const[k,v]of put){ls.set(k,v);if(ls.get(k)!==String(v)){undo.forEach(([q,x])=>{try{x===null?localStorage.removeItem(q):localStorage.setItem(q,x)}catch(e){}});return'Der Speicher ist voll, es wurde nichts übernommen.'}}
-  $('impm').className='n ok';const g=moved();if(!g.includes(o.g))ls.set('dk-mvg',g.concat(o.g).join());
-  return DKN.n(o.g)+': '+(n?n+(n===1?' Eintrag':' Einträge')+' übernommen.':sum?'Statistik übernommen.':'Deine Bestenliste ist schon vollständig da.');
-}
-
-const say=t=>{$('impm').className='n';const m=imp(t);chips();$('impm').textContent=m+($('impm').classList.contains('ok')&&moved().length===4?' Alle vier sind da.':'');$('impt').hidden=true;$('impt').value='';if($('impm').classList.contains('ok')&&moved().length===4)moveAsk(true)};
-$('imp').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){$('impt').hidden=false;$('impt').focus();$('impm').className='n';$('impm').textContent='Füge den kopierten Text in das Feld ein.';return}say(t)};
-$('impt').addEventListener('input',()=>{if($('impt').value.includes('}'))say($('impt').value)});
-// Which of the four old lists are in
-function chips(){const g=moved();$('mvg').innerHTML=Object.entries(GAMES).map(([k,v])=>'<span'+(g.includes(k)?' class="y">✓ ':'>')+DKN.n(k)+'</span>').join('')}
-chips();
-// Not every old game has a list, so the player ends the move with "Fertig" (dk-mvd). After a second question the section is gone for good.
-// With all four lists in, the question comes by itself.
-const moveAsk=on=>{$('mvq').hidden=!on;$('mve').hidden=on;if(on)$('mvq').scrollIntoView({block:'nearest'})};
-$('mvs').hidden=ls.get('dk-mvd')==='1';
-$('mve').onclick=()=>{moveAsk(true);$('mvn').focus({preventScroll:true})};
-$('mvn').onclick=()=>{moveAsk(false);$('mve').focus()};
-$('mvj').onclick=()=>{ls.set('dk-mvd','1');$('mvs').hidden=true;$('prb').scrollTop=0;document.querySelector('#prefs .back').focus()};
 const t0=ls.get('dk-th');theme(['light','contrast'].includes(t0)?t0:'dark');
+// Demo version: dk-demo, see gemeinsam/demo/
+document.querySelector('.ft').before(DM.v);document.querySelectorAll('.tc>.tile').forEach(t=>t.insertAdjacentHTML('beforeend','<span class="rib">Heute gratis</span>'));
+let dmDay='';function demo(){const o=DM.on();dmDay=o?DM.day():'';DM.look();mark(document.querySelector('[data-dem="'+(o?1:0)+'"]'),document.querySelectorAll('[data-dem]'));
+  document.querySelectorAll('.tc>.tile').forEach(t=>t.classList.toggle('day',t.dataset.g===dmDay));arrange(shown());group()}
+DM.ui=demo;demo();
+// Back on the page: another game may be free by now, or the demo was left in a game
+const dmNow=()=>{if(!document.hidden&&(DM.on()?DM.day():'')!==dmDay)demo()};addEventListener('pageshow',dmNow);document.addEventListener('visibilitychange',dmNow);
 nam();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 
 // ---- One update for everything. The start page and each game keep the installed version in a cache of their own
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
-  "2026-12-26.2":[{h:"Sudoku mit sechs neuen Spielarten",t:"„Über Denkart“ zeigt König, Springer, Abstand, Gerade und Ungerade, Größer und Kleiner sowie Punkte und Ringe."}],
-  "2026-12-26.1":[{h:"Tagesrätsel in allen 16 Spielen",t:"Jetzt haben auch Sudoku, Brücken und Summen ein Tagesrätsel. Es steht überall in der Liste der Spielarten direkt unter Klassisch, in Wordle heißt es Wort des Tages."}],
+  "2026-12-26.3":[{h:"Demoversion zum Ausprobieren",t:"In den Einstellungen ganz unten wählst du zwischen Vollversion und Demoversion. In der Demoversion ist jedes Spiel in Klein frei, dazu jeden Tag ein anderes Tagesrätsel."},{h:"Alte Bestenlisten",t:"Der Abschnitt zum Einfügen ist weg, alle Listen sind übernommen."}],
+  "2026-12-26.2":[{h:"Sudoku mit sechs neuen Spielvarianten",t:"„Über Denkart“ zeigt König, Springer, Abstand, Gerade und Ungerade, Größer und Kleiner sowie Punkte und Ringe."}],
+  "2026-12-26.1":[{h:"Tagesrätsel in allen 16 Spielen",t:"Jetzt haben auch Sudoku, Brücken und Summen ein Tagesrätsel. Es steht überall in der Liste der Spielvarianten direkt unter Klassisch, in Wordle heißt es Wort des Tages."}],
   "2026-12-25.12":[{h:"Kleinere Kacheln auf dem Tablet",t:"Auf dem Tablet sind die Kacheln etwas kleiner, mit mehr Luft drumherum."}],
   "2026-12-25.10":[{h:"Neues Video",t:"Das Video in „Über Denkart“ zeigt jetzt alle 16 Spiele in 57 Sekunden."}],
   "2026-12-25.9":[{h:"Kleine Gruppen in der Mitte",t:"Hat eine Gruppe nur ein oder zwei Spalten, stehen ihre Kacheln jetzt mittig."}],
-  "2026-12-25.8":[{h:"Sechs neue Spiele",t:"Lampen, Gleise, Zahlenweg, Skyline, Spiegel und Roboter: Damit sind es sechzehn Spiele. Die goldene Linie sortiert sie nach Logik, Zahlen und IT."},{h:"Rundgang erweitert",t:"„Über Denkart“ stellt alle sechs mit ihren Spielarten vor."}],
+  "2026-12-25.8":[{h:"Sechs neue Spiele",t:"Lampen, Gleise, Zahlenweg, Skyline, Spiegel und Roboter: Damit sind es sechzehn Spiele. Die goldene Linie sortiert sie nach Logik, Zahlen und IT."},{h:"Rundgang erweitert",t:"„Über Denkart“ stellt alle sechs mit ihren Spielvarianten vor."}],
   "2026-12-25.7":[{h:"Rundgang aufgefrischt",t:"Die Bilder zu Nonogramm zeigen die neuen Auswahltasten."}],
   "2026-12-25.6":[{h:"Deine Favoriten",t:"Tippe auf den Stern einer Kachel, und das Spiel gehört zu deinen Favoriten. Die Perlenkette in den Spielen zeigt dann nur noch sie."},{h:"Goldene Linie unter den Spielen",t:"Sie schaltet um zwischen allen Spielen, deinen Favoriten, Logik, Zahlen und IT."}],
   "2026-12-25.5":[{h:"Deutsche oder japanische Spielnamen",t:"Die Spiele tragen jetzt deutsche Namen, aus Hashi wird zum Beispiel Brücken. Lieber japanisch? Das wählst du in den Einstellungen. Bestenlisten und gespeicherte Spiele bleiben gleich."},{h:"Rundgang und Video auf Deutsch",t:"„Über Denkart“ und das Video zeigen die Spiele mit ihren deutschen Namen."}],
@@ -635,14 +674,14 @@ const WHATS_NEW={
   "2026-12-24.7":[{h:"Statistik in allen Spielen",t:"Jedes Spiel zeigt jetzt auf seinem Startbildschirm Diagramme zu Anzahl und Zeiten. „Über Denkart“ stellt sie vor."}],
   "2026-12-24.6":[{h:"Bilder im Rundgang erneuert",t:"„Über Denkart“ zeigt die neuen Bestenlisten, die jetzt in allen Spielen gleich aussehen."}],
   "2026-12-24.5":[{h:"Neues Video",t:"Es zeigt jetzt alle sechs Spiele, auch Slitherlink und Kakuro."},{h:"Rundgang aufgefrischt",t:"Eine neue Karte zeigt den Zoom. Die Spiele stehen in derselben Reihenfolge wie auf der Startseite."}],
-  "2026-12-24.4":[{h:"Kakuro mit neun Spielarten",t:"„Über Denkart“ zeigt die acht neuen Spielarten von Kakuro. Insgesamt sind es jetzt 65."}],
+  "2026-12-24.4":[{h:"Kakuro mit neun Spielvarianten",t:"„Über Denkart“ zeigt die acht neuen Spielvarianten von Kakuro. Insgesamt sind es jetzt 65."}],
   "2026-12-24.3":[{h:"Brücken heißt jetzt Hashi",t:"So heißt das Rätsel in Japan. Am Spiel und an deinen Bestenlisten ändert sich nichts."}],
   "2026-12-24.2":[{h:"Große Rätsel vergrößern",t:"In Groß und Mega ziehst du das Spielfeld mit zwei Fingern größer, jetzt in allen Spielen außer Wordle. Den Zoom schaltest du in den Einstellungen ein und aus."},{h:"Brücken und Slitherlink in der Mitte",t:"Die zweite und die dritte Spalte der Startseite haben die Plätze getauscht."}],
   "2026-12-24.1":[{h:"Zwei neue Spiele",t:"Slitherlink und Kakuro sind dazugekommen. „Über Denkart“ stellt sie vor."},{h:"Startseite zum Wischen",t:"Die Spiele stehen in zwei Reihen. Wische nach links, um weitere zu sehen."}],
   "2026-12-23.12":[{h:"Spieltitel zweifarbig",t:"Die Namen der vier Spiele sehen auf der Startseite jetzt so aus wie im Spiel, nur kleiner."}],
   "2026-12-23.11":[{h:"Bild im Rundgang erneuert",t:"Die Bestenliste in „Über Denkart“ zeigt den sauberen Goldrahmen."}],
-  "2026-12-23.10":[{h:"Video füllt den ganzen Bildschirm",t:"Der schwarze Balken oben ist weg, der Knopf zum Schließen liegt im Bild. Dazu gibt es einen neuen Satz zu Schiffe und die aktuelle Auswahl der Spielarten."}],
-  "2026-12-23.9":[{h:"Schönere Bilder im Rundgang",t:"Sudoku und Brücken sind in „Über Denkart“ wieder ganz zu sehen, die Spielarten besser zu erkennen."}],
+  "2026-12-23.10":[{h:"Video füllt den ganzen Bildschirm",t:"Der schwarze Balken oben ist weg, der Knopf zum Schließen liegt im Bild. Dazu gibt es einen neuen Satz zu Schiffe und die aktuelle Auswahl der Spielvarianten."}],
+  "2026-12-23.9":[{h:"Schönere Bilder im Rundgang",t:"Sudoku und Brücken sind in „Über Denkart“ wieder ganz zu sehen, die Spielvarianten besser zu erkennen."}],
   "2026-12-23.8":[{h:"Neues Video in „Über Denkart“",t:"Es zeigt die neuen Spielfelder und Icons."}],
   "2026-12-23.7":[{h:"Neuer Look für alle Spiele",t:"Spielfelder und Icons passen jetzt zu den Startbildschirmen. Der Rundgang in „Über Denkart“ zeigt neue Bilder."},{h:"Neues App-Symbol",t:"Die vier Kacheln sind kleiner. Ein schon installiertes Symbol bleibt auf dem iPhone, wie es ist."}],
   "2026-12-23.6":[{h:"Neues aus den Spielen",t:"Der goldene Punkt bei „Was ist neu“ erscheint auch, wenn du ein Spiel direkt aktualisiert hast."}],
@@ -650,7 +689,7 @@ const WHATS_NEW={
   "2026-12-23.4":[{h:"Neue Bilder in „Über Denkart“",t:"Der Rundgang zeigt den neuen Startbildschirm der Spiele."}],
   "2026-12-23.3":[{h:"Video ohne eingeblendete Tasten",t:"Das Bild bleibt frei. Tippe auf das Video, um es anzuhalten und wieder zu starten."}],
   "2026-12-23.2":[{h:"Video in „Über Denkart“",t:"Ein kurzer Film mit Ton zeigt alle vier Spiele in 22 Sekunden. Du findest ihn auf der ersten Karte."}],
-  "2026-12-23.1":[{h:"Über Denkart",t:"Ein Rundgang zum Wischen: alle vier Spiele, ihre Spielarten und die Bedienung. Dort findest du auch die Versionsnummer und „Was ist neu“."}],
+  "2026-12-23.1":[{h:"Über Denkart",t:"Ein Rundgang zum Wischen: alle vier Spiele, ihre Spielvarianten und die Bedienung. Dort findest du auch die Versionsnummer und „Was ist neu“."}],
   "2026-12-22.22":[{h:"Einstellungen als Fenster",t:"Sie öffnen sich jetzt über der Startseite statt als eigene Seite."}],
   "2026-12-22.21":[{h:"Schneller im Spiel",t:"Ein Spiel öffnet sich jetzt sofort, wenn die Animation fertig ist."}],
   "2026-12-22.20":[{h:"Umzug abschließen",t:"Tippe bei „Alte Bestenlisten“ auf „Fertig“, wenn du keine weitere Liste hast. Der Abschnitt verschwindet dann aus den Einstellungen."}],

@@ -1,7 +1,7 @@
 // Michi: list of game types, sizes and the drawing of the board
 // d: line on the start screen, r: rule at the top of the help
 const MD={classic:{n:"Klassisch",d:"Aufeinanderfolgende Zahlen liegen nebeneinander"},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Die Spielart wechselt täglich. Gewertet wird die erste Lösung."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Die Spielvariante wechselt täglich. Gewertet wird die erste Lösung."},
   schraeg:{n:"Schräg",d:"Der Weg darf auch diagonal laufen",r:"Die nächste Zahl liegt daneben, darüber, darunter oder schräg davon. Jedes Feld hat also bis zu acht Nachbarn."},
   waben:{n:"Waben",d:"Sechsecke mit sechs Nachbarn",r:"Die Felder sind Sechsecke. Die nächste Zahl liegt in einem der sechs Felder ringsum."},
   randlos:{n:"Randlos",d:"Über den Rand geht es gegenüber weiter",r:"Der Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte."},

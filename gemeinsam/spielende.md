@@ -96,7 +96,7 @@ Dann:
 - „Startseite“ unten, „Zur Startseite“ im Fenster (**auch genau auf das Haus tippen**) und das Haus oben links führen zur Startseite. Danach wird kein „Spiel fortsetzen“ für das gelöste Spiel angeboten.
 - Mitten im Spiel auf das Haus tippen: „Spiel fortsetzen“ stellt alles wieder her.
 - Neues Spiel nach Spielende: Bedienelemente sind wieder da, die Leiste ist weg.
-- Alle Spielarten, dazu Tagesrätsel (nur ein Knopf) und Duell gewonnen und verloren.
+- Alle Spielvarianten, dazu Tagesrätsel (nur ein Knopf) und Duell gewonnen und verloren.
 - Alle vorhandenen Farbmodi.
 
 ## Release

@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Spiegel drehen, bis das Licht alle Brillanten trifft",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   zwei:{n:"Zwei Strahlen",d:"Gold und Violett, jeder hat eigene Brillanten",r:"Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite."},
   teiler:{n:"Strahlteiler",d:"Halbe Spiegel teilen das Licht in zwei Strahlen",r:"Ein halber Spiegel mit gestrichelter Linie lässt das Licht geradeaus durch und lenkt es zugleich ab. So entstehen zwei Strahlen. Jeder Strahl muss am Ende in einem Ziel ankommen, und jedes Ziel braucht Licht."},
   schatten:{n:"Schatten",d:"Eiskristalle darf das Licht nicht berühren",r:"Die blauen Eiskristalle müssen dunkel bleiben. Läuft das Licht über einen hinweg, wird er rot."},

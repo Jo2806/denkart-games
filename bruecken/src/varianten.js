@@ -1,16 +1,16 @@
-// ---- Spielarten (Varianten) ----
-// Alle Spielarten nutzen dasselbe Modell: Kanten zwischen Inseln mit Wegpunkten (für Kreuzungen) und Zeichen-Segmenten.
+// ---- Spielvarianten (Varianten) ----
+// Alle Spielvarianten nutzen dasselbe Modell: Kanten zwischen Inseln mit Wegpunkten (für Kreuzungen) und Zeichen-Segmenten.
 // p.mode: Schlüssel aus MD · p.rocks: [[x,y]] · p.col: Farbe je Insel (0/1)
 // p.hid: Inseln mit „?“ · p.sv: Lösung je Kante (in der Reihenfolge von buildV)
 // p.buoys, p.ships: [[x,y]] · p.toll: [[x,y,Zahl]] · p.big: [[Insel,Breite,Höhe]], Inselfeld x,y ist oben links
 // p.fl: Höhe einer Etage (Brett = obere Etage, eine Zeile Abstand, untere Etage) · p.stairs: Inseln auf beiden Etagen
 // p.fog: {r,s:[[x,y]]} anfangs freie Stellen im Nebel · p.clr: Inseln, um die sich der Nebel schon gelichtet hat
-// Klassische Rätsel kommen aus HashiCore.generate. Für die anderen Spielarten gibt es hier einen eigenen Löser,
+// Klassische Rätsel kommen aus HashiCore.generate. Für die anderen Spielvarianten gibt es hier einen eigenen Löser,
 // der die Zusatzregeln kennt, und einen Generator, der nur Rätsel mit genau einer Lösung liefert.
 // n: Name, d: kurze Zeile in der Liste, r: Regel oben in der Anleitung
 const MD={
   classic:{n:"Klassisch",d:"Waagerecht, senkrecht, höchstens doppelt",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   felsen:{n:"Felsen",d:"Felsen im Wasser sperren den Weg",r:"Im Wasser liegen Felsen. Über einen Felsen führt keine Brücke, eine Insel dahinter musst du auf einem anderen Weg erreichen."},
   drei:{n:"Drei Brücken",d:"Bis zu drei Brücken zwischen zwei Inseln",r:"Zwischen zwei Inseln dürfen bis zu drei Brücken liegen. Jedes Wischen legt eine Brücke mehr, nach der dritten wird die Verbindung wieder entfernt."},
   frage:{n:"Fragezeichen",d:"Manche Inseln verraten ihre Zahl nicht",r:"Eine Insel mit „?“ verrät ihre Zahl nicht. Sie braucht mindestens eine Brücke, wie viele genau, ergibt sich aus den anderen Inseln."},
@@ -25,7 +25,7 @@ const MD={
   gross:{n:"Große Inseln",d:"Lange Inseln mit mehr Anlegestellen",r:"Manche Inseln sind zwei oder drei Felder lang. An jedem ihrer Felder können Brücken anlegen, auch mehrere nebeneinander zur selben Nachbarinsel. Die Zahl zählt alle Brücken der ganzen Insel."},
   etagen:{n:"Zwei Etagen",d:"Zwei Bretter, durch Treppen verbunden",r:"Zwei Bretter liegen übereinander. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen an derselben Stelle und haben auf jeder mindestens eine Brücke. Ihre Zahl zählt die Brücken beider Etagen zusammen. Über die Treppen müssen alle Inseln ein einziges Netz bilden."},
   nebel:{n:"Nebel",d:"Fertige Inseln lichten den Nebel",r:"Anfangs siehst du nur einen Teil des Bretts. Von den nächsten Inseln im Nebel erkennst du den Umriss, aber keine Zahl. Bis dorthin kannst du schon bauen. Hat eine Insel genau die richtigen Brücken, lichtet sich der Nebel um sie herum und bei den verbundenen Inseln. Bleibt er liegen, stimmt dort noch etwas nicht. Raten musst du nie."}};
-// Reihenfolge in Auswahl und Bestenliste: Ähnliches beieinander, von klassisch bis ganz anders. [Überschrift, Spielarten]
+// Reihenfolge in Auswahl und Bestenliste: Ähnliches beieinander, von klassisch bis ganz anders. [Überschrift, Spielvarianten]
 const GRP=[["Original",["classic","daily"]],["Streng",["baum","netze"]],["Im Wasser",["felsen","bojen","maut","schiffe"]],["Andere Brücken",["drei","kreuz","diag"]],["Andere Hinweise",["frage","nebel"]],["Ganz anders",["gross","ring","etagen"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const MXB=m=>m==="drei"?3:2;
@@ -77,7 +77,7 @@ function shipWay(m,bl,s){const{w,h}=m,from=new Int32Array(w*h).fill(-1),q=[s];fr
     for(const d of [c-1,c+1,c-w,c+w])if(from[d]<0&&!bl[d]){from[d]=c;q.push(d)}}
   return null}
 const shipBl=(m,v)=>{const b=m.wall.slice();for(let e=0;e<m.E;e++)if(v[e]>0)for(const c of m.ec[e])b[c]=1;return b};
-// Zusatzregeln der Spielart für eine Belegung: je Boje, Mautstelle und Schiff, ob sie erfüllt ist
+// Zusatzregeln der Spielvariante für eine Belegung: je Boje, Mautstelle und Schiff, ob sie erfüllt ist
 const xState=(m,sv)=>({by:(m.by||[]).map(l=>l.some(e=>sv[e]>0)),tl:(m.tl||[]).map(t=>t.e.filter(e=>sv[e]>0).length),sh:m.sh?(b=>m.sh.map(s=>!!shipWay(m,b,s)))(shipBl(m,sv)):[]});
 const stairOk=(m,sv)=>m.stf.every(l=>l.some(e=>sv[e]>0));
 const xOk=(m,sv)=>{if(m.stf&&!stairOk(m,sv))return false;if(!m.by&&!m.tl&&!m.sh)return true;const x=xState(m,sv);return x.by.every(a=>a)&&x.sh.every(a=>a)&&x.tl.every((a,k)=>a===m.tl[k].q[2])};
@@ -155,7 +155,7 @@ function solveV(p,m,tier){const c=ctxV(p,m),{lo,hi}=initV(m,c);
   return{ok:true,solved:doneV(lo,hi),steps:st.steps,lo,hi}}
 
 // ---------------------------------------------------------------- Generator
-// Ablauf wie beim klassischen Generator: Inseln und eine geplante Lösung auslegen, die Spielart einbauen,
+// Ablauf wie beim klassischen Generator: Inseln und eine geplante Lösung auslegen, die Spielvariante einbauen,
 // dann logisch lösen. Bleibt etwas offen, wird an einer offenen Stelle repariert (Brücke ändern, bei Felsen
 // bevorzugt einen Felsen setzen), bis das Rätsel mit den Techniken der Stufe eindeutig lösbar ist.
 const touchesAll=(pts,w,h)=>{let l=0,r=0,t=0,b=0;for(const [x,y] of pts){if(x===0)l=1;if(x===w-1)r=1;if(y===0)t=1;if(y===h-1)b=1}return l&&r&&t&&b};
@@ -256,7 +256,7 @@ function generateV(mode,w,h,level,maxAttempts){
       sv=svOf(m,pairs)}
     const used=()=>{const s=new Set();for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])s.add(k);return s};
     const conn=()=>{const c=compsOf(m.n,m,sv,-1),col=p.col||[],rt=[-1,-1];for(let i=0;i<m.n;i++){const k=col[i]|0;if(rt[k]<0)rt[k]=c[i];else if(rt[k]!==c[i])return false}return true};
-    // Spielart einbauen
+    // Spielvariante einbauen
     if(mode==="felsen"){ // Grundbestand an Felsen auf freien Feldern ungenutzter Brücken
       const U=used(),occ=new Set(p.islands.map(q=>q[1]*w+q[0])),cand=new Set();
       for(let e=0;e<m.E;e++)if(!sv[e])for(const k of m.keys[e])if(k[0]==="p"&&!U.has(k))cand.add(k.slice(1));
@@ -352,7 +352,7 @@ function hardV(p,min){const m=buildV(p),c=ctxV(p,m);m.need=p.islands.map(q=>q[2]
   if(p.need&&!shipNeed(p,3,1).n)return null;
   return{rounds:r.rounds,width:r.width,score}}
 // Kleine Änderungen an der geplanten Lösung ausprobieren und behalten, wenn das Rätsel eindeutig bleibt und nicht
-// leichter wird. Brücken, die die Spielart ausmachen (über den Rand, schräg, kreuzend), werden nicht entfernt.
+// leichter wird. Brücken, die die Spielvariante ausmachen (über den Rand, schräg, kreuzend), werden nicht entfernt.
 function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mode||"classic",col=p.col||[];
   const feat=e=>mode==="ring"?m.wr[e]:mode==="diag"?m.dir[e][0]&&m.dir[e][1]:mode==="kreuz"?m.xo[e].some(f=>sv[f]>0):false;
   const okNet=()=>{const c=compsOf(m.n,m,sv,-1),rt=[-1,-1];for(let i=0;i<m.n;i++){const k=col[i]|0;if(rt[k]<0)rt[k]=c[i];else if(rt[k]!==c[i])return false}
@@ -423,7 +423,7 @@ const EXV={
   netze:{w:6,h:6,isl:[[0,0],[4,0],[2,1],[5,1],[0,3],[4,3],[0,5],[2,5],[5,5]],col:[0,0,1,1,0,0,1,1,1],br:[[0,1,2],[1,5,1],[0,4,2],[2,7,2],[7,8,1],[6,7,1],[3,8,2]]},
   diag:{w:5,h:5,isl:[[0,0],[2,0],[0,2],[2,2],[4,2],[0,4],[4,4]],br:[[0,1,1],[1,3,1],[0,3,2],[1,4,2],[3,4,1],[4,6,2],[3,6,1],[2,3,1],[5,2,2],[5,3,1]]},
   ring:{w:5,h:5,isl:[[1,0],[1,2],[4,2],[1,4],[4,4]],br:[[0,1,1],[1,2,2,1],[2,4,1],[0,3,2,1],[3,4,1,1]]}};
-// Beispiele der neueren Spielarten, vollständig (mit Lösung je Kante)
+// Beispiele der neueren Spielvarianten, vollständig (mit Lösung je Kante)
 const EXN={
   bojen:{w:6,h:6,islands:[[0,0,3],[2,0,3],[4,0,3],[0,2,5],[2,2,5],[4,2,4],[4,4,1],[0,5,2],[2,5,3],[5,5,1]],buoys:[[2,4],[2,1],[1,5]],sv:[1,2,1,1,2,2,1,1,1,1,1,1]},
   schiffe:{w:6,h:6,islands:[[0,0,3],[2,0,5],[5,0,2],[0,2,4],[2,2,5],[4,2,2],[0,4,4],[2,4,3],[4,4,1],[5,5,1]],ships:[[3,3],[3,4]],sv:[2,1,1,2,1,1,2,1,1,1,2]},

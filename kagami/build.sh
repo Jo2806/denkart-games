@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut Kagami (Single-File-App): bettet Rätsel-Generator, Spielarten, Beispiele und den Vorrat aus src/ in kagami.html ein.
+# Baut Kagami (Single-File-App): bettet Rätsel-Generator, Spielvarianten, Beispiele und den Vorrat aus src/ in kagami.html ein.
 set -e
 cd "$(dirname "$0")"
 VER="${1:?Version angeben, z. B. 2026-12-25.1}"

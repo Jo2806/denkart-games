@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help. {g} = "goldene", in Kontrast "schwarze"
 const MD={
   classic:{n:"Klassisch",d:"Lampen aufstellen, bis jedes Feld hell ist",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   rundum:{n:"Rundum",d:"Zahlen zählen auch schräge Nachbarn",r:"Eine Zahl zählt die Lampen auf allen acht Feldern um sie herum, auch auf den schrägen."},
   weit:{n:"Weitblick",d:"Zahlen zählen alle Lampen in Sichtweite",r:"Eine Zahl zählt alle Lampen, die man von ihr aus sieht: nach oben, unten, links und rechts, bis zur nächsten Mauer."},
   dunkel:{n:"Dunkelkammer",d:"Felder mit Mond müssen dunkel bleiben",r:"Auf ein Feld mit Mond darf kein Licht fallen, und dort steht auch keine Lampe. Alle anderen Felder müssen hell sein."},

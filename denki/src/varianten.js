@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Schalter richtig stellen, UND und ODER",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neuer Plan",r:"Jeden Tag ein neuer Plan in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neuer Plan",r:"Jeden Tag ein neuer Plan in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   nicht:{n:"Umkehrer",d:"Ein Punkt in der Leitung dreht den Strom um",r:"Ein violetter Punkt in der Leitung dreht den Strom um: Kommt von unten Strom, geht oben keiner weiter. Kommt keiner, fließt oben Strom."},
   xor:{n:"Nur eins",d:"Neuer Baustein: Genau eine Leitung führt Strom",r:"Ein neuer Baustein kommt dazu: NUR 1 gibt Strom weiter, wenn genau eine der beiden Leitungen Strom führt. Bei keiner oder bei beiden bleibt er aus."},
   mix:{n:"Bunte Mischung",d:"Alle Bausteine und Umkehrer zusammen",r:"UND, ODER und NUR 1 kommen zusammen vor. NUR 1 braucht genau eine Leitung mit Strom, ein violetter Punkt in der Leitung dreht den Strom um."},
