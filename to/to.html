@@ -162,6 +162,10 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 html.lt{--tc:#fff;--tcl:#b9bdc7;--tcs:#f8eed5;--ta:#8f6712;--td:#a9adb7;--tw:#8a8d96}
 html.hc{--tc:#fff;--tcl:#000;--tcs:#ffd60a;--ta:#000;--td:#777;--tw:#5a5a5a}
 .mbg{fill:var(--mbg)}.len.off{opacity:.35}
+/* Red ring on the progress line: up to here the board still worked out (Jo, 2026-12-26) */
+#wm{position:absolute;top:-6px;left:calc(var(--w)*(100% - 14px));width:14px;height:14px;border-radius:50%;background:var(--gs-pg);border:3px solid var(--rt);animation:wm .5s ease-out}
+html.hc #wm{width:18px;height:18px;top:-7px;left:calc(var(--w)*(100% - 18px));border-width:4px}
+@keyframes wm{from{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){#wm{animation:none}}
 .tc{fill:var(--tc);stroke:var(--tcl)}.tc.se{fill:var(--tcs);stroke:var(--ta)}.tc.vi{stroke:var(--ta)}.tc.nt{stroke:var(--ta);stroke-opacity:.55}.tc.bad{stroke:var(--rt)}
 html.hc .tc.vi{fill:#fff4c2}html.hc .tc.nt{stroke-opacity:1}
 .tx{font:600 .47px Geist,-apple-system,sans-serif;text-anchor:middle;fill:var(--tx)}.tx.t2{font-size:.38px}.tx.se,.tx.vi{fill:var(--ta)}.tx.bad{fill:var(--rt)}
@@ -663,7 +667,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Zehner<i>paare</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Zehner<i>paare</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i><u id="wm" hidden></u></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -841,7 +845,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1026,7 +1030,7 @@ showDemo();
 
 // ---- Game ----
 // st: {r: pairs taken away, in this order, n: pairs noted for later}, sel: chosen cell, bad: cells in red after "Prüfen", O: empty cells, E: all pairs that fit
-let P,G,E,O,st,hist=[],sel=-1,bad=null,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+let P,G,E,O,st,hist=[],sel=-1,bad=null,mark=false,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
@@ -1048,7 +1052,7 @@ function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mi
   else again(4)}
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;G=TO.geo(p.mode,p.C,p.R);E=TO.edges(p,G);st={r:[],n:[]};if(state&&state.r&&state.n)st=cp(state);
-  hist=[];sel=-1;bad=null;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];sel=-1;bad=null;mark=false;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
 const cp=s=>({r:s.r.slice(),n:s.n.slice()}),same=(q,a,b)=>q[0]===a&&q[1]===b||q[0]===b&&q[1]===a,edge=(a,b)=>E.find(e=>same([e.a,e.b],a,b));
@@ -1061,6 +1065,8 @@ function render(out,anim){
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+k+"</b> von "+n+" Paaren",k/n);
   // "Prüfen" turns gold when nothing can be taken away any more and the board is not empty
   $("ck").classList.toggle("due",!won&&stuck());
+  // After "Prüfen" found a wrong pair: the ring stays until "Zurück" has reached it
+  const w=mark&&!won?wrongAt():-1;if(w<0)mark=false;$("wm").hidden=w<0;if(w>=0)$("wm").style.setProperty("--w",(w/n).toFixed(4));
   $("un").disabled=!hist.length||won}
 const stuck=()=>!E.some(e=>TO.can(P,O,e));
 function calcCS(){const bd=$("bd"),L=layOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/L.W,(bd.clientHeight-24)/L.H,Z>1?92:76))}
@@ -1122,21 +1128,24 @@ addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWi
 $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;drag={c:cellAt(e),x:e.clientX,y:e.clientY}});
 addEventListener("pointerup",e=>{if(!e.isPrimary||!drag)return;const d=drag;drag=null;if(!won&&!pzAt&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<22)tapCell(d.c)});
 addEventListener("pointercancel",()=>{drag=null});
-$("un").onclick=()=>{if(won||pzAt||!hist.length)return;st=hist.pop();sel=-1;bad=null;render();save()};
+$("un").onclick=()=>{if(won||pzAt||!hist.length)return;const m=mark;st=hist.pop();sel=-1;bad=null;render();save();
+  if(m)toast(mark?"Noch "+times(backN())+" „Zurück“":"Geschafft: Ab hier geht das Feld wieder auf")};
+// How many taps on "Zurück" lead to before the first wrong pair (noted pairs are steps too)
+const backN=()=>{let k=1;while(k<hist.length&&wrongAt(hist[hist.length-k])>=0)k++;return k},times=k=>k===1?"einmal":k+"-mal";
 // The first pair that does not belong together, -1 = everything still works out
-const wrongAt=()=>st.r.findIndex(([a,b])=>P.mate[a]!==b);
+const wrongAt=(s=st)=>s.r.findIndex(([a,b])=>P.mate[a]!==b);
 // Hint (+30 s): takes back everything from the first wrong pair on; otherwise it takes away the easiest pair and says why it is certain
-$("hi").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt();sel=-1;bad=null;hints++;t0-=30000;penFx();tickT();
+$("hi").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt();sel=-1;bad=null;mark=false;hints++;t0-=30000;penFx();tickT();
   st.n=st.n.filter(([a,b])=>P.mate[a]===b);
   if(i>=0){hist.push(cp(st));st.r=st.r.slice(0,i);render();save();return toast("Zurück bis vor das erste falsche Paar")}
   const q=TO.next(P,G,O);if(!q)return;{const L=layOf(P),x=c=>L.X(c)*CS,y=c=>L.Y(c)*CS,m=CS*.6;zShow(Math.min(x(q.a),x(q.b))-m,Math.min(y(q.a),y(q.b))-m,Math.max(x(q.a),x(q.b))+m,Math.max(y(q.a),y(q.b))+m)}
   take(q.a,q.b);if(!won)toast(q.one>=0&&P.v[q.a]!==P.v[q.b]?"Diese "+P.v[q.one]+" hatte nur noch einen Partner":P.v[q.a]+" und "+P.v[q.b]+" gehören zusammen",2600)};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: does the board still work out? Red: the numbers whose partner is gone, and noted pairs that don't belong together. Costs no time
-$("ck").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt(),nb=st.n.filter(([a,b])=>P.mate[a]!==b);sel=-1;bad=new Set(nb.flat());
+$("ck").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt(),nb=st.n.filter(([a,b])=>P.mate[a]!==b);sel=-1;bad=new Set(nb.flat());mark=i>=0;
   if(i>=0)for(let c=0;c<G.n;c++)if(P.v[c]!=null&&!O[c]&&P.mate[c]>=0&&O[P.mate[c]])bad.add(c);
   render();
-  toast(i>=0?"Seit Paar "+(i+1)+" geht das Feld nicht mehr auf. „Zurück“ führt dorthin":nb.length?(nb.length===1?"Ein vorgemerktes Paar gehört":nb.length+" vorgemerkte Paare gehören")+" nicht zusammen":"Bisher stimmt alles, das Feld geht noch auf",3200)};
+  toast(i>=0?(i===st.r.length-1?"Das letzte Paar":"Paar "+(i+1))+" war falsch. Tippe "+times(backN())+" auf „Zurück“":nb.length?(nb.length===1?"Ein vorgemerktes Paar gehört":nb.length+" vorgemerkte Paare gehören")+" nicht zusammen":"Bisher stimmt alles, das Feld geht noch auf",3200)};
 function fin(){if(won||st.r.length<P.sol.length)return;won=true;sel=-1;bad=null;zOff();tEnd=Date.now();drag=null;render(null,true);ls.del("to-game");
   const ms=tEnd-t0,k="to-n-"+gLv,b="to-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
@@ -1145,9 +1154,11 @@ function fin(){if(won||st.r.length<P.sol.length)return;won=true;sel=-1;bad=null;
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
-function save(){if(!P||won)return;ls.set("to-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
+function save(){if(!P||won)return;ls.set("to-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,h:hist.slice(-120),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("to-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&g.st&&Array.isArray(g.st.r)&&Array.isArray(g.st.n)&&Array.isArray(g.p.sol))return g}catch(e){}return null}
-function resume(){if(busy)return;const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k)}
+function resume(){if(busy)return;const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k);
+  // The steps for "Zurück" are saved too; games saved before that get them from the pairs
+  hist=Array.isArray(g.h)?g.h:st.r.map((_,i)=>({r:st.r.slice(0,i),n:[]}));render();save()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
 addEventListener("pagehide",()=>{if(!$("app").hidden)save()});
 // ---- Dialogs ----
@@ -1192,7 +1203,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   '<h3 class="sc">Tasten</h3>'+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt einen Schritt zurück, beliebig oft.",1)+
   hRow(IC("tip",22),"<b>Tipp</b> nimmt ein sicheres Paar weg oder geht vor das erste falsche Paar zurück. Das kostet 30 Sekunden.",1)+
-  hRow(IC("check",22),"<b>Prüfen</b> sagt dir, ob das Feld noch aufgeht. Rot sind Zahlen, deren Partner schon weg ist, und falsche Vormerkungen. Die Taste wird "+(hc?"gelb":"gold")+", wenn kein Paar mehr freie Sicht hat.",1)+
+  hRow(IC("check",22),"<b>Prüfen</b> sagt dir, ob das Feld noch aufgeht, und sonst, wie oft du auf „Zurück“ tippen musst. Ein roter Kreis auf der Linie oben zeigt die Stelle. Rot sind Zahlen, deren Partner schon weg ist, und falsche Vormerkungen. Die Taste wird "+(hc?"gelb":"gold")+", wenn kein Paar mehr freie Sicht hat.",1)+
   '<h3 class="sc">Schwierigkeit</h3>'+
   hRow(dia("leicht",20),"<b>Leicht:</b> Am Anfang gibt es kaum falsche Paare mit freier Sicht.")+
   hRow(dia("mittel",20),"<b>Mittel:</b> Mehr falsche Paare locken. Suche Zahlen, die nur einen Partner haben.")+
@@ -1387,6 +1398,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.2":[{h:"„Prüfen“ zeigt den Weg zurück",t:"Die Meldung nennt, wie oft du auf „Zurück“ tippen musst, und ein roter Kreis auf der Linie oben zeigt die Stelle."}],
   "2026-12-26.1":[{img:"first",h:"Das Spiel „Zehnerpaare“ ist da",t:"Räume das Feld leer, immer zwei Zahlen mit Summe 10. Zehn Spielarten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
