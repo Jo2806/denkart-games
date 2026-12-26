@@ -9,6 +9,8 @@ const glow=b=>{b.classList.remove("hn-p");void b.offsetWidth;b.classList.add("hn
 const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&b.contains(e)};
 let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
 const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
+// Any other key takes the message and the light away; when they appear stays the same (Jo, 2026-12-27)
+document.addEventListener("click",e=>{if($("toast").classList.contains("hn-t")&&e.target.closest&&e.target.closest("button,a,input,select,label,[role=button],[data-i]")){hush();$("hp0").classList.remove("hn-p")}},true);
 const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
 const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
 const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");

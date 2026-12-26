@@ -752,7 +752,8 @@ const DKF=(()=>{const W=window,D=document,R=D.documentElement,get=k=>{try{return
 const T={saphir:{n:262,nc:.052,a:262,ac:.115,al:-.02,g:262,gc:.13,gl:.40,w:.012},smaragd:{n:168,nc:.036,a:88,ac:.095,al:.02,g:160,gc:.085,gl:.36,w:.010},
   amethyst:{n:305,nc:.050,a:315,ac:.110,al:.01,g:308,gc:.13,gl:.41,w:.011},petrol:{n:215,nc:.040,a:190,ac:.095,al:.03,g:215,gc:.080,gl:.40,w:.011},
   espresso:{n:48,nc:.026,a:86,ac:.100,al:.03,g:62,gc:.062,gl:.34,w:.010,nl:78},titan:{n:245,nc:.009,a:245,ac:.080,al:-.01,g:248,gc:.085,gl:.42,w:.004,dk:.035}};
-const LIST=["anthrazit",...Object.keys(T),"kontrast"];
+// Order in the settings (Jo, 2026-12-27)
+const LIST=["anthrazit","titan","saphir","smaragd","amethyst","petrol","espresso","kontrast"];
 // OKLab, so a color keeps its lightness when the hue changes
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055,PI=Math.PI/180;
 function ok([r,g,b]){[r,g,b]=[r,g,b].map(x=>lin(x/255));const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),
@@ -1116,7 +1117,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1641,6 +1642,8 @@ const glow=b=>{b.classList.remove("hn-p");void b.offsetWidth;b.classList.add("hn
 const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&b.contains(e)};
 let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
 const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
+// Any other key takes the message and the light away; when they appear stays the same (Jo, 2026-12-27)
+document.addEventListener("click",e=>{if($("toast").classList.contains("hn-t")&&e.target.closest&&e.target.closest("button,a,input,select,label,[role=button],[data-i]")){hush();$("hp0").classList.remove("hn-p")}},true);
 const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
 const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
 const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
@@ -1862,6 +1865,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.3":[{h:"Hinweis macht schneller Platz",t:"Die Sprechblase zum Fragezeichen verschwindet, sobald du eine andere Taste drückst."}],
   "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."},{h:"Podest in Gold, Silber und Bronze",t:"In den Bestenlisten sehen die ersten drei Plätze jetzt in jedem Theme gleich aus."}],
   "2026-12-27.1":[{h:"Acht Themes, hell und dunkel",t:"In den Einstellungen der Startseite wählst du dein Theme, zum Beispiel Saphir, Smaragd oder Titan, jeweils dunkel oder hell. Es gilt auch hier."}],
   "2026-12-26.9":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
