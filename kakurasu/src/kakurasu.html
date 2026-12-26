@@ -1092,7 +1092,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   '<p>Setze Gewichte auf die Plätze, bis jede Summe am Rand stimmt. In einer Zeile zählt ein Gewicht so viel, wie oben über seiner Spalte steht. In einer Spalte zählt es so viel, wie links vor seiner Zeile steht.</p>'+helpEx()+
   '<p>In der ersten Zeile des Beispiels liegen Gewichte unter der 2 und der 3, also ist die Summe 5.</p>'+
-  hRow(hSv(ring(5,9)),"<b>Ring:</b> Er füllt sich, je mehr schon in der Zeile oder Spalte liegt.")+
+  hRow(hSv(ring(6,12)),"<b>Ring:</b> Er zeigt genau, wie viel von der Summe schon liegt. Bei 6 von 12 ist er halb voll.")+
   hRow(hSv(ring(9,9)),"<b>Geschlossener Ring:</b> Die Summe stimmt. Trotzdem können es noch die falschen Gewichte sein.")+
   hRow(hSv(ring(10,9,{bad:true})),"<b>Roter Ring:</b> Es liegt zu viel in der Zeile oder Spalte.")+
   '<h3 class="sc">Bedienung</h3>'+

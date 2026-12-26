@@ -4,7 +4,7 @@ const MD={
   classic:{n:"Klassisch",d:"Gewichte setzen, bis alle Summen stimmen",r:""},
   daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   eigen:{n:"Freie Gewichte",d:"Am Rand stehen Gewichte von 1 bis 12",r:"Am Rand stehen nicht die Zahlen der Reihe nach, sondern beliebige Gewichte von 1 bis 12. Auf jeder Seite kommt jedes Gewicht höchstens einmal vor."},
-  gegen:{n:"Gegengewichte",d:"Manche Gewichte ziehen etwas ab",r:"Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein."},
+  gegen:{n:"Gegengewichte",d:"Manche Gewichte ziehen etwas ab",r:"Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein. Ein gestrichelter Ring heißt: Im Moment zählt es zu viel, aber das lässt sich noch ausgleichen."},
   verdeckt:{n:"Verdeckte Summen",d:"Einige Summen am Rand fehlen",r:"Ringe mit Fragezeichen verraten ihre Summe nicht. Die übrigen Summen reichen für genau eine Lösung."},
   geheim:{n:"Geheime Gewichte",d:"Gemischt, und einige musst du herausfinden",r:"Am Rand stehen die Zahlen ab 1 in gemischter Reihenfolge, jede einmal. Einige fehlen. Tippe auf ein Fragezeichen, um deine Zahl einzutragen. Der Ring zählt nur Gewichte, deren Zahl schon dasteht."},
   schwer:{n:"Doppelt schwer",d:"Felder mit ×2 zählen doppelt",r:"Auf einem Platz mit ×2 zählt ein Gewicht doppelt, in der Zeile und in der Spalte."},
@@ -42,11 +42,14 @@ function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.
   return(neg?'<ellipse cy="'+gf(y-h/2-.02)+'" rx="'+gf(w*.8)+'" ry="'+gf(h*.68)+'" fill="none" stroke="'+(on?"var(--gwf)":"var(--gw2)")+'" stroke-width="'+(on?.055:.035)+'"/><path d="M0 '+gf(y+h*.18)+'v.1" stroke="var(--gw2)" stroke-width=".035"/>'
     :'<path d="M'+gf(-w*.72)+" "+gf(y-h)+"H"+gf(w*.72)+"L"+gf(w*.9)+" "+gf(y)+"H"+gf(-w*.9)+'Z" fill="'+(q?"none":"var(--gww)")+'" stroke="'+c+'" stroke-width="'+(on?.05:.03)+'" stroke-linejoin="round"'+(q?' stroke-dasharray=".07 .06"':"")+'/><path d="M'+gf(-w*.26)+" "+gf(y-h)+"v-.05q0-.06 .06-.06h"+gf(w*.52-.12)+'q.06 0 .06 .06v.05" fill="none" stroke="'+c+'" stroke-width=".03"/>')
     +gt(0,y-h/2+(neg?-.02:.015),q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
-// Sum in a ring that fills up. cur: what lies there, u: there is a weight without a number, bad: too much
-function ring(cur,s,o={}){const r=.4,U=2*Math.PI*r,col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"";
-  if(s==null)return'<circle r="'+r+'" fill="none" stroke="var(--gwr)" stroke-width=".04" stroke-dasharray=".09 .08"/>'+gt(0,0,"?",.34,"var(--gwl)");
-  const ok=cur===s&&!o.u,bad=o.bad,p=ok?1:s>0?Math.max(0,Math.min(.97,cur/s)):0,n=String(s).replace("-","−");
-  return sel+'<circle r="'+r+'" fill="none" stroke="var(--gwr)" stroke-width=".055"/>'+(p>0||bad?'<circle r="'+r+'" fill="none" stroke="'+(bad?"var(--gwe)":col)+'" stroke-width="'+(ok?.085:.07)+'" stroke-linecap="'+(ok||bad?"butt":"round")+'" stroke-dasharray="'+gf((bad?1:p)*U)+' 9" transform="rotate(-90)"/>':"")+gt(0,0,n,n.length>2?.3:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")}
+// Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
+// straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
+// bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed
+const RR=.4,arcS=(q,c,w)=>{const a=2*Math.PI*q;return'<path class="ga" d="M0 '+-RR+"A"+RR+" "+RR+" 0 "+(q>.5?1:0)+" 1 "+(RR*Math.sin(a)).toFixed(4)+" "+(-RR*Math.cos(a)).toFixed(4)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'};
+function ring(cur,s,o={}){const col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"",ci=(c,w,x)=>'<circle r="'+RR+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(x||"")+"/>";
+  if(s==null)return ci("var(--gwr)",.04,' stroke-dasharray=".09 .08"')+gt(0,0,"?",.34,"var(--gwl)");
+  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−");
+  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,0,n,n.length>2?.3:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")}
 // Can no weight make the sum smaller again? Only then too much is really too much
 const tooMuch=(l,a,s)=>s!=null&&a>s&&!l.w.some(x=>x<0);
 // st: state. opt: u = px per place, won, err / hin: sets of places (wrong, just set by a hint; behind the places the entered weights),
