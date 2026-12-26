@@ -160,6 +160,7 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 :root{--gwd:#b3b0a8;--gw1:#d5c7a3;--gw2:#8fb8dc;--gwg:#d9bd7c;--gwk:#1b1c1e;--gwo:#4b4d53;--gwq:#2b2c30;--gww:#3a3c41;--gwl:#6a6c73;--gwt:#ece8df;--gwr:#45474d;--gwx:#74767d;--gwe:#e5695f;--gwf:#6fa8dc;--gwb:#1b1c1e}
 html.lt{--gwd:#5c5f69;--gw1:#7a6a45;--gw2:#2f6fa8;--gwg:#a87c1e;--gwk:#fff;--gwo:#aeb1ba;--gwq:#d9dbe0;--gww:#dfe1e6;--gwl:#9fa3ad;--gwt:#1d1e22;--gwr:#c6c8cf;--gwx:#8a8d96;--gwe:#c23b2c;--gwf:#2f6fc0;--gwb:#f0f0f2}
 html.hc{--gwd:#333;--gw1:#000;--gw2:#0b4fc4;--gwg:#000;--gwk:#fff;--gwo:#555;--gwq:#b5b5b5;--gww:#fff;--gwl:#000;--gwt:#000;--gwr:#a0a0a0;--gwx:#5a5a5a;--gwe:#d0021b;--gwf:#0b4fc4;--gwb:#fff}
+html.hc .gsh{display:none}
 .gwt{font-family:Geist,-apple-system,sans-serif;font-weight:600;text-anchor:middle}
 .ahi,.aer{fill:none}.aer{stroke:var(--gwe)}.ahi{stroke:var(--hin);animation:ahi 1.8s ease-out both}@keyframes ahi{0%,40%{opacity:1}100%{opacity:0}}
 .eb.on{fill:var(--gwb)}
@@ -639,6 +640,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gwsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></svg>
 <section id="start">
   <div class="stt"><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
   <h1 aria-label="Gewichte"><span class="l1" aria-hidden="true">Ge<i>wichte</i></span><span class="l2" aria-hidden="true"><s></s><span>Denk<i>art</i></span></span></h1>
@@ -871,7 +873,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -939,11 +941,13 @@ const plate=(col,s=1)=>{const r=.36*s;return'<circle r="'+gf(r)+'" fill="'+col+'
 const notch='<path d="M-.36 0H-.12M.12 0H.36" stroke="var(--gwb)" stroke-width=".05"/>';
 function weightS(v,o={}){const c=o.err?"var(--gwe)":v===4?"var(--gw2)":o.won?"var(--gwg)":"var(--gw1)";
   return v===3?'<g transform="translate(.1 .1)">'+plate(c,.8)+'</g><circle cx="-.1" cy="-.1" r=".34" fill="var(--gwb)"/><g transform="translate(-.1 -.1)">'+plate(c,.8)+"</g>":plate(c,o.s||1)+(v===4&&!o.mini?notch:"")}
-// Weight at the edge, larger the more it weighs; negative ones are balloons. t: number or null (still to find), own: entered by the player
-function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.36,on=o.on,c=on?"var(--gwf)":"var(--gwl)",q=t==null,neg=t<0,F=mx>9?.29:.32;
+// Weight at the edge, larger the more it weighs: steel with a brass handle and edge (Jo, 2026-12-26); negative ones are balloons.
+// The shine is a layer of its own (gradient #gwsh in the page), not in Kontrast. t: number or null (still to find), own: entered by the player
+function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,on=o.on,c=on?"var(--gwf)":"var(--gwl)",q=t==null,neg=t<0,h=neg?.34+.2*a:.36+.2*a,w=neg?.3+.24*a:.3+.16*a,y=.36,F=mx>9?.29:.32;
+  const d='d="M'+gf(-w*.74)+" "+gf(y-h)+"H"+gf(w*.74)+"L"+gf(w*.92)+" "+gf(y)+"H"+gf(-w*.92)+'Z"',b='fill="none" stroke="var(--gw1)"';
   return(neg?'<ellipse cy="'+gf(y-h/2-.02)+'" rx="'+gf(w*.8)+'" ry="'+gf(h*.68)+'" fill="none" stroke="'+(on?"var(--gwf)":"var(--gw2)")+'" stroke-width="'+(on?.055:.035)+'"/><path d="M0 '+gf(y+h*.18)+'v.1" stroke="var(--gw2)" stroke-width=".035"/>'
-    :'<path d="M'+gf(-w*.72)+" "+gf(y-h)+"H"+gf(w*.72)+"L"+gf(w*.9)+" "+gf(y)+"H"+gf(-w*.9)+'Z" fill="'+(q?"none":"var(--gww)")+'" stroke="'+c+'" stroke-width="'+(on?.05:.03)+'" stroke-linejoin="round"'+(q?' stroke-dasharray=".07 .06"':"")+'/><path d="M'+gf(-w*.26)+" "+gf(y-h)+"v-.05q0-.06 .06-.06h"+gf(w*.52-.12)+'q.06 0 .06 .06v.05" fill="none" stroke="'+c+'" stroke-width=".03"/>')
-    +gt(0,y-h/2+(neg?-.02:.015),q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
+    :'<path d="M'+gf(-w*.26)+" "+gf(y-h)+"v-.05q0-.06 .06-.06h"+gf(w*.52-.12)+'q.06 0 .06 .06v.05" '+b+' stroke-width=".045"/><path '+d+' fill="'+(q?"none":"var(--gww)")+'" stroke="'+c+'" stroke-width="'+(on?.05:.022)+'" stroke-linejoin="round"'+(q?' stroke-dasharray=".07 .06"/>':'/><path class="gsh" '+d+' fill="url(#gwsh)"/><path d="M'+gf(-w*.72)+" "+gf(y-h+.02)+"H"+gf(w*.72)+'" '+b+' stroke-width=".04"/>'))
+    +gt(0,neg?y-h/2-.02:.375-h/2,q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
 // Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
 // bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.

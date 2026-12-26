@@ -37,11 +37,13 @@ const plate=(col,s=1)=>{const r=.36*s;return'<circle r="'+gf(r)+'" fill="'+col+'
 const notch='<path d="M-.36 0H-.12M.12 0H.36" stroke="var(--gwb)" stroke-width=".05"/>';
 function weightS(v,o={}){const c=o.err?"var(--gwe)":v===4?"var(--gw2)":o.won?"var(--gwg)":"var(--gw1)";
   return v===3?'<g transform="translate(.1 .1)">'+plate(c,.8)+'</g><circle cx="-.1" cy="-.1" r=".34" fill="var(--gwb)"/><g transform="translate(-.1 -.1)">'+plate(c,.8)+"</g>":plate(c,o.s||1)+(v===4&&!o.mini?notch:"")}
-// Weight at the edge, larger the more it weighs; negative ones are balloons. t: number or null (still to find), own: entered by the player
-function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.36,on=o.on,c=on?"var(--gwf)":"var(--gwl)",q=t==null,neg=t<0,F=mx>9?.29:.32;
+// Weight at the edge, larger the more it weighs: steel with a brass handle and edge (Jo, 2026-12-26); negative ones are balloons.
+// The shine is a layer of its own (gradient #gwsh in the page), not in Kontrast. t: number or null (still to find), own: entered by the player
+function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,on=o.on,c=on?"var(--gwf)":"var(--gwl)",q=t==null,neg=t<0,h=neg?.34+.2*a:.36+.2*a,w=neg?.3+.24*a:.3+.16*a,y=.36,F=mx>9?.29:.32;
+  const d='d="M'+gf(-w*.74)+" "+gf(y-h)+"H"+gf(w*.74)+"L"+gf(w*.92)+" "+gf(y)+"H"+gf(-w*.92)+'Z"',b='fill="none" stroke="var(--gw1)"';
   return(neg?'<ellipse cy="'+gf(y-h/2-.02)+'" rx="'+gf(w*.8)+'" ry="'+gf(h*.68)+'" fill="none" stroke="'+(on?"var(--gwf)":"var(--gw2)")+'" stroke-width="'+(on?.055:.035)+'"/><path d="M0 '+gf(y+h*.18)+'v.1" stroke="var(--gw2)" stroke-width=".035"/>'
-    :'<path d="M'+gf(-w*.72)+" "+gf(y-h)+"H"+gf(w*.72)+"L"+gf(w*.9)+" "+gf(y)+"H"+gf(-w*.9)+'Z" fill="'+(q?"none":"var(--gww)")+'" stroke="'+c+'" stroke-width="'+(on?.05:.03)+'" stroke-linejoin="round"'+(q?' stroke-dasharray=".07 .06"':"")+'/><path d="M'+gf(-w*.26)+" "+gf(y-h)+"v-.05q0-.06 .06-.06h"+gf(w*.52-.12)+'q.06 0 .06 .06v.05" fill="none" stroke="'+c+'" stroke-width=".03"/>')
-    +gt(0,y-h/2+(neg?-.02:.015),q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
+    :'<path d="M'+gf(-w*.26)+" "+gf(y-h)+"v-.05q0-.06 .06-.06h"+gf(w*.52-.12)+'q.06 0 .06 .06v.05" '+b+' stroke-width=".045"/><path '+d+' fill="'+(q?"none":"var(--gww)")+'" stroke="'+c+'" stroke-width="'+(on?.05:.022)+'" stroke-linejoin="round"'+(q?' stroke-dasharray=".07 .06"/>':'/><path class="gsh" '+d+' fill="url(#gwsh)"/><path d="M'+gf(-w*.72)+" "+gf(y-h+.02)+"H"+gf(w*.72)+'" '+b+' stroke-width=".04"/>'))
+    +gt(0,neg?y-h/2-.02:.375-h/2,q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
 // Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
 // bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.
