@@ -1192,7 +1192,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1528,7 +1528,10 @@ const MD={classic:{n:"Klassisch",d:"Gerade Schiffe, Zahlen am Rand"},riff:{n:"Ri
   flow:{n:"Strömung",d:"Pfeile zeigen zum nächsten Schiff"},colors:{n:"Farbflotten",d:"Zwei Flotten in zwei Farben"},secret:{n:"Unbekannte Flotte",s:"Unbekannt",d:"Welche Schiffe es gibt, ist geheim"},
   daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},duel:{n:"Duell",d:"Gegen den Computer"},duel3:{n:"Duell 3 Schüsse",d:"Drei Schüsse, Antwort nur als Summe"}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Anderes Spielfeld",["riff","ring"]],["Andere Hinweise",["hidden","sonar","flow"]],["Andere Schiffe",["tetris","colors","secret"]],["Ganz anders",["duel","duel3"]]],MDK=GRP.flatMap(g=>g[1]);
+// "Duell 3 Schüsse" is taken out until it is finished (Jo, 2026-12-26). All of its code stays. To bring it back, put "duel3" behind
+// "duel" in the next line, everything else follows from DUEL3; then its entry and picture in "Über Denkart" (see README, "Duell 3 Schüsse").
+// Until then a game already begun can be played to its end, and its high scores and statistics stay stored.
+const GRP=[["Original",["classic","daily"]],["Anderes Spielfeld",["riff","ring"]],["Andere Hinweise",["hidden","sonar","flow"]],["Andere Schiffe",["tetris","colors","secret"]],["Ganz anders",["duel"]]],MDK=GRP.flatMap(g=>g[1]),DUEL3=MDK.includes("duel3");
 // Highscore key: the classic lists keep their old keys (sv-hs-klein ...), the other types get their own lists
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const ROCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 16.8L5.6 9.6L10.9 5.2L17.3 7.4L20.8 13.6L17.6 19.2L7.4 19.9Z" fill="var(--k1)" stroke="var(--k2)" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 9.6L10.6 11.2L17.3 7.4M10.6 11.2L11.6 19.6" fill="none" stroke="var(--k3)" stroke-width=".9"/><path d="M8.3 9.2L12.6 7.6" stroke="var(--k4)" stroke-width="1.2" stroke-linecap="round"/></svg>';
@@ -1677,7 +1680,7 @@ function loadCfg(){try{const c=JSON.parse(ls.get("sv-cfg"));
   if(c&&c.cnt&&c.size>=5&&c.size<=14&&GV[c.diff]!==undefined&&SIZES.every(L=>Number.isInteger(c.cnt[L])&&c.cnt[L]>=0&&c.cnt[L]<=4)&&SIZES.some(L=>c.cnt[L]>0)){
     // Settings saved before game sizes existed: pick the size whose default fleet matches, otherwise "Groß"
     if(!SZ[c.sz])c.sz=SZK.find(k=>k!=="gross"&&SIZES.every(L=>SZ[k].cnt[L]===c.cnt[L]))||"gross";
-    if(!MD[c.md])c.md="classic";if(!["Leicht","Mittel","Schwer"].includes(c.ai))c.ai="Mittel";if(typeof c.asst!=="boolean")c.asst=true;
+    if(c.md==="duel3"&&!DUEL3)c.md="duel";if(!MD[c.md])c.md="classic";if(!["Leicht","Mittel","Schwer"].includes(c.ai))c.ai="Mittel";if(typeof c.asst!=="boolean")c.asst=true;
     return c}}catch(e){}
   return JSON.parse(JSON.stringify(DEF))}
 let cfg=loadCfg();
@@ -2401,7 +2404,7 @@ function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"
 function endOff(){$("app").classList.remove("end");$("endb").hidden=true}
 function endOpen(){showM(endHtml);const h=$("mb").querySelector(".hl");if(h){const p=h.closest(".hst"),r=p.getBoundingClientRect(),z=r.height/p.offsetHeight||1;p.scrollTop=Math.max(0,(h.getBoundingClientRect().top-r.top)/z+p.scrollTop-p.clientHeight/2+17)}}
 $("res").onclick=endOpen;$("finh").onclick=showStart;$("fina").onclick=()=>DU?newDuel():newGame();
-function newDuel(){closeM();if(cfg.md!=="duel3")cfg.md=DU&&DU.v3?"duel3":"duel";saveCfg();duStart()}
+function newDuel(){closeM();if(!DUEL3||cfg.md!=="duel3")cfg.md=DUEL3&&DU&&DU.v3?"duel3":"duel";saveCfg();duStart()}
 function closeM(){HELP.stop();$("mb").className="hbox";$("mo").hidden=true}
 // Highscores (stored locally in the browser): one independent list of 20 places per game size, ranked by time
 const HS_N=20;
@@ -2425,7 +2428,7 @@ function showSol(k0,i){const e=hsLoad(k0)[i];if(!e||typeof e.g!=="string")return
 $("sp").onclick=()=>{$("sp").hidden=true};
 const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),one:m=>m==="daily",list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("sv-hs-"+hk(m,z),"[]"),name:(m,z)=>hsName(m,z),icon:m=>exSVG(m),
   main:(e,m)=>/^duel/.test(m)?e.s+(m==="duel3"?e.s===1?" Zug":" Züge":e.s===1?" Schuss":" Schüsse"):fm1(e.t),sub:e=>"<span>"+e.z+"×"+e.z+" · Schiffe "+fleetTxt(e.f)+"</span>",pod:e=>"<span>"+fleetTxt(e.f)+"</span>",
-  best:(e,m)=>/^duel/.test(m)?e.s+(m==="duel3"?" Z.":" S."):fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielvarianten, bei Duellen die wenigsten Schüsse (S.) oder Züge (Z.). Tippen öffnet die Liste.",
+  best:(e,m)=>/^duel/.test(m)?e.s+(m==="duel3"?" Z.":" S."):fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielvarianten, "+(DUEL3?"bei Duellen die wenigsten Schüsse (S.) oder Züge (Z.)":"beim Duell die wenigsten Schüsse (S.)")+". Tippen öffnet die Liste.",
   tap:e=>typeof e.g==="string"&&e.g.length===e.z*e.z,tip:()=>"Antippen zeigt die Lösung",show:(m,z,i)=>showSol(hk(m,z),i),
   note:m=>"Schiffe: Länge, hochgestellt die Anzahl (5<sup>2</sup> = zwei 5er)"+(m==="duel3"?"<br>Sortiert nach Zügen, dann Zeit":m==="duel"?"<br>Sortiert nach Schüssen, dann Zeit":"")};
 // ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
@@ -2493,7 +2496,7 @@ function thSet(t){const r=document.documentElement;
 function settings(){const tg=(id,on,t)=>'<button class="tgl'+(on?" on":"")+'" id="'+id+'" role="switch" aria-checked="'+(on?"true":"false")+'"><span class="sw"></span>'+t+"</button>";
   showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung und Uhr stellst du auf der Startseite von Denkart Games ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p>'+
     '<div class="lbl">Duell</div><div class="df" style="margin-bottom:10px">'+AIS.map(a=>'<button class="len'+(a===(cfg.ai||"Mittel")?" on":"")+'" data-sai="'+a+'">'+a+"</button>").join("")+"</div>"+
-    '<button class="swr" id="sast" role="switch" aria-checked="'+(cfg.asst!==false)+'"><span><b>Assistenz</b><small>Bei Duell 3 Schüsse: sichere Felder und Wärmekarte.</small></span><i></i></button>'+
+    (!DUEL3&&!(loadGame()||{D:{}}).D?.v3?"":'<button class="swr" id="sast" role="switch" aria-checked="'+(cfg.asst!==false)+'"><span><b>Assistenz</b><small>Bei Duell 3 Schüsse: sichere Felder und Wärmekarte.</small></span><i></i></button>')+
     (DU&&DU.phase==="play"?'<button class="main ghost" id="dgv" style="margin-top:6px">Laufendes Duell aufgeben</button>':""));thSet(thGet())}
 $("xs0").onclick=settings;
 $("bk").onclick=()=>pzHome();
@@ -2630,7 +2633,7 @@ function helpData(){const u=20,o0=16,S=[7,3,5,0,2, 0,0,0,0,0, 2,0,0,0,4, 0,0,0,0
     vm:{duel:{t:P(h3("Schießen:")+"Oben ist das Feld des Gegners, unten deine Flotte. Wer dran ist, dessen Feld ist hell und umrandet. Tippe auf das Gegnerfeld, um zu schießen.",h3("Treffer:")+"Du darfst noch einmal schießen. Das gilt auch für den Computer.",h3("Versenkt:")+"Das Schiff wird aufgedeckt, und die Felder ringsum werden als Wasser markiert.",h3("Wasser:")+"Der andere ist dran. Wer zuerst alle Schiffe versenkt, gewinnt.",h3("Gegner:")+"Leicht schießt meist zufällig. Mittel sucht im Schachbrettmuster und verfolgt Treffer. Schwer rechnet aus, wo deine Schiffe am wahrscheinlichsten liegen.",h3("Bestenliste:")+"Es zählen die wenigsten Schüsse, danach die Zeit.")},
       duel3:{t:P(h3("Aufstellen:")+"Wische mit dem Finger in einer Linie über die Felder, und dort liegt ein Schiff. „Zufällig“ stellt alles auf einmal auf.",h3("Zielen:")+"Tippe drei Felder an, dann auf „Feuer!“. Auch schon beschossene Felder gehen: Ein zweiter Schuss verrät mehr über die Summe.",h3("Antwort:")+"Sie nennt die Treffer mit der Schiffslänge, aber nicht, welches Feld getroffen hat. Die drei Felder bekommen die Nummer des Zuges.",h3("Notizen:")+"Mit Wasser und Schiff trägst du ein, was du herausgefunden hast. Notizen sind halb durchsichtig, sicher Bekanntes ist voll gefärbt. Widersprüche werden rot umrandet.",h3("Flotte:")+"Jeder Treffer steht mit seiner Zugnummer im getroffenen Schiff unter dem Feld. Tippst du die Nummer an, wandert sie ins nächste gleich lange Schiff. Versenkte Schiffe leuchten rot.",h3("Hilfen:")+"Ein grünes Häkchen heißt, dieses Feld steht sicher fest. Karte zeigt, wo die übrigen Schiffe am wahrscheinlichsten liegen.",h3("Logbuch:")+"Tippe auf einen alten Zug, um seine drei Felder und die Antwort wieder zu sehen.",h3("Bestenliste:")+"Es zählen die wenigsten Züge bis zum Sieg.")},
       colors:{t:"Ein Schiff bekommt seine Farbe, sobald es ganz eingetragen ist."}},
-    how:"Wähle unten ein Teil und tippe auf das Feld, in das es gehört. Beide Duelle spielst du anders, das steht bei den Spielvarianten.",
+    how:"Wähle unten ein Teil und tippe auf das Feld, in das es gehört. "+(DUEL3?"Beide Duelle spielst":"Das Duell spielst")+" du anders, das steht bei den Spielvarianten.",
     ops:[{ic:pc(7),n:"Teil setzen",s:"Erst das Teil, dann das Feld",
         film:{kc:"o",keys:K,st:[{b:B(),t:"Oben links beginnt ein Schiff. Die runde Seite zeigt nach außen, nach rechts geht es weiter."},{b:B(),k:3,on:[3],t:"Wähle unten das Mittelstück."},{b:B({1:3}),p:F(1),on:[3],t:"Tippe auf das Feld daneben."},{b:B(a),p:F(2),on:[4],t:"Dann das Ende rechts daneben. In der Spalte daneben steht eine 0, also ist hier Schluss."}]}},
       {ic:'<span style="color:var(--wa)">'+IC("water",30)+"</span>",n:"Wasser eintragen",s:"Über mehrere Felder wischen",
@@ -2727,7 +2730,9 @@ const WN_PIC={
 };
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
 const SX={p:"sv-",now:()=>gameDaily?"daily":gameMd,lab:["Spiele","Spiel","Spiele"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Vorgaben",lv:["Leicht","Mittel","Schwer"].map(k=>[k,VG[k]]),icon:k=>exSVG(k),
-  lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},
+  lists:()=>(DUEL3?MDK:[...MDK,"duel3"]).flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},
+  // Taken out, but still shown to those who have played it, so that the sums stay right
+  old:C=>!DUEL3&&C.some(c=>c.m==="duel3"&&c.n)?["duel3"]:[],
   // Duels have their own counters: won and lost per opponent, without the size
   count:()=>VO.map(l=>({l,n:+ls.get("sv-n-"+l)||0,b:+ls.get("sv-b-"+l)||0})).concat(["duel","duel3"].map(m=>AIS.reduce((s,a)=>{try{const o=JSON.parse(ls.get("sv-"+m+"-"+a))||{};s.w+=+o.w||0;s.n+=(+o.w||0)+(+o.l||0)}catch(e){}return s},{m,n:0,w:0})))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
@@ -2754,7 +2759,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
     for(const M of[D.o,D.a])for(const q in M){const[m,z,l]=q.split("|");if(!MD[m]||f&&m!==f)continue;(R[q]=R[q]||{m,z,l,L:[]}).L.push(M[q])}
     for(const c of C)if(c.m&&c.z&&c.n&&(!f||c.m===f)){const q=c.m+"|"+c.z+"|"+c.l;(R[q]=R[q]||{m:c.m,z:c.z,l:c.l,L:[]}).c=c}
     const A=Object.values(R).map(r=>{const s=Object.assign(sum(r.L),{m:r.m,z:r.z,lv:r.l});if(r.c){s.n=Math.max(s.n,r.c.n);if(r.c.b)s.l=Math.min(s.l||1/0,r.c.b)}return s});
-    const by=(k,v)=>sum(A.filter(e=>e[k]===v)),types=MDK.map(m=>{const s=by("m",m),c=C.find(c=>c.m===m&&!c.z);if(c){s.n=Math.max(s.n,c.n);s.cw=c.w;s.cv=c.n-c.w}return[m,s]});
+    const by=(k,v)=>sum(A.filter(e=>e[k]===v)),types=(SX.old?MDK.concat(SX.old(C)):MDK).map(m=>{const s=by("m",m),c=C.find(c=>c.m===m&&!c.z);if(c){s.n=Math.max(s.n,c.n);s.cw=c.w;s.cv=c.n-c.w}return[m,s]});
     const lv=SX.lv.map(([k])=>{const s=by("lv",k),c=f?null:C.find(c=>!c.m&&c.l===k);if(c){s.n=Math.max(s.n,c.n);if(c.b)s.l=Math.min(s.l||1/0,c.b)}return s});
     const T=sum(A.concat(lv.map(s=>({l:s.l})))),du=types.filter(x=>x[1].cw!==undefined),nd=sum(A.filter(e=>!du.some(x=>x[0]===e.m))).n;
     T.n=Math.max(nd,lv.reduce((x,s)=>x+s.n,0))+du.reduce((x,t)=>x+t[1].n,0);
@@ -2804,6 +2809,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.9":[{h:"Duell 3 Schüsse macht Pause",t:"Diese Spielvariante ist noch nicht fertig und kommt vielleicht später zurück. Ein angefangenes Spiel kannst du noch zu Ende spielen."}],
   "2026-12-26.8":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
   "2026-12-26.7":[{h:"Ruhiger beim Drehen",t:"Drehst du das Handy, erscheint keine Queransicht mehr. Das Bild blendet kurz aus und steht dann wieder aufrecht."}],
   "2026-12-26.6":[{h:"„Prüfen“ sagt es klarer",t:"Hast du noch nichts eingetragen, steht das jetzt auch da. Und die Meldungen lauten in allen Spielen gleich."}],
