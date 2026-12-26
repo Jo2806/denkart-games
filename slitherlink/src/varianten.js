@@ -66,7 +66,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
   if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});
   for(const v of p.must||[])s+=dot(v,"rst"+(cnt(v)===2?" ok":""),mini?.27:.16,mini?.09:.06);
   for(const[v,b]of p.beads||[])s+=dot(v,"rp"+b,mini?.27:.17,mini?.09:.055);
-  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'"'+(opt.won?' class="won"':mini?' class="mini"':"")+">"+s+"</svg>"}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
 // The order is fixed and separate from GRP, so new types don't change earlier days

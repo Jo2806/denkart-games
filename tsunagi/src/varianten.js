@@ -78,7 +78,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
   const mid=e=>{const[a,d]=g.E[e];return[g.P[a][0]+A[d][0]*.5,g.P[a][1]+A[d][1]*.5,d]};
   for(const e of p.walls||[]){const[x,y,d]=mid(e),[a,b]=A[d],q=[x-b*.45,y+a*.45,x+b*.45,y-a*.45];s+=line(...q,"wl1",f(mini?.2:.15));if(!mini)s+=line(...q,"wl2",f(.16),' stroke-dasharray="'+f(.03)+" "+f(.19)+'" stroke-dashoffset="'+f(-.21)+'"')}
   for(const[e,v]of p.dio||[]){const[x,y,d]=mid(e);s+='<g transform="translate('+X(x)+" "+X(y)+") rotate("+(d*360/K+(v?180:0))+") scale("+(u*(mini?1.4:1)).toFixed(2)+')"><path class="dio" d="M-.1-.15L.16 0L-.1 .15Z"/></g>'}
-  if(opt.cal)s+='<g transform="translate('+(W-24)+' 2)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="18.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1b1c1e" font-family="Geist,sans-serif">'+new Date().getDate()+"</text></g>";
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ts'+(opt.won?" won":mini?" mini":"")+'"'+(p.mode==="randlos"?' style="overflow:hidden"':"")+">"+s+"</svg>"}
 // Steps from the server, along the cables
 function far(p,g,T){const w=Array(g.n).fill(0),seen=new Set(p.srv),q=[...p.srv],ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]]));

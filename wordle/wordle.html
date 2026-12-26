@@ -879,7 +879,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1470,6 +1470,10 @@ const DEMO={
 };
 // Final rows per board: [word, marks, lie index]
 function demoRows(md){const D=DEMO[md];return D.b.map(a=>{const out=[];for(let r=0;r<D.g.length;r++){const g=D.g[r],m=scoreG(g,a,-1);let l=-1;if(D.k==="lie"&&D.l[r]>=0){l=D.l[r];m[l]=m[l]==="c"?"p":m[l]==="p"?"a":"c"}out.push([g,m,l]);if(g===a)break}return out})}
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement.classList.contains("lt"),A=lt?"#8b8e96":"#3a3b3f",C={c:lt?"#4e9a5f":"#4f7a5a",p:lt?"#c9a133":"#a98a3f",a:A};
   let s='<rect width="50" height="50" rx="8" fill="'+(lt?"#f1f2f4":"#26272a")+'"/>';
   const draw=(rs,x0,y0,w,h)=>{const n=5,rr=Math.max(3,rs.length),cs=Math.min((w-(n-1)*1.2)/n,(h-(rr-1)*1.2)/rr),gw=n*cs+(n-1)*1.2,gh=rs.length*cs+(rs.length-1)*1.2,ox=x0+(w-gw)/2,oy=y0+(h-gh)/2;
@@ -1483,7 +1487,7 @@ function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement
   if(B.length===1){if(D.k==="cnt"){draw(B[0],5,6,32,38);B[0].forEach(([g,m],r)=>{const y=6+(38-(B[0].length*5.2))/2+r*7.6+2.6;s+='<circle cx="41" cy="'+(y).toFixed(1)+'" r="2" fill="#4f7a5a"/><circle cx="46" cy="'+(y).toFixed(1)+'" r="2" fill="#a98a3f"/>'})}else draw(B[0],6,6,38,38)}
   else if(B.length===2){draw(B[0],4,6,20,38);draw(B[1],26,6,20,38)}
   else B.forEach((rs,q)=>draw(rs,4+(q%2)*22,4+Math.floor(q/2)*22,20,20));
-  return'<svg viewBox="0 0 50 50" aria-hidden="true">'+s+"</svg>"}
+  const x='<svg viewBox="0 0 50 50" aria-hidden="true">'+s+"</svg>";return md==="tag"?calTag(x,.8125):x}
 let demoRun=0;
 function showDemo(){const Dm=$("demo");if(!Dm)return;const md=cfgMd;if(Dm.dataset.m===md)return;Dm.dataset.m=md;const run=++demoRun;
   const D=DEMO[md],B=demoRows(md),cnt=D.k==="cnt",rev=D.k==="rev";Dm.className=B.length>1?"k"+B.length:"";
@@ -1620,6 +1624,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Kalenderblatt beim Wort des Tages",t:"In der Liste der Spielarten zeigt es jetzt ein Kalenderblatt mit dem heutigen Datum, wie das Tagesrätsel in allen Spielen."}],
   "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],

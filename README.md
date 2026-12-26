@@ -14,7 +14,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `wordle/` | Wordle |
 | `schiffe/` | Bimaru (called Schiffe until 2026-12-24, before that "Schiffe versenken"; folder and keys keep the old name) |
 | `slitherlink/` | Slitherlink, one closed way (draft name "Rundweg"). Edit the files in `src/`, then run `./build.sh <version>`; it writes `slitherlink.html` |
-| `kakuro/` | Kakuro in nine variants. Edit `kakuro.html` directly |
+| `kakuro/` | Kakuro in ten variants. Edit `kakuro.html` directly |
 | `kazu/` | Kazu, reach a number by calculating (draft name "Zielzahl") |
 | `hanjie/` | Hanjie, pictures from numbers (draft name "Nonogramm"). Edit the files in `src/` |
 | `tsunagi/` | Tsunagi, connect computers with a server (draft name "Netzwerk") |
@@ -78,7 +78,10 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - The card at the top is a small version of the block on the start screen: variant with picture, button "15 Spielarten", sizes. The button opens an overview with the best result of every variant and size, a tap there opens that list. Places 1 to 3 stand on the podium, the others follow as rows. It stays compact (Jo: the first draft was too large).
   - A gold arrow and one line of text show that an entry can be tapped (solution in Sudoku, Kakuro and Bimaru, course of the game in Wordle). Hashi and Slitherlink store no solution, so they have no arrows.
   - The block only reads the scores. Only `hsAdd()` and the reset (`HL.clear`, offered on the start screen, with a question first) write them. Don't change keys or format: the old entries depend on it.
-- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Hashi, Wordle, Bimaru, Slitherlink and Kakuro. Kakuro has only one variant so far and no list. Sudoku has only five variants and keeps its large pictures without a tile (Jo, 2026-12-23).
+- **List of variants:** the preview pictures lie on one rounded tile (66px, `.mo svg`), same CSS block in Hashi, Wordle, Bimaru, Slitherlink and Kakuro. Sudoku has only a few variants and keeps its large pictures without a tile (Jo, 2026-12-23).
+- **Tagesrätsel** (Jo, 2026-12-26): every game has one, in the top group of the list directly below "Klassisch" (Wordle: "Wort des Tages"). Key `daily`, always Mittel, the type changes every day in the fixed order of `DTYPES`: never change that order or the generator without need, it changes the puzzles of the day. `<prefix>-daily` holds the solved days and the series, only the first solution of a day counts.
+  - Its picture carries a calendar sheet with the number of today (Jo, 2026-12-26). `calTag()` draws it, the same block in every game: always upper right, 40 % of the picture. Never keep the finished picture in a memory, the number changes at midnight.
+  - The puzzle must be the same on every device, so its generator may not depend on the clock, on `Math.random()` or on `sort()` with a random comparison. Sudoku and Kakuro count attempts (`tries`), Hashi runs in `seeded()` with a planned chance and clock.
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast. The drawings inside the cards of "Über Denkart" keep their own.
 
 ## Kakuro

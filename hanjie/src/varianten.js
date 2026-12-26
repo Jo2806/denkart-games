@@ -152,9 +152,13 @@ function exOf(m){if(m==="daily")m=dType(dKey());const e=EXV[m]||[HZ],v=[...e[0]]
 const exSVG=(m,W,o)=>{const p=exOf(m);return boardSVG(p,p.v,{demo:1,L:layout(p,W,W),...o})};
 // little pictures of the list: only the idea of the type
 const g5=(a,pal,c)=>{c=c||10;let s="";const n=Math.sqrt(a.length);[...a].forEach((v,i)=>s+=SR(i%n*c+.5,(i/n|0)*c+.5,c-1,c-1,v==="0"?"var(--ne)":pal?"var(--c-"+pal[+v-1]+")":"var(--nf)",' rx="1.5"'+(v==="0"?' stroke="var(--nl)" stroke-width=".8"':"")));return s};
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 function mini(k){const sv=(b,s)=>'<svg class="nm" viewBox="0 0 '+b+" "+b+'">'+s+"</svg>",row=(y,q)=>[...q].map((v,x)=>SR(x*10+.5,y,9,9,v==="1"?"var(--nf)":"var(--ne)",' rx="1.5"'+(v==="1"?"":' stroke="var(--nl)" stroke-width=".8"'))).join("");
   if(k==="classic")return sv(50,g5(HZ));if(EXV[k]&&k!=="waben")return sv(50,g5(...EXV[k]));
-  if(k==="daily")return sv(50,g5(HZ)+'<g transform="translate(29 -3)"><rect width="24" height="24" rx="5" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M.5 7V5a4.500 4.500 0 0 1 4.500-4.500h14a4.500 4.500 0 0 1 4.500 4.500v2z" fill="#c9b17a"/><text x="12" y="19.500" font-size="11.500" fill="#1b1c1e">'+new Date().getDate()+"</text></g>");
+  if(k==="daily")return calTag(sv(50,g5(HZ)));
   if(k==="frei")return sv(50,ST(14,11,17,1,"var(--nn)")+ST(36,11,17,3,"var(--nn)")+'<path d="M9 25h32M13 21l-4 4 4 4M37 21l4 4-4 4" stroke="var(--nw)" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+row(37,"11101"));
   if(k==="luecke")return sv(50,ST(14,13,19,2,"var(--nn)")+ST(36,13,19,"?","var(--nw)")+row(33,"11011"));
   if(k==="nebel")return sv(50,g5(HZ)+'<path d="M17 51a9.500 9.500 0 0 1-1-19 12 12 0 0 1 22-5 10.500 10.500 0 0 1 11 24z" fill="var(--nfg)" stroke="var(--ne)" stroke-width="1.500"/>');

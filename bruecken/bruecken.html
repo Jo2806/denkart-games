@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Brücken</title>
-<meta name="claude:search" content="Hashi, a bridges puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals, wrap-around, buoys, ships, tolls, large islands, two floors and fog.">
+<meta name="claude:search" content="Hashi, a bridges puzzle game for iPhone: connect all islands with horizontal and vertical bridges so that every island carries as many bridges as its number. Uniquely solvable puzzles in four sizes and three difficulty levels. Dark, light and high-contrast appearance with champagne gold, installable as a home screen web app. Game types (Spielarten): classic, daily puzzle, rocks, triple bridges, question marks, no loops, crossings, two networks, diagonals, wrap-around, buoys, ships, tolls, large islands, two floors and fog.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -505,6 +505,11 @@ body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm 
 #bd{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gs-tile{padding:8px}
 /* Zoom (Groß and Mega): the block "Zoom" in the script */
 #bd{touch-action:none}.gs-tile.zo{overflow:hidden}#brd{transform-origin:0 0}
+/* Tagesrätsel card on the start screen */
+#dly{padding-top:12px}#dly .dc{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:var(--bg)}
+#dly .dt{display:flex;flex-direction:column;gap:3px;min-width:0}#dly .dt b{font-size:16px;font-weight:600}#dly .dt span{font-size:13px;color:var(--dim)}#dly .dt span.ok{color:var(--gold)}
+#dly .ds{display:flex;justify-content:space-between;margin:10px 2px 0;font-size:13px;color:var(--dim)}#dly .ds i{font-style:normal;color:var(--gold);font-weight:600;font-size:15px}
+html.hc #dly .dc{border:2px solid #000}
 /* ---- Statistics (the same block in every game; Jo, 2026-12-24). Names and variables start with sx- ---- */
 :root{--sx-f:#c9b17a;--sx-1:#83734f;--sx-2:#c9b17a;--sx-3:#f0e2bd;--sx-1t:#fff;--sx-2t:#1b1c1e;--sx-3t:#1b1c1e;--sx-h:#36373b;--sx-hl:#4a4b50;--sx-x:#44464b;--sx-xl:#56585e;--sx-i:#141516;--sx-bw:1px;--sx-bo:0px solid transparent}
 html.lt{--sx-f:#b38a2c;--sx-1:#d9b65f;--sx-2:#a87c1e;--sx-3:#614508;--sx-1t:#1b1c1e;--sx-2t:#fff;--sx-3t:#fff;--sx-h:#e3e4e8;--sx-hl:#cfd0d6;--sx-x:#fff;--sx-xl:#cfd0d6;--sx-i:#fff}
@@ -675,10 +680,13 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
   <div class="bbd">
+  <div id="dly" hidden></div>
+  <div id="opt">
   <div class="lbl">Spielgröße</div>
   <div class="df" id="szs"></div>
   <div class="lbl">Schwierigkeit</div>
   <div class="df" id="lvs"></div>
+  </div>
   </div>
   </div>
   <div id="two"><button class="main" id="ct" hidden></button><button class="main" id="go">Neues Spiel</button></div>
@@ -1185,7 +1193,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1235,6 +1243,7 @@ function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6
 // n: Name, d: kurze Zeile in der Liste, r: Regel oben in der Anleitung
 const MD={
   classic:{n:"Klassisch",d:"Waagerecht, senkrecht, höchstens doppelt",r:""},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   felsen:{n:"Felsen",d:"Felsen im Wasser sperren den Weg",r:"Im Wasser liegen Felsen. Über einen Felsen führt keine Brücke, eine Insel dahinter musst du auf einem anderen Weg erreichen."},
   drei:{n:"Drei Brücken",d:"Bis zu drei Brücken zwischen zwei Inseln",r:"Zwischen zwei Inseln dürfen bis zu drei Brücken liegen. Jedes Wischen legt eine Brücke mehr, nach der dritten wird die Verbindung wieder entfernt."},
   frage:{n:"Fragezeichen",d:"Manche Inseln verraten ihre Zahl nicht",r:"Eine Insel mit „?“ verrät ihre Zahl nicht. Sie braucht mindestens eine Brücke, wie viele genau, ergibt sich aus den anderen Inseln."},
@@ -1250,8 +1259,8 @@ const MD={
   etagen:{n:"Zwei Etagen",d:"Zwei Bretter, durch Treppen verbunden",r:"Zwei Bretter liegen übereinander. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen an derselben Stelle und haben auf jeder mindestens eine Brücke. Ihre Zahl zählt die Brücken beider Etagen zusammen. Über die Treppen müssen alle Inseln ein einziges Netz bilden."},
   nebel:{n:"Nebel",d:"Fertige Inseln lichten den Nebel",r:"Anfangs siehst du nur einen Teil des Bretts. Von den nächsten Inseln im Nebel erkennst du den Umriss, aber keine Zahl. Bis dorthin kannst du schon bauen. Hat eine Insel genau die richtigen Brücken, lichtet sich der Nebel um sie herum und bei den verbundenen Inseln. Bleibt er liegen, stimmt dort noch etwas nicht. Raten musst du nie."}};
 // Reihenfolge in Auswahl und Bestenliste: Ähnliches beieinander, von klassisch bis ganz anders. [Überschrift, Spielarten]
-const GRP=[["Original",["classic"]],["Streng",["baum","netze"]],["Im Wasser",["felsen","bojen","maut","schiffe"]],["Andere Brücken",["drei","kreuz","diag"]],["Andere Hinweise",["frage","nebel"]],["Ganz anders",["gross","ring","etagen"]]],MDK=GRP.flatMap(g=>g[1]);
-const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
+const GRP=[["Original",["classic","daily"]],["Streng",["baum","netze"]],["Im Wasser",["felsen","bojen","maut","schiffe"]],["Andere Brücken",["drei","kreuz","diag"]],["Andere Hinweise",["frage","nebel"]],["Ganz anders",["gross","ring","etagen"]]],MDK=GRP.flatMap(g=>g[1]);
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const MXB=m=>m==="drei"?3:2;
 
 function buildV(p){
@@ -1310,7 +1319,11 @@ const reToll=(m,sv)=>{for(const t of m.tl||[])t.q[2]=t.e.filter(e=>sv[e]>0).leng
 const svOf=(m,pairs)=>{const sv=new Int8Array(m.E),k=new Map();for(let e=0;e<m.E;e++)k.set(Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e])+(m.wr[e]?"w":""),e);
   for(const [a,b,v,w] of pairs){const e=k.get(Math.min(a,b)+"-"+Math.max(a,b)+(w?"w":""));if(e!==undefined)sv[e]=v}return Array.from(sv)};
 const recount=(p,m,sv)=>{p.islands.forEach(q=>q[2]=0);for(let e=0;e<m.E;e++)if(sv[e]){p.islands[m.ea[e]][2]+=sv[e];p.islands[m.eb[e]][2]+=sv[e]}};
-const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Zufall und Uhr des Generators. Für das Tagesrätsel laufen beide nach Plan: Zufall aus einer festen Zahl und eine Uhr, die bei
+// jedem Ablesen gleich weit vorrückt. So entsteht auf jedem Gerät dasselbe Rätsel, egal wie schnell es ist
+let RND=Math.random,NOW=Date.now;
+function seeded(seed,fn){let t=0;RND=HashiCore.mulberry32(seed);NOW=()=>t+=.5;try{return fn()}finally{RND=Math.random;NOW=Date.now}}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RND()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function compsOf(n,m,sv,skip){const p=Array.from({length:n},(_,i)=>i),f=x=>{while(p[x]!==x)x=p[x]=p[p[x]];return x};
   for(let e=0;e<m.E;e++)if(sv[e]&&e!==skip){const a=f(m.ea[e]),b=f(m.eb[e]);if(a!==b)p[a]=b}return Array.from({length:n},(_,i)=>f(i))}
 // Lösungswerte über die Kanten-Kennung (sig) auf ein neu gebautes Modell übertragen
@@ -1380,7 +1393,7 @@ function solveV(p,m,tier){const c=ctxV(p,m),{lo,hi}=initV(m,c);
 // bevorzugt einen Felsen setzen), bis das Rätsel mit den Techniken der Stufe eindeutig lösbar ist.
 const touchesAll=(pts,w,h)=>{let l=0,r=0,t=0,b=0;for(const [x,y] of pts){if(x===0)l=1;if(x===w-1)r=1;if(y===0)t=1;if(y===h-1)b=1}return l&&r&&t&&b};
 // Zwei Etagen (je w×h): zwei Auslegungen; was auf beiden an derselben Stelle liegt, wird eine Treppe
-function layFloors(w,h,cfg){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for(let k=0;k<60;k++){const l=HashiCore.generateLayout(w,h,tg,Math.random,cfg.dbl,cfg.loops,1.0);if(l.pts.length>=tg*.85&&touchesAll(l.pts,w,h))return l}return null};
+function layFloors(w,h,cfg){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for(let k=0;k<60;k++){const l=HashiCore.generateLayout(w,h,tg,RND,cfg.dbl,cfg.loops,1.0);if(l.pts.length>=tg*.85&&touchesAll(l.pts,w,h))return l}return null};
   const A=lay(),B=lay();if(!A||!B)return null;
   const at=new Map(A.pts.map((q,i)=>[q[1]*w+q[0],i])),idx=[],isl=A.pts.map(q=>[q[0],q[1],0]),stairs=[];
   B.pts.forEach((q,i)=>{const a=at.get(q[1]*w+q[0]);if(a!==undefined){idx[i]=a;stairs.push(a)}else{idx[i]=isl.length;isl.push([q[0],q[1]+h+1,0])}});
@@ -1391,7 +1404,7 @@ function layFloors(w,h,cfg){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for
   for(let e=0;e<m.E;e++)sv[e]=v.get((m.pa[e][1]>h?1:0)+":"+Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e]))||0;
   // Einige Brücken weglassen, die nur einen Rundweg über die Treppen schließen: so hängen die Etagen aneinander
   const dg=i=>m.inc[i].reduce((s,e)=>s+sv[e],0);
-  for(const e of shuf([...Array(m.E).keys()])){if(!sv[e]||Math.random()<.35||dg(m.ea[e])<=sv[e]||dg(m.eb[e])<=sv[e])continue;
+  for(const e of shuf([...Array(m.E).keys()])){if(!sv[e]||RND()<.35||dg(m.ea[e])<=sv[e]||dg(m.eb[e])<=sv[e])continue;
     const o=sv[e];sv[e]=0;const c=compsOf(m.n,m,sv,-1);if(c.some(x=>x!==c[0])||!stairOk(m,sv))sv[e]=o}
   return{p,m,sv}}
 // Große Inseln: einzelne Inseln in freies Wasser oder entlang einer eigenen Brücke um ein oder zwei Felder verlängern
@@ -1399,7 +1412,7 @@ function growBig(p,m,sv,want){const{w,h}=p;p.big=[];
   for(const i of shuf([...Array(m.n).keys()])){if(p.big.length>=want)break;
     const occ=new Map(),br=new Map();m.cells.forEach((l,k)=>l.forEach(c=>occ.set(c[1]*w+c[0],k)));
     for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])br.set(k,e);
-    const [x0,y0]=p.islands[i],goal=Math.random()<.3?3:2;
+    const [x0,y0]=p.islands[i],goal=RND()<.3?3:2;
     for(const [dx,dy] of shuf([[1,0],[-1,0],[0,1],[0,-1]])){let k=0;
       while(k<goal-1){const x=x0+dx*(k+1),y=y0+dy*(k+1);if(x<0||y<0||x>=w||y>=h||occ.has(y*w+x))break;
         const e=br.get("p"+x+","+y);if(e!==undefined&&!((m.ea[e]===i||m.eb[e]===i)&&!!m.dir[e][0]===!!dx))break;
@@ -1429,37 +1442,37 @@ function shipClimb(p,cfg,until){const goal=shipGoal(p.w,p.h,cfg.tier),solvedAt=k
     // lv: schwer genug für die Stufe · s: Wertung beim Umbauen
     good=()=>{if(!solvedAt(cfg.tier))return null;const q=shipNeed(p,cfg.tier,goal);q.lv=!solvedAt(cfg.tier-1);q.s=q.n+(q.lv?1.5:0);return q},
     put=(ships,s0,v0)=>{p.ships=ships;p.sv=remapSv(buildV(Object.assign({},p,{ships:s0})),v0,buildV(p))};
-  let cur=good(),last=Date.now();if(!cur)return null;const stall=p.w*p.h>140?400:p.w*p.h>90?300:200; // so lange ohne Fortschritt: lieber neu anfangen
-  while(Date.now()<until&&Date.now()<last+stall&&(!cur.lv||cur.n<goal)){const s0=p.ships,v0=p.sv,isl=p.islands.map(q=>q[2]);let q=null;
-    const m=buildV(p),sv=v0.slice(),e=Math.floor(Math.random()*m.E),v=(sv[e]+1+Math.floor(Math.random()*2))%3;
+  let cur=good(),last=NOW();if(!cur)return null;const stall=p.w*p.h>140?400:p.w*p.h>90?300:200; // so lange ohne Fortschritt: lieber neu anfangen
+  while(NOW()<until&&NOW()<last+stall&&(!cur.lv||cur.n<goal)){const s0=p.ships,v0=p.sv,isl=p.islands.map(q=>q[2]);let q=null;
+    const m=buildV(p),sv=v0.slice(),e=Math.floor(RND()*m.E),v=(sv[e]+1+Math.floor(RND()*2))%3;
       if(v&&m.cross[e].some(f=>sv[f]>0))continue;
       sv[e]=v;const c=compsOf(m.n,m,sv,-1);if(c.some(x=>x!==c[0])||!xOk(m,sv))continue;
       p.sv=sv;recount(p,m,sv);
       const r=solveV(p,buildV(p),cfg.tier);if(r.ok&&r.solved)q=good();
       else if(r.ok&&s0.length<shipWant(p.w,p.h))for(const c of shipCells(p,m,sv,r.hi).slice(0,5)){put(s0.concat([c]),s0,sv);if(solvedAt(cfg.tier)){q=good();if(q&&q.s>cur.s)break;q=null}p.ships=s0;p.sv=sv}
-    if(q&&(q.s>cur.s||q.s===cur.s&&p.ships.length<=s0.length)){if(q.s>cur.s)last=Date.now();cur=q}
+    if(q&&(q.s>cur.s||q.s===cur.s&&p.ships.length<=s0.length)){if(q.s>cur.s)last=NOW();cur=q}
     else{p.ships=s0;p.sv=v0;p.islands.forEach((a,k)=>a[2]=isl[k])}}
   return cur}
 // Felder für ein neues Schiff mit freiem Weg zum Rand, nicht direkt am Rand; lange Wege bevorzugt, sie lassen sich leichter einkreisen
 // hi: höchstmögliche Brücken; nur Felder, die mit ihnen eingeschlossen wären, denn nur dort hilft das Einkreisen
 function shipCells(p,m,sv,hi){const {w,h}=p,rim=Math.min(w,h)<9?1:2,occ=new Set((p.ships||[]).map(q=>q[1]*w+q[0])),bl=shipBl(m,sv),bh=hi&&shipBl(m,hi),out=[];
   for(const l of m.cells)for(const c of l)occ.add(c[1]*w+c[0]);for(let e=0;e<m.E;e++)if(sv[e])for(const k of m.keys[e])if(k[0]==="p"){const [x,y]=k.slice(1).split(",").map(Number);occ.add(y*w+x)}
-  for(let y=rim;y<h-rim;y++)for(let x=rim;x<w-rim;x++)if(!occ.has(y*w+x)){const l=shipWay(m,bl,y*w+x);if(l&&!(bh&&shipWay(m,bh,y*w+x)))out.push([Math.random()*l.length*Math.min(x,y,w-1-x,h-1-y),x,y])}
+  for(let y=rim;y<h-rim;y++)for(let x=rim;x<w-rim;x++)if(!occ.has(y*w+x)){const l=shipWay(m,bl,y*w+x);if(l&&!(bh&&shipWay(m,bh,y*w+x)))out.push([RND()*l.length*Math.min(x,y,w-1-x,h-1-y),x,y])}
   return out.sort((a,b)=>b[0]-a[0]).map(q=>[q[1],q[2]])}
 // Schiffe in Mittel und Schwer: ein leichtes Rätsel mit vielen Schiffen umbauen, bis das Einkreisen gebraucht wird
-function deepShips(w,h,level){const cfg=HashiCore.LEVELS[level],goal=shipGoal(w,h,cfg.tier),t0=Date.now(),
+function deepShips(w,h,level){const cfg=HashiCore.LEVELS[level],goal=shipGoal(w,h,cfg.tier),t0=NOW(),
     // Schwer sucht kürzer, denn pickHard verschärft das Rätsel danach noch
     end=t0+(w*h>140?1900:1300)*(cfg.tier>2?.3:1);let best=null;
-  do{const p=generateV("schiffe",w,h,"leicht");p.level=level;if(p.ships.length<shipWant(w,h)*.7&&Date.now()<end)continue;
-    const q=shipClimb(p,cfg,best?end:Math.max(end,Date.now()+500));
+  do{const p=generateV("schiffe",w,h,"leicht");p.level=level;if(p.ships.length<shipWant(w,h)*.7&&NOW()<end)continue;
+    const q=shipClimb(p,cfg,best?end:Math.max(end,NOW()+500));
     if(q&&q.lv&&q.n&&(!best||q.n>best.need)){p.need=q.n;best=p}
-  }while(!(best&&(best.need>=goal||Date.now()>=end))&&Date.now()-t0<6000);
+  }while(!(best&&(best.need>=goal||NOW()>=end))&&NOW()-t0<6000);
   if(!best)throw new Error("Kein eindeutiges Rätsel gefunden (schiffe, "+w+"×"+h+", "+level+")");return best}
 // So viele Schiffe wie möglich ins offene Wasser setzen, mit Abstand zueinander. Die Lösung bleibt gültig und damit die einzige
 const shipWant=(w,h)=>Math.round(w*h*.035)+2;
 function fillShips(p){for(const gap of [2,1])for(;;){if(p.ships.length>=shipWant(p.w,p.h))return p;const m=buildV(p),
     c=shipCells(p,m,p.sv).filter(c=>p.ships.every(s=>Math.max(Math.abs(s[0]-c[0]),Math.abs(s[1]-c[1]))>gap));if(!c.length)break;
-    p.ships=p.ships.concat([c[Math.floor(Math.random()*c.length)]]);p.sv=remapSv(m,p.sv,buildV(p))}
+    p.ships=p.ships.concat([c[Math.floor(RND()*c.length)]]);p.sv=remapSv(m,p.sv,buildV(p))}
   return p}
 function generateV(mode,w,h,level,maxAttempts){
   if(mode==="schiffe"&&HashiCore.LEVELS[level].tier>1)return deepShips(w,h,level);
@@ -1468,7 +1481,7 @@ function generateV(mode,w,h,level,maxAttempts){
     let p,m,sv;
     if(mode==="etagen"){const q=layFloors(w,h,cfg);if(!q)continue;({p,m,sv}=q)}
     else{
-      const{pts,bridges}=HashiCore.generateLayout(w,h,target,Math.random,cfg.dbl,mode==="baum"||mode==="netze"?0:mode==="schiffe"?cfg.loops*.5:cfg.loops,1.0);
+      const{pts,bridges}=HashiCore.generateLayout(w,h,target,RND,cfg.dbl,mode==="baum"||mode==="netze"?0:mode==="schiffe"?cfg.loops*.5:cfg.loops,1.0);
       if(pts.length<target*.85||!touchesAll(pts,w,h))continue;
       const order=pts.map((_,i)=>i).sort((i,j)=>pts[i][1]-pts[j][1]||pts[i][0]-pts[j][0]),re=[];order.forEach((o,k)=>re[o]=k);
       p={w,h,islands:order.map(i=>[pts[i][0],pts[i][1],0]),mode};
@@ -1482,7 +1495,7 @@ function generateV(mode,w,h,level,maxAttempts){
       for(let e=0;e<m.E;e++)if(!sv[e])for(const k of m.keys[e])if(k[0]==="p"&&!U.has(k))cand.add(k.slice(1));
       p.rocks=shuf([...cand]).slice(0,Math.round(w*h*(level==="schwer"?.015:.04))).map(c=>c.split(",").map(Number)).filter(([x,y])=>!occ.has(y*w+x));
       const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1}
-    if(mode==="drei")for(let e=0;e<m.E;e++)if(sv[e]===2&&Math.random()<.5)sv[e]=3;
+    if(mode==="drei")for(let e=0;e<m.E;e++)if(sv[e]===2&&RND()<.5)sv[e]=3;
     if(mode==="netze"){let best=-1,bs=0;
       for(let e=0;e<m.E;e++)if(sv[e]){const c=compsOf(m.n,m,sv,e),k=c.filter(x=>x===c[0]).length,s=Math.min(k,m.n-k);if(s>bs){bs=s;best=e}}
       if(bs<m.n*.3)continue;
@@ -1492,12 +1505,12 @@ function generateV(mode,w,h,level,maxAttempts){
       const want=mode==="kreuz"?Math.max(3,Math.round(m.n*.15)):mode==="diag"?Math.round(m.n*.4):Math.max(3,Math.round(m.n*.2));let add=0;
       for(const e of shuf([...Array(m.E).keys()])){if(add>=want)break;if(sv[e])continue;const U=used(),free=m.keys[e].every(k=>!U.has(k));
         const ok=mode==="kreuz"?m.xo[e].some(f=>sv[f])&&m.keys[e].length<7:mode==="diag"?m.dir[e][1]!==0&&m.dir[e][0]!==0&&free:m.wr[e]&&free;
-        if(ok){sv[e]=Math.random()<cfg.dbl?2:1;add++}}
+        if(ok){sv[e]=RND()<cfg.dbl?2:1;add++}}
       if(mode==="ring"&&!add)continue}
     if(mode==="gross"){({m,sv}=growBig(p,m,sv,Math.max(2,Math.round(m.n*.22))));if(p.big.length<2)continue;
       const big=new Set(p.big.map(b=>b[0]));let add=Math.round(m.n*.25);
       for(const e of shuf([...Array(m.E).keys()])){if(!add)break;if(sv[e]||!big.has(m.ea[e])&&!big.has(m.eb[e]))continue;const U=used();
-        if(m.keys[e].every(k=>!U.has(k))){sv[e]=Math.random()<cfg.dbl?2:1;add--}}}
+        if(m.keys[e].every(k=>!U.has(k))){sv[e]=RND()<cfg.dbl?2:1;add--}}}
     // Bojen, Schiffe, Maut: ein paar von Anfang an, weitere kommen beim Reparieren dazu, wo sie Mehrdeutiges klären
     const XF={bojen:"buoys",schiffe:"ships",maut:"toll"}[mode],A=w*h,xMin=XF?Math.max(2,Math.round(A*(mode==="schiffe"?.02:.03))):0,xMax=XF?Math.max(3,Math.round(A*(mode==="schiffe"?.04:mode==="bojen"?.08:.09))):0;
     if(XF){p[XF]=[];const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1}
@@ -1511,7 +1524,7 @@ function generateV(mode,w,h,level,maxAttempts){
         else if(mode==="maut"){if(!nk||[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>nk.has("p"+(x+a)+","+(y+b))))out.push([x,y,0])}
         else if(Math.min(x,y,w-1-x,h-1-y)>=rim){const l=shipWay(m,bl,y*w+x);if(l)out.push([x,y,l.length])}}
       // Schiffe: lange Wege zum Rand bevorzugen, sie lassen sich leichter einkreisen
-      if(mode==="schiffe")return out.map(q=>[Math.random()*q[2],q]).sort((a,b)=>b[0]-a[0]).map(q=>[q[1][0],q[1][1]]);
+      if(mode==="schiffe")return out.map(q=>[RND()*q[2],q]).sort((a,b)=>b[0]-a[0]).map(q=>[q[1][0],q[1][1]]);
       return shuf(out)};
     const xAdd=c=>{p[XF]=p[XF].concat([c]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;reToll(m,sv)};
     if(XF){for(let k=0;k<xMin;k++){const c=xCand();if(!c.length)break;xAdd(c[0])}if(p[XF].length<xMin)continue}
@@ -1539,19 +1552,19 @@ function generateV(mode,w,h,level,maxAttempts){
       const und=[];for(let e=0;e<m.E;e++)if(res.lo[e]!==res.hi[e])und.push(e);
       let done=false;
       // Felsen: einen Felsen auf ein freies Feld einer offenen Brücke setzen
-      if(mode==="felsen"&&(p.rocks||[]).length<w*h*.09&&Math.random()<.85){const U=used(),occ=new Set(p.islands.map(q=>q[1]*w+q[0])),cand=[];
+      if(mode==="felsen"&&(p.rocks||[]).length<w*h*.09&&RND()<.85){const U=used(),occ=new Set(p.islands.map(q=>q[1]*w+q[0])),cand=[];
         for(const e of und)if(!sv[e])for(const k of m.keys[e])if(k[0]==="p"&&!U.has(k))cand.push(k.slice(1));
-        if(cand.length){const [x,y]=cand[Math.floor(Math.random()*cand.length)].split(",").map(Number);
+        if(cand.length){const [x,y]=cand[Math.floor(RND()*cand.length)].split(",").map(Number);
           if(!occ.has(y*w+x)){p.rocks=(p.rocks||[]).concat([[x,y]]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;done=true}}}
-      if(XF&&p[XF].length<xMax&&Math.random()<.6){const c=xCand(und);
+      if(XF&&p[XF].length<xMax&&RND()<.6){const c=xCand(und);
         if(mode!=="schiffe"){if(c.length){xAdd(c[0]);done=true}}
         else{ // Schiff dort, wo es am meisten klärt
           let best=null,bu=und.length;for(const q of c.slice(0,8)){const p2=Object.assign({},p,{ships:p.ships.concat([q])}),m2=buildV(p2),s=solveV(p2,m2,Math.min(2,cfg.tier));if(!s.ok)continue;
             let u=0;for(let e=0;e<m2.E;e++)if(s.lo[e]!==s.hi[e])u++;
             if(u<bu){bu=u;best=q}}
           if(best){xAdd(best);done=true}}}
-      for(let tr=0;tr<14&&!done;tr++){const e=und[Math.floor(Math.random()*und.length)],vals=[];for(let v=0;v<=mx;v++)if(v!==sv[e])vals.push(v);
-        const v=vals[Math.floor(Math.random()*vals.length)];
+      for(let tr=0;tr<14&&!done;tr++){const e=und[Math.floor(RND()*und.length)],vals=[];for(let v=0;v<=mx;v++)if(v!==sv[e])vals.push(v);
+        const v=vals[Math.floor(RND()*vals.length)];
         if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
         if(mode==="baum"&&v>0&&!sv[e]){const c=compsOf(m.n,m,sv,-1);if(c[m.ea[e]]===c[m.eb[e]])continue}
         const old=sv[e];sv[e]=v;if(v===0&&!conn()||!xOkRe(m,sv)){sv[e]=old;continue}
@@ -1577,8 +1590,8 @@ function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mo
   const feat=e=>mode==="ring"?m.wr[e]:mode==="diag"?m.dir[e][0]&&m.dir[e][1]:mode==="kreuz"?m.xo[e].some(f=>sv[f]>0):false;
   const okNet=()=>{const c=compsOf(m.n,m,sv,-1),rt=[-1,-1];for(let i=0;i<m.n;i++){const k=col[i]|0;if(rt[k]<0)rt[k]=c[i];else if(rt[k]!==c[i])return false}
     if(mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(sv[e])u++;if(u!==m.n-1)return false}return true};
-  while(Date.now()<until){const e=Math.floor(Math.random()*m.E),o=sv[e];if(o&&feat(e))continue;
-    const vals=[];for(let v=0;v<=mx;v++)if(v!==o)vals.push(v);const v=vals[Math.floor(Math.random()*vals.length)];
+  while(NOW()<until){const e=Math.floor(RND()*m.E),o=sv[e];if(o&&feat(e))continue;
+    const vals=[];for(let v=0;v<=mx;v++)if(v!==o)vals.push(v);const v=vals[Math.floor(RND()*vals.length)];
     if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
     sv[e]=v;if(!okNet()||!xOkRe(m,sv)){sv[e]=o;continue}
     recount(p,m,sv);if(p.islands.some(q=>!q[2])){sv[e]=o;recount(p,m,sv);reToll(m,sv);continue}
@@ -1586,11 +1599,11 @@ function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mo
     sv[e]=o;recount(p,m,sv);reToll(m,sv)}
   p.sv=Array.from(sv);return cur}
 // „Schwer“: innerhalb der Zeit mehrere Rätsel erzeugen, jedes etwas verschärfen und das schwerste nehmen.
-function pickHard(make,ms){const t0=Date.now(),end=t0+(ms||1300);let best=null,bs=null;
+function pickHard(make,ms){const t0=NOW(),end=t0+(ms||1300);let best=null,bs=null;
   do{let p;try{p=make()}catch(e){continue}const s=hardV(p);if(!s)continue;
-    const s2=climbV(p,s,Math.min(end,Date.now()+Math.max(150,(end-t0)/(p.ships?1.5:4))));
+    const s2=climbV(p,s,Math.min(end,NOW()+Math.max(150,(end-t0)/(p.ships?1.5:4))));
     if(!bs||s2.score>bs.score){best=p;bs=s2}
-    if(bs.rounds>=3&&bs.width<=6)break}while(Date.now()<end);
+    if(bs.rounds>=3&&bs.width<=6)break}while(NOW()<end);
   if(best)best.hard=bs;return best}
 
 // ---------------------------------------------------------------- Nebel
@@ -1623,12 +1636,12 @@ function fogTry(p,m,tier,s,add){p.fog={r:1.5,s};const clr=[],done=new Set();let 
     if(nw.length){stages++;for(const i of nw){done.add(i);clr.push(i)}continue}
     if(!add)return null;
     // Festgefahren: eine Insel aufdecken, die bisher nur als Umriss zu sehen ist
-    const c=[...fogView(p,m,v).sil],i=c[Math.floor(Math.random()*c.length)];p.fog.s=p.fog.s.concat([[p.islands[i][0],p.islands[i][1]]])}
+    const c=[...fogView(p,m,v).sil],i=c[Math.floor(RND()*c.length)];p.fog.s=p.fog.s.concat([[p.islands[i][0],p.islands[i][1]]])}
   return null}
 // Startstellen ausprobieren, überflüssige wieder schließen, die Fassung mit dem meisten Nebel nehmen; null, wenn zu wenig bliebe
-function foggy(p,level,ms){p.mode="nebel";p.clr=[];const m=buildV(p),tier=HashiCore.LEVELS[level].tier,A=p.w*p.h,end=Date.now()+(ms||400);let best=null;
-  for(let k=0;k<8&&(!k||Date.now()<end);k++){const q=p.islands[Math.floor(Math.random()*m.n)];let f=fogTry(p,m,tier,[[q[0],q[1]]],true);if(!f)continue;
-    for(const c of shuf(f.s.slice())){if(f.s.length<2||Date.now()>end)break;const g=fogTry(p,m,tier,f.s.filter(x=>x!==c),false);if(g)f=g}
+function foggy(p,level,ms){p.mode="nebel";p.clr=[];const m=buildV(p),tier=HashiCore.LEVELS[level].tier,A=p.w*p.h,end=NOW()+(ms||400);let best=null;
+  for(let k=0;k<8&&(!k||NOW()<end);k++){const q=p.islands[Math.floor(RND()*m.n)];let f=fogTry(p,m,tier,[[q[0],q[1]]],true);if(!f)continue;
+    for(const c of shuf(f.s.slice())){if(f.s.length<2||NOW()>end)break;const g=fogTry(p,m,tier,f.s.filter(x=>x!==c),false);if(g)f=g}
     if(!best||f.free<best.free)best=f}
   if(!best||best.free>A*.55||best.stages<3)return null;p.fog={r:1.5,s:best.s};return p}
 
@@ -1652,7 +1665,7 @@ const EXN={
   etagen:{w:7,h:7,islands:[[6,0,2],[6,2,4],[2,2,3],[0,2,3],[3,0,1],[0,0,2],[4,4,1],[2,4,1],[4,6,4],[1,6,1]],fl:3,stairs:[1,5],sv:[1,1,2,1,0,1,1,1,0,2,1]},
   nebel:{w:6,h:6,islands:[[0,0,1],[3,0,3],[5,0,3],[0,2,4],[3,2,4],[5,2,1],[0,4,1],[1,5,1],[3,5,3],[5,5,1]],fog:{r:1.5,s:[[5,2],[5,5],[5,0],[1,5]]},clr:[],sv:[0,1,2,1,1,2,1,0,1,0,1,1]}};
 const EXP={};
-function exP(mode){if(EXP[mode])return EXP[mode];let p;
+function exP(mode){if(mode==="daily")mode=dType(dKey());if(EXP[mode])return EXP[mode];let p;
   if(mode==="classic"){const b=HashiCore.generate(7,5,"leicht",20261216);p={w:b.w,h:b.h,islands:b.islands.map(q=>q.slice()),mode};p.sv=svOf(buildV(p),b.solution)}
   else if(EXN[mode]){p=Object.assign({mode},EXN[mode]);if(p.fog)p.clr=p.clr||[]}
   else{const x=EXV[mode];p={w:x.w,h:x.h,islands:x.isl.map(q=>[q[0],q[1],0]),mode,rocks:x.rocks,col:x.col,hid:x.hid};const m=buildV(p);p.sv=svOf(m,x.br);recount(p,m,p.sv)}
@@ -1665,10 +1678,27 @@ function solvedV(p,m,st,deg){const hid=new Set(p.hid||[]);
   for(let i=0;i<m.n;i++){const k=col[i]|0;if(!roots.has(k))roots.set(k,c[i]);else if(roots.get(k)!==c[i])return false}
   if(p.mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(st[e])u++;if(u!==m.n-1)return false}
   return xOk(m,st)}
-if(typeof module!=="undefined"&&module.exports)module.exports={shipNeed,fillShips,GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
+if(typeof module!=="undefined"&&module.exports)module.exports={seeded,shipNeed,fillShips,GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("hb-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("hb-cfg",JSON.stringify(cfg));
+// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day; same block as in Slitherlink ----
+// The order is fixed and separate from GRP, so new types don't change earlier days
+const DTYPES=["classic","felsen","ring","frage","drei","schiffe","diag","nebel","netze","gross","bojen","kreuz","etagen","maut","baum"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+// seeded() plans chance and clock of the generator, so slow devices get the same puzzle
+function makeDaily(k){let h=1779033703;for(const ch of"hb-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)try{p=seeded((h>>>0)+j,()=>makeV(m,"mittel","mittel"))}catch(e){}if(p)p.day=k;return p}
+function dLoad(){try{const o=JSON.parse(ls.get("hb-daily"));if(o&&typeof o==="object"&&o.d)return o}catch(e){}return{d:{},streak:0,last:""}}
+function dStreak(o){const t=dKey(),y=dKey(new Date(Date.now()-864e5));return o.last===t||o.last===y?o.streak:0}
+// The first solution of a day counts, the streak grows by one per day in a row
+function dSolve(k,ms){const o=dLoad();if(o.d[k])return{first:false,o};o.d[k]={t:ms};
+  const prev=dKey(new Date(new Date(k+"T12:00:00").getTime()-864e5));o.streak=o.last===prev?o.streak+1:1;o.last=k;ls.set("hb-daily",JSON.stringify(o));return{first:true,o}}
+// Card on the start screen: today's type, and the days in a row up to today or yesterday
+function dlyUI(){const k=dKey(),o=dLoad(),e=o.d[k],n=dStreak(o);
+  $("dly").innerHTML='<div class="dc"><div class="dt"><b>Heute, '+dTxt(k)+"</b><span>"+MD[dType(k)].n+" · Mittel</span><span"+(e?' class="ok"':"")+">"+(e?"Gelöst in "+fm1(e.t):"Noch nicht gelöst")+'</span></div></div><div class="ds"><span><i>'+n+"</i> "+(n===1?"Tag":"Tage")+" in Folge</span><span>"+Object.keys(o.d).length+" gelöst</span></div>"}
 // Kurztext (d) bzw. Regel (r) einer Spielart; im Kontrast-Modus ist das goldene Netz schwarz
 const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replace("Goldene","Schwarze").replace("Gold ","Schwarz "):MD[k][f];
 $("mdc").textContent=GRP.reduce((n,g)=>n+g[1].length,0)+" Spielarten";
@@ -1676,8 +1706,9 @@ function cfgUI(){
   $("mdn").textContent=MD[cfg.md].n;$("mdd").textContent=mdTx(cfg.md,"d");
   $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+'" data-s="'+k+'">'+SZ[k].n+"<small>"+(cfg.md==="etagen"?"2 × ":"")+szOf(cfg.md,k).w+"×"+szOf(cfg.md,k).h+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
+  const dly=cfg.md==="daily";$("dly").hidden=!dly;$("opt").hidden=dly;if(dly)dlyUI();$("go").textContent=dly?"Tagesrätsel starten":"Neues Spiel";
   const sv=loadGame();$("ct").hidden=!sv;
-  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
+  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.day?"Tagesrätsel · ":"")+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
   $("go").className=sv?"main ghost":"main"}
 $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="go"){newGame();return}
@@ -1688,7 +1719,11 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 const ANDROID=/Android/i.test(navigator.userAgent);
 function showStart(){if(ANDROID&&history.state&&history.state.bg){history.back();return}save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart()}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielart ein kleines gelöstes Beispiel
-function mini(m){const p=exP(m),M=buildV(p);const v=p.fog&&fogVis(p,M);return boardSVG(p,M,p.sv,{u:12,mini:1,fv:v,fg:v&&fogView(p,M,v)})}
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
+function mini(m){const p=exP(m),M=buildV(p);const v=p.fog&&fogVis(p,M);const s=boardSVG(p,M,p.sv,{u:12,mini:1,fv:v,fg:v&&fogView(p,M,v)});return m==="daily"?calTag(s):s}
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,fw=$("two").offsetWidth,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
   // Breite des Dialogs: die volle Spalte (wie der unterste Knopf), nicht das schmalere Feld
@@ -1778,7 +1813,7 @@ function boardSVG(p,m,st,opt){opt=opt||{};const w=p.w,h=p.h,I=p.islands,u=opt.u|
 // Klassisches Rätsel aus dem Generator in das gemeinsame Format bringen
 function fromCore(b){const p={w:b.w,h:b.h,islands:b.islands.map(q=>q.slice()),mode:"classic"};p.sv=svOf(buildV(p),b.solution);return p}
 // Beispiel auf der Startseite: das gelöste Beispiel der gewählten Spielart, Brücken zeichnen sich nacheinander
-function showDemo(){try{const m=cfg.md;if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const p=exP(m),M=buildV(p);
+function showDemo(){try{const m=cfg.md==="daily"?dType(dKey()):cfg.md;if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const p=exP(m),M=buildV(p);
   $("demo").innerHTML=boardSVG(p,M,p.sv,{ok:new Set(p.islands.map((_,i)=>i)),u:48,anim:{k:0}});fitStart()}catch(e){console.error(e)}}
 // The line below "Weiterspielen" shows as much as fits: difficulty and size go first, type and time stay
 function ctFit(){const m=$("ct").querySelector("small");if(!m||!m.clientWidth)return;const all=m.dataset.all||(m.dataset.all=m.textContent),p=all.split(" · "),big=()=>m.scrollWidth>m.clientWidth;m.textContent=all;
@@ -1812,17 +1847,21 @@ let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=$("
   if(r&&r.height){const z=r.height/h.offsetHeight||1;t.style.top=r.bottom/z+10+"px"}else t.style.top="";
   t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.max(2200,900+45*String(m).length,+c||0))}
 // ---- End of the messages ----
-function newGame(){closeM();toast(cfg.lv==="schwer"?"Schweres Rätsel wird gesucht …":"Rätsel wird erzeugt …");setTimeout(()=>{
-  const s=szOf(cfg.md,cfg.sz),fog=cfg.md==="nebel";let p=null;
+function newGame(){closeM();toast(cfg.lv==="schwer"&&cfg.md!=="daily"?"Schweres Rätsel wird gesucht …":"Rätsel wird erzeugt …");setTimeout(()=>{
+  const dly=cfg.md==="daily";let p=null;
+  try{p=dly?makeDaily(dKey()):makeV(cfg.md,cfg.sz,cfg.lv)}catch(e){console.error(e)}
+  if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}
+  setup(p,dly?"mittel":cfg.sz,dly?"mittel":cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("hb-zn"))},40)}
+// Ein Rätsel erzeugen, null wenn keines gefunden wurde
+function makeV(md,sz,lv){const s=szOf(md,sz),fog=md==="nebel";let p=null;
   // Klassisch aus dem gemeinsamen Generator, die anderen Spielarten aus generateV (beide nur eindeutige Rätsel)
-  const make=()=>cfg.md==="classic"||fog?fromCore(HashiCore.generate(s.w,s.h,cfg.lv,(Math.random()*4294967296)>>>0)):generateV(cfg.md,s.w,s.h,cfg.lv);
+  const make=()=>md==="classic"||fog?fromCore(HashiCore.generate(s.w,s.h,lv,(RND()*4294967296)>>>0)):generateV(md,s.w,s.h,lv);
   // Schwer: in gut einer Sekunde mehrere Kandidaten verschärfen und den schwersten nehmen (mehrmals vorausdenken)
-  if(cfg.lv==="schwer")try{p=pickHard(make,cfg.md==="schiffe"?2200:1300)}catch(e){}
+  if(lv==="schwer")try{p=pickHard(make,md==="schiffe"?2200:1300)}catch(e){}
   for(let k=0;k<6&&!p;k++){try{p=make()}catch(e){}}
   // Nebel über ein fertiges klassisches Rätsel legen; passt keine Aufdeckung ohne Raten, ein anderes nehmen
-  if(fog&&p){let q=foggy(p,cfg.lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),cfg.lv,250)}catch(e){}p=q}
-  if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}
-  setup(p,cfg.sz,cfg.lv,null,0,0);toast("Rätsel bereit"+zTip("hb-zn"))},40)}
+  if(fog&&p){let q=foggy(p,lv);for(let k=0;k<12&&!q;k++)try{q=foggy(make(),lv,250)}catch(e){}p=q}
+  return p}
 function setup(p,sz,lv,state,el,hn,pz){
   if(!p.sv&&p.solution)p=fromCore(p);
   P=p;gSz=sz;gLv=lv;gMd=MD[p.mode]?p.mode:"classic";M=buildV(p);SOL=Int8Array.from(p.sv);
@@ -1849,7 +1888,7 @@ function render(){
   const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,M,st,{u:CS,ex:Math.min(CS*.6,($("bd").clientWidth-16-CS*P.w)/2-4),ok,ov,err:errs,blk,hin,won,rv:won&&Date.now()-tEnd<250,cm,cmE,xs:xState(M,st),fv:FV,fg:FG,fo:FO&&Date.now()-fogLift.at<900?FO:null,fd:fogLift.at-Date.now()});
   const sv=bd.querySelector("svg");const pd=padOf(P);sv.setAttribute("width",Math.round(CS*(P.w+2*pd)));sv.setAttribute("height",Math.round(CS*(P.h+2*pd)));
   // Counter = islands with exactly as many bridges as their number; while a group is shown, its size instead
-  gsHead(gMd==="classic"?"":MD[gMd].n,LV[gLv]+" · "+dimTx(P),cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b> von "+M.n+" Inseln",ok.size/M.n);$("ck").classList.toggle("due",!won&&ok.size+ov.size+hd.size>=M.n);
+  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),cm?'Gruppe: <b style="color:var(--cl)">'+cm.size+"</b> "+(cm.size===1?"Insel":"Inseln"):"<b>"+ok.size+"</b> von "+M.n+" Inseln",ok.size/M.n);$("ck").classList.toggle("due",!won&&ok.size+ov.size+hd.size>=M.n);
   $("un").disabled=!hist.length||won}
 function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(P.w+2*pd),(bd.clientHeight-16)/(P.h+2*pd),Z>1?78:64))}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
@@ -1954,13 +1993,14 @@ function sail(){const gs=[...document.querySelectorAll("#brd .sh")];if(!gs.lengt
     g.setAttribute("transform","translate("+((r[q][0]+dx*u+.5)*CS)+" "+((r[q][1]+(r[q+1][1]-r[q][1])*u+.5)*CS)+") scale("+CS*(g._f||1)+" "+CS+")");g.style.opacity=Math.min(1,(n-a)*1.5)});
     if(live&&gs[0].isConnected)requestAnimationFrame(f)})(t1)}
 function fin(){if(won||!solved())return;won=true;zOff();tEnd=Date.now();drag=null;render();spinQ();sail();ls.del("hb-game");
-  const ms=tEnd-t0,k="hb-n-"+gLv,b="hb-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:gMd,z:gSz,l:gLv,t:ms});
-  const hkey=hk(gMd,gSz),rank=hsAdd({l:gLv,w:P.w,h:P.h,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+(hints?' mit '+hints+(hints===1?' Tipp':' Tipps'):'')+'.</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(gMd,gSz)+'</div>'+hsTable(gMd,gSz,rank-1)+'<div style="height:6px"></div>':'')+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const hm=P.day?"daily":gMd,ms=tEnd-t0,k="hb-n-"+gLv,b="hb-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:hm,z:gSz,l:gLv,t:ms});
+  const dr=P.day?dSolve(P.day,ms):null,n=dr?dr.o.streak:0,tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"";
+  const hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.w,h:P.h,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):'Alle Inseln verbunden ('+(gMd!=="classic"?MD[gMd].n+', ':'')+SZ[gSz].n+' '+dimTx(P)+', Stufe '+LV[gLv]+') in <b>'+fm1(ms)+'</b>'+tip+'.')+'</p>'+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+' · '+hsName(hm,gSz)+'</div>'+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':'')+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
+  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
-function save(){if(!P||won)return;ls.set("hb-game",JSON.stringify({p:{w:P.w,h:P.h,islands:P.islands,mode:P.mode,rocks:P.rocks,col:P.col,hid:P.hid,sv:P.sv,buoys:P.buoys,ships:P.ships,toll:P.toll,big:P.big,fl:P.fl,stairs:P.stairs,fog:P.fog,clr:P.clr},sz:gSz,lv:gLv,st:Array.from(st),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
+function save(){if(!P||won)return;ls.set("hb-game",JSON.stringify({p:{w:P.w,h:P.h,islands:P.islands,mode:P.mode,day:P.day,rocks:P.rocks,col:P.col,hid:P.hid,sv:P.sv,buoys:P.buoys,ships:P.ships,toll:P.toll,big:P.big,fl:P.fl,stairs:P.stairs,fog:P.fog,clr:P.clr},sz:gSz,lv:gLv,st:Array.from(st),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("hb-game"));if(g&&g.p&&SZ[g.sz]&&LV[g.lv]&&Array.isArray(g.st))return g}catch(e){}return null}
 function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
@@ -1993,8 +2033,8 @@ function helpEx(){try{const p=fromCore(HashiCore.generate(5,4,"leicht",4711)),m=
 function hIs(n,c){return'<svg viewBox="0 0 40 40" width="38" height="38"><g class="is'+(c?" "+c:"")+'"><circle cx="20" cy="20" r="15.5" stroke-width="1.6"/><text x="20" y="26.5" font-size="17">'+n+"</text></g></svg>"}
 function hBr(k){const ys=k===2?[16.5,23.5]:[20];return'<svg viewBox="0 0 44 40" width="44" height="40">'+ys.map(y=>'<line class="bl" x1="12" y1="'+y+'" x2="32" y2="'+y+'" stroke-width="2.4"/>').join("")+'<g class="is"><circle cx="9" cy="20" r="7.5" stroke-width="1.4"/><circle cx="35" cy="20" r="7.5" stroke-width="1.4"/></g></svg>'}
 const hRow=(ic,tx,k)=>'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><span>"+tx+"</span></div>";
-function help(){const m=MD[gMd]&&gMd!=="classic"?gMd:"";
-  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?'<div class="hmd"><div class="mi">'+mini(m)+'</div><div><h3>Spielart: '+MD[m].n+"</h3><p>"+mdTx(m,"r")+"</p></div></div>":"")+
+function help(){const m=MD[gMd]&&gMd!=="classic"?gMd:"",box=(k,h)=>'<div class="hmd"><div class="mi">'+mini(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+mdTx(k,"r")+"</p></div></div>",dy=P&&P.day;
+  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(dy?box("daily","Spielart: "):"")+(m?box(m,dy?"Heute: ":"Spielart: "):"")+
   '<p>Verbinde alle Inseln mit Brücken. Die Zahl auf jeder Insel sagt, wie viele Brücken von ihr ausgehen. Brücken verlaufen waagerecht oder senkrecht, dürfen sich nicht kreuzen und führen höchstens doppelt zwischen zwei Inseln. Am Ende müssen alle Inseln zu einem einzigen Netz verbunden sein.</p>'+helpEx()+
   hRow(hIs(3,"ok"),"ist fertig: Sie hat genau so viele Brücken, wie ihre Zahl sagt.")+
   hRow(hIs(2,"ov"),"hat zu viele Brücken.")+
@@ -2020,13 +2060,13 @@ $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
   else if(t.id==="cf")showStart()};
 // ---- Highscores (stored locally): one list of 20 places per game size, ranked by time ----
 const HS_N=20;
-const hsName=(m,z)=>(m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
+const hsName=(m,z)=>m==="daily"?MD.daily.n:(m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function hsLoad(k){try{const a=JSON.parse(ls.get("hb-hs-"+k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function hsAdd(e,k){const a=hsLoad(k);let i=a.findIndex(x=>e.t<x.t);if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);ls.set("hb-hs-"+k,JSON.stringify(a));return i+1}
 function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
 function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
-const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("hb-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>mini(m),
+const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),one:m=>m==="daily",clear:(m,z)=>ls.set("hb-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>mini(m),
   main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+(e.k>1?" Tipps":" Tipp"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+" T.":""),
   best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielarten. Tippen öffnet die Liste."};
 // ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
@@ -2064,7 +2104,7 @@ const BL=(()=>{
 function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;if(!BL.ok(hsMd,z))z=BL.ok(hsMd,HL.z0)?HL.z0:BL.Z.find(x=>BL.ok(hsMd,x[0]))[0];hsCur=z;hsPk=hsAsk=false;BL.draw()}
 // The list below the result of a game, the new entry framed
 const hsTable=(m,z,hl)=>BL.rows(HL.list(m,z),0,m,z,hl,true);
-$("hsb").onclick=()=>openHs(gSz,false,gMd);
+$("hsb").onclick=()=>openHs(gSz,false,P&&P.day?"daily":gMd);
 $("hs0").onclick=()=>openHs(cfg.sz,true,cfg.md);
 function fireworks(done){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){done&&done();return}
@@ -2147,8 +2187,8 @@ const WN_PIC={
   gear:()=>wP('<div class="wcol"><div class="wnvp" style="flex-direction:row;justify-content:space-between;align-items:center"><span style="color:var(--tx);border:1px dashed var(--gold);border-radius:8px;padding:3px;display:flex">'+$("xs0").innerHTML.replace(/width="30" height="30"/g,'width="24" height="24"')+'</span><u style="border:0">v2026-12-20.2</u></div><div class="wtg"><div class="swr" aria-checked="true"><span><b>Uhr anzeigen</b></span><i></i></div></div></div>')
 };
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"hb-",now:()=>gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
-  lists:()=>MDK.flatMap(m=>SZK.map(z=>[m,z,hsLoad(hk(m,z))])),count:()=>LVK.map(l=>({l,n:+ls.get("hb-n-"+l)||0,b:+ls.get("hb-b-"+l)||0}))};
+const SX={p:"hb-",now:()=>P&&P.day?"daily":gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
+  lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>LVK.map(l=>({l,n:+ls.get("hb-n-"+l)||0,b:+ls.get("hb-b-"+l)||0}))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
 // a and o hold one record per "type|size|level": n games, p playing time, k timed games with s sum, l shortest, h longest, w won, v lost, r tries, x and y words (most, sum).
@@ -2223,6 +2263,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Tagesrätsel",t:"Jeden Tag ein neues Rätsel in Größe Mittel, für alle dasselbe und mit täglich wechselnder Spielart. Wer jeden Tag löst, baut eine Serie auf. Du findest es in der Liste der Spielarten direkt unter Klassisch."}],
   "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],

@@ -5,9 +5,9 @@
 <title>Summen</title>
 <meta name="claude:search" content="Kakuro for iPhone and iPad (portrait): a crossword with sums instead of words. Digits 1 to 9 in every run add up to its sum, no digit twice in a run, and every combination of digits only once in the whole puzzle. Four sizes (6x6, 9x9, 10x13, 12x16), three difficulty levels, notes, auto notes, possible combinations, hints, check, nested what-if variants, pause, local highscores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="description" content="Kakuro von 6×6 bis 12×16 in neun Spielarten, mit Varianten, Notizen und Bestenliste.">
+<meta name="description" content="Kakuro von 6×6 bis 12×16 in zehn Spielarten, mit Varianten, Notizen und Bestenliste.">
 <meta property="og:title" content="Kakuro">
-<meta property="og:description" content="Das Kreuzworträtsel mit Summen: neun Spielarten, 6×6 bis 12×16, drei Schwierigkeitsstufen, Notizen und Bestenliste.">
+<meta property="og:description" content="Das Kreuzworträtsel mit Summen: zehn Spielarten, 6×6 bis 12×16, drei Schwierigkeitsstufen, Notizen und Bestenliste.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jo2806.github.io/denkart-games/kakuro/kakuro.html">
 <meta property="og:image" content="https://jo2806.github.io/denkart-games/kakuro/kakuro-og.png">
@@ -608,6 +608,11 @@ html.lt #km button{box-shadow:inset 0 0 0 1px #cfd0d6}html.hc #km button{box-sha
 #info{font:500 12px Geist,system-ui,sans-serif}
 html:not(.lt):not(.hc) .gs-keys #pad.nm .nb:not(.on){border-color:#5a5040}
 @media(max-height:700px){#pad{margin-bottom:8px}}
+/* Tagesrätsel card on the start screen */
+#dly{padding-top:12px}#dly .dc{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:var(--bg)}
+#dly .dt{display:flex;flex-direction:column;gap:3px;min-width:0}#dly .dt b{font-size:16px;font-weight:600}#dly .dt span{font-size:13px;color:var(--dim)}#dly .dt span.ok{color:var(--gold)}
+#dly .ds{display:flex;justify-content:space-between;margin:10px 2px 0;font-size:13px;color:var(--dim)}#dly .ds i{font-style:normal;color:var(--gold);font-weight:600;font-size:15px}
+html.hc #dly .dc{border:2px solid #000}
 /* ---- Statistics (the same block in every game; Jo, 2026-12-24). Names and variables start with sx- ---- */
 :root{--sx-f:#c9b17a;--sx-1:#83734f;--sx-2:#c9b17a;--sx-3:#f0e2bd;--sx-1t:#fff;--sx-2t:#1b1c1e;--sx-3t:#1b1c1e;--sx-h:#36373b;--sx-hl:#4a4b50;--sx-x:#44464b;--sx-xl:#56585e;--sx-i:#141516;--sx-bw:1px;--sx-bo:0px solid transparent}
 html.lt{--sx-f:#b38a2c;--sx-1:#d9b65f;--sx-2:#a87c1e;--sx-3:#614508;--sx-1t:#1b1c1e;--sx-2t:#fff;--sx-3t:#fff;--sx-h:#e3e4e8;--sx-hl:#cfd0d6;--sx-x:#fff;--sx-xl:#cfd0d6;--sx-i:#fff}
@@ -778,10 +783,13 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
   <div class="bbd">
+  <div id="dly" hidden></div>
+  <div id="opt">
   <div class="lbl">Spielgröße</div>
   <div class="df" id="szs"></div>
   <div class="lbl">Schwierigkeit</div>
   <div class="df" id="lvs"></div>
+  </div>
   </div>
   </div>
   <div id="two"><button class="main" id="ct" hidden></button><button class="main" id="go">Neues Spiel</button></div>
@@ -956,7 +964,7 @@ function layout(W,H,den,mx,r){const w0=W-1,h0=H-1,tg=Math.round(w0*h0*den);
 // Short runs only (products get long): black cells go where a run is still too long. mx = longest row run, my = longest column run
 function layoutS(W,H,mx,my,r){for(let t=0;t<4000;t++){const w=new Uint8Array(W*H);for(let y=1;y<H;y++)for(let x=1;x<W;x++)w[y*W+x]=1;let ok=true;
     for(let g=0;ok&&g<400;g++){const q=runs(W,H,w),L=q.units.filter((u,k)=>u.length>(q.kind[k]==="row"?mx:my));if(!L.length)break;
-      const u=L[Math.floor(r()*L.length)],c=u.slice().sort(()=>r()-.5);ok=false;
+      const u=L[Math.floor(r()*L.length)],c=u.map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);ok=false;
       for(const i of c){const j=(H-(i/W|0))*W+(W-i%W);w[i]=w[j]=0;if(runs(W,H,w).units.every(z=>z.length>1)){ok=true;break}w[i]=w[j]=1}}
     if(!ok)continue;const st=[w.indexOf(1)],seen=new Uint8Array(W*H);seen[st[0]]=1;let c=1;while(st.length){const i=st.pop();for(const j of[i-1,i+1,i-W,i+W])if(w[j]&&!seen[j]){seen[j]=1;c++;st.push(j)}}
     if(c===w.reduce((a,b)=>a+b,0)&&runs(W,H,w).units.every(z=>z.length>1))return w}
@@ -980,8 +988,9 @@ function hideIn(p,lv,n){const r=rng(Math.random()*2**32),x=new Array(p.W*p.H).fi
 const CFG={1:{den:[.24,.36,.36,.35],mx:[4,4,5,5]},2:{den:[.2,.32,.34,.32],mx:[5,5,5,6]},3:{den:[.16,.28,.31,.3],mx:[5,7,7,7]}};
 // Hexagons per level: share of black cells and longest run for R = 2, 3, 4
 const CFX={1:{den:[.1,.2,.26],mx:[5,5,5]},2:{den:[0,.16,.22],mx:[5,6,6]},3:{den:[0,.1,.18],mx:[5,7,7]}};
-function generate(W,H,lv,seed,ms,mode){mode=mode||"classic";const hx=mode==="hex";const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=hx?(W-7)/2:W<=6?0:W<=9?1:W<=10?2:3,C=(hx?CFX:CFG)[lv];let back=null;
-  for(let tr=0;tr<400;tr++){if(Date.now()-T0>(ms||4000))return back;
+// tries: stop after this many attempts and never by the clock, so a seed gives the same puzzle on every device (Tagesrätsel)
+function generate(W,H,lv,seed,ms,mode,tries){mode=mode||"classic";const hx=mode==="hex";const r=rng(seed==null?Math.random()*2**32:seed),T0=Date.now(),z=hx?(W-7)/2:W<=6?0:W<=9?1:W<=10?2:3,C=(hx?CFX:CFG)[lv];let back=null;
+  for(let tr=0;tr<(tries||400);tr++){if(!tries&&Date.now()-T0>(ms||4000))return back;
     const w=hx?layoutHex(W,C.den[z],C.mx[z],r):mode==="pm"?layoutS(W,H,5,z?3:4,r):mode==="mal"?layoutS(W,H,4,4,r):mode==="abst"&&z===3?layout(W,H,lv===3?.31:.33,6,r):layout(W,H,C.den[z],C.mx[z],r);if(!w)continue;
     // Marks: some hidden sums, about every third cell (even or odd) or every third border between two cells (larger or smaller)
     const x=mode==="par"||mode==="gt"?Array.from(w,(c,i)=>!c?0:mode==="par"?+(r()<.32):(w[i+1]&&r()<.3?1:0)|(w[i+W]&&r()<.3?2:0)):mode==="hid"?hide(W,H,w,r):null;
@@ -1098,7 +1107,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.11";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1144,15 +1153,15 @@ const SZ={klein:{n:"Klein",W:6,H:6},mittel:{n:"Mittel",W:9,H:9},gross:{n:"Groß"
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
 // Game types with a short explanation for the start screen; sz lists the game sizes a type comes in (default: all)
 const S3=["klein","mittel","gross"];
-const MD={classic:{n:"Klassisch",d:"Jede Reihe ergibt ihre Summe"},
+const MD={classic:{n:"Klassisch",d:"Jede Reihe ergibt ihre Summe"},daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel"},
   diag:{n:"Diagonal",d:"Gleiche Ziffern berühren sich auch schräg nie"},abst:{n:"Abstand",d:"Nachbarn liegen mindestens 2 auseinander"},
   par:{n:"Gerade und Ungerade",s:"Gerade/Ungerade",d:"Kasten heißt gerade, Kreis heißt ungerade"},gt:{n:"Größer und Kleiner",s:"Größer/Kleiner",d:"Pfeile zeigen auf die kleinere Ziffer"},hid:{n:"Verdeckte Summen",d:"Manche Summen sind geheim"},
   pm:{n:"Plus und Mal",d:"Waagerecht plus, senkrecht mal"},mal:{n:"Malnehmen",d:"Jede Reihe ergibt ihr Produkt",sz:S3},hex:{n:"Sechsecke",d:"Summen in drei Richtungen",sz:S3}};
 // Order in the list, the high scores and the help: from classic to exotic. [heading, types] (gemeinsam/spielarten.md)
-const GRP=[["Original",["classic"]],["Strengere Nachbarn",["diag","abst"]],["Andere Hinweise",["par","gt","hid"]],["Ganz anders",["pm","mal","hex"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[["Original",["classic","daily"]],["Strengere Nachbarn",["diag","abst"]],["Andere Hinweise",["par","gt","hid"]],["Ganz anders",["pm","mal","hex"]]],MDK=GRP.flatMap(g=>g[1]);
 const mdSz=m=>MD[m].sz||SZK,szOk=(m,z)=>mdSz(m).includes(z);
 // Storage key of highscores and statistics: the classic lists keep their old names
-const hk=(m,z)=>m&&m!=="classic"?m+"-"+z:z;
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Difficulty diamond as in Brücken: empty = easy, lower half filled = medium, filled = hard
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
@@ -1161,6 +1170,23 @@ function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6
 let cfg={md:"classic",sz:"mittel",lv:"mittel",cf:true,an:true,ha:true,hz:false,km:true,au:false,lp:true};try{const c=JSON.parse(ls.get("kk-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}
 if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
 const saveCfg=()=>ls.set("kk-cfg",JSON.stringify(cfg));
+// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day; same block as in Slitherlink ----
+// The order is fixed and separate from GRP, so new types don't change earlier days
+const DTYPES=["classic","diag","hex","par","hid","pm","gt","abst","mal"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+// The generator stops after a number of attempts here, not by the clock, so slow devices get the same puzzle
+function makeDaily(k){let h=1779033703;for(const ch of"kk-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++){const w=m==="hex"?HX.mittel[0]:9;p=SC.generate(w,w,LVN.mittel,(h>>>0)+j,null,m,400);if(p)p.mode=m}if(p)p.day=k;return p}
+function dLoad(){try{const o=JSON.parse(ls.get("kk-daily"));if(o&&typeof o==="object"&&o.d)return o}catch(e){}return{d:{},streak:0,last:""}}
+function dStreak(o){const t=dKey(),y=dKey(new Date(Date.now()-864e5));return o.last===t||o.last===y?o.streak:0}
+// The first solution of a day counts, the streak grows by one per day in a row
+function dSolve(k,ms){const o=dLoad();if(o.d[k])return{first:false,o};o.d[k]={t:ms};
+  const prev=dKey(new Date(new Date(k+"T12:00:00").getTime()-864e5));o.streak=o.last===prev?o.streak+1:1;o.last=k;ls.set("kk-daily",JSON.stringify(o));return{first:true,o}}
+// Card on the start screen: today's type, and the days in a row up to today or yesterday
+function dlyUI(){const k=dKey(),o=dLoad(),e=o.d[k],n=dStreak(o);
+  $("dly").innerHTML='<div class="dc"><div class="dt"><b>Heute, '+dTxt(k)+"</b><span>"+MD[dType(k)].n+" · Mittel</span><span"+(e?' class="ok"':"")+">"+(e?"Gelöst in "+fm1(e.t):"Noch nicht gelöst")+'</span></div></div><div class="ds"><span><i>'+n+"</i> "+(n===1?"Tag":"Tage")+" in Folge</span><span>"+Object.keys(o.d).length+" gelöst</span></div>"}
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 // With only one type there is nothing to choose yet
 $("mdc").textContent=MDK.length+" Spielarten";$("mdc").parentNode.hidden=$("md").disabled=MDK.length<2;
@@ -1168,8 +1194,9 @@ function cfgUI(){
   const m=MD[cfg.md],ms=mdSz(cfg.md);$("mdn").textContent=m.n;$("mdd").textContent=m.d+(ms.length<SZK.length?" · ohne "+SZK.filter(k=>!ms.includes(k)).map(k=>SZ[k].n).join(", "):"");
   $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===cfg.sz?" on":"")+(ms.includes(k)?"":" off")+'" data-s="'+k+'"'+(ms.includes(k)?"":' disabled')+'>'+SZ[k].n+"<small>"+(ms.includes(k)?dim(k,cfg.md):dim(k))+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
+  const dly=cfg.md==="daily";$("dly").hidden=!dly;$("opt").hidden=dly;if(dly)dlyUI();$("go").textContent=dly?"Tagesrätsel starten":"Neues Spiel";
   const sv=loadGame();$("ct").hidden=!sv;
-  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
+  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.day?"Tagesrätsel · ":"")+(sv.p.mode&&MD[sv.p.mode]&&sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
   $("go").className=sv?"main ghost":"main"}
 $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="go"){newGame();return}
@@ -1183,7 +1210,7 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 // Safe top line in px, measured from --st (for elements placed by script)
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,w=$("two").getBoundingClientRect(),l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+kSvg(PV[k])+"</button>").join("")+"</div></div>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+pvSvg(k)+"</button>").join("")+"</div></div>").join("");
   // As wide as the way to the other games (full width), not as the narrower field.
   // Same size as in Wordle: always from the safe top line down to the safe lower edge, over the title of the start screen
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0);
@@ -1209,6 +1236,10 @@ const hxO=(x,y,p)=>"M"+[[0,-.5774],[.5,-.2887],[.5,.2887],[0,.5774],[-.5,.2887],
 // Lines in a hexagon with sums: they split it into the parts for the three directions
 const hxY=(x,y,p)=>"M"+x.toFixed(2)+" "+(y-.5774*p).toFixed(2)+"V"+(y+.5774*p).toFixed(2)+"M"+x.toFixed(2)+" "+y.toFixed(2)+"H"+(x+.5*p).toFixed(2);
 const cTx=(G,k)=>G.tp[k]===2?"?":G.sum[k];
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.mode==="hex",T=(x,y,z,t,c,w,e)=>'<text x="'+x.toFixed(1)+'" y="'+(y+z*.36).toFixed(1)+'" font-size="'+z+'" text-anchor="middle" fill="'+c+'" font-family="Geist Mono,ui-monospace,monospace" font-weight="'+w+'"'+(e||"")+">"+t+"</text>";
   const M=i=>hx?hxP(W,i,C):[i%W*C+C/2,(i/W|0)*C+C/2],R=(i,c)=>{const[x,y]=M(i);return hx?'<path d="'+hxO(x,y,C)+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>':'<rect x="'+(x-C/2)+'" y="'+(y-C/2)+'" width="'+C+'" height="'+C+'" fill="'+c+'" stroke="var(--kl)" stroke-width=".5"/>'};let s="",t="",mk="";
   new Set(G.at).forEach(i=>{const[x,y]=M(i);s+=R(i,"var(--k0)")+'<path d="'+(hx?hxY(x,y,C):"M"+(x-C/2)+" "+(y-C/2)+"l"+C+" "+C)+'" stroke="var(--kd)" stroke-width=".5" fill="none"/>'});
@@ -1218,7 +1249,7 @@ function kSvg(p,f){const C=10,W=p.W,G=SC.geo(p.W,p.H,p.sol,p.mode,p.x),hx=p.mode
     if(p.x&&p.mode==="gt")for(const[b,j]of[[1,i+1],[2,i+W]])if(p.x[i]&b)mk+=chev(x+(b===1?C/2:0),y+(b===2?C/2:0),3,b-1+(p.sol[i]>p.sol[j]?0:2),.7);
     if(r)t+=T(x,y,6.4,p.sol[i],/\bh\b/.test(r[0])?"var(--bd)":"var(--ow)",500,/pop/.test(r[0])?' class="pop" style="animation-delay:'+(r[1]||0)+'s"':"")});
   const S=hx?hxS(W,C):[W*C,p.H*C];
-  return'<svg class="ms" viewBox="-1 -1 '+(S[0]+2).toFixed(1)+" "+(S[1]+2).toFixed(1)+'" aria-hidden="true">'+s+(p.ov||"")+t+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+mk+"</g></svg>"}
+  return'<svg class="ms" viewBox="-1 -1 '+(S[0]+2).toFixed(1)+" "+(S[1]+2).toFixed(1)+'" aria-hidden="true">'+s+(p.ov||"")+t+'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+mk+"</g>"+"</svg>"}
 // Small preview per game type
 const P3=(mode,a,b,c,d,x,ov)=>({W:3,H:3,sol:[0,0,0,0,a,b,0,c,d],mode,x,ov});
 const PV={classic:P3("classic",1,3,4,2),
@@ -1226,9 +1257,11 @@ const PV={classic:P3("classic",1,3,4,2),
   abst:P3("abst",1,5,4,2,0,'<path d="M18 15h4M18 25h4M15 18v4M25 18v4" stroke="var(--mk)" stroke-width=".9" stroke-linecap="round"/>'),
   par:P3("par",1,3,4,2,[0,0,0,0,1,0,0,1,0]),gt:P3("gt",1,3,4,2,[0,0,0,0,3,0,0,1,0]),hid:P3("hid",1,3,4,2,[0,0,0,1,0,0,0,0,0]),pm:P3("pm",1,3,4,2),mal:P3("mal",5,3,4,2),
   hex:{W:5,H:5,sol:[0,0,0,0,0,0,0,4,5,0,0,9,1,2,0,0,6,8,0,0,0,0,0,0,0],mode:"hex"}};
+// Preview of a type in the lists; the Tagesrätsel shows the type of the day with a calendar sheet
+const pvSvg=m=>m==="daily"?calTag(kSvg(PV[dType(dKey())])):kSvg(PV[m]);
 // Start screen example: a small puzzle in which a few digits are filled in one after another (same seed every time, so the start screen looks the same)
 const DEMO={};const demoP=m=>DEMO[m]||(DEMO[m]=Object.assign(m==="hex"?SC.generate(7,7,1,4711,4000,m):SC.generate(6,6,1,4711,4000,m),{mode:m}));
-function showDemo(){try{const m=cfg.md,p=demoP(m);if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol,m,p.x).cells,r=SC.rng(7),fill=new Map(),nf=11;
+function showDemo(){try{const m=cfg.md==="daily"?dType(dKey()):cfg.md,p=demoP(m);if($("demo").dataset.m===m)return;$("demo").dataset.m=m;const o=SC.geo(p.W,p.H,p.sol,m,p.x).cells,r=SC.rng(7),fill=new Map(),nf=11;
   for(let k=0;k<nf;k++){const j=k+Math.floor(r()*(o.length-k)),t=o[k];o[k]=o[j];o[j]=t;fill.set(o[k],k)}
   $("demo").innerHTML=kSvg(p,i=>fill.has(i)?["pop",(.5+fill.get(i)*.28).toFixed(2)]:null);fitStart()}catch(e){}}
 showDemo();
@@ -1263,9 +1296,9 @@ function makeP(z,lv,m){const s=SZ[z],l=LVN[lv];
     if(st&&m!=="diag")return fromStock2(m,l);return SC.generate(w,h,l,null,z==="mega"?4000:6000,m)||(st?fromStock2(m,l):SC.generate(w,h,l,null,20000,m))}
   if(z==="mega"&&l===1)return fromStock(1);
   return SC.generate(s.W,s.H,l,null,z==="mega"?4000:6000)||(z==="mega"&&l===3?fromStock(3):SC.generate(s.W,s.H,l,null,20000))}
-function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const m=cfg.md,p=makeP(cfg.sz,cfg.lv,m);
+function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{const dly=cfg.md==="daily",m=cfg.md,p=dly?makeDaily(dKey()):makeP(cfg.sz,cfg.lv,m);
   if(!p){toast("Rätsel konnte nicht erzeugt werden");return}
-  setup({W:p.W,H:p.H,sol:p.sol,mode:m,x:p.x},cfg.sz,cfg.lv,null,0,0);// The first games in Groß and Mega point to the zoom
+  setup({W:p.W,H:p.H,sol:p.sol,mode:dly?p.mode:m,x:p.x,day:p.day},dly?"mittel":cfg.sz,dly?"mittel":cfg.lv,null,0,0);// The first games in Groß and Mega point to the zoom
   const zn=+ls.get("kk-zn")||0,zh=zOk()&&zn<3;if(zh)ls.set("kk-zn",zn+1);toast(zh?"Rätsel bereit · mit zwei Fingern vergrößern":"Rätsel bereit")},40)}
 function setup(p,sz,lv,st,el,hn,pz){P=p;W=p.W;H=p.H;n=W*H;if(!MD[P.mode])P.mode="classic";G=SC.geo(W,H,p.sol,P.mode,p.x);gMd=P.mode;gSz=sz;gLv=lv;gid++;clearTimeout(finT);endOff();
   v=st?st.cur.v.slice():new Array(n).fill(0);nt=st?st.cur.n.slice():new Array(n).fill(0);ex=st&&st.cur.x?st.cur.x.slice():new Array(n).fill(0);hc=new Set(st?st.cur.h:[]);
@@ -1345,7 +1378,7 @@ function render(){if(!P)return;AC=cfg.au?SC.candidates(G,v):null;const focus=fdg
   vUI();kmUI(rs.full);
   // Head: level, size and filled cells; during a variant the branch strip
   const inf=$("info"),vs=VAR.length&&!won,h=vs?'<div class="vtr">'+vTrail()+"</div>":"",N=G.cells.length;
-  gsHead(gMd==="classic"?"":MD[gMd].s||MD[gMd].n,LV[gLv]+" · "+dim(gSz,gMd),"<b>"+filled+"</b> von "+N+" Feldern",filled/N);$("ck").classList.toggle("due",!won&&filled===N);inf.classList.toggle("on",!!vs);
+  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].s||MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].s||MD[gMd].n:LV[gLv])+" · "+dim(gSz,gMd),"<b>"+filled+"</b> von "+N+" Feldern",filled/N);$("ck").classList.toggle("due",!won&&filled===N);inf.classList.toggle("on",!!vs);
   if(inf.dataset.h!==h){inf.dataset.h=h;inf.innerHTML=h}}
 
 // ---- Input ----
@@ -1491,21 +1524,22 @@ $("info").onclick=e=>{if(e.target.closest(".vn")&&VAR.length&&!won)vMenu()};
 function solved(){for(const i of G.cells)if(v[i]!==P.sol[i])return false;return true}
 const enc=a=>a.map(x=>x||".").join(""),dec=s=>[...s].map(ch=>ch==="."?0:+ch);
 function fin(){if(won||!solved())return;won=true;zSet(1,0,0);tEnd=Date.now();VAR=[];sel=-1;fdg=0;errs.clear();render();ls.del("kk-game");
-  const K=hk(gMd,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:gMd,z:gSz,l:gLv,t:ms});
+  const hm=P.day?"daily":gMd,K=hk(hm,gSz),ms=tEnd-t0,k="kk-n-"+K+"-"+gLv,b="kk-b-"+K+"-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:hm,z:gSz,l:gLv,t:ms});
+  const dr=P.day?dSolve(P.day,ms):null,n=dr?dr.o.streak:0,tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"";
   const e={l:gLv,k:hints,t:ms,d:Date.now(),z:gSz,s:enc(P.sol),h:[...hc]};if(gMd!=="classic")e.m=gMd;if(P.x)e.x=P.x.join("");
-  const rank=hsAdd(e,K);hsCur=gSz;hsMd=gMd;
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(gMd!=="classic"?MD[gMd].n+"-":"")+DKN.n("kakuro")+" gelöst ("+SZ[gSz].n+" "+dim(gSz,gMd)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+(hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"")+".</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(gMd,gSz)+"</div>"+hsTable(gMd,gSz,rank-1)+'<div style="height:6px"></div>':"")+'<button class="main" id="nw">Neues Rätsel</button><button class="main ghost" id="cf">'+HOME_SVG+'Zur Startseite</button>';
+  const rank=P.day&&!dr.first?0:hsAdd(e,K);hsCur=gSz;hsMd=hm;
+  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):(gMd!=="classic"?MD[gMd].n+"-":"")+DKN.n("kakuro")+" gelöst ("+SZ[gSz].n+" "+dim(gSz,gMd)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+tip+".")+"</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · Bestenliste "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+'Zur Startseite</button>';
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:"Neues Rätsel"})},350)})}
+  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
 
 // ---- Saving the running game (board, notes, undo steps and variants) ----
 const e36=a=>a.map(m=>m?m.toString(36):"").join(","),d36=s=>s.split(",").map(x=>x?parseInt(x,36):0);
 const encS=s=>({v:enc(s.v),n:e36(s.n),h:s.h,x:e36(s.x||[])}),decS=o=>({v:dec(o.v),n:d36(o.n),h:o.h||[],x:o.x?d36(o.x):null});
 function save(){if(!P||won)return;const Q=hist.slice(-80),drop=hist.length-Q.length;
-  ls.set("kk-game",JSON.stringify({p:{W,H,sol:enc(P.sol),mode:gMd,x:P.x?P.x.join(""):undefined},sz:gSz,lv:gLv,cur:encS(snap()),hist:Q.map(encS),VAR:VAR.map(x=>({b:encS(x.b),h:Math.max(0,x.h-drop)})),el:(pzAt||Date.now())-t0,k:hints,nm:nmode,pz:pzAt?1:0}))}
+  ls.set("kk-game",JSON.stringify({p:{W,H,sol:enc(P.sol),mode:gMd,day:P.day,x:P.x?P.x.join(""):undefined},sz:gSz,lv:gLv,cur:encS(snap()),hist:Q.map(encS),VAR:VAR.map(x=>({b:encS(x.b),h:Math.max(0,x.h-drop)})),el:(pzAt||Date.now())-t0,k:hints,nm:nmode,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("kk-game"));if(g&&g.p&&SZ[g.sz]&&LV[g.lv]&&g.cur&&typeof g.p.sol==="string"&&g.p.sol.length===g.p.W*g.p.H)return g}catch(e){}return null}
 function resume(kp){const g=loadGame();if(!g)return newGame();closeM();
-  try{const p={W:g.p.W,H:g.p.H,sol:dec(g.p.sol),mode:MD[g.p.mode]?g.p.mode:"classic"};if(g.p.x)p.x=dec(g.p.x);
+  try{const p={W:g.p.W,H:g.p.H,sol:dec(g.p.sol),mode:MD[g.p.mode]?g.p.mode:"classic",day:g.p.day};if(g.p.x)p.x=dec(g.p.x);
     setup(p,g.sz,g.lv,{cur:decS(g.cur),hist:(g.hist||[]).map(decS),VAR:(g.VAR||[]).map(x=>({b:decS(x.b),h:x.h})),nm:g.nm},g.el,g.k,kp&&g.pz)}
   catch(e){ls.del("kk-game");newGame()}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
@@ -1530,7 +1564,7 @@ $("al").onclick=toggleAuto;$("bk").onclick=()=>pzHome();
 // The digit colors in words: [sums and hints, own digits], they differ per theme
 const thWords=()=>({dark:["weiß","Gold"],light:["schwarz","Gold"],contrast:["schwarz","Blau"]})[thGet()];
 // Rules of the game types for the box at the top of the help; the general rules stand below it
-const MDR={diag:"Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.",
+const MDR={daily:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.",diag:"Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.",
   abst:"Zusätzlich müssen sich zwei Ziffern, die in einer Reihe nebeneinander oder untereinander stehen, um mindestens 2 unterscheiden. Neben der 4 steht also nie eine 3 oder 5.",
   par:"In einem Feld mit Kasten steht eine gerade Ziffer (2, 4, 6, 8), in einem mit Kreis eine ungerade (1, 3, 5, 7, 9). Felder ohne Zeichen können beides sein.",
   gt:"Der Pfeil zwischen zwei Feldern zeigt auf die kleinere der beiden Ziffern.",
@@ -1547,7 +1581,7 @@ function hDots(){return'<svg viewBox="0 0 40 14" width="40" height="14">'+["var(
 function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic+"</div><div>"+t+"</div></div>"}
 function help(){const m=gMd!=="classic"?gMd:"",hx=m==="hex",ml=m==="mal",pm=m==="pm",WN=ml?"Ergebnisse":"Summen";
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+
-  (m?'<div class="hmd"><div class="mi">'+kSvg(PV[m])+'</div><div><h3>Spielart: '+MD[m].n+"</h3><p>"+MDR[m]+(pm&&thGet()!=="contrast"?" Die Ergebnisse zum Malnehmen sind golden.":"")+"</p></div></div>":"")+
+  (P&&P.day?'<div class="hmd"><div class="mi">'+pvSvg("daily")+'</div><div><h3>Spielart: '+MD.daily.n+"</h3><p>"+MDR.daily+"</p></div></div>":"")+(m?'<div class="hmd"><div class="mi">'+pvSvg(m)+'</div><div><h3>'+(P&&P.day?"Heute: ":"Spielart: ")+MD[m].n+"</h3><p>"+MDR[m]+(pm&&thGet()!=="contrast"?" Die Ergebnisse zum Malnehmen sind golden.":"")+"</p></div></div>":"")+
   "<p>Trage in jedes leere Feld eine Ziffer von 1 bis 9 ein. "+(hx?"Die Ziffern jeder Reihe ergeben zusammen die Summe im dunklen Feld davor.":ml?"Die Ziffern jeder Reihe ergeben malgenommen die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":pm?"Die Ziffern jeder Reihe ergeben die Zahl, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.":"Die Ziffern jeder Reihe ergeben die Summe, die vor ihr steht: rechts oben für die Zeile, links unten für die Spalte.")+"</p>"+
   hRow(hPair("3","3"),"<b>Keine Ziffer doppelt</b> in einer Reihe. Eine "+(ml?"9 in zwei Feldern ist nie 3×3.":"6 in zwei Feldern ist nie 3+3."))+
   hRow(ml?hPair("2","6"):hPair("2","4"),"<b>Jede Kombination nur einmal</b> im ganzen Rätsel, "+(hx?"in allen drei Richtungen":"waagerecht und senkrecht")+" zusammen. "+(ml?"Steht 2×6 schon irgendwo für die 12, muss die nächste 12 in zwei Feldern aus 3×4 bestehen.":pm?"Stehen 2 und 4 schon irgendwo zusammen, kommt dieses Paar nicht noch einmal vor.":"Steht 2+4 schon irgendwo für die 6, muss die nächste 6 in zwei Feldern aus 1+5 bestehen."))+
@@ -1594,7 +1628,7 @@ $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
 // ---- Highscores (stored locally): one list of 20 places per game size, ranked by time ----
 const HS_N=20;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const hsName=(m,z)=>(m&&m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
+const hsName=(m,z)=>m==="daily"?MD.daily.n:(m&&m!=="classic"?MD[m].n+" ":"")+SZ[z].n;
 function hsLoad(k){try{const a=JSON.parse(ls.get("kk-hs-"+k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function hsAdd(e,k){const a=hsLoad(k);let i=a.findIndex(x=>e.t<x.t);if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);ls.set("kk-hs-"+k,JSON.stringify(a));return i+1}
 function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
@@ -1603,7 +1637,7 @@ function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("
 function showSol(k,i,z){const e=hsLoad(k)[i];if(!e||typeof e.s!=="string"||!SZ[z])return;const s=SZ[z],h=new Set(e.h||[]);
   $("spb").innerHTML='<div class="spt">'+(LV[e.l]?dia(e.l,11):"")+LV[e.l]+" · "+dim(z,e.m)+" · "+fm1(e.t)+"</div>"+kSvg({W:e.m==="hex"?HX[z][0]:s.W,H:e.m==="hex"?HX[z][0]:s.H,sol:dec(e.s),mode:e.m,x:e.x?dec(e.x):null},j=>[h.has(j)?"h":"",0])+'<div class="hint">'+thWords()[1]+': deine Ziffern · Rot: Tipps<br>Antippen zum Schließen</div>';$("sp").hidden=false}
 $("sp").onclick=()=>{$("sp").hidden=true};
-const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),ok:szOk,list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("kk-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>kSvg(PV[m]),
+const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),ok:szOk,list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),one:m=>m==="daily",clear:(m,z)=>ls.set("kk-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>pvSvg(m),
   main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+(e.k>1?" Tipps":" Tipp"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+" T.":""),
   best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielarten. Tippen öffnet die Liste.",
   tap:e=>typeof e.s==="string",tip:()=>"Antippen zeigt das gelöste Rätsel",show:(m,z,i)=>showSol(hk(m,z),i,z)};
@@ -1642,7 +1676,7 @@ const BL=(()=>{
 function openHs(z,rs,m){if(rs!==undefined)hsRs=!!rs;if(m&&MD[m])hsMd=m;if(!BL.ok(hsMd,z))z=BL.ok(hsMd,HL.z0)?HL.z0:BL.Z.find(x=>BL.ok(hsMd,x[0]))[0];hsCur=z;hsPk=hsAsk=false;BL.draw()}
 // The list below the result of a game, the new entry framed
 const hsTable=(m,z,hl)=>BL.rows(HL.list(m,z),0,m,z,hl,true);
-$("hsb").onclick=()=>openHs(gSz,false,gMd);
+$("hsb").onclick=()=>openHs(gSz,false,P&&P.day?"daily":gMd);
 $("hs0").onclick=()=>openHs(cfg.sz,true,cfg.md);
 function fireworks(done){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){done&&done();return}
@@ -1716,8 +1750,8 @@ if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(f
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStart);
 cfgUI();fitStart();
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"kk-",now:()=>gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>kSvg(PV[k]),
-  lists:()=>MDK.flatMap(m=>SZK.map(z=>[m,z,hsLoad(hk(m,z))])),count:()=>MDK.flatMap(m=>SZK.flatMap(z=>LVK.map(l=>({m,z,l,n:+ls.get("kk-n-"+hk(m,z)+"-"+l)||0,b:+ls.get("kk-b-"+hk(m,z)+"-"+l)||0}))))};
+const SX={p:"kk-",now:()=>P&&P.day?"daily":gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>pvSvg(k),
+  lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).flatMap(z=>LVK.map(l=>({m,z,l,n:+ls.get("kk-n-"+hk(m,z)+"-"+l)||0,b:+ls.get("kk-b-"+hk(m,z)+"-"+l)||0}))))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
 // a and o hold one record per "type|size|level": n games, p playing time, k timed games with s sum, l shortest, h longest, w won, v lost, r tries, x and y words (most, sum).
@@ -1795,6 +1829,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Tagesrätsel",t:"Jeden Tag ein neues Rätsel in Größe Mittel, für alle dasselbe und mit täglich wechselnder Spielart. Wer jeden Tag löst, baut eine Serie auf. Du findest es in der Liste der Spielarten direkt unter Klassisch."}],
   "2026-12-25.11":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.10":[{h:"Sechs neue Spiele",t:"Zahlenweg, Skyline, Lampen, Gleise, Spiegel und Roboter liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm."}],
   "2026-12-25.9":[{h:"Kette mit wenigen Favoriten",t:"Ein einziger Favorit steht rechts neben dem Hauptmenü. Nimmst du alle Sterne wieder weg, bleibt nur das Hauptmenü."}],

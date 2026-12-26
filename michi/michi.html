@@ -962,7 +962,6 @@ function boardSVG(p,at,o){const g=p.g,u=o.u,m=o.mini,R=p.R||(p.R=MI.rules(p,g)),
     top+='<path class="ma'+(k>=0&&!m?" u":"")+'" transform="translate('+f(X(c)+a/l*q*u)+" "+f(Y(c)+b/l*q*u)+") rotate("+d*45+") scale("+f(u*(m?2.4:1))+')" d="M-.07-.09L.08 0L-.07 .09Z"/>'});
   for(const[a,b]of p.wall||[]){const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2,v=Math.abs(X(a)-X(b))>1,l=u*.46,z=v?'x1="'+f(x)+'" x2="'+f(x)+'" y1="'+f(y-l)+'" y2="'+f(y+l)+'"':'y1="'+f(y)+'" y2="'+f(y)+'" x1="'+f(x-l)+'" x2="'+f(x+l)+'"';
     top+='<line class="mk" stroke-width="'+f(u*(m?.16:.12))+'" '+z+"/>";if(!m)top+='<line class="mkk" stroke-width="'+f(u*.12)+'" stroke-dasharray="'+f(u*.03)+" "+f(u*.2)+'" stroke-dashoffset="'+f(-u*.215)+'" '+z+"/>"}
-  if(o.cal){const W=G.W*u;top+='<g transform="translate('+f(W-23)+' 1)"><rect width="22" height="22" rx="4" fill="#f4f1ea" stroke="#1b1c1e"/><path d="M4 0h14a4 4 0 0 1 4 4v3H0V4a4 4 0 0 1 4-4z" fill="#c9b17a"/><text x="11" y="14.8" style="font-size:11px;font-weight:700;font-family:Geist,sans-serif" fill="#1b1c1e">'+new Date().getDate()+"</text></g>"}
   // The hatching of the variants
   const df=o.lv&&o.lv.some(x=>x)?"<defs>"+[1,2,3].map(i=>'<pattern id="mh'+i+'" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" style="fill:var(--v'+i+')" opacity=".2"/></pattern>').join("")+"</defs>":"";
   return'<svg class="mi'+(o.won?" won":"")+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+f(G.W*u)+" "+f(G.H*u)+'" width="'+f(G.W*u)+'" height="'+f(G.H*u)+'" aria-hidden="true">'+df+s+ln+t+top+"</svg>"}
@@ -973,7 +972,11 @@ const PVS={classic:[[3,3],2],schraeg:[[3,3],5],waben:[[3,3],4],randlos:[[3,3],3]
 function exP(m){if(PV[m])return PV[m];const g=m==="daily"?"classic":m;for(let i=0;i<60;i++){const p=MI.generate(g,PVS[g][0],"mittel",PVS[g][1]+(m==="daily"?9:0)+i*50);
   // Randlos should show a step over the border
   if(p&&(g!=="randlos"||p.sv.some((c,j)=>j&&Math.abs(p.g.P[c][0]-p.g.P[p.sv[j-1]][0])+Math.abs(p.g.P[c][1]-p.g.P[p.sv[j-1]][1])>1)))return PV[m]=p}}
-function mini(m){const p=exP(m),n=p.g.n,only=new Set([0,n-1]);if(p.len.length>1){only.add(p.len[0]-1);only.add(p.len[0])}else if(n<=9)only.add(4);return boardSVG(p,solAt(p),{u:20,mini:1,only,cal:m==="daily"})}
+// Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
+// s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
+const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").map(Number),S=Math.max(w,h)*k,f=v=>v.toFixed(3);
+  return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
+function mini(m){const p=exP(m),n=p.g.n,only=new Set([0,n-1]);if(p.len.length>1){only.add(p.len[0]-1);only.add(p.len[0])}else if(n<=9)only.add(4);const s=boardSVG(p,solAt(p),{u:20,mini:1,only});return m==="daily"?calTag(s):s}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
 // The order is fixed and separate from GRP, so new types don't change earlier days
 const DTYPES=["classic","mauern","waben","ring","schraeg","luecken","randlos","zwei","springer","wegweiser"];
@@ -1078,7 +1081,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-25.5";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.1";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1706,6 +1709,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-26.1":[{h:"Tagesrätsel in allen Spielen gleich",t:"Das Kalenderblatt mit dem heutigen Tag sieht in der Liste der Spielarten jetzt überall gleich aus."}],
   "2026-12-25.5":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
   "2026-12-25.4":[{img:()=>'<div class="wnpic">'+["classic","waben","ring"].map(mini).join("")+"</div>",h:"Das Spiel „Zahlenweg“ ist da",t:"Verbinde alle Zahlen von 1 bis zur größten zu einem Weg: elf Spielarten, vier Größen und eine Zahlenleiste zum Wischen."}]
 };
