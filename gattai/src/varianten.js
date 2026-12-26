@@ -5,7 +5,7 @@ const MD={
   daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Feld",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   sperr:{n:"Gesperrtes Zeichen",d:"Ein Rechenzeichen fehlt",r:"Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen."},
   vorrat:{n:"Zeichenvorrat",d:"Jedes Zeichen reicht nur begrenzt",r:"Auf jeder Zeichentaste steht, wie oft du sie noch benutzen darfst. Am Ende ist der Vorrat genau verbraucht. Trennst du eine Zahl wieder, bekommst du ihre Zeichen zurück."},
-  fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort."},
+  fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort. Blasse Zeichen gelten erst, wenn im Goldfeld eine Zahl liegt."},
   mauern:{n:"Mauern",d:"Hier kommt keine Zahl durch",r:"Zwischen manchen Feldern steht eine Mauer. Über eine Mauer lässt sich keine Zahl schieben."},
   rutschen:{n:"Rutschen",d:"Zahlen gleiten über Lücken hinweg",r:"Lücken halten hier niemanden auf: Eine Zahl gleitet in ihrer Zeile oder Spalte weiter, bis sie auf die nächste Zahl trifft. Darum zählt auch die Reihenfolge."},
   hex:{n:"Sechsecke",d:"Bis zu sechs Nachbarn",r:"Das Feld besteht aus Sechsecken. Jede Zahl hat bis zu sechs Nachbarn."},
@@ -28,7 +28,7 @@ function dots(x,y,k,f,r,c){const d=Math.min(r*3.1,r*22/k);let s="";for(let i=0;i
 const hexp=(x,y,r)=>[...Array(6)].map((_,i)=>f2(x+r*Math.sin(i*Math.PI/3))+","+f2(y-r*Math.cos(i*Math.PI/3))).join(" ");
 // How the number on every cell came about, as text: "(3 + 4) × 2"
 function exprs(p,L){const s=p.a.slice(),ex=s.map(String),w=e=>/ [+−] /.test(e)?"("+e+")":e;
-  for(const[f,t,o]of L){const[a,b]=s[f]>s[t]||"+*".includes(o)?[f,t]:[t,f],m="*/".includes(o),B=ex[b];
+  for(const[f,t,o]of L){if(!o){ex[t]=ex[f];s[t]=s[f];s[f]=0;continue}const[a,b]=s[f]>s[t]||"+*".includes(o)?[f,t]:[t,f],m="*/".includes(o),B=ex[b];
     ex[t]=(m?w(ex[a]):ex[a])+" "+SG[o]+" "+(o==="+"?B:o==="/"&&B.includes(" ")?"("+B+")":w(B));s[t]=GT.calc(o,s[f],s[t]);s[f]=0}return ex}
 // ---- The board ----
 // Where the cells lie in a room of W x H: u = one cell, X, Y = centre. The targets of "Freie Ziele" stand in rows above the board
@@ -56,14 +56,21 @@ function boardSVG(p,L,W,H,o){o=o||{};const S=GT.state(p,L),G=geom(p,W,H,o.max),{
   for(const i of num){const v=S.s[i];let x=X(i),y=Y(i);const t=tg.get(i),d=dn[i],bad=o.bad&&o.bad.includes(i),full=t&&!d&&S.w[i]>=t.k&&(t.v||!o.open),on=o.sel===i||pu&&pu.includes(i),lift=o.sel===i||pu&&pu[0]===i,red=bad||full;
     if(pu&&pu[0]===i){x+=(X(pu[1])-x)*sh;y+=(Y(pu[1])-y)*sh}
     const c=red?"var(--v-r)":gold;
-    let q=(lift?box(x,y,"none",gold,f2(u*.13),'opacity=".28"'):"")+box(x,y,t||d?"var(--v-gf)":"var(--v-t)",red?"var(--v-r)":t||d||on?gold:"var(--v-l)",d?3:t||red?2.2:on?2:1.2)+tx(x,y+(t&&!hx&&!d?u*.085:0),v,u*(String(v).length>2?.31:.38),d?gold:"var(--v-n)",700);
-    if(t){const tw=d?u*.36:u*(String(t.v||"").length>2?.56:.46),th=u*.27,cx=hx?x:x-h+tw/2,cy=hx?y-h+u*.015:y-h+th/2,R=hx?th*.42:Math.min(rx,th*.62),z=hx?R:3;
-      q+='<path d="M'+f2(cx-tw/2+R)+" "+f2(cy-th/2)+"H"+f2(cx+tw/2-z)+"q"+f2(z)+" 0 "+f2(z)+" "+f2(z)+"V"+f2(cy+th/2-R)+"q0 "+f2(R)+" "+f2(-R)+" "+f2(R)+"H"+f2(cx-tw/2+z)+"q"+f2(-z)+" 0 "+f2(-z)+" "+f2(-z)+"V"+f2(cy-th/2+R)+"q0 "+f2(-R)+" "+f2(R)+" "+f2(-R)+'Z" fill="'+c+'"/>'
-        +(d?'<path d="M'+f2(cx-u*.075)+" "+f2(cy)+"l"+f2(u*.05)+" "+f2(u*.055)+"l"+f2(u*.1)+" "+f2(-u*.105)+'" fill="none" stroke="var(--v-gt)" stroke-width="'+f2(u*.036)+'" stroke-linecap="round" stroke-linejoin="round"/>':tx(cx,cy,t.v||"=",u*(t.v?.215:.24),"var(--v-gt)",700))+(t.k>8?tx(x,y+h-u*.13,S.w[i]+" / "+t.k,u*.15,c,700):dots(x,y+h-u*.13,t.k,S.w[i],u*.031,c))}
-    else if(S.w[i]>1){const e=red?"var(--v-r)":d?gold:"var(--v-d)";q+=S.w[i]>8?tx(x,y+h-u*.13,S.w[i],u*.15,e,700):dots(x,y+h-u*.13,S.w[i],S.w[i],u*.028,e)};
+    let q;
+    if(t){// Gold field: a slot with its target on a band at the top. Empty at first, one ring per number that belongs in it
+      const e=v<0,bh=u*.3,yt=y-h*(hx?1.13:1),id="gf"+i,by=hx?y-h*.62:yt;
+      q=box(x,y,d?"var(--v-gf)":"var(--bg)",c,d?3:red?2.4:on?3:1.8)
+        +(hx?'<path d="M'+f2(x)+" "+f2(yt)+"L"+f2(x+h*.98)+" "+f2(y-h*.565)+"V"+f2(y-h*.2)+"H"+f2(x-h*.98)+"V"+f2(y-h*.565)+'Z" fill="'+c+'"/>'
+          :'<path d="M'+f2(x-h)+" "+f2(yt+bh)+"V"+f2(yt+rx)+"q0 "+f2(-rx)+" "+f2(rx)+" "+f2(-rx)+"H"+f2(x+h-rx)+"q"+f2(rx)+" 0 "+f2(rx)+" "+f2(rx)+"V"+f2(yt+bh)+'Z" fill="'+c+'"/>');
+      const cy=hx?y-h*.52:yt+bh/2,hs=hx?u*.25:u*.255;
+      q+=d?'<path d="M'+f2(x-u*.095)+" "+f2(cy)+"l"+f2(u*.065)+" "+f2(u*.065)+"l"+f2(u*.125)+" "+f2(-u*.13)+'" fill="none" stroke="var(--v-gt)" stroke-width="'+f2(u*.045)+'" stroke-linecap="round" stroke-linejoin="round"/>':tx(x,cy,t.v||"=",hs,"var(--v-gt)",700);
+      const my=hx?y+h*.32:y+bh*.42,dy=hx?y+h*.76:y+h-u*.1;
+      q+=e?(t.k>8?tx(x,my,"0 / "+t.k,u*.2,c,600):dots(x,my,t.k,0,Math.min(u*.075,u*.23/t.k),c)):tx(x,my-u*.045,v,u*(String(v).length>2?.29:.34),d?gold:"var(--v-n)",700)+(t.k>8?tx(x,dy,S.w[i]+" / "+t.k,u*.14,c,700):dots(x,dy,t.k,S.w[i],u*.03,c))}
+    else{q=(lift?box(x,y,"none",gold,f2(u*.13),'opacity=".28"'):"")+box(x,y,d?"var(--v-gf)":"var(--v-t)",red?"var(--v-r)":d||on?gold:"var(--v-l)",d?3:red?2.2:on?2:1.2)+tx(x,y,v,u*(String(v).length>2?.31:.38),d?gold:"var(--v-n)",700);
+      if(S.w[i]>1){const e=red?"var(--v-r)":d?gold:"var(--v-d)";q+=S.w[i]>8?tx(x,y+h-u*.13,S.w[i],u*.15,e,700):dots(x,y+h-u*.13,S.w[i],S.w[i],u*.028,e)}}
     s+='<g data-c="'+i+'"><g class="'+(o.nw===i?"nw":"")+(o.hin===i?" hin":"")+'">'+q+"</g></g>"}
   if(p.walls)for(const[a,b]of p.walls){const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2,v=Math.abs(Y(a)-Y(b))<1,l=u*.5;s+='<path d="M'+f2(x-(v?0:l))+" "+f2(y-(v?l:0))+"L"+f2(x+(v?0:l))+" "+f2(y+(v?l:0))+'" stroke="var(--v-w)" stroke-width="'+f2(u*.075)+'" stroke-linecap="round"/>'}
-  if(p.sg)for(const k in p.sg){const[a,b]=k.split("_").map(Number);if(!S.s[a]||!S.s[b])continue;const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2;s+='<circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(u*.125)+'" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,p.sg[k],u*.062,"var(--v-n)",Math.max(1.4,u*.026))}
+  if(p.sg)for(const k in p.sg){const[a,b]=k.split("_").map(Number);if(!S.s[a]||!S.s[b])continue;const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2;const o=S.s[a]<0||S.s[b]<0?' opacity=".4"':"";s+='<g'+o+'><circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(u*.125)+'" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,p.sg[k],u*.062,"var(--v-n)",Math.max(1.4,u*.026))+"</g>"}
   if(!pu)for(const b of o.arr||[]){const a=o.sel,l=Math.hypot(X(b)-X(a),Y(b)-Y(a)),q=u*.5/l,x=X(a)+(X(b)-X(a))*q,y=Y(a)+(Y(b)-Y(a))*q,an=Math.atan2(Y(b)-Y(a),X(b)-X(a))*180/Math.PI;s+='<g pointer-events="none" transform="translate('+f2(x)+" "+f2(y)+") rotate("+f2(an)+')"><circle r="'+f2(u*.12)+'" fill="'+gold+'"/><path d="M'+f2(-u*.025)+" "+f2(-u*.05)+"l"+f2(u*.05)+" "+f2(u*.05)+"l"+f2(-u*.05)+" "+f2(u*.05)+'" fill="none" stroke="var(--v-gt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'}
   if(pu){const e=(sh+1)/2,x=X(pu[0])+(X(pu[1])-X(pu[0]))*e,y=Y(pu[0])+(Y(pu[1])-Y(pu[0]))*e,r=u*.165;s+='<g pointer-events="none"><circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(r)+'" fill="'+gold+'" stroke="var(--bg)" stroke-width="2.5"/>'+(pu[2]?sign(x,y,pu[2],r*.42,"var(--v-gt)",2.4):tx(x,y,"?",r*1.25,"var(--v-gt)",700))+"</g>"}
   return'<svg xmlns="http://www.w3.org/2000/svg" width="'+f2(W)+'" height="'+f2(G.H)+'" viewBox="0 0 '+f2(W)+" "+f2(G.H)+'">'+s+"</svg>"}
@@ -71,16 +78,17 @@ function boardSVG(p,L,W,H,o){o=o||{};const S=GT.state(p,L),G=geom(p,W,H,o.max),{
 // no: without the sign that is just being chosen (start screen)
 function pic(k,no){let s="";const G="var(--v-g)",r1=v=>f2(v),
   bx=(x,y,t,g,z=19)=>{s+='<rect x="'+r1(x-z/2)+'" y="'+r1(y-z/2)+'" width="'+z+'" height="'+z+'" rx="5" fill="'+(g?"var(--v-gf)":"var(--v-t)")+'" stroke="'+(g?G:"var(--v-l)")+'" stroke-width="1.4"/>'+tx(x,y,t,z<15?9:t.length>1?10:11.5,g?G:"var(--v-n)",700)},
+  gl=(x,y,g,t,z=21)=>{const h=z/2,b=z*.36;s+='<rect x="'+r1(x-h)+'" y="'+r1(y-h)+'" width="'+z+'" height="'+z+'" rx="5" fill="var(--bg)" stroke="'+G+'" stroke-width="1.4"/><path d="M'+r1(x-h)+" "+r1(y-h+b)+"v"+r1(5-b)+"q0-5 5-5h"+r1(z-10)+"q5 0 5 5v"+r1(b-5)+'z" fill="'+G+'"/>'+tx(x,y-h+b/2+.2,g,b*.86,"var(--v-gt)",700)+(t?tx(x,y+b/2,t,z*.44,"var(--v-n)",700):dots(x,y+b/2,3,0,1.7,G))},
   gh=(x,y)=>{s+='<rect x="'+(x-9.5)+'" y="'+(y-9.5)+'" width="19" height="19" rx="5" fill="none" stroke="var(--v-l)" stroke-width="1.2" stroke-dasharray="2.5 3"/>'},p=[13,35,57],q4=(i,d=30)=>[20+i%2*d,20+(i>>1)*d];
   if(k==="hex")[[24,16,"3"],[46,16,"5"],[13,35,"8"],[57,35,"2"],[24,54,"7"],[46,54,"4"],[35,35,"24"]].forEach(([x,y,t],i)=>{const g=i===6;s+='<polygon points="'+hexp(x,y,11.6)+'" fill="'+(g?"var(--v-gf)":"var(--v-t)")+'" stroke="'+(g?G:"var(--v-l)")+'" stroke-width="1.4" stroke-linejoin="round"/>'+tx(x,y,t,11,g?G:"var(--v-n)",700)});
-  else if(k==="fest"){["4","6","2","9"].forEach((t,i)=>bx(...q4(i),t,i===3,23));[["+",35,20],["*",20,35],["-",50,35],["*",35,50]].forEach(([o,x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,o,2.6,"var(--v-n)",1.6)})}
+  else if(k==="fest"){["4","6","2"].forEach((t,i)=>bx(...q4(i),t,0,23));gl(50,50,"24","",23);[["+",35,20],["*",20,35],["-",50,35],["*",35,50]].forEach(([o,x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,o,2.6,"var(--v-n)",1.6)})}
   else if(k==="vorrat"||k==="sperr")GT.OPS.forEach((o,i)=>{const[x,y]=q4(i),v=k==="vorrat",n=!v&&!i;s+='<rect x="'+(x-12.5)+'" y="'+(y-12.5)+'" width="25" height="25" rx="7" fill="var(--v-t)" stroke="'+(n?"var(--v-r)":"var(--v-l)")+'" stroke-width="1.4"/><g opacity="'+(n?.45:1)+'">'+sign(v?x-3:x,v?y+2:y,o,5,"var(--v-n)",2.2)+"</g>"+(v?tx(x+7.5,y-6,[3,1,2,1][i],9,G,700):n?'<path d="M'+(x-9)+" "+(y+9)+"L"+(x+9)+" "+(y-9)+'" stroke="var(--v-r)" stroke-width="2.2" stroke-linecap="round"/>':"")});
-  else if(k==="gleich"){[0,1,2,3].forEach(i=>bx(18+i%2*34,18+(i>>1)*34,"24",1,23));s+=tx(35,18,"=",13,G,700)+tx(35,52,"=",13,G,700)}
-  else if(k==="ein"){p.forEach((y,j)=>p.forEach((x,i)=>{if(i!==1||j!==1)bx(x,y,["725","3.8","649"][j][i])}));bx(35,35,"96",1,21)}
+  else if(k==="gleich"){[0,1,2,3].forEach(i=>gl(18+i%2*34,18+(i>>1)*34,"=","24",24));s+=tx(35,18,"=",13,G,700)+tx(35,52,"=",13,G,700)}
+  else if(k==="ein"){p.forEach((y,j)=>p.forEach((x,i)=>{if(i!==1||j!==1)bx(x,y,["725","3.8","649"][j][i])}));gl(35,35,"96","",21)}
   else if(k==="frei"){bx(20,14,"36",1,21);bx(50,14,"15",1,21);["9","4","3","5","2","8","7","6"].forEach((t,i)=>bx(12.5+i%4*15,39+(i>>2)*15.5,t,0,13.5))}
-  else if(k==="rutschen"){bx(13,20,"6");gh(35,20);bx(57,20,"4",1);s+='<path d="M25 20H43M39 16l4 4-4 4" fill="none" stroke="'+G+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';bx(13,50,"3");bx(35,50,"8");gh(57,50)}
-  else if(k==="mauern"){["5","3","8","2"].forEach((t,i)=>bx(...q4(i),t,i===3,23));s+='<path d="M35 7V33M7 35H35" stroke="var(--v-w)" stroke-width="3.5" stroke-linecap="round" fill="none"/>'}
-  else{[["2",13,13],["8",35,13],["7",13,57],["5",57,13],["3",57,57]].forEach(([t,x,y])=>bx(x,y,t));gh(13,35);gh(35,57);bx(29,35,"9",0,20);bx(57,35,"4",1,21);if(!no)s+='<circle cx="43" cy="35" r="6" fill="'+G+'" stroke="var(--bg)" stroke-width="1.5"/>'+sign(43,35,"*",2.8,"var(--v-gt)",1.7)}
+  else if(k==="rutschen"){bx(13,20,"6");gh(35,20);gl(57,20,"24","4",20);s+='<path d="M25 20H43M39 16l4 4-4 4" fill="none" stroke="'+G+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';bx(13,50,"3");bx(35,50,"8");gh(57,50)}
+  else if(k==="mauern"){["5","3","8"].forEach((t,i)=>bx(...q4(i),t,0,23));gl(50,50,"24","",23);s+='<path d="M35 7V33M7 35H35" stroke="var(--v-w)" stroke-width="3.5" stroke-linecap="round" fill="none"/>'}
+  else{[["2",13,13],["8",35,13],["7",13,57],["5",57,13],["3",57,57]].forEach(([t,x,y])=>bx(x,y,t));gh(13,35);gh(35,57);bx(29,35,"9",0,20);gl(57,35,"36","4",22);if(!no)s+='<circle cx="43" cy="35" r="6" fill="'+G+'" stroke="var(--bg)" stroke-width="1.5"/>'+sign(43,35,"*",2.8,"var(--v-gt)",1.7)}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70">'+s+"</svg>"}
 // Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
 // s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)

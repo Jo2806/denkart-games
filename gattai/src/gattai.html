@@ -881,8 +881,8 @@ const pos=()=>GT.state(P,R.L),isT=i=>GT.tgAt(P).has(i),free=()=>P.mode==="frei";
 // Fields that hold all their numbers but not their value. Gleichstand: only once two full fields differ
 function off(S){const T=P.T.filter(t=>t.r!=null&&S.w[t.r]>=t.k&&!GT.doneAt(P,S,t.r));return P.mode!=="gleich"||new Set(P.T.filter(t=>S.w[t.r]===t.k).map(t=>S.s[t.r])).size>1?T:[]}
 const canMove=S=>S.s.some((v,i)=>v&&!isT(i)&&GT.nbs(P,S.s,i).length);
-function count(S){if(P.mode==="ein"){const n=S.s.filter(Boolean).length;return["<b>"+n+"</b> "+(n===1?"Zahl":"Zahlen")+" übrig",R.L.length/(P.a.length-1)]}
-  const n=GT.nDone(P,S);return["<b>"+n+"</b> von "+P.T.length+" Zielen",R.L.length/(P.a.length-P.T.length)]}
+function count(S){const p=R.L.length/(P.a.length-P.T.length);if(P.mode==="ein"){const n=S.s.filter((v,i)=>v&&!isT(i)).length;return["<b>"+n+"</b> "+(n===1?"Zahl":"Zahlen")+" übrig",p]}
+  return["<b>"+GT.nDone(P,S)+"</b> von "+P.T.length+(P.T.length>1?" Zielen":" Ziel"),p]}
 function render(){const S=pos();drawB(S);const[c,p]=count(S);
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),c,p);
   $("ck").classList.toggle("due",!won&&(off(S).length>0||!canMove(S)));$("un").disabled=!hist.length||won;lineUI(S);signUI(S)}
@@ -891,9 +891,10 @@ function drawB(S){S=S||pos();const[w,h]=ROOM(),i=R.sel;$("brd").innerHTML=boardS
 // The line above the keys: what is being pushed, or how the chosen number came about
 function lineUI(S){const l=$("vl"),i=R.sel;let h="",b=false;
   if(won);else if(R.pu)h="<span><b>"+S.s[R.pu[0]]+"</b> auf <b>"+S.s[R.pu[1]]+"</b> schieben: welches Zeichen?</span>";
-  else if(i!=null&&S.w[i]>1){h="<span><b>"+S.s[i]+"</b> = "+exprs(P,R.L)[i]+"</span>";b=true}
-  else if(i!=null)h="<span>"+(isT(i)?"Goldfelder bleiben, wo sie sind":GT.nbs(P,S.s,i).length?"Wohin mit der <b>"+S.s[i]+"</b>?":"Die <b>"+S.s[i]+"</b> hat keinen Nachbarn mehr")+"</span>";
-  else if(!R.L.length)h="<span>Ziehe eine Zahl auf ihre Nachbarzahl</span>";
+  else if(i!=null&&S.s[i]>0&&(S.w[i]>1||isT(i))){const q=GT.tgAt(P).get(i),n=q?q.k-S.w[i]:0;h="<span>"+(S.w[i]>1?"<b>"+S.s[i]+"</b> = "+exprs(P,R.L)[i]:"<b>"+S.s[i]+"</b> liegt hier, "+(n===1?"eine Zahl fehlt":n+" Zahlen fehlen"))+"</span>";b=true}
+  else if(i!=null&&isT(i)){const q=GT.tgAt(P).get(i);h="<span>"+(q.v?"Hier muss <b>"+q.v+"</b> entstehen":"Alle Goldfelder werden gleich")+", aus "+(q.k===1?"einer Zahl":"<b>"+q.k+"</b> Zahlen")+"</span>"}
+  else if(i!=null)h="<span>"+(GT.nbs(P,S.s,i).length?"Wohin mit der <b>"+S.s[i]+"</b>?":"Die <b>"+S.s[i]+"</b> hat keinen Nachbarn mehr")+"</span>";
+  else if(!R.L.length)h="<span>Ziehe eine Zahl auf ein Nachbarfeld</span>";
   l.innerHTML=h+(b?'<button id="sp">Trennen</button>':"");
   // A long calculation gets smaller, then it is cut off
   const s=l.querySelector("span");if(s){s.style.fontSize="";const q=s.clientWidth/s.scrollWidth;if(q<1)s.style.fontSize=Math.max(10,14.5*q-.2).toFixed(1)+"px"}}
@@ -916,10 +917,12 @@ function tell(t){const S=pos(),q=P.T.find(q=>q.r===t);
 function choose(i){R.sel=i;R.pu=null;bad=hin=nw=null;render();save()}
 // Number f goes onto t: with fixed signs at once, otherwise it waits for the sign
 function push(f,t){const S=pos(),q=GT.tgAt(P).get(t);
-  if(q&&S.w[f]+S.w[t]>q.k){const n=q.k-S.w[t];choose(null);return toast(n<1?"Dieses Goldfeld ist schon voll":"In dieses Goldfeld "+(n===1?"passt nur noch eine Zahl":"passen nur noch "+n+" Zahlen")+(S.w[f]>1?", die "+S.s[f]+" besteht aus "+S.w[f]:""))}
+  if(q&&S.w[f]+S.w[t]>q.k){const n=q.k-S.w[t];choose(null);return toast(n<1?"Dieses Goldfeld ist schon voll":"In dieses Goldfeld "+(n===1?"passt":"passen")+" nur "+(S.w[t]?"noch ":"")+(n===1?"eine Zahl":n+" Zahlen")+(S.w[f]>1?", die "+S.s[f]+" besteht aus "+S.w[f]:""))}
+  // An empty gold field just takes the first number in
+  if(S.s[t]<0){R.pu=[f,t];return put("")}
   if(P.sg){const o=P.sg[GT.ek(f,t)],w=why(S,o,f,t);if(w){choose(null);return toast(w)}R.pu=[f,t];return put(o)}
   R.sel=null;R.pu=[f,t];bad=hin=nw=null;render();save()}
-function put(o){if(busy())return;if(!R.pu)return toast("Schiebe zuerst eine Zahl auf ihre Nachbarzahl");const[f,t]=R.pu,w=why(pos(),o,f,t);if(w)return toast(w);
+function put(o){if(busy())return;if(!R.pu)return toast("Schiebe zuerst eine Zahl auf eine Nachbarzahl");const[f,t]=R.pu,w=o?why(pos(),o,f,t):"";if(w)return toast(w);
   touch();R.L.push([f,t,o]);nw=t;done();if(!won)tell(t)}
 $("mkeys").onclick=e=>{const b=e.target.closest("button");if(b)put(b.dataset.o)};
 // Takes one number apart again, the others stay
@@ -994,7 +997,7 @@ $("hi").onclick=()=>{if(busy())return;let r=GT.rest(P,R.L),m="";touch();
     // Not sure or still not solvable: back to the pushes of the solution the puzzle was made with
     if(L.length===R.L.length||!GT.rest(P,L)){L=GT.valid(P,R.L.filter(q=>P.sol.some(s=>s.join()===q.join())));if(!GT.rest(P,L))L=[]}
     R.L=L;m="Was nicht aufgeht, ist wieder getrennt"}
-  else{const q=r[0],S=pos();R.L.push(q);hin=nw=q[1];m=S.s[q[0]]+" auf "+S.s[q[1]]+", "+SGN[q[2]]+" gerechnet"}
+  else{const q=r[0],S=pos();R.L.push(q);hin=nw=q[1];m=q[2]?S.s[q[0]]+" auf "+S.s[q[1]]+", "+SGN[q[2]]+" gerechnet":S.s[q[0]]+" ins leere Goldfeld geschoben"}
   const h=hin,n=nw;hints++;pen();done();if(!won){hin=h;nw=n;drawB();toast(m)}};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 function fin(){if(won)return;won=true;bad=hin=null;zOff();render();ls.del("gt-game");tEnd=Date.now();tickT();
@@ -1037,18 +1040,19 @@ const hRow=(ic,tx,k)=>'<div class="hi"><div class="ic'+(k===2?" g":k?" k":"")+'"
 // Example for the help: a small board after some pushes
 const hBd=(sh,a,T,L,o,t)=>'<div class="hcm">'+boardSVG({mode:"classic",sh,a,T},L,230,sh[1]*62+18,{max:62,...o})+"</div><p>"+t+"</p>";
 function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div class="hmd"><div class="mi">'+mini(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+mdTx(k,"r")+"</p></div></div>",fx=gMd==="fest",sl=gMd==="rutschen",fr=gMd==="frei",gl=gMd==="gleich",on=gMd==="ein",
-    A=[3,9,4,2,5,8],TT=[{r:5,k:4,v:80}],B=[4,6,7,5,9,3],T2=[{r:1,k:3,v:24},{r:4,k:3,v:29}],[lo,hi]=GT.perOf(gMd,gSz,gLv);
+    A=[3,9,4,2,5,-1],TT=[{r:5,k:5,v:20}],A3=[[0,1,"-"],[1,2,"+"],[2,5,""]],B=[4,-1,7,5,-1,3],T2=[{r:1,k:2,v:21},{r:4,k:2,v:9}];
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   "<p>"+(on?"Schiebe alle Zahlen zusammen, bis nur noch das Goldfeld übrig ist und die Zahl auf seinem Schild zeigt.":fr?"Schiebe Zahlen zusammen und rechne, bis genau die Zielzahlen übrig sind, die oben stehen. Jede Zahl wird gebraucht.":gl?"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und alle dieselbe Zahl zeigen. Jede Zahl wird gebraucht.":"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und jedes seine Zielzahl zeigt. Jede Zahl wird gebraucht.")+"</p>"+
   '<h3 class="sc">Schieben und rechnen</h3>'+
-  hBd([3,2],A,TT,[[0,1,"-"]],{push:[1,2,fx?"+":null]},fx?"Ziehe eine Zahl auf ihre Nachbarzahl, oder tippe beide nacheinander an. Gerechnet wird mit dem Zeichen, das zwischen den beiden Feldern steht.":"Ziehe eine Zahl auf ihre Nachbarzahl, oder tippe beide nacheinander an. Dann wählst du plus, minus, mal oder geteilt.")+
+  hBd([3,2],A,TT,[[0,1,"-"]],{push:[1,2,fx?"+":null]},fx?"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Gerechnet wird mit dem Zeichen, das zwischen den beiden Feldern steht.":"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Dann wählst du plus, minus, mal oder geteilt.")+
   "<p>Bei minus und geteilt steht immer die größere Zahl vorn. Das Ergebnis muss eine ganze Zahl über null und unter 1000 sein.</p>"+
   '<h3 class="sc">'+(sl?"Rutschen":"Lücken trennen")+"</h3>"+
   (sl?"<p>Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken gleiten die Zahlen hinweg bis zur nächsten Zahl. Goldfelder halten jede Zahl auf.</p>"
-  :hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"]],{sel:2,arr:[5]},"Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken kommt keine Zahl mehr. Eine feine Linie zeigt, woher die Zahlen kamen."))+
-  (fr?"":'<h3 class="sc">Goldfelder</h3>'+hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"],[2,5,"*"]],{},(gl?"":"Das Goldfeld muss die Zahl auf seinem Schild erreichen. ")+"Die Punkte sagen, aus wie vielen Zahlen es entsteht, seine eigene zählt mit."+" Hier sind es vier: 3, 9, 4 und 8."+" Goldfelder selbst bewegen sich nicht."))+
+  :hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"]],{},"Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken kommt keine Zahl mehr. Eine feine Linie zeigt, woher die Zahlen kamen."))+
+  (fr?"":'<h3 class="sc">Goldfelder</h3>'+hBd([3,2],A,TT,[],{},"Ein Goldfeld ist am Anfang leer. "+(gl?"":"Oben steht die Zielzahl, die darin entstehen muss. ")+(on?"Darunter steht, wie viele Zahlen hineingehören.":"Jeder Kreis steht für eine Zahl, die hineingehört. Hier sind es fünf."))
+   +hBd([3,2],A,TT,[...A3,[3,4,"*"]],{push:[4,5,"+"]},"Die erste Zahl rutscht einfach hinein, ohne zu rechnen. Jede weitere wird mit der Zahl verrechnet, die schon darin liegt. Hier macht 10 + 10 die 20 fertig. Goldfelder selbst bewegen sich nicht."))+
   (on?'<h3 class="sc">Planen statt probieren</h3><p>Räume zuerst die Ecken und Ränder, sonst bleibt dort eine Zahl allein zurück. Heb dir das Malnehmen für zwei große Zahlen auf, damit kommst du schnell in die Nähe des Ziels.</p>'
-  :'<h3 class="sc">Planen statt probieren</h3>'+(fr||gl?"<p>Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an.</p>":hBd([3,2],B,T2,[],{sel:5,arr:[2]},"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Hier: 7 − 3 ist 4, mal 6 macht 24. Für die 29 bleiben 4 und 5 übrig, und 4 × 5 + 9 passt.")))+
+  :'<h3 class="sc">Planen statt probieren</h3>'+(fr||gl?"<p>Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an.</p>":hBd([3,2],B,T2,[],{sel:5,arr:[2]},"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Hier gehören in jedes Goldfeld zwei. Die 21 geht nur mit 7 × 3, und für die 9 bleiben 4 + 5.")))+
   '<h3 class="sc">Tasten</h3>'+
   hRow('<b style="font-size:13px;color:var(--v-g)">24</b>',"<b>Trennen:</b> Tippe eine zusammengeschobene Zahl an. Unter dem Feld steht, wie sie entstanden ist, und mit „Trennen“ zerlegst du nur diese wieder.",1)+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt die letzte Änderung zurück.",1)+
@@ -1057,7 +1061,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
   (on?hRow(dia("leicht",20),"<b>Leicht:</b> Meist plus, wenig mal.")+hRow(dia("mittel",20),"<b>Mittel:</b> Alle Zeichen können vorkommen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Viel mal und geteilt.")
-  :LVK.map(l=>{const[a,b]=GT.perOf(gMd,gSz,l);return hRow(dia(l,20),"<b>"+LV[l]+":</b> "+(a===b?a:a+" bis "+b)+" Zahlen je Ziel.")}).join(""))+
+  :LVK.map(l=>{const[a,b]=GT.perOf(gMd,gSz,l);return hRow(dia(l,20),"<b>"+LV[l]+":</b> "+(a===b?a:a+" bis "+b)+" Zahlen je Ziel"+(l==="schwer"&&gSz==="klein"&&!fr?", größere Zielzahlen.":"."))}).join(""))+
   '<p style="margin-top:16px">Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder. Weitere Spielarten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;

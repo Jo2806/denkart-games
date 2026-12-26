@@ -1,13 +1,13 @@
 // Verschmelzen (Gattai): board, rules, solver, generator. No DOM in here.
 // A push merges a number into a neighbour: the result stays on the cell pushed onto, the other cell stays empty for good.
-// Gold fields (targets) never move. A target {r: cell, k: how many numbers flow into it, itself included, v: value} owns one group of exactly k numbers.
+// Gold fields (targets) never move and are empty at first (number -1): the first number just moves in (sign ""), every further one is merged with it. A target {r: cell, k: how many numbers flow into it, v: value} owns one group of exactly k numbers.
 // Puzzle: {mode, sh: [columns, rows] or hx: [cells per row], a: [numbers], T: [targets], sol: [[from, to, sign]], walls: [[a, b]], sg: {"a_b": sign}, no: locked sign, sup: {sign: how often}}
 // T without r (Freie Ziele): the place is open. T without v (Gleichstand): all targets must end up equal, the value is p.eq.
 const GT=(()=>{
 const OPS=["+","-","*","/"],MAX=999;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // The larger number always comes first. 0 = not allowed (not whole, zero, too large)
-const calc=(o,x,y)=>{const z=o==="+"?x+y:o==="*"?x*y:o==="-"?Math.abs(x-y):Math.max(x,y)%Math.min(x,y)?0:Math.max(x,y)/Math.min(x,y);return z>MAX?0:z};
+const calc=(o,x,y)=>{if(y<0)return x;const z=o==="+"?x+y:o==="*"?x*y:o==="-"?Math.abs(x-y):Math.max(x,y)%Math.min(x,y)?0:Math.max(x,y)/Math.min(x,y);return z>MAX?0:z};
 const hid=(o,k,v)=>(Object.defineProperty(o,k,{value:v,configurable:true}),v);
 // ---- Board ----
 // Places in units of one cell
@@ -18,10 +18,11 @@ const tgAt=p=>p._tg||hid(p,"_tg",new Map(p.T.filter(t=>t.r!=null).map(t=>[t.r,t]
 // Where the number on cell i can go. s: numbers on the board, 0 = empty
 function nbs(p,s,i){if(p.mode!=="rutschen")return adj(p)[i].filter(j=>s[j]);
   const[c,r]=p.sh,x=i%c,y=i/c|0,o=[];for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])for(let a=x+dx,b=y+dy;a>=0&&a<c&&b>=0&&b<r;a+=dx,b+=dy)if(s[b*c+a]){o.push(b*c+a);break}return o}
-const opsOf=(p,a,b)=>p.sg?[p.sg[ek(a,b)]]:p.no?OPS.filter(o=>o!==p.no):OPS;
+// into: the number on b, -1 = empty gold field
+const opsOf=(p,a,b,into)=>into<0?[""]:p.sg?[p.sg[ek(a,b)]]:p.no?OPS.filter(o=>o!==p.no):OPS;
 // State after the pushes L: s numbers, w how many numbers are inside, to where a number went, u signs used, bad: index of a push that is not possible
-function state(p,L){const s=p.a.slice(),w=s.map(()=>1),to=s.map(()=>null),u={"+":0,"-":0,"*":0,"/":0},tg=tgAt(p);
-  for(let i=0;i<L.length;i++){const[f,t,o]=L[i];if(!s[f]||!s[t]||tg.has(f)||!nbs(p,s,f).includes(t))return{bad:i};const z=calc(o,s[f],s[t]);if(!z||p.sup&&u[o]>=p.sup[o])return{bad:i};s[t]=z;w[t]+=w[f];s[f]=0;w[f]=0;to[f]=t;u[o]++}
+function state(p,L){const s=p.a.slice(),w=s.map(v=>v<0?0:1),to=s.map(()=>null),u={"+":0,"-":0,"*":0,"/":0},tg=tgAt(p);
+  for(let i=0;i<L.length;i++){const[f,t,o]=L[i];if(!s[f]||!s[t]||tg.has(f)||!nbs(p,s,f).includes(t))return{bad:i};if(s[t]<0!==(o===""))return{bad:i};const z=calc(o,s[f],s[t]);if(!z||p.sup&&o&&u[o]>=p.sup[o])return{bad:i};s[t]=z;w[t]+=w[f];s[f]=0;w[f]=0;to[f]=t;if(o)u[o]++}
   return{s,w,to,u}}
 // Is this number finished? Returns its target
 function doneAt(p,S,i){if(!S.s[i])return null;const t=tgAt(p).get(i);if(t)return S.w[i]===t.k&&(t.v?S.s[i]===t.v:eqOk(p,S,i))?t:null;
@@ -33,24 +34,24 @@ const solved=(p,L)=>{const S=state(p,L);return!S.s?false:S.s.filter(Boolean).len
 // ---- What a group of numbers can become ----
 // Groups are sums of powers of two (up to 37 cells, exact in a double). E: {s, w, A: neighbours among the numbers left, ops(a, b)}
 const P2=Array.from({length:50},(_,i)=>2**i),stamp=new Uint32Array(MAX+1);let tick=0;
-const env=(p,S,A)=>({p,s:S.s,w:S.w,A:A||S.s.map((v,i)=>v?adj(p)[i].filter(j=>S.s[j]):[]),ops:(a,b)=>opsOf(p,a,b),V:new Map(),K:new Map()});
+const env=(p,S,A)=>({p,s:S.s,w:S.w,A:A||S.s.map((v,i)=>v?adj(p)[i].filter(j=>S.s[j]):[]),ops:(a,b,y)=>opsOf(p,a,b,y),V:new Map(),K:new Map()});
 // All ways to split the group C into a part that keeps the root r and a part that arrives from a neighbour j of r
 function splits(E,C,r,fn){const L=C.filter(c=>c!==r),n=L.length,N=E.A[r];for(let m=1;m<1<<n;m++){const T=[],Q=[r];for(let i=0;i<n;i++)(m>>i&1?T:Q).push(L[i]);for(const j of N)if(T.includes(j)&&fn(T,j,Q))return true}return false}
 const keyOf=C=>{let k=0;for(const c of C)k+=P2[c];return k};
 function vals(E,C,r){if(C.length===1)return[E.s[r]];const k=keyOf(C);let m=E.V.get(k);if(!m)E.V.set(k,m=new Map());let v=m.get(r);if(v)return v;v=[];m.set(r,v);
   // Collected first and marked afterwards, because the parts use the same marks
-  const parts=[];splits(E,C,r,(T,j,Q)=>{const A=vals(E,T,j);if(!A.length)return;const B=vals(E,Q,r);if(B.length)parts.push([A,B,E.ops(j,r)])});const t=++tick;
+  const parts=[];splits(E,C,r,(T,j,Q)=>{const A=vals(E,T,j);if(!A.length)return;const B=vals(E,Q,r);if(B.length)parts.push([A,B,E.ops(j,r,B[0])])});const t=++tick;
   for(const[A,B,O]of parts)for(const x of A)for(const y of B)for(const o of O){const z=calc(o,x,y);if(z&&stamp[z]!==t){stamp[z]=t;v.push(z)}}
   return v}
 // The same with the signs used: Map value -> Set of codes (5 bits per sign). b: the signs that are left
-const CD={"+":1,"-":32,"*":1024,"/":32768},code=u=>u["+"]+32*u["-"]+1024*u["*"]+32768*u["/"],fits=(c,b)=>(c&31)<=(b&31)&&(c>>5&31)<=(b>>5&31)&&(c>>10&31)<=(b>>10&31)&&(c>>15&31)<=(b>>15&31);
+const CD={"":0,"+":1,"-":32,"*":1024,"/":32768},code=u=>u["+"]+32*u["-"]+1024*u["*"]+32768*u["/"],fits=(c,b)=>(c&31)<=(b&31)&&(c>>5&31)<=(b>>5&31)&&(c>>10&31)<=(b>>10&31)&&(c>>15&31)<=(b>>15&31);
 function kods(E,C,r,b){if(C.length===1)return new Map([[E.s[r],new Set([0])]]);const k=keyOf(C);let m=E.K.get(k);if(!m)E.K.set(k,m=new Map());let v=m.get(r);if(v)return v;v=new Map();m.set(r,v);
-  splits(E,C,r,(T,j,Q)=>{const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r)){const z=calc(o,x,y);if(!z)continue;let q=v.get(z);if(!q)v.set(z,q=new Set());for(const c of cx)for(const d of cy){const e=c+d+CD[o];if(fits(e,b))q.add(e)}}});
+  splits(E,C,r,(T,j,Q)=>{const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r,y)){const z=calc(o,x,y);if(!z)continue;let q=v.get(z);if(!q)v.set(z,q=new Set());for(const c of cx)for(const d of cy){const e=c+d+CD[o];if(fits(e,b))q.add(e)}}});
   for(const[z,q]of v)if(!q.size)v.delete(z);return v}
 // One way to make v out of the group C on r, as pushes. cd: with exactly these signs
 function way(E,C,r,v,cd,b){const L=[];(function go(C,r,v,cd){if(C.length===1)return;splits(E,C,r,(T,j,Q)=>{
-    if(cd==null){const A=vals(E,T,j),B=vals(E,Q,r);for(const o of E.ops(j,r))for(const x of A)for(const y of B)if(calc(o,x,y)===v){go(T,j,x);go(Q,r,y);L.push([j,r,o]);return true}return false}
-    const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const o of E.ops(j,r))for(const[x,cx]of A)for(const[y,cy]of B)if(calc(o,x,y)===v)for(const c of cx)if(cy.has(cd-CD[o]-c)){go(T,j,x,c);go(Q,r,y,cd-CD[o]-c);L.push([j,r,o]);return true}return false})})(C,r,v,cd);return L}
+    if(cd==null){const A=vals(E,T,j),B=vals(E,Q,r);for(const x of A)for(const y of B)for(const o of E.ops(j,r,y))if(calc(o,x,y)===v){go(T,j,x);go(Q,r,y);L.push([j,r,o]);return true}return false}
+    const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r,y))if(calc(o,x,y)===v)for(const c of cx)if(cy.has(cd-CD[o]-c)){go(T,j,x,c);go(Q,r,y,cd-CD[o]-c);L.push([j,r,o]);return true}return false})})(C,r,v,cd);return L}
 // Connected groups with the weight k around the cell r. ban: cells that must not be in it
 function groups(E,r,k,ban){const out=[],seen=new Set(),A=E.A,w=E.w;if(w[r]>k)return out;
   (function go(C,key,W,front){if(W===k){out.push(C.slice().sort((a,b)=>a-b));return}
@@ -92,7 +93,7 @@ function restSlide(p,L,S){const[c,r]=p.sh,tg=tgAt(p),cells=present(S),A=S.s.map(
   let got=null,un=false,tot=0;const rr=cover(D,cv=>{const own=[];cv.forEach((q,i)=>q.forEach(x=>own[x]=i));let st=0;const dead=new Set(),mv=[];
     const go=s=>{if(s.every((v,i)=>!v||tg.has(i)))return true;if(++st>400||++tot>2500){un=true;return false}const key=s.join();if(dead.has(key))return false;
       const e={...E,s,V:new Map()},now=own.map((g,i)=>i).filter(i=>own[i]!=null&&s[i]);
-      for(const x of now){if(tg.has(x))continue;const g=own[x];for(const y of nbs(p,s,x)){if(own[y]!==g)continue;for(const o of opsOf(p,x,y)){const z=calc(o,s[x],s[y]);if(!z)continue;const n=s.slice();n[y]=z;n[x]=0;const G=now.filter(i=>own[i]===g&&i!==x),t=p.T[g];e.s=n;e.V.clear();if(!vals(e,G,t.r).includes(t.v))continue;mv.push([x,y,o]);if(go(n))return true;mv.pop()}}}
+      for(const x of now){if(tg.has(x))continue;const g=own[x];for(const y of nbs(p,s,x)){if(own[y]!==g)continue;for(const o of opsOf(p,x,y,s[y])){const z=calc(o,s[x],s[y]);if(!z)continue;const n=s.slice();n[y]=z;n[x]=0;const G=now.filter(i=>own[i]===g&&i!==x),t=p.T[g];e.s=n;e.V.clear();if(!vals(e,G,t.r).includes(t.v))continue;mv.push([x,y,o]);if(go(n))return true;mv.pop()}}}
       dead.add(key);return false};
     if(go(S.s.slice())){got=mv.slice();return true}return tot>2500},3000);
   return got||(un||rr===null||tot>2500?null:false)}
@@ -103,7 +104,7 @@ function restOne(p,L,S){const t=p.T[0],EX=6,left=S=>code(Object.fromEntries(OPS.
   const exact=(S,M)=>{const E=env(p,S),c=present(S),b=left(S),K=kods(E,c,t.r,b).get(t.v);return K&&K.has(b)?[...M,...way(E,c,t.r,t.v,b,b)]:null};
   if(!linked(p,S.s,t.r))return false;if(present(S).length<=EX)return exact(S,[])||false;
   const R=rng(L.length*7919+S.s.reduce((a,v)=>a*31+v|0,7));
-  for(let n=0;n<1500;n++){let Q=S,M=[];while(present(Q).length>EX){const mv=[];for(const x of present(Q))if(x!==t.r)for(const y of nbs(p,Q.s,x))for(const o of OPS)if(Q.u[o]<p.sup[o]&&calc(o,Q.s[x],Q.s[y]))mv.push([x,y,o]);let ok=null;for(let i=0;i<8&&!ok&&mv.length;i++){const m=mv[R()*mv.length|0],q=state(p,[...L,...M,m]);if(q.s&&linked(p,q.s,t.r)){ok=q;M.push(m)}}if(!ok){Q=null;break}Q=ok}
+  for(let n=0;n<1500;n++){let Q=S,M=[];while(present(Q).length>EX){const mv=[];for(const x of present(Q))if(x!==t.r)for(const y of nbs(p,Q.s,x))for(const o of opsOf(p,x,y,Q.s[y]))if((!o||Q.u[o]<p.sup[o])&&calc(o,Q.s[x],Q.s[y]))mv.push([x,y,o]);let ok=null;for(let i=0;i<8&&!ok&&mv.length;i++){const m=mv[R()*mv.length|0],q=state(p,[...L,...M,m]);if(q.s&&linked(p,q.s,t.r)){ok=q;M.push(m)}}if(!ok){Q=null;break}Q=ok}
     if(Q){const r=exact(Q,M);if(r)return r}}
   return null}
 // ---- Groups of pushes that belong to one number ----
@@ -121,9 +122,9 @@ function wrong(p,L){const r=rest(p,L);if(r)return[];const S=state(p,L),G=[...new
 // ---- Generator ----
 const SZI={klein:0,mittel:1,gross:2,mega:3},LVI={leicht:0,mittel:1,schwer:2};
 const SIZE={hex:[[3,4,3],[3,4,5,4,3],[5,6,5,6,5],[4,5,6,7,6,5,4]],ein:[[3,2],[3,3],[4,3],[4,4]]},SQ=[[3,3],[4,4],[5,5],[6,6]];
-// How many numbers flow into one target
-const KS=[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[5,6]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]]],KSM={rutschen:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[5,6]],[[2,3],[3,4],[4,5]],[[2,4],[3,4],[4,5]]],frei:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,3],[3,4]]],hex:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[3,5]],[[2,3],[3,4],[3,5]]]};
-const sizeOf=(m,z)=>(SIZE[m]||SQ)[SZI[z]],perOf=(m,z,l)=>(KSM[m]||KS)[SZI[z]][LVI[l]];
+// How many cells belong to one target. The gold field itself is one of them, except in "Freie Ziele", where there is none
+const KS=[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]]],KSM={frei:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,3],[3,4]]],hex:[[[3,4],[5,5],[5,5]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]]],rutschen:[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]]],gleich:[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]],[[3,4],[3,5],[4,5]]]};
+const sizeOf=(m,z)=>(SIZE[m]||SQ)[SZI[z]],perOf=(m,z,l)=>(KSM[m]||KS)[SZI[z]][LVI[l]].map(n=>m==="frei"?n:n-1);
 function blank(mode,z){const d=sizeOf(mode,z);return mode==="hex"?{mode,hx:d.slice()}:{mode,sh:d.slice()}}
 function split(A,lo,hi,R){const n=A.length,o=Array(n).fill(-1),G=[],r=k=>R()*k|0;for(;;){const fr=[];for(let i=0;i<n;i++)if(o[i]<0)fr.push(i);if(!fr.length)return G;const free=c=>A[c].filter(d=>o[d]<0).length,mi=Math.min(...fr.map(free)),ed=fr.filter(c=>free(c)===mi),k=lo+r(hi-lo+1),g=[ed[r(ed.length)]];o[g[0]]=G.length;
   while(g.length<k){const e=[...new Set(g.flatMap(c=>A[c].filter(d=>o[d]<0)))];if(!e.length)break;const c=e[r(e.length)];o[c]=G.length;g.push(c)}if(g.length<lo)return null;G.push(g.sort((a,b)=>a-b))}}
@@ -133,16 +134,16 @@ function make(mode,sz,lv,R,late){const p=blank(mode,sz),n=xy(p).length,r=k=>R()*
   if(mode==="fest"){p.sg={};adj(p).forEach((q,a)=>q.forEach(b=>{if(a<b)p.sg[ek(a,b)]=pick(["+","+","-","*","*"])}))}
   if(mode==="sperr")p.no=pick(["+","-","*"]);
   let G=null;for(let i=0;i<60&&!G;i++)G=split(adj(p),lo,hi,R);if(!G)return null;
-  const cells=[...Array(n).keys()],roots=G.map(pick),one=(g,i,f)=>{for(let t=0;t<40;t++){for(const c of g)p.a[c]=num();const E=env(p,{s:p.a,w:p.a.map(()=>1)});const v=f(vals(E,g,roots[i]));if(v)return v}return 0};p.a=Array(n).fill(1);
-  if(mode==="gleich"){const v=12+r(lv==="schwer"?70:40);for(let i=0;i<G.length;i++)if(!one(G[i],i,q=>q.includes(v)?v:0))return null;p.eq=v;p.T=G.map((g,i)=>({r:roots[i],k:g.length}))}
-  else{const mn=mode==="fest"?5:10,V=[];for(let i=0;i<G.length;i++){const v=one(G[i],i,q=>{const z=q.filter(x=>x>=(G[i].length>4?55:G[i].length>3&&l>1?35:mn)&&x<=(G[i].length>4?200:150)&&!V.includes(x));return z.length?pick(z):0});if(!v)return null;V.push(v)}p.T=G.map((g,i)=>({r:roots[i],k:g.length,v:V[i]}))}
-  const E=env(p,{s:p.a,w:p.a.map(()=>1)});
+  const cells=[...Array(n).keys()],roots=G.map(pick),one=(g,i,f)=>{for(let t=0;t<40;t++){for(const c of g)p.a[c]=c===roots[i]&&mode!=="frei"?-1:num();const E=env(p,{s:p.a,w:p.a.map(()=>1)});const v=f(vals(E,g,roots[i]));if(v)return v}return 0};p.a=Array(n).fill(1);
+  if(mode==="gleich"){const v=12+r(lv==="schwer"?70:40);for(let i=0;i<G.length;i++)if(!one(G[i],i,q=>q.includes(v)?v:0))return null;p.eq=v;p.T=G.map((g,i)=>({r:roots[i],k:g.length-1}))}
+  else{const mn=mode==="fest"?5:10,V=[];for(let i=0;i<G.length;i++){const v=one(G[i],i,q=>{const z=q.filter(x=>x>=(l>1?mode==="frei"&&G[i].length<4?mn:n<11?48:40:mn)&&x<=(G[i].length>4?200:150)&&!V.includes(x));return z.length?pick(z):0});if(!v)return null;V.push(v)}p.T=G.map((g,i)=>({r:roots[i],k:g.length-(mode!=="frei"),v:V[i]}))}
+  const E=env(p,{s:p.a,w:p.a.map(v=>v<0?0:1)});
   // Exactly one division, and it can be found by elimination alone
   if(mode==="frei"){const by=allGroups(E,[...new Set(p.T.map(t=>t.k))],cells),has=new Map();for(const k in by)for(const c of by[k]){const s=new Set();for(const x of c)for(const v of vals(E,c,x))s.add(v);has.set(c,s)}
     const C=p.T.map(t=>by[t.k].filter(c=>has.get(c).has(t.v)));let m=0;const q=cover(C,()=>++m>1,2e4);if(!late&&(q===null||m!==1))return null;p.sol=p.T.flatMap((t,i)=>way(E,G[i],t.r,t.v));p.T=p.T.map(t=>({k:t.k,v:t.v})).sort((a,b)=>a.v-b.v)}
   else if(mode==="gleich"){const D=cands(E,p,p.T,cells).map((z,i)=>z.map(c=>[c,new Set(vals(E,c,p.T[i].r))]));let m=0;const all=D.map(z=>new Set(z.flatMap(x=>[...x[1]])));for(const v of all[0]){if(!all.every(s=>s.has(v)))continue;const C=D.map(z=>z.filter(x=>x[1].has(v)).map(x=>x[0]));if(!thin(C,cells))continue;const q=cover(C,()=>++m>1,2e4);if(m>1||q===null)break}if(m!==1&&!late)return null;p.sol=p.T.flatMap((t,i)=>way(E,G[i],t.r,p.eq))}
   else{const C=cands(E,p,p.T,cells).map((z,i)=>z.filter(c=>vals(E,c,p.T[i].r).includes(p.T[i].v)));if(!thin(C,cells)||C.some(z=>z.length!==1))return null;p.sol=p.T.flatMap((t,i)=>way(E,C[i][0],t.r,t.v))}
-  if(mode==="vorrat"){p.sup={"+":0,"-":0,"*":0,"/":0};for(const m of p.sol)p.sup[m[2]]++;if(OPS.filter(o=>p.sup[o]).length<3)return null}
+  if(mode==="vorrat"){p.sup={"+":0,"-":0,"*":0,"/":0};for(const m of p.sol)if(m[2])p.sup[m[2]]++;if(OPS.filter(o=>p.sup[o]).length<(sz==="klein"?2:3))return null}
   // The rule of the type has to matter
   if(mode==="sperr"){if(!p.sol.some(m=>m[2]==="/"||m[2]==="-"||m[2]==="*"))return null}
   return p}
@@ -154,13 +155,13 @@ function makeSlide(p,lo,hi,R){const[c,w]=p.sh,n=c*w,r=k=>R()*k|0,pick=a=>a[r(a.l
     const cnt={};for(const m of[...near,...far])cnt[own[m[1]]]=(cnt[own[m[1]]]||0)+1;if(roots.some((_,i)=>got[i]<Q[i]&&!cnt[i]))return null;const least=Math.min(...Object.values(cnt)),tight=m=>least>2||cnt[own[m[1]]]===least,N1=near.filter(tight),F1=far.filter(tight);
     const f=F1.length&&(R()<.45||!N1.length),[x,y]=pick(f?F1:N1);if(f)jumps++;own[x]=own[y];got[own[y]]++;back.push([x,y])}
   if(jumps<Math.max(1,n/9|0))return null;const mv=back.reverse();
-  for(let t=0;t<30;t++){p.a=Array.from({length:n},()=>1+r(9));const s=p.a.slice(),L=[];let ok=true;for(const[x,y]of mv){const O=["+","+","-","*","*","/"].filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!O.length){ok=false;break}const o=pick(O);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
-    if(!ok||roots.some(x=>s[x]<10))continue;p.T=roots.map((x,i)=>({r:x,k:Q[i],v:s[x]}));p.sol=L;if(!state(p,L).s)return null;
+  for(let t=0;t<30;t++){p.a=Array.from({length:n},(_,i)=>roots.includes(i)?-1:1+r(9));const s=p.a.slice(),L=[];let ok=true;for(const[x,y]of mv){const O=(s[y]<0?[""]:["+","+","-","*","*","/"]).filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!O.length){ok=false;break}const o=pick(O);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
+    if(!ok||roots.some(x=>s[x]<10))continue;p.T=roots.map((x,i)=>({r:x,k:Q[i]-1,v:s[x]}));p.sol=L;if(!state(p,L).s)return null;
     // Without sliding it must not work
     const q={mode:"classic",sh:p.sh,a:p.a,T:p.T};if(rest(q,[])!==false){delete p._tg;hid(p,"_tg",null);continue}hid(p,"_tg",null);return p}return null}
-function makeOne(p,l,R){const n=xy(p).length,r=k=>R()*k|0,pick=a=>a[r(a.length)],O=[["+","+","+","-","*"],["+","+","-","*","/"],["+","-","*","*","/","/"]][l],t=r(n);p.a=Array.from({length:n},()=>1+r(9));p.T=[{r:t,k:n,v:1}];p.sup={"+":99,"-":99,"*":99,"/":99};const L=[];
-  for(let s=p.a.slice();L.length<n-1;){const mv=[];for(let x=0;x<n;x++)if(s[x]&&x!==t&&linked(p,s.map((v,i)=>i===x?0:v),t))for(const y of nbs(p,s,x))mv.push([x,y]);if(!mv.length)return null;const[x,y]=pick(mv),q=O.filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!q.length)return null;const o=pick(q);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
-  const S=state(p,L);if(!S.s||S.s[t]<20||S.s[t]>250)return null;const k=OPS.filter(o=>S.u[o]).length;if(k<(n<7?2:3))return null;p.sup=S.u;p.T[0].v=S.s[t];p.sol=L;return p}
+function makeOne(p,l,R){const n=xy(p).length,r=k=>R()*k|0,pick=a=>a[r(a.length)],O=[["+","+","+","-","*"],["+","+","-","*","/"],["+","-","*","*","/","/"]][l],t=r(n);p.a=Array.from({length:n},(_,i)=>i===t?-1:1+r(9));p.T=[{r:t,k:n-1,v:1}];p.sup={"+":99,"-":99,"*":99,"/":99};const L=[];
+  for(let s=p.a.slice();L.length<n-1;){const mv=[];for(let x=0;x<n;x++)if(s[x]&&x!==t&&linked(p,s.map((v,i)=>i===x?0:v),t))for(const y of nbs(p,s,x))mv.push([x,y]);if(!mv.length)return null;const[x,y]=pick(mv),q=(s[y]<0?[""]:O).filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!q.length)return null;const o=pick(q);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
+  const S=state(p,L);if(!S.s||S.s[t]<20||S.s[t]>250)return null;const k=OPS.filter(o=>S.u[o]).length;if(k<(n<10?2:3))return null;p.sup=S.u;p.T[0].v=S.s[t];p.sol=L;return p}
 // Never depends on the clock: the puzzle of the day has to be the same on every device
 function generate(mode,sz,lv,seed){const R=rng(seed);for(let t=0;t<(mode==="ein"||mode==="rutschen"?20000:900);t++){const p=make(mode,sz,lv,R,t>(mode==="frei"?sz==="klein"||sz==="mittel"?20:4:40));if(p){p.tries=t+1;return p}}return null}
 return{OPS,calc,xy,adj,nbs,opsOf,state,doneAt,nDone,solved,rest,wrong,without,valid,rootAt,tgAt,ek,generate,sizeOf,perOf}})();

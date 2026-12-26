@@ -658,14 +658,14 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <script>
 // Verschmelzen (Gattai): board, rules, solver, generator. No DOM in here.
 // A push merges a number into a neighbour: the result stays on the cell pushed onto, the other cell stays empty for good.
-// Gold fields (targets) never move. A target {r: cell, k: how many numbers flow into it, itself included, v: value} owns one group of exactly k numbers.
+// Gold fields (targets) never move and are empty at first (number -1): the first number just moves in (sign ""), every further one is merged with it. A target {r: cell, k: how many numbers flow into it, v: value} owns one group of exactly k numbers.
 // Puzzle: {mode, sh: [columns, rows] or hx: [cells per row], a: [numbers], T: [targets], sol: [[from, to, sign]], walls: [[a, b]], sg: {"a_b": sign}, no: locked sign, sup: {sign: how often}}
 // T without r (Freie Ziele): the place is open. T without v (Gleichstand): all targets must end up equal, the value is p.eq.
 const GT=(()=>{
 const OPS=["+","-","*","/"],MAX=999;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // The larger number always comes first. 0 = not allowed (not whole, zero, too large)
-const calc=(o,x,y)=>{const z=o==="+"?x+y:o==="*"?x*y:o==="-"?Math.abs(x-y):Math.max(x,y)%Math.min(x,y)?0:Math.max(x,y)/Math.min(x,y);return z>MAX?0:z};
+const calc=(o,x,y)=>{if(y<0)return x;const z=o==="+"?x+y:o==="*"?x*y:o==="-"?Math.abs(x-y):Math.max(x,y)%Math.min(x,y)?0:Math.max(x,y)/Math.min(x,y);return z>MAX?0:z};
 const hid=(o,k,v)=>(Object.defineProperty(o,k,{value:v,configurable:true}),v);
 // ---- Board ----
 // Places in units of one cell
@@ -676,10 +676,11 @@ const tgAt=p=>p._tg||hid(p,"_tg",new Map(p.T.filter(t=>t.r!=null).map(t=>[t.r,t]
 // Where the number on cell i can go. s: numbers on the board, 0 = empty
 function nbs(p,s,i){if(p.mode!=="rutschen")return adj(p)[i].filter(j=>s[j]);
   const[c,r]=p.sh,x=i%c,y=i/c|0,o=[];for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])for(let a=x+dx,b=y+dy;a>=0&&a<c&&b>=0&&b<r;a+=dx,b+=dy)if(s[b*c+a]){o.push(b*c+a);break}return o}
-const opsOf=(p,a,b)=>p.sg?[p.sg[ek(a,b)]]:p.no?OPS.filter(o=>o!==p.no):OPS;
+// into: the number on b, -1 = empty gold field
+const opsOf=(p,a,b,into)=>into<0?[""]:p.sg?[p.sg[ek(a,b)]]:p.no?OPS.filter(o=>o!==p.no):OPS;
 // State after the pushes L: s numbers, w how many numbers are inside, to where a number went, u signs used, bad: index of a push that is not possible
-function state(p,L){const s=p.a.slice(),w=s.map(()=>1),to=s.map(()=>null),u={"+":0,"-":0,"*":0,"/":0},tg=tgAt(p);
-  for(let i=0;i<L.length;i++){const[f,t,o]=L[i];if(!s[f]||!s[t]||tg.has(f)||!nbs(p,s,f).includes(t))return{bad:i};const z=calc(o,s[f],s[t]);if(!z||p.sup&&u[o]>=p.sup[o])return{bad:i};s[t]=z;w[t]+=w[f];s[f]=0;w[f]=0;to[f]=t;u[o]++}
+function state(p,L){const s=p.a.slice(),w=s.map(v=>v<0?0:1),to=s.map(()=>null),u={"+":0,"-":0,"*":0,"/":0},tg=tgAt(p);
+  for(let i=0;i<L.length;i++){const[f,t,o]=L[i];if(!s[f]||!s[t]||tg.has(f)||!nbs(p,s,f).includes(t))return{bad:i};if(s[t]<0!==(o===""))return{bad:i};const z=calc(o,s[f],s[t]);if(!z||p.sup&&o&&u[o]>=p.sup[o])return{bad:i};s[t]=z;w[t]+=w[f];s[f]=0;w[f]=0;to[f]=t;if(o)u[o]++}
   return{s,w,to,u}}
 // Is this number finished? Returns its target
 function doneAt(p,S,i){if(!S.s[i])return null;const t=tgAt(p).get(i);if(t)return S.w[i]===t.k&&(t.v?S.s[i]===t.v:eqOk(p,S,i))?t:null;
@@ -691,24 +692,24 @@ const solved=(p,L)=>{const S=state(p,L);return!S.s?false:S.s.filter(Boolean).len
 // ---- What a group of numbers can become ----
 // Groups are sums of powers of two (up to 37 cells, exact in a double). E: {s, w, A: neighbours among the numbers left, ops(a, b)}
 const P2=Array.from({length:50},(_,i)=>2**i),stamp=new Uint32Array(MAX+1);let tick=0;
-const env=(p,S,A)=>({p,s:S.s,w:S.w,A:A||S.s.map((v,i)=>v?adj(p)[i].filter(j=>S.s[j]):[]),ops:(a,b)=>opsOf(p,a,b),V:new Map(),K:new Map()});
+const env=(p,S,A)=>({p,s:S.s,w:S.w,A:A||S.s.map((v,i)=>v?adj(p)[i].filter(j=>S.s[j]):[]),ops:(a,b,y)=>opsOf(p,a,b,y),V:new Map(),K:new Map()});
 // All ways to split the group C into a part that keeps the root r and a part that arrives from a neighbour j of r
 function splits(E,C,r,fn){const L=C.filter(c=>c!==r),n=L.length,N=E.A[r];for(let m=1;m<1<<n;m++){const T=[],Q=[r];for(let i=0;i<n;i++)(m>>i&1?T:Q).push(L[i]);for(const j of N)if(T.includes(j)&&fn(T,j,Q))return true}return false}
 const keyOf=C=>{let k=0;for(const c of C)k+=P2[c];return k};
 function vals(E,C,r){if(C.length===1)return[E.s[r]];const k=keyOf(C);let m=E.V.get(k);if(!m)E.V.set(k,m=new Map());let v=m.get(r);if(v)return v;v=[];m.set(r,v);
   // Collected first and marked afterwards, because the parts use the same marks
-  const parts=[];splits(E,C,r,(T,j,Q)=>{const A=vals(E,T,j);if(!A.length)return;const B=vals(E,Q,r);if(B.length)parts.push([A,B,E.ops(j,r)])});const t=++tick;
+  const parts=[];splits(E,C,r,(T,j,Q)=>{const A=vals(E,T,j);if(!A.length)return;const B=vals(E,Q,r);if(B.length)parts.push([A,B,E.ops(j,r,B[0])])});const t=++tick;
   for(const[A,B,O]of parts)for(const x of A)for(const y of B)for(const o of O){const z=calc(o,x,y);if(z&&stamp[z]!==t){stamp[z]=t;v.push(z)}}
   return v}
 // The same with the signs used: Map value -> Set of codes (5 bits per sign). b: the signs that are left
-const CD={"+":1,"-":32,"*":1024,"/":32768},code=u=>u["+"]+32*u["-"]+1024*u["*"]+32768*u["/"],fits=(c,b)=>(c&31)<=(b&31)&&(c>>5&31)<=(b>>5&31)&&(c>>10&31)<=(b>>10&31)&&(c>>15&31)<=(b>>15&31);
+const CD={"":0,"+":1,"-":32,"*":1024,"/":32768},code=u=>u["+"]+32*u["-"]+1024*u["*"]+32768*u["/"],fits=(c,b)=>(c&31)<=(b&31)&&(c>>5&31)<=(b>>5&31)&&(c>>10&31)<=(b>>10&31)&&(c>>15&31)<=(b>>15&31);
 function kods(E,C,r,b){if(C.length===1)return new Map([[E.s[r],new Set([0])]]);const k=keyOf(C);let m=E.K.get(k);if(!m)E.K.set(k,m=new Map());let v=m.get(r);if(v)return v;v=new Map();m.set(r,v);
-  splits(E,C,r,(T,j,Q)=>{const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r)){const z=calc(o,x,y);if(!z)continue;let q=v.get(z);if(!q)v.set(z,q=new Set());for(const c of cx)for(const d of cy){const e=c+d+CD[o];if(fits(e,b))q.add(e)}}});
+  splits(E,C,r,(T,j,Q)=>{const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r,y)){const z=calc(o,x,y);if(!z)continue;let q=v.get(z);if(!q)v.set(z,q=new Set());for(const c of cx)for(const d of cy){const e=c+d+CD[o];if(fits(e,b))q.add(e)}}});
   for(const[z,q]of v)if(!q.size)v.delete(z);return v}
 // One way to make v out of the group C on r, as pushes. cd: with exactly these signs
 function way(E,C,r,v,cd,b){const L=[];(function go(C,r,v,cd){if(C.length===1)return;splits(E,C,r,(T,j,Q)=>{
-    if(cd==null){const A=vals(E,T,j),B=vals(E,Q,r);for(const o of E.ops(j,r))for(const x of A)for(const y of B)if(calc(o,x,y)===v){go(T,j,x);go(Q,r,y);L.push([j,r,o]);return true}return false}
-    const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const o of E.ops(j,r))for(const[x,cx]of A)for(const[y,cy]of B)if(calc(o,x,y)===v)for(const c of cx)if(cy.has(cd-CD[o]-c)){go(T,j,x,c);go(Q,r,y,cd-CD[o]-c);L.push([j,r,o]);return true}return false})})(C,r,v,cd);return L}
+    if(cd==null){const A=vals(E,T,j),B=vals(E,Q,r);for(const x of A)for(const y of B)for(const o of E.ops(j,r,y))if(calc(o,x,y)===v){go(T,j,x);go(Q,r,y);L.push([j,r,o]);return true}return false}
+    const A=kods(E,T,j,b),B=kods(E,Q,r,b);for(const[x,cx]of A)for(const[y,cy]of B)for(const o of E.ops(j,r,y))if(calc(o,x,y)===v)for(const c of cx)if(cy.has(cd-CD[o]-c)){go(T,j,x,c);go(Q,r,y,cd-CD[o]-c);L.push([j,r,o]);return true}return false})})(C,r,v,cd);return L}
 // Connected groups with the weight k around the cell r. ban: cells that must not be in it
 function groups(E,r,k,ban){const out=[],seen=new Set(),A=E.A,w=E.w;if(w[r]>k)return out;
   (function go(C,key,W,front){if(W===k){out.push(C.slice().sort((a,b)=>a-b));return}
@@ -750,7 +751,7 @@ function restSlide(p,L,S){const[c,r]=p.sh,tg=tgAt(p),cells=present(S),A=S.s.map(
   let got=null,un=false,tot=0;const rr=cover(D,cv=>{const own=[];cv.forEach((q,i)=>q.forEach(x=>own[x]=i));let st=0;const dead=new Set(),mv=[];
     const go=s=>{if(s.every((v,i)=>!v||tg.has(i)))return true;if(++st>400||++tot>2500){un=true;return false}const key=s.join();if(dead.has(key))return false;
       const e={...E,s,V:new Map()},now=own.map((g,i)=>i).filter(i=>own[i]!=null&&s[i]);
-      for(const x of now){if(tg.has(x))continue;const g=own[x];for(const y of nbs(p,s,x)){if(own[y]!==g)continue;for(const o of opsOf(p,x,y)){const z=calc(o,s[x],s[y]);if(!z)continue;const n=s.slice();n[y]=z;n[x]=0;const G=now.filter(i=>own[i]===g&&i!==x),t=p.T[g];e.s=n;e.V.clear();if(!vals(e,G,t.r).includes(t.v))continue;mv.push([x,y,o]);if(go(n))return true;mv.pop()}}}
+      for(const x of now){if(tg.has(x))continue;const g=own[x];for(const y of nbs(p,s,x)){if(own[y]!==g)continue;for(const o of opsOf(p,x,y,s[y])){const z=calc(o,s[x],s[y]);if(!z)continue;const n=s.slice();n[y]=z;n[x]=0;const G=now.filter(i=>own[i]===g&&i!==x),t=p.T[g];e.s=n;e.V.clear();if(!vals(e,G,t.r).includes(t.v))continue;mv.push([x,y,o]);if(go(n))return true;mv.pop()}}}
       dead.add(key);return false};
     if(go(S.s.slice())){got=mv.slice();return true}return tot>2500},3000);
   return got||(un||rr===null||tot>2500?null:false)}
@@ -761,7 +762,7 @@ function restOne(p,L,S){const t=p.T[0],EX=6,left=S=>code(Object.fromEntries(OPS.
   const exact=(S,M)=>{const E=env(p,S),c=present(S),b=left(S),K=kods(E,c,t.r,b).get(t.v);return K&&K.has(b)?[...M,...way(E,c,t.r,t.v,b,b)]:null};
   if(!linked(p,S.s,t.r))return false;if(present(S).length<=EX)return exact(S,[])||false;
   const R=rng(L.length*7919+S.s.reduce((a,v)=>a*31+v|0,7));
-  for(let n=0;n<1500;n++){let Q=S,M=[];while(present(Q).length>EX){const mv=[];for(const x of present(Q))if(x!==t.r)for(const y of nbs(p,Q.s,x))for(const o of OPS)if(Q.u[o]<p.sup[o]&&calc(o,Q.s[x],Q.s[y]))mv.push([x,y,o]);let ok=null;for(let i=0;i<8&&!ok&&mv.length;i++){const m=mv[R()*mv.length|0],q=state(p,[...L,...M,m]);if(q.s&&linked(p,q.s,t.r)){ok=q;M.push(m)}}if(!ok){Q=null;break}Q=ok}
+  for(let n=0;n<1500;n++){let Q=S,M=[];while(present(Q).length>EX){const mv=[];for(const x of present(Q))if(x!==t.r)for(const y of nbs(p,Q.s,x))for(const o of opsOf(p,x,y,Q.s[y]))if((!o||Q.u[o]<p.sup[o])&&calc(o,Q.s[x],Q.s[y]))mv.push([x,y,o]);let ok=null;for(let i=0;i<8&&!ok&&mv.length;i++){const m=mv[R()*mv.length|0],q=state(p,[...L,...M,m]);if(q.s&&linked(p,q.s,t.r)){ok=q;M.push(m)}}if(!ok){Q=null;break}Q=ok}
     if(Q){const r=exact(Q,M);if(r)return r}}
   return null}
 // ---- Groups of pushes that belong to one number ----
@@ -779,9 +780,9 @@ function wrong(p,L){const r=rest(p,L);if(r)return[];const S=state(p,L),G=[...new
 // ---- Generator ----
 const SZI={klein:0,mittel:1,gross:2,mega:3},LVI={leicht:0,mittel:1,schwer:2};
 const SIZE={hex:[[3,4,3],[3,4,5,4,3],[5,6,5,6,5],[4,5,6,7,6,5,4]],ein:[[3,2],[3,3],[4,3],[4,4]]},SQ=[[3,3],[4,4],[5,5],[6,6]];
-// How many numbers flow into one target
-const KS=[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[5,6]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]]],KSM={rutschen:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[5,6]],[[2,3],[3,4],[4,5]],[[2,4],[3,4],[4,5]]],frei:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,3],[3,4]]],hex:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[3,5]],[[2,3],[3,4],[3,5]]]};
-const sizeOf=(m,z)=>(SIZE[m]||SQ)[SZI[z]],perOf=(m,z,l)=>(KSM[m]||KS)[SZI[z]][LVI[l]];
+// How many cells belong to one target. The gold field itself is one of them, except in "Freie Ziele", where there is none
+const KS=[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]]],KSM={frei:[[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,4],[4,5]],[[2,3],[3,3],[3,4]]],hex:[[[3,4],[5,5],[5,5]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]]],rutschen:[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[3,5],[4,5]],[[3,4],[3,5],[4,5]]],gleich:[[[3,3],[4,5],[4,5]],[[3,4],[4,5],[5,6]],[[3,4],[4,5],[5,6]],[[3,4],[3,5],[4,5]]]};
+const sizeOf=(m,z)=>(SIZE[m]||SQ)[SZI[z]],perOf=(m,z,l)=>(KSM[m]||KS)[SZI[z]][LVI[l]].map(n=>m==="frei"?n:n-1);
 function blank(mode,z){const d=sizeOf(mode,z);return mode==="hex"?{mode,hx:d.slice()}:{mode,sh:d.slice()}}
 function split(A,lo,hi,R){const n=A.length,o=Array(n).fill(-1),G=[],r=k=>R()*k|0;for(;;){const fr=[];for(let i=0;i<n;i++)if(o[i]<0)fr.push(i);if(!fr.length)return G;const free=c=>A[c].filter(d=>o[d]<0).length,mi=Math.min(...fr.map(free)),ed=fr.filter(c=>free(c)===mi),k=lo+r(hi-lo+1),g=[ed[r(ed.length)]];o[g[0]]=G.length;
   while(g.length<k){const e=[...new Set(g.flatMap(c=>A[c].filter(d=>o[d]<0)))];if(!e.length)break;const c=e[r(e.length)];o[c]=G.length;g.push(c)}if(g.length<lo)return null;G.push(g.sort((a,b)=>a-b))}}
@@ -791,16 +792,16 @@ function make(mode,sz,lv,R,late){const p=blank(mode,sz),n=xy(p).length,r=k=>R()*
   if(mode==="fest"){p.sg={};adj(p).forEach((q,a)=>q.forEach(b=>{if(a<b)p.sg[ek(a,b)]=pick(["+","+","-","*","*"])}))}
   if(mode==="sperr")p.no=pick(["+","-","*"]);
   let G=null;for(let i=0;i<60&&!G;i++)G=split(adj(p),lo,hi,R);if(!G)return null;
-  const cells=[...Array(n).keys()],roots=G.map(pick),one=(g,i,f)=>{for(let t=0;t<40;t++){for(const c of g)p.a[c]=num();const E=env(p,{s:p.a,w:p.a.map(()=>1)});const v=f(vals(E,g,roots[i]));if(v)return v}return 0};p.a=Array(n).fill(1);
-  if(mode==="gleich"){const v=12+r(lv==="schwer"?70:40);for(let i=0;i<G.length;i++)if(!one(G[i],i,q=>q.includes(v)?v:0))return null;p.eq=v;p.T=G.map((g,i)=>({r:roots[i],k:g.length}))}
-  else{const mn=mode==="fest"?5:10,V=[];for(let i=0;i<G.length;i++){const v=one(G[i],i,q=>{const z=q.filter(x=>x>=(G[i].length>4?55:G[i].length>3&&l>1?35:mn)&&x<=(G[i].length>4?200:150)&&!V.includes(x));return z.length?pick(z):0});if(!v)return null;V.push(v)}p.T=G.map((g,i)=>({r:roots[i],k:g.length,v:V[i]}))}
-  const E=env(p,{s:p.a,w:p.a.map(()=>1)});
+  const cells=[...Array(n).keys()],roots=G.map(pick),one=(g,i,f)=>{for(let t=0;t<40;t++){for(const c of g)p.a[c]=c===roots[i]&&mode!=="frei"?-1:num();const E=env(p,{s:p.a,w:p.a.map(()=>1)});const v=f(vals(E,g,roots[i]));if(v)return v}return 0};p.a=Array(n).fill(1);
+  if(mode==="gleich"){const v=12+r(lv==="schwer"?70:40);for(let i=0;i<G.length;i++)if(!one(G[i],i,q=>q.includes(v)?v:0))return null;p.eq=v;p.T=G.map((g,i)=>({r:roots[i],k:g.length-1}))}
+  else{const mn=mode==="fest"?5:10,V=[];for(let i=0;i<G.length;i++){const v=one(G[i],i,q=>{const z=q.filter(x=>x>=(l>1?mode==="frei"&&G[i].length<4?mn:n<11?48:40:mn)&&x<=(G[i].length>4?200:150)&&!V.includes(x));return z.length?pick(z):0});if(!v)return null;V.push(v)}p.T=G.map((g,i)=>({r:roots[i],k:g.length-(mode!=="frei"),v:V[i]}))}
+  const E=env(p,{s:p.a,w:p.a.map(v=>v<0?0:1)});
   // Exactly one division, and it can be found by elimination alone
   if(mode==="frei"){const by=allGroups(E,[...new Set(p.T.map(t=>t.k))],cells),has=new Map();for(const k in by)for(const c of by[k]){const s=new Set();for(const x of c)for(const v of vals(E,c,x))s.add(v);has.set(c,s)}
     const C=p.T.map(t=>by[t.k].filter(c=>has.get(c).has(t.v)));let m=0;const q=cover(C,()=>++m>1,2e4);if(!late&&(q===null||m!==1))return null;p.sol=p.T.flatMap((t,i)=>way(E,G[i],t.r,t.v));p.T=p.T.map(t=>({k:t.k,v:t.v})).sort((a,b)=>a.v-b.v)}
   else if(mode==="gleich"){const D=cands(E,p,p.T,cells).map((z,i)=>z.map(c=>[c,new Set(vals(E,c,p.T[i].r))]));let m=0;const all=D.map(z=>new Set(z.flatMap(x=>[...x[1]])));for(const v of all[0]){if(!all.every(s=>s.has(v)))continue;const C=D.map(z=>z.filter(x=>x[1].has(v)).map(x=>x[0]));if(!thin(C,cells))continue;const q=cover(C,()=>++m>1,2e4);if(m>1||q===null)break}if(m!==1&&!late)return null;p.sol=p.T.flatMap((t,i)=>way(E,G[i],t.r,p.eq))}
   else{const C=cands(E,p,p.T,cells).map((z,i)=>z.filter(c=>vals(E,c,p.T[i].r).includes(p.T[i].v)));if(!thin(C,cells)||C.some(z=>z.length!==1))return null;p.sol=p.T.flatMap((t,i)=>way(E,C[i][0],t.r,t.v))}
-  if(mode==="vorrat"){p.sup={"+":0,"-":0,"*":0,"/":0};for(const m of p.sol)p.sup[m[2]]++;if(OPS.filter(o=>p.sup[o]).length<3)return null}
+  if(mode==="vorrat"){p.sup={"+":0,"-":0,"*":0,"/":0};for(const m of p.sol)if(m[2])p.sup[m[2]]++;if(OPS.filter(o=>p.sup[o]).length<(sz==="klein"?2:3))return null}
   // The rule of the type has to matter
   if(mode==="sperr"){if(!p.sol.some(m=>m[2]==="/"||m[2]==="-"||m[2]==="*"))return null}
   return p}
@@ -812,13 +813,13 @@ function makeSlide(p,lo,hi,R){const[c,w]=p.sh,n=c*w,r=k=>R()*k|0,pick=a=>a[r(a.l
     const cnt={};for(const m of[...near,...far])cnt[own[m[1]]]=(cnt[own[m[1]]]||0)+1;if(roots.some((_,i)=>got[i]<Q[i]&&!cnt[i]))return null;const least=Math.min(...Object.values(cnt)),tight=m=>least>2||cnt[own[m[1]]]===least,N1=near.filter(tight),F1=far.filter(tight);
     const f=F1.length&&(R()<.45||!N1.length),[x,y]=pick(f?F1:N1);if(f)jumps++;own[x]=own[y];got[own[y]]++;back.push([x,y])}
   if(jumps<Math.max(1,n/9|0))return null;const mv=back.reverse();
-  for(let t=0;t<30;t++){p.a=Array.from({length:n},()=>1+r(9));const s=p.a.slice(),L=[];let ok=true;for(const[x,y]of mv){const O=["+","+","-","*","*","/"].filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!O.length){ok=false;break}const o=pick(O);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
-    if(!ok||roots.some(x=>s[x]<10))continue;p.T=roots.map((x,i)=>({r:x,k:Q[i],v:s[x]}));p.sol=L;if(!state(p,L).s)return null;
+  for(let t=0;t<30;t++){p.a=Array.from({length:n},(_,i)=>roots.includes(i)?-1:1+r(9));const s=p.a.slice(),L=[];let ok=true;for(const[x,y]of mv){const O=(s[y]<0?[""]:["+","+","-","*","*","/"]).filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!O.length){ok=false;break}const o=pick(O);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
+    if(!ok||roots.some(x=>s[x]<10))continue;p.T=roots.map((x,i)=>({r:x,k:Q[i]-1,v:s[x]}));p.sol=L;if(!state(p,L).s)return null;
     // Without sliding it must not work
     const q={mode:"classic",sh:p.sh,a:p.a,T:p.T};if(rest(q,[])!==false){delete p._tg;hid(p,"_tg",null);continue}hid(p,"_tg",null);return p}return null}
-function makeOne(p,l,R){const n=xy(p).length,r=k=>R()*k|0,pick=a=>a[r(a.length)],O=[["+","+","+","-","*"],["+","+","-","*","/"],["+","-","*","*","/","/"]][l],t=r(n);p.a=Array.from({length:n},()=>1+r(9));p.T=[{r:t,k:n,v:1}];p.sup={"+":99,"-":99,"*":99,"/":99};const L=[];
-  for(let s=p.a.slice();L.length<n-1;){const mv=[];for(let x=0;x<n;x++)if(s[x]&&x!==t&&linked(p,s.map((v,i)=>i===x?0:v),t))for(const y of nbs(p,s,x))mv.push([x,y]);if(!mv.length)return null;const[x,y]=pick(mv),q=O.filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!q.length)return null;const o=pick(q);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
-  const S=state(p,L);if(!S.s||S.s[t]<20||S.s[t]>250)return null;const k=OPS.filter(o=>S.u[o]).length;if(k<(n<7?2:3))return null;p.sup=S.u;p.T[0].v=S.s[t];p.sol=L;return p}
+function makeOne(p,l,R){const n=xy(p).length,r=k=>R()*k|0,pick=a=>a[r(a.length)],O=[["+","+","+","-","*"],["+","+","-","*","/"],["+","-","*","*","/","/"]][l],t=r(n);p.a=Array.from({length:n},(_,i)=>i===t?-1:1+r(9));p.T=[{r:t,k:n-1,v:1}];p.sup={"+":99,"-":99,"*":99,"/":99};const L=[];
+  for(let s=p.a.slice();L.length<n-1;){const mv=[];for(let x=0;x<n;x++)if(s[x]&&x!==t&&linked(p,s.map((v,i)=>i===x?0:v),t))for(const y of nbs(p,s,x))mv.push([x,y]);if(!mv.length)return null;const[x,y]=pick(mv),q=(s[y]<0?[""]:O).filter(o=>{const z=calc(o,s[x],s[y]);return z>0&&z<=150});if(!q.length)return null;const o=pick(q);s[y]=calc(o,s[x],s[y]);s[x]=0;L.push([x,y,o])}
+  const S=state(p,L);if(!S.s||S.s[t]<20||S.s[t]>250)return null;const k=OPS.filter(o=>S.u[o]).length;if(k<(n<10?2:3))return null;p.sup=S.u;p.T[0].v=S.s[t];p.sol=L;return p}
 // Never depends on the clock: the puzzle of the day has to be the same on every device
 function generate(mode,sz,lv,seed){const R=rng(seed);for(let t=0;t<(mode==="ein"||mode==="rutschen"?20000:900);t++){const p=make(mode,sz,lv,R,t>(mode==="frei"?sz==="klein"||sz==="mittel"?20:4:40));if(p){p.tries=t+1;return p}}return null}
 return{OPS,calc,xy,adj,nbs,opsOf,state,doneAt,nDone,solved,rest,wrong,without,valid,rootAt,tgAt,ek,generate,sizeOf,perOf}})();
@@ -914,7 +915,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -950,7 +951,7 @@ const MD={
   daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Feld",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   sperr:{n:"Gesperrtes Zeichen",d:"Ein Rechenzeichen fehlt",r:"Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen."},
   vorrat:{n:"Zeichenvorrat",d:"Jedes Zeichen reicht nur begrenzt",r:"Auf jeder Zeichentaste steht, wie oft du sie noch benutzen darfst. Am Ende ist der Vorrat genau verbraucht. Trennst du eine Zahl wieder, bekommst du ihre Zeichen zurück."},
-  fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort."},
+  fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort. Blasse Zeichen gelten erst, wenn im Goldfeld eine Zahl liegt."},
   mauern:{n:"Mauern",d:"Hier kommt keine Zahl durch",r:"Zwischen manchen Feldern steht eine Mauer. Über eine Mauer lässt sich keine Zahl schieben."},
   rutschen:{n:"Rutschen",d:"Zahlen gleiten über Lücken hinweg",r:"Lücken halten hier niemanden auf: Eine Zahl gleitet in ihrer Zeile oder Spalte weiter, bis sie auf die nächste Zahl trifft. Darum zählt auch die Reihenfolge."},
   hex:{n:"Sechsecke",d:"Bis zu sechs Nachbarn",r:"Das Feld besteht aus Sechsecken. Jede Zahl hat bis zu sechs Nachbarn."},
@@ -973,7 +974,7 @@ function dots(x,y,k,f,r,c){const d=Math.min(r*3.1,r*22/k);let s="";for(let i=0;i
 const hexp=(x,y,r)=>[...Array(6)].map((_,i)=>f2(x+r*Math.sin(i*Math.PI/3))+","+f2(y-r*Math.cos(i*Math.PI/3))).join(" ");
 // How the number on every cell came about, as text: "(3 + 4) × 2"
 function exprs(p,L){const s=p.a.slice(),ex=s.map(String),w=e=>/ [+−] /.test(e)?"("+e+")":e;
-  for(const[f,t,o]of L){const[a,b]=s[f]>s[t]||"+*".includes(o)?[f,t]:[t,f],m="*/".includes(o),B=ex[b];
+  for(const[f,t,o]of L){if(!o){ex[t]=ex[f];s[t]=s[f];s[f]=0;continue}const[a,b]=s[f]>s[t]||"+*".includes(o)?[f,t]:[t,f],m="*/".includes(o),B=ex[b];
     ex[t]=(m?w(ex[a]):ex[a])+" "+SG[o]+" "+(o==="+"?B:o==="/"&&B.includes(" ")?"("+B+")":w(B));s[t]=GT.calc(o,s[f],s[t]);s[f]=0}return ex}
 // ---- The board ----
 // Where the cells lie in a room of W x H: u = one cell, X, Y = centre. The targets of "Freie Ziele" stand in rows above the board
@@ -1001,14 +1002,21 @@ function boardSVG(p,L,W,H,o){o=o||{};const S=GT.state(p,L),G=geom(p,W,H,o.max),{
   for(const i of num){const v=S.s[i];let x=X(i),y=Y(i);const t=tg.get(i),d=dn[i],bad=o.bad&&o.bad.includes(i),full=t&&!d&&S.w[i]>=t.k&&(t.v||!o.open),on=o.sel===i||pu&&pu.includes(i),lift=o.sel===i||pu&&pu[0]===i,red=bad||full;
     if(pu&&pu[0]===i){x+=(X(pu[1])-x)*sh;y+=(Y(pu[1])-y)*sh}
     const c=red?"var(--v-r)":gold;
-    let q=(lift?box(x,y,"none",gold,f2(u*.13),'opacity=".28"'):"")+box(x,y,t||d?"var(--v-gf)":"var(--v-t)",red?"var(--v-r)":t||d||on?gold:"var(--v-l)",d?3:t||red?2.2:on?2:1.2)+tx(x,y+(t&&!hx&&!d?u*.085:0),v,u*(String(v).length>2?.31:.38),d?gold:"var(--v-n)",700);
-    if(t){const tw=d?u*.36:u*(String(t.v||"").length>2?.56:.46),th=u*.27,cx=hx?x:x-h+tw/2,cy=hx?y-h+u*.015:y-h+th/2,R=hx?th*.42:Math.min(rx,th*.62),z=hx?R:3;
-      q+='<path d="M'+f2(cx-tw/2+R)+" "+f2(cy-th/2)+"H"+f2(cx+tw/2-z)+"q"+f2(z)+" 0 "+f2(z)+" "+f2(z)+"V"+f2(cy+th/2-R)+"q0 "+f2(R)+" "+f2(-R)+" "+f2(R)+"H"+f2(cx-tw/2+z)+"q"+f2(-z)+" 0 "+f2(-z)+" "+f2(-z)+"V"+f2(cy-th/2+R)+"q0 "+f2(-R)+" "+f2(R)+" "+f2(-R)+'Z" fill="'+c+'"/>'
-        +(d?'<path d="M'+f2(cx-u*.075)+" "+f2(cy)+"l"+f2(u*.05)+" "+f2(u*.055)+"l"+f2(u*.1)+" "+f2(-u*.105)+'" fill="none" stroke="var(--v-gt)" stroke-width="'+f2(u*.036)+'" stroke-linecap="round" stroke-linejoin="round"/>':tx(cx,cy,t.v||"=",u*(t.v?.215:.24),"var(--v-gt)",700))+(t.k>8?tx(x,y+h-u*.13,S.w[i]+" / "+t.k,u*.15,c,700):dots(x,y+h-u*.13,t.k,S.w[i],u*.031,c))}
-    else if(S.w[i]>1){const e=red?"var(--v-r)":d?gold:"var(--v-d)";q+=S.w[i]>8?tx(x,y+h-u*.13,S.w[i],u*.15,e,700):dots(x,y+h-u*.13,S.w[i],S.w[i],u*.028,e)};
+    let q;
+    if(t){// Gold field: a slot with its target on a band at the top. Empty at first, one ring per number that belongs in it
+      const e=v<0,bh=u*.3,yt=y-h*(hx?1.13:1),id="gf"+i,by=hx?y-h*.62:yt;
+      q=box(x,y,d?"var(--v-gf)":"var(--bg)",c,d?3:red?2.4:on?3:1.8)
+        +(hx?'<path d="M'+f2(x)+" "+f2(yt)+"L"+f2(x+h*.98)+" "+f2(y-h*.565)+"V"+f2(y-h*.2)+"H"+f2(x-h*.98)+"V"+f2(y-h*.565)+'Z" fill="'+c+'"/>'
+          :'<path d="M'+f2(x-h)+" "+f2(yt+bh)+"V"+f2(yt+rx)+"q0 "+f2(-rx)+" "+f2(rx)+" "+f2(-rx)+"H"+f2(x+h-rx)+"q"+f2(rx)+" 0 "+f2(rx)+" "+f2(rx)+"V"+f2(yt+bh)+'Z" fill="'+c+'"/>');
+      const cy=hx?y-h*.52:yt+bh/2,hs=hx?u*.25:u*.255;
+      q+=d?'<path d="M'+f2(x-u*.095)+" "+f2(cy)+"l"+f2(u*.065)+" "+f2(u*.065)+"l"+f2(u*.125)+" "+f2(-u*.13)+'" fill="none" stroke="var(--v-gt)" stroke-width="'+f2(u*.045)+'" stroke-linecap="round" stroke-linejoin="round"/>':tx(x,cy,t.v||"=",hs,"var(--v-gt)",700);
+      const my=hx?y+h*.32:y+bh*.42,dy=hx?y+h*.76:y+h-u*.1;
+      q+=e?(t.k>8?tx(x,my,"0 / "+t.k,u*.2,c,600):dots(x,my,t.k,0,Math.min(u*.075,u*.23/t.k),c)):tx(x,my-u*.045,v,u*(String(v).length>2?.29:.34),d?gold:"var(--v-n)",700)+(t.k>8?tx(x,dy,S.w[i]+" / "+t.k,u*.14,c,700):dots(x,dy,t.k,S.w[i],u*.03,c))}
+    else{q=(lift?box(x,y,"none",gold,f2(u*.13),'opacity=".28"'):"")+box(x,y,d?"var(--v-gf)":"var(--v-t)",red?"var(--v-r)":d||on?gold:"var(--v-l)",d?3:red?2.2:on?2:1.2)+tx(x,y,v,u*(String(v).length>2?.31:.38),d?gold:"var(--v-n)",700);
+      if(S.w[i]>1){const e=red?"var(--v-r)":d?gold:"var(--v-d)";q+=S.w[i]>8?tx(x,y+h-u*.13,S.w[i],u*.15,e,700):dots(x,y+h-u*.13,S.w[i],S.w[i],u*.028,e)}}
     s+='<g data-c="'+i+'"><g class="'+(o.nw===i?"nw":"")+(o.hin===i?" hin":"")+'">'+q+"</g></g>"}
   if(p.walls)for(const[a,b]of p.walls){const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2,v=Math.abs(Y(a)-Y(b))<1,l=u*.5;s+='<path d="M'+f2(x-(v?0:l))+" "+f2(y-(v?l:0))+"L"+f2(x+(v?0:l))+" "+f2(y+(v?l:0))+'" stroke="var(--v-w)" stroke-width="'+f2(u*.075)+'" stroke-linecap="round"/>'}
-  if(p.sg)for(const k in p.sg){const[a,b]=k.split("_").map(Number);if(!S.s[a]||!S.s[b])continue;const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2;s+='<circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(u*.125)+'" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,p.sg[k],u*.062,"var(--v-n)",Math.max(1.4,u*.026))}
+  if(p.sg)for(const k in p.sg){const[a,b]=k.split("_").map(Number);if(!S.s[a]||!S.s[b])continue;const x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2;const o=S.s[a]<0||S.s[b]<0?' opacity=".4"':"";s+='<g'+o+'><circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(u*.125)+'" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,p.sg[k],u*.062,"var(--v-n)",Math.max(1.4,u*.026))+"</g>"}
   if(!pu)for(const b of o.arr||[]){const a=o.sel,l=Math.hypot(X(b)-X(a),Y(b)-Y(a)),q=u*.5/l,x=X(a)+(X(b)-X(a))*q,y=Y(a)+(Y(b)-Y(a))*q,an=Math.atan2(Y(b)-Y(a),X(b)-X(a))*180/Math.PI;s+='<g pointer-events="none" transform="translate('+f2(x)+" "+f2(y)+") rotate("+f2(an)+')"><circle r="'+f2(u*.12)+'" fill="'+gold+'"/><path d="M'+f2(-u*.025)+" "+f2(-u*.05)+"l"+f2(u*.05)+" "+f2(u*.05)+"l"+f2(-u*.05)+" "+f2(u*.05)+'" fill="none" stroke="var(--v-gt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'}
   if(pu){const e=(sh+1)/2,x=X(pu[0])+(X(pu[1])-X(pu[0]))*e,y=Y(pu[0])+(Y(pu[1])-Y(pu[0]))*e,r=u*.165;s+='<g pointer-events="none"><circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+f2(r)+'" fill="'+gold+'" stroke="var(--bg)" stroke-width="2.5"/>'+(pu[2]?sign(x,y,pu[2],r*.42,"var(--v-gt)",2.4):tx(x,y,"?",r*1.25,"var(--v-gt)",700))+"</g>"}
   return'<svg xmlns="http://www.w3.org/2000/svg" width="'+f2(W)+'" height="'+f2(G.H)+'" viewBox="0 0 '+f2(W)+" "+f2(G.H)+'">'+s+"</svg>"}
@@ -1016,16 +1024,17 @@ function boardSVG(p,L,W,H,o){o=o||{};const S=GT.state(p,L),G=geom(p,W,H,o.max),{
 // no: without the sign that is just being chosen (start screen)
 function pic(k,no){let s="";const G="var(--v-g)",r1=v=>f2(v),
   bx=(x,y,t,g,z=19)=>{s+='<rect x="'+r1(x-z/2)+'" y="'+r1(y-z/2)+'" width="'+z+'" height="'+z+'" rx="5" fill="'+(g?"var(--v-gf)":"var(--v-t)")+'" stroke="'+(g?G:"var(--v-l)")+'" stroke-width="1.4"/>'+tx(x,y,t,z<15?9:t.length>1?10:11.5,g?G:"var(--v-n)",700)},
+  gl=(x,y,g,t,z=21)=>{const h=z/2,b=z*.36;s+='<rect x="'+r1(x-h)+'" y="'+r1(y-h)+'" width="'+z+'" height="'+z+'" rx="5" fill="var(--bg)" stroke="'+G+'" stroke-width="1.4"/><path d="M'+r1(x-h)+" "+r1(y-h+b)+"v"+r1(5-b)+"q0-5 5-5h"+r1(z-10)+"q5 0 5 5v"+r1(b-5)+'z" fill="'+G+'"/>'+tx(x,y-h+b/2+.2,g,b*.86,"var(--v-gt)",700)+(t?tx(x,y+b/2,t,z*.44,"var(--v-n)",700):dots(x,y+b/2,3,0,1.7,G))},
   gh=(x,y)=>{s+='<rect x="'+(x-9.5)+'" y="'+(y-9.5)+'" width="19" height="19" rx="5" fill="none" stroke="var(--v-l)" stroke-width="1.2" stroke-dasharray="2.5 3"/>'},p=[13,35,57],q4=(i,d=30)=>[20+i%2*d,20+(i>>1)*d];
   if(k==="hex")[[24,16,"3"],[46,16,"5"],[13,35,"8"],[57,35,"2"],[24,54,"7"],[46,54,"4"],[35,35,"24"]].forEach(([x,y,t],i)=>{const g=i===6;s+='<polygon points="'+hexp(x,y,11.6)+'" fill="'+(g?"var(--v-gf)":"var(--v-t)")+'" stroke="'+(g?G:"var(--v-l)")+'" stroke-width="1.4" stroke-linejoin="round"/>'+tx(x,y,t,11,g?G:"var(--v-n)",700)});
-  else if(k==="fest"){["4","6","2","9"].forEach((t,i)=>bx(...q4(i),t,i===3,23));[["+",35,20],["*",20,35],["-",50,35],["*",35,50]].forEach(([o,x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,o,2.6,"var(--v-n)",1.6)})}
+  else if(k==="fest"){["4","6","2"].forEach((t,i)=>bx(...q4(i),t,0,23));gl(50,50,"24","",23);[["+",35,20],["*",20,35],["-",50,35],["*",35,50]].forEach(([o,x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="var(--bg)" stroke="var(--v-l)" stroke-width="1"/>'+sign(x,y,o,2.6,"var(--v-n)",1.6)})}
   else if(k==="vorrat"||k==="sperr")GT.OPS.forEach((o,i)=>{const[x,y]=q4(i),v=k==="vorrat",n=!v&&!i;s+='<rect x="'+(x-12.5)+'" y="'+(y-12.5)+'" width="25" height="25" rx="7" fill="var(--v-t)" stroke="'+(n?"var(--v-r)":"var(--v-l)")+'" stroke-width="1.4"/><g opacity="'+(n?.45:1)+'">'+sign(v?x-3:x,v?y+2:y,o,5,"var(--v-n)",2.2)+"</g>"+(v?tx(x+7.5,y-6,[3,1,2,1][i],9,G,700):n?'<path d="M'+(x-9)+" "+(y+9)+"L"+(x+9)+" "+(y-9)+'" stroke="var(--v-r)" stroke-width="2.2" stroke-linecap="round"/>':"")});
-  else if(k==="gleich"){[0,1,2,3].forEach(i=>bx(18+i%2*34,18+(i>>1)*34,"24",1,23));s+=tx(35,18,"=",13,G,700)+tx(35,52,"=",13,G,700)}
-  else if(k==="ein"){p.forEach((y,j)=>p.forEach((x,i)=>{if(i!==1||j!==1)bx(x,y,["725","3.8","649"][j][i])}));bx(35,35,"96",1,21)}
+  else if(k==="gleich"){[0,1,2,3].forEach(i=>gl(18+i%2*34,18+(i>>1)*34,"=","24",24));s+=tx(35,18,"=",13,G,700)+tx(35,52,"=",13,G,700)}
+  else if(k==="ein"){p.forEach((y,j)=>p.forEach((x,i)=>{if(i!==1||j!==1)bx(x,y,["725","3.8","649"][j][i])}));gl(35,35,"96","",21)}
   else if(k==="frei"){bx(20,14,"36",1,21);bx(50,14,"15",1,21);["9","4","3","5","2","8","7","6"].forEach((t,i)=>bx(12.5+i%4*15,39+(i>>2)*15.5,t,0,13.5))}
-  else if(k==="rutschen"){bx(13,20,"6");gh(35,20);bx(57,20,"4",1);s+='<path d="M25 20H43M39 16l4 4-4 4" fill="none" stroke="'+G+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';bx(13,50,"3");bx(35,50,"8");gh(57,50)}
-  else if(k==="mauern"){["5","3","8","2"].forEach((t,i)=>bx(...q4(i),t,i===3,23));s+='<path d="M35 7V33M7 35H35" stroke="var(--v-w)" stroke-width="3.5" stroke-linecap="round" fill="none"/>'}
-  else{[["2",13,13],["8",35,13],["7",13,57],["5",57,13],["3",57,57]].forEach(([t,x,y])=>bx(x,y,t));gh(13,35);gh(35,57);bx(29,35,"9",0,20);bx(57,35,"4",1,21);if(!no)s+='<circle cx="43" cy="35" r="6" fill="'+G+'" stroke="var(--bg)" stroke-width="1.5"/>'+sign(43,35,"*",2.8,"var(--v-gt)",1.7)}
+  else if(k==="rutschen"){bx(13,20,"6");gh(35,20);gl(57,20,"24","4",20);s+='<path d="M25 20H43M39 16l4 4-4 4" fill="none" stroke="'+G+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';bx(13,50,"3");bx(35,50,"8");gh(57,50)}
+  else if(k==="mauern"){["5","3","8"].forEach((t,i)=>bx(...q4(i),t,0,23));gl(50,50,"24","",23);s+='<path d="M35 7V33M7 35H35" stroke="var(--v-w)" stroke-width="3.5" stroke-linecap="round" fill="none"/>'}
+  else{[["2",13,13],["8",35,13],["7",13,57],["5",57,13],["3",57,57]].forEach(([t,x,y])=>bx(x,y,t));gh(13,35);gh(35,57);bx(29,35,"9",0,20);gl(57,35,"36","4",22);if(!no)s+='<circle cx="43" cy="35" r="6" fill="'+G+'" stroke="var(--bg)" stroke-width="1.5"/>'+sign(43,35,"*",2.8,"var(--v-gt)",1.7)}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70">'+s+"</svg>"}
 // Calendar sheet with today's date on the picture of the daily puzzle: the same block in every game, same size and corner.
 // s: the finished picture, k: the part of its width that counts as the picture (Wordle has a wider margin)
@@ -1147,8 +1156,8 @@ const pos=()=>GT.state(P,R.L),isT=i=>GT.tgAt(P).has(i),free=()=>P.mode==="frei";
 // Fields that hold all their numbers but not their value. Gleichstand: only once two full fields differ
 function off(S){const T=P.T.filter(t=>t.r!=null&&S.w[t.r]>=t.k&&!GT.doneAt(P,S,t.r));return P.mode!=="gleich"||new Set(P.T.filter(t=>S.w[t.r]===t.k).map(t=>S.s[t.r])).size>1?T:[]}
 const canMove=S=>S.s.some((v,i)=>v&&!isT(i)&&GT.nbs(P,S.s,i).length);
-function count(S){if(P.mode==="ein"){const n=S.s.filter(Boolean).length;return["<b>"+n+"</b> "+(n===1?"Zahl":"Zahlen")+" übrig",R.L.length/(P.a.length-1)]}
-  const n=GT.nDone(P,S);return["<b>"+n+"</b> von "+P.T.length+" Zielen",R.L.length/(P.a.length-P.T.length)]}
+function count(S){const p=R.L.length/(P.a.length-P.T.length);if(P.mode==="ein"){const n=S.s.filter((v,i)=>v&&!isT(i)).length;return["<b>"+n+"</b> "+(n===1?"Zahl":"Zahlen")+" übrig",p]}
+  return["<b>"+GT.nDone(P,S)+"</b> von "+P.T.length+(P.T.length>1?" Zielen":" Ziel"),p]}
 function render(){const S=pos();drawB(S);const[c,p]=count(S);
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),c,p);
   $("ck").classList.toggle("due",!won&&(off(S).length>0||!canMove(S)));$("un").disabled=!hist.length||won;lineUI(S);signUI(S)}
@@ -1157,9 +1166,10 @@ function drawB(S){S=S||pos();const[w,h]=ROOM(),i=R.sel;$("brd").innerHTML=boardS
 // The line above the keys: what is being pushed, or how the chosen number came about
 function lineUI(S){const l=$("vl"),i=R.sel;let h="",b=false;
   if(won);else if(R.pu)h="<span><b>"+S.s[R.pu[0]]+"</b> auf <b>"+S.s[R.pu[1]]+"</b> schieben: welches Zeichen?</span>";
-  else if(i!=null&&S.w[i]>1){h="<span><b>"+S.s[i]+"</b> = "+exprs(P,R.L)[i]+"</span>";b=true}
-  else if(i!=null)h="<span>"+(isT(i)?"Goldfelder bleiben, wo sie sind":GT.nbs(P,S.s,i).length?"Wohin mit der <b>"+S.s[i]+"</b>?":"Die <b>"+S.s[i]+"</b> hat keinen Nachbarn mehr")+"</span>";
-  else if(!R.L.length)h="<span>Ziehe eine Zahl auf ihre Nachbarzahl</span>";
+  else if(i!=null&&S.s[i]>0&&(S.w[i]>1||isT(i))){const q=GT.tgAt(P).get(i),n=q?q.k-S.w[i]:0;h="<span>"+(S.w[i]>1?"<b>"+S.s[i]+"</b> = "+exprs(P,R.L)[i]:"<b>"+S.s[i]+"</b> liegt hier, "+(n===1?"eine Zahl fehlt":n+" Zahlen fehlen"))+"</span>";b=true}
+  else if(i!=null&&isT(i)){const q=GT.tgAt(P).get(i);h="<span>"+(q.v?"Hier muss <b>"+q.v+"</b> entstehen":"Alle Goldfelder werden gleich")+", aus "+(q.k===1?"einer Zahl":"<b>"+q.k+"</b> Zahlen")+"</span>"}
+  else if(i!=null)h="<span>"+(GT.nbs(P,S.s,i).length?"Wohin mit der <b>"+S.s[i]+"</b>?":"Die <b>"+S.s[i]+"</b> hat keinen Nachbarn mehr")+"</span>";
+  else if(!R.L.length)h="<span>Ziehe eine Zahl auf ein Nachbarfeld</span>";
   l.innerHTML=h+(b?'<button id="sp">Trennen</button>':"");
   // A long calculation gets smaller, then it is cut off
   const s=l.querySelector("span");if(s){s.style.fontSize="";const q=s.clientWidth/s.scrollWidth;if(q<1)s.style.fontSize=Math.max(10,14.5*q-.2).toFixed(1)+"px"}}
@@ -1182,10 +1192,12 @@ function tell(t){const S=pos(),q=P.T.find(q=>q.r===t);
 function choose(i){R.sel=i;R.pu=null;bad=hin=nw=null;render();save()}
 // Number f goes onto t: with fixed signs at once, otherwise it waits for the sign
 function push(f,t){const S=pos(),q=GT.tgAt(P).get(t);
-  if(q&&S.w[f]+S.w[t]>q.k){const n=q.k-S.w[t];choose(null);return toast(n<1?"Dieses Goldfeld ist schon voll":"In dieses Goldfeld "+(n===1?"passt nur noch eine Zahl":"passen nur noch "+n+" Zahlen")+(S.w[f]>1?", die "+S.s[f]+" besteht aus "+S.w[f]:""))}
+  if(q&&S.w[f]+S.w[t]>q.k){const n=q.k-S.w[t];choose(null);return toast(n<1?"Dieses Goldfeld ist schon voll":"In dieses Goldfeld "+(n===1?"passt":"passen")+" nur "+(S.w[t]?"noch ":"")+(n===1?"eine Zahl":n+" Zahlen")+(S.w[f]>1?", die "+S.s[f]+" besteht aus "+S.w[f]:""))}
+  // An empty gold field just takes the first number in
+  if(S.s[t]<0){R.pu=[f,t];return put("")}
   if(P.sg){const o=P.sg[GT.ek(f,t)],w=why(S,o,f,t);if(w){choose(null);return toast(w)}R.pu=[f,t];return put(o)}
   R.sel=null;R.pu=[f,t];bad=hin=nw=null;render();save()}
-function put(o){if(busy())return;if(!R.pu)return toast("Schiebe zuerst eine Zahl auf ihre Nachbarzahl");const[f,t]=R.pu,w=why(pos(),o,f,t);if(w)return toast(w);
+function put(o){if(busy())return;if(!R.pu)return toast("Schiebe zuerst eine Zahl auf eine Nachbarzahl");const[f,t]=R.pu,w=o?why(pos(),o,f,t):"";if(w)return toast(w);
   touch();R.L.push([f,t,o]);nw=t;done();if(!won)tell(t)}
 $("mkeys").onclick=e=>{const b=e.target.closest("button");if(b)put(b.dataset.o)};
 // Takes one number apart again, the others stay
@@ -1260,7 +1272,7 @@ $("hi").onclick=()=>{if(busy())return;let r=GT.rest(P,R.L),m="";touch();
     // Not sure or still not solvable: back to the pushes of the solution the puzzle was made with
     if(L.length===R.L.length||!GT.rest(P,L)){L=GT.valid(P,R.L.filter(q=>P.sol.some(s=>s.join()===q.join())));if(!GT.rest(P,L))L=[]}
     R.L=L;m="Was nicht aufgeht, ist wieder getrennt"}
-  else{const q=r[0],S=pos();R.L.push(q);hin=nw=q[1];m=S.s[q[0]]+" auf "+S.s[q[1]]+", "+SGN[q[2]]+" gerechnet"}
+  else{const q=r[0],S=pos();R.L.push(q);hin=nw=q[1];m=q[2]?S.s[q[0]]+" auf "+S.s[q[1]]+", "+SGN[q[2]]+" gerechnet":S.s[q[0]]+" ins leere Goldfeld geschoben"}
   const h=hin,n=nw;hints++;pen();done();if(!won){hin=h;nw=n;drawB();toast(m)}};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 function fin(){if(won)return;won=true;bad=hin=null;zOff();render();ls.del("gt-game");tEnd=Date.now();tickT();
@@ -1303,18 +1315,19 @@ const hRow=(ic,tx,k)=>'<div class="hi"><div class="ic'+(k===2?" g":k?" k":"")+'"
 // Example for the help: a small board after some pushes
 const hBd=(sh,a,T,L,o,t)=>'<div class="hcm">'+boardSVG({mode:"classic",sh,a,T},L,230,sh[1]*62+18,{max:62,...o})+"</div><p>"+t+"</p>";
 function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div class="hmd"><div class="mi">'+mini(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+mdTx(k,"r")+"</p></div></div>",fx=gMd==="fest",sl=gMd==="rutschen",fr=gMd==="frei",gl=gMd==="gleich",on=gMd==="ein",
-    A=[3,9,4,2,5,8],TT=[{r:5,k:4,v:80}],B=[4,6,7,5,9,3],T2=[{r:1,k:3,v:24},{r:4,k:3,v:29}],[lo,hi]=GT.perOf(gMd,gSz,gLv);
+    A=[3,9,4,2,5,-1],TT=[{r:5,k:5,v:20}],A3=[[0,1,"-"],[1,2,"+"],[2,5,""]],B=[4,-1,7,5,-1,3],T2=[{r:1,k:2,v:21},{r:4,k:2,v:9}];
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   "<p>"+(on?"Schiebe alle Zahlen zusammen, bis nur noch das Goldfeld übrig ist und die Zahl auf seinem Schild zeigt.":fr?"Schiebe Zahlen zusammen und rechne, bis genau die Zielzahlen übrig sind, die oben stehen. Jede Zahl wird gebraucht.":gl?"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und alle dieselbe Zahl zeigen. Jede Zahl wird gebraucht.":"Schiebe Zahlen zusammen und rechne, bis nur noch die Goldfelder übrig sind und jedes seine Zielzahl zeigt. Jede Zahl wird gebraucht.")+"</p>"+
   '<h3 class="sc">Schieben und rechnen</h3>'+
-  hBd([3,2],A,TT,[[0,1,"-"]],{push:[1,2,fx?"+":null]},fx?"Ziehe eine Zahl auf ihre Nachbarzahl, oder tippe beide nacheinander an. Gerechnet wird mit dem Zeichen, das zwischen den beiden Feldern steht.":"Ziehe eine Zahl auf ihre Nachbarzahl, oder tippe beide nacheinander an. Dann wählst du plus, minus, mal oder geteilt.")+
+  hBd([3,2],A,TT,[[0,1,"-"]],{push:[1,2,fx?"+":null]},fx?"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Gerechnet wird mit dem Zeichen, das zwischen den beiden Feldern steht.":"Ziehe eine Zahl auf eine Nachbarzahl, oder tippe beide nacheinander an. Dann wählst du plus, minus, mal oder geteilt.")+
   "<p>Bei minus und geteilt steht immer die größere Zahl vorn. Das Ergebnis muss eine ganze Zahl über null und unter 1000 sein.</p>"+
   '<h3 class="sc">'+(sl?"Rutschen":"Lücken trennen")+"</h3>"+
   (sl?"<p>Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken gleiten die Zahlen hinweg bis zur nächsten Zahl. Goldfelder halten jede Zahl auf.</p>"
-  :hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"]],{sel:2,arr:[5]},"Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken kommt keine Zahl mehr. Eine feine Linie zeigt, woher die Zahlen kamen."))+
-  (fr?"":'<h3 class="sc">Goldfelder</h3>'+hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"],[2,5,"*"]],{},(gl?"":"Das Goldfeld muss die Zahl auf seinem Schild erreichen. ")+"Die Punkte sagen, aus wie vielen Zahlen es entsteht, seine eigene zählt mit."+" Hier sind es vier: 3, 9, 4 und 8."+" Goldfelder selbst bewegen sich nicht."))+
+  :hBd([3,2],A,TT,[[0,1,"-"],[1,2,"+"]],{},"Das Ergebnis bleibt auf dem Feld, auf das du geschoben hast. Dahinter entsteht eine Lücke, und über Lücken kommt keine Zahl mehr. Eine feine Linie zeigt, woher die Zahlen kamen."))+
+  (fr?"":'<h3 class="sc">Goldfelder</h3>'+hBd([3,2],A,TT,[],{},"Ein Goldfeld ist am Anfang leer. "+(gl?"":"Oben steht die Zielzahl, die darin entstehen muss. ")+(on?"Darunter steht, wie viele Zahlen hineingehören.":"Jeder Kreis steht für eine Zahl, die hineingehört. Hier sind es fünf."))
+   +hBd([3,2],A,TT,[...A3,[3,4,"*"]],{push:[4,5,"+"]},"Die erste Zahl rutscht einfach hinein, ohne zu rechnen. Jede weitere wird mit der Zahl verrechnet, die schon darin liegt. Hier macht 10 + 10 die 20 fertig. Goldfelder selbst bewegen sich nicht."))+
   (on?'<h3 class="sc">Planen statt probieren</h3><p>Räume zuerst die Ecken und Ränder, sonst bleibt dort eine Zahl allein zurück. Heb dir das Malnehmen für zwei große Zahlen auf, damit kommst du schnell in die Nähe des Ziels.</p>'
-  :'<h3 class="sc">Planen statt probieren</h3>'+(fr||gl?"<p>Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an.</p>":hBd([3,2],B,T2,[],{sel:5,arr:[2]},"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Hier: 7 − 3 ist 4, mal 6 macht 24. Für die 29 bleiben 4 und 5 übrig, und 4 × 5 + 9 passt.")))+
+  :'<h3 class="sc">Planen statt probieren</h3>'+(fr||gl?"<p>Überlege zuerst, welche Zahlen zusammengehören. Eine Zahl am Rand hat wenige Nachbarn, fang dort an.</p>":hBd([3,2],B,T2,[],{sel:5,arr:[2]},"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Hier gehören in jedes Goldfeld zwei. Die 21 geht nur mit 7 × 3, und für die 9 bleiben 4 + 5.")))+
   '<h3 class="sc">Tasten</h3>'+
   hRow('<b style="font-size:13px;color:var(--v-g)">24</b>',"<b>Trennen:</b> Tippe eine zusammengeschobene Zahl an. Unter dem Feld steht, wie sie entstanden ist, und mit „Trennen“ zerlegst du nur diese wieder.",1)+
   hRow(IC("undo",22),"<b>Zurück</b> nimmt die letzte Änderung zurück.",1)+
@@ -1323,7 +1336,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   hRow('<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>',"<b>Vergrößern</b> in Groß und Mega: zwei Finger auseinanderziehen. Abschalten kannst du das in den Einstellungen auf der Startseite.")+
   '<h3 class="sc">Schwierigkeit</h3>'+
   (on?hRow(dia("leicht",20),"<b>Leicht:</b> Meist plus, wenig mal.")+hRow(dia("mittel",20),"<b>Mittel:</b> Alle Zeichen können vorkommen.")+hRow(dia("schwer",20),"<b>Schwer:</b> Viel mal und geteilt.")
-  :LVK.map(l=>{const[a,b]=GT.perOf(gMd,gSz,l);return hRow(dia(l,20),"<b>"+LV[l]+":</b> "+(a===b?a:a+" bis "+b)+" Zahlen je Ziel.")}).join(""))+
+  :LVK.map(l=>{const[a,b]=GT.perOf(gMd,gSz,l);return hRow(dia(l,20),"<b>"+LV[l]+":</b> "+(a===b?a:a+" bis "+b)+" Zahlen je Ziel"+(l==="schwer"&&gSz==="klein"&&!fr?", größere Zielzahlen.":"."))}).join(""))+
   '<p style="margin-top:16px">Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder. Weitere Spielarten wählst du auf der Startseite.</p>'+DKN.also()+'<button class="main" id="hpok">Los geht’s</button>');
   $("mb").classList.add("hlp");$("mb").scrollTop=0}
 $("hp").onclick=help;
