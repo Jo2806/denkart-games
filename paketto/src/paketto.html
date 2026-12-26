@@ -413,7 +413,7 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 /* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
 .hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
 @keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
-#toast.hn-t b{display:block;font-size:15.5px;font-weight:600}#toast.hn-t span{display:inline-flex;vertical-align:-4px;color:var(--gold)}
+#toast.hn-t{max-width:none;white-space:nowrap;padding:9px 14px}#toast.hn-t b{display:block;font-size:15.5px;font-weight:600}#toast.hn-t span{display:inline-flex;vertical-align:-4px;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
 /* ---- End of the pointer to the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
@@ -1226,9 +1226,11 @@ const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)re
 let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
 const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
 const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
-const ts=toast;toast=function(){$("toast").classList.remove("hn-t");return ts.apply(this,arguments)};
-const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
-  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine Anleitung und Bedienhilfen";glow($("hp0"))};
+const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
+const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",4500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine<br>Anleitung und Bedienhilfen";
+  // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight (Jo, 2026-12-26)
+  const b=$("hp0").parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1;t.style.top=r.bottom/z+8+"px";t.style.left=r.right/z-t.offsetWidth/2+"px";glow($("hp0"))};
 const ng=newGame;newGame=function(){hush();if(!done()&&!(typeof busy!=="undefined"&&busy===true)){const n=count()+1,m=most();ls.set(key(),n);clearTimeout(tm);
     // After "Rätsel bereit"
     if(n<=m)tm=setTimeout(()=>when(GB,()=>true,()=>glow(GB)),1700)}
