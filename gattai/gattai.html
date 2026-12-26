@@ -1023,7 +1023,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.11";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1189,7 +1189,8 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.s)cfg.sz=b.dataset.s;else if(b.dataset.l)cfg.lv=b.dataset.l;else return;
   saveCfg();cfgUI()};
 const ANDROID=/Android/i.test(navigator.userAgent);
-function showStart(){if(ANDROID&&history.state&&history.state.bg){history.back();return}save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart()}
+// Shows the start screen at once. On Android the step the game put into the history is taken back afterwards; the popstate that follows does nothing, because the game is already hidden
+function showStart(){const bg=ANDROID&&!$("app").hidden&&history.state&&history.state.bg;save();clearTimeout(finT);$("app").hidden=true;$("start").hidden=false;closeM();cfgUI();showDemo();fitStart();if(bg)history.back()}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielvariante ein kleines gelöstes Beispiel
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,fw=$("two").offsetWidth,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielvarianten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
@@ -1611,8 +1612,7 @@ const pzEnd=()=>{if(!pzAt||Date.now()-pzqT<400)return;$("pzh").hidden=true;won=t
 // Home button (and Android's back key): while a game is running it pauses and asks whether to pause, end or go on
 const pzRun=()=>!!(P&&!won);
 function pzHome(){if(!pzRun())return showStart();pzSet(true);if(!pzAt)return showStart();pzqT=Date.now();$("pzh").hidden=false;$("pzhp").focus({preventScroll:true})}
-let pzGo=false; // on Android showStart() goes one step back first and is called again from there
-$("pzhp").onclick=()=>{if(Date.now()-pzqT<400)return;$("pzh").hidden=true;pzGo=!!(ANDROID&&history.state&&history.state.bg);showStart()};$("pzhn").onclick=()=>pzSet(false);
+$("pzhp").onclick=()=>{if(Date.now()-pzqT<400)return;$("pzh").hidden=true;showStart()};$("pzhn").onclick=()=>pzSet(false);
 setInterval(()=>{if(t0&&!$("app").hidden)tickT()},500);
 addEventListener("resize",()=>{if(!$("app").hidden)fit()});
 $("bd").addEventListener("contextmenu",e=>e.preventDefault());
@@ -1622,8 +1622,8 @@ addEventListener("orientationchange",()=>setTimeout(()=>{if(!$("app").hidden)fit
 addEventListener("popstate",()=>{if(!ANDROID||$("app").hidden)return;
   if(!$("pzh").hidden){pzSet(false);try{history.pushState({bg:1},"")}catch(e){}return}
   if(!$("mo").hidden||!$("hs").hidden||STAT.on()){closeM();$("hs").hidden=true;if(STAT.on())$("stx").hidden=true;try{history.pushState({bg:1},"")}catch(e){}return}
-  if(!pzGo&&pzRun()){pzHome();try{history.pushState({bg:1},"")}catch(e){}return}
-  pzGo=false;showStart()});
+  if(pzRun()){pzHome();try{history.pushState({bg:1},"")}catch(e){}return}
+  showStart()});
 // Service Worker: Offline-Start und die installierte Version bleibt, bis der Update-Hinweis angetippt wird
 if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("gattai-sw.js",{scope:"./gattai.html"}).catch(()=>{}));
 // Neue Version: im Hintergrund prüfen (alle 5 Minuten und bei jeder Rückkehr zur App), Banner zeigen,
@@ -1709,6 +1709,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.11":[{h:"„Zur Startseite“ geht wieder",t:"Auf Android schloss die Taste im Fenster „Geschafft!“ nur das Fenster. Jetzt führt sie sofort zur Startseite."}],
   "2026-12-26.10":[{h:"Ruhiger beim Drehen",t:"Drehst du das Handy, erscheint keine Queransicht mehr. Das Bild blendet kurz aus und steht dann wieder aufrecht."}],
   "2026-12-26.9":[{h:"„Prüfen“ zählt mit",t:"Geht es nicht mehr auf, sagt „Prüfen“ dir jetzt, wie oft du auf „Zurück“ tippen musst, und zählt beim Tippen herunter. Ein roter Kreis oben auf der goldenen Linie zeigt, bis wohin alles stimmt."},{h:"„Zurück“ auch nach einer Pause",t:"Verlässt du ein Rätsel und spielst später weiter, kannst du deine Züge weiterhin zurücknehmen."}],
   "2026-12-26.8":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
