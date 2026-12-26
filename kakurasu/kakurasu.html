@@ -157,9 +157,9 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 .mo.on{background:var(--gold-d);border-color:var(--gold)}.mo.on b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#mdl,.mdb{animation:none}}
 /* Board of Gewichte: places, round weights, weights at the edge, rings with the sums. Names start with gw */
-:root{--gw1:#d5c7a3;--gw2:#8fb8dc;--gwg:#d9bd7c;--gwk:#1b1c1e;--gwo:#4b4d53;--gwq:#2b2c30;--gww:#3a3c41;--gwl:#6a6c73;--gwt:#ece8df;--gwr:#45474d;--gwx:#74767d;--gwe:#e5695f;--gwf:#6fa8dc;--gwb:#1b1c1e}
-html.lt{--gw1:#7a6a45;--gw2:#2f6fa8;--gwg:#a87c1e;--gwk:#fff;--gwo:#aeb1ba;--gwq:#d9dbe0;--gww:#dfe1e6;--gwl:#9fa3ad;--gwt:#1d1e22;--gwr:#c6c8cf;--gwx:#8a8d96;--gwe:#c23b2c;--gwf:#2f6fc0;--gwb:#f0f0f2}
-html.hc{--gw1:#000;--gw2:#0b4fc4;--gwg:#000;--gwk:#fff;--gwo:#555;--gwq:#b5b5b5;--gww:#fff;--gwl:#000;--gwt:#000;--gwr:#a0a0a0;--gwx:#5a5a5a;--gwe:#d0021b;--gwf:#0b4fc4;--gwb:#fff}
+:root{--gwd:#b3b0a8;--gw1:#d5c7a3;--gw2:#8fb8dc;--gwg:#d9bd7c;--gwk:#1b1c1e;--gwo:#4b4d53;--gwq:#2b2c30;--gww:#3a3c41;--gwl:#6a6c73;--gwt:#ece8df;--gwr:#45474d;--gwx:#74767d;--gwe:#e5695f;--gwf:#6fa8dc;--gwb:#1b1c1e}
+html.lt{--gwd:#5c5f69;--gw1:#7a6a45;--gw2:#2f6fa8;--gwg:#a87c1e;--gwk:#fff;--gwo:#aeb1ba;--gwq:#d9dbe0;--gww:#dfe1e6;--gwl:#9fa3ad;--gwt:#1d1e22;--gwr:#c6c8cf;--gwx:#8a8d96;--gwe:#c23b2c;--gwf:#2f6fc0;--gwb:#f0f0f2}
+html.hc{--gwd:#333;--gw1:#000;--gw2:#0b4fc4;--gwg:#000;--gwk:#fff;--gwo:#555;--gwq:#b5b5b5;--gww:#fff;--gwl:#000;--gwt:#000;--gwr:#a0a0a0;--gwx:#5a5a5a;--gwe:#d0021b;--gwf:#0b4fc4;--gwb:#fff}
 .gwt{font-family:Geist,-apple-system,sans-serif;font-weight:600;text-anchor:middle}
 .ahi,.aer{fill:none}.aer{stroke:var(--gwe)}.ahi{stroke:var(--hin);animation:ahi 1.8s ease-out both}@keyframes ahi{0%,40%{opacity:1}100%{opacity:0}}
 .eb.on{fill:var(--gwb)}
@@ -871,7 +871,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -946,12 +946,13 @@ function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.
     +gt(0,y-h/2+(neg?-.02:.015),q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
 // Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
-// bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed
+// bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.
+// Below the sum stands small what is still missing, or with a plus what is too much (Jo, 2026-12-26); not before the first weight
 const RR=.4,arcS=(q,c,w)=>{const a=2*Math.PI*q;return'<path class="ga" d="M0 '+-RR+"A"+RR+" "+RR+" 0 "+(q>.5?1:0)+" 1 "+(RR*Math.sin(a)).toFixed(4)+" "+(-RR*Math.cos(a)).toFixed(4)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'};
 function ring(cur,s,o={}){const col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"",ci=(c,w,x)=>'<circle r="'+RR+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(x||"")+"/>";
   if(s==null)return ci("var(--gwr)",.04,' stroke-dasharray=".09 .08"')+gt(0,0,"?",.34,"var(--gwl)");
-  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−");
-  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,0,n,n.length>2?.3:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")}
+  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−"),d=!cur||cur===s||o.u?"":cur<s?s-cur:"+"+(cur-s);
+  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,d?-.085:0,n,n.length>2?.29:d?.34:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")+(d?gt(0,.2,d,.24,bad?"var(--gwe)":"var(--gwd)").replace('class="gwt"','class="gwt gd"'):"")}
 // Can no weight make the sum smaller again? Only then too much is really too much
 const tooMuch=(l,a,s)=>s!=null&&a>s&&!l.w.some(x=>x<0);
 // st: state. opt: u = px per place, won, err / hin: sets of places (wrong, just set by a hint; behind the places the entered weights),
@@ -1297,7 +1298,7 @@ function help(){const m=P&&P.day?"daily":gMd!=="classic"?gMd:"",box=(k,h)=>'<div
   showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(m?box(m,"Spielart: "):"")+(m==="daily"&&gMd!=="classic"?box(gMd,"Heute: "):"")+
   '<p>Setze Gewichte auf die Plätze, bis jede Summe am Rand stimmt. In einer Zeile zählt ein Gewicht so viel, wie oben über seiner Spalte steht. In einer Spalte zählt es so viel, wie links vor seiner Zeile steht.</p>'+helpEx()+
   '<p>In der ersten Zeile des Beispiels liegen Gewichte unter der 2 und der 3, also ist die Summe 5.</p>'+
-  hRow(hSv(ring(6,12)),"<b>Ring:</b> Er zeigt genau, wie viel von der Summe schon liegt. Bei 6 von 12 ist er halb voll.")+
+  hRow(hSv(ring(6,12)),"<b>Ring:</b> Er zeigt genau, wie viel von der Summe schon liegt. Bei 6 von 12 ist er halb voll. Die kleine Zahl darunter sagt, wie viel noch fehlt. Mit einem Plus ist es zu viel.")+
   hRow(hSv(ring(9,9)),"<b>Geschlossener Ring:</b> Die Summe stimmt. Trotzdem können es noch die falschen Gewichte sein.")+
   hRow(hSv(ring(10,9,{bad:true})),"<b>Roter Ring:</b> Es liegt zu viel in der Zeile oder Spalte.")+
   '<h3 class="sc">Bedienung</h3>'+

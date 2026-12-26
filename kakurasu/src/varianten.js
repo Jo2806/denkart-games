@@ -44,12 +44,13 @@ function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,h=.34+.2*a,w=.3+.24*a,y=.
     +gt(0,y-h/2+(neg?-.02:.015),q?"?":(neg?"−":"")+Math.abs(t),q?.3:F,o.err?"var(--gwe)":q||o.own?"var(--gwg)":neg?"var(--gw2)":"var(--gwt)")}
 // Sum in a ring that fills up: the arc is exactly the share cur / s, from the top clockwise (Jo, 2026-12-26). It is drawn as an arc with
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
-// bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed
+// bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.
+// Below the sum stands small what is still missing, or with a plus what is too much (Jo, 2026-12-26); not before the first weight
 const RR=.4,arcS=(q,c,w)=>{const a=2*Math.PI*q;return'<path class="ga" d="M0 '+-RR+"A"+RR+" "+RR+" 0 "+(q>.5?1:0)+" 1 "+(RR*Math.sin(a)).toFixed(4)+" "+(-RR*Math.cos(a)).toFixed(4)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'};
 function ring(cur,s,o={}){const col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"",ci=(c,w,x)=>'<circle r="'+RR+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(x||"")+"/>";
   if(s==null)return ci("var(--gwr)",.04,' stroke-dasharray=".09 .08"')+gt(0,0,"?",.34,"var(--gwl)");
-  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−");
-  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,0,n,n.length>2?.3:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")}
+  const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−"),d=!cur||cur===s||o.u?"":cur<s?s-cur:"+"+(cur-s);
+  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,d?-.085:0,n,n.length>2?.29:d?.34:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")+(d?gt(0,.2,d,.24,bad?"var(--gwe)":"var(--gwd)").replace('class="gwt"','class="gwt gd"'):"")}
 // Can no weight make the sum smaller again? Only then too much is really too much
 const tooMuch=(l,a,s)=>s!=null&&a>s&&!l.w.some(x=>x<0);
 // st: state. opt: u = px per place, won, err / hin: sets of places (wrong, just set by a hint; behind the places the entered weights),
