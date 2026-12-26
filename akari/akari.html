@@ -820,6 +820,7 @@ function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.h
   return sel+"{"+SY(body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";"))+"}"})}
 // Chosen keys as in Anthrazit: a tool is filled, a color or a digit gets a frame
 const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#f0cd62}.r.hc .day .rib{background:#f0cd62;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}html.hc{--okn:#7fe39a;--okt:#5fd08040}html.hc .kt.k1{fill:#000}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *){--tx:#000;--gold:#000;background:#f0cd62;border-color:#f0cd62;color:#000;box-shadow:none}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *) b{color:#000}html.hc:not(#x) :is(#cols .on,.nb.on,.pb.on[data-c],#lo.on){background:#3a3000;border-color:#f0cd62;box-shadow:inset 0 0 0 2px #f0cd62}";
+// The plain color under the metal is needed: iOS paints the status bar with the background color of the page, without one it turns white
 // Titan: brushed metal around the board, the board itself stays plain so its grid is easy to see (Jo). Keys that can be used are raised, used ones lie flat
 function metal(l){const br=l?"repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,rgba(90,100,115,.05) 1px 2px,transparent 2px 4px)":"repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px)",
   bg=l?"linear-gradient(155deg,#f4f6f8 0%,#d3d8de 24%,#eef1f4 46%,#c9cfd6 72%,#e6eaee 100%)":"linear-gradient(155deg,#3d434b 0%,#23272d 24%,#363c44 46%,#1d2126 72%,#30363d 100%)",
@@ -828,7 +829,7 @@ function metal(l){const br=l?"repeating-linear-gradient(90deg,rgba(255,255,255,.
   ac=l?"linear-gradient(170deg,#6f93b8 0%,#24486e 45%,#3d6892 55%,#18375a 100%)":"linear-gradient(170deg,#dcefff 0%,#7fb0dc 46%,#a5cdf0 54%,#5c8fbd 100%)",
   key=l?"linear-gradient(180deg,#fff,#eef1f4)":"linear-gradient(180deg,#6d7884,#48515b)",H="html[data-dkt=titan][data-dkt] ",ln=l?"#b4bdc7":"#505964",off=l?"#7f8a96":"#68727d",sel=l?"#dcebf8":"#20405c",st=l?"#18375a":"#dcefff",
   used=":is(.dn,.no,.us,.gone,.u):not(.on)";
-  return "html,body{background:"+br+","+bg+" fixed!important}.r.hm,.r,#start,#app,#game{background:none!important}"+
+  return "html,body{background:"+br+","+bg+" fixed "+(l?"#eef1f4":"#30353c")+"!important}.r.hm,.r,#start,#app,#game{background:none!important}"+
   ".tile,.hm .gear,.gs-bar{background:"+tile+"!important;border-color:"+(l?"#b4bcc6":"#5b646f")+"!important;box-shadow:"+edge+"!important}.pic{background:"+(l?"#eef1f4":"#1b1f24")+"!important;box-shadow:inset 0 1px 3px rgba(0,0,0,"+(l?.18:.5)+")}"+
   ".gs-tile{background:"+(l?"#f4f6f8":"#23272c")+"!important;box-shadow:"+edge+"!important;--gl:"+ln+";--gr:"+ln+"}.gs-keys{background:"+br+","+(l?tile:"linear-gradient(165deg,#30363d,#1f2328)")+"!important;box-shadow:"+edge+"!important}"+
   H+".gs-keys :is(.nb,.pb),"+H+'.gs-keys .k:not([class*=" s-"]):not([style*="ackground"]){background:'+key+";box-shadow:"+edge+";border-color:transparent}"+H+".gs-keys :is(.nb,.pb):not(.on):not(:disabled),"+H+".gs-keys .pb:not(.on) :is(small,span:not([class])){color:"+(l?"#46505b":"#dde3e9")+"}"+
@@ -1094,7 +1095,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.1";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.2";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1747,6 +1748,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."}],
   "2026-12-27.1":[{h:"Acht Themes, hell und dunkel",t:"In den Einstellungen der Startseite wählst du dein Theme, zum Beispiel Saphir, Smaragd oder Titan, jeweils dunkel oder hell. Es gilt auch hier."}],
   "2026-12-26.8":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
   "2026-12-26.7":[{h:"„Zur Startseite“ geht wieder",t:"Auf Android schloss die Taste im Fenster „Geschafft!“ nur das Fenster. Jetzt führt sie sofort zur Startseite."}],
