@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Eine Linie, Zahlen zählen die Seiten",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   station:{n:"Stationen",d:"Der Weg führt durch jeden Ring",r:"Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."},
   bau:{n:"Baustellen",d:"Gesperrte Strecken sind tabu",r:"Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen."},
   tiere:{n:"Schafe und Wölfe",d:"Schafe sind innen, Wölfe außen",r:"Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb."},

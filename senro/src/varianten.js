@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Ein Gleis von A nach B, Zahlen am Rand",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   bahnhof:{n:"Bahnhöfe",d:"Der Zug hält der Reihe nach bei 1, 2, 3",r:"Der Zug fährt von A nach B und hält unterwegs an jedem Bahnhof, in der Reihenfolge der Nummern."},
   fahrplan:{n:"Fahrplan",d:"Jeder Bahnhof zählt die Felder ab A",r:"Die Zahl an einem Bahnhof sagt, nach wie vielen Feldern der Zug dort ankommt. Das Feld neben A ist das erste. Gedrückt halten zeigt dir, wie lang ein Stück schon ist."},
   tunnel:{n:"Tunnel",d:"Das Gleis verschwindet und taucht woanders auf",r:"Das Gleis fährt in einen Tunnel hinein und kommt aus dem anderen wieder heraus. In großen Rätseln gibt es zwei Tunnel, gleiche Zahlen gehören zusammen. In jeden Eingang führt genau ein Gleis."},

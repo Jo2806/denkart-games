@@ -1,24 +1,24 @@
-# Anweisung: Spielarten sortieren, gruppieren und auswählen für <SPIEL>.html
+# Anweisung: Spielvarianten sortieren, gruppieren und auswählen für <SPIEL>.html
 
 > **Wichtig:** Mit „Spiel“ und `<SPIEL>` ist in dieser Anweisung immer das Spiel gemeint, das in **diesem Projekt** entwickelt wird (Sudoku, Brücken, Schiffe oder ein neues Spiel), nicht Wordle. Wordle dient nur als Vorlage.
 
 > **Schon umgesetzt?** Projekte, die diese Anleitung bereits umgesetzt haben, prüfen den Abschnitt „Änderungen an dieser Anleitung“ ganz unten und ziehen neue Einträge nach.
 
-**Problem:** Mit jeder neuen Spielart wird die Auswahlliste länger. Ungeordnet und eng gesetzt findet man sich darin nicht mehr zurecht, und irgendwann passt sie nicht mehr auf das iPhone.
+**Problem:** Mit jeder neuen Spielvariante wird die Auswahlliste länger. Ungeordnet und eng gesetzt findet man sich darin nicht mehr zurecht, und irgendwann passt sie nicht mehr auf das iPhone.
 
 **Lösung, in allen Spielen gleich:**
-1. Ähnliche Spielarten stehen beieinander, von **klassisch** bis **ganz anders**.
+1. Ähnliche Spielvarianten stehen beieinander, von **klassisch** bis **ganz anders**.
 2. Jede Gruppe liegt auf einer eigenen **Karte**, darüber steht eine kurze, ruhige Überschrift.
-3. Der Dialog hat einen **festen grauen Kopf** („Spielart“ und ✕). Nur die Liste darunter scrollt.
+3. Der Dialog hat einen **festen grauen Kopf** („Spielvariante“ und ✕). Nur die Liste darunter scrollt.
 
 Vorlage ist Wordle **v2026-12-23.1** (`wordle/wordle.html`: `GRP`, `mdOpen()`, `mdMore()`). Der Code unten ist vollständig, wordle.html wird dafür nicht gebraucht. Er wurde am 23.12.2026 probeweise in Kopien von Sudoku, Brücken und Schiffe eingesetzt und lief dort in allen drei Farbmodi.
 
-## Spielarten sortieren und gruppieren
+## Spielvarianten sortieren und gruppieren
 
 **Jedes Spiel entscheidet selbst**, welche Gruppen es bildet und wie sie heißen. **Eine Analogie zu Wordle ist gewünscht, wo sie möglich ist:** derselbe Weg von klassisch bis ganz anders, und dieselbe Überschrift, wenn eine Gruppe dasselbe meint. Wo sie nicht passt, wählt das Spiel eigene Gruppen.
 
 ### So ist Wordle gruppiert
-| Überschrift | Spielarten | Was die Gruppe verbindet |
+| Überschrift | Spielvarianten | Was die Gruppe verbindet |
 |---|---|---|
 | Original | Klassisch, Wort des Tages | die normalen Regeln |
 | Streng | Strenger Modus, Ultrastrenger Modus | gleiche Hinweise, strengere Regeln |
@@ -28,30 +28,30 @@ Vorlage ist Wordle **v2026-12-23.1** (`wordle/wordle.html`: `GRP`, `mdOpen()`, `
 | Ganz anders | Letzte Chance, Rückwärts | ein anderes Ziel oder ein anderer Ablauf |
 
 ### So entsteht die Reihenfolge
-1. **Zuerst gruppieren, dann sortieren.** Frage bei jeder Spielart: *Was ist hier anders als im Original?* Spielarten mit derselben Antwort gehören zusammen (strengere Regeln, mehr auf einmal, andere Hinweise).
+1. **Zuerst gruppieren, dann sortieren.** Frage bei jeder Spielvariante: *Was ist hier anders als im Original?* Spielvarianten mit derselben Antwort gehören zusammen (strengere Regeln, mehr auf einmal, andere Hinweise).
 2. **Gruppen von klassisch bis exotisch.** Oben steht, was sich fast wie das Original spielt, unten, was man erst neu verstehen muss.
 3. **Innerhalb der Gruppe genauso:** erst die einfache Form, dann die Steigerung (Strenger Modus vor Ultrastrenger Modus, Zwei Wörter vor Vier Wörter).
 4. **Klassisch ist immer der allererste Eintrag.** Das tägliche Rätsel steht direkt danach in derselben Gruppe.
-5. **Neue Spielarten einsortieren**, nicht hinten anhängen. Passt keine Gruppe, die Einteilung neu überlegen und Jo vorschlagen.
+5. **Neue Spielvarianten einsortieren**, nicht hinten anhängen. Passt keine Gruppe, die Einteilung neu überlegen und Jo vorschlagen.
 
 ### So groß sind die Gruppen (Richtwerte)
-- **Zwei bis drei** Spielarten je Gruppe, höchstens vier. Nur „Original“ darf aus einer einzigen bestehen.
+- **Zwei bis drei** Spielvarianten je Gruppe, höchstens vier. Nur „Original“ darf aus einer einzigen bestehen.
 - **Vier bis sechs** Gruppen sind überschaubar.
-- **Bis fünf Spielarten insgesamt:** keine Überschriften, alle auf einer Karte. Die Reihenfolge von klassisch bis exotisch gilt trotzdem.
+- **Bis fünf Spielvarianten insgesamt:** keine Überschriften, alle auf einer Karte. Die Reihenfolge von klassisch bis exotisch gilt trotzdem.
 
 ### So heißen die Überschriften
 - Ein bis drei Wörter, leicht verständlich, keine Fachbegriffe.
 - Sie sagen, **was sich ändert** („Andere Hinweise“, „Mehr und schneller“), nicht wie schwer es ist.
-- Keine Überschrift wiederholt den Namen einer Spielart. 
+- Keine Überschrift wiederholt den Namen einer Spielvariante. 
 
 ## Verhalten des Dialogs
-1. **Öffnen:** Tipp auf das Feld „Spielart“ auf der Startseite. Die Startseite selbst bleibt unverändert, der Dialog liegt nur darüber.
-2. **Fester Kopf** mit „Spielart“ links und ✕ rechts, in Grautönen, nicht in Gold. Er bleibt beim Scrollen stehen.
+1. **Öffnen:** Tipp auf das Feld „Spielvariante“ auf der Startseite. Die Startseite selbst bleibt unverändert, der Dialog liegt nur darüber.
+2. **Fester Kopf** mit „Spielvariante“ links und ✕ rechts, in Grautönen, nicht in Gold. Er bleibt beim Scrollen stehen.
 3. **Nur die Liste scrollt.** Solange unten noch etwas kommt, läuft sie weich aus, und ein kleiner Pfeil zeigt nach unten. Am Ende verschwindet beides.
 4. **Luftige Einträge:** mindestens 72 px hoch, Name 16,5 px, darunter eine kurze Zeile mit 13 px, rechts das kleine Vorschaubild. Einträge **nie enger setzen**, damit mehr auf den Bildschirm passt, dafür wird gescrollt.
 5. **Karten:** leicht abgesetzte Fläche mit feinem Rahmen und runden Ecken, im Kontrastmodus weiß mit kräftigem grauem Rahmen. Die Überschrift steht **über** der Karte, 14 px halbfett in Grau, nicht antippbar.
-6. **Gewählte Spielart** hell-/dunkelgold mit Goldrahmen wie bisher. Beim Öffnen ist sie immer gleich zu sehen, möglichst in der Mitte.
-7. **Schließen:** Auswahl einer Spielart, ✕, Tipp neben den Dialog oder Escape. Ein Tipp auf Kopf, Überschrift oder Zwischenraum schließt **nicht**.
+6. **Gewählte Spielvariante** hell-/dunkelgold mit Goldrahmen wie bisher. Beim Öffnen ist sie immer gleich zu sehen, möglichst in der Mitte.
+7. **Schließen:** Auswahl einer Spielvariante, ✕, Tipp neben den Dialog oder Escape. Ein Tipp auf Kopf, Überschrift oder Zwischenraum schließt **nicht**.
 8. **Lage:** Passt der Dialog über das Feld, öffnet er direkt darüber. Sonst beginnt er **genau an der sicheren Oberkante `--st`**, nie höher, und reicht höchstens bis zur sicheren Unterkante (siehe „Sichere Ränder auf dem iPhone“ in `update-hinweis.md`).
 9. **Bestenliste:** dieselbe Reihenfolge, ohne Überschriften.
 
@@ -67,18 +67,18 @@ const GRP=[["Original",["classic","tag"]],["Streng",["streng","ultra"]],["Mehr u
 ```
 Ohne Überschriften genügt eine Gruppe mit leerem Titel: `[["",["classic", …]]]`.
 
-**Vorher prüfen:** `grep -n MDK <SPIEL>.html`. Nutzt eine Stelle die **Position** in `MDK`, etwa um die Spielart eines Tagesrätsels zu bestimmen, bekommt sie eine eigene feste Liste in der alten Reihenfolge. Sonst ändern sich Tagesrätsel. Die Schlüssel der Spielarten bleiben, wie sie sind, daran hängen Bestenlisten und Spielstände.
+**Vorher prüfen:** `grep -n MDK <SPIEL>.html`. Nutzt eine Stelle die **Position** in `MDK`, etwa um die Spielvariante eines Tagesrätsels zu bestimmen, bekommt sie eine eigene feste Liste in der alten Reihenfolge. Sonst ändern sich Tagesrätsel. Die Schlüssel der Spielvarianten bleiben, wie sie sind, daran hängen Bestenlisten und Spielstände.
 
 ### 2. HTML
 Ersetzt das bisherige `#mdl`:
 ```html
-<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielvariante</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielvariante"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 ```
 
 ### 3. CSS
 Ans Ende des `<style>`. Die bisherigen Regeln für `#mdl`, `.mdb` und `.mo` bleiben stehen und werden hier überschrieben. Eine Regel, die `.mo` auf kleinen Bildschirmen niedriger macht (`@media (max-height:…){.mo{…}}`), löschen.
 ```css
-/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+/* Spielvariante dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
 .mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
 .mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
 .mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
@@ -97,13 +97,13 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 
 ### 4. JavaScript
 Ersetzt `mdOpen()` und den Klick-Handler von `#mdl`. `mdClose()`, `safeTop()` (steht in Brücken zwischen beiden, mit `let stP`) und Escape bleiben. Anzupassen sind nur die Stellen in Großbuchstaben:
-- `GEWAEHLT`: die gewählte Spielart, meist `cfg.md`
+- `GEWAEHLT`: die gewählte Spielvariante, meist `cfg.md`
 - `VORSCHAU(k)`: das kleine Vorschaubild, in Sudoku `mbSvg(demoP(k),null,{small:1})`, in Brücken `mini(k)`, in Schiffe `exSVG(k)`
 - `KURZTEXT(k)`: die Zeile unter dem Namen, meist `MD[k].d`, in Brücken `mdTx(k,"d")`
-- `UEBERNEHMEN(k)`: was bisher beim Antippen einer Spielart geschah (Auswahl speichern, Startseite auffrischen)
+- `UEBERNEHMEN(k)`: was bisher beim Antippen einer Spielvariante geschah (Auswahl speichern, Startseite auffrischen)
 ```js
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===GEWAEHLT?" on":"")+'" role="option" aria-selected="'+(k===GEWAEHLT)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+KURZTEXT(k)+"</small></span>"+VORSCHAU(k)+"</button>").join("")+"</div></div>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielvarianten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===GEWAEHLT?" on":"")+'" role="option" aria-selected="'+(k===GEWAEHLT)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+KURZTEXT(k)+"</small></span>"+VORSCHAU(k)+"</button>").join("")+"</div></div>").join("");
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
   b.style.left=q.left/z+"px";b.style.width=q.width/z+"px";b.style.top=b.style.bottom=b.style.maxHeight="";l.hidden=false;
@@ -120,14 +120,14 @@ Der Maßstab des iPads (`z`) wird aus dem Feld gemessen, eine Variable des Spiel
 
 ## Prüfen vor dem PR
 - Alle drei Farbmodi, dazu 430×932, 390×844, 375×667 und iPad hochkant und quer.
-- Jede Spielart steht genau einmal im Dialog und in der Bestenliste: Anzahl in `MDK` gleich Anzahl in `MD`.
-- Auch bei der letzten Spielart: Dialog öffnen, sie ist sofort zu sehen. Ganz nach unten scrollen, der letzte Eintrag ist vollständig sichtbar und der Pfeil weg.
+- Jede Spielvariante steht genau einmal im Dialog und in der Bestenliste: Anzahl in `MDK` gleich Anzahl in `MD`.
+- Auch bei der letzten Spielvariante: Dialog öffnen, sie ist sofort zu sehen. Ganz nach unten scrollen, der letzte Eintrag ist vollständig sichtbar und der Pfeil weg.
 - Kopf und ✕ bleiben beim Scrollen stehen. Tipp auf Kopf und Überschrift schließt nicht, ✕ und Tipp daneben schließen.
 - Nichts liegt über der sicheren Oberkante, die Startseite hat sich nicht verschoben.
 - Tagesrätsel, Bestenlisten und angefangene Spiele sind unverändert.
 
 ## Release
-- `APP_VER` erhöhen (bei Brücken über das Argument von `build.sh`) und in `WHATS_NEW` ergänzen: **„Spielart-Auswahl nach Gruppen“** · „Ähnliche Spielarten stehen jetzt beieinander, von klassisch bis ganz anders.“ Ohne Gruppen passt **„Spielart-Auswahl mit mehr Platz“**.
+- `APP_VER` erhöhen (bei Brücken über das Argument von `build.sh`) und in `WHATS_NEW` ergänzen: **„Spielvarianten-Auswahl nach Gruppen“** · „Ähnliche Spielvarianten stehen jetzt beieinander, von klassisch bis ganz anders.“ Ohne Gruppen passt **„Spielvarianten-Auswahl mit mehr Platz“**.
 - Zu jeder Änderung ein spielbares Artefakt mitliefern.
 - **Vor jeder Übernahme nach main (Live-Gang) Jo fragen.** Danach nur kurz „Live: <Spiel> vX“.
 

@@ -20,6 +20,8 @@
 .dm-on #start #szs .len:first-child::after{left:50%;right:0}.dm-on #start #szs .len:last-child::after{right:50%}.dm-on #start #szs .len:last-child:not(:first-child)::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 14px),transparent 0)}
 .dm-on:not(.dm-tag) #start #lens .len:nth-child(n+3)::after{background:linear-gradient(90deg,var(--dmg) calc(50% - 11px),transparent 0 calc(50% + 11px),var(--dmg) 0)}.dm-on:not(.dm-tag) #start #lens .len:last-child::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 11px),transparent 0)}
 .dm-on #start .chg::before,.dm-on #flb .t b::before,.dm-on #mdl .mo:not([data-m=classic]) b::after{content:"";display:inline-block;flex:none;width:13px;height:13px;background:var(--dmg);-webkit-mask:var(--dmi) center/contain no-repeat;mask:var(--dmi) center/contain no-repeat}
+/* The lock stands instead of the arrow, both together are too wide for a phone */
+.dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
 .dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
 .dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
 /* Hint after a tap on a lock */

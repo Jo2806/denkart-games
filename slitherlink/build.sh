@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut Slitherlink (Single-File-App): bettet Rätsel-Generator und Spielarten aus src/ in slitherlink.html ein.
+# Baut Slitherlink (Single-File-App): bettet Rätsel-Generator und Spielvarianten aus src/ in slitherlink.html ein.
 set -e
 cd "$(dirname "$0")"
 VER="${1:?Version angeben, z. B. 2026-12-24.1}"

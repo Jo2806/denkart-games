@@ -5,9 +5,9 @@
 <title>Skyline</title>
 <meta name="claude:search" content="Skyline for iPhone and iPad (portrait), in German: a skyscraper logic puzzle. Put houses of different heights into every row and column; the numbers at the edge tell how many of them can be seen from there. A tap on such a number shows the street in 3D, and the solved puzzle turns into a 3D city. Four sizes (4x4 to 8x8), three difficulty levels, ten game types, notes, hints, check, nested what-if variants, pause, local highscores, statistics.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="description" content="Hochhäuser setzen von 4×4 bis 8×8 in zehn Spielarten, mit Straßenblick in 3D, Notizen und Bestenliste.">
+<meta name="description" content="Hochhäuser setzen von 4×4 bis 8×8 in zehn Spielvarianten, mit Straßenblick in 3D, Notizen und Bestenliste.">
 <meta property="og:title" content="Skyline">
-<meta property="og:description" content="Das Logikrätsel mit Hochhäusern: Die Zahlen am Rand sagen, wie viele du siehst. Zehn Spielarten, 4×4 bis 8×8, drei Schwierigkeitsstufen.">
+<meta property="og:description" content="Das Logikrätsel mit Hochhäusern: Die Zahlen am Rand sagen, wie viele du siehst. Zehn Spielvarianten, 4×4 bis 8×8, drei Schwierigkeitsstufen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jo2806.github.io/denkart-games/skyline/skyline.html">
 <meta property="og:image" content="https://jo2806.github.io/denkart-games/skyline/skyline-og.png">
@@ -246,7 +246,7 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 #sp .mb{width:min(320px,78vw)}
 .ex{display:flex;justify-content:center;margin:2px 0 14px}
 .ex .mb{width:170px}
-/* Anleitung wie bei Brücken: Spielarten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
+/* Anleitung wie bei Brücken: Spielvarianten oben mit Vorschau, darunter Zeilen mit Symbol links und Text rechts */
 #mb.hlp{padding:20px 20px 12px;text-align:left}
 .hlp h3.sc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 10px;font-weight:500}
 .hmd{display:flex;gap:12px;align-items:flex-start;background:var(--gold-d);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px}
@@ -342,7 +342,7 @@ html.lt .tho{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.lt .tho.on{border-color:#b38a2c;box-shadow:inset 0 0 0 1px #b38a2c}
 html.hc .tho{border:2px solid #000;background:#fff;color:#000}
 html.hc .tho.on{background:#fff4c2;border-color:#000;box-shadow:inset 0 0 0 2px #000}
-/* Spielart dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
+/* Spielvariante dialog: fixed grey title bar, only the list below scrolls; the lower edge fades out while there is more */
 .mdb{--dl:#232427;background:var(--dl);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden}html.lt .mdb,html.hc .mdb{--dl:#fff;background:var(--dl)}
 .mdh{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 12px 20px;background:#34363a;border-bottom:1px solid #46484d}.mdh h2{margin:0;font-size:22px;font-weight:700}
 .mdh .hx{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:16px;background:#44464b;border:1px solid #56585e}
@@ -385,7 +385,7 @@ html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:
 #start .mdt{flex:1;min-width:0}
 #start #mdn{display:block;font-size:min(22px,5.2vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
 #start #mdd{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--s-sub)}
-#start .chg{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 8px 5px 12px;border:1px solid var(--s-fr);border-radius:99px;color:var(--gold);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+#start .chg{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:5px 6px 5px 10px;border:1px solid var(--s-fr);border-radius:99px;color:var(--gold);font-size:13px;letter-spacing:-.01em;font-weight:600;line-height:1.2;white-space:nowrap}
 #start .chv{flex:none;width:16px;height:16px;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}
 #start .bbd{padding:0 20px var(--s-pb)}
 #start .lbl{margin:var(--s-lg) 0 var(--s-lp);padding:0;font-size:var(--s-lb);font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none;color:var(--s-sub)}
@@ -415,9 +415,11 @@ html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:
 #start.f1{--s-tt:60px;--s-tg:18px;--s-bw:104px;--s-lg:11px;--s-lp:8px}
 #start.f2{--s-tt:50px;--s-tg:14px;--s-bw:92px;--s-lg:9px;--s-lp:7px;--s-pt:26px;--s-rd:56px;--s-pb:40px}#start.f2 #md{padding-top:12px}
 #start.f3::before,#start.f4::before{flex-basis:6px}
-#start.f3{--s-tt:40px;--s-tg:10px;--s-bw:74px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 7px 4px 11px;font-size:13.5px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
+#start.f3{--s-tt:40px;--s-tg:10px;--s-bw:74px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 6px 4px 10px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
 #start.f4{--s-tg:8px;--s-bw:62px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
-@media(max-width:374px){#start{--s-in:4px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:12px;padding-right:10px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}#start .chg{font-size:13px}}
+@media(max-width:374px){#start{--s-in:4px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:10px;padding-left:12px;padding-right:10px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
+/* "12 Spielvarianten" needs the room next to the picture on narrow phones */
+@media(max-width:389px){#start:not(.f2){--s-bw:98px}}
 /* Hell and Kontrast */
 html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
 html.lt #start .sbx{box-shadow:inset 0 0 0 1px var(--line)}html.lt #start .len{box-shadow:none}
@@ -497,6 +499,8 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 .dm-on #start #szs .len:first-child::after{left:50%;right:0}.dm-on #start #szs .len:last-child::after{right:50%}.dm-on #start #szs .len:last-child:not(:first-child)::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 14px),transparent 0)}
 .dm-on:not(.dm-tag) #start #lens .len:nth-child(n+3)::after{background:linear-gradient(90deg,var(--dmg) calc(50% - 11px),transparent 0 calc(50% + 11px),var(--dmg) 0)}.dm-on:not(.dm-tag) #start #lens .len:last-child::after{background:linear-gradient(90deg,var(--dmg) calc(100% - 11px),transparent 0)}
 .dm-on #start .chg::before,.dm-on #flb .t b::before,.dm-on #mdl .mo:not([data-m=classic]) b::after{content:"";display:inline-block;flex:none;width:13px;height:13px;background:var(--dmg);-webkit-mask:var(--dmi) center/contain no-repeat;mask:var(--dmi) center/contain no-repeat}
+/* The lock stands instead of the arrow, both together are too wide for a phone */
+.dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
 .dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
 .dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
 /* Hint after a tap on a lock */
@@ -836,7 +840,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
   <div id="sft"><span class="cr">© 2026 Denk<em>art</em> Games</span><button id="ver" aria-label="Versionsverlauf anzeigen"></button></div>
 </section>
 <div id="app" hidden>
-  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielart"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
+  <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielvariante"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div id="info" class="gs-v gs-blur"></div><div class="gs-wm">Sky<i>line</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div id="bw"><div class="gs-tile"><div id="brd"></div></div></div></div>
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
@@ -861,7 +865,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 <div id="mo" hidden><div class="hbox" id="mb"></div></div>
 <div id="hs" hidden><div class="hbox" role="dialog" aria-modal="true" aria-labelledby="hst"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx" aria-label="Schließen">✕</button></div><div id="hsbody"></div></div></div>
 <div id="sp" hidden><div class="spb" id="spb"></div></div>
-<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielart</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielart"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
+<div id="mdl" hidden><div class="mdb" id="mdb"><div class="mdh"><h2>Spielvariante</h2><button class="hx" id="mdx" aria-label="Schließen">✕</button></div><div id="mdu" role="listbox" aria-label="Spielvariante"></div><div class="mdm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <script>
 // SkyCore: Skyline puzzles. Heights are bit masks (bit h = height h, bit 0 = park/square without a house).
 // A line is a street: its cells, the number seen from its start (a) and from its end (b), null = no number.
@@ -1093,7 +1097,7 @@ const SZ={klein:{n:"Klein",N:4},mittel:{n:"Mittel",N:5},gross:{n:"Groß",N:6},me
 const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"],LVN={leicht:1,mittel:2,schwer:3};
 // Game types: d = short line on the start screen, r = rule in the help; sz lists the sizes a type comes in (default: all)
 const S3=["klein","mittel","gross"];
-const MD={classic:{n:"Klassisch",d:"Der Rand zählt, wie viele Häuser du siehst"},daily:{n:"Tagesrätsel",d:"Jeden Tag eine neue Stadt, für alle gleich",r:"Jeden Tag eine neue Stadt in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+const MD={classic:{n:"Klassisch",d:"Der Rand zählt, wie viele Häuser du siehst"},daily:{n:"Tagesrätsel",d:"Jeden Tag eine neue Stadt, für alle gleich",r:"Jeden Tag eine neue Stadt in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   stock:{n:"Stockwerke",d:"Der Rand zählt die Stockwerke, die du siehst",r:"Die Zahl am Rand zählt nicht die Häuser, sondern alle Stockwerke der sichtbaren Häuser zusammen. Siehst du ein Haus mit 2 und eines mit 5 Stockwerken, steht dort eine 7."},
   sonne:{n:"Morgensonne",d:"Die Sonne zeigt, welche Häuser im Licht stehen",r:"Die Sonne scheint von links in jede Zeile. Ein Haus mit Sonne ist höher als alle Häuser links von ihm. Ein Haus mit Mond steht im Schatten eines höheren. Zahlen am Rand gibt es nur oben und unten."},
   luege:{n:"Flunker",d:"In jeder Straße stimmt nur eine der zwei Zahlen",sz:S3,r:"Von den zwei Zahlen an den Enden jeder Straße stimmt genau eine, die andere ist falsch. Welche flunkert, musst du herausfinden."},
@@ -1116,7 +1120,7 @@ let cfg={md:"classic",sz:"mittel",lv:"mittel",cf:true,an:true,ha:true,hz:false,a
 if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
 const saveCfg=()=>ls.set("sl-cfg",JSON.stringify(cfg));
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
-$("mdc").textContent=MDK.length+" Spielarten";
+$("mdc").textContent=MDK.length+" Spielvarianten";
 // ---- Tagesrätsel: the type changes every day; the order is fixed and separate from GRP, so new types don't change earlier days ----
 const DTYPES=["classic","park","stock","diag","hex","sonne","platz","frei","luege"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1152,7 +1156,7 @@ $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 // Safe top line in px, measured from --st (for elements placed by script)
 let stP;function safeTop(){if(!stP){stP=document.createElement("div");stP.style.cssText="position:fixed;visibility:hidden;pointer-events:none;top:0;height:var(--st)";document.body.appendChild(stP)}return stP.offsetHeight||0}
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,w=$("two").getBoundingClientRect(),l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z;
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielarten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+kPv(k)+"</button>").join("")+"</div></div>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" style="flex-grow:'+ks.length+'" role="group" aria-label="'+(t||"Spielvarianten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+kPv(k)+"</button>").join("")+"</div></div>").join("");
   // As wide as the way to the other games (full width), not as the narrower field.
   // Same size as in Wordle: always from the safe top line down to the safe lower edge, over the title of the start screen
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0);
@@ -1580,7 +1584,7 @@ function hRow(ic,t,k){return'<div class="hi"><div class="ic'+(k?" k":"")+'">'+ic
 function hStreet(a){let b=0,s="";a.forEach((h,i)=>{const q=h>b;if(q)b=h;for(let r=0;r<h;r++)s+='<rect x="'+(38+i*30)+'" y="'+(58-9*(r+1))+'" width="20" height="6.5" rx="1.5" fill="var(--'+(q?"ow":"mb")+')"/>';s+='<text x="'+(48+i*30)+'" y="74" font-size="13" text-anchor="middle" font-weight="600" font-family="Geist,sans-serif" fill="var(--'+(q?"ow":"dim")+')">'+h+"</text>"});
   return'<svg viewBox="0 0 190 80" width="230" style="display:block;margin:2px auto 12px;max-width:100%"><path d="M32 59.5H186" stroke="var(--sg)" stroke-width="1.4"/>'+eyeAt(15,49)+s+"</svg>"}
 function help(){const day=P&&P.day,m=gMd!=="classic"?gMd:"",hx=m==="hex",fr=m==="frei",M=TOP,pk=m==="park",box=(k,h)=>'<div class="hmd"><div class="mi">'+kPv(k)+"</div><div><h3>"+h+MD[k].n+"</h3><p>"+MD[k].r+"</p></div></div>";
-  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(day?box("daily","")+(m?box(m,"Heute: "):""):m?box(m,"Spielart: "):"")+
+  showM('<div class="hh"><h2>Anleitung</h2><button class="hx">✕</button></div>'+(day?box("daily","")+(m?box(m,"Heute: "):""):m?box(m,"Spielvariante: "):"")+
   "<p>Baue in jedes leere Feld ein Hochhaus. Die Zahl sagt, wie viele Stockwerke es hat, hier von 1 bis "+M+". "+(fr?"Gleich hohe Häuser stehen nie direkt nebeneinander.":hx?"In jeder Straße kommt jede Höhe höchstens einmal vor.":"In jeder Zeile und jeder Spalte kommt jede Höhe genau einmal vor"+(pk?", dazu ein Park.":m==="platz"?", dazu ein Marktplatz.":"."))+"</p>"+
   "<p><b>"+(m==="platz"?"Die Zahlen auf dem Marktplatz":"Die Zahlen am Rand")+"</b> sagen, wie viele Häuser du von dort siehst. Höhere Häuser verdecken alle niedrigeren dahinter. In dieser Straße siehst du von links drei Häuser:</p>"+hStreet([2,1,3,5,4])+
   '<p class="hn2">Jedes Rätsel hat genau eine Lösung, die sich ohne Raten finden lässt.</p>'+
@@ -1636,7 +1640,7 @@ function showSol(k,i){const e=hsLoad(k)[i];if(!e||typeof e.s!=="string"||!MD[e.m
 $("sp").onclick=()=>{$("sp").hidden=true};
 const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),ok:szOk,one:m=>m==="daily",list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("sl-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>kPv(m),
   main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+(e.k>1?" Tipps":" Tipp"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+" T.":""),
-  best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielarten. Tippen öffnet die Liste.",
+  best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielvarianten. Tippen öffnet die Liste.",
   tap:e=>typeof e.s==="string",tip:()=>"Antippen zeigt die fertige Stadt",show:(m,z,i)=>showSol(hk(m,z),i,z)};
 // ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
 // This only reads the stored lists. They change in hsAdd() (new entry) and HL.clear() (reset after a question), nowhere else.
@@ -1653,13 +1657,13 @@ const BL=(()=>{
   const podium=(a,m,z)=>'<div class="bl-p">'+[1,0,2].map(i=>{const e=a[i];if(!e)return"<div></div>";const t=HL.main(e,m),s=HL.pod(e,m);
     return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="Platz '+(i+1)+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
   function list(){const m=hsMd,z=hsCur,a=HL.list(m,z);
-    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+MDK.length+" <span>Spielarten</span>"+DN+"</span>")+"</button>"
+    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+MDK.length+" <span>Spielvarianten</span>"+DN+"</span>")+"</button>"
       +(one(m)?"":'<div class="bl-z"><div>'+Z.map(([k,n])=>'<button data-bz="'+k+'"'+(k===z?' class="on" aria-pressed="true"':"")+(ok(m,k)?"":" disabled")+">"+n+"</button>").join("")+"</div></div>")+"</div>"
       +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">Noch keine Einträge</div>')
       +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">Die Liste „'+HL.name(m,z)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.<div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>':'<button class="bl-a" id="hsrst">Liste zurücksetzen</button>')}
   const pick=()=>'<div class="bl-h">'+HL.cap+'</div><div class="bl-w">'+MDK.map(m=>'<div class="bl-o'+(m===hsMd?" on":"")+'"><button class="bl-i" data-bm="'+m+'" tabindex="-1" aria-hidden="true">'+HL.icon(m)+'</button><button class="bl-pn" data-bm="'+m+'">'+MD[m].n+'</button><div class="bl-g'+(Z.length>5?" w":"")+'">'
     +(one(m)?[[hsCur,"Alle Tage"]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
-  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?"Spielart wählen":"Bestenliste";$("hsx").setAttribute("aria-label",hsPk?"Zurück zur Bestenliste":"Schließen");b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
+  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?"Spielvariante wählen":"Bestenliste";$("hsx").setAttribute("aria-label",hsPk?"Zurück zur Bestenliste":"Schließen");b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
     if(hsPk){const o=b.querySelector(".on");if(o)o.scrollIntoView({block:"nearest"})}}
   $("hs").onclick=e=>{const t=e.target,b=t.closest("button");if(t===$("hs")){$("hs").hidden=true;return}if(!b)return;const d=b.dataset;
     if(b.id==="hsx"){if(hsPk){hsPk=false;draw()}else $("hs").hidden=true}
@@ -1860,8 +1864,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
     const tl=SX.sz.map(([,n],i)=>[SX.szU?n+SX.szU:n,V.sz[i]]).filter(x=>x[1].l);
     if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card("Zeit je "+SX.szT,"kürzeste, Durchschnitt, längste",range(tl));
     if(!flt){const L=V.types.filter(x=>x[1].n).sort((a,b)=>b[1].n-a[1].n),no=V.types.filter(x=>!x[1].n),S=all||L.length<7?L:L.slice(0,5),mx=L.length?L[0][1].n:1,vn=L.reduce((x,y)=>x+y[1].n,0);
-      if(L.length)h+=card("Spielarten",part(vn)||"nach Häufigkeit",S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
-        +(S.length<L.length?'<button class="sx-a" data-sx="more">Alle '+L.length+" gespielten Spielarten zeigen</button>":no.length?'<p class="sx-p">Noch nicht gespielt: '+no.map(x=>MD[x[0]].n).join(", ")+"</p>":""))}
+      if(L.length)h+=card("Spielvarianten",part(vn)||"nach Häufigkeit",S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
+        +(S.length<L.length?'<button class="sx-a" data-sx="more">Alle '+L.length+" gespielten Spielvarianten zeigen</button>":no.length?'<p class="sx-p">Noch nicht gespielt: '+no.map(x=>MD[x[0]].n).join(", ")+"</p>":""))}
     const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?num(ln)+" von "+num(V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
     const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card("Versuche","bis zum richtigen Wort",cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
     if(T.w+T.v&&!V.du.length)h+=card("Ergebnis","seit "+new Date(D.d).toLocaleDateString("de-DE"),bar([["Gewonnen",T.w],["Verloren",T.v]],[2,1]));
@@ -1881,10 +1885,10 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-26.2":[{h:"Demoversion zum Ausprobieren",t:"Schaltest du sie in den Einstellungen von Denkart ein, tragen gesperrte Größen und Spielarten ein kleines Schloss. In der Vollversion bleibt alles, wie es war."}],
-  "2026-12-26.1":[{h:"Kalenderblatt mit dem richtigen Tag",t:"Das Tagesrätsel zeigt in der Liste der Spielarten jetzt den heutigen Tag und nicht mehr immer die 1."}],
+  "2026-12-26.2":[{h:"Demoversion zum Ausprobieren",t:"Schaltest du sie in den Einstellungen von Denkart ein, tragen gesperrte Größen und Spielvarianten ein kleines Schloss. In der Vollversion bleibt alles, wie es war."}],
+  "2026-12-26.1":[{h:"Kalenderblatt mit dem richtigen Tag",t:"Das Tagesrätsel zeigt in der Liste der Spielvarianten jetzt den heutigen Tag und nicht mehr immer die 1."}],
   "2026-12-25.5":[{h:"Meldungen immer oben",t:"Kurze Hinweise wie „Rätsel bereit“ erscheinen jetzt in allen Spielen an derselben Stelle, oben unter dem Namen des Spiels."}],
-  "2026-12-25.4":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Das Spiel „Skyline“ ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielarten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
+  "2026-12-25.4":[{img:()=>'<div class="wnpic"><div class="wms">'+["classic","park","hex"].map(kPv).join("")+"</div></div>",h:"Das Spiel „Skyline“ ist da",t:"Setze Hochhäuser: Die Zahlen am Rand sagen, wie viele du von dort siehst. 4×4 bis 8×8 in zehn Spielvarianten. Tippe auf eine Zahl am Rand und schau in die Straße."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 // ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.

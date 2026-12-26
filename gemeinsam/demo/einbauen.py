@@ -57,8 +57,8 @@ if set(folders) - set(games):
 count = {g: types(g) for g in games}
 num = [len(games), sum(count.values()), max(map(sizes, games))]
 # The headings of the cards in "Über Denkart" are written by hand
-wrong = [f'{g}: "{n} Spielarten" on its card, the game has {count[g]}'
-         for g, n in re.findall(r"kinds\('(\w+)','(\d+) Spielarten'", idx) if int(n) != count[g]]
+wrong = [f'{g}: "{n}" on its card, the game has {count[g]}'
+         for g, n in re.findall(r"kinds\('(\w+)','(\d+) Spiel(?:art|variant)en'", idx) if int(n) != count[g]]
 
 old = []
 for g in ['start', *games]:

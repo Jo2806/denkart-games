@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Freie Befehle, begrenzte Plätze",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neuer Weg",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neuer Weg",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   kasten:{n:"Baukasten",d:"Alle Teile sind vorgegeben, du ordnest sie",r:"Die Zeilen und die Pfeile stehen fest. Verteile die Pfeile richtig auf die Zeilen. Die kleine Zahl auf jeder Taste zeigt, wie viele davon noch übrig sind."},
   weg:{n:"Wegplan",d:"Der Weg ist bekannt, fasse ihn kurz genug",r:"Der Weg ist eingezeichnet, und der Roboter muss genau ihn gehen. Finde heraus, was sich wiederholt, damit die Plätze reichen."},
   luecke:{n:"Lücken",d:"Ein Teil des Programms steht schon da",r:"Das Programm ist schon geschrieben, aber einige Pfeile und Zahlen fehlen. Fülle die Lücken. Es gibt nur eine Lösung."},

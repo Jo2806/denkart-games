@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help. {g} and {v}: colours of the two nets (black and violet in Kontrast)
 const MD={
   classic:{n:"Klassisch",d:"Kabel drehen, bis alle Computer am Server hängen",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   firewall:{n:"Firewall",d:"Durch rote Mauern führt kein Kabel",r:"Zwischen manchen Feldern steht eine rote Mauer. Dort kann kein Kabel hindurch, auch wenn sich zwei Enden gegenüberliegen."},
   einbahn:{n:"Einbahn",d:"Daten fließen nur in Pfeilrichtung",r:"An einem Pfeil fließen die Daten nur in eine Richtung, vom Server weg. Zeigt der Pfeil gegen den Strom, geht es dort nicht weiter. Nicht an jedem Pfeil liegt am Ende ein Kabel."},
   zwei:{n:"Zwei Netze",d:"Zwei Server, jeder versorgt seine Computer",r:"Es gibt zwei Server. Die Farbe am Fuß eines Computers zeigt, zu welchem er gehört. Jedes Kabel gehört am Ende zu einem der beiden Netze, und die Netze dürfen sich nicht berühren."},

@@ -2,7 +2,7 @@
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
   classic:{n:"Klassisch",d:"Zahlen am Rand verraten das Bild",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Bild",r:"Jeden Tag ein neues Bild in Größe Mittel, die Spielart wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
+  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Bild",r:"Jeden Tag ein neues Bild in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
   zwei:{n:"Zwei Farben",d:"Jede Zahl hat ihre Farbe",r:"Jede Zahl steht in der Farbe ihres Blocks. Zwischen zwei Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Blöcke verschiedener Farben dürfen direkt aneinanderstoßen. Die Farbe wählst du unter dem Spielfeld."},
   bunt:{n:"Bunt",d:"Ein Bild aus drei oder vier Farben",r:"Wie Zwei Farben, nur mit drei oder vier Farben. Blöcke gleicher Farbe sind durch mindestens ein leeres Feld getrennt, Blöcke verschiedener Farben dürfen sich berühren. Die Farbe wählst du unter dem Spielfeld."},
   frei:{n:"Ungeordnet",d:"Die Reihenfolge der Zahlen ist geheim",r:"Die Zahlen sagen, welche Blöcke in der Reihe liegen, aber nicht, in welcher Reihenfolge. Sie sind nur der Größe nach sortiert."},
