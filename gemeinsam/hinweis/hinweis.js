@@ -13,8 +13,9 @@ const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$
 const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
 const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",4500);const t=$("toast");t.classList.add("hn-t");
   t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine<br>Anleitung und Bedienhilfen";
-  // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight (Jo, 2026-12-26)
-  const b=$("hp0").parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1;t.style.top=r.bottom/z+8+"px";t.style.left=r.right/z-t.offsetWidth/2+"px";glow($("hp0"))};
+  // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight; the tip points to the "?" (Jo, 2026-12-26)
+  const q=$("hp0"),b=q.parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1,h=q.getBoundingClientRect(),l=r.right/z-t.offsetWidth;
+  t.style.top=r.bottom/z+15+"px";t.style.left=l+t.offsetWidth/2+"px";t.style.setProperty("--hx",(h.left+h.width/2)/z-l+"px");glow($("hp0"))};
 const ng=newGame;newGame=function(){hush();if(!done()&&!(typeof busy!=="undefined"&&busy===true)){const n=count()+1,m=most();ls.set(key(),n);clearTimeout(tm);
     // After "Rätsel bereit"
     if(n<=m)tm=setTimeout(()=>when(GB,()=>true,()=>glow(GB)),1700)}
