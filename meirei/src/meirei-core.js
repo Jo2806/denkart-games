@@ -21,10 +21,10 @@ function run(p,R,A){const W=world(p);let s=first(W);const tr=s.p.map(q=>[q]),at=
   for(const[c,i,j]of steps(R,A||p.A)){const t=step(W,s,c);if(!t){const k=s.p.findIndex(q=>!step({...W,pts:null},{p:[q],m:0},c));return{tr,at,err:[k,c.f?c.f[1]:c],bad:[i,j],ok:false}}s=t;s.p.forEach((q,k)=>tr[k].push(q));at.push([i,j])}
   return{tr,at,s,ok:goal(W,s)&&(!p.way||p.way.join()===tr[0].join())}}
 // Shortest program (exact): cheapest first over the positions. From every position all bodies are walked that don't bump, each with 2 to 9 repeats.
-// o: from = other start (see run().s), al = commands, max = give up above this cost, loops = false: without repeats, len = longest body, A = block. A step straight back never helps unless points are to be collected.
-function solve(W,o={}){const al=o.al||ALL,max=o.max||20,len=o.len||9,best=new Map(),bk=[];
-  const add=(d,s,prev,r)=>{if(d>max)return;const k=id(s),z=best.get(k);if(z&&z.d<=d)return;const e={d,s,prev,r};best.set(k,e);(bk[d]=bk[d]||[]).push(e)};add(0,o.from||first(W));
-  for(let d=0;d<=max;d++)for(let q=0;q<(bk[d]||[]).length;q++){const e=bk[d][q];if(best.get(id(e.s))!==e)continue;
+// o: from = other start (see run().s), al = commands, max = give up above this cost, loops = false: without repeats, len = longest body, A = block, seeds = several starts [cost, state], end = time limit (then undefined). A step straight back never helps unless points are to be collected.
+function solve(W,o={}){const al=o.al||ALL,max=o.max??20,len=o.len||9,best=new Map(),bk=[];
+  const add=(d,s,prev,r)=>{if(d>max)return;const k=id(s),z=best.get(k);if(z&&z.d<=d)return;const e={d,s,prev,r};best.set(k,e);(bk[d]=bk[d]||[]).push(e)};if(o.seeds)for(const[d,s]of o.seeds)add(d,s);else add(0,o.from||first(W));
+  for(let d=0;d<=max;d++)for(let q=0;q<(bk[d]||[]).length;q++){if(o.end&&Date.now()>o.end)return;const e=bk[d][q];if(best.get(id(e.s))!==e)continue;
     if(goal(W,e.s)){const R=[];for(let x=e;x.prev;x=x.prev)R.unshift(x.r);return{d,R:join(R)}}
     for(const c of al){const t=step(W,e.s,c);if(t)add(d+1,t,e,{n:1,b:[c]})}
     if(o.A){const t=go(W,e.s,o.A);if(t)add(d+1,t,e,{n:1,b:["A"]})}
@@ -98,5 +98,46 @@ function fault(p,W,R){const L=p.sol.flatMap((q,i)=>q.b.map((_,j)=>[i,j])),good=T
   while(L.length){const[i,j]=L.splice(R()*L.length|0,1)[0];for(const k of[1,3,2].sort(()=>R()-.5)){const T=copy(p.sol);T[i].b[j]=(T[i].b[j]+k)%4;if(good(T))continue;let c=0;T.forEach((q,a)=>q.b.forEach((v,b)=>{for(let d=0;d<4;d++)if(d!==v){q.b[b]=d;if(good(T))c++}q.b[b]=v}));if(c===1){p.bad=T;p.at=[i,j];return p}}}
   return null}
 function generate(mode,size,sz,lv,seed,ms){const R=rng(seed),t0=Date.now();for(let t=0;ms?Date.now()-t0<ms:t<400000;t++){const p=one(mode,size[0],size[1],sz,lv,R);if(p)return p}return null}
-return{world,nx,cost,steps,run,solve,pack,generate,copy}})();
+// ---- "Prüfen": can the program still be finished by writing on? ----
+// R: rows of the game (Baustein: [A, program]). Writing on means: more commands behind the last one, new rows below, any row more often.
+// Baukasten: every row may still grow, with the arrows that are left. Lücken and Fehlersuche have one solution, there every place is compared.
+// true, false, or null when the time was not enough. Exact otherwise.
+const eq=(a,b)=>a===b||!!(a&&b&&a.f&&b.f&&a.f.join()===b.f.join());
+const wrongs=(p,R)=>R.flatMap((r,i)=>{const t=p.sol[i],L=r.b.map((c,j)=>j).filter(j=>r.b[j]!=null&&!eq(r.b[j],t.b[j]));return[...(r.n&&r.n!==t.n?[[i,"n"]]:[]),...L.map(j=>[i,j])]});
+const back=(a,b)=>(a+2)%4===b;
+function fits(p,R,ms=1500){const W=world(p),end=Date.now()+ms,late=()=>Date.now()>end;
+  if(p.mode==="luecke")return!wrongs(p,R).length;
+  if(p.mode==="fehler")return p.bad.every((r,i)=>r.b.every((c,j)=>eq(c,R[i].b[j])))||!wrongs(p,R).length;
+  if(p.mode==="kasten"){const left=[0,0,0,0];for(const r of p.sol)for(const c of r.b)left[c]++;for(const r of R)for(const c of r.b)left[c]--;const dead=new Set();
+    const row=(i,s)=>{if(i===R.length)return goal(W,s);const k=i+"/"+id(s)+"/"+left;if(dead.has(k))return false;if(late())return null;const n=R[i].n;
+      const rec=(b,own)=>{let t=s;for(let q=0;q<n&&t;q++)t=go(W,t,b);if(t){const r=row(i+1,t);if(r!==false)return r}
+        if(b.length&&!go(W,s,b))return false;
+        for(const c of ALL)if(left[c]&&!(b.length>own&&back(b[b.length-1],c))){left[c]--;const r=rec([...b,c],own);left[c]++;if(r!==false)return r}return false};
+      const r=rec(R[i].b,R[i].b.length);if(r===false)dead.add(k);return r};
+    return row(0,first(W))}
+  if(p.mode==="unter"){const[a,b]=R.map(r=>r.b),max=p.lim-b.length;let un=false;
+    // Is one of the ways to write on in A good? Shorter blocks first
+    for(let L=[a];L.length&&L[0].length<=max;){for(const A of L){if(late())return null;const s=A.length||!b.includes("A")?go(W,first(W),plain([{n:1,b}],A)):null;if(!s)continue;
+        const r=solve(W,{from:s,loops:false,A:A.length?A:null,max:max-A.length,end});if(r)return true;if(r===undefined)un=true}
+      L=L.flatMap(A=>ALL.filter(c=>!(A.length>a.length&&back(A[A.length-1],c))).map(c=>[...A,c]))}
+    return un?null:false}
+  // Rows up to the first empty one
+  let k=R.findIndex(r=>!r.b.length);const L=R.slice(0,k<0?R.length:k),last=L.pop(),lim=p.lim,w=(r,n,l)=>l+(n>1?1:0);if(!last)return true;
+  if(p.way){const f=p.way.slice(1).map((c,i)=>ALL.find(d=>nx(W,p.way[i],d)===c)),hit=(i,b)=>b.every((c,j)=>f[i+j]===c),suf=i=>pack(f.slice(i)).d;let S=[[0,0]];
+    for(const r of L)S=S.flatMap(([i,c])=>{const o=[];for(let n=1,q=i;n<=9&&hit(q,r.b);n++){q+=r.b.length;if(n>=r.n)o.push([q,c+w(r,n,r.b.length)])}return o});
+    return S.some(([i,c])=>{if(!hit(i,last.b))return false;if(last.n===1&&c+last.b.length+suf(i+last.b.length)<=lim)return true;
+      for(let l=last.b.length;c+1+l<=lim&&i+2*l<=f.length;l++){const b=f.slice(i,i+l);for(let n=2,q=i+l;n<=9&&hit(q,b)&&q+l<=f.length;n++){q+=l;if(n>=last.n&&c+1+l+suf(q)<=lim)return true}}return false})}
+  const al=[...ALL,...p.dod||[]];let S=[[0,first(W)]];
+  for(const r of L){const m=new Map();for(const[c,s]of S){let t=s;for(let n=1;n<=9;n++){t=go(W,t,r.b);if(!t)break;const d=c+w(r,n,r.b.length);if(n>=r.n&&d<=lim){const o=m.get(id(t));if(!o||o[0]>d)m.set(id(t),[d,t])}}}S=[...m.values()]}
+  const seeds=[],b=last.b;for(const[c,s]of S){const t=go(W,s,b);if(!t)continue;if(last.n===1)seeds.push([c+b.length,t]);
+    (function body(B,t){if(c+1+B.length>lim)return;let u=t;for(let n=2;n<=9;n++){u=go(W,u,B);if(!u)break;if(n>=last.n)seeds.push([c+1+B.length,u])}
+      for(const d of al){if(!W.pts&&B.length>b.length&&back(B[B.length-1],d))continue;const v=step(W,t,d);if(v)body([...B,d],v)}})(b,t)}
+  if(!seeds.length)return false;const r=solve(W,{seeds,al,max:lim,end});return r?true:r===undefined?null:false}
+// The places from which it does not work out any more, as [row, index] or [row, "n"] for the number of repeats; [] = all fine
+function bad(p,R,ms){if(p.mode==="luecke")return wrongs(p,R);if(p.mode==="fehler")return fits(p,R)?[]:R.flatMap((r,i)=>r.b.map((c,j)=>eq(c,p.bad[i].b[j])?0:[i,j]).filter(Boolean));
+  // One place after the other in reading order; the number of a row counts behind its commands
+  const free=p.mode!=="kasten",L=R.flatMap((r,i)=>[...r.b.map((_,j)=>[i,j]),...(free&&r.n>1&&r.b.length?[[i,"n"]]:[])]),
+    upto=k=>{const T=R.map(r=>({n:free?1:r.n,b:[]}));for(const[i,j]of L.slice(0,k))if(j==="n")T[i].n=R[i].n;else T[i].b.push(R[i].b[j]);return T};
+  let a=0,b=L.length;while(b-a>1){const m=a+b>>1;if(fits(p,upto(m),ms)===false)b=m;else a=m}return L.slice(b-1)}
+return{world,nx,cost,steps,run,solve,pack,generate,copy,fits,bad}})();
 if(typeof module!=="undefined")module.exports=MR;

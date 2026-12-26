@@ -498,6 +498,10 @@ html.gs{background:var(--gs-pg)}
 #gsp{--p:0;position:relative;height:2px;margin-top:12px;border-radius:2px;background:var(--gs-lq)}
 #gsp s{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:2px;background:var(--gs-ln);transition:width .35s}
 #gsp i{position:absolute;top:-5px;left:calc(var(--p)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:var(--gs-pg);border:2px solid var(--gs-ln);transition:left .35s}
+/* Ring on the line of progress after "Prüfen": up to here it still works out (Jo, 2026-12-26; first in Tō) */
+#wm{--rt:#e48a80;position:absolute;top:-6px;left:calc(var(--w)*(100% - 14px));width:14px;height:14px;border-radius:50%;background:var(--gs-pg);border:3px solid var(--rt);animation:wm .5s ease-out}html.lt #wm{--rt:#b3402f}
+html.hc #wm{--rt:#b00015;width:18px;height:18px;top:-7px;left:calc(var(--w)*(100% - 18px));border-width:4px}
+@keyframes wm{from{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){#wm{animation:none}}
 /* The branch strip of the variants takes the place of the wordmark, so nothing below moves */
 .gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
 .gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
@@ -729,7 +733,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielvariante"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Ver<i>schmelzen</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Ver<i>schmelzen</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i><u id="wm" hidden></u></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -953,7 +957,7 @@ showDemo();
 // ---- Game ----
 // R: {L: pushes [from, to, sign], sel: chosen cell, pu: push [from, to] that waits for its sign}
 // bad: numbers marked by "Prüfen", hin: field a hint has filled, nw: newest result
-let P,R={L:[],sel:null,pu:null},hist=[],bad=null,hin=null,nw=null,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+let P,R={L:[],sel:null,pu:null},hist=[],mark=null,bad=null,hin=null,nw=null,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
@@ -971,7 +975,7 @@ function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{
 const blank=()=>({L:[],sel:null,pu:null});
 function setup(p,sz,lv,state,el,hn){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;R=state||blank();
-  hist=[];bad=hin=nw=drag=null;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=0;$("app").classList.remove("pz");$("pz").hidden=true;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];mark=bad=hin=nw=drag=null;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=0;$("app").classList.remove("pz");$("pz").hidden=true;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}keysUI();render();tickT();save()}
 // ---- The position ----
 const pos=()=>GT.state(P,R.L),isT=i=>GT.tgAt(P).has(i),free=()=>P.mode==="frei";
@@ -982,7 +986,7 @@ function count(S){const p=R.L.length/(P.a.length-P.T.length);if(P.mode==="ein"){
   return["<b>"+GT.nDone(P,S)+"</b> von "+P.T.length+(P.T.length>1?" Zielen":" Ziel"),p]}
 function render(){const S=pos();drawB(S);const[c,p]=count(S);
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),c,p);
-  $("ck").classList.toggle("due",!won&&(off(S).length>0||!canMove(S)));$("un").disabled=!hist.length||won;lineUI(S);signUI(S)}
+  $("ck").classList.toggle("due",!won&&(off(S).length>0||!canMove(S)));$("un").disabled=!hist.length||won;ringUI();lineUI(S);signUI(S)}
 const ROOM=()=>[$("bd").clientWidth-24,$("bd").clientHeight-24];
 function drawB(S){S=S||pos();const[w,h]=ROOM(),i=R.sel;$("brd").innerHTML=boardSVG(P,R.L,w,h,{won,bad,hin,nw,open:P.mode==="gleich"&&!off(S).length,sel:i,push:R.pu,arr:i!=null&&!isT(i)?GT.nbs(P,S.s,i):[]})}
 // The line above the keys: what is being pushed, or how the chosen number came about
@@ -1005,7 +1009,7 @@ function signUI(S){if(P.sg)return;const pu=R.pu;for(const b of $("mkeys").childr
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 const snap=()=>JSON.stringify(R.L),busy=()=>won||pzAt||!P;
-function touch(){hist.push(snap());bad=hin=nw=null}
+function touch(){hist.push(snap());mark=bad=hin=nw=null}
 function done(){R.sel=R.pu=null;if(GT.solved(P,R.L))return fin();render();save()}
 // What stands in the way after a push, told once
 function tell(t){const S=pos(),q=P.T.find(q=>q.r===t);
@@ -1045,7 +1049,7 @@ addEventListener("pointercancel",e=>{if(drag&&e.pointerId===drag.id)dragOff()});
 addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hidden||e.ctrlKey||e.metaKey||e.altKey)return;const o={"+":"+","-":"-","*":"*",x:"*","/":"/",":":"/"}[e.key];
   if(o&&!P.sg)put(o);else if(e.key==="Backspace")$("un").click();else if(e.key==="Escape"){if(!busy())choose(null)}else return;e.preventDefault()});
 // A push that still waits for its sign is dropped first
-$("un").onclick=()=>{if(busy()||!hist.length)return;R.L=JSON.parse(hist.pop());R.sel=R.pu=bad=hin=nw=null;render();save()};
+$("un").onclick=()=>{if(busy()||!hist.length)return;const m=mark;R.L=JSON.parse(hist.pop());R.sel=R.pu=bad=hin=nw=null;if(m&&hist.length<=m.n)mark=null;render();save();backTold(m)};
 // One finger moves the enlarged board when it does not start on a number that can be pushed
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:e=>{const i=cellAt(e);return i==null||!pos().s[i]||isT(i)},stop(){dragOff()}};
 // ---- Zoom (Groß and Mega, the same block in Sudoku, Hashi, Schiffe, Slitherlink and Denki) ----
@@ -1082,12 +1086,23 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 // The board got a new size (device turned): show all of it again
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
+// ---- After "Prüfen": how many taps on "Zurück" lead to where it still works out (Jo, 2026-12-26; first in Tō) ----
+// mark: {n: length of hist to go back to, w: place of the ring on the line of progress, sure: false when that position could not be checked in time}
+const taps=k=>k===1?"einmal":k+"-mal";
+// ok(position): true, false or null (not sure). Goes back step by step; when that takes too long, it looks for the border by halves
+function markBack(ok,prog){mark=null;let a=hist.length,b=0;if(!a)return"";let s=ok(hist[0]);if(s===false)return"";const T=Date.now();
+  while(a-b>1&&Date.now()-T<500){const r=ok(hist[hist.length-b-1]);if(r===false)b++;else{a=b+1;s=r}}
+  while(a-b>1){const m=a+b>>1,r=ok(hist[hist.length-m]);if(r===false)b=m;else{a=m;s=r}}
+  mark={n:hist.length-a,w:Math.max(0,Math.min(1,prog(hist[hist.length-a])||0)),sure:s!==null};
+  return". Tippe "+(mark.sure?"":"mindestens ")+taps(a)+" auf „Zurück“"}
+function ringUI(){const e=$("wm"),on=mark&&!won&&mark.w!=null;e.hidden=!on;if(on)e.style.setProperty("--w",mark.w.toFixed(4))}
+// After a tap on "Zurück"; m: the mark before it
+function backTold(m){if(!m)return;const k=hist.length-m.n;toast(k>0?"Noch "+taps(k)+" „Zurück“":m.sure?"Geschafft: Ab hier geht es wieder auf":"Tippe jetzt noch einmal auf „Prüfen“")}
 // ---- "Prüfen": can everything still work out? Marks the numbers that have to be taken apart. Free of charge, as in Kazu ----
 const pen=()=>{t0-=30000;penFx();tickT()};
-$("ck").onclick=()=>{if(busy())return;R.sel=R.pu=hin=nw=null;const w=GT.wrong(P,R.L);bad=w&&w.length?w:null;render();
-  if(!R.L.length)return toast("Schiebe erst eine Zahl");
-  if(!w)return toast("Das lässt sich hier noch nicht sicher sagen");
-  toast(!w.length?"Bis hier stimmt alles, das Rätsel ist noch lösbar":w.length===1?"Mit der roten Zahl geht es nicht mehr auf":"Mit den roten Zahlen geht es nicht mehr auf")};
+$("ck").onclick=()=>{if(busy())return;R.sel=R.pu=hin=nw=mark=null;const w=GT.wrong(P,R.L);bad=w&&w.length?w:null;let m="";
+  if(bad){const r=q=>{const x=GT.rest(P,JSON.parse(q));return x?true:x===null?null:false};m=(w.length===1?"Mit der roten Zahl":"Mit den roten Zahlen")+" geht es nicht mehr auf"+markBack(r,q=>JSON.parse(q).length/(P.a.length-P.T.length));if(mark)m+=w.length===1?" oder trenne sie":""}
+  render();toast(!R.L.length?"Du hast noch keinen Zug gemacht":!w?"Das lässt sich hier noch nicht sicher sagen":m||"Bisher stimmt alles, es geht noch auf",3200)};
 // ---- "Tipp": takes apart what does not work out, otherwise makes the next push. Costs 30 seconds ----
 $("hi").onclick=()=>{if(busy())return;let r=GT.rest(P,R.L),m="";touch();
   if(!r){let L=R.L;for(const c of GT.wrong(P,L)||[])if(GT.state(P,L).to&&L.some(q=>GT.rootAt(GT.state(P,L).to,q[0])===c))L=GT.without(P,L,c);
@@ -1105,9 +1120,9 @@ function fin(){if(won)return;won=true;bad=hin=null;zOff();render();ls.del("gt-ga
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
-function save(){if(!P||won)return;ls.set("gt-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st:R,el:(pzAt||tEnd||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
+function save(){if(!P||won)return;ls.set("gt-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st:R,h:hist.slice(-60),el:(pzAt||tEnd||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("gt-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&g.p.sol&&g.st&&g.st.L)return g}catch(e){}return null}
-function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k)}
+function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k);if(g.h&&!won){hist=g.h;render();save()}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
 addEventListener("pagehide",()=>{if(!$("app").hidden)save()});
 // ---- Dialogs ----
@@ -1220,7 +1235,7 @@ function helpData(){const M=62,H=2*M+18,q={mode:"classic",sh:[3,2],a:[3,9,4,2,5,
     zb:B(A.slice(0,2)),
     signs:[['<b style="font-size:17px">−</b>',"<b>Minus und geteilt:</b> Die größere Zahl steht immer vorn. Das Ergebnis ist eine ganze Zahl über null und unter 1000."],['<svg viewBox="0 0 44 40" width="44" height="40"><circle cx="13" cy="20" r="4" fill="var(--v-g)"/><circle cx="24" cy="20" r="4" fill="var(--v-g)"/><circle cx="35" cy="20" r="4" fill="none" stroke="var(--v-g)" stroke-width="1.6"/></svg>',"<b>Kreise:</b> Jeder steht für eine Zahl vom Anfang. Volle Kreise sind schon im Goldfeld."],['<svg viewBox="0 0 44 40" width="44" height="40"><rect x="7" y="5" width="30" height="30" rx="7" fill="none" stroke="var(--v-r)" stroke-width="2.4"/></svg>',"<b>Rot:</b> Nach „Prüfen“ siehst du, was nicht mehr aufgeht."]],
     undo:"nimmt die letzte Änderung zurück.",
-    keys:[[IC("tip",24),"<b>Tipp</b> trennt, was nicht aufgeht, oder macht den nächsten Schritt. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Rätsel noch lösbar ist. Das kostet nichts."]],
+    keys:[[IC("tip",24),"<b>Tipp</b> trennt, was nicht aufgeht, oder macht den nächsten Schritt. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Rätsel noch lösbar ist, und sonst, wie oft du auf Zurück tippen musst. Der rote Kreis oben zeigt, bis wohin alles stimmt. Das kostet nichts."]],
     lv:["Wenige Zahlen je Ziel.","Mehr Zahlen je Ziel.","Viele Zahlen je Ziel oder größere Zielzahlen."],lvx:"Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.",
     end:"Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder."}}
 const help=()=>HELP.open(helpData());
@@ -1412,6 +1427,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.9":[{h:"„Prüfen“ zählt mit",t:"Geht es nicht mehr auf, sagt „Prüfen“ dir jetzt, wie oft du auf „Zurück“ tippen musst, und zählt beim Tippen herunter. Ein roter Kreis oben auf der goldenen Linie zeigt, bis wohin alles stimmt."},{h:"„Zurück“ auch nach einer Pause",t:"Verlässt du ein Rätsel und spielst später weiter, kannst du deine Züge weiterhin zurücknehmen."}],
   "2026-12-26.8":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.7":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.6":[{img:"first",h:"Das Spiel „Verschmelzen“ ist da",t:"Schiebe Zahlen auf ihre Nachbarn, wähle das Rechenzeichen und bringe jedes Goldfeld auf seine Zielzahl. Elf Spielvarianten, vier Größen, drei Stufen."}]

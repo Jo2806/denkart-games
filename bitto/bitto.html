@@ -497,6 +497,10 @@ html.gs{background:var(--gs-pg)}
 #gsp{--p:0;position:relative;height:2px;margin-top:12px;border-radius:2px;background:var(--gs-lq)}
 #gsp s{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:2px;background:var(--gs-ln);transition:width .35s}
 #gsp i{position:absolute;top:-5px;left:calc(var(--p)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:var(--gs-pg);border:2px solid var(--gs-ln);transition:left .35s}
+/* Ring on the line of progress after "Prüfen": up to here it still works out (Jo, 2026-12-26; first in Tō) */
+#wm{--rt:#e48a80;position:absolute;top:-6px;left:calc(var(--w)*(100% - 14px));width:14px;height:14px;border-radius:50%;background:var(--gs-pg);border:3px solid var(--rt);animation:wm .5s ease-out}html.lt #wm{--rt:#b3402f}
+html.hc #wm{--rt:#b00015;width:18px;height:18px;top:-7px;left:calc(var(--w)*(100% - 18px));border-width:4px}
+@keyframes wm{from{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){#wm{animation:none}}
 /* The branch strip of the variants takes the place of the wordmark, so nothing below moves */
 .gs-r .gs-v{display:none;flex:1;align-items:center;justify-content:center;height:100%;margin:0}.gs-r .gs-v.on{display:flex}.gs-r .gs-v.on~*{display:none}
 .gs-tile,.gs-keys{position:relative;border-radius:22px;background:var(--bg);box-shadow:var(--gs-sh)}
@@ -728,7 +732,7 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 </section>
 <div id="app" hidden>
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielvariante"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
-  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Bit<i>muster</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
+  <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Bit<i>muster</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i><u id="wm" hidden></u></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
   <div id="pz" hidden><div id="pzh" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><b id="pzht">Spiel verlassen?</b><p id="pzhd">Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.</p><div><button class="main" id="pzhp">Spiel pausieren</button><button class="main dng" id="pzhx">Spiel beenden</button><button class="main ghost" id="pzhn">Zurück zum Spiel</button></div></div><button id="pzb"><span data-ic="play" data-w="22"></span>Weiterspielen</button><button class="main dng" id="pzx">Spiel abbrechen</button><small>Pause</small></div>
   <div class="gs-keys">
@@ -949,7 +953,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.8";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1174,7 +1178,7 @@ showDemo();
 // ---- Game ----
 // R: {f,b,side}: commands from the start (f) and before the target (b, in reading order), side = where the next one goes; Lücken: {c,sel}: all places, the chosen one.
 // bad: commands marked by "Prüfen", hin: command set by a hint, nw: newest command
-let P,R={f:[],b:[],side:"f"},hist=[],bad=null,hin=null,nw=null,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
+let P,R={f:[],b:[],side:"f"},hist=[],mark=null,bad=null,hin=null,nw=null,gSz="mittel",gLv="mittel",gMd="classic",t0=0,tEnd=0,pzAt=0,won=false,finT=0,gid=0,hints=0;
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 // ---- Messages (Jo, 2026-12-25): the same block in every game, source gemeinsam/meldung/.
 // c: color of the frame (variants), or a number: at least this many milliseconds. Long texts stay longer.
@@ -1192,7 +1196,7 @@ function newGame(){closeM();toast("Rätsel wird erzeugt …");setTimeout(()=>{
 const blank=p=>p.pre?{c:p.pre.slice(),sel:p.pre.indexOf(null)}:{f:[],b:[],side:"f"};
 function setup(p,sz,lv,state,el,hn){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;R=state||blank(p);
-  hist=[];bad=hin=nw=null;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=0;$("app").classList.remove("pz");$("pz").hidden=true;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];mark=bad=hin=nw=null;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=0;$("app").classList.remove("pz");$("pz").hidden=true;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}keysUI();render();tickT();save()}
 // The target can only be worked from where the commands have a way back and the pattern is known
 const BACK=()=>gMd!=="maske"&&gMd!=="zahl"&&!R.c,used=()=>R.f.length+R.b.length;
@@ -1200,7 +1204,7 @@ function count(){if(R.c){const n=P.pre.filter(c=>!c).length,k=R.c.filter((c,i)=>
   const k=used();return["<b>"+k+"</b> von "+P.lim+" Befehlen",won?1:k/P.lim,k>=P.lim]}
 function render(){drawB();const[c,p,due]=count();
   gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),c,p);
-  $("ck").classList.toggle("due",!won&&due);$("un").disabled=!hist.length||won;
+  $("ck").classList.toggle("due",!won&&due);$("un").disabled=!hist.length||won;ringUI();
   if(P.kit)for(const b of $("mkeys").children)b.classList.toggle("u",R.f.includes(+b.dataset.k)||R.b.includes(+b.dataset.k))}
 function drawB(){$("brd").innerHTML=boardSVG(P,R,$("bd").clientWidth-24,$("bd").clientHeight-24,{won,bad,hin,nw})}
 // Keys: the commands of the type, or the cards of the kit
@@ -1209,7 +1213,7 @@ function keysUI(){const L=P.kit?P.kit.map((c,i)=>[cmdS(c),KN[dirOf(c)],cmdN(c),'
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 const snap=()=>JSON.stringify(R),busy=()=>won||pzAt||!P;
-function touch(){hist.push(snap());bad=hin=nw=null}
+function touch(){hist.push(snap());mark=bad=hin=nw=null}
 function done(){if(BM.solved(P,R))return fin();render();save()}
 const DIR={l:["S",1],r:["S",-1],u:["V",1],d:["V",-1]};
 // One more step of a shift: it melts into the shift c, or starts a new one. null = back to where it was
@@ -1237,7 +1241,7 @@ $("brd").onclick=e=>{if(busy()||zmv)return;const g=e.target.closest("[data-g]"),
   if(!q||q.dataset.sd===R.side)return;if(q.dataset.sd==="b"&&!BACK())return toast("Hier geht es nur vom Start aus");R.side=q.dataset.sd;nw=null;render();save()};
 addEventListener("keydown",e=>{if($("app").hidden||!$("mo").hidden||!$("hs").hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key];
   if(k&&!P.kit&&$("mkeys").querySelector('[data-c="'+k+'"]'))put(k);else if(e.key==="Backspace")$("un").click();else return;e.preventDefault()});
-$("un").onclick=()=>{if(busy()||!hist.length)return;R=JSON.parse(hist.pop());bad=hin=nw=null;render();save()};
+$("un").onclick=()=>{if(busy()||!hist.length)return;const m=mark;R=JSON.parse(hist.pop());bad=hin=nw=null;if(m&&hist.length<=m.n)mark=null;render();save();backTold(m)};
 // One finger moves the enlarged board, a short tap chooses the side
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>true,stop(){}};
 // ---- Zoom (Groß and Mega, the same block in Sudoku, Hashi, Schiffe, Slitherlink and Denki) ----
@@ -1274,13 +1278,26 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 // The board got a new size (device turned): show all of it again
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
+// ---- After "Prüfen": how many taps on "Zurück" lead to where it still works out (Jo, 2026-12-26; first in Tō) ----
+// mark: {n: length of hist to go back to, w: place of the ring on the line of progress, sure: false when that position could not be checked in time}
+const taps=k=>k===1?"einmal":k+"-mal";
+// ok(position): true, false or null (not sure). Goes back step by step; when that takes too long, it looks for the border by halves
+function markBack(ok,prog){mark=null;let a=hist.length,b=0;if(!a)return"";let s=ok(hist[0]);if(s===false)return"";const T=Date.now();
+  while(a-b>1&&Date.now()-T<500){const r=ok(hist[hist.length-b-1]);if(r===false)b++;else{a=b+1;s=r}}
+  while(a-b>1){const m=a+b>>1,r=ok(hist[hist.length-m]);if(r===false)b=m;else{a=m;s=r}}
+  mark={n:hist.length-a,w:Math.max(0,Math.min(1,prog(hist[hist.length-a])||0)),sure:s!==null};
+  return". Tippe "+(mark.sure?"":"mindestens ")+taps(a)+" auf „Zurück“"}
+function ringUI(){const e=$("wm"),on=mark&&!won&&mark.w!=null;e.hidden=!on;if(on)e.style.setProperty("--w",mark.w.toFixed(4))}
+// After a tap on "Zurück"; m: the mark before it
+function backTold(m){if(!m)return;const k=hist.length-m.n;toast(k>0?"Noch "+taps(k)+" „Zurück“":m.sure?"Geschafft: Ab hier geht es wieder auf":"Tippe jetzt noch einmal auf „Prüfen“")}
 // ---- "Prüfen": can the target still be reached with the commands that are left? Marks the ones that have to go. Free of charge, as in Kazu ----
 const pen=()=>{t0-=30000;penFx();tickT()};
-$("ck").onclick=()=>{if(busy())return;hin=nw=null;const w=BM.wrong(P,R);bad=w;render();
-  if(!w)return toast((R.c?R.c.some((c,i)=>c&&!P.pre[i]):used())?"Bis hier stimmt alles, das Ziel ist noch erreichbar":"Setze erst einen Befehl");
-  const n=w.c?w.c.length:R.f.length-w.f+R.b.length-w.b;toast(n===1?"Mit dem roten Befehl geht es nicht mehr auf":"Mit den roten Befehlen geht es nicht mehr auf")};
+$("ck").onclick=()=>{if(busy())return;hin=nw=mark=null;const w=BM.wrong(P,R);bad=w;let m="";
+  if(w){const n=w.c?w.c.length:R.f.length-w.f+R.b.length-w.b;m=(n===1?"Mit dem roten Befehl":"Mit den roten Befehlen")+" geht es nicht mehr auf"+markBack(q=>!!BM.rest(P,JSON.parse(q)),q=>progOf(JSON.parse(q)))}
+  render();toast(w?m:(R.c?R.c.some((c,i)=>c&&!P.pre[i]):used())?"Bisher stimmt alles, es geht noch auf":"Du hast noch keinen Zug gemacht",3200)};
+const progOf=q=>{const o=R;R=q;const p=count()[1];R=o;return p};
 // ---- Hint (+30 s): takes away what leads nowhere, otherwise sets the next command from the start ----
-$("hi").onclick=()=>{if(busy())return;const w=BM.wrong(P,R);let m;const old=snap();hist.push(old);bad=hin=nw=null;
+$("hi").onclick=()=>{if(busy())return;const w=BM.wrong(P,R);let m;const old=snap();hist.push(old);mark=bad=hin=nw=null;
   if(w){if(w.c){for(const i of w.c)R.c[i]=null;R.sel=w.c[0];R.go=0;m=w.c.length}else{m=R.f.length-w.f+R.b.length-w.b;R.f.length=w.f;R.b=R.b.slice(R.b.length-w.b)}m=m===1?"Ein falscher Befehl entfernt":m+" falsche Befehle entfernt"}
   else{const q=BM.rest(P,R);m="Nächster Befehl eingesetzt";
     if(R.c){const i=R.c.indexOf(null);if(i<0){hist.pop();return}R.c[i]=q.L[i];R.sel=i;R.sel=nextGap();R.go=0;hin=["g",i]}
@@ -1299,9 +1316,9 @@ function fin(){if(won)return;won=true;bad=hin=null;zOff();render();ls.del("bt-ga
   const my=gid;clearTimeout(finT);
   fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
 // ---- Saving the running game ----
-function save(){if(!P||won)return;ls.set("bt-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st:R,el:(pzAt||tEnd||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
+function save(){if(!P||won)return;ls.set("bt-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st:R,h:hist.slice(-60),el:(pzAt||tEnd||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("bt-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&g.p.sol&&g.st&&(g.st.f||g.st.c))return g}catch(e){}return null}
-function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k)}
+function resume(){const g=loadGame();if(!g)return newGame();closeM();setup(g.p,g.sz,g.lv,g.st,g.el,g.k);if(g.h&&!won){hist=g.h;render();save()}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("app").hidden)save()});
 addEventListener("pagehide",()=>{if(!$("app").hidden)save()});
 // ---- Dialogs ----
@@ -1418,7 +1435,7 @@ function helpData(){const s=0b00110101,c1="S1",x1=BM.act({mode:"classic",n:8,k:1
     signs:[EX("l","S2",["Schieben","geht im Kreis: Was links hinausfällt, kommt rechts wieder herein. Nach rechts genauso. Hier um zwei Felder."]),EX("M","M",["Spiegeln","vertauscht links und rechts."]),EX("I","I",["Umkehren","macht aus vollen Feldern leere und umgekehrt."]),EX("H","H",["Hälfte","kehrt nur die rechte Hälfte um."]),EX("P","P",["Plus eins","füllt das letzte Feld. Ist es schon voll, wird es leer, und die Eins wandert nach links bis zum ersten leeren Feld."],"00110111"),
       ['<svg viewBox="0 0 44 40" width="44" height="40"><rect x="3" y="11" width="38" height="18" rx="6" fill="none" stroke="var(--m-e)" stroke-width="2.4"/></svg>',"<b>Rote Zeile:</b> Es passt noch nicht. In jedem Feld steht oben dein Muster, unten das gesuchte."]],
     undo:"nimmt die letzte Änderung zurück.",
-    keys:[[IC("tip",24),"<b>Tipp</b> entfernt falsche Befehle oder setzt den nächsten. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Ziel mit den übrigen Befehlen noch erreichbar ist. Das kostet nichts."]],
+    keys:[[IC("tip",24),"<b>Tipp</b> entfernt falsche Befehle oder setzt den nächsten. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Ziel mit den übrigen Befehlen noch erreichbar ist, und sonst, wie oft du auf Zurück tippen musst. Der rote Kreis oben zeigt, bis wohin alles stimmt. Das kostet nichts."]],
     lv:["Kurzer Weg, zwei Befehle mehr als nötig.","Längerer Weg, ein Befehl mehr als nötig.","Langer Weg, und kein Befehl bleibt übrig."],lvx:"Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.",
     end:"Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt."}}
 const help=()=>HELP.open(helpData());
@@ -1610,6 +1627,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.9":[{h:"„Prüfen“ zählt mit",t:"Geht es nicht mehr auf, sagt „Prüfen“ dir jetzt, wie oft du auf „Zurück“ tippen musst, und zählt beim Tippen herunter. Ein roter Kreis oben auf der goldenen Linie zeigt, bis wohin alles stimmt."},{h:"„Zurück“ auch nach einer Pause",t:"Verlässt du ein Rätsel und spielst später weiter, kannst du deine Züge weiterhin zurücknehmen."}],
   "2026-12-26.8":[{img:"first",h:"Einsen und Nullen",t:"Auf jedem vollen Feld steht jetzt eine 1, auf jedem leeren eine 0, auch in den Beispielen und in der Anleitung."}],
   "2026-12-26.7":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.6":[{img:"first",h:"Das Spiel „Bitmuster“ ist da",t:"Verwandle ein Muster aus vollen und leeren Feldern mit wenigen Befehlen in ein anderes, vom Start aus oder rückwärts vom Ziel. Zehn Spielvarianten, vier Größen, drei Stufen."}]

@@ -1097,7 +1097,7 @@ $("hi").onclick=()=>{if(won||pzAt||!P||drag)return;const all=[...st.keys()],bad=
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: red frames around the cells that belong to another star
 $("ck").onclick=()=>{if(won||pzAt||!P)return;errs=new Set([...st.keys()].filter(c=>st[c]>=0&&st[c]!==SOL[c]));hin=new Set();render();const co=G.S.reduce((a,q)=>a+q.core.length,0),n=st.filter(x=>x>=0).length-co;
-  toast(!n?"Du hast noch nichts gezeichnet":errs.size?errs.size+(errs.size===1?" Feld stimmt nicht":" Felder stimmen nicht"):"Bisher stimmt alles")};
+  toast(!n?"Du hast noch nichts eingetragen":errs.size?errs.size+(errs.size===1?" Eintrag stimmt nicht":" Einträge stimmen nicht"):"Bisher stimmt alles")};
 function fin(){if(won||st.some((x,c)=>x!==SOL[c]))return;won=true;foc=null;zOff();tEnd=Date.now();drag=null;render();ls.del("tn-game");
   const ms=tEnd-t0,k="tn-n-"+gLv,b="tn-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
@@ -1421,6 +1421,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.9":[{h:"Gleiche Meldungen bei „Prüfen“",t:"Die Meldungen lauten jetzt in allen Spielen gleich."}],
   "2026-12-26.8":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
   "2026-12-26.7":[{h:"Neue Anleitung",t:"Das Ziel steht jetzt ganz oben, ausführlich und mit Beispiel. Darunter findest du alle Spielvarianten und die Bedienung zum Aufklappen, Schritt für Schritt vorgemacht. Du öffnest sie mit dem Fragezeichen, auch auf dem Startbildschirm."}],
   "2026-12-26.6":[{img:"first",h:"Das Spiel „Galaxien“ ist da",t:"Teile das Feld in Galaxien auf, jede mit einem Stern in der Mitte. Zehn Spielvarianten, vier Größen, drei Stufen."}]
