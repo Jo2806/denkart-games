@@ -342,12 +342,13 @@ html.hc #start #ct small,html.hc #ver,html.hc .len small{opacity:1}
 :is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
 .hf-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px}
 .hf-ft{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}.hf-ft .main{width:100%;max-width:none;margin:0}
-.hf h3{text-transform:none;margin:26px 0 8px;font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.2;color:var(--tx)}.hf h3:first-child{margin-top:0}
+/* Headings with the ring and line of the game titles, so they differ from bold text (Jo, 2026-12-26) */
+.hf h3{display:flex;align-items:center;gap:10px;text-transform:none;margin:34px 0 14px;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--tx)}.hf h3::before{content:"";order:1;flex:none;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--gold);border-radius:50%;margin-top:3px}.hf h3::after{content:"";order:2;flex:1;height:1.5px;margin:3px 0 0 -10px;background:var(--gold);opacity:.55}.hf h3:first-child{margin-top:0}
 .hf .hf-sc p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--tx)}.hf p.hf-q{color:var(--dim);font-size:14px}
-/* Rule of the chosen variant */
-.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--gold);border-radius:16px;background:var(--gold-d)}
-.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
-.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--gold)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
+/* Rule of the chosen variant, dark like the lists below (Jo, 2026-12-26) */
+.hf-v{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.hf-v .mi{flex:none;width:84px;height:84px;padding:6px;box-sizing:border-box;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hf-v .mi svg{display:block;width:100%;height:100%}
+.hf-v small{display:block;font-size:12.5px;line-height:1.3;color:var(--gold)}.hf-v b{display:block;margin:1px 0 5px;font-size:18px;line-height:1.15;font-weight:650;color:var(--tx)}.hf .hf-v p{margin:0;font-size:14px;line-height:1.4}
 .hf-ex{display:flex;justify-content:center;margin:4px 0 0}.hf-ex>*{width:190px;height:auto;overflow:visible}
 /* Controls: name and one sentence always in sight, the moving picture opens below */
 .hf-ls{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
@@ -377,9 +378,9 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 .hf-r .ic.k{height:44px;box-sizing:border-box;border-radius:11px;background:var(--tile);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.hf-b,.hf-fg,.hf-fg::after{transition:none}.hf-fg.hold::before{animation:none}}
 /* Goal: one sentence that says it all, then the rules, then when it is done */
-.hf .hf-sc p.hf-g{font-size:17px;line-height:1.4;font-weight:550}
+.hf .hf-sc p.hf-g{font-size:17px;line-height:1.42;font-weight:450}
 .hf-gl{margin:0 0 12px;padding:0;list-style:none}.hf-gl li{position:relative;margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--tx)}.hf-gl li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-/* Variants: the current one open in the gold box, all of them in a list below */
+/* Variants: the current one open in its own box, all of them in a list below */
 .hf-v{flex-wrap:wrap}.hf-v>div:nth-child(2){flex:1;min-width:0}.hf-v .hf-vx{flex:0 0 100%;min-width:0}
 .hf-vx .hf-ex{margin:2px 0 0}.hf .hf-vx p{margin:10px 0 0;font-size:14.5px;line-height:1.42}.hf-vx .hf-fl{margin-top:12px}.hf .hf-vx p.hf-l{margin:0 0 10px}
 .hf-al{margin-bottom:12px}.hf-al>.hf-hd{min-height:56px;padding-left:16px}.hf-al>.hf-hd b{color:var(--gold)}
