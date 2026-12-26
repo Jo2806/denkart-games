@@ -414,6 +414,16 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 .hf-hd .ic.p{width:48px;height:48px}.hf-hd .ic.p svg{width:48px;height:48px;max-width:48px;max-height:48px}
 .hf-hd em{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-left:7px;white-space:nowrap}
 /* ---- End of the help ---- */
+/* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
+.hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
+@keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* A speech bubble in a soft warm grey (white was too hard, Jo), without a frame and with a tip to the "?", so that it does not look like a button (Jo, 2026-12-26) */
+#toast.hn-t{--hb:#4c4a45;--hf:var(--tx);--hi:#dcc58e}html.lt #toast.hn-t{--hb:#e3dac5;--hf:#2b2a27;--hi:#7a5c14}html.hc #toast.hn-t{--hb:#000;--hf:#fff;--hi:#ffd60a}
+#toast.hn-t,html.hc #toast.hn-t{max-width:none;white-space:nowrap;padding:12px 18px 13px;border:0;border-radius:22px;background:var(--hb);color:var(--hf);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#toast.hn-t::before{content:"";position:absolute;left:var(--hx);top:-13px;width:26px;height:14px;margin-left:-13px;background:var(--hb);clip-path:path("M0 14C7 14 10 8 13 0C16 8 19 14 26 14Z")}
+#toast.hn-t b{display:block;margin-bottom:1px;font-size:16px;font-weight:650}#toast.hn-t span{color:var(--hi);display:inline-flex;vertical-align:-4px}
+@media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
+/* ---- End of the pointer to the help ---- */
 /* ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
    The games as pearls on a gold line, "Hauptmenü" in the middle whenever the start screen appears. f1 to f4 (fitStart) make it smaller */
 /* The pearl in the middle is only a little larger than its neighbours (Jo, 2026-12-25) */
@@ -840,15 +850,15 @@ const KS=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,60,100,200,500,1e9];
 function score(p){const s=start(p);for(const k of KS){const r=deduce(p,s,k);if(!r)return null;if(r.ok)return 100*Math.min(k,900)+Math.min(r.n,99)}return null}
 // Range of the difficulty per type and side length, for Leicht, Mittel, Schwer
 const LEVELS={
-  "abstand":{5:[[0,102],[103,103],[104,1e6]],6:[[0,102],[103,103],[104,1e6]],8:[[0,104],[105,203],[204,1e6]],10:[[0,205],[206,306],[308,1e6]]},
-  "classic":{5:[[0,103],[104,104],[204,1e6]],6:[[0,199],[200,299],[300,1e6]],8:[[0,299],[300,499],[500,1e6]],10:[[0,399],[400,599],[600,1e6]]},
-  "eigen":{5:[[0,102],[103,103],[104,1e6]],6:[[0,102],[103,103],[104,1e6]],8:[[0,207],[208,308],[311,1e6]],10:[[0,311],[312,512],[516,1e6]]},
-  "farben":{5:[[0,102],[103,103],[202,1e6]],6:[[0,104],[105,203],[204,1e6]],8:[[0,405],[406,509],[608,1e6]],10:[[0,2010],[2011,2514],[4012,1e6]]},
-  "gegen":{5:[[0,102],[103,103],[104,1e6]],6:[[0,104],[105,205],[206,1e6]],8:[[0,210],[211,313],[410,1e6]],10:[[0,312],[313,415],[513,1e6]]},
-  "geheim":{5:[[0,204],[205,306],[405,1e6]],6:[[0,610],[611,1208],[1210,1e6]],8:[[0,1216],[1217,2016],[2510,1e6]],10:[[0,2099],[2100,2999],[3000,1e6]]},
-  "schwer":{5:[[0,102],[103,103],[104,1e6]],6:[[0,104],[105,204],[205,1e6]],8:[[0,307],[308,411],[514,1e6]],10:[[0,510],[511,813],[1013,1e6]]},
-  "stapel":{4:[[0,204],[205,205],[306,1e6]],5:[[0,207],[208,407],[412,1e6]],6:[[0,309],[310,508],[611,1e6]],7:[[0,406],[407,611],[1013,1e6]]},
-  "verdeckt":{5:[[0,104],[105,205],[206,1e6]],6:[[0,205],[206,208],[209,1e6]],8:[[0,309],[310,410],[413,1e6]],10:[[0,399],[400,515],[516,1e6]]}};
+  "abstand":{5:[[0,102],[103,103],[202,1e6]],6:[[0,102],[103,103],[202,1e6]],8:[[0,104],[105,203],[305,1e6]],10:[[0,205],[206,306],[408,1e6]]},
+  "classic":{5:[[0,103],[104,104],[207,1e6]],6:[[0,199],[200,299],[311,1e6]],8:[[0,299],[300,499],[514,1e6]],10:[[0,399],[400,599],[811,1e6]]},
+  "eigen":{5:[[0,102],[103,103],[203,1e6]],6:[[0,102],[103,103],[204,1e6]],8:[[0,207],[208,308],[508,1e6]],10:[[0,311],[312,512],[810,1e6]]},
+  "farben":{5:[[0,102],[103,103],[203,1e6]],6:[[0,104],[105,203],[302,1e6]],8:[[0,405],[406,509],[1006,1e6]],10:[[0,2010],[2011,2514],[4012,1e6]]},
+  "gegen":{5:[[0,102],[103,103],[205,1e6]],6:[[0,104],[105,205],[210,1e6]],8:[[0,210],[211,313],[508,1e6]],10:[[0,312],[313,415],[812,1e6]]},
+  "geheim":{5:[[0,204],[205,306],[407,1e6]],6:[[0,610],[611,1208],[2007,1e6]],8:[[0,1216],[1217,2016],[2515,1e6]],10:[[0,2099],[2100,2999],[3018,1e6]]},
+  "schwer":{5:[[0,102],[103,103],[203,1e6]],6:[[0,104],[105,204],[304,1e6]],8:[[0,307],[308,411],[1010,1e6]],10:[[0,510],[511,813],[1511,1e6]]},
+  "stapel":{4:[[0,204],[205,205],[405,1e6]],5:[[0,207],[208,407],[510,1e6]],6:[[0,309],[310,508],[1010,1e6]],7:[[0,406],[407,611],[1510,1e6]]},
+  "verdeckt":{5:[[0,104],[105,205],[208,1e6]],6:[[0,205],[206,208],[306,1e6]],8:[[0,309],[310,410],[510,1e6]],10:[[0,399],[400,515],[610,1e6]]}};
 const near=(g,w,n,c)=>!!(c%w&&g[c-1]||c%w<w-1&&g[c+1]||c>=w&&g[c-w]||c<n-w&&g[c+w]);
 // One attempt: a random filling is changed where the deduction gets stuck, until nothing stays open
 function attempt(mode,[w,h],R){const n=w*h,mx=mode==="stapel"||mode==="farben"?2:1,pick=(A,k)=>shuf(A,R).slice(0,k),up=k=>Array.from({length:k},(_,i)=>i+1),p={mode,size:[w,h],cw:up(w),rw:up(h)};
@@ -871,9 +881,21 @@ function attempt(mode,[w,h],R){const n=w*h,mx=mode==="stapel"||mode==="farben"?2
   // Hidden weights: three per side, two on 5x5
   if(mode==="geheim"){let ok=false;for(let i=0;i<8&&!ok;i++){q.hc=pick([...Array(w).keys()],w<6?2:3);q.hr=pick([...Array(h).keys()],h<6?2:3);ok=deduce(q,start(q),1e9).ok}if(!ok)return null}
   const s=score(q);if(s===null)return null;q.k=s;return q}
+// Makes the puzzle p harder: changes one cell after another, or two in one line, and keeps what is still solvable step by step and at least as hard,
+// until the difficulty k is reached (Schwer, Jo 2026-12-26: a little harder). The hidden sums and weights stay the same ones
+function harden(p,k,R,tries){const[w,h]=p.size,n=w*h,mx=maxOf(p),gap=p.mode==="abstand";
+  for(let t=0;t<tries&&p.k<k;t++){const g=p.sol.slice(),c=R()*n|0,ch=[c];if(R()<.5)ch.push(R()<.5?(c/w|0)*w+(R()*w|0):(R()*h|0)*w+c%w);
+    for(const x of new Set(ch))g[x]=mx>1?(g[x]+1+(R()*2|0))%3:1-g[x];
+    if(gap&&g.some((x,i)=>x&&near(g,w,n,i)))continue;const f=g.filter(Boolean).length/n;if(f<(gap?.2:.25)||f>.72)continue;
+    let e=false;for(let r=0;r<h;r++)if(!g.slice(r*w,r*w+w).some(Boolean))e=true;for(let q=0;q<w;q++)if(!g.some((x,i)=>x&&i%w===q))e=true;if(e)continue;
+    const q={...p,sol:g},A=sums(p,g,p.mode==="farben"?1:0),hide=(a,b)=>a.map((x,i)=>b[i]==null?null:x);q.rs=hide(A[0],p.rs);q.cs=hide(A[1],p.cs);if(p.mode==="farben")[q.rs2,q.cs2]=sums(p,g,2);
+    const r=deduce(q,start(q),1e9);if(!r||!r.ok)continue;const s=score(q);if(s>=p.k){q.k=s;p=q}}
+  return p}
+// Zwei Farben in Mega stays as it was: it is the hardest already, and each step takes too long there
 // Same seed, same puzzle. If no attempt has the wanted difficulty, the nearest one counts
 function gen(mode,size,lv,seed,limit){const R=rng(seed),b=((LEVELS[mode]||{})[size[0]]||[[0,1e9],[0,1e9],[0,1e9]])[{leicht:0,mittel:1,schwer:2}[lv]];let best=null,bd=1e9;
-  for(let i=0,f=0;i<(limit||4000)&&f<(size[0]>9?mode==="geheim"?5:14:size[0]>7?40:250);i++){const p=attempt(mode,size,R);if(!p)continue;f++;const x=p.k<b[0]?b[0]-p.k:p.k>b[1]?p.k-b[1]:0;if(x<bd){best=p;bd=x}if(!x)break}
+  const hard=lv==="schwer"&&!(mode==="farben"&&size[0]>9),mf=size[0]>9?hard||mode==="geheim"?5:14:size[0]>7?hard?15:40:250;
+  for(let i=0,f=0;i<(limit||4000)&&f<mf;i++){let p=attempt(mode,size,R);if(!p)continue;f++;if(hard)p=harden(p,b[0],R,60);const x=p.k<b[0]?b[0]-p.k:p.k>b[1]?p.k-b[1]:0;if(x<bd){best=p;bd=x}if(!x)break}
   return best}
 // Cells that follow from the state D of the player with the fewest fillings to compare: [[cell, value]], null = contradiction
 function follow(p,D){for(const k of KS){const r=deduce(p,D,k,1);if(!r)return null;const a=[];r.d.forEach((x,c)=>{if(x!==D[c]&&one(x))a.push([c,val(x)])});if(a.length)return a;const f=deduce(p,D,k);if(f){const z=[];f.d.forEach((x,c)=>{if(x!==D[c]&&one(x))z.push([c,val(x)])});if(z.length)return z}}return[]}
@@ -977,7 +999,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-26.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-26.13";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1473,6 +1495,30 @@ const HELP=(()=>{
       const S=sc.getBoundingClientRect(),o=Math.min(c.getBoundingClientRect().bottom-S.bottom+10*z,b.getBoundingClientRect().top-S.top-6*z)/z;if(o>0)sc.scrollBy({top:o,behavior:still()?"auto":"smooth"})}}
   return{open,stop,zoom,zic,now,gold}})();
 // ---- End of the help ----
+// ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ----
+// The "?" lights up on the start screen, with a message, and at the start of every new puzzle, without one.
+// It ends in this game once the help was opened here, or after as many games as chosen on the start page.
+// dk-hin: number of games, "0" = off, missing = 5. dk-hn-<prefix>: games started so far, "x" = help was opened
+// Wordle names the button on the game screen "help"
+{const GB=$("hp")||$("help"),key=()=>"dk-hn-"+SX.p,most=()=>{const v=ls.get("dk-hin");return v===null?5:+v||0},done=()=>ls.get(key())==="x",count=()=>+ls.get(key())||0;
+const glow=b=>{b.classList.remove("hn-p");void b.offsetWidth;b.classList.add("hn-p");setTimeout(()=>b.classList.remove("hn-p"),3700)};
+// Is the button in sight, with no window above it? If not, look again later
+const free=b=>{const r=b.getBoundingClientRect();if(!r.width||document.hidden)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&b.contains(e)};
+let tm=0;const when=(b,ok,fn,n=40)=>{clearTimeout(tm);tm=setTimeout(()=>{if(done()||!ok())return;if(free(b))fn();else if(n)when(b,ok,fn,n-1)},900)};
+const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.remove("on")};
+const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);[GB,$("hp0")].forEach(b=>b.classList.remove("hn-p"));hush();return op.apply(this,arguments)};
+const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
+const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine<br>Anleitung und Bedienhilfen";
+  // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight; the tip points to the "?" (Jo, 2026-12-26)
+  const q=$("hp0"),b=q.parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1,h=q.getBoundingClientRect(),l=r.right/z-t.offsetWidth;
+  t.style.top=r.bottom/z+15+"px";t.style.left=l+t.offsetWidth/2+"px";t.style.setProperty("--hx",(h.left+h.width/2)/z-l+"px");glow($("hp0"))};
+const ng=newGame;newGame=function(){hush();if(!done()&&!(typeof busy!=="undefined"&&busy===true)){const n=count()+1,m=most();ls.set(key(),n);clearTimeout(tm);
+    // After "Rätsel bereit"
+    if(n<=m)tm=setTimeout(()=>when(GB,()=>true,()=>glow(GB)),1700)}
+  return ng.apply(this,arguments)};
+if(most())when($("hp0"),()=>!$("start").hidden&&count()<most(),hello)}
+// ---- End of the pointer to the help ----
 // The pictures of the help: always the small example HEX, drawn like the board
 function helpData(){const p=HEX,W=EL+4+1,F=c=>[(EL+c%4+.5)/W,(EL+(c/4|0)+.5)/W],B=(l,x=[],o)=>{const s=Array(24).fill(0);l.forEach(c=>s[c]=2);x.forEach(c=>s[c]=1);return boardSVG(p,s,Object.assign({u:40,nd:!cfg.df},o))},K=[hSv(weightS(2)),hSv(hG(0,1.3,G_X))];
   return{goal:["Setze Gewichte auf die Plätze, bis jede Summe am Rand stimmt.","Die Zahlen oben und links sagen, wie viel ein Gewicht zählt: für die Summe seiner Zeile die Zahl über seiner Spalte, für die Summe seiner Spalte die Zahl vor seiner Zeile.","Jedes Gewicht zählt also zweimal, einmal nach rechts und einmal nach unten. Rechts und unten stehen die Summen, die herauskommen müssen.","Im Beispiel liegen in der ersten Zeile Gewichte unter der 2 und der 3. Zusammen sind das 5.","<b>Geschafft:</b> Alle Summen stimmen, in den Zeilen und in den Spalten."],
@@ -1680,6 +1726,8 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-26.13":[{h:"Hinweis auf die Anleitung",t:"Das Fragezeichen leuchtet auf, bis du die Anleitung einmal geöffnet oder fünf Spiele begonnen hast. Wie lange, wählst du in den Einstellungen der Startseite."}],
+  "2026-12-26.12":[{h:"Schwer ist etwas schwerer",t:"In der Stufe Schwer musst du jetzt mehr Möglichkeiten miteinander vergleichen. Leicht, Mittel und das Tagesrätsel bleiben gleich."}],
   "2026-12-26.10":[{h:"„Zur Startseite“ geht wieder",t:"Auf Android schloss die Taste im Fenster „Geschafft!“ nur das Fenster. Jetzt führt sie sofort zur Startseite."}],
   "2026-12-26.9":[{h:"Ruhiger beim Drehen",t:"Drehst du das Handy, erscheint keine Queransicht mehr. Das Bild blendet kurz aus und steht dann wieder aufrecht."}],
   "2026-12-26.8":[{h:"Bitmuster mit Einsen und Nullen",t:"Die Perle von Bitmuster unten auf dem Startbildschirm zeigt jetzt 1 und 0."}],
