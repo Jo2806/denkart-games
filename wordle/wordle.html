@@ -719,8 +719,8 @@ html.hc .sx-r u{background:#000;opacity:1;height:4px;top:28px}html.hc .sx-r s{bo
 @keyframes sxx{from{transform:scaleX(0)}}@keyframes sxy{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){.sx-k i,.sx-b i{animation:none}}
 /* ---- High score lists (the same block in every game; Jo, 2026-12-24). Names and variables start with bl- ---- */
 :root{--bl-h:#36373b;--bl-hl:#4a4b50;--bl-x:#44464b;--bl-xl:#56585e;--bl-m:#c9b17a;--bl-mx:#1b1c1e;--bl-on:#c9b17a;--bl-onx:#1b1c1e;--bl-onb:#c9b17a;--bl-g:linear-gradient(100deg,#2a2519,#40371f);--bl-f:#c9b17a;--bl-p:#1b1c1e;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:1px}
-html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45}
-html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl-mx:#000;--bl-on:#fff4c2;--bl-onx:#000;--bl-onb:#000;--bl-g:#fff4c2;--bl-f:#000;--bl-p:#fff;--bl-1:#c9b17a;--bl-1x:#1b1c1e;--bl-2:#b9b7b1;--bl-2x:#1b1c1e;--bl-3:#8f6a45;--bl-3x:#fff;--bl-w:2px}
+html.lt{--bl-h:#e3e4e8;--bl-hl:#cfd0d6;--bl-x:#fff;--bl-xl:#cfd0d6;--bl-m:#d6b565;--bl-mx:#2a2210;--bl-on:#f8eed5;--bl-onx:#8a6516;--bl-onb:#b38a2c;--bl-g:#f8eed5;--bl-f:#b38a2c;--bl-p:#fff;--bl-1:#d0ab54;--bl-1x:#1b1c1e;--bl-2:#b5b6ba;--bl-2x:#1b1c1e;--bl-3:#b07845;--bl-3x:#1b1c1e}
+html.hc{--bl-h:#dcdcdc;--bl-hl:#000;--bl-x:#fff;--bl-xl:#000;--bl-m:#ffd60a;--bl-mx:#000;--bl-on:#fff4c2;--bl-onx:#000;--bl-onb:#000;--bl-g:#fff4c2;--bl-f:#000;--bl-p:#fff;--bl-1:#ecc038;--bl-1x:#1b1c1e;--bl-2:#cacaca;--bl-2x:#1b1c1e;--bl-3:#c98450;--bl-3x:#1b1c1e;--bl-w:2px}
 /* The dialog keeps its upper edge, so nothing moves under the finger when the lists differ in length */
 #hs{padding:calc(var(--st) + 8px) 12px calc(var(--bp) + var(--gapb,0px) + 16px);align-items:flex-start}
 #hs .hbox{display:flex;flex-direction:column;max-width:480px;padding:0;overflow:hidden;background:var(--bg);text-align:left}
@@ -869,7 +869,7 @@ const hex=a=>"#"+a.map(x=>x.toString(16).padStart(2,"0")).join(""),num=h=>{let x
 const HELP=new Set("#24303d #2b3846 #355270 #3b5b7c #2f4257 #40658c #4d78a3 #e0eaf6 #cfdded #a9c9ed #98bce4 #cbdff5 #8fb7e3 #3a70ab #e4f0ff #10294a".split(" "));
 // Always the same: right (green) and almost right (ochre) in Wordle, the yellow of Kontrast. Red is never mapped, so wrong stays red
 const KEEP=new Set("#4f7a5a #4e9a5f #a98a3f #c9a133 #ffc400 #ffd60a #fff4c2 #000000 #e8b21e".split(" "));
-// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water; and gold, silver and bronze of the high score lists (bl-1 to bl-3), the same everywhere (Jo, 2026-12-27)
+// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water; and gold, silver and bronze of the high score lists (bl-1 to bl-3), see MED
 const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",FIX=PG==="paketto"?/^--(k[0-9x]|ck|wa|bl-[123]x?)$/:/^--(c-[a-z]+|g[0-9]|ck|wa|bl-[123]x?)$/;
 // Variables whose blue is a mark with a name in the rules (Zehnerpaare: "Blau sind alle Zahlen, die dazu passen"), not a help
 const OWN=/^--tp[lvt]$/;
@@ -917,6 +917,9 @@ const YE=/^--(gold|sel|gs-g|gs-ln|dmg|dmm|br|cgs|sr|bl-f|bl-onb|bl-onx|a2|gw1)$/
 const SY=s=>s.replace(/#ffd60a/gi,"#f0cd62").replace(/#ffc400/gi,"#ecba45");
 function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.hc\b/.test(sel.replace(/:not\(\.hc\)/g,"")))return m;const y=/background[^;]*(#ffd60a|--gs-m\b|--main|--gold\b)/.test(body)&&!/^\s*--/.test(body)||/(\.m-|\.dt\.|\bi\.|\.s-)[cp]\b/.test(sel);
   return sel+"{"+SY(body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";"))+"}"})}
+// Gold, silver and bronze of the high score lists: a little cooler or warmer in each theme, so that they go with it, but always clearly these three metals (Jo, 2026-12-27). First Dunkel, then Hell
+const MED={saphir:["#d6c38c","#b3bccd","#b5815e","#d3b568","#b1bbcc","#b9835c"],smaragd:["#cdb06a","#b3bfb8","#b37f4a","#cfae58","#b0bcb5","#b57e48"],amethyst:["#d8bd88","#c0bbc9","#b98063","#d4b26a","#bfbac7","#bb8161"],petrol:["#d3c083","#aec1c4","#b68059","#d0b362","#afbfc3","#b98256"],espresso:["#d8b56a","#c6beb2","#c08050","#d2a84e","#bdb5a9","#bb7a48"],titan:["#d2c290","#b9c2cc","#b18463","#d2b872","#b2bcc7","#b8865f"],kontrast:["#f0cd62","#d4d4d4","#c98450"]};
+const medals=(t,l)=>{const m=(MED[t]||[]).slice(l?3:0);return m.length?"html:root{"+m.slice(0,3).map((c,i)=>"--bl-"+(i+1)+":"+c+"!important;--bl-"+(i+1)+"x:#1b1c1e!important").join(";")+"}":""};
 // Chosen keys as in Anthrazit: a tool is filled, a color or a digit gets a frame
 const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#f0cd62}.r.hc .day .rib{background:#f0cd62;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}html.hc{--okn:#7fe39a;--okt:#5fd08040}html.hc .kt.k1{fill:#000}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *){--tx:#000;--gold:#000;background:#f0cd62;border-color:#f0cd62;color:#000;box-shadow:none}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *) b{color:#000}html.hc:not(#x) :is(#cols .on,.nb.on,.pb.on[data-c],#lo.on){background:#3a3000;border-color:#f0cd62;box-shadow:inset 0 0 0 2px #f0cd62}";
 // The plain color under the metal is needed: iOS paints the status bar with the background color of the page, without one it turns white
@@ -962,7 +965,7 @@ function state(){const th=get("dk-th"),t=get("dk-thm");return th==="contrast"?{t
 function apply(){const old=now;now=state();const on=T[now.t]||now.t==="kontrast"&&!now.lt;if(old.on)back();now.on=!!on;R.dataset.dkt=now.t;M=new Map();SRC=new Set();OUT=new Set();
   if(!ST.length)D.querySelectorAll("style").forEach(e=>ST.push([e,e.textContent]));
   if(on||old.on)for(const[e,s]of ST)e.textContent=!on?s:now.t==="kontrast"?hcd(s):sheet(s,T[now.t],now.lt);
-  const x=!on?"":now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"";if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
+  const x=!on?"":(now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"")+medals(now.t,now.lt);if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
   const b=D.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b&&now.t==="kontrast"&&!now.lt)b.content="black-translucent";if(on)watch()}
 apply();
 // A page from the back-forward cache may be older than the setting
@@ -1106,7 +1109,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.3";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2022,6 +2025,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-27.4":[{h:"Podest passt zum Theme",t:"Gold, Silber und Bronze in der Bestenliste sind jetzt fein auf jedes Theme abgestimmt."}],
   "2026-12-27.3":[{h:"Hinweis macht schneller Platz",t:"Die Sprechblase zum Fragezeichen verschwindet, sobald du eine andere Taste drückst."}],
   "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."},{h:"Podest in Gold, Silber und Bronze",t:"In den Bestenlisten sehen die ersten drei Plätze jetzt in jedem Theme gleich aus."}],
   "2026-12-27.1":[{h:"Acht Themes, hell und dunkel",t:"In den Einstellungen der Startseite wählst du dein Theme, zum Beispiel Saphir, Smaragd oder Titan, jeweils dunkel oder hell. Es gilt auch hier."},{h:"Kontrast besser lesbar",t:"Im Theme Kontrast stehen auf grünen Feldern jetzt weiße Buchstaben."}],

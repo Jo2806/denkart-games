@@ -24,7 +24,7 @@ const hex=a=>"#"+a.map(x=>x.toString(16).padStart(2,"0")).join(""),num=h=>{let x
 const HELP=new Set("#24303d #2b3846 #355270 #3b5b7c #2f4257 #40658c #4d78a3 #e0eaf6 #cfdded #a9c9ed #98bce4 #cbdff5 #8fb7e3 #3a70ab #e4f0ff #10294a".split(" "));
 // Always the same: right (green) and almost right (ochre) in Wordle, the yellow of Kontrast. Red is never mapped, so wrong stays red
 const KEEP=new Set("#4f7a5a #4e9a5f #a98a3f #c9a133 #ffc400 #ffd60a #fff4c2 #000000 #e8b21e".split(" "));
-// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water; and gold, silver and bronze of the high score lists (bl-1 to bl-3), the same everywhere (Jo, 2026-12-27)
+// Colors of a motif, by the name of the variable: pictures (Hanjie), packets, stars, water; and gold, silver and bronze of the high score lists (bl-1 to bl-3), see MED
 const PG=(/([a-z]+)\.html$/.exec(location.pathname)||[])[1]||"",FIX=PG==="paketto"?/^--(k[0-9x]|ck|wa|bl-[123]x?)$/:/^--(c-[a-z]+|g[0-9]|ck|wa|bl-[123]x?)$/;
 // Variables whose blue is a mark with a name in the rules (Zehnerpaare: "Blau sind alle Zahlen, die dazu passen"), not a help
 const OWN=/^--tp[lvt]$/;
@@ -72,6 +72,9 @@ const YE=/^--(gold|sel|gs-g|gs-ln|dmg|dmm|br|cgs|sr|bl-f|bl-onb|bl-onx|a2|gw1)$/
 const SY=s=>s.replace(/#ffd60a/gi,"#f0cd62").replace(/#ffc400/gi,"#ecba45");
 function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.hc\b/.test(sel.replace(/:not\(\.hc\)/g,"")))return m;const y=/background[^;]*(#ffd60a|--gs-m\b|--main|--gold\b)/.test(body)&&!/^\s*--/.test(body)||/(\.m-|\.dt\.|\bi\.|\.s-)[cp]\b/.test(sel);
   return sel+"{"+SY(body.split(";").map(d=>{const i=d.indexOf(":"),p=d.slice(0,i).trim();if(KV.has(p)||y&&p==="color")return d;if(YE.test(p))return p+":#ffd60a";if(p==="color-scheme")return p+":dark";return d.replace(/#[0-9a-fA-F]{3,6}\b/g,h=>turn(h,p))}).join(";"))+"}"})}
+// Gold, silver and bronze of the high score lists: a little cooler or warmer in each theme, so that they go with it, but always clearly these three metals (Jo, 2026-12-27). First Dunkel, then Hell
+const MED={saphir:["#d6c38c","#b3bccd","#b5815e","#d3b568","#b1bbcc","#b9835c"],smaragd:["#cdb06a","#b3bfb8","#b37f4a","#cfae58","#b0bcb5","#b57e48"],amethyst:["#d8bd88","#c0bbc9","#b98063","#d4b26a","#bfbac7","#bb8161"],petrol:["#d3c083","#aec1c4","#b68059","#d0b362","#afbfc3","#b98256"],espresso:["#d8b56a","#c6beb2","#c08050","#d2a84e","#bdb5a9","#bb7a48"],titan:["#d2c290","#b9c2cc","#b18463","#d2b872","#b2bcc7","#b8865f"],kontrast:["#f0cd62","#d4d4d4","#c98450"]};
+const medals=(t,l)=>{const m=(MED[t]||[]).slice(l?3:0);return m.length?"html:root{"+m.slice(0,3).map((c,i)=>"--bl-"+(i+1)+":"+c+"!important;--bl-"+(i+1)+"x:#1b1c1e!important").join(";")+"}":""};
 // Chosen keys as in Anthrazit: a tool is filled, a color or a digit gets a frame
 const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#f0cd62}.r.hc .day .rib{background:#f0cd62;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}html.hc{--okn:#7fe39a;--okt:#5fd08040}html.hc .kt.k1{fill:#000}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *){--tx:#000;--gold:#000;background:#f0cd62;border-color:#f0cd62;color:#000;box-shadow:none}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *) b{color:#000}html.hc:not(#x) :is(#cols .on,.nb.on,.pb.on[data-c],#lo.on){background:#3a3000;border-color:#f0cd62;box-shadow:inset 0 0 0 2px #f0cd62}";
 // The plain color under the metal is needed: iOS paints the status bar with the background color of the page, without one it turns white
@@ -117,7 +120,7 @@ function state(){const th=get("dk-th"),t=get("dk-thm");return th==="contrast"?{t
 function apply(){const old=now;now=state();const on=T[now.t]||now.t==="kontrast"&&!now.lt;if(old.on)back();now.on=!!on;R.dataset.dkt=now.t;M=new Map();SRC=new Set();OUT=new Set();
   if(!ST.length)D.querySelectorAll("style").forEach(e=>ST.push([e,e.textContent]));
   if(on||old.on)for(const[e,s]of ST)e.textContent=!on?s:now.t==="kontrast"?hcd(s):sheet(s,T[now.t],now.lt);
-  const x=!on?"":now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"";if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
+  const x=!on?"":(now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"")+medals(now.t,now.lt);if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
   const b=D.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b&&now.t==="kontrast"&&!now.lt)b.content="black-translucent";if(on)watch()}
 apply();
 // A page from the back-forward cache may be older than the setting
