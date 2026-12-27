@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the demo version (demo.css, demo.js) into the start page and every game, and keeps the numbers right: games, variants, sizes.
 
-The numbers are counted in the games themselves (GRP = list of types, SZK = sizes) and written into index.html (KD for "Über Denkart",
+The numbers are counted in the games themselves (GRP = list of types, SZK = sizes) and written into index.html (KD for "Entdecken",
 NUM for "Vollversion freischalten" and the purchase window). The games get them from the start page (dk-num).
 
 Run it after changing demo.css or demo.js, and whenever a game, a variant or a size is added or removed. Then raise the version of every
@@ -10,6 +10,7 @@ KD, the markers of both blocks and a place in DAYS (demo.js).
 
 einbauen.py --pruefen changes nothing and fails if a number or a block is out of date."""
 import re
+import subprocess
 import sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
@@ -56,9 +57,10 @@ if set(folders) - set(games):
     print('Not in KD, so not counted:', *sorted(set(folders) - set(games)))
 count = {g: types(g) for g in games}
 num = [len(games), sum(count.values()), max(map(sizes, games))]
-# The headings of the cards in "Über Denkart" are written by hand
-wrong = [f'{g}: "{n}" on its card, the game has {count[g]}'
-         for g, n in re.findall(r"kinds\('(\w+)','(\d+) Spiel(?:art|variant)en'", idx) if int(n) != count[g]]
+# The lists of variants in "Entdecken" (GI) are written by hand
+rows = dict(re.findall(r"^(\w+):\['(.*)", idx, re.M))
+wrong = [f'{g}: {n} variants in GI, the game has {count[g]}'
+         for g in games if (n := rows[g].count("['")) != count[g]]
 
 old = []
 for g in ['start', *games]:
@@ -78,4 +80,6 @@ if old:
     print('Out of date:' if CHECK else 'Changed:', *old)
 if wrong:
     print('Correct by hand in index.html:', *wrong, sep='\n  ')
-sys.exit(bool(wrong or CHECK and old))
+# The intro shows the same numbers
+intro = subprocess.run([sys.executable, R / 'gemeinsam/intro/einbauen.py', *sys.argv[1:]]).returncode
+sys.exit(bool(wrong or intro or CHECK and old))
