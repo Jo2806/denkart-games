@@ -1,6 +1,6 @@
 # Texts that can be translated
 
-The app is German. Since 2026-12-27 its texts are being prepared for translations (planned: English and Spanish, then Japanese and French). Nothing is translated yet and there is no choice of language; that comes when Jo says so.
+The app is German. Since 2026-12-27 its texts are being prepared for translations (planned: English and Spanish, then French, Japanese and Korean). Nothing is translated yet and there is no choice of language; that comes when Jo says so.
 
 **The German text is the key.** It stays where it is used, only inside `$t()`. So a page reads as before, a text without a translation shows in German, and a German text that is changed makes its old translation invalid by itself (`--pruefen` names it).
 
