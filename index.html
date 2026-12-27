@@ -499,7 +499,7 @@ return{LIST,state,apply,
 <div id="inw" data-fix role="dialog" aria-modal="true" aria-label="Intro"></div>
 <script>
 // Shows ueber/intro.html, a page of its own, over the start page. INTRO.open() again from "Entdecken", INTRO.close() ends it.
-const INTRO=(()=>{const V="447bbd7f",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
+const INTRO=(()=>{const V="270cf6a4",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
 // The ground: top, middle, bottom, bowl. Light in every theme, in Dunkel too (Jo, 2026-12-27: same intensity, only another color)
 const GR={anthrazit:["251,244,230","236,220,192","207,174,132","196,157,112"],titan:["239,241,243","214,219,224","170,180,189","152,163,173"],saphir:["238,245,255","204,224,253","146,184,239","124,166,229"],smaragd:["235,248,241","199,231,214","133,198,167","106,183,148"],
   amethyst:["248,241,254","230,215,245","197,168,224","182,148,212"],petrol:["232,248,250","192,230,236","116,197,209","83,181,195"],espresso:["238,227,220","227,202,185","204,156,124","191,137,100"],kontrast:["255,255,255","255,255,255","240,240,240","240,205,98"]};
@@ -758,7 +758,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.27';
+const APP_VER='2026-12-27.28';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
