@@ -2252,11 +2252,11 @@ function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelecto
     const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return ttSize(1)}
   ttSize((q.getBoundingClientRect().left-8-t.left)/t.width)}
 // The title is laid out large and only drawn smaller, in the size of the wordmark on the start page (.logo there), so neither the buttons nor the card move (Jo, 2026-12-27).
-// On a tablet in landscape it stands alone on the left half and gets three quarters of its layout size.
+// On a tablet in landscape it stands alone on the left half and gets 60 % of its layout size, always well clear of the card.
 function ttSize(max){const h1=$("start").querySelector("h1"),wide=matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches,W=innerWidth,H=innerHeight,
-  px=H<=680?Math.min(40,Math.max(34,H*.06)):Math.min(48,Math.max(38,W*.12)),k=wide?.75:px/parseFloat(getComputedStyle(h1).fontSize);
+  px=H<=680?Math.min(40,Math.max(34,H*.06)):Math.min(48,Math.max(38,W*.12)),k=wide?.6:px/parseFloat(getComputedStyle(h1).fontSize);
   // A long name stays on one line and gets smaller where it needs to, so the card has the same place in every language
-  const st=$("start").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h1.querySelector(".l1"));const t=r.getBoundingClientRect(),end=wide?$("start").querySelector(".blk").getBoundingClientRect().left-24:st.right-(t.left-st.left);max=Math.min(max,(end-t.left)/t.width);
+  const st=$("start").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h1.querySelector(".l1"));const t=r.getBoundingClientRect(),end=wide?$("start").querySelector(".blk").getBoundingClientRect().left-56:st.right-(t.left-st.left);max=Math.min(max,(end-t.left)/t.width);
   h1.style.transformOrigin=wide?"0 50%":"0 calc(100% - "+getComputedStyle(h1).paddingBottom+")";h1.style.scale=Math.min(1,max,k).toFixed(3)}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
