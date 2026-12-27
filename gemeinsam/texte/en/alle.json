@@ -61,7 +61,7 @@
  "Unregelmäßige Bereiche statt Boxen": "Irregular regions instead of boxes",
  "Killer": "Killer",
  "Käfige mit Summen, kaum Vorgaben": "Cages with sums, hardly any givens",
- "Errate das gesuchte Hauptwort. Nach jedem Versuch zeigen Farben, welche Buchstaben stimmen.": "Guess the hidden noun. After each guess, colors show which letters are right.",
+ "Errate das gesuchte Hauptwort. Nach jedem Versuch zeigen Farben, welche Buchstaben stimmen.": "Guess the hidden word. After each guess, colors show which letters are right.",
  "Ein Wort, Länge und Versuche frei wählbar": "One word, choose the length and number of guesses",
  "Wort des Tages": "Word of the Day",
  "Ein festes Wort pro Tag, für alle gleich": "One fixed word per day, the same for everyone",
@@ -783,5 +783,7 @@
  "Text kopieren": "Copy text",
  "Ohne Mailprogramm: Text kopieren und senden an {a}": "No mail app? Copy the text and send it to {a}",
  "Kopiert ✓": "Copied ✓",
- "Kopieren geht hier nicht": "Copying isn’t possible here"
+ "Kopieren geht hier nicht": "Copying isn’t possible here",
+ "KATZENUDELINSEL##Kachel": "FROSTAPPLETABLE",
+ "UND##Kachel": "AND"
 }

@@ -4,6 +4,7 @@
 // Without a cached copy (first visit) the page comes from the network and is cached.
 const CACHE = "wordle-page";
 const PAGE = new URL("wordle.html", self.location).href;
+const WORDS_EN = new URL("words-en.js", self.location).href;
 
 async function fromNet() {
   const res = await fetch(PAGE, { cache: "no-cache" });
@@ -24,6 +25,17 @@ self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener("fetch", e => {
   const req = e.request;
+  // The list of English words, so that it also works offline. Its address carries a version (?v=)
+  if (req.url.startsWith(WORDS_EN)) {
+    e.respondWith((async () => {
+      const c = await caches.open("wordle-words"), hit = await c.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) { for (const k of await c.keys()) await c.delete(k); await c.put(req, res.clone()); }
+      return res;
+    })());
+    return;
+  }
   if (req.method !== "GET" || req.mode !== "navigate" || req.url.split(/[?#]/)[0] !== PAGE) return;
   e.respondWith((async () => {
     const hit = await (await caches.open(CACHE)).match(PAGE);

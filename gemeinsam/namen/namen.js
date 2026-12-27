@@ -26,6 +26,8 @@ function put(){
   if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
   all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",$t("{name} auswählen",{name:n(g)}))});
   all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
+  // The words on the pictures of Wordle and Denki
+  if(TXT.lang!=="de"){const q=$t("KATZENUDELINSEL##Kachel");all('.tile[data-g="wordle"] .pic text,#dkbd a[data-g="wordle"] text',(e,i)=>{e.textContent=q[i%15]});all('.tile[data-g="denki"] .pic text,#dkbd a[data-g="denki"] text',e=>{e.textContent=$t("UND##Kachel")})}
   all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
 put();
 // Back from the settings the page may come out of the browser's memory with the old names

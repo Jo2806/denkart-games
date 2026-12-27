@@ -40,7 +40,9 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 
 - Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
 - English (2026-12-27): `en/`, every page. Names of the games: third entry in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language.
-- Still German in English: the version history ("Was ist neu") and the words of Wordle with its keyboard and the example in its help.
+- Still German in English: the version history ("Was ist neu") and the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
+- Wordle in English: `WL` = language of the words. Answers (`WORDS`), keyboard (`KEYS`), examples (`DEMO`, `helpData()`) in `wordle.html`; `words-en.js` holds the 86,000 words that count as a guess, loaded only in English, source and licence in `words-en-LICENSE.txt`. Any word is allowed, also plurals. Word of the day, its series and the saved round are kept per language.
+- The words on the tiles of Wordle and Denki are set in `put()` of `namen.js`.
 - A new German text needs its English one in the same pull request; `--pruefen` names what is missing.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.
