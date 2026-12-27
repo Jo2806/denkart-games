@@ -20,6 +20,7 @@ const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // With few favourites it takes more copies: at least 10 pearls on each side. "Hauptmenü" alone or with a single favourite stands there once
 const n=GM.length,C=n>2?Math.ceil(10/n):0;rw.classList.toggle("one",n<2);rw.classList.toggle("two",two);
 rw.innerHTML=[...Array(2*C+1).keys()].map(k=>GM.map(([id,name,svg])=>'<div class="bd-ti"><a draggable="false" data-g="'+id+'" href="'+url(id)+'"'+(k===C?id===CUR?' aria-current="page"':"":' tabindex="-1" aria-hidden="true"')+'><span class="bd-pc">'+svg+'</span><span class="bd-rg"></span><b>'+(id==="menu"?name:DKN.w(id))+"</b></a></div>").join("")).join("");
+DKN.pics();
 const T=[...rw.children],A=T.map(t=>t.firstChild),home=two?0:C*n+n-1;
 let on=null,tm=0,seen=0,go=null;
 const step=()=>T[1]?T[1].offsetLeft-T[0].offsetLeft:T[0].offsetWidth;

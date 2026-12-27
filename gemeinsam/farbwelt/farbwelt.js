@@ -106,15 +106,20 @@ const SW=/^(schiffe|sudoku|kakuro|skyline)$/.test(PG)?"Weiß":/^(akari|bruecken|
 function word(s){const st=now;return s.replace(WX,(m,p,w,e)=>{const i={g:0,v:1,b:2,s:3}[w[0].toLowerCase()];let o;if(st.t==="kontrast"){if(i!==3||!SW)return m;o=SW}else{if(i===3)return m;o=WD[st.t][st.lt?1:0][i];if("gvb"[i]===o[0].toLowerCase()&&o!=="Grün"&&["Gold","Violett","Blau"][i]===o)return m}
   if(e)o=({Gold:"Golden",Türkis:"Türkisfarben",Petrol:"Petrolfarben"}[o]||o)+e;return p+(w[0]===w[0].toUpperCase()?o:o.toLowerCase())})}
 // The same in the other languages. WO: the words to look for, i(word): 0 gold, 1 violet, 2 blue, 3 black, to(color, word, text before it): the word for the new color.
-// Spanish and French words agree with their noun, so the new word takes gender and number of the old one
+// Spanish and French words agree with their noun, so the new word takes gender and number of the old one.
+// Japanese and Korean: the new word is a noun, so an adjective ("青い枠", "파란 칸") becomes "金色の枠", "금색 칸"
 const LG=get("dk-lang"),
   ES={Blau:["azul","azul","azules","azules"],Gold:["dorado","dorada","dorados","doradas"],Türkis:["turquesa","turquesa","turquesas","turquesas"],Violett:["morado","morada","morados","moradas"],Grün:["verde","verde","verdes","verdes"],Petrol:["petróleo","petróleo","petróleo","petróleo"],Braun:["marrón","marrón","marrones","marrones"],Weiß:["blanco","blanca","blancos","blancas"],Gelb:["amarillo","amarilla","amarillos","amarillas"]},
   FR={Blau:["bleu","bleue","bleus","bleues"],Gold:["doré","dorée","dorés","dorées"],Türkis:["turquoise","turquoise","turquoises","turquoises"],Violett:["violet","violette","violets","violettes"],Grün:["vert","verte","verts","vertes"],Petrol:["pétrole","pétrole","pétrole","pétrole"],Braun:["marron","marron","marron","marron"],Weiß:["blanc","blanche","blancs","blanches"],Gelb:["jaune","jaune","jaunes","jaunes"]},
-  WO={en:{of:/\b(gold(?:en)?|purple|blue|black)\b/gi,i:w=>"gpb".indexOf(w[0]),to:o=>({Blau:"blue",Gold:"gold",Türkis:"turquoise",Violett:"purple",Grün:"green",Petrol:"teal",Braun:"brown",Weiß:"white",Gelb:"yellow"})[o]},
+  JA={Blau:"青",Gold:"金",Türkis:"水",Violett:"紫",Grün:"緑",Petrol:"青緑",Braun:"茶",Weiß:"白",Gelb:"黄"},
+  KO={Blau:"파란색",Gold:"금색",Türkis:"청록색",Violett:"보라색",Grün:"초록색",Petrol:"진청록색",Braun:"갈색",Weiß:"흰색",Gelb:"노란색"},
+  WO={ja:{of:/[金紫青黒]色|青[いく]|黒い|^[金黒]$/g,i:w=>"金紫青".indexOf(w[0]),to:(o,w)=>JA[o]+(w[1]?"色":"")+({い:"の",く:"に"}[w[1]]||"")},
+  ko:{of:/(?:금|보라|파란|검은)색|파랗게|(?:파란|검은)(?= |$)/g,i:w=>"금보파".indexOf(w[0]),to:(o,w)=>KO[o]+(w==="파랗게"?"으로":"")},
+  en:{of:/\b(gold(?:en)?|purple|blue|black)\b/gi,i:w=>"gpb".indexOf(w[0]),to:o=>({Blau:"blue",Gold:"gold",Türkis:"turquoise",Violett:"purple",Grün:"green",Petrol:"teal",Braun:"brown",Weiß:"white",Gelb:"yellow"})[o]},
   // "azul" does not show the gender: "línea azul" becomes "línea de color dorado"
   es:{of:/\b(dorad[oa]s?|morad[oa]s?|azul(?:es)?|negr[oa]s?)\b/gi,i:w=>"dma".indexOf(w[0]),to:(o,w,v)=>w[0]==="a"&&ES[o][0]!==ES[o][1]?(/(^|\b(en|color)\s|[^\wáéíóúñ,\s]\s*)$/i.test(v)?"":"de color ")+ES[o][0]:ES[o][(/as?$/.test(w)?1:0)+(/s$/.test(w)?2:0)]},
   fr:{of:/\b(doré|violet(?=te|s|\b)|bleu|noir)((?:te)?e?s?)(?![\wà-ÿ])/gi,i:w=>"dvb".indexOf(w[0]),to:(o,w)=>FR[o][(/(ée|te|ue|re)s?$/.test(w)?1:0)+(/s$/.test(w)?2:0)]}}[LG];
-const WB={en:/^black$/,es:/^negr/,fr:/^noir/}[LG];
+const WB={en:/^black$/,es:/^negr/,fr:/^noir/,ja:/^黒/,ko:/^검/}[LG];
 function wordOf(s){const st=now;return s.replace(WO.of,(m,...a)=>{const w=m.toLowerCase(),i=WO.i(w),k=WB.test(w),at=a.find(x=>typeof x==="number");let o;
   if(st.t==="kontrast"){if(!k||!SW)return m;o=SW}else{if(k)return m;o=WD[st.t][st.lt?1:0][i];if(o===["Gold","Violett","Blau"][i])return m}
   o=WO.to(o,w,s.slice(0,at));return m[0]===m[0].toUpperCase()?o[0].toUpperCase()+o.slice(1):o})}
