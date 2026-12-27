@@ -954,6 +954,9 @@ function hcd(s){return s.replace(/([^{}]*)\{([^{}]*)\}/g,(m,sel,body)=>{if(!/\.h
 // Gold, silver and bronze of the high score lists: a little cooler or warmer in each theme, so that they go with it, but always clearly these three metals (Jo, 2026-12-27). First Dunkel, then Hell
 const MED={saphir:["#d6c38c","#b3bccd","#b5815e","#d3b568","#b1bbcc","#b9835c"],smaragd:["#cdb06a","#b3bfb8","#b37f4a","#cfae58","#b0bcb5","#b57e48"],amethyst:["#d8bd88","#c0bbc9","#b98063","#d4b26a","#bfbac7","#bb8161"],petrol:["#d3c083","#aec1c4","#b68059","#d0b362","#afbfc3","#b98256"],espresso:["#d8b56a","#c6beb2","#c08050","#d2a84e","#bdb5a9","#bb7a48"],titan:["#d2c290","#b9c2cc","#b18463","#d2b872","#b2bcc7","#b8865f"],kontrast:["#f0cd62","#d4d4d4","#c98450"]};
 const medals=(t,l)=>{const m=(MED[t]||[]).slice(l?3:0);return m.length?"html:root{"+m.slice(0,3).map((c,i)=>"--bl-"+(i+1)+":"+c+"!important;--bl-"+(i+1)+"x:#1b1c1e!important").join(";")+"}":""};
+// The red keys that end a game ("Spiel beenden", "Spiel abbrechen"): a red that goes with the theme (Jo, 2026-12-27). First Dunkel, then Hell. Red for wrong is not touched
+const END={saphir:["#97405a","#ad2f4d"],smaragd:["#96433f","#ab3a30"],amethyst:["#9e3b5e","#a92a54"],petrol:["#9c4650","#b0383f"],espresso:["#a53d33","#b5352a"],titan:["#8f4555","#a5384c"],kontrast:["#b3322a","#b3322a"]};
+const ending=(t,l)=>END[t]?"html:root .main.dng{background:"+END[t][l?1:0]+"!important;color:#fff!important"+(t==="kontrast"&&l?";border-color:#000!important":"")+"}":"";
 // Chosen keys as in Anthrazit: a tool is filled, a color or a digit gets a frame
 const HCX="html.hc .main.dng{background:#b3322a;color:#fff}.r.hc .day{background:#3a3000;border-color:#f0cd62}.r.hc .day .rib{background:#f0cd62;color:#000}html.hc #toast.hn-t{--hi:#000}html.hc{--c-rot:#ff4a3f;--c-gruen:#3fc46a;--c-blau:#4aa3ff;--c-lila:#b18aff;--c-braun:#b87333;--c-hell:#fff;--c-grau:#8a8a8a;--c-xg:#000}html.hc .is.ok:not(.c1):not(.cm) text{fill:#000}html.hc #board .t:is(.m-c,.m-h),html.hc .k:is(.s-c,.s-h,.s-m,.s-hm){color:#fff}html.hc #board .t.m-p,html.hc #demo .dt.p,html.hc .k:is(.s-p,.s-pm){color:#000}html.hc{--okn:#7fe39a;--okt:#5fd08040}html.hc .kt.k1{fill:#000}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *){--tx:#000;--gold:#000;background:#f0cd62;border-color:#f0cd62;color:#000;box-shadow:none}html.hc:not(#x) .pb.on:not([data-c]):not(#cols *) b{color:#000}html.hc:not(#x) :is(#cols .on,.nb.on,.pb.on[data-c],#lo.on){background:#3a3000;border-color:#f0cd62;box-shadow:inset 0 0 0 2px #f0cd62}";
 // The plain color under the metal is needed: iOS paints the status bar with the background color of the page, without one it turns white
@@ -999,7 +1002,7 @@ function state(){const th=get("dk-th"),t=get("dk-thm");return th==="contrast"?{t
 function apply(){const old=now;now=state();const on=T[now.t]||now.t==="kontrast"&&!now.lt;if(old.on)back();now.on=!!on;R.dataset.dkt=now.t;M=new Map();SRC=new Set();OUT=new Set();
   if(!ST.length)D.querySelectorAll("style").forEach(e=>ST.push([e,e.textContent]));
   if(on||old.on)for(const[e,s]of ST)e.textContent=!on?s:now.t==="kontrast"?hcd(s):sheet(s,T[now.t],now.lt);
-  const x=!on?"":(now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"")+medals(now.t,now.lt);if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
+  const x=(!on?"":(now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"")+medals(now.t,now.lt))+ending(now.t,now.lt);if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
   const b=D.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b&&now.t==="kontrast"&&!now.lt)b.content="black-translucent";if(on)watch()}
 apply();
 // A page from the back-forward cache may be older than the setting
@@ -1929,6 +1932,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-27.5":[{h:"Rote Tasten passen zum Theme",t:"„Spiel beenden“ und „Spiel abbrechen“ haben in jedem Theme ein passendes Rot. Das Rot für falsch bleibt gleich."}],
   "2026-12-27.4":[{h:"Podest passt zum Theme",t:"Gold, Silber und Bronze in der Bestenliste sind jetzt fein auf jedes Theme abgestimmt."}],
   "2026-12-27.3":[{h:"Hinweis macht schneller Platz",t:"Die Sprechblase zum Fragezeichen verschwindet, sobald du eine andere Taste drückst."}],
   "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."},{h:"Podest in Gold, Silber und Bronze",t:"In den Bestenlisten sehen die ersten drei Plätze jetzt in jedem Theme gleich aus."}],
