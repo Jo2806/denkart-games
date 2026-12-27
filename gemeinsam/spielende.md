@@ -16,7 +16,7 @@ Vorlage ist Wordle **v2026-12-22.2**. Solange diese Version nicht auf main ist, 
 ## Verhalten
 1. **Haus oben links** (`#bk`): gleiche Knopfgröße (40 × 40 px) und Position wie der Pfeil, Symbol 24 px (in Wordle 22 px), `aria-label="Zur Startseite"`. Die Funktion bleibt unverändert: Eine laufende Runde wird gespeichert, die Startseite bietet „Spiel fortsetzen“ an.
 2. **Das Haus steht nur für die Startseite.** Der Pfeil „Zurück“ zum Rückgängigmachen eines Zuges (`#un`) bleibt, wie er ist.
-3. **Zeitpunkt:** Leiste und Knöpfe erscheinen zusammen mit dem Ergebnisfenster, also erst nach dem Feuerwerk. Sie liegen dahinter und sind nach dem Schließen sofort da, egal ob per ✕ oder Tipp daneben.
+3. **Zeitpunkt:** Leiste und Knöpfe erscheinen zusammen mit dem Ergebnisfenster, also erst nach der Erfolgsanimation und dem Feuerwerk (`cheer(done)`, siehe `gemeinsam/erfolg/`). Sie liegen dahinter und sind nach dem Schließen sofort da, egal ob per ✕ oder Tipp daneben.
 4. **Ergebnisleiste:** links der Ausgang („Gelöst“, „Gewonnen“, „Verloren“), in der Mitte gold das Wichtigste (in Rätseln die Zeit), rechts „▲ Ergebnis“. Ein Tipp öffnet dasselbe Ergebnisfenster wieder, beliebig oft. Es wird dabei **kein** zweiter Eintrag in der Bestenliste angelegt.
 5. **Knöpfe:** links „Startseite“ mit Haus als Zweitknopf, rechts der goldene Hauptknopf, beide gleich breit. Er heißt wie im Ergebnisfenster und macht dasselbe: „Neues Rätsel“, im Duell „Neues Duell“, in Wordle „Neue Runde“.
 6. **Kein neues Spiel möglich** (Tagesrätsel, Wort des Tages): nur **ein** Knopf „Startseite“, volle Breite und gold.

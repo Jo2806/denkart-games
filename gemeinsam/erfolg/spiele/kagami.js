@@ -1,0 +1,3 @@
+// Spiegel: "Lichtpuls". Ein heller Lichtpunkt rast den Strahl entlang, jeder Brillant blitzt auf, wenn er vorbeikommt.
+const bea=()=>({b:q("path.kbm").map(e=>poly(ptsOf(e,5),CS*.6)),C:q("g.kr").map(e=>({e,...box(e)})),M:q("path.mr").map(e=>({e,...box(e)}))});
+const make=()=>{const Z=bea(),D=2000;Z.C.forEach(c=>{c.t=1e9;Z.b.forEach(p=>{for(let d=0;d<=p.n;d+=6){const a=p.at(d);if(Math.hypot(a[0]-c.cx,a[1]-c.cy)<9){c.t=Math.min(c.t,d/p.n*D);break}}});c.g=W(c.e)});return{d:D+800,f(t){if(t<D+100)Z.b.forEach(p=>comet(p,t/D*p.n,90,6,1,"#fff"));Z.C.forEach(c=>{const b=bump((t-c.t)/700);mv(c.g,{s:1+.3*b});star(c.cx,c.cy,CS*.85*b,b,"#fff",.4);glow(c.cx,c.cy,CS*.8,b*.5)})}}};

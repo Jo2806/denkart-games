@@ -1,0 +1,8 @@
+// Brücken: "Licht über die Brücken". Von einer Insel aus läuft ein Licht über alle Brücken. Jede Insel hüpft kurz, wenn es ankommt.
+const isl=()=>{const I=q("g.is").map(e=>{const b=e.getBBox(),f=map(e.parentNode),[x,y]=f(b.x,b.y),[X,Y]=f(b.x+b.width,b.y+b.height);return{e,x,y,w:X-x,h:Y-y,cx:(x+X)/2,cy:(y+Y)/2}}),L=q("line.bl").map(e=>{const b=ptsOf(e,1e4);return{e,p:b}}),U=[];const at=p=>I.findIndex(i=>Math.abs(i.cx-p[0])<i.w*.45&&Math.abs(i.cy-p[1])<i.h*.45);
+  L.forEach(l=>{const a=at(l.p[0]),b=at(l.p[l.p.length-1]);if(a<0||b<0)return;const o=U.find(u=>u[0]===a&&u[1]===b);if(o)o[2].push(l.p);else U.push([a,b,[l.p]])});
+  const T=I.map(()=>1e9);T[0]=0;const v=.42,ed=[];for(let k=0;k<I.length;k++)U.forEach(([a,b])=>{const d=Math.hypot(I[a].cx-I[b].cx,I[a].cy-I[b].cy)/v;if(T[a]+d<T[b])T[b]=T[a]+d;if(T[b]+d<T[a])T[a]=T[b]+d});
+  // The light runs in the middle of the bridge, also where it does not start at the centre of a large island
+  U.forEach(([a,b,L])=>{const m=j=>[0,1].map(z=>L.reduce((s,p)=>s+(j?p[p.length-1]:p[0])[z],0)/L.length);let p=[m(0),m(1)];if(T[a]>T[b]){[a,b]=[b,a];p.reverse()}ed.push({p:poly(p),t:T[a],v})});I.forEach((i,k)=>i.t=T[k]>1e8?0:T[k]);return{I,ed,U}};
+const make=()=>{const{I,ed}=isl(),m=Math.max(...I.map(i=>i.t)),k=m>2000?2000/m:1;I.forEach(i=>{i.g=W(i.e);i.m=Math.min(i.w,i.h)});
+  return{d:m*k+750,f(t){ed.forEach(e=>{const d=(t/k-e.t)*e.v;if(d>0&&d<e.p.n+40)comet(e.p,d,40,4.5,cl((e.p.n+40-d)/40),"#fff")});I.forEach(i=>{const u=(t-i.t*k)/480,b=bump(u);mv(i.g,{s:1+.2*b});const g=i.m*mix(0,.45,out(u));rr(i.x-g,i.y-g,i.w+2*g,i.h+2*g,i.m/2+g,b*.9,K.g,2)})}}};
