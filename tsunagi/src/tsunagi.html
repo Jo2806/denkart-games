@@ -1571,10 +1571,17 @@ function mv(e,o){if(!mvd.has(e))mvd.set(e,1);const{x:X=0,y:Y=0,s=1,sx=s,sy=s,r=0
   if(a!==undefined)e.style.opacity=a}
 function op(e,a){if(!mvd.has(e))mvd.set(e,2);e.style.opacity=a}
 function clean(){cancelAnimationFrame(raf);raf=0;for(const[e,m]of mvd){if(m===2);else if(e._b)e.removeAttribute("transform");else{e.style.transform=e.style.transformOrigin=e.style.zIndex=""}e.style.opacity=""}mvd.clear();wr.forEach(g=>{if(g.parentNode){while(g.firstChild)g.parentNode.insertBefore(g.firstChild,g);g.remove()}});wr=[];cv&&cv.remove();cv=null}
-function run(make,el,here){clean();B=el;if(getComputedStyle(B).position==="static")B.style.position="relative";cols();const my=++seq,w=B.offsetWidth,h=B.offsetHeight;
+// The game may draw its board again while the animation runs (a hint that fades, a turned device, a bar that comes): then the parts are taken anew and it goes on where it was.
+// own: the animation itself has the board drawn again (Netzwerk) and looks after its parts; prev: the animation before the board changed
+function run(make,el,here){clean();B=el;const my=++seq,t0=performance.now();let A,w,h,no=0;
+const old=()=>Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1||!A.own&&(wr.some(g=>!g.isConnected)||[...mvd.keys()].some(e=>!e.isConnected));
+const set=()=>{clean();if(getComputedStyle(B).position==="static")B.style.position="relative";cols();w=B.offsetWidth;h=B.offsetHeight;
   cv=document.createElement("canvas");DPR=Math.min(3,devicePixelRatio||1);cv.width=(w+2*PAD)*DPR;cv.height=(h+2*PAD)*DPR;cv.setAttribute("aria-hidden","true");cv.style.cssText=`position:absolute;left:${-PAD}px;top:${-PAD}px;width:${w+2*PAD}px;height:${h+2*PAD}px;max-width:none;pointer-events:none;z-index:6;margin:0`;x=cv.getContext("2d");
-  const A=make({w,h,cx:w/2,cy:h/2});B.append(cv);const t0=performance.now();
-  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(cv&&!cv.isConnected&&B.isConnected)B.append(cv);if(t>=A.d||!cv||!B.isConnected||!here()||Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}raf=requestAnimationFrame(f)})(t0);return A.d}
+  A=make({w,h,cx:w/2,cy:h/2,prev:A});B.append(cv)};
+  set();
+  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(t>=A.d||!cv||!B.isConnected||!here()){clean();return}
+    try{if(old()&&no++<20)set();else if(!cv.isConnected)B.append(cv)}catch(e){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}
+    raf=requestAnimationFrame(f)})(t0);return A.d}
 return{run,stop(){seq++;clean()},cl,io,out,bump,fade,mix,back,rnd,q,box,css,rgb,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2,get x(){return x},get B(){return B}}})();
 // ---- What this game shows: gemeinsam/erfolg/spiele/<game>.js ----
 const WIN=(E=>{const{cl,io,out,bump,fade,mix,back,rnd,q,box,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2}=E,WH="#fff";
@@ -1596,9 +1603,9 @@ const net=()=>{const g=G,k=g.K,f=map(E.B.querySelector("svg")),pd=padOf(P),X=(x,
 // From then on the board itself shows the faces (glad), so they stay
 const face=(p,a,z,bl)=>{const w=CS*.64,h=CS*.44,x=E.x,e=K.l?"#fff":"#1b1c1e",k=back(a);x.save();x.translate(p.x,p.y);x.scale(z,z*cl(k,.01,1.1));rr(-w/2,-h/2,w,h,CS*.06,1,p.c);x.fillStyle=e;for(const s of[-1,1]){x.beginPath();x.ellipse(s*w*.17,-h*.14,CS*.035,CS*.045*bl,0,0,PI2);x.fill()}ring(0,0,w*.2,CS*.045,1,e,.25*Math.PI,.75*Math.PI);x.restore()};
 // "Verbindung anzeigen" off: the board is still grey. The light then turns on the cables on its way (litTo), so the current runs only once
-const make=()=>{const N=net(),D=Math.min(170,2100/N.m),t0=litTo<Infinity?450:0,d=t0+N.m*D+2100;let pc=N.parts();const color=()=>N.fc.forEach(p=>{const o=pc.find(o=>o.i===p.i);if(o)p.c=getComputedStyle(o.e).color});color();
+const make=s=>{const N=net(),D=Math.min(170,2100/N.m),t0=s.prev?s.prev.t0:litTo<Infinity?450:0,d=t0+N.m*D+2100;let pc=N.parts();const color=()=>N.fc.forEach(p=>{const o=pc.find(o=>o.i===p.i);if(o)p.c=getComputedStyle(o.e).color});color();
   const again=()=>{const c=E.x.canvas;render();E.B.append(c);pc=N.parts();color()},step=k=>{if(litTo===Infinity||k<=litTo)return;litTo=k>=N.m?Infinity:k;again()};
-  return{d,f(T){const t=T-t0;if(t>=0)step(Math.floor(t/D));if(!glad&&t>N.m*D+1400){glad=K.l?"#fff":"#1b1c1e";again()}N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
+  return{d,t0,own:true,f(T){const t=T-t0;if(pc.some(p=>!p.g.isConnected)){pc=N.parts();color()}if(t>=0)step(Math.floor(t/D));if(!glad&&t>N.m*D+1400){glad=K.l?"#fff":"#1b1c1e";again()}N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
   N.ed.forEach(e=>{const u=t/D-e.t;if(u>0&&u<2){const A=e.a.n,B=e.b.n,L=A+B,v=cl(u-.9)*L,w=cl(u)*L,a=cl(2-u);line(e.a.cut(v,w),K.l?7:5,a,K.l?K.h:"#fff");line(e.b.cut(v-A,w-A),K.l?7:5,a,K.l?K.h:"#fff");if(u<1)glow(...(w<A?e.a.at(w):e.b.at(w-A)),13,.8)}});
   const hop=i=>bump((t-N.t[i][0]*D)/520);pc.forEach(p=>{const b=hop(p.i);mv(p.g,{s:1+.24*b});glow(p.cx,p.cy,CS*.75,b*.75)});
   N.fc.forEach((p,j)=>{const a=cl((t-N.t[p.i][0]*D)/220);if(a>0)face(p,a,1+.24*hop(p.i),Math.abs(t-N.m*D-1000-j*20%200)<70?.25:1)})}}};
@@ -1817,6 +1824,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.15":[{h:"Die Computer lachen",t:"Ist das Netz gelöst, laufen Daten vom Server durch die Leitungen. Jeder Computer, bei dem sie ankommen, lacht."}],
   "2026-12-27.11":[{h:"Neue Taste „Entsperren“",t:"Sie löst die Sperre von Feldern, durch Antippen oder Wischen. „Sperren“ sperrt jetzt nur noch. Es ist immer nur eine der beiden Tasten an, die andere ist dann grau."},{h:"Verbindung erst am Ende zeigen",t:"In den Einstellungen des Spiels kannst du „Verbindung anzeigen“ ausschalten. Dann bleibt alles grau, bis das Rätsel gelöst ist."}],
