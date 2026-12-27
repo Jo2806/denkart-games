@@ -189,6 +189,14 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 @media(max-height:620px){#mld textarea{height:92px}}
 @media(min-width:700px) and (min-height:700px){#mld .mf-b{zoom:1.25}}
 /* ---- End of the report ---- */
+/* ---- Cross of the windows (Jo, 2026-12-27): from gemeinsam/kreuz/, put in by einbauen.py. Do not change it here ---- */
+/* Round key of 36 px with a drawn cross, 44 px to tap. The sign ✕ in the button is only hidden, so no window has to change */
+button:is(.hx,.mf-x,[data-sx="x"]){position:relative!important;z-index:0;flex:none!important;width:44px!important;height:44px!important;margin:-4px!important;padding:0!important;background:none!important;border:0!important;border-radius:50%!important;box-shadow:none!important;font-size:0!important;color:var(--tx)!important}
+button:is(.hx,.mf-x,[data-sx="x"])::before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:50%;background:var(--tile);border:1px solid var(--line,var(--ln))}
+button:is(.hx,.mf-x,[data-sx="x"]):active::before{background:var(--line,var(--ln))}
+button:is(.hx,.mf-x,[data-sx="x"])::after{content:"";position:absolute;inset:12.5px;background:currentColor;--kz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");-webkit-mask:var(--kz) center/100% no-repeat;mask:var(--kz) center/100% no-repeat}
+html.hc button:is(.hx,.mf-x,[data-sx="x"])::before{border-width:2px}
+/* ---- End of the cross ---- */
 #abd[hidden],#abs[hidden]{display:none}#abd{padding-bottom:0;display:flex;flex-direction:column}
 .abp{width:100%;max-width:17em;margin:0 auto 14px;padding:10px 6px;border-radius:20px;background:var(--panel);border:var(--bw) solid var(--ln)}.abg{font-size:1.12em;line-height:1.4}#abd h3{margin:22px 0 10px;font:700 1.35em/1.15 var(--fd);letter-spacing:-.02em}
 /* variants: icons from one strip per game (ueber/arten-<game>.webp), a tap shows the rule above "Spielen" */
@@ -719,7 +727,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.15';
+const APP_VER='2026-12-27.16';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
