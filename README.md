@@ -37,7 +37,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `gemeinsam/hinweis/` | The pointer to the help: the "?" lights up for new players, one source for all games |
 | `gemeinsam/erfolg/` | The animation when a puzzle is solved: one toolbox for all games, one file per game in `spiele/` |
 | `gemeinsam/demo/` | The demo version: locks, hint, purchase window, one source for the start page and all games |
-| `gemeinsam/namen/` | The Japanese and German names of all games, one source for the start page and all games |
+| `gemeinsam/namen/` | The Japanese name of every game and one for each language of the app, one source for the start page and all games |
 | `gemeinsam/texte/` | The texts block for translations, one source for all prepared pages, see `gemeinsam/texte.md` |
 | `gemeinsam/farbwelt/` | The eight themes (Anthrazit, Saphir, Smaragd ...), one source for the start page and all games |
 | `gemeinsam/hochformat/` | Keeps the page upright when a phone is turned, one source for the start page and all games |

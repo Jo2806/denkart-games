@@ -105,12 +105,20 @@ const WX=/(^|[^\wäöüßÄÖÜ])(gold(?:en)?|violett|blau|schwarz)(e[nrsm]?)?(?
 const SW=/^(schiffe|sudoku|kakuro|skyline)$/.test(PG)?"Weiß":/^(akari|bruecken|kagami|denki|kakurasu|paketto|to|tsunagi)$/.test(PG)?"Gelb":"";
 function word(s){const st=now;return s.replace(WX,(m,p,w,e)=>{const i={g:0,v:1,b:2,s:3}[w[0].toLowerCase()];let o;if(st.t==="kontrast"){if(i!==3||!SW)return m;o=SW}else{if(i===3)return m;o=WD[st.t][st.lt?1:0][i];if("gvb"[i]===o[0].toLowerCase()&&o!=="Grün"&&["Gold","Violett","Blau"][i]===o)return m}
   if(e)o=({Gold:"Golden",Türkis:"Türkisfarben",Petrol:"Petrolfarben"}[o]||o)+e;return p+(w[0]===w[0].toUpperCase()?o:o.toLowerCase())})}
-// The same in the other languages, WO: [gold, violet, blue, black], words for the colors above and for the light digits or marks of Kontrast
-const LG=get("dk-lang"),WO={en:{of:/\b(gold(?:en)?|purple|blue|black)\b/gi,w:{Blau:"Blue",Gold:"Gold",Türkis:"Turquoise",Violett:"Purple",Grün:"Green",Petrol:"Teal",Braun:"Brown",Weiß:"White",Gelb:"Yellow"}}}[LG];
-function wordOf(s){const st=now;return s.replace(WO.of,m=>{const i="gpb".indexOf(m[0].toLowerCase()),k=/^black$/i.test(m);let o;
+// The same in the other languages. WO: the words to look for, i(word): 0 gold, 1 violet, 2 blue, 3 black, to(color, word, text before it): the word for the new color.
+// Spanish and French words agree with their noun, so the new word takes gender and number of the old one
+const LG=get("dk-lang"),
+  ES={Blau:["azul","azul","azules","azules"],Gold:["dorado","dorada","dorados","doradas"],Türkis:["turquesa","turquesa","turquesas","turquesas"],Violett:["morado","morada","morados","moradas"],Grün:["verde","verde","verdes","verdes"],Petrol:["petróleo","petróleo","petróleo","petróleo"],Braun:["marrón","marrón","marrones","marrones"],Weiß:["blanco","blanca","blancos","blancas"],Gelb:["amarillo","amarilla","amarillos","amarillas"]},
+  FR={Blau:["bleu","bleue","bleus","bleues"],Gold:["doré","dorée","dorés","dorées"],Türkis:["turquoise","turquoise","turquoises","turquoises"],Violett:["violet","violette","violets","violettes"],Grün:["vert","verte","verts","vertes"],Petrol:["pétrole","pétrole","pétrole","pétrole"],Braun:["marron","marron","marron","marron"],Weiß:["blanc","blanche","blancs","blanches"],Gelb:["jaune","jaune","jaunes","jaunes"]},
+  WO={en:{of:/\b(gold(?:en)?|purple|blue|black)\b/gi,i:w=>"gpb".indexOf(w[0]),to:o=>({Blau:"blue",Gold:"gold",Türkis:"turquoise",Violett:"purple",Grün:"green",Petrol:"teal",Braun:"brown",Weiß:"white",Gelb:"yellow"})[o]},
+  // "azul" does not show the gender: "línea azul" becomes "línea de color dorado"
+  es:{of:/\b(dorad[oa]s?|morad[oa]s?|azul(?:es)?|negr[oa]s?)\b/gi,i:w=>"dma".indexOf(w[0]),to:(o,w,v)=>w[0]==="a"&&ES[o][0]!==ES[o][1]?(/(^|\b(en|color)\s|[^\wáéíóúñ,\s]\s*)$/i.test(v)?"":"de color ")+ES[o][0]:ES[o][(/as?$/.test(w)?1:0)+(/s$/.test(w)?2:0)]},
+  fr:{of:/\b(doré|violet(?=te|s|\b)|bleu|noir)((?:te)?e?s?)(?![\wà-ÿ])/gi,i:w=>"dvb".indexOf(w[0]),to:(o,w)=>FR[o][(/(ée|te|ue|re)s?$/.test(w)?1:0)+(/s$/.test(w)?2:0)]}}[LG];
+const WB={en:/^black$/,es:/^negr/,fr:/^noir/}[LG];
+function wordOf(s){const st=now;return s.replace(WO.of,(m,...a)=>{const w=m.toLowerCase(),i=WO.i(w),k=WB.test(w),at=a.find(x=>typeof x==="number");let o;
   if(st.t==="kontrast"){if(!k||!SW)return m;o=SW}else{if(k)return m;o=WD[st.t][st.lt?1:0][i];if(o===["Gold","Violett","Blau"][i])return m}
-  o=WO.w[o];return m[0]===m[0].toUpperCase()?o:o.toLowerCase()})}
-const WQ=WO?/gold|purple|blue|black/i:/gold|violett|blau|schwarz/i;
+  o=WO.to(o,w,s.slice(0,at));return m[0]===m[0].toUpperCase()?o[0].toUpperCase()+o.slice(1):o})}
+const WQ=WO?new RegExp(WO.of.source,"i"):/gold|violett|blau|schwarz/i;
 // What scripts write: colors in attributes and words in texts. AT, TX remember the original, for a change of the theme
 const NA=["fill","stroke","stop-color","style","content"],SEL='[fill^="#"],[stroke^="#"],[stop-color^="#"],[style*="#"],[style*="rgb"]',OFF="svg.fl,[data-fix]",NOW="#wn,#wnv,#ab,[data-fix],script,style";let AT=new WeakMap(),TX=new WeakMap(),now={t:"anthrazit",lt:false},mo=null,own=null;const ST=[];
 function col(e,h,rec){h=h.toLowerCase();if(rec.has(h)||OUT.has(h)&&!SRC.has(h))return h;const o=one(T[now.t],now.lt,h);if(o!==h)rec.set(o,h);return o}
