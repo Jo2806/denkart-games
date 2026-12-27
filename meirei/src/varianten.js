@@ -14,9 +14,9 @@ const MD={
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
 const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Vorgaben"),["kasten","weg","luecke"]],[$t("Anderes Ziel"),["sammeln","zwei"]],[$t("Andere Befehle"),["wenn","unter"]],[$t("Ganz anders"),["fehler"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-// Sizes in cells (width x height). Two robots and the block need a little more room in Klein
-const SZ={klein:{n:$t("Klein"),w:4,h:4},mittel:{n:$t("Mittel##Größe"),w:6,h:6},gross:{n:$t("Groß"),w:7,h:8},mega:{n:$t("Mega"),w:8,h:10}},SZK=["klein","mittel","gross","mega"];
-const szOf=(m,z)=>z==="klein"&&(m==="zwei"||m==="unter")?[5,5]:[SZ[z].w,SZ[z].h],dimTx=p=>p.w+"×"+p.h;
+// Sizes in cells (width x height)
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:6,h:6},gross:{n:$t("Groß"),w:7,h:8},mega:{n:$t("Mega"),w:8,h:10}},SZK=["klein","mittel","gross","mega"];
+const szOf=(m,z)=>[SZ[z].w,SZ[z].h],dimTx=p=>p.w+"×"+p.h;
 // ---- Drawing: lines only, no filled areas (Jo, 2026-12-24) ----
 const f2=v=>(+v).toFixed(2),DV=[[0,-1],[1,0],[0,1],[-1,0]],DN4=[$t("hoch"),$t("rechts"),$t("runter"),$t("links")];
 const AR=(d,z)=>'<svg width="'+(z||20)+'" height="'+(z||20)+'" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate('+(d*90-90)+')" d="M-8 0H8M2-6l6 6-6 6"/></svg>';
