@@ -37,13 +37,15 @@ const sLn=d=>'<path class="qn" d="'+d+'"/>',sBx=(x,y,w,h,r)=>'<rect class="qb" x
 const S_SMALL=.88;
 // net: number of the net or -1, own: net the computer belongs to (Zwei Netze) or undefined
 const comp=(net,own)=>{const k=net<0?"":" l"+net;return'<g transform="scale('+S_SMALL+')"><g class="q'+(own===undefined?k:" l"+own)+'">'+S_FT+'</g><g class="q'+k+'">'+S_SCR+(net>=0&&(own===undefined||own===net)?S_TCK:"")+"</g></g>"};
+// A laughing computer on the solved board (Jo, 2026-12-27). ink: colour of eyes and mouth. The success animation draws the same face
+const glee=(net,ink)=>'<g transform="scale('+S_SMALL+')"><g class="q l'+net+'">'+S_FT+'</g></g><g class="q l'+net+'"><rect x="-.32" y="-.31" width=".64" height=".44" rx=".06" style="fill:currentColor;stroke:none"/>'+[-1,1].map(s=>'<ellipse cx="'+s*.109+'" cy="-.152" rx=".035" ry=".045" style="fill:'+ink+';stroke:none"/>').join("")+'<path d="M.0905 .0005A.128 .128 0 0 1-.0905 .0005" style="fill:none;stroke:'+ink+';stroke-width:.045;stroke-linecap:round"/></g>';
 const antenna=(net,n)=>'<g class="q'+(net<0?"":" l"+net)+'"><circle class="qb" r=".2"/>'+sLn("M-.28-.16A.32 .32 0 0 0-.28 .16M.28-.16A.32 .32 0 0 1 .28 .16")+'<text class="qt" y=".097">'+n+"</text></g>";
 const padOf=p=>p.mode==="randlos"?.32:.06,padMini=p=>p.mode==="randlos"?.2:.3;
 let clipN=0;
 // st: state per cell. opt: u = px per cell, mini (list), won, anim (start screen: the cells turn into place),
 // lit: only cells up to so many steps from the server are drawn as connected (-1: none, missing: all),
 // err, hin: sets of cells (wrong, just turned by a hint), trn: Map cell -> steps it has just been turned
-function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L:L0}=NW.light(p,g,rot),near=opt.lit===undefined||opt.lit===Infinity?null:opt.lit<0?[]:far(p,g,T),L=near?L0.map((l,c)=>near[c]<=opt.lit?l:l.map(()=>-1)):L0,pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L:L0}=NW.light(p,g,rot),near=opt.lit===undefined||opt.lit===Infinity?null:steps(p,g,T),L=near?L0.map((l,c)=>l.map((v,j)=>near[c][j]<=opt.lit?v:-1)):L0,pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
   const A=Array.from({length:K},(_,d)=>[Math.cos(d*2*Math.PI/K),Math.sin(d*2*Math.PI/K)]),at=(d,l)=>(A[d][0]*l).toFixed(3)+" "+(A[d][1]*l).toFixed(3),dirs=m=>[...Array(K).keys()].filter(d=>m>>d&1),col=n=>n<0?"":" l"+n;
   const own=new Map(p.own||[]),ra=radioOf(p),pr=new Map((p.pair||[]).flatMap(([a,b],i)=>[[a,i],[b,i]])),fx=new Set(p.fix||[]),wl=new Set(p.walls||[]),has=(q,c)=>q&&q.has(c),show=opt.won||opt.anim||mini;
   const hex=(c,r)=>"M"+[0,1,2,3,4,5].map(i=>{const a=Math.PI/6+i*Math.PI/3;return X(g.P[c][0]+Math.cos(a)*r)+" "+X(g.P[c][1]+Math.sin(a)*r)}).join("L")+"Z",
@@ -69,7 +71,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
     const si=p.srv.indexOf(c);
     if(si>=0)ic+=put(c,'<g class="q l'+si+'">'+S_SRV+"</g>",mini?1.15:1);
     else if(ra.has(c))ic+=put(c,antenna(L[c][0],ra.get(c)),mini?1.2:1);
-    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":comp(L[c][0],own.get(c)),mini?1.3:1);
+    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":opt.glad&&L[c][0]>=0?glee(L[c][0],opt.glad):comp(L[c][0],own.get(c)),mini?1.3:1);
     if(pr.has(c)){ic+=cell(c,"cp",mini?.08:.06,' stroke-width="'+f(mini?.07:.035)+'"');if(!mini)ic+='<text class="cpt" font-size="'+f(.21)+'" x="'+X(g.P[c][0]-.4)+'" y="'+X(g.P[c][1]-.245)+'">'+String.fromCharCode(65+pr.get(c))+"</text>"}
     if(!show&&fx.has(c))for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])ic+='<circle class="scw" cx="'+X(g.P[c][0]+a*.38)+'" cy="'+X(g.P[c][1]+b*.38)+'" r="'+f(.035)+'"/>';
     else if(!show&&st[c]&LK)ic+='<g transform="translate('+X(g.P[c][0]+(g.hex?.22:.37))+" "+X(g.P[c][1]-(g.hex?.4:.36))+") scale("+u.toFixed(2)+')"><rect class="lok" x="-.07" y="-.02" width=".14" height=".11" rx=".025"/><path class="loh" d="M-.042-.02V-.05A.042 .042 0 0 1 .042-.05V-.02"/></g>'}
@@ -81,6 +83,10 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
   for(const[e,v]of p.dio||[]){const[x,y,d]=mid(e);s+='<g transform="translate('+X(x)+" "+X(y)+") rotate("+(d*360/K+(v?180:0))+") scale("+(u*(mini?1.4:1)).toFixed(2)+')"><path class="dio" d="M-.1-.15L.16 0L-.1 .15Z"/></g>'}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ts'+(opt.won?" won":mini?" mini":"")+'"'+(p.mode==="randlos"?' style="overflow:hidden"':"")+">"+s+"</svg>"}
 // Steps from the server, along the cables
+// The same per cable, for cells with two cables that don't touch: [cell][cable]
+function steps(p,g,T){const K=g.K,w=T.map(l=>l.map(()=>1e9)),q=p.srv.map(c=>[c,0]),ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]])),wl=new Set(p.walls||[]);q.forEach(([c])=>w[c][0]=0);
+  for(const[c,j]of q){const go=(o,i)=>{if(w[o][i]===1e9){w[o][i]=w[c][j]+1;q.push([o,i])}};if(ra.has(c))go(ra.get(c),0);
+    for(let d=0;d<K;d++)if(T[c][j]>>d&1){const o=g.nb[c][d];if(o<0||wl.has(g.ce[c][d]))continue;const i=T[o].findIndex(m=>m>>(d+K/2)%K&1);if(i>=0)go(o,i)}}return w}
 function far(p,g,T){const w=Array(g.n).fill(0),seen=new Set(p.srv),q=[...p.srv],ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]]));
   while(q.length){const c=q.shift(),go=e=>{if(!seen.has(e)){seen.add(e);w[e]=w[c]+1;q.push(e)}};if(ra.has(c))go(ra.get(c));for(let d=0;d<g.K;d++)if(g.nb[c][d]>=0&&T[c].some(m=>m>>d&1)&&T[g.nb[c][d]].some(m=>m>>(d+g.K/2)%g.K&1))go(g.nb[c][d])}
   return w}
