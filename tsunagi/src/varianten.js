@@ -43,7 +43,7 @@ let clipN=0;
 // st: state per cell. opt: u = px per cell, mini (list), won, anim (start screen: the cells turn into place),
 // lit: only cells up to so many steps from the server are drawn as connected (-1: none, missing: all),
 // err, hin: sets of cells (wrong, just turned by a hint), trn: Map cell -> steps it has just been turned
-function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L:L0}=NW.light(p,g,rot),near=opt.lit===undefined||opt.lit===Infinity?null:opt.lit<0?[]:far(p,g,T),L=near?L0.map((l,c)=>near[c]<=opt.lit?l:l.map(()=>-1)):L0,pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L:L0}=NW.light(p,g,rot),near=opt.lit===undefined||opt.lit===Infinity?null:steps(p,g,T),L=near?L0.map((l,c)=>l.map((v,j)=>near[c][j]<=opt.lit?v:-1)):L0,pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
   const A=Array.from({length:K},(_,d)=>[Math.cos(d*2*Math.PI/K),Math.sin(d*2*Math.PI/K)]),at=(d,l)=>(A[d][0]*l).toFixed(3)+" "+(A[d][1]*l).toFixed(3),dirs=m=>[...Array(K).keys()].filter(d=>m>>d&1),col=n=>n<0?"":" l"+n;
   const own=new Map(p.own||[]),ra=radioOf(p),pr=new Map((p.pair||[]).flatMap(([a,b],i)=>[[a,i],[b,i]])),fx=new Set(p.fix||[]),wl=new Set(p.walls||[]),has=(q,c)=>q&&q.has(c),show=opt.won||opt.anim||mini;
   const hex=(c,r)=>"M"+[0,1,2,3,4,5].map(i=>{const a=Math.PI/6+i*Math.PI/3;return X(g.P[c][0]+Math.cos(a)*r)+" "+X(g.P[c][1]+Math.sin(a)*r)}).join("L")+"Z",
@@ -81,6 +81,10 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
   for(const[e,v]of p.dio||[]){const[x,y,d]=mid(e);s+='<g transform="translate('+X(x)+" "+X(y)+") rotate("+(d*360/K+(v?180:0))+") scale("+(u*(mini?1.4:1)).toFixed(2)+')"><path class="dio" d="M-.1-.15L.16 0L-.1 .15Z"/></g>'}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="ts'+(opt.won?" won":mini?" mini":"")+'"'+(p.mode==="randlos"?' style="overflow:hidden"':"")+">"+s+"</svg>"}
 // Steps from the server, along the cables
+// The same per cable, for cells with two cables that don't touch: [cell][cable]
+function steps(p,g,T){const K=g.K,w=T.map(l=>l.map(()=>1e9)),q=p.srv.map(c=>[c,0]),ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]])),wl=new Set(p.walls||[]);q.forEach(([c])=>w[c][0]=0);
+  for(const[c,j]of q){const go=(o,i)=>{if(w[o][i]===1e9){w[o][i]=w[c][j]+1;q.push([o,i])}};if(ra.has(c))go(ra.get(c),0);
+    for(let d=0;d<K;d++)if(T[c][j]>>d&1){const o=g.nb[c][d];if(o<0||wl.has(g.ce[c][d]))continue;const i=T[o].findIndex(m=>m>>(d+K/2)%K&1);if(i>=0)go(o,i)}}return w}
 function far(p,g,T){const w=Array(g.n).fill(0),seen=new Set(p.srv),q=[...p.srv],ra=new Map((p.radio||[]).flatMap(([a,b])=>[[a,b],[b,a]]));
   while(q.length){const c=q.shift(),go=e=>{if(!seen.has(e)){seen.add(e);w[e]=w[c]+1;q.push(e)}};if(ra.has(c))go(ra.get(c));for(let d=0;d<g.K;d++)if(g.nb[c][d]>=0&&T[c].some(m=>m>>d&1)&&T[g.nb[c][d]].some(m=>m>>(d+g.K/2)%g.K&1))go(g.nb[c][d])}
   return w}
