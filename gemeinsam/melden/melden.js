@@ -14,7 +14,7 @@ const MLD=(()=>{
   function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":get("dk-thm")||"anthrazit",lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
     const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
   const name=()=>game?DKN.n(game):$t("Allgemein");
-  const mail=()=>({to:TO,s:kind==="f"?$t("Denkart Games: Fehler ({g})",{g:name()}):$t("Denkart Games: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
+  const mail=()=>({to:TO,s:kind==="f"?$t("Logicosmos: Fehler ({g})",{g:name()}):$t("Logicosmos: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
   const keep=()=>put("dk-mld",txt.trim()?JSON.stringify({kind,txt,game}):null);
   const q=s=>el.querySelector(s);
   function form(){
