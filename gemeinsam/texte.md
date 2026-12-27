@@ -1,6 +1,6 @@
 # Texts that can be translated
 
-The app is German. Since 2026-12-27 there are English, Spanish and French translations, chosen in the settings of the start page (planned next: Japanese and Korean).
+The app is German. Since 2026-12-27 there are English, Spanish, French, Japanese and Korean translations, chosen in the settings of the start page.
 
 **The German text is the key.** It stays where it is used, only inside `$t()`. So a page reads as before, a text without a translation shows in German, and a German text that is changed makes its old translation invalid by itself (`--pruefen` names it).
 
@@ -45,6 +45,8 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 - Wordle in Spanish and French: the same, with `words-es.js` (366,000 words) and `words-fr.js` (182,000). No accents; Ñ is a letter of its own, Œ is OE.
 - Tone: Spanish "tú", French "tu". The JSON of French has narrow no-break spaces before ; ! ? and no-break spaces before : and inside « ». Color words only as dorado, morado, azul, negro and doré, violet, bleu, noir, otherwise the themes can't change them.
 - The words on the tiles of Wordle and Denki are set in `put()` of `namen.js`.
-- A new German text needs its English, Spanish and French one in the same pull request; `--pruefen` names what is missing.
+- Japanese and Korean (2026-12-27): `ja/`, `ko/`. Plurals have only `other`. Color words only as 金色, 紫色, 青色 (青い, 青く), 黒色 (黒い) and 금색, 보라색, 파란색 (파란, 파랗게), 검은색 (검은), otherwise the themes can't change them. With Japanese the choice of the names of the games is hidden, there is only one set. After {placeholders} avoid Korean particles that depend on the last sound (은/는, 이/가).
+- Wordle in Japanese: Hiragana, small kana count as large ones, the key がぱ shows the voiced kana. Korean: words are spelled out in the 24 basic letters (ㄲ = ㄱㄱ, ㅐ = ㅏㅣ, ㅘ = ㅗㅏ). `WORDS` holds the words as they are normally written, `spell()` gives the letters, `nm()` the way back. `words-ja.js` (126,000 readings), `words-ko.js` (184,000, letters written as a to x).
+- A new German text needs its English, Spanish, French, Japanese and Korean one in the same pull request; `--pruefen` names what is missing.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.
