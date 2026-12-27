@@ -98,15 +98,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #pal{display:flex;gap:4px;flex:none}#pal .pb{flex:1 1 auto;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.1}#pal .pb svg{width:22px;height:22px}
 /* The modes "Sperren" and "Entsperren" (Jo, 2026-12-27): each has a color of its own, for the lock on its key, the key while it is on and the frame
    around the board; the small locks on the cells have the color of "Sperren". The other key is grey meanwhile. The colors are written as hsl() so that
-   the themes don't map them: orange and blue are easy to tell apart also for people who hardly see red and green, and where the theme itself is blue, turquoise takes the place of blue.
+   the themes don't map them: copper and dove blue (chosen by Jo from five pairs) are easy to tell apart also for people who hardly see red and green.
    --lkc, --ulc: the colors, --lkt: the text on them */
-:root{--lkc:hsl(27 95% 60%);--ulc:hsl(212 95% 68%);--lkt:hsl(0 0% 7%)}html.lt,html.hc{--lkc:hsl(31 100% 37%);--ulc:hsl(217 85% 48%);--lkt:hsl(0 0% 100%)}
-html:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(170 65% 52%)}html.lt:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(176 100% 26%)}
-/* Kontrast in Dunkel (.hcd, set beside lkSet) */
-html.hc.hcd{--lkc:hsl(27 95% 60%);--ulc:hsl(212 95% 68%);--lkt:hsl(0 0% 7%)}
+:root{--lkc:hsl(25 50% 58%);--ulc:hsl(212 38% 64%);--lkt:hsl(0 0% 7%)}html.lt{--lkc:hsl(27 60% 43%);--ulc:hsl(212 38% 43%);--lkt:hsl(0 0% 100%)}
+/* Where the accent of the theme is blue: a soft green-blue. Petrol: a blue between its turquoise and the violet of the second net. Espresso: a brighter copper, clear of its brown. Copper keeps away from the red for wrong */
+html:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(165 32% 56%)}html.lt:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(170 48% 30%)}
+html[data-dkt=petrol]{--ulc:hsl(226 48% 72%)}html.lt[data-dkt=petrol]{--ulc:hsl(218 48% 46%)}
+html[data-dkt=espresso]{--lkc:hsl(23 56% 61%)}html.lt[data-dkt=espresso]{--lkc:hsl(25 70% 45%)}
+/* Kontrast, in Hell and in Dunkel (.hcd, set beside lkSet) */
+html.hc{--lkc:hsl(28 88% 35%);--ulc:hsl(214 75% 40%);--lkt:hsl(0 0% 100%)}html.hc.hcd{--lkc:hsl(29 85% 62%);--ulc:hsl(211 80% 70%);--lkt:hsl(0 0% 7%)}
 #app.lk1{--mdc:var(--lkc)}#app.lk2{--mdc:var(--ulc)}
 .lkI{color:var(--lkc)}.ulI{color:var(--ulc)}
-#app:is(.lk1,.lk2):not(.pz) .gs-tile::after{content:"";position:absolute;inset:0;z-index:1;border:4px solid var(--mdc);border-radius:inherit;pointer-events:none}
+#app:is(.lk1,.lk2):not(.pz) .gs-tile::after{content:"";position:absolute;inset:0;z-index:1;border:3px solid var(--mdc);border-radius:inherit;pointer-events:none}
 #app .gs-keys :is(#lo,#ul).on{background:var(--mdc)!important;border-color:var(--mdc)!important;color:var(--lkt)!important;box-shadow:none!important}#app .gs-keys :is(#lo,#ul).on :is(b,.ic){background:none!important;color:var(--lkt)!important}
 .hf .hf-ks span.on:has(.lkI){background:var(--lkc);border-color:var(--lkc);color:var(--lkt)}.hf .hf-ks span.on:has(.ulI){background:var(--ulc);border-color:var(--ulc);color:var(--lkt)}.hf-ks .on :is(.lkI,.ulI){color:inherit}
 @media(max-width:374px){#pal .pb{font-size:11px}#pal .pb svg{width:20px;height:20px}}
