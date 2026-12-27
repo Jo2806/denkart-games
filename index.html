@@ -144,8 +144,9 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 @media(max-height:900px){.hm:has(>#inst:not([hidden])) .gw{padding-bottom:16px}}
 @media(max-height:760px) and (max-width:699px){.hm:has(>#inst:not([hidden])) .logo{font-size:36px;margin-bottom:14px}.hm:has(>#inst:not([hidden])) .pic svg{height:auto;max-height:clamp(44px,calc((100svh - 480px)/2),118px)}.hm:has(>#inst:not([hidden])) #inst{margin-bottom:12px}}
 #ordr{width:100%;box-sizing:border-box}
-/* Full version (Jo, 2026-12-27): the games and their groups stand in the middle between the title and the footer. The free height is shared equally above the title, above the games and below the groups; 12 px is the least */
-html:not(.dm-on) .hm .logo{margin-bottom:auto}html:not(.dm-on) .hm .gw{padding:12px 0}@media(max-height:680px){html:not(.dm-on) .hm .gw{padding:6px 0}}
+/* Full version (Jo, 2026-12-27): the games and their groups stand between the title and the footer, a little above the middle (exactly in the middle looked too low). The free height is shared out: 1/3 above the title, the rest 1 : 2 above the games and below the groups; 12 px is the least */
+html:not(.dm-on) .hm::before{content:"";flex:1 0 0}html:not(.dm-on) .hm .logo{margin-top:0;margin-bottom:0}html:not(.dm-on) .hm .gw{flex:2 0 auto;display:flex;flex-direction:column;margin:0;padding:12px 0}html:not(.dm-on) .hm .gw::before{content:"";flex:1 0 0}html:not(.dm-on) .hm .gw::after{content:"";flex:2 0 0}
+@media(max-height:680px){html:not(.dm-on) .hm .gw{padding:6px 0}}
 /* Demo version: the group "Vollversion freischalten" (#dmv) stands in the middle between the groups and the footer, the game of the day is gold and comes first */
 .dm-on .hm .gw{margin-bottom:0;padding-bottom:0}.dm-on .hm #dmv{position:relative;top:-3px;margin:auto 0}
 @media(max-height:680px){.dm-on .hm .pic svg{max-height:clamp(44px,calc((100svh - 450px)/2),118px)}}
@@ -751,7 +752,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.20';
+const APP_VER='2026-12-27.21';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1014,6 +1015,7 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-27.21":[{h:"Startseite noch ausgewogener",t:"In der Vollversion stehen die Spiele jetzt etwas höher, näher am Namen."}],
   "2026-12-27.20":[{h:"Startseite ausgewogener",t:"In der Vollversion stehen die Spiele jetzt in der Mitte zwischen dem Namen und den unteren Tasten."}],
   "2026-12-27.19":[{h:"Japanisch und Koreanisch",t:"Logicosmos gibt es jetzt in sechs Sprachen. Neu sind Japanisch und Koreanisch, auch mit eigenen Wörtern für Wordle. Du wählst die Sprache in den Einstellungen unter „Sprache der App“."}],
   "2026-12-27.18":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
