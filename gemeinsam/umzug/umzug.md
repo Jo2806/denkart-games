@@ -25,7 +25,7 @@ To put it back, insert these four parts into `index.html`:
 <div id="um1"><p class="n" style="margin:0 0 12px">Alles aus diesem Symbol kommt in eine Datei: Bestenlisten, Statistiken, Einstellungen und angefangene Rätsel.</p>
 <div class="gl"><div class="rw"><span>Gezählte Rätsel</span><em id="uma0"></em></div><div class="rw"><span>Einträge in Bestenlisten</span><em id="uma1"></em></div><div class="rw"><span>Bestenlisten</span><em id="uma2"></em></div><div class="rw"><span>Spiele mit Statistik</span><em id="uma3"></em></div><div class="rw"><span>Angefangene Rätsel</span><em id="uma4"></em></div></div>
 <button class="umk" id="ums">Jetzt sichern</button><button class="umk um2" id="umr">Sicherung zurückholen</button>
-<p class="n" id="umx" role="alert" style="margin:12px 0 0" hidden>Das ist keine Sicherung von Logicosmos. Es wurde nichts geändert.</p><p class="n" id="umf" role="alert" style="margin:12px 0 0" hidden>Das hat nicht geklappt. Auf diesem Gerät ist alles wie vorher.</p></div>
+<p class="n" id="umx" role="alert" style="margin:12px 0 0" hidden>Das ist keine Sicherung von Logitopia. Es wurde nichts geändert.</p><p class="n" id="umf" role="alert" style="margin:12px 0 0" hidden>Das hat nicht geklappt. Auf diesem Gerät ist alles wie vorher.</p></div>
 <div id="um2" hidden><p class="n" style="margin:0 0 12px"><b style="color:var(--tx)">Alles angekommen.</b> Das steht jetzt in diesem Symbol. Vergleiche die Zahlen mit dem alten Symbol:</p>
 <div class="gl"><div class="rw"><span>Gezählte Rätsel</span><em id="umn0"></em></div><div class="rw"><span>Einträge in Bestenlisten</span><em id="umn1"></em></div><div class="rw"><span>Bestenlisten</span><em id="umn2"></em></div><div class="rw"><span>Spiele mit Statistik</span><em id="umn3"></em></div><div class="rw"><span>Angefangene Rätsel</span><em id="umn4"></em></div></div><button class="umk" id="umo">Fertig</button></div>
 <input type="file" id="umi" accept=".txt,text/plain" aria-label="Sicherung auswählen" hidden></div><!-- /Umzug -->
@@ -59,13 +59,13 @@ To put it back, insert these four parts into `index.html`:
     else if(p==='dk-'||!played(L[p+'stat'])||played(L[p+'stat'])<played(F[p+'stat']))O[k]=v}return O},
   err=i=>{$('umx').hidden=i!=='umx';$('umf').hidden=i!=='umf'};
 $('umb').onclick=()=>{err();show('uma',sum(all()));$('um1').hidden=false;$('um2').hidden=true;sub('umb');$('prh').textContent=$('umb').textContent};
-$('ums').onclick=async()=>{err();const t=new Date(),n='logicosmos-'+[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-')+'.txt',
-  f=new File([JSON.stringify({logicosmos:1,at:t.toISOString(),d:all()})],n,{type:'text/plain'});
+$('ums').onclick=async()=>{err();const t=new Date(),n='logitopia-'+[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-')+'.txt',
+  f=new File([JSON.stringify({logitopia:1,at:t.toISOString(),d:all()})],n,{type:'text/plain'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 $('umr').onclick=()=>{err();$('umi').value='';$('umi').click()};
 $('umi').onchange=async()=>{const f=$('umi').files[0];if(!f)return;let x=null;try{x=obj(await f.text())}catch(e){}
-  if(!x||x.logicosmos!==1||!x.d||typeof x.d!=='object'){err('umx');return}
+  if(!x||(x.logitopia!==1&&x.logicosmos!==1/* files from 2026-12-27 */)||!x.d||typeof x.d!=='object'){err('umx');return}
   const L=all();try{const O=merge(L,x.d);for(const k in O)if(O[k]!==L[k])localStorage.setItem(k,O[k]);
     for(const k in O)if(localStorage.getItem(k)!==O[k])throw 0;
     show('umn',sum(all()));$('um1').hidden=true;$('um2').hidden=false;$('sbk').hidden=true}
