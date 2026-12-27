@@ -1289,11 +1289,11 @@ function setup(p,sz,lv,state,el,hn,pz){
   st=Array(G.E.length).fill(-1);if(state&&state.length===st.length)st=state.slice();
   hist=[];errs=new Set();hin=new Set();won=false;endOff();hl=-1;fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
-let CS=30;
+let CS=30,LS=30;
 function render(){
   // Long press: the piece of the way under the finger
   let cm=null;if(hl>=0&&!won){const pc=pieces(G,st),id=pc.id(hl);cm=new Set();st.forEach((v,e)=>{if(v===1&&pc.id(e)===id)cm.add(e)})}
-  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,err:errs,hin,won,cm});
+  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,lu:LS,err:errs,hin,won,cm});
   const sv=bd.querySelector("svg"),pd=padOf(P);sv.setAttribute("width",Math.round(CS*(G.W+2*pd)));sv.setAttribute("height",Math.round(CS*(G.H+2*pd)));
   // Counter = numbers with exactly as many sides on the way; while a piece is shown, its length instead
   let n=0,ok=0;P.cl.forEach((k,c)=>{if(k!=null){n++;if(RW.sides(G,st,c)===k)ok++}});
@@ -1301,7 +1301,9 @@ function render(){
   // "Prüfen" turns gold when the way is closed but the puzzle is not solved
   $("ck").classList.toggle("due",!won&&pieces(G,st).closed.length>=(P.two?2:1));
   $("un").disabled=!hist.length||won}
-function calcCS(){const bd=$("bd"),pd=padOf(P);CS=Math.max(10,Math.min((bd.clientWidth-16)/(G.W+2*pd),(bd.clientHeight-16)/(G.H+2*pd),Z>1?78:64))}
+// CS: side of a cell; LS: measure for lines and dots, on Waben and Fliesen the side of the square board of the same size
+function calcCS(){const bd=$("bd"),pd=padOf(P),q=P.mode==="waben"||P.mode==="fliesen"?SZ[gSz]:0,fit=(w,h,d)=>Math.max(10,Math.min((bd.clientWidth-16)/(w+2*d),(bd.clientHeight-16)/(h+2*d),Z>1?78:64));
+  CS=fit(G.W,G.H,pd);LS=q?Math.max(CS,fit(q.w,q.h,.16)):CS}
 let fitK="";function fit(){if(!P)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;render()}
 // ---- Input ----
 // Tap between two corners: cross, way, empty (Jo, 2026-12-24: the cross first, it is needed most often).
@@ -1800,6 +1802,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.25":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
