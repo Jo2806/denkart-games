@@ -21,7 +21,7 @@ SLOT = re.compile(r'/\*SPRACHEN\*/.*?/\*ENDE\*/', re.S)
 SKIP = [(A, B), (C, '// ---- End of the names ----'), ('// ---- Portrait only (Jo', '// ---- End of portrait only ----'), ('// ---- Themes (Jo', '// ---- End of the themes ----'),
         ('// ---- Messages (Jo', '// ---- End of the messages ----'), ('// ---- Help (Jo', '// ---- End of the help ----'), ('// ---- Pointer to the help (Jo', '// ---- End of the pointer to the help ----'),
         ('// ---- Demo version (Jo', '// ---- End of the demo version ----'), ('// ---- Start screen (Jo', '// ---- End of the start screen ----'), ('// ---- Band of the games (Jo', '// ---- End of the band ----'),
-        ('// ---- Success animation (Jo', '// ---- End of the success animation ----'),
+        ('// ---- Report a bug or a wish (Jo', '// ---- End of the report ----'), ('// ---- Success animation (Jo', '// ---- End of the success animation ----'),
         ('const KD=', '\n'), ('const PARTS=', '\n'), ('const WHATS_NEW={', '\n};'), ('const WN_PIC={', '\n};'), *((f'const {x}=', '\n') for x in ['WN_BANNER', 'WN_LIST', 'WN_HAND', 'WN_VER', 'WN_THEME', 'wIcon'])]
 # Shared blocks whose texts are not prepared yet. Take one out here once it is done
 OPEN = ['farbwelt/farbwelt.js']
@@ -30,7 +30,7 @@ PARTLY = []
 # Files with a list of texts, "text|text|...": the page shows them through TXT.t()
 DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
-NOT = {'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', '">Denk<tspan fill="', ' · © 2026 Denkart Games'}
+NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', '">Denk<tspan fill="', ' · © 2026 Denkart Games'}
 
 
 def literals(s, dead=None):
