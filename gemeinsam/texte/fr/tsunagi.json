@@ -62,5 +62,6 @@
  "Schalte Entsperren wieder aus, dann drehst du weiter.": "Désactive Déverrouiller, et tu peux de nouveau tourner.",
  "<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Verbindung anzeigen“ aus. Dann siehst du erst am Ende, was verbunden ist.": "<b>Plutôt sans aide ?</b> Dans les réglages de ce jeu, tu peux désactiver « Afficher la connexion ». Tu ne vois alors qu’à la fin ce qui est relié.",
  "<b>Entsperren</b> löst auf dieselbe Weise Sperren. Solange eine der beiden Tasten an ist, ist die andere grau.": "<b>Déverrouiller</b> libère les cases de la même façon. Tant que l’une des deux touches est active, l’autre est grise.",
+ "Das Spielfeld hat dann einen Rahmen in der Farbe der Taste.": "La grille a alors un cadre de la couleur de la touche.",
  "Entsperren": "Déverrouiller"
 }
