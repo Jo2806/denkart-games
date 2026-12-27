@@ -7,6 +7,14 @@ st.addEventListener("pointerdown",e=>{const r=e.target.closest(".df,.lens");if(!
 st.addEventListener("pointermove",e=>{if(!row||e.pointerId!==id)return;if(!on){if(Math.abs(e.clientX-x0)<8)return;on=true;row.setPointerCapture(id)}
   const b=near(e.clientX);if(b&&!b.classList.contains("on"))b.click()});
 for(const t of["pointerup","pointercancel"])st.addEventListener(t,e=>{if(e.pointerId===id)row=null})}
+// The example lies on a fan (Jo, 2026-12-27): behind it the next two game types of the list, with the same small pictures as there.
+// Every game writes the name of the chosen type into #mdn, that is the sign to look again. The Tagesrätsel has no picture of its own and is left out
+{const b=$("start").querySelector(".sbx"),f=document.createElement("span");f.className="fan";f.setAttribute("aria-hidden","true");b.before(f);f.append(b);let was;
+const draw=()=>{const P=typeof pvSvg==="function"?pvSvg:typeof kPv==="function"?kPv:typeof miniSVG==="function"?miniSVG:typeof mini==="function"?mini:exSVG,
+    now=typeof cfgMd==="string"?cfgMd:cfg.md,A=GRP.flatMap(g=>g[1]),i=A.indexOf(now);if(now===was||i<0)return;was=now;
+  const n=[...A.slice(i+1),...A.slice(0,i)].filter(k=>k!=="daily"&&k!=="tag").slice(0,2);
+  f.querySelectorAll(".fcd").forEach(c=>c.remove());b.insertAdjacentHTML("beforebegin",'<span class="fcd c2">'+P(n[1])+'</span><span class="fcd c1">'+P(n[0])+"</span>")};
+new MutationObserver(draw).observe($("mdn"),{childList:true});Promise.resolve().then(draw)}
 // In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
 // as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
 function barLow(){if(!document.documentElement.classList.contains("gt"))return;
