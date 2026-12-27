@@ -1270,7 +1270,7 @@ function newGame(){closeM();toast($t("Rätsel wird vorbereitet …"));setTimeout
   if(!p){toast($t("Kein Rätsel gefunden, bitte nochmal versuchen"));return}
   setup(p,dly?"mittel":cfg.sz,dly?"mittel":cfg.lv,null,0,0);toast($t("Rätsel bereit")+zTip("hj-zn"))},40)}
 function setup(p,sz,lv,state,el,hn,pz){
-  P=p;gSz=sz;gLv=lv;gMd=p.mode;col=tool=1;lc=-1;art=mz=null;preload(p.id).then(i=>{if(P===p){art=i;if(won)render()}}).catch(()=>{});
+  P=p;gSz=sz;gLv=lv;gMd=p.mode;col=tool=1;lc=-1;art=mz=null;artLoad(p);
   st=Array(P.v.length).fill(-1);if(state&&state.length===st.length)st=state.slice();clear();
   {const L=p.pal||[""],b=(t,n,i)=>'<button class="pb" data-c="'+t+'" aria-label="'+n+'">'+i+(L.length>3?"":"<span>"+n+"</span>")+"</button>";
    $("cols").innerHTML=L.map((c,i)=>b(i+1,c?CN[c]:$t("Fläche"),'<i class="sw0" style="--c:var(--'+(c?"c-"+c:"nf")+')"></i>')).join("")+b(0,$t("Kreuz"),'<svg class="swx" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.200 6.200l6.600 6.600m0-6.600l-6.600 6.600"/></svg>')}colUI();
@@ -1278,6 +1278,12 @@ function setup(p,sz,lv,state,el,hn,pz){
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 // art: sheet with the picture once it is loaded, mz: the mosaic of the solved puzzle, mzT: when its transition began, mzR: frame that is due
 let art=null,mz=null,mzT=0,mzR=0;
+// Loads the sheet. If that fails or hangs (no internet for a moment), it tries again and again as long as the puzzle is open: without the sheet there is no picture at the end
+let artT=0;
+function artLoad(p,n=0){clearTimeout(artT);if(P!==p||art||n&&$("app").hidden)return;const on=i=>{if(P!==p||art)return;clearTimeout(artT);art=i;if(won)render()},again=ms=>{if(P!==p||art)return;clearTimeout(artT);artT=setTimeout(()=>artLoad(p,n+1),ms)};
+  again(15000);preload(p.id).then(on,()=>again(Math.min(20000,1000*2**n)))}
+const artNow=()=>{if(P&&!art&&!$("app").hidden)artLoad(P)};
+addEventListener("online",artNow);document.addEventListener("visibilitychange",()=>{if(!document.hidden)artNow()});
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Puts the mosaic over the solved cells. A redraw (turning the device, another appearance) goes on where it was
 function mzShow(){const b=$("brd").querySelector(".npc");cancelAnimationFrame(mzR);if(!b||!art)return;
@@ -1394,15 +1400,16 @@ function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove(
 // Check: marks filled cells and crosses that don't belong where they are
 $("ck").onclick=()=>{if(won||pzAt)return;errs=new Set();P.v.forEach((v,i)=>{if(st[i]>0&&st[i]!==v||st[i]===0&&v)errs.add(i)});render();
   toast(!st.some(x=>x>=0)?$t("Du hast noch nichts eingetragen"):errs.size?$n(errs.size,"{n} Eintrag stimmt nicht","{n} Einträge stimmen nicht"):$t("Bisher stimmt alles"))};
-function fin(){if(won||!P.v.every((v,i)=>(st[i]>0?st[i]:0)===v))return;won=true;zOff();tEnd=Date.now();drag=null;
+function fin(){if(won||!P.v.every((v,i)=>(st[i]>0?st[i]:0)===v))return;won=true;zOff();tEnd=Date.now();drag=null;artNow();
   const bs=$("brd").querySelector("svg"),br=bs&&LY?bs.getBoundingClientRect():null,bz=br?br.width/LY.w:1,bp=br?[br.left+bz*LY.at.reduce((a,q)=>a+q[0],0)/LY.at.length,br.top+bz*LY.at.reduce((a,q)=>a+q[1],0)/LY.at.length,LY.C*bz]:null;render();if(bp)mzGlide(bp);ls.del("hj-game");
   const ms=tEnd-t0,k="hj-n-"+gLv,b="hj-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.hex?P.v.length:P.w,h:P.hex?1:P.h,m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
   const tip=hints?" "+$n(hints,"mit {n} Tipp","mit {n} Tipps"):"",n=dr&&dStreak(dr.o);
-  const html='<div class="hh"><h2>'+$t("Geschafft!")+'</h2><button class="hx">✕</button></div><div class="rar">'+(art?mzThumb(P,art):"")+'<div><b class="nm1">'+nameOf(P.id)+"</b><p>"+(P.day?$t("Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.",{d:dTxt(P.day),v:MD[gMd].n,t:fm1(ms),tip:tip})+" "+(dr.first?$n(n,"Serie: {n} Tag in Folge.","Serie: {n} Tage in Folge."):$t("Gewertet wird nur die erste Lösung des Tages.")):$t("Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.",{wo:((gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)),stufe:LV[gLv],t:fm1(ms),tip}))+"</p></div></div>"+(rank?'<div class="nhs">'+$t("Neuer Highscore")+" · "+$t("Platz {n}",{n:rank})+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">'+$t("Neues Rätsel")+"</button>")+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+$t("Zur Startseite")+"</button>";
+  const html='<div class="hh"><h2>'+$t("Geschafft!")+'</h2><button class="hx">✕</button></div><div class="rar">'+'<!--pic-->'+'<div><b class="nm1">'+nameOf(P.id)+"</b><p>"+(P.day?$t("Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.",{d:dTxt(P.day),v:MD[gMd].n,t:fm1(ms),tip:tip})+" "+(dr.first?$n(n,"Serie: {n} Tag in Folge.","Serie: {n} Tage in Folge."):$t("Gewertet wird nur die erste Lösung des Tages.")):$t("Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.",{wo:((gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)),stufe:LV[gLv],t:fm1(ms),tip}))+"</p></div></div>"+(rank?'<div class="nhs">'+$t("Neuer Highscore")+" · "+$t("Platz {n}",{n:rank})+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">'+$t("Neues Rätsel")+"</button>")+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+$t("Zur Startseite")+"</button>";
   const my=gid;clearTimeout(finT);
-  // the fireworks wait until most of the mosaic is there
-  finT=setTimeout(()=>{if(gid===my&&!$("app").hidden)cheer(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:$t("Gelöst"),w:fmt(ms),nw:P.day?"":$t("Neues Rätsel")})},matchMedia("(prefers-reduced-motion: reduce)").matches?1500:350)})},calm()?0:1700)}
+  // the light and the fireworks wait until most of the mosaic is there; for a picture that is still loading at most 3 seconds
+  const t1=Date.now(),go=()=>{if(gid!==my||$("app").hidden)return;const w=calm()?0:1700;if(!art&&Date.now()-t1<3000||art&&!calm()&&performance.now()-mzT<w-20){finT=setTimeout(go,100);return}
+    cheer(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html.replace("<!--pic-->",art?mzThumb(P,art):""),{l:$t("Gelöst"),w:fmt(ms),nw:P.day?"":$t("Neues Rätsel")})},calm()?1500:350)})};go()}
 // ---- Saving the running game ----
 function save(){if(!P||won)return;ls.set("hj-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st:drag?drag.old:st,el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("hj-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&Array.isArray(g.st)&&NAMES[g.p.id])return g}catch(e){}return null}
@@ -1570,10 +1577,17 @@ function mv(e,o){if(!mvd.has(e))mvd.set(e,1);const{x:X=0,y:Y=0,s=1,sx=s,sy=s,r=0
   if(a!==undefined)e.style.opacity=a}
 function op(e,a){if(!mvd.has(e))mvd.set(e,2);e.style.opacity=a}
 function clean(){cancelAnimationFrame(raf);raf=0;for(const[e,m]of mvd){if(m===2);else if(e._b)e.removeAttribute("transform");else{e.style.transform=e.style.transformOrigin=e.style.zIndex=""}e.style.opacity=""}mvd.clear();wr.forEach(g=>{if(g.parentNode){while(g.firstChild)g.parentNode.insertBefore(g.firstChild,g);g.remove()}});wr=[];cv&&cv.remove();cv=null}
-function run(make,el,here){clean();B=el;if(getComputedStyle(B).position==="static")B.style.position="relative";cols();const my=++seq,w=B.offsetWidth,h=B.offsetHeight;
+// The game may draw its board again while the animation runs (a hint that fades, a turned device, a bar that comes): then the parts are taken anew and it goes on where it was.
+// own: the animation itself has the board drawn again (Netzwerk) and looks after its parts; prev: the animation before the board changed
+function run(make,el,here){clean();B=el;const my=++seq,t0=performance.now();let A,w,h,no=0;
+const old=()=>Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1||!A.own&&(wr.some(g=>!g.isConnected)||[...mvd.keys()].some(e=>!e.isConnected));
+const set=()=>{clean();if(getComputedStyle(B).position==="static")B.style.position="relative";cols();w=B.offsetWidth;h=B.offsetHeight;
   cv=document.createElement("canvas");DPR=Math.min(3,devicePixelRatio||1);cv.width=(w+2*PAD)*DPR;cv.height=(h+2*PAD)*DPR;cv.setAttribute("aria-hidden","true");cv.style.cssText=`position:absolute;left:${-PAD}px;top:${-PAD}px;width:${w+2*PAD}px;height:${h+2*PAD}px;max-width:none;pointer-events:none;z-index:6;margin:0`;x=cv.getContext("2d");
-  const A=make({w,h,cx:w/2,cy:h/2});B.append(cv);const t0=performance.now();
-  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(cv&&!cv.isConnected&&B.isConnected)B.append(cv);if(t>=A.d||!cv||!B.isConnected||!here()||Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}raf=requestAnimationFrame(f)})(t0);return A.d}
+  A=make({w,h,cx:w/2,cy:h/2,prev:A});B.append(cv)};
+  set();
+  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(t>=A.d||!cv||!B.isConnected||!here()){clean();return}
+    try{if(old()&&no++<20)set();else if(!cv.isConnected)B.append(cv)}catch(e){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}
+    raf=requestAnimationFrame(f)})(t0);return A.d}
 return{run,stop(){seq++;clean()},cl,io,out,bump,fade,mix,back,rnd,q,box,css,rgb,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2,get x(){return x},get B(){return B}}})();
 // ---- What this game shows: gemeinsam/erfolg/spiele/<game>.js ----
 const WIN=(E=>{const{cl,io,out,bump,fade,mix,back,rnd,q,box,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2}=E,WH="#fff";
@@ -1582,8 +1596,11 @@ const cells=s=>q(s).map(e=>({e,...box(e)})),by=(L,f)=>[...L].sort((a,b)=>f(a)-f(
 const wave=(I,w,o)=>{const D=o.span||1200,L=o.len||520;return{d:D+L+(o.rest||250),f(t){for(const i of I){const u=(t-w(i)*D)/L;o.f(i,cl(u),u)}}}};
 const both=(...M)=>s=>{const L=M.map(m=>m(s));return{d:Math.max(...L.map(a=>a.d)),f(t){L.forEach(a=>t<a.d&&a.f(t))}}};
 // Nonogramm: "Glanz". Wenn das Mosaik fertig ist, zieht ein Lichtstreif schräg über die Steinchen.
-const mos=()=>{const c=E.B.querySelector(".npc canvas")||E.B.querySelector(".npc"),b=box(c);return{c,b,in:c.tagName==="CANVAS"?{x:b.x+b.w/12,y:b.y+b.h/12,w:b.w/1.2,h:b.h/1.2}:b}};
-const make=()=>{const m=mos(),o=document.createElement("canvas");o.width=m.c.width;o.height=m.c.height;return{d:2900,f(t){const u=io((t-800)/1500);if(t<800||t>2450)return;const g=o.getContext("2d");g.globalCompositeOperation="copy";g.drawImage(m.c,0,0);g.globalCompositeOperation="source-in";const L=o.width*2,p=mix(-.25,1.25,u),h=g.createLinearGradient(0,0,o.width,o.height);[[-.2,0],[-.04,.75],[.04,.75],[.2,0]].forEach(([d,a])=>h.addColorStop(cl(p+d),`rgba(255,255,255,${p+d<0||p+d>1?0:a})`));g.fillStyle=h;g.fillRect(0,0,o.width,o.height);E.x.drawImage(o,m.b.x,m.b.y,m.b.w,m.b.h)}}};
+// Ist das Bild nicht geladen (kein Internet), läuft er über die gelösten Kästchen, und sie hüpfen dabei.
+const pic=()=>E.B.querySelector(".npc canvas");
+const shine=c=>{const b=box(c),o=document.createElement("canvas");o.width=c.width;o.height=c.height;return{d:2900,f(t){const u=io((t-800)/1500);if(t<800||t>2450)return;const g=o.getContext("2d");g.globalCompositeOperation="copy";g.drawImage(c,0,0);g.globalCompositeOperation="source-in";const p=mix(-.25,1.25,u),h=g.createLinearGradient(0,0,o.width,o.height);[[-.2,0],[-.04,.75],[.04,.75],[.2,0]].forEach(([d,a])=>h.addColorStop(cl(p+d),`rgba(255,255,255,${p+d<0||p+d>1?0:a})`));g.fillStyle=h;g.fillRect(0,0,o.width,o.height);E.x.drawImage(o,b.x,b.y,b.w,b.h)}}};
+const hop=()=>{const I=cells(".npc svg>*"),b=box(E.B.querySelector(".npc")),w=wave(I,i=>((i.cx-b.x)/b.w+(i.cy-b.y)/b.h)/2,{span:1700,len:600,rest:600,f(i,u,r){const p=bump(u);i.g=i.g||W(i.e);mv(i.g,{s:1+.18*p});if(r>0&&r<1)rr(i.x,i.y,i.w,i.h,i.w*.2,p*.65,WH)}});return{d:2900,f(t){if(!pic())w.f(t)}}};
+const make=()=>{const c=pic();return c?shine(c):hop()};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;
@@ -1800,6 +1817,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.22":[{h:"Das Bild am Ende erscheint zuverlässig",t:"Lädt das Bild nicht gleich, versucht das Spiel es weiter, und Animation und Feuerwerk warten kurz darauf."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.9":[{h:"Kein Blinken mehr im Spiel",t:"Das Fragezeichen leuchtet nur noch auf dem Startbildschirm auf, nicht mehr während du spielst."}],
   "2026-12-27.8":[{h:"Neue Animation beim Lösen",t:"Ein Lichtstreif zieht schräg über dein fertiges Bild. Danach kommt wie immer das Feuerwerk dazu."}],

@@ -2,7 +2,7 @@
 """Puts the success animation into every game, right below the pointer to the help: erfolg.js with the part of the game from spiele/<game>.js.
 
 Run it after changing one of these files. Then raise the version of every game; those with a build.sh have to be built again.
-A game without a file in spiele/ gets nothing (Meirei: its robot walking to the goal is the animation)."""
+A game without a file in spiele/ gets nothing."""
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 H = Path(__file__).resolve().parent

@@ -1614,10 +1614,17 @@ function mv(e,o){if(!mvd.has(e))mvd.set(e,1);const{x:X=0,y:Y=0,s=1,sx=s,sy=s,r=0
   if(a!==undefined)e.style.opacity=a}
 function op(e,a){if(!mvd.has(e))mvd.set(e,2);e.style.opacity=a}
 function clean(){cancelAnimationFrame(raf);raf=0;for(const[e,m]of mvd){if(m===2);else if(e._b)e.removeAttribute("transform");else{e.style.transform=e.style.transformOrigin=e.style.zIndex=""}e.style.opacity=""}mvd.clear();wr.forEach(g=>{if(g.parentNode){while(g.firstChild)g.parentNode.insertBefore(g.firstChild,g);g.remove()}});wr=[];cv&&cv.remove();cv=null}
-function run(make,el,here){clean();B=el;if(getComputedStyle(B).position==="static")B.style.position="relative";cols();const my=++seq,w=B.offsetWidth,h=B.offsetHeight;
+// The game may draw its board again while the animation runs (a hint that fades, a turned device, a bar that comes): then the parts are taken anew and it goes on where it was.
+// own: the animation itself has the board drawn again (Netzwerk) and looks after its parts; prev: the animation before the board changed
+function run(make,el,here){clean();B=el;const my=++seq,t0=performance.now();let A,w,h,no=0;
+const old=()=>Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1||!A.own&&(wr.some(g=>!g.isConnected)||[...mvd.keys()].some(e=>!e.isConnected));
+const set=()=>{clean();if(getComputedStyle(B).position==="static")B.style.position="relative";cols();w=B.offsetWidth;h=B.offsetHeight;
   cv=document.createElement("canvas");DPR=Math.min(3,devicePixelRatio||1);cv.width=(w+2*PAD)*DPR;cv.height=(h+2*PAD)*DPR;cv.setAttribute("aria-hidden","true");cv.style.cssText=`position:absolute;left:${-PAD}px;top:${-PAD}px;width:${w+2*PAD}px;height:${h+2*PAD}px;max-width:none;pointer-events:none;z-index:6;margin:0`;x=cv.getContext("2d");
-  const A=make({w,h,cx:w/2,cy:h/2});B.append(cv);const t0=performance.now();
-  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(cv&&!cv.isConnected&&B.isConnected)B.append(cv);if(t>=A.d||!cv||!B.isConnected||!here()||Math.abs(B.offsetWidth-w)+Math.abs(B.offsetHeight-h)>1){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}raf=requestAnimationFrame(f)})(t0);return A.d}
+  A=make({w,h,cx:w/2,cy:h/2,prev:A});B.append(cv)};
+  set();
+  (function f(now){if(my!==seq)return;const t=Math.max(0,now-t0);if(t>=A.d||!cv||!B.isConnected||!here()){clean();return}
+    try{if(old()&&no++<20)set();else if(!cv.isConnected)B.append(cv)}catch(e){clean();return}x.setTransform(DPR,0,0,DPR,PAD*DPR,PAD*DPR);x.clearRect(-PAD,-PAD,w+2*PAD,h+2*PAD);try{A.f(t)}catch(e){clean();return}
+    raf=requestAnimationFrame(f)})(t0);return A.d}
 return{run,stop(){seq++;clean()},cl,io,out,bump,fade,mix,back,rnd,q,box,css,rgb,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2,get x(){return x},get B(){return B}}})();
 // ---- What this game shows: gemeinsam/erfolg/spiele/<game>.js ----
 const WIN=(E=>{const{cl,io,out,bump,fade,mix,back,rnd,q,box,K,glow,dot,ring,star,line,rr,text,sheen,poly,comet,ptsOf,map,W,mv,op,PI2}=E,WH="#fff";
@@ -1847,6 +1854,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.9":[{h:"Kein Blinken mehr im Spiel",t:"Das Fragezeichen leuchtet nur noch auf dem Startbildschirm auf, nicht mehr während du spielst."}],
   "2026-12-27.8":[{h:"Neue Animation beim Lösen",t:"Die Lok dampft, und am Ziel gehen Ringe und kleine Sterne auf. Danach kommt wie immer das Feuerwerk dazu."}],
