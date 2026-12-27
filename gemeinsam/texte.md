@@ -1,6 +1,6 @@
 # Texts that can be translated
 
-The app is German. Since 2026-12-27 its texts are being prepared for translations (planned: English and Spanish, then French, Japanese and Korean). Nothing is translated yet and there is no choice of language; that comes when Jo says so.
+The app is German. Since 2026-12-27 there is an English translation, chosen in the settings of the start page (planned next: Spanish, then French, Japanese and Korean).
 
 **The German text is the key.** It stays where it is used, only inside `$t()`. So a page reads as before, a text without a translation shows in German, and a German text that is changed makes its old translation invalid by itself (`--pruefen` names it).
 
@@ -39,6 +39,8 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 ## State
 
 - Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
-- Still open: `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
+- English (2026-12-27): `en/`, every page. Names of the games: third entry in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language.
+- Still German in English: the version history ("Was ist neu") and the words of Wordle with its keyboard and the example in its help.
+- A new German text needs its English one in the same pull request; `--pruefen` names what is missing.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.
