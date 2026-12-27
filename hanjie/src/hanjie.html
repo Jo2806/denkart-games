@@ -1038,7 +1038,7 @@ const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel
 // Difficulty diamond as in the printed booklet: empty = easy, lower half filled = medium, filled = hard
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
-/*__MOTIVE7__*/
+/*__AUSWAHL__*/
 /*__VARIANTEN__*/
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("hj-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("hj-cfg",JSON.stringify(cfg));
@@ -1601,6 +1601,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.5":[{h:"Motive besser zu erkennen",t:"Für Klein und Mittel gibt es viele neu gezeichnete, einfache Motive. In allen Größen sind schwer erkennbare Bilder aussortiert."}],
   "2026-12-27.4":[{h:"Podest passt zum Theme",t:"Gold, Silber und Bronze in der Bestenliste sind jetzt fein auf jedes Theme abgestimmt."}],
   "2026-12-27.3":[{h:"Hinweis macht schneller Platz",t:"Die Sprechblase zum Fragezeichen verschwindet, sobald du eine andere Taste drückst."}],
   "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."},{h:"Podest in Gold, Silber und Bronze",t:"In den Bestenlisten sehen die ersten drei Plätze jetzt in jedem Theme gleich aus."}],
