@@ -11,16 +11,16 @@ const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const el=(tag,id,html)=>{const e=document.createElement(tag);e.id=id;e.innerHTML=html;e.hidden=true;return e};
 // Games, variants, sizes: einbauen.py counts them for the start page, which notes them for the games. A game that finds none shows none, never an old number.
 const NUM=NUM_||(ls.get("dk-num")||"").split(",").filter(Boolean);if(NUM_)ls.set("dk-num",NUM.join());
-const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>Voll<i>version</i> freischalten</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small><b>"+NUM[0]+"</b> Spiele<u></u><b>"+NUM[1]+"</b> Spielvarianten<u></u><b>"+NUM[2]+"</b> Größen</small>":"")+'</span>');
-const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>Ansehen</button>');
-const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2>'+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>Spiele</div><div><b>"+NUM[1]+"</b>Spielvarianten</div><div><b>"+NUM[2]+"</b>Größen</div></div>":"")+"<ul>"+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 4,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
+const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>'+$t("Voll<i>version</i> freischalten")+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small>"+$t("<b>{a}</b> Spiele<u></u><b>{b}</b> Spielvarianten<u></u><b>{c}</b> Größen",{a:NUM[0],b:NUM[1],c:NUM[2]})+"</small>":"")+'</span>');
+const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>'+$t("Ansehen")+"</button>");
+const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">'+$t("Voll<i>version</i>")+"</h2>"+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>"+$t("Spiele")+"</div><div><b>"+NUM[1]+"</b>"+$t("Spielvarianten")+"</div><div><b>"+NUM[2]+"</b>"+$t("Größen")+"</div></div>":"")+"<ul>"+[$t("Unbegrenztes Rätselvergnügen"),$t("Einmal zahlen, kein Abo"),$t("Keine Werbung, kein Konto")].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">'+$t("Freischalten für 4,99 €")+"</button><p>"+$t("Nur zum Ausprobieren, es wird nichts gekauft.")+'</p><div class="dmf"><button class="dml">'+$t("Vielleicht später")+'</button><button class="dmr">'+$t("Kauf wiederherstellen")+"</button></div></div>");
 host().append(h,s);
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
-const hint=n=>say(n,"Nur in der Vollversion",true);
+const hint=n=>say(n,$t("Nur in der Vollversion"),true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
 v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
-s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
-s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say("Die Vollversion ist frei","Zurück zur Demoversion: in den Einstellungen ganz unten.")};
+s.querySelector(".dmr").onclick=()=>{shut();say($t("Noch kein Kauf vorhanden"),$t("Das geht erst in der App aus dem Store."))};
+s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say($t("Die Vollversion ist frei"),$t("Zurück zur Demoversion: in den Einstellungen ganz unten."))};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden){shut();e.stopImmediatePropagation()}},true);
 let ui=()=>{};const look=()=>{const o=on();H.classList.toggle("dm-on",o);H.classList.toggle("dm-day",o&&day()===CUR);v.hidden=!o;if(!o)h.hidden=true};
 if(CUR!=="start"){
@@ -37,13 +37,13 @@ if(CUR!=="start"){
   $("two").after(v);
   // Taps on a lock never reach the game
   document.addEventListener("click",e=>{if(!on()||!e.target.closest)return;const b=e.target.closest("#szs .len,#lens .len,#mdl .mo,#flb");if(!b)return;let n="";
-    if(b.id==="flb")n="Eigene Flotte";else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
-    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=b.textContent+" Buchstaben";
+    if(b.id==="flb")n=$t("Eigene Flotte");else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
+    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=$t("{n} Buchstaben",{n:b.textContent});
     if(n){e.preventDefault();e.stopImmediatePropagation();hint(n)}},true);
   document.addEventListener("click",e=>{if(on()&&e.target.closest&&e.target.closest("#mdl .mo")&&fix())draw()});
   // Every other way to a new puzzle (end of a game, after a continued one) keeps to the demo too
   const n0=newGame;newGame=function(){fix();return n0.apply(this,arguments)};
-  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint("Duell");return}return d0.apply(this,arguments)}}
+  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint($t("Duell"));return}return d0.apply(this,arguments)}}
   // The gold tile on the start page leads straight to the Tagesrätsel
   let t="";try{t=sessionStorage.getItem("dk-day");sessionStorage.removeItem("dk-day")}catch(e){}
   if(t===CUR&&on()&&free(D)){if(W){cfgMd=D;ls.set("wq-md",D)}else{cfg.md=D;saveCfg()}}

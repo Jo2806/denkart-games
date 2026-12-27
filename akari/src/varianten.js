@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help. {g} = "goldene", in Kontrast "schwarze"
 const MD={
-  classic:{n:"Klassisch",d:"Lampen aufstellen, bis jedes Feld hell ist",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  rundum:{n:"Rundum",d:"Zahlen zählen auch schräge Nachbarn",r:"Eine Zahl zählt die Lampen auf allen acht Feldern um sie herum, auch auf den schrägen."},
-  weit:{n:"Weitblick",d:"Zahlen zählen alle Lampen in Sichtweite",r:"Eine Zahl zählt alle Lampen, die man von ihr aus sieht: nach oben, unten, links und rechts, bis zur nächsten Mauer."},
-  dunkel:{n:"Dunkelkammer",d:"Felder mit Mond müssen dunkel bleiben",r:"Auf ein Feld mit Mond darf kein Licht fallen, und dort steht auch keine Lampe. Alle anderen Felder müssen hell sein."},
-  doppel:{n:"Doppellicht",d:"Felder mit Ring brauchen genau zwei Lampen",r:"Ein Feld mit Ring muss von genau zwei Lampen beleuchtet werden. Auf dem Ring selbst steht keine Lampe."},
-  zwei:{n:"Zwei Farben",d:"Rauten zeigen, welches Licht dort ankommt",r:"Es gibt zwei Lampen, du wählst sie über den Tasten. Auf eine {g} Raute darf nur Licht dieser Farbe fallen, auf eine violette nur violettes. Steht dort selbst eine Lampe, hat auch sie diese Farbe. Zahlen zählen beide Farben, und auch verschiedene Lampen dürfen sich nicht anleuchten."},
-  kurz:{n:"Kurzes Licht",d:"Jede Lampe leuchtet nur zwei Felder weit",r:"Das Licht einer Lampe reicht in jede Richtung nur zwei Felder weit. Lampen, die weiter auseinander stehen, stören sich nicht."},
-  waben:{n:"Waben",d:"Licht läuft in sechs Richtungen",r:"Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn."},
-  randlos:{n:"Randlos",d:"Licht läuft über den Rand weiter",r:"Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg."}};
+  classic:{n:$t("Klassisch"),d:$t("Lampen aufstellen, bis jedes Feld hell ist"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  rundum:{n:$t("Rundum"),d:$t("Zahlen zählen auch schräge Nachbarn"),r:$t("Eine Zahl zählt die Lampen auf allen acht Feldern um sie herum, auch auf den schrägen.")},
+  weit:{n:$t("Weitblick"),d:$t("Zahlen zählen alle Lampen in Sichtweite"),r:$t("Eine Zahl zählt alle Lampen, die man von ihr aus sieht: nach oben, unten, links und rechts, bis zur nächsten Mauer.")},
+  dunkel:{n:$t("Dunkelkammer"),d:$t("Felder mit Mond müssen dunkel bleiben"),r:$t("Auf ein Feld mit Mond darf kein Licht fallen, und dort steht auch keine Lampe. Alle anderen Felder müssen hell sein.")},
+  doppel:{n:$t("Doppellicht"),d:$t("Felder mit Ring brauchen genau zwei Lampen"),r:$t("Ein Feld mit Ring muss von genau zwei Lampen beleuchtet werden. Auf dem Ring selbst steht keine Lampe.")},
+  zwei:{n:$t("Zwei Farben"),d:$t("Rauten zeigen, welches Licht dort ankommt"),r:$t("Es gibt zwei Lampen, du wählst sie über den Tasten. Auf eine {g} Raute darf nur Licht dieser Farbe fallen, auf eine violette nur violettes. Steht dort selbst eine Lampe, hat auch sie diese Farbe. Zahlen zählen beide Farben, und auch verschiedene Lampen dürfen sich nicht anleuchten.")},
+  kurz:{n:$t("Kurzes Licht"),d:$t("Jede Lampe leuchtet nur zwei Felder weit"),r:$t("Das Licht einer Lampe reicht in jede Richtung nur zwei Felder weit. Lampen, die weiter auseinander stehen, stören sich nicht.")},
+  waben:{n:$t("Waben"),d:$t("Licht läuft in sechs Richtungen"),r:$t("Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn.")},
+  randlos:{n:$t("Randlos"),d:$t("Licht läuft über den Rand weiter"),r:$t("Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Zahlen",["rundum","weit"]],["Besondere Felder",["dunkel","doppel"]],["Andere Lampen",["zwei","kurz"]],["Anderes Spielfeld",["waben","randlos"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Zahlen"),["rundum","weit"]],[$t("Besondere Felder"),["dunkel","doppel"]],[$t("Andere Lampen"),["zwei","kurz"]],[$t("Anderes Spielfeld"),["waben","randlos"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:"Klein",w:6,h:6},mittel:{n:"Mittel",w:8,h:8},gross:{n:"Groß",w:9,h:12},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:6,h:6},mittel:{n:$t("Mittel##Größe"),w:8,h:8},gross:{n:$t("Groß"),w:9,h:12},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[5,6],mittel:[7,8],gross:[8,11],mega:[10,14]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
@@ -72,6 +72,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,v=g.v|
 const DTYPES=["classic","rundum","waben","dunkel","zwei","weit","randlos","doppel","kurz"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"ar-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=AK.gen(m,szOf(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}

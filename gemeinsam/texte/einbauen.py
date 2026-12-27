@@ -21,11 +21,16 @@ SLOT = re.compile(r'/\*SPRACHEN\*/.*?/\*ENDE\*/', re.S)
 SKIP = [(A, B), (C, '// ---- End of the names ----'), ('// ---- Portrait only (Jo', '// ---- End of portrait only ----'), ('// ---- Themes (Jo', '// ---- End of the themes ----'),
         ('// ---- Messages (Jo', '// ---- End of the messages ----'), ('// ---- Help (Jo', '// ---- End of the help ----'), ('// ---- Pointer to the help (Jo', '// ---- End of the pointer to the help ----'),
         ('// ---- Demo version (Jo', '// ---- End of the demo version ----'), ('// ---- Start screen (Jo', '// ---- End of the start screen ----'), ('// ---- Band of the games (Jo', '// ---- End of the band ----'),
-        ('const WHATS_NEW={', '\n};')]
+        ('// ---- Success animation (Jo', '// ---- End of the success animation ----'),
+        ('const WHATS_NEW={', '\n};'), ('const WN_PIC={', '\n};'), *((f'const {x}=', '\n') for x in ['WN_BANNER', 'WN_LIST', 'WN_HAND', 'WN_VER', 'WN_THEME', 'wIcon'])]
 # Shared blocks whose texts are not prepared yet. Take one out here once it is done
-OPEN = ['band/band.js', 'demo/demo.js', 'farbwelt/farbwelt.js', 'hilfe/hilfe.js', 'hinweis/hinweis.js', 'namen/namen.js']
+OPEN = ['farbwelt/farbwelt.js']
+# Pages that carry the block already but still have German texts of their own
+PARTLY = ['index']
+# Files with a list of texts, "text|text|...": the page shows them through TXT.t()
+DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
-NOT = {'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'Geist,sans-serif', 'MSStream'}
+NOT = {'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel ('}
 
 
 def literals(s, dead=None):
@@ -182,14 +187,17 @@ def blank(s):
     return s
 
 
+PIECE = re.compile(r'\b(und|oder|von|vom|mit|ohne|nur|noch|nicht|sind|muss|darf|passt|geht|bisher|weitere|gesperrt|geschafft|gewonnen|verloren|versenkt)\b')
+
+
 def loose(s):
     """Literals that look like a text for the player and stand outside $t() and $n()."""
     used = calls(s)[1]
     for a, _, v in literals(s):
-        if a in used or v in NOT:
+        if a in used or v in NOT or re.search(r'Geist(?: Mono)?,', v) or re.fullmatch(r'\w+\|\w+|[ÄÖÜß]+', v) or re.search(r'throw (?:new )?Error\($', s[max(0, a - 16):a]):
             continue
         x = ' '.join(re.findall(r'(?:aria-label|title|placeholder|alt)="([^"<>]*)', v)) + ' ' + re.sub(r'<[^<>]*$', '', re.sub(r'^[^<>]*">', '', re.sub(r'<[^<>]*>', ' ', v)))
-        if re.search(r'[äöüßÄÖÜ„“]|\b[A-Z][a-z]{2,}\b', x) and not re.search(r'^[\s\w:;,.()%#/+*!-]*[:{][^ ]*;', x):
+        if (re.search(r'[äöüßÄÖÜ„“]|\b[A-Z][a-z]{2,}\b', x) or ' ' in v and PIECE.search(x)) and not re.search(r'^[\s\w:;,.()%#/+*!-]*[:{][^ ]*;', x):
             yield s.count('\n', 0, a) + 1, v
 
 
@@ -225,6 +233,9 @@ def texts(name):
             body = s[s.index('<body'):]
             for k in Page(SCRIPT.sub('', body)).keys:
                 keys.setdefault(k, None)
+    if name in DATA:
+        for k in DATA[name][1].search((R / DATA[name][0]).read_text())[1].split('|'):
+            keys.setdefault(k, None)
     return keys, bad
 
 
@@ -255,12 +266,16 @@ def main():
     if '--pruefen' in args:
         bad, seen = [], {}
         for n in ready():
-            for f in source(n):
+            for f in source(n) if n not in PARTLY else []:
                 s = f.read_text()
                 if f.suffix == '.html':
                     s = scripts(blank(s))
                 bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(s)]
             k, b = texts(n)
+            page = (R / 'index.html' if n == 'index' else R / n / f'{n}.html').read_text()
+            first = re.search(r'^(?!//).*\$[tn]\(', page, re.M)
+            if first and first.start() < page.index('const TXT='):
+                b.append('$t() is used before the block with the texts')
             bad += [f'{n}: {x}' for x in b]
             for lang in languages():
                 w = words(lang, n)

@@ -1,19 +1,19 @@
 // Michi: list of game types, sizes and the drawing of the board
 // d: line on the start screen, r: rule at the top of the help
-const MD={classic:{n:"Klassisch",d:"Aufeinanderfolgende Zahlen liegen nebeneinander"},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Die Spielvariante wechselt täglich. Gewertet wird die erste Lösung."},
-  schraeg:{n:"Schräg",d:"Der Weg darf auch diagonal laufen",r:"Die nächste Zahl liegt daneben, darüber, darunter oder schräg davon. Jedes Feld hat also bis zu acht Nachbarn."},
-  waben:{n:"Waben",d:"Sechsecke mit sechs Nachbarn",r:"Die Felder sind Sechsecke. Die nächste Zahl liegt in einem der sechs Felder ringsum."},
-  randlos:{n:"Randlos",d:"Über den Rand geht es gegenüber weiter",r:"Der Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte."},
-  mauern:{n:"Mauern",d:"Durch rote Mauern führt kein Weg",r:"Zwischen manchen Feldern steht eine rote Mauer. Dort geht der Weg nie hindurch."},
-  luecken:{n:"Lücken",d:"Das Spielfeld hat Löcher",r:"Dem Spielfeld fehlen Felder. Der Weg muss um die Löcher herum."},
-  ring:{n:"Ring",d:"Die letzte Zahl liegt wieder neben der 1",r:"Der Weg ist geschlossen: Die größte Zahl liegt wieder neben der 1."},
-  zwei:{n:"Zwei Wege",d:"Zwei Wege teilen sich das Feld",r:"Zwei Wege füllen das Spielfeld gemeinsam, der eine in Weiß und Gold, der andere in Violett. Jeder zählt für sich ab 1, Anfang und Ende sind eingekreist."},
-  springer:{n:"Springer",d:"Jeder Schritt ist ein Sprung wie im Schach",r:"Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite."},
-  wegweiser:{n:"Wegweiser",d:"Der Pfeil zeigt zur nächsten Zahl, egal wie weit",r:"Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen."}};
+const MD={classic:{n:$t("Klassisch"),d:$t("Aufeinanderfolgende Zahlen liegen nebeneinander")},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Die Spielvariante wechselt täglich. Gewertet wird die erste Lösung.")},
+  schraeg:{n:$t("Schräg"),d:$t("Der Weg darf auch diagonal laufen"),r:$t("Die nächste Zahl liegt daneben, darüber, darunter oder schräg davon. Jedes Feld hat also bis zu acht Nachbarn.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke mit sechs Nachbarn"),r:$t("Die Felder sind Sechsecke. Die nächste Zahl liegt in einem der sechs Felder ringsum.")},
+  randlos:{n:$t("Randlos"),d:$t("Über den Rand geht es gegenüber weiter"),r:$t("Der Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte.")},
+  mauern:{n:$t("Mauern"),d:$t("Durch rote Mauern führt kein Weg"),r:$t("Zwischen manchen Feldern steht eine rote Mauer. Dort geht der Weg nie hindurch.")},
+  luecken:{n:$t("Lücken"),d:$t("Das Spielfeld hat Löcher"),r:$t("Dem Spielfeld fehlen Felder. Der Weg muss um die Löcher herum.")},
+  ring:{n:$t("Ring"),d:$t("Die letzte Zahl liegt wieder neben der 1"),r:$t("Der Weg ist geschlossen: Die größte Zahl liegt wieder neben der 1.")},
+  zwei:{n:$t("Zwei Wege"),d:$t("Zwei Wege teilen sich das Feld"),r:$t("Zwei Wege füllen das Spielfeld gemeinsam, der eine in Weiß und Gold, der andere in Violett. Jeder zählt für sich ab 1, Anfang und Ende sind eingekreist.")},
+  springer:{n:$t("Springer"),d:$t("Jeder Schritt ist ein Sprung wie im Schach"),r:$t("Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.")},
+  wegweiser:{n:$t("Wegweiser"),d:$t("Der Pfeil zeigt zur nächsten Zahl, egal wie weit"),r:$t("Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.")}};
 // Order in the list, the high scores and the help: from classic to exotic. [heading, types] (gemeinsam/spielarten.md)
-const GRP=[["Original",["classic","daily"]],["Andere Nachbarn",["schraeg","waben","randlos"]],["Hindernisse",["mauern","luecken"]],["Anderer Weg",["ring","zwei"]],["Ganz anders",["springer","wegweiser"]]],MDK=GRP.flatMap(g=>g[1]);
-const SZ={klein:{n:"Klein"},mittel:{n:"Mittel"},gross:{n:"Groß"},mega:{n:"Mega"}},SZK=["klein","mittel","gross","mega"];
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Nachbarn"),["schraeg","waben","randlos"]],[$t("Hindernisse"),["mauern","luecken"]],[$t("Anderer Weg"),["ring","zwei"]],[$t("Ganz anders"),["springer","wegweiser"]]],MDK=GRP.flatMap(g=>g[1]);
+const SZ={klein:{n:$t("Klein")},mittel:{n:$t("Mittel##Größe")},gross:{n:$t("Groß")},mega:{n:$t("Mega")}},SZK=["klein","mittel","gross","mega"];
 const SZT={waben:[[4,5],[6,7],[7,10],[9,13]],ring:[[6,5],[6,7],[8,11],[10,14]],springer:[[5,5],[6,6],[7,9],[8,12]],wegweiser:[[4,4],[5,5],[6,7],[7,9]]};
 const szOf=(m,z)=>(SZT[m]||[[5,5],[7,7],[8,11],[10,14]])[SZK.indexOf(z)];
 // ---- Helpers for a puzzle ----
@@ -75,7 +75,7 @@ function mini(m){const p=exP(m),n=p.g.n,only=new Set([0,n-1]);if(p.len.length>1)
 const DTYPES=["classic","mauern","waben","ring","schraeg","luecken","randlos","zwei","springer","wegweiser"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00Z").getTime()/864e5-.5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"mi-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=MI.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)%1e6);if(p)p.day=k;return p}
 // ---- A puzzle as a short text object, for the saved game and the high scores: every number as two characters ----

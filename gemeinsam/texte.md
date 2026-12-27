@@ -33,8 +33,12 @@ $n(k,"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“")
 
 A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games share in `alle.json`; a page gets only the texts it uses. The language comes from `dk-lang` (missing: German).
 
+- Files that only hold lists of names (`hanjie/motive-1.js`) are named in `DATA` in `einbauen.py`; the page shows such a name through `TXT.t(name)`.
+- **What is stored or compared is never a shown text.** Example: the opponents in Schiffe are stored under their German names, `AIN` holds what the player reads.
+
 ## State
 
-- Prepared: Zehnerpaare (`to/`), the sample. Its texts are the same as before.
-- Still open: the other games, the start page, and the shared blocks listed in `OPEN` in `einbauen.py`. `farbwelt.js` also replaces German words for colors ("Gold", "Blau") in the finished texts; it needs such a list for every language.
-- The blocks for high scores, statistics, pause and update are the same in every game: take them from Zehnerpaare. New in `SX`: `szZ` ("Zeit je Spielgröße") and the fourth entry of `lab` ("gelöste Rätsel je Woche").
+- Prepared (2026-12-27): all 22 games and the shared blocks for help, pointer, demo, band and names. The German texts are the same as before.
+- Still open: the start page's own texts (`PARTLY` in `einbauen.py`; the texts block is in already), among them the settings, the tour and the first start. And `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
+- To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
+- Wordle needs its own word lists for every language, and `PLURALS` with them.

@@ -1,22 +1,22 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Weichen stellen, bis jedes Paket ankommt",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  fern:{n:"Fernweichen",d:"Manche Weichen überspringen eine Linie",r:"Manche Weichen verbinden zwei Linien, zwischen denen noch eine dritte liegt. Die mittlere Linie läuft unter der Karte hindurch und bleibt, wo sie ist."},
-  koppel:{n:"Gekoppelt",d:"Weichen mit gleicher Zahl stehen immer gleich",r:"Weichen mit derselben Zahl stehen immer gleich: beide gerade oder beide gekreuzt. Stellst du die eine, stellt sich die andere mit."},
-  firewall:{n:"Firewall",d:"Manche Stellen sperren ein Paket",r:"Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon."},
-  bruch:{n:"Kabelbruch",d:"Wo das Kabel kaputt ist, kommt nichts durch",r:"Es gibt weniger Pakete als Linien. An einer Bruchstelle darf kein Paket vorbei, dort muss also eine leere Leitung liegen."},
-  zwilling:{n:"Zwillinge",d:"Gleiche Pakete, gleiche Ziele",r:"Manche Buchstaben gibt es zweimal, als Paket und als Computer. Welches der beiden Pakete an welchem der beiden Computer ankommt, ist egal."},
-  unbekannt:{n:"Unbekannt",d:"Bei manchen Paketen fehlt der Name",r:"Bei Paketen mit Fragezeichen fehlt der Name. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss."},
-  laufzeit:{n:"Umwege",d:"Eine Zahl sagt, wie oft ein Paket die Linie wechselt",r:"Die Zahl unter einem Computer sagt, wie oft sein Paket unterwegs die Linie wechselt, also durch eine gekreuzte Weiche läuft."},
-  fehler:{n:"Fehlersuche",d:"Alles ist gestellt, aber ein paar Weichen sind falsch",r:"Alle Weichen sind schon gestellt, aber ein paar davon falsch. Wie viele es sind, steht oben rechts. Weichen, die du geändert hast, tragen einen Punkt."}};
+  classic:{n:$t("Klassisch"),d:$t("Weichen stellen, bis jedes Paket ankommt"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  fern:{n:$t("Fernweichen"),d:$t("Manche Weichen überspringen eine Linie"),r:$t("Manche Weichen verbinden zwei Linien, zwischen denen noch eine dritte liegt. Die mittlere Linie läuft unter der Karte hindurch und bleibt, wo sie ist.")},
+  koppel:{n:$t("Gekoppelt"),d:$t("Weichen mit gleicher Zahl stehen immer gleich"),r:$t("Weichen mit derselben Zahl stehen immer gleich: beide gerade oder beide gekreuzt. Stellst du die eine, stellt sich die andere mit.")},
+  firewall:{n:$t("Firewall"),d:$t("Manche Stellen sperren ein Paket"),r:$t("Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon.")},
+  bruch:{n:$t("Kabelbruch"),d:$t("Wo das Kabel kaputt ist, kommt nichts durch"),r:$t("Es gibt weniger Pakete als Linien. An einer Bruchstelle darf kein Paket vorbei, dort muss also eine leere Leitung liegen.")},
+  zwilling:{n:$t("Zwillinge"),d:$t("Gleiche Pakete, gleiche Ziele"),r:$t("Manche Buchstaben gibt es zweimal, als Paket und als Computer. Welches der beiden Pakete an welchem der beiden Computer ankommt, ist egal.")},
+  unbekannt:{n:$t("Unbekannt"),d:$t("Bei manchen Paketen fehlt der Name"),r:$t("Bei Paketen mit Fragezeichen fehlt der Name. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.")},
+  laufzeit:{n:$t("Umwege"),d:$t("Eine Zahl sagt, wie oft ein Paket die Linie wechselt"),r:$t("Die Zahl unter einem Computer sagt, wie oft sein Paket unterwegs die Linie wechselt, also durch eine gekreuzte Weiche läuft.")},
+  fehler:{n:$t("Fehlersuche"),d:$t("Alles ist gestellt, aber ein paar Weichen sind falsch"),r:$t("Alle Weichen sind schon gestellt, aber ein paar davon falsch. Wie viele es sind, steht oben rechts. Weichen, die du geändert hast, tragen einen Punkt.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Weichen",["fern","koppel"]],["Störungen",["firewall","bruch"]],["Andere Pakete",["zwilling","unbekannt"]],["Andere Aufgabe",["laufzeit","fehler"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Weichen"),["fern","koppel"]],[$t("Störungen"),["firewall","bruch"]],[$t("Andere Pakete"),["zwilling","unbekannt"]],[$t("Andere Aufgabe"),["laufzeit","fehler"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes: number of lines and of rows with switches
-const SZ={klein:{n:"Klein",s:[4,4]},mittel:{n:"Mittel",s:[5,7]},gross:{n:"Groß",s:[6,9]},mega:{n:"Mega",s:[8,12]}},SZK=["klein","mittel","gross","mega"];
-const szOf=(m,z)=>SZ[z].s,dimTx=p=>p.n+" Linien";
+const SZ={klein:{n:$t("Klein"),s:[4,4]},mittel:{n:$t("Mittel##Größe"),s:[5,7]},gross:{n:$t("Groß"),s:[6,9]},mega:{n:$t("Mega"),s:[8,12]}},SZK=["klein","mittel","gross","mega"];
+const szOf=(m,z)=>SZ[z].s,dimTx=p=>$t("{n} Linien",{n:p.n});
 // Examples for the start screen, the list and the help: small fixed puzzles
 const EXS={classic:5,fern:4,koppel:3,firewall:3,bruch:2,zwilling:3,unbekannt:6,laufzeit:8,fehler:7},EXP={};
 function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])EXP[m]=PK.generate(m,[4,4],"mittel",EXS[m]);return EXP[m]}
@@ -110,6 +110,6 @@ function boardSVG(p,st,opt){opt=opt||{};const mini=opt.mini,L=layP(p,opt.W,opt.H
 const DTYPES=["classic","koppel","firewall","unbekannt","fern","fehler","zwilling","bruch","laufzeit"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"pk-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=PK.generate(m,szOf(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}

@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Ein Gleis von A nach B, Zahlen am Rand",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  bahnhof:{n:"Bahnhöfe",d:"Der Zug hält der Reihe nach bei 1, 2, 3",r:"Der Zug fährt von A nach B und hält unterwegs an jedem Bahnhof, in der Reihenfolge der Nummern."},
-  fahrplan:{n:"Fahrplan",d:"Jeder Bahnhof zählt die Felder ab A",r:"Die Zahl an einem Bahnhof sagt, nach wie vielen Feldern der Zug dort ankommt. Das Feld neben A ist das erste. Gedrückt halten zeigt dir, wie lang ein Stück schon ist."},
-  tunnel:{n:"Tunnel",d:"Das Gleis verschwindet und taucht woanders auf",r:"Das Gleis fährt in einen Tunnel hinein und kommt aus dem anderen wieder heraus. In großen Rätseln gibt es zwei Tunnel, gleiche Zahlen gehören zusammen. In jeden Eingang führt genau ein Gleis."},
-  kreuz:{n:"Kreuzung",d:"Über Brücken kreuzt das Gleis sich selbst",r:"An den Brücken kreuzt das Gleis sich selbst: einmal darunter hindurch, einmal darüber, immer geradeaus. Für die Zahlen am Rand zählt eine Brücke als ein Feld."},
-  weiche:{n:"Weiche",d:"Ein Gleis teilt sich, zwei Ziele",r:"Auf dem gestrichelten Feld liegt eine Weiche: Dort treffen sich drei Gleise. So sind A, B und C miteinander verbunden."},
-  zwei:{n:"Zwei Linien",d:"Zwei Gleise teilen sich das Feld",r:"Ein Gleis führt von A nach B, ein zweites von C nach D. Sie berühren sich nicht im selben Feld, die Zahlen am Rand zählen beide zusammen."},
-  kurven:{n:"Kurven",d:"Die Zahlen zählen nur die Kurven",r:"Die Zahlen am Rand zählen hier nur die Kurven in ihrer Zeile oder Spalte. Gerade Stücke und die Felder A und B zählen nicht mit."},
-  luecken:{n:"Lücken",d:"Manche Zahlen am Rand fehlen",r:"Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins."}};
+  classic:{n:$t("Klassisch"),d:$t("Ein Gleis von A nach B, Zahlen am Rand"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  bahnhof:{n:$t("Bahnhöfe"),d:$t("Der Zug hält der Reihe nach bei 1, 2, 3"),r:$t("Der Zug fährt von A nach B und hält unterwegs an jedem Bahnhof, in der Reihenfolge der Nummern.")},
+  fahrplan:{n:$t("Fahrplan"),d:$t("Jeder Bahnhof zählt die Felder ab A"),r:$t("Die Zahl an einem Bahnhof sagt, nach wie vielen Feldern der Zug dort ankommt. Das Feld neben A ist das erste. Gedrückt halten zeigt dir, wie lang ein Stück schon ist.")},
+  tunnel:{n:$t("Tunnel"),d:$t("Das Gleis verschwindet und taucht woanders auf"),r:$t("Das Gleis fährt in einen Tunnel hinein und kommt aus dem anderen wieder heraus. In großen Rätseln gibt es zwei Tunnel, gleiche Zahlen gehören zusammen. In jeden Eingang führt genau ein Gleis.")},
+  kreuz:{n:$t("Kreuzung"),d:$t("Über Brücken kreuzt das Gleis sich selbst"),r:$t("An den Brücken kreuzt das Gleis sich selbst: einmal darunter hindurch, einmal darüber, immer geradeaus. Für die Zahlen am Rand zählt eine Brücke als ein Feld.")},
+  weiche:{n:$t("Weiche"),d:$t("Ein Gleis teilt sich, zwei Ziele"),r:$t("Auf dem gestrichelten Feld liegt eine Weiche: Dort treffen sich drei Gleise. So sind A, B und C miteinander verbunden.")},
+  zwei:{n:$t("Zwei Linien"),d:$t("Zwei Gleise teilen sich das Feld"),r:$t("Ein Gleis führt von A nach B, ein zweites von C nach D. Sie berühren sich nicht im selben Feld, die Zahlen am Rand zählen beide zusammen.")},
+  kurven:{n:$t("Kurven"),d:$t("Die Zahlen zählen nur die Kurven"),r:$t("Die Zahlen am Rand zählen hier nur die Kurven in ihrer Zeile oder Spalte. Gerade Stücke und die Felder A und B zählen nicht mit.")},
+  luecken:{n:$t("Lücken"),d:$t("Manche Zahlen am Rand fehlen"),r:$t("Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Mit Halt",["bahnhof","fahrplan"]],["Durchs Gelände",["tunnel","kreuz"]],["Mehr Ziele",["weiche","zwei"]],["Andere Zahlen",["kurven","luecken"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Mit Halt"),["bahnhof","fahrplan"]],[$t("Durchs Gelände"),["tunnel","kreuz"]],[$t("Mehr Ziele"),["weiche","zwei"]],[$t("Andere Zahlen"),["kurven","luecken"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const szOf=(m,z)=>[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
 const EXS={classic:[[5,5],7],bahnhof:[[5,5],3],fahrplan:[[5,5],5],tunnel:[[5,5],2],kreuz:[[5,5],4],weiche:[[5,5],6],zwei:[[5,5],1],kurven:[[4,4],3],luecken:[[4,4],8]},EXP={};
@@ -114,7 +114,7 @@ const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DTYPES=["classic","tunnel","bahnhof","kurven","weiche","fahrplan","kreuz","luecken","zwei"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 // No time limit here: it would give a slow phone another puzzle than a fast one
 function makeDaily(k){let h=1779033703;for(const ch of"sn-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=SR.generate(m,szOf(m,"mittel"),"mittel",h>>>0,1/0);p.day=k;return p}

@@ -1,20 +1,20 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help. {g} = "Gold", in Kontrast "Schwarz"
 const MD={
-  classic:{n:"Klassisch",d:"Gewichte setzen, bis alle Summen stimmen",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  eigen:{n:"Freie Gewichte",d:"Am Rand stehen Gewichte von 1 bis 12",r:"Am Rand stehen nicht die Zahlen der Reihe nach, sondern beliebige Gewichte von 1 bis 12. Auf jeder Seite kommt jedes Gewicht höchstens einmal vor."},
-  gegen:{n:"Gegengewichte",d:"Manche Gewichte ziehen etwas ab",r:"Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein. Ein gestrichelter Ring heißt: Im Moment zählt es zu viel, aber das lässt sich noch ausgleichen."},
-  verdeckt:{n:"Verdeckte Summen",d:"Einige Summen am Rand fehlen",r:"Ringe mit Fragezeichen verraten ihre Summe nicht. Die übrigen Summen reichen für genau eine Lösung."},
-  geheim:{n:"Geheime Gewichte",d:"Gemischt, und einige musst du herausfinden",r:"Am Rand stehen die Zahlen ab 1 in gemischter Reihenfolge, jede einmal. Einige fehlen. Tippe auf ein Fragezeichen, um deine Zahl einzutragen. Der Ring zählt nur Gewichte, deren Zahl schon dasteht."},
-  schwer:{n:"Doppelt schwer",d:"Felder mit ×2 zählen doppelt",r:"Auf einem Platz mit ×2 zählt ein Gewicht doppelt, in der Zeile und in der Spalte."},
-  abstand:{n:"Abstand",d:"Gewichte berühren sich nicht an der Seite",r:"Zwei Gewichte liegen nie direkt nebeneinander oder übereinander. Schräg dürfen sie sich berühren."},
-  stapel:{n:"Stapel",d:"Bis zu zwei Gewichte auf einem Feld",r:"Auf jedem Platz liegen kein, ein oder zwei Gewichte. Zwei Gewichte zählen doppelt. Tippe noch einmal auf ein Gewicht, um ein zweites daraufzulegen."},
-  farben:{n:"Zwei Farben",d:"{g} und Blau haben eigene Summen",r:"Es gibt zwei Sorten von Gewichten. {g} und Blau werden getrennt gezählt: Außen steht die Summe für Blau, innen die für {g}."}};
+  classic:{n:$t("Klassisch"),d:$t("Gewichte setzen, bis alle Summen stimmen"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  eigen:{n:$t("Freie Gewichte"),d:$t("Am Rand stehen Gewichte von 1 bis 12"),r:$t("Am Rand stehen nicht die Zahlen der Reihe nach, sondern beliebige Gewichte von 1 bis 12. Auf jeder Seite kommt jedes Gewicht höchstens einmal vor.")},
+  gegen:{n:$t("Gegengewichte"),d:$t("Manche Gewichte ziehen etwas ab"),r:$t("Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein. Ein gestrichelter Ring heißt: Im Moment zählt es zu viel, aber das lässt sich noch ausgleichen.")},
+  verdeckt:{n:$t("Verdeckte Summen"),d:$t("Einige Summen am Rand fehlen"),r:$t("Ringe mit Fragezeichen verraten ihre Summe nicht. Die übrigen Summen reichen für genau eine Lösung.")},
+  geheim:{n:$t("Geheime Gewichte"),d:$t("Gemischt, und einige musst du herausfinden"),r:$t("Am Rand stehen die Zahlen ab 1 in gemischter Reihenfolge, jede einmal. Einige fehlen. Tippe auf ein Fragezeichen, um deine Zahl einzutragen. Der Ring zählt nur Gewichte, deren Zahl schon dasteht.")},
+  schwer:{n:$t("Doppelt schwer"),d:$t("Felder mit ×2 zählen doppelt"),r:$t("Auf einem Platz mit ×2 zählt ein Gewicht doppelt, in der Zeile und in der Spalte.")},
+  abstand:{n:$t("Abstand"),d:$t("Gewichte berühren sich nicht an der Seite"),r:$t("Zwei Gewichte liegen nie direkt nebeneinander oder übereinander. Schräg dürfen sie sich berühren.")},
+  stapel:{n:$t("Stapel"),d:$t("Bis zu zwei Gewichte auf einem Feld"),r:$t("Auf jedem Platz liegen kein, ein oder zwei Gewichte. Zwei Gewichte zählen doppelt. Tippe noch einmal auf ein Gewicht, um ein zweites daraufzulegen.")},
+  farben:{n:$t("Zwei Farben"),d:$t("{g} und Blau haben eigene Summen"),r:$t("Es gibt zwei Sorten von Gewichten. {g} und Blau werden getrennt gezählt: Außen steht die Summe für Blau, innen die für {g}.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Gewichte",["eigen","gegen"]],["Fehlende Angaben",["verdeckt","geheim"]],["Neue Regeln",["schwer","abstand"]],["Ganz anders",["stapel","farben"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Gewichte"),["eigen","gegen"]],[$t("Fehlende Angaben"),["verdeckt","geheim"]],[$t("Neue Regeln"),["schwer","abstand"]],[$t("Ganz anders"),["stapel","farben"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:6,h:6},gross:{n:"Groß",w:8,h:8},mega:{n:"Mega",w:10,h:10}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:6,h:6},gross:{n:$t("Groß"),w:8,h:8},mega:{n:$t("Mega"),w:10,h:10}},SZK=["klein","mittel","gross","mega"];
 // Stapel has smaller boards: with three values per place the sums of a large one are not enough for a single solution
 const SZX={stapel:{klein:[4,4],mittel:[5,5],gross:[6,6],mega:[7,7]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
@@ -97,7 +97,7 @@ function miniSVG(k,anim){if(k==="daily")k=dType(dKey());const V="var(--gwt)",Y="
 const DTYPES=["classic","eigen","stapel","verdeckt","farben","gegen","abstand","geheim","schwer"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"gw-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=GW.gen(m,szOf(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}
 // ---- Ways to fill a line ----
@@ -112,5 +112,5 @@ function waysOf(p,i,k,st){const seen=new Map(),[w,h]=p.size,row=i<h,o=w*h+(row?0
     for(let j=n-1;j>=0;j--){lo[j]=lo[j+1]+Math.min(0,ww[j]);hi[j]=hi[j+1]+Math.max(0,ww[j]*mx)}
     const go=(j,a,v,fit)=>{if(a+lo[j]>s||a+hi[j]<s)return;if(j===n){const t=v.map((x,q)=>[w0[q],x*(p.mul&&p.mul.includes(l.c[q])?2:1)]).filter(x=>x[1]).sort((x,y)=>(x[0]<0)-(y[0]<0)||Math.abs(x[0])-Math.abs(y[0])),key=t.map(x=>x.join("x")).join();if(!seen.has(key))seen.set(key,[t,fit]);else if(fit)seen.get(key)[1]=true;return}
       for(let x=0;x<=mx;x++){if(gap&&x&&j&&v[j-1])continue;const c=st[l.c[j]],f=k?(x?c===0||c===k:c!==k):c===0||valOf(c)===x||st2&&c===2&&x===2;if(!fit&&!f&&seen.size>400)continue;go(j+1,a+x*ww[j],[...v,x],fit&&f)}};go(0,0,[],true)}
-  const a=[...seen.values()].map(([t,f])=>[t.length?t.map(([x,m],q)=>(q?x<0?" − ":" + ":x<0?"−":"")+(m>1?m+"·":"")+Math.abs(x)).join(""):"nichts",f,t.length]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]);
+  const a=[...seen.values()].map(([t,f])=>[t.length?t.map(([x,m],q)=>(q?x<0?" − ":" + ":x<0?"−":"")+(m>1?m+"·":"")+Math.abs(x)).join(""):$t("nichts"),f,t.length]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]);
   return{a,n:a.filter(x=>x[1]).length}}

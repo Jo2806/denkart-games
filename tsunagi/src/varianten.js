@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help. {g} and {v}: colours of the two nets (black and violet in Kontrast)
 const MD={
-  classic:{n:"Klassisch",d:"Kabel drehen, bis alle Computer am Server hängen",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  firewall:{n:"Firewall",d:"Durch rote Mauern führt kein Kabel",r:"Zwischen manchen Feldern steht eine rote Mauer. Dort kann kein Kabel hindurch, auch wenn sich zwei Enden gegenüberliegen."},
-  einbahn:{n:"Einbahn",d:"Daten fließen nur in Pfeilrichtung",r:"An einem Pfeil fließen die Daten nur in eine Richtung, vom Server weg. Zeigt der Pfeil gegen den Strom, geht es dort nicht weiter. Nicht an jedem Pfeil liegt am Ende ein Kabel."},
-  zwei:{n:"Zwei Netze",d:"Zwei Server, jeder versorgt seine Computer",r:"Es gibt zwei Server. Die Farbe am Fuß eines Computers zeigt, zu welchem er gehört. Jedes Kabel gehört am Ende zu einem der beiden Netze, und die Netze dürfen sich nicht berühren."},
-  funk:{n:"Funk",d:"Antennen mit gleicher Zahl sind verbunden",r:"Zwei Antennen mit derselben Zahl sind über Funk verbunden. Was an der einen ankommt, geht bei der anderen weiter."},
-  randlos:{n:"Randlos",d:"Kabel laufen über den Rand auf die andere Seite",r:"Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Außen siehst du blass, was auf der anderen Seite liegt. Felder mit vier Schrauben sitzen fest und stimmen schon."},
-  waben:{n:"Waben",d:"Sechsecke statt Quadrate",r:"Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen."},
-  kreuz:{n:"Kreuzungen",d:"Zwei Kabel auf einem Feld, ohne Kontakt",r:"Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein."},
-  gekoppelt:{n:"Gekoppelt",d:"Felder mit gleichem Buchstaben drehen sich zusammen",r:"Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen."}};
+  classic:{n:$t("Klassisch"),d:$t("Kabel drehen, bis alle Computer am Server hängen"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  firewall:{n:$t("Firewall"),d:$t("Durch rote Mauern führt kein Kabel"),r:$t("Zwischen manchen Feldern steht eine rote Mauer. Dort kann kein Kabel hindurch, auch wenn sich zwei Enden gegenüberliegen.")},
+  einbahn:{n:$t("Einbahn"),d:$t("Daten fließen nur in Pfeilrichtung"),r:$t("An einem Pfeil fließen die Daten nur in eine Richtung, vom Server weg. Zeigt der Pfeil gegen den Strom, geht es dort nicht weiter. Nicht an jedem Pfeil liegt am Ende ein Kabel.")},
+  zwei:{n:$t("Zwei Netze"),d:$t("Zwei Server, jeder versorgt seine Computer"),r:$t("Es gibt zwei Server. Die Farbe am Fuß eines Computers zeigt, zu welchem er gehört. Jedes Kabel gehört am Ende zu einem der beiden Netze, und die Netze dürfen sich nicht berühren.")},
+  funk:{n:$t("Funk"),d:$t("Antennen mit gleicher Zahl sind verbunden"),r:$t("Zwei Antennen mit derselben Zahl sind über Funk verbunden. Was an der einen ankommt, geht bei der anderen weiter.")},
+  randlos:{n:$t("Randlos"),d:$t("Kabel laufen über den Rand auf die andere Seite"),r:$t("Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Außen siehst du blass, was auf der anderen Seite liegt. Felder mit vier Schrauben sitzen fest und stimmen schon.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke statt Quadrate"),r:$t("Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen.")},
+  kreuz:{n:$t("Kreuzungen"),d:$t("Zwei Kabel auf einem Feld, ohne Kontakt"),r:$t("Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein.")},
+  gekoppelt:{n:$t("Gekoppelt"),d:$t("Felder mit gleichem Buchstaben drehen sich zusammen"),r:$t("Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Hindernisse",["firewall","einbahn"]],["Mehr Geräte",["zwei","funk"]],["Anderes Spielfeld",["randlos","waben"]],["Ganz anders",["kreuz","gekoppelt"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Hindernisse"),["firewall","einbahn"]],[$t("Mehr Geräte"),["zwei","funk"]],[$t("Anderes Spielfeld"),["randlos","waben"]],[$t("Ganz anders"),["kreuz","gekoppelt"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[4,5],mittel:[6,7],gross:[7,10],mega:[9,13]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
@@ -88,6 +88,6 @@ function far(p,g,T){const w=Array(g.n).fill(0),seen=new Set(p.srv),q=[...p.srv],
 const DTYPES=["classic","firewall","waben","funk","kreuz","einbahn","randlos","zwei","gekoppelt"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"ts-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=NW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}

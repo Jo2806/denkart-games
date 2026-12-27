@@ -535,6 +535,25 @@ return{LIST,state,apply,
 <div id="wn" role="dialog" aria-modal="true" aria-labelledby="wnh" hidden><div class="wbx"><div class="hd"><h2 id="wnh">Was ist neu</h2><button class="ib" id="wnx" aria-label="Schließen">✕</button></div><p class="n" id="wnv"></p><div id="wnb"></div><button id="wnok">Los geht’s</button></div></div>
 </div>
 <script>
+// ---- Texts (Jo, 2026-12-27): from gemeinsam/texte/, put in by einbauen.py. Do not change it here ----
+// The German text is the key: $t("Rätsel bereit"), $t("Heute, {d}",{d:...}), $n(3,"{n} Tipp","{n} Tipps") for one and many. Guide: gemeinsam/texte.md
+// "Mittel##Größe": the part after ## is never shown, it only tells two meanings of the same word apart.
+// L holds the translations this page needs (none yet, so everything is German). TXT.loc is the language for dates and numbers
+const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  try{const l=localStorage.getItem("dk-lang");if(l&&own(L,l))lang=l}catch(e){}
+  const D=L[lang]||{},loc=lang==="de"?"de-DE":lang,rule=new Intl.PluralRules(loc),get=k=>own(D,k)?D[k]:null,
+    fill=(s,p)=>s.replace(/##.*$/s,"").replace(/\{(\w+)\}/g,(m,k)=>p&&own(p,k)?p[k]:m),
+    t=(k,p)=>{const v=get(k);return fill(typeof v==="string"?v:k,p)},
+    n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
+  // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
+  function page(){if(lang==="de")return;document.documentElement.lang=lang;
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+      if(e.matches(no))return;const c=e.dataset.tc;
+      if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
+      for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}
+  page();return{lang,loc,t,n}})(),$t=TXT.t,$n=TXT.n;
+// ---- End of the texts ----
 // ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
 // dk-nam (setting on the start page): "ja" = Japanese names, anything else = German ones (default, Jo). The part after | is gold.
 // The tour and the film are always German; folders, storage keys and old entries of "Was ist neu" keep their names
@@ -557,10 +576,10 @@ const de=()=>{try{return localStorage.getItem("dk-nam")!=="ja"}catch(e){return t
   w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
   all=(q,f)=>document.querySelectorAll(q).forEach(f);
 // The other name, for the end of the help
-const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?"Der japanische Name dieses Spiels ist „"+j:"Auf Deutsch heißt dieses Spiel „"+d)+"“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.</p>"};
+const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?$t("Der japanische Name dieses Spiels ist „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.",{name:j}):$t("Auf Deutsch heißt dieses Spiel „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.",{name:d}))+"</p>"};
 function put(){
   if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
-  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",n(g)+" auswählen")});
+  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",$t("{name} auswählen",{name:n(g)}))});
   all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
   all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
 put();
@@ -660,16 +679,16 @@ const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const el=(tag,id,html)=>{const e=document.createElement(tag);e.id=id;e.innerHTML=html;e.hidden=true;return e};
 // Games, variants, sizes: einbauen.py counts them for the start page, which notes them for the games. A game that finds none shows none, never an old number.
 const NUM=[22,236,4]||(ls.get("dk-num")||"").split(",").filter(Boolean);if([22,236,4])ls.set("dk-num",NUM.join());
-const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>Voll<i>version</i> freischalten</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small><b>"+NUM[0]+"</b> Spiele<u></u><b>"+NUM[1]+"</b> Spielvarianten<u></u><b>"+NUM[2]+"</b> Größen</small>":"")+'</span>');
-const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>Ansehen</button>');
-const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2>'+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>Spiele</div><div><b>"+NUM[1]+"</b>Spielvarianten</div><div><b>"+NUM[2]+"</b>Größen</div></div>":"")+"<ul>"+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 4,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
+const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>'+$t("Voll<i>version</i> freischalten")+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small>"+$t("<b>{a}</b> Spiele<u></u><b>{b}</b> Spielvarianten<u></u><b>{c}</b> Größen",{a:NUM[0],b:NUM[1],c:NUM[2]})+"</small>":"")+'</span>');
+const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>'+$t("Ansehen")+"</button>");
+const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">'+$t("Voll<i>version</i>")+"</h2>"+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>"+$t("Spiele")+"</div><div><b>"+NUM[1]+"</b>"+$t("Spielvarianten")+"</div><div><b>"+NUM[2]+"</b>"+$t("Größen")+"</div></div>":"")+"<ul>"+[$t("Unbegrenztes Rätselvergnügen"),$t("Einmal zahlen, kein Abo"),$t("Keine Werbung, kein Konto")].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">'+$t("Freischalten für 4,99 €")+"</button><p>"+$t("Nur zum Ausprobieren, es wird nichts gekauft.")+'</p><div class="dmf"><button class="dml">'+$t("Vielleicht später")+'</button><button class="dmr">'+$t("Kauf wiederherstellen")+"</button></div></div>");
 host().append(h,s);
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
-const hint=n=>say(n,"Nur in der Vollversion",true);
+const hint=n=>say(n,$t("Nur in der Vollversion"),true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
 v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
-s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
-s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say("Die Vollversion ist frei","Zurück zur Demoversion: in den Einstellungen ganz unten.")};
+s.querySelector(".dmr").onclick=()=>{shut();say($t("Noch kein Kauf vorhanden"),$t("Das geht erst in der App aus dem Store."))};
+s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say($t("Die Vollversion ist frei"),$t("Zurück zur Demoversion: in den Einstellungen ganz unten."))};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden){shut();e.stopImmediatePropagation()}},true);
 let ui=()=>{};const look=()=>{const o=on();H.classList.toggle("dm-on",o);H.classList.toggle("dm-day",o&&day()===CUR);v.hidden=!o;if(!o)h.hidden=true};
 if(CUR!=="start"){
@@ -686,13 +705,13 @@ if(CUR!=="start"){
   $("two").after(v);
   // Taps on a lock never reach the game
   document.addEventListener("click",e=>{if(!on()||!e.target.closest)return;const b=e.target.closest("#szs .len,#lens .len,#mdl .mo,#flb");if(!b)return;let n="";
-    if(b.id==="flb")n="Eigene Flotte";else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
-    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=b.textContent+" Buchstaben";
+    if(b.id==="flb")n=$t("Eigene Flotte");else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
+    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=$t("{n} Buchstaben",{n:b.textContent});
     if(n){e.preventDefault();e.stopImmediatePropagation();hint(n)}},true);
   document.addEventListener("click",e=>{if(on()&&e.target.closest&&e.target.closest("#mdl .mo")&&fix())draw()});
   // Every other way to a new puzzle (end of a game, after a continued one) keeps to the demo too
   const n0=newGame;newGame=function(){fix();return n0.apply(this,arguments)};
-  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint("Duell");return}return d0.apply(this,arguments)}}
+  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint($t("Duell"));return}return d0.apply(this,arguments)}}
   // The gold tile on the start page leads straight to the Tagesrätsel
   let t="";try{t=sessionStorage.getItem("dk-day");sessionStorage.removeItem("dk-day")}catch(e){}
   if(t===CUR&&on()&&free(D)){if(W){cfgMd=D;ls.set("wq-md",D)}else{cfg.md=D;saveCfg()}}
