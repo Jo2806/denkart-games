@@ -21,8 +21,11 @@ const hexN=s=>3*s*(s-1)+1,szTx=(m,z)=>m==="waben"?hexN(SZ[z].s)+" Waben":SZ[z].w
 const HEX={},hexG=s=>HEX[s]=HEX[s]||NG.hex(s),SQ={},linesOf=p=>p.hex?hexG(p.hex).L:SQ[p.w+"x"+p.h]=SQ[p.w+"x"+p.h]||NG.square(p.w,p.h);
 const PAL=["sand","rot","gruen","blau","lila","rosa","orange","braun","hell","grau"],CN={sand:"Gelb",rot:"Rot",gruen:"Grün",blau:"Blau",lila:"Lila",rosa:"Rosa",orange:"Orange",braun:"Braun",hell:"Weiß",grau:"Grau"};
 const A64="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",BK={};
-function bank(k){return BK[k]=BK[k]||BANK[k].split("|").map(r=>{const a=r.split(",");return{id:+a[0],pal:a[1],x:+a[2],y:+a[3],bunt:+a[4],
-  zwei:(a[5].match(/../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1]]),mono:(a[6].match(/.../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1],+q[2]]),c:a[7]}})}
+// Only motifs that can be recognised while playing (Jo, 2026-12-27): drawn by hand for a small board, or chosen from BANK (AUSWAHL, src/motive-auswahl.js)
+const levZ=t=>(t.match(/../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1]]),levM=t=>(t.match(/.../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1],+q[2]]);
+function bank(k){if(BK[k])return BK[k];const[neu,alt]=AUSWAHL[k].map(t=>t?t.split("|").map(r=>r.split(",")):[]),B=new Map(alt.length?BANK[k].split("|").map(r=>{const a=r.split(",");return[a[0],a]}):[]),
+  mk=(a,b,z,m)=>({id:+a[0],pal:a[1],x:+a[2],y:+a[3],bunt:+b,zwei:levZ(z),mono:levM(m),c:a[7]});
+  return BK[k]=[...neu.map(a=>mk(a,a[4],a[5],a[6])),...alt.map(q=>mk(B.get(q[0]),q[1],q[2],q[3]))]}
 const cellsOf=(e,n)=>{const v=[];for(const c of e.c){const q=A64.indexOf(c);v.push(q/5|0,q%5)}v.length=n;return v};
 // pictures shown lately are left out, so the stock is used up before one comes again
 const seenL=()=>{try{const a=JSON.parse(ls.get("hj-seen"));if(Array.isArray(a))return a}catch(e){}return[]};
