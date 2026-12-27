@@ -116,6 +116,11 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - **Duell 3 Schüsse in Bimaru** is taken out until it is finished (Jo, 2026-12-26). The code stays in `schiffe/schiffe.html`, the comment above `GRP` says how to bring it back. On the card of the game it then needs its entry in `kinds('schiffe', ...)` and its picture as the twelfth in `ueber/arten-schiffe.webp` (the old file is in the history before 2026-12-26.9).
 - **Icons:** the same block in every game and on the start page. `IC(name, size)` draws both styles, the CSS shows one: filled in Dunkel, strong outlines in Hell and Kontrast.
 
+## Tsunagi
+
+- **Keys "Sperren" and "Entsperren"** (Jo, 2026-12-25 and 2026-12-27): two modes, never both on; while one is on the other key is grey (disabled). "Sperren" only locks, "Entsperren" only unlocks. Holding a cell still does either, without a key.
+- **"Verbindung anzeigen"** (Jo, 2026-12-27; settings of the game, `ts-net`, on by default): switched off, nothing tells while playing what is connected: cables, computers, counter, line of progress, gold "Prüfen". A new display must respect that too (`netOn()`). Once solved, the connection spreads from the server (`litUp()`), then come animation and fireworks.
+
 ## Kakuro
 
 - **Rules of every puzzle** (Jo, 2026-12-24): no digit twice in a run, and every combination of digits only once in the whole puzzle, across and down together and in any order (a 6 as 2+4 only once). Every puzzle has exactly one solution and can be solved without guessing.
