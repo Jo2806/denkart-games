@@ -1645,7 +1645,7 @@ function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gi
   if(!d){go();mid&&mid();return}setTimeout(go,Math.max(1100,d*.6));if(mid)setTimeout(()=>here()&&mid(),d)}
 // ---- End of the success animation ----
 // The pictures of the help: always the small example HEX, drawn like the board
-function helpData(){const p=HEX,W=EL+4+1,F=c=>[(EL+c%4+.5)/W,(EL+(c/4|0)+.5)/W],B=(l,x=[],o)=>{const s=Array(24).fill(0);l.forEach(c=>s[c]=2);x.forEach(c=>s[c]=1);return boardSVG(p,s,Object.assign({u:40,nd:!cfg.df},o))},K=[hSv(weightS(2)),hSv(hG(0,1.3,G_X))];
+function helpData(){const p=HEX,W=EL+4+1,F=c=>[(EL+c%4+.5)/W,(EL+(c/4|0)+.5)/W],B=(l,x=[],o)=>{const s=Array(24).fill(0);l.forEach(c=>s[c]=2);x.forEach(c=>s[c]=1);return boardSVG(p,s,Object.assign({u:40,nd:!cfg.df},o))},K=[hSv(weightS(2)),hSv(hG(0,.84,G_X))];
   return{goal:[$t("Setze Gewichte auf die Plätze, bis jede Summe am Rand stimmt."),$t("Die Zahlen oben und links sagen, wie viel ein Gewicht zählt: für die Summe seiner Zeile die Zahl über seiner Spalte, für die Summe seiner Spalte die Zahl vor seiner Zeile."),$t("Jedes Gewicht zählt also zweimal, einmal nach rechts und einmal nach unten. Rechts und unten stehen die Summen, die herauskommen müssen."),$t("Im Beispiel liegen in der ersten Zeile Gewichte unter der 2 und der 3. Zusammen sind das 5."),$t("<b>Geschafft:</b> Alle Summen stimmen, in den Zeilen und in den Spalten.")],
     ex:boardSVG(p,[...solSt(p),0,0,0,0,0,0,0,0],{u:40,won:1}),same:1,vp:mini,vr:k=>mdTx(k,"r"),vx:k=>miniSVG(k),
     vm:{stapel:{t:$t("Weiter antippen wechselt zwischen einem Gewicht, zwei Gewichten, Kreuz und frei.")},farben:{t:$t("Über den Tasten wählst du, welche Farbe du setzt.")},schwer:{t:$t("Tippst du auf eine Summe, heißt 2·5: Die 5 zählt doppelt.")}},
@@ -1852,6 +1852,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.25":[{h:"Größere Kreuze",t:"Die Kreuze auf den leeren Plätzen sind jetzt besser zu sehen."}],
   "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],

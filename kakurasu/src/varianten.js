@@ -31,7 +31,8 @@ function sumOf(l,st,k){let a=0,u=false;l.c.forEach((c,j)=>{if(!isW(st[c])||k&&st
 // Everything in units of a place. The places begin at EL (space for the weights at the edge), then follow the rings
 const EL=.95,erOf=p=>p.mode==="farben"?1.78:1,dimOf=p=>[p.size[0]+EL+erOf(p),p.size[1]+EL+erOf(p)];
 const gf=x=>(+x).toFixed(3),gt=(x,y,t,s,c)=>'<text class="gwt" x="'+gf(x)+'" y="'+gf(y+s*.355)+'" font-size="'+gf(s)+'" fill="'+c+'">'+t+"</text>";
-const G_X='<path d="M-.09-.09L.09 .09M.09-.09L-.09 .09" fill="none" stroke="var(--gwx)" stroke-width=".05" stroke-linecap="round"/>';
+// Cross on a place that stays empty, larger since 2026-12-27 (Jo)
+const G_X='<path d="M-.14-.14L.14 .14M.14-.14L-.14 .14" fill="none" stroke="var(--gwx)" stroke-width=".06" stroke-linecap="round"/>';
 // Plate: a round weight with a hole; blue ones have a notch on both sides, so the colour is not the only difference
 const plate=(col,s=1)=>{const r=.36*s;return'<circle r="'+gf(r)+'" fill="'+col+'"/><circle r="'+gf(r*.72)+'" fill="none" stroke="var(--gwk)" stroke-width=".03" opacity=".5"/><circle r="'+gf(r*.27)+'" fill="var(--gwb)"/>'};
 const notch='<path d="M-.36 0H-.12M.12 0H.36" stroke="var(--gwb)" stroke-width=".05"/>';
