@@ -1,4 +1,4 @@
-# Logicosmos (Denkart Games)
+# Logitopia (Denkart Games)
 
 - Work on one game stays inside that game's folder. `index.html` and `gemeinsam/` affect every game; change them only when that is the task.
 - Exception (Jo, 2026-12-23): when a game changes, check "Entdecken" (`GI` in `index.html`: what the game is about, its variants and their rules; icons in `ueber/arten-<game>.webp`) and the intro (`gemeinsam/intro/intro.html`), and update them in the same pull request if a variant, a control, a number or a picture there is no longer right. If in doubt, update them.
