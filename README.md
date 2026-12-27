@@ -8,6 +8,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 |---|---|
 | `index.html` | Start page: tiles for the games and the two shared settings |
 | `ueber/` | Pictures for the tour "Über Denkart" on the start page |
+| `ueber/rv-*.webp` | "In einem Rätsel ansehen" in the settings: Sudoku, Brücken and Wordle in every theme, Dunkel and Hell (48 pictures, `rv-<game>-<theme>-<dunkel or hell>`). Take them again when a theme, one of the three game screens or its keys change visibly, and raise `PV` |
 | `video/` | Short film for "Über Denkart" and its poster |
 | `sudoku/` | Sudoku, a self-contained game with its own version, icons and Service Worker |
 | `bruecken/` | Hashi (called Brücken until 2026-12-24; folder and keys keep the old name). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
@@ -140,7 +141,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 - Every page has its own `APP_VER` (`YYYY-MM-DD.N`), shown at the bottom right (start page: on the first card of "Über Denkart"), and its own `WHATS_NEW` list. Raise the version and add an entry with every change; this is all a game has to do.
 - **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
 - **Themes** (Jo, 2026-12-26): eight themes, each in Dunkel and Hell: Anthrazit (default, as before), Titan, Saphir, Smaragd, Amethyst, Petrol, Espresso, Kontrast. The choice is on the start page ("Theme", below it "Darstellung"). Games are still written in black and gold with the modes Dunkel, Hell (`lt`) and Kontrast (`hc`); `gemeinsam/farbwelt/` maps every color of the page, also those that a script writes, and the words "Gold", "Violett" and "Blau" in rules and on keys. Change `farbwelt.js`, run `python3 gemeinsam/farbwelt/einbauen.py`, then raise the version of every page and run the `build.sh` of those that have one.
-  - Red for wrong is never mapped, neither are green and ochre in Wordle. Gold, silver and bronze of the high score lists (`--bl-1` to `--bl-3`) have their own tones per theme (`MED`), a little cooler or warmer, but always clearly these three metals (Jo, 2026-12-27). Own entries, selection and helps follow the theme.
+  - Red for wrong is never mapped, neither are green and ochre in Wordle. Gold, silver and bronze of the high score lists (`--bl-1` to `--bl-3`) have their own tones per theme (`MED`), a little cooler or warmer, but always clearly these three metals (Jo, 2026-12-27). The red keys that end a game have a red per theme too (`END`). Own entries, selection and helps follow the theme.
   - A new variant uses the known colors (accent gold, second color violet, blue as a mark), so the themes work by themselves. Colors that must stay the same in every theme (pictures, packets, stars) are listed by the name of their variable (`FIX`).
   - Keys: the chosen one stands out most, then those that can be used, then used-up ones (class `dn`, `no`, `us`, `gone` or `u`), then locked ones. In Titan keys that can be used are raised metal, used-up ones lie flat. The board of Titan stays plain, so its grid is easy to see.
   - Two things that differ only by color need a second sign (shape, line, symbol).
