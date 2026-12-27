@@ -6,6 +6,7 @@
 // same: vx is only vp enlarged, so the box of the current variant shows it once,
 // how: the controls in one sentence, ops: controls [{ic, n: name, s: one sentence, film}], zb: board for the film on zooming, signs: [[icon, text]],
 // keys: [[icon, text]] (Zurück stands in front and Pause at the end by themselves, undo: other text for Zurück, 0: the game has no such key), lv: texts of the three levels (or lvr: [[icon, text]] with the heading lvh), lvx: more on the levels, end: last line
+// at: [size, level] as the player reads them, only for games without cfg.sz, cfg.lv, gSz, gLv and LV (for "Fehler oder Wunsch melden")
 // film: {keys: [html of the keys below the board], kc: "o" chosen key with a gold frame, "w" keys with words, w: width, st: steps}; step: {b: board (kept from the step before if missing), t: text,
 //   p: [x,y] finger on the board, 0 to 1 (two fingers: [x,y,x2,y2]), k: finger on this key, m: "tap" (default), "down", "drag", "hold", on: [keys lit up], z: enlarged}
 const HELP=(()=>{
@@ -40,6 +41,8 @@ const HELP=(()=>{
   // The variant the help starts with: on the start screen the chosen one, in a game the one being played
   const now=()=>{const s=!$("start").hidden,a=s?cfg.md:P&&P.day?"daily":gMd;return{day:a==="daily",cur:a==="daily"?s?dType(dKey()):gMd:a}},
     gold=()=>document.documentElement.classList.contains("hc")?$t("gelb"):$t("gold");
+  // Size and level for a report; the daily puzzle has them only once it is open
+  const at=(d,day)=>{const s=!$("start").hidden;if(s&&day)return[];const[z,l]=d.at||(s?[SZ[cfg.sz].n,LV[cfg.lv]]:[SZ[gSz].n,LV[gLv]]);return[SX.szT+": "+z,l?SX.lvT+": "+l:""]};
   const END=$t("Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten."),safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
   function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl=$t("Hier gelten nur die Grundregeln."),{cur,day}=d.now||now();stop();mo.hidden=false;
     if(d.zb)d.ops.push({ic:zic,n:$t("Vergrößern"),s:$t("Mit zwei Fingern, in Groß und Mega"),film:zoom(d.zb)});
@@ -52,8 +55,9 @@ const HELP=(()=>{
     m.innerHTML='<div class="hh"><h2>'+$t("Anleitung")+'</h2><button class="hx" aria-label="'+$t("Schließen")+'">✕</button></div><div class="hf-sc"><h3>'+$t("Ziel")+'</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>"+$t("Spielvarianten")+"</h3>"+
       (day?box("daily",$t("Gewählt"),0)+box(cur,$t("Heute"),1):box(cur,$t("Gewählt"),1))+
       '<div class="hf-ls hf-al">'+head($t("Alle {n} Spielvarianten",{n:all.length}),$t("Zum Nachlesen aufklappen"),"",'data-hf="all"')+'</div><h3>'+$t("Bedienung")+'</h3><p>'+d.how+'</p><p class="hf-q">'+$t("Tippe auf eine Zeile, dann siehst du, wie es geht.")+'</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
-      "</div><h3>"+$t("Auf dem Spielfeld")+"</h3>"+d.signs.map(row()).join("")+"<h3>"+$t("Tasten")+"</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||$t("Schwierigkeit"))+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+[$t("Leicht"),$t("Mittel"),$t("Schwer")][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">'+$t("Los geht’s")+'</button></div>';
+      "</div><h3>"+$t("Auf dem Spielfeld")+"</h3>"+d.signs.map(row()).join("")+"<h3>"+$t("Tasten")+"</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||$t("Schwierigkeit"))+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+[$t("Leicht"),$t("Mittel"),$t("Schwer")][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'<button class="mld-h">'+$t("Fehler oder Wunsch melden")+MLD.ch+'</button></div><div class="hf-ft"><button class="main" id="hpok">'+$t("Los geht’s")+'</button></div>';
     const sc=m.querySelector(".hf-sc"),cu=m.querySelector(".hf-cu .hf-fl"),mine=()=>{if(cu)film(cu,d.vm[cur].film)};mine();
+    m.querySelector(".mld-h").onclick=()=>MLD.open({v:day?[MD.daily.n,MD[cur].n,...at(d,1)]:[MD[cur].n,...at(d)]});
     const shut=b=>{b.setAttribute("aria-expanded","false");b.nextSibling.hidden=true;b.nextSibling.innerHTML=""};
     sc.onclick=e=>{const b=e.target.closest(".hf-hd");if(!b)return;const was=b.getAttribute("aria-expanded")==="true",k=b.dataset.hf,all=k==="all",y=b.getBoundingClientRect().top,c=b.nextSibling;
       // Only one row is open at a time; the list of the variants stays open around its rows
