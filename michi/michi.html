@@ -1372,7 +1372,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.22";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.23";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -2150,7 +2150,7 @@ function ctFit(){const m=$("ct").querySelector("small");if(!m||!m.clientWidth)re
 // Start screen fits on one page: f1 to f4 make it smaller step by step (see the CSS), then the example is scaled into its box
 function fitStart(){const s=$("start"),d=$("demo"),b=d.parentNode;if(s.hidden)return;s.classList.remove("f1","f2","f3","f4");
   for(const c of["f1","f2","f3","f4"]){if(s.scrollHeight<=s.clientHeight+1)break;s.classList.add(c)}
-  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3));fitTop();ctFit()}
+  if(d.offsetWidth)d.style.setProperty("--ds",Math.min((b.clientWidth-18)/d.offsetWidth,(b.clientHeight-20)/d.offsetHeight).toFixed(3));fitTop();barLow();ctFit()}
 // The three buttons at the top right never move the title (Jo, 2026-12-24): about as large as before, with a gold frame, a little smaller where the title needs the room.
 // Only a title too long even for the smallest (Slitherlink on low screens) is drawn smaller, in its place.
 // [button width, height, icon, distance to the top; 0 = as in the CSS]
@@ -2306,6 +2306,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.9":[{h:"Kein Blinken mehr im Spiel",t:"Das Fragezeichen leuchtet nur noch auf dem Startbildschirm auf, nicht mehr während du spielst."}],
@@ -2393,6 +2394,14 @@ st.addEventListener("pointerdown",e=>{const r=e.target.closest(".df,.lens");if(!
 st.addEventListener("pointermove",e=>{if(!row||e.pointerId!==id)return;if(!on){if(Math.abs(e.clientX-x0)<8)return;on=true;row.setPointerCapture(id)}
   const b=near(e.clientX);if(b&&!b.classList.contains("on"))b.click()});
 for(const t of["pointerup","pointercancel"])st.addEventListener(t,e=>{if(e.pointerId===id)row=null})}
+// In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
+// as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
+function barLow(){if(!document.documentElement.classList.contains("gt"))return;
+  const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
+    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=q.getBoundingClientRect(),
+    // the page begins 12px below the status bar; .13: free room above the capitals in the line
+    free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
+  const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
 // ---- End of the start screen ----
 // ---- Band of the games (Jo, 2026-12-24): from gemeinsam/band/, put in by einbauen.py. Do not change it here ----
 // Swiping only browses, a tap opens a game. Order as on the start page (dk-ord), column by column
