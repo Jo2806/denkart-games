@@ -38,7 +38,7 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 
 ## State
 
-- Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, and of the start page the settings, the installation steps, the update and "Was ist neu". The German texts are the same as before.
-- Still open: the rest of the start page (`PARTLY` in `einbauen.py`), which is the tour or what comes in its place. And `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
+- Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
+- Still open: `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.

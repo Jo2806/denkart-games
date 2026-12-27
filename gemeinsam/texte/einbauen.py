@@ -22,15 +22,15 @@ SKIP = [(A, B), (C, '// ---- End of the names ----'), ('// ---- Portrait only (J
         ('// ---- Messages (Jo', '// ---- End of the messages ----'), ('// ---- Help (Jo', '// ---- End of the help ----'), ('// ---- Pointer to the help (Jo', '// ---- End of the pointer to the help ----'),
         ('// ---- Demo version (Jo', '// ---- End of the demo version ----'), ('// ---- Start screen (Jo', '// ---- End of the start screen ----'), ('// ---- Band of the games (Jo', '// ---- End of the band ----'),
         ('// ---- Success animation (Jo', '// ---- End of the success animation ----'),
-        ('const WHATS_NEW={', '\n};'), ('const WN_PIC={', '\n};'), *((f'const {x}=', '\n') for x in ['WN_BANNER', 'WN_LIST', 'WN_HAND', 'WN_VER', 'WN_THEME', 'wIcon'])]
+        ('const KD=', '\n'), ('const PARTS=', '\n'), ('const WHATS_NEW={', '\n};'), ('const WN_PIC={', '\n};'), *((f'const {x}=', '\n') for x in ['WN_BANNER', 'WN_LIST', 'WN_HAND', 'WN_VER', 'WN_THEME', 'wIcon'])]
 # Shared blocks whose texts are not prepared yet. Take one out here once it is done
 OPEN = ['farbwelt/farbwelt.js']
 # Pages that carry the block already but still have German texts of their own
-PARTLY = ['index']
+PARTLY = []
 # Files with a list of texts, "text|text|...": the page shows them through TXT.t()
 DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
-NOT = {'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel ('}
+NOT = {'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', '">Denk<tspan fill="', ' · © 2026 Denkart Games'}
 
 
 def literals(s, dead=None):
@@ -217,6 +217,8 @@ def source(name):
     """The files of a page that hold its texts; the first one takes the block."""
     if name == 'index':
         return [R / 'index.html']
+    if name == 'intro':
+        return [H.parent / 'intro/intro.html']
     d = R / name / 'src'
     return [d / f'{name}.html', *sorted(d.glob('*.js'))] if d.exists() else [R / name / f'{name}.html']
 
@@ -248,7 +250,7 @@ def words(lang, name):
     return get('alle') | get(name)
 
 
-names = ['index'] + sorted(p.name for p in R.iterdir() if (p / f'{p.name}.html').exists())
+names = ['index', 'intro'] + sorted(p.name for p in R.iterdir() if (p / f'{p.name}.html').exists())
 
 
 def ready():
@@ -272,7 +274,7 @@ def main():
                     s = scripts(blank(s))
                 bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(s)]
             k, b = texts(n)
-            page = (R / 'index.html' if n == 'index' else R / n / f'{n}.html').read_text()
+            page = (source(n)[0] if n in ('index', 'intro') else R / n / f'{n}.html').read_text()
             first = re.search(r'^(?!//).*\$[tn]\(', page, re.M)
             if first and first.start() < page.index('const TXT='):
                 b.append('$t() is used before the block with the texts')
@@ -307,13 +309,14 @@ def main():
     for n in sorted(set(done) | set(args), key=names.index):
         f = source(n)[0]
         s = f.read_text()
-        if A in s:
-            i = s.index(A)
+        i = s.find(A)
+        if i >= 0:
             s = s[:i] + s[s.index(B, i) + len(B):]
+        if n != 'intro':                      # the intro has no names of games, there the block keeps its place
+            i = s.index(C)
         k = texts(n)[0]
         cat = {l: {x: w[x] for x in k if x in w} for l in languages() for w in [words(l, n)]}
         blk = SLOT.sub(lambda m: '/*SPRACHEN*/' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '/*ENDE*/', new)
-        i = s.index(C)
         f.write_text(s[:i] + blk + s[i:])
         print(f.relative_to(R))
 

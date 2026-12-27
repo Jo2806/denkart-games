@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate" && (url === PAGE || url === PAGE + "index.html")) {
     e.respondWith((async () => (await (await caches.open(PC)).match(PAGE)) || fromNet())());
   } else if (url.startsWith(PAGE + "ueber/")) {
-    // Pictures of "Über Denkart": cache first, the address carries a version (PV in index.html)
+    // Intro and pictures of "Entdecken": cache first, the address carries a version (PV and INTRO in index.html)
     e.respondWith((async () => {
       const c = await caches.open(IC), hit = await c.match(req);
       if (hit) return hit;
