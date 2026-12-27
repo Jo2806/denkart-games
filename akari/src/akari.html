@@ -296,7 +296,7 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
-#start h1 i{font-style:normal;color:var(--gold)}#start h1 .l1{display:block}
+#start h1 i{font-style:normal;color:var(--gold)}#start h1{width:max-content}#start h1 .l1{display:block;white-space:nowrap}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
 #start h1 s{position:relative;flex:1 0 1em;height:2.6px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:13px;height:13px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2.6px solid var(--gold)}
 /* The card */
@@ -1253,6 +1253,8 @@ function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelecto
 // On a tablet in landscape it stands alone on the left half and gets three quarters of its layout size.
 function ttSize(max){const h1=$("start").querySelector("h1"),wide=matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches,W=innerWidth,H=innerHeight,
   px=H<=680?Math.min(40,Math.max(34,H*.06)):Math.min(48,Math.max(38,W*.12)),k=wide?.75:px/parseFloat(getComputedStyle(h1).fontSize);
+  // A long name stays on one line and gets smaller where it needs to, so the card has the same place in every language
+  const st=$("start").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h1.querySelector(".l1"));const t=r.getBoundingClientRect(),end=wide?$("start").querySelector(".blk").getBoundingClientRect().left-24:st.right-(t.left-st.left);max=Math.min(max,(end-t.left)/t.width);
   h1.style.transformOrigin=wide?"0 50%":"0 calc(100% - "+getComputedStyle(h1).paddingBottom+")";h1.style.scale=Math.min(1,max,k).toFixed(3)}
 addEventListener("resize",()=>requestAnimationFrame(fitStart));
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(fitStart));o.observe($("start"));o.observe($("demo"))}
