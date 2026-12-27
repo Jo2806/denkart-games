@@ -472,7 +472,7 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 #start.f4{--s-tg:8px;--s-bw:54px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
 /* The gold button and the gap beside the fan both need their room on narrow phones */
 @media(max-width:400px){#start .chg,#start.f3 .chg{padding-left:10px;padding-right:6px;font-size:13px}}
-@media(max-width:389px) and (min-width:375px){#start{--s-gp:15px;--s-in:23px}#start .chg,#start.f3 .chg{padding-left:9px;padding-right:5px;gap:3px}}
+@media(max-width:389px) and (min-width:375px){#start{--s-gp:15px;--s-in:23px}#start .chg,#start.f3 .chg{padding-left:9px;padding-right:5px;gap:3px}#start #mdn{letter-spacing:-.03em}}
 @media(max-width:374px){#start{--s-in:4px;--s-fx:78px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:14px;padding-left:12px;padding-right:8px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
 /* Hell and Kontrast */
 html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
@@ -2554,6 +2554,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-27.25":[{h:"Spielvarianten fallen mehr auf",t:"Hinter dem Bild auf dem Startbildschirm schauen jetzt zwei weitere Spielvarianten hervor, und der Knopf zur Liste ist golden."}],
   "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],
   "2026-12-27.17":[{h:"Neuer Name: Logicosmos",t:"Denkart Games heißt jetzt Logicosmos. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
