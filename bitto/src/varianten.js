@@ -69,7 +69,7 @@ function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length
   if(p.mode==="quad"){const per=3,L=Math.ceil(N/per),gx=46,S=Math.min((W-gx*(per-1)-14)/per,(H-22)/L-46,118),u=S/n,x0=(W-S*per-gx*(per-1))/2,pt=Math.min((H-14)/L,S+62),hh=8+L*pt-(pt-S)+28;
     Q.forEach((r,i)=>{const X=x0+i%per*(S+gx),Y=8+(i/per|0)*pt,v=r.v&&BM.bits(p,r.v),col=r.t==="b"?"var(--m-g)":"var(--m-1)",g=u*.08,[xa,xb]=r.x?r.x.map(q=>BM.bits(p,q)):[];let h="";
       for(let k=0;k<n*n;k++){const on=v&&v[k];if(xa){h+=duo(X+k%n*u+g,Y+(k/n|0)*u+g,u-2*g,u-2*g,xa[k],xb[k]);continue}h+='<rect x="'+f2(X+k%n*u+g)+'" y="'+f2(Y+(k/n|0)*u+g)+'" width="'+f2(u-2*g)+'" height="'+f2(u-2*g)+'" rx="'+f2(u*.2)+'" fill="'+(on?col:"none")+'" stroke="'+(on?col:v?"var(--m-0)":"var(--m-c)")+'" stroke-width="1.2"'+(v?"":' stroke-dasharray="3 3"')+"/>"+(v?digit(X+k%n*u+u/2,Y+(k/n|0)*u+u/2,on,u-2*g,u-2*g):"")}
-      if(cur===i||r.x)h+=frame(X-5,Y-5,S+10,S+10,r.x?"var(--m-e)":"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,(ne(r)?"≠ ":"")+(i?$t("Ziel"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");
+      if(cur===i||r.x)h+=frame(X-5,Y-5,S+10,S+10,r.x?"var(--m-e)":"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,(ne(r)?"≠ ":"")+(i?$t("Ziel##Muster"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");
       s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(X-8)+'" y="'+f2(Y-8)+'" width="'+f2(S+16)+'" height="'+f2(S+30)+'" fill="transparent"/>'+h+"</g>";
       if(i<N-1){const q=C[i],m=i%per<per-1;s+=m?chip(X+S+gx/2,Y+S/2,33,48,q.c,q,att(q)):chip(X+S/2,Y+S+(pt-S)/2,54,30,q.c,q,att(q))}});
     return svgOf(W,hh,s)}
@@ -87,7 +87,7 @@ function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length
     else if(r.v==null){h+=cells(x0,y,cw,ch,cen,null,n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,null,n,col)}
     else{const[a,b]=BM.parts(p,r.v);h+=cells(x0,y,cw,ch,cen,BM.bits(p,a),n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,BM.bits(p,b),n,col)}
     const F=(c,d)=>frame(x0-4.5,y-ch/2-4.5,bw+9,ch+9,c,d);if(r.x);else{if(r.v!=null&&r.v===p.mid)h+=F("var(--m-b)",cur===i);if(cur===i&&!(r.v===p.mid&&p.mid!=null))h+=F("var(--m-g)");else if(cur===i)h+=frame(x0-7.5,y-ch/2-7.5,bw+15,ch+15,"var(--m-g)")}
-    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),(ne(r)?"≠ ":"")+(i?$t("Ziel"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");else if(ne(r))h+=sTx(cx,y+5,"≠","var(--m-e)",15);
+    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),(ne(r)?"≠ ":"")+(i?$t("Ziel##Muster"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");else if(ne(r))h+=sTx(cx,y+5,"≠","var(--m-e)",15);
     s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(x0-6)+'" y="'+f2(y-pt/2)+'" width="'+f2(bw+side+4)+'" height="'+f2(pt)+'" fill="transparent"/>'+h+"</g>"});
   C.forEach((q,i)=>{s+=chip(cx,Y(i)+pt/2+(i===0?2:i===N-2?-3:0),cwC,Math.min(32,pt*.62),q.c,q,att(q))});
   return svgOf(W,hh,s)}

@@ -8,8 +8,9 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 new = (Path(__file__).resolve().parent / 'namen.js').read_text()
 A, B, C = '// ---- Names of the games', '// ---- End of the names ----\n', '// ---- Icons (the same block'
+M = '// ---- Report a bug or a wish (Jo'
 
-DE = {k: d.split('|') for k, d in re.findall(r'(\w+):\["[^"]+","([^"]+)"\]', new)}
+DE = {k: d.split('|') for k, d in re.findall(r'(\w+):\["[^"]+","([^"]+)","[^"]+"\]', new)}
 plain = lambda g: ''.join(DE[g])
 mark = lambda g: '%s<i>%s</i>' % tuple(DE[g])
 
@@ -40,6 +41,6 @@ for f, cur in pages:
             s = sub(r'(data-g="%s"><span class="pic"><svg(?:(?!</svg>).)*</svg></span><b[^>]*>).*?(</b>)' % g, mark(g), s)
             s = sub(r'(<button aria-label=")[^"]*( auswählen"></button><label for="h-%s")' % g, plain(g), s)
             s = re.sub(r'(<span data-nm="%s">)[^<]*' % g, lambda m: m[1] + plain(g), s)
-    i = s.index(C)
+    i = s.index(M) if M in s else s.index(C)  # gemeinsam/melden/ uses the names, so it stands below them
     f.write_text(s[:i] + new.replace('CUR_', cur) + s[i:])
     print(f.relative_to(R))
