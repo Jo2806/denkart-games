@@ -30,7 +30,7 @@ PARTLY = []
 # Files with a list of texts, "text|text|...": the page shows them through TXT.t()
 DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
-NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', '">Logic<tspan fill="', ' · © 2026 Denkart Games'}
+NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', '">Logi<tspan fill="', ' · © 2026 Denkart Games'}
 
 
 def literals(s, dead=None):
@@ -194,7 +194,7 @@ def loose(s):
     """Literals that look like a text for the player and stand outside $t() and $n()."""
     used = calls(s)[1]
     for a, _, v in literals(s):
-        if a in used or v in NOT or re.search(r'Geist(?: Mono)?,', v) or re.fullmatch(r'\w+ ?\|\w+|[ÄÖÜß]+', v) or re.search(r'throw (?:new )?Error\($', s[max(0, a - 16):a]):
+        if a in used or v in NOT or re.search(r'Geist(?: Mono)?,', v) or re.fullmatch(r'\w+ ?\|[\w\s-]+|[ÄÖÜß]+', v) or re.search(r'throw (?:new )?Error\($', s[max(0, a - 16):a]):
             continue
         x = ' '.join(re.findall(r'(?:aria-label|title|placeholder|alt)="([^"<>]*)', v)) + ' ' + re.sub(r'<[^<>]*$', '', re.sub(r'^[^<>]*">', '', re.sub(r'<[^<>]*>', ' ', v)))
         if (re.search(r'[äöüßÄÖÜ„“]|\b[A-Z][a-z]{2,}\b', x) or ' ' in v and PIECE.search(x)) and not re.search(r'^[\s\w:;,.()%#/+*!-]*[:{][^ ]*;', x):

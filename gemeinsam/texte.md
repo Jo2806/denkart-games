@@ -1,6 +1,6 @@
 # Texts that can be translated
 
-The app is German. Since 2026-12-27 there is an English translation, chosen in the settings of the start page (planned next: Spanish, then French, Japanese and Korean).
+The app is German. Since 2026-12-27 there are English, Spanish and French translations, chosen in the settings of the start page (planned next: Japanese and Korean).
 
 **The German text is the key.** It stays where it is used, only inside `$t()`. So a page reads as before, a text without a translation shows in German, and a German text that is changed makes its old translation invalid by itself (`--pruefen` names it).
 
@@ -39,10 +39,12 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 ## State
 
 - Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
-- English (2026-12-27): `en/`, every page. Names of the games: third entry in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language.
-- Still German in English: the version history ("Was ist neu") and the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
+- English (2026-12-27): and Spanish, French (same day): `en/`, `es/`, `fr/`, every page. Names of the games: one entry for each language in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language. Spanish and French words for colors agree with their noun (`ES`, `FR` there).
+- Still German in every language: the version history ("Was ist neu") and the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
 - Wordle in English: `WL` = language of the words. Answers (`WORDS`), keyboard (`KEYS`), examples (`DEMO`, `helpData()`) in `wordle.html`; `words-en.js` holds the 86,000 words that count as a guess, loaded only in English, source and licence in `words-en-LICENSE.txt`. Any word is allowed, also plurals. Word of the day, its series and the saved round are kept per language.
+- Wordle in Spanish and French: the same, with `words-es.js` (366,000 words) and `words-fr.js` (182,000). No accents; Ñ is a letter of its own, Œ is OE.
+- Tone: Spanish "tú", French "tu". The JSON of French has narrow no-break spaces before ; ! ? and no-break spaces before : and inside « ». Color words only as dorado, morado, azul, negro and doré, violet, bleu, noir, otherwise the themes can't change them.
 - The words on the tiles of Wordle and Denki are set in `put()` of `namen.js`.
-- A new German text needs its English one in the same pull request; `--pruefen` names what is missing.
+- A new German text needs its English, Spanish and French one in the same pull request; `--pruefen` names what is missing.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.
