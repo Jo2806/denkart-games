@@ -42,5 +42,25 @@
  "Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen.": "The board is made of hexagons. A cell has six positions, and cables can run in six directions.",
  "Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein.": "Some cells have two cables that don’t touch: straight, one over the other, or as two arcs side by side. Both must be connected in the end.",
  "Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen.": "Two cells with the same letter are coupled: turn one and the other turns too. In the end both must be right.",
- "Mehr Geräte": "More devices"
+ "Mehr Geräte": "More devices",
+ "{n} Computer": {
+  "one": "{n} computer",
+  "other": "{n} computers"
+ },
+ "Entsperren an: antippen oder über Felder wischen": "Unlock on: tap or swipe across cells",
+ "Entsperren aus: Antippen dreht wieder": "Unlock off: tapping turns again",
+ "Gesperrt. Gedrückt halten oder „Entsperren“ löst die Sperre": "Locked. Press and hold or “Unlock” unlocks it",
+ "Dieses Feld ist schon gesperrt": "This cell is already locked",
+ "Dieses Feld ist nicht gesperrt": "This cell isn’t locked",
+ "Verbindung anzeigen": "Show connection",
+ "Kabel und Computer leuchten schon beim Spielen auf, wenn sie am Server hängen. Ausgeschaltet siehst du es erst, wenn das Rätsel gelöst ist.": "Cables and computers light up while you play as soon as they are connected to the server. When this is off, you only see it once the puzzle is solved.",
+ "Viele Felder entsperren": "Unlock many cells",
+ "Mit der Taste Entsperren": "With the Unlock key",
+ "Schalte unten Entsperren ein.": "Turn on Unlock below.",
+ "Jetzt löst ein Tipp die Sperre.": "Now a tap unlocks a cell.",
+ "Wischen löst die Sperre aller Felder unter deinem Finger.": "Swiping unlocks all cells under your finger.",
+ "Schalte Entsperren wieder aus, dann drehst du weiter.": "Turn Unlock off again to go on turning.",
+ "<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Verbindung anzeigen“ aus. Dann siehst du erst am Ende, was verbunden ist.": "<b>Prefer no help?</b> Turn off “Show connection” in this game’s settings. Then you only see at the end what is connected.",
+ "<b>Entsperren</b> löst auf dieselbe Weise Sperren. Solange eine der beiden Tasten an ist, ist die andere grau.": "<b>Unlock</b> removes locks in the same way. While one of the two keys is on, the other is gray.",
+ "Entsperren": "Unlock"
 }
