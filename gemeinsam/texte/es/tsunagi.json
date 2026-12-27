@@ -62,6 +62,7 @@
  "Schalte Entsperren wieder aus, dann drehst du weiter.": "Desactiva Desbloquear y podrás seguir girando.",
  "<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Verbindung anzeigen“ aus. Dann siehst du erst am Ende, was verbunden ist.": "<b>¿Prefieres sin ayuda?</b> En los ajustes de este juego puedes desactivar «Mostrar la conexión». Entonces solo ves al final lo que está conectado.",
  "<b>Entsperren</b> löst auf dieselbe Weise Sperren. Solange eine der beiden Tasten an ist, ist die andere grau.": "<b>Desbloquear</b> quita bloqueos de la misma manera. Mientras una de las dos teclas está activada, la otra está gris.",
+ "Gedrückt halten sperrt oder entsperrt ein einzelnes Feld immer, auch wenn eine der beiden Tasten an ist.": "Mantener pulsado siempre bloquea o desbloquea una sola casilla, también con una de las dos teclas activada.",
  "Das Spielfeld hat dann einen Rahmen in der Farbe der Taste.": "El tablero tiene entonces un marco del color de la tecla.",
  "Entsperren": "Desbloquear"
 }
