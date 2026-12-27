@@ -579,7 +579,7 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 /* The lock stands instead of the arrow, both together are too wide for a phone */
 .dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
 .dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
-.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
+.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:var(--dmt);width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
 /* Hint after a tap on a lock */
 #dmh{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(420px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:13px;box-sizing:border-box;padding:12px 6px 12px 14px;border-radius:18px;background:var(--dmb);border:var(--dmw) solid var(--dmu);box-shadow:0 12px 30px rgba(0,0,0,.4);color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
 #dmh[hidden],#dms[hidden]{display:none}#dmh .dmk{width:23px;height:31px;color:var(--dmg)}#dmh div{flex:1;min-width:0}#dmh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}#dmh span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--dms)}
@@ -1022,6 +1022,25 @@ return{LIST,state,apply,
 <div id="hs" hidden><div class="hbox" role="dialog" aria-modal="true" aria-labelledby="hst"><div class="hh"><h2 id="hst">Bestenliste</h2><button class="hx" id="hsx" aria-label="Schließen">✕</button></div><div id="hsbody"></div></div></div>
 <div id="hpo" hidden></div>
 <script>
+// ---- Texts (Jo, 2026-12-27): from gemeinsam/texte/, put in by einbauen.py. Do not change it here ----
+// The German text is the key: $t("Rätsel bereit"), $t("Heute, {d}",{d:...}), $n(3,"{n} Tipp","{n} Tipps") for one and many. Guide: gemeinsam/texte.md
+// "Mittel##Größe": the part after ## is never shown, it only tells two meanings of the same word apart.
+// L holds the translations this page needs (none yet, so everything is German). TXT.loc is the language for dates and numbers
+const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  try{const l=localStorage.getItem("dk-lang");if(l&&own(L,l))lang=l}catch(e){}
+  const D=L[lang]||{},loc=lang==="de"?"de-DE":lang,rule=new Intl.PluralRules(loc),get=k=>own(D,k)?D[k]:null,
+    fill=(s,p)=>s.replace(/##.*$/s,"").replace(/\{(\w+)\}/g,(m,k)=>p&&own(p,k)?p[k]:m),
+    t=(k,p)=>{const v=get(k);return fill(typeof v==="string"?v:k,p)},
+    n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
+  // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
+  function page(){if(lang==="de")return;document.documentElement.lang=lang;
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt","data-h"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+      if(e.matches(no))return;const c=e.dataset.tc;
+      if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
+      for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}
+  page();return{lang,loc,t,n}})(),$t=TXT.t,$n=TXT.n;
+// ---- End of the texts ----
 // ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
 // dk-nam (setting on the start page): "ja" = Japanese names, anything else = German ones (default, Jo). The part after | is gold.
 // The tour and the film are always German; folders, storage keys and old entries of "Was ist neu" keep their names
@@ -1044,10 +1063,10 @@ const de=()=>{try{return localStorage.getItem("dk-nam")!=="ja"}catch(e){return t
   w=id=>{const p=L[id][+de()].split("|");return p[0]+"<i>"+p[1]+"</i>"},      // wordmark
   all=(q,f)=>document.querySelectorAll(q).forEach(f);
 // The other name, for the end of the help
-const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?"Der japanische Name dieses Spiels ist „"+j:"Auf Deutsch heißt dieses Spiel „"+d)+"“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.</p>"};
+const also=()=>{const[j,d]=L[CUR].map(pl);return j===d?"":'<p style="margin-top:16px">'+(de()?$t("Der japanische Name dieses Spiels ist „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.",{name:j}):$t("Auf Deutsch heißt dieses Spiel „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.",{name:d}))+"</p>"};
 function put(){
   if(CUR){document.title=n(CUR);all("#start h1",e=>{e.setAttribute("aria-label",n(CUR));e.querySelector(".l1").innerHTML=w(CUR)});all(".gs-wm",e=>{e.innerHTML=w(CUR)})}
-  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",n(g)+" auswählen")});
+  all(".tile[data-g]",t=>{const g=t.dataset.g;if(!L[g])return;t.querySelector("b").innerHTML=w(g);t.querySelector("button").setAttribute("aria-label",$t("{name} auswählen",{name:n(g)}))});
   all("#dkbd a[data-g]",a=>{if(L[a.dataset.g])a.querySelector("b").innerHTML=w(a.dataset.g)});
   all("[data-nm]",e=>{e.textContent=n(e.dataset.nm)})}
 put();
@@ -1112,7 +1131,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.9";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.10";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -1135,23 +1154,23 @@ const WQ_SEEN=(()=>{try{for(let i=0;i<localStorage.length;i++)if(/^wq-/.test(loc
 const R=a=>a[Math.floor(Math.random()*a.length)];
 // Spielvarianten (game types). n: name, s: shorter name for the header of the game (optional), d: short line in the list, r: rule shown in the help
 const MD={
-  classic:{n:"Klassisch",d:"Ein Wort, Länge und Versuche frei wählbar",r:""},
-  tag:{n:"Wort des Tages",d:"Ein festes Wort pro Tag, für alle gleich",r:"Jeden Tag gibt es pro Wortlänge ein festes Wort, auf allen Geräten dasselbe. Jedes Wort des Tages lässt sich nur einmal spielen. Danach kannst du dein Ergebnis als Farbmuster ohne Buchstaben teilen. Die Serie zählt, an wie vielen Tagen hintereinander du es gelöst hast."},
-  streng:{n:"Strenger Modus",d:"Gefundene Hinweise müssen verwendet werden",r:"Alle Hinweise müssen im nächsten Tipp verwendet werden: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
-  ultra:{n:"Ultrastrenger Modus",s:"Ultrastreng",d:"Streng, und graue Buchstaben sind tabu",r:"Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen."},
-  warm:{n:"Wärmer/Kälter",d:"Pfeile zeigen die Richtung im Alphabet",r:"Zusätzlich zu den Farben zeigt jede Kachel, die noch nicht grün ist, einen Pfeil. Pfeil links: Der richtige Buchstabe an dieser Stelle kommt im Alphabet weiter vorn. Pfeil rechts: Er kommt weiter hinten."},
-  zwei:{n:"Zwei Wörter",d:"Zwei Wörter gleichzeitig, ein Versuch mehr",r:"Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Jede Taste zeigt links die Farbe für das linke und rechts die für das rechte Brett."},
-  vier:{n:"Vier Wörter",d:"Vier Wörter gleichzeitig, drei Versuche mehr",r:"Du errätst vier Wörter gleichzeitig. Jeder Tipp zählt für alle Bretter, ein gelöstes Brett ist fertig. Dafür hast du drei Versuche mehr. Jede Taste ist in vier Viertel geteilt, jedes zeigt die Farbe für das Brett an derselben Stelle."},
-  hinter:{n:"Hinterlistig",d:"Das Wort weicht jedem Versuch aus",r:"Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt."},
-  flunker:{n:"Flunker",d:"In jeder Zeile ist eine Farbe gelogen",r:"In jeder Zeile ist genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen."},
-  zaehlen:{n:"Nur Zählen",d:"Nur die Anzahl der Treffer, nicht wo",r:"Die Kacheln bleiben ungefärbt. Rechts neben jeder Zeile steht nur, wie viele Buchstaben an der richtigen Stelle stehen (grün) und wie viele woanders vorkommen (ocker). Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen. Am Ende werden die Farben aufgedeckt."},
-  nebel:{n:"Nebel",d:"Die Farben verschwinden nach 5 Sekunden",r:"Nach jedem Tipp siehst du die Farben nur 5 Sekunden lang, dann verschwinden sie im Nebel. Merke sie dir gut: Auch die Tastatur bleibt ungefärbt. In der Pause steht der Nebel still. Am Ende werden alle Farben wieder aufgedeckt."},
-  rueck:{n:"Rückwärts",d:"Lösung bekannt, Wörter zum Muster finden",r:"Das Lösungswort steht oben. Jede Zeile gibt ein Farbmuster vor. Finde ein Substantiv, das mit diesem Lösungswort genau dieses Muster ergäbe. Die Anzahl der Versuche bestimmt die Anzahl der Zeilen. Der Hinweis füllt die aktuelle Zeile aus und kostet 1 Minute."},
-  letzte:{n:"Letzte Chance",d:"Fünf Tipps stehen schon da, einer bleibt dir",r:"Fünf Tipps sind schon ausgefüllt, du hast nur noch einen. Kombiniere die Hinweise: Aus der eingebauten Wortliste passt nur ein einziges Wort. Findest du ein anderes Substantiv, das auch zu allen Hinweisen passt, kostet es dich den Versuch nicht. Der Hinweis setzt hier einen richtigen Buchstaben ein und kostet nur 1 Minute, nicht deinen Versuch."},
-  zeit:{n:"Zeitrennen",d:"Drei Minuten, so viele Wörter wie möglich",r:"Die Uhr läuft von 3 Minuten rückwärts. Jedes gelöste Wort bringt 30 Sekunden zurück, danach kommt sofort das nächste. Bei verbrauchten Versuchen gibt es ein neues Wort ohne Bonus. Ein Hinweis kostet 30 Sekunden. Gezählt wird, wie viele Wörter du schaffst."}
+  classic:{n:$t("Klassisch"),d:$t("Ein Wort, Länge und Versuche frei wählbar"),r:""},
+  tag:{n:$t("Wort des Tages"),d:$t("Ein festes Wort pro Tag, für alle gleich"),r:$t("Jeden Tag gibt es pro Wortlänge ein festes Wort, auf allen Geräten dasselbe. Jedes Wort des Tages lässt sich nur einmal spielen. Danach kannst du dein Ergebnis als Farbmuster ohne Buchstaben teilen. Die Serie zählt, an wie vielen Tagen hintereinander du es gelöst hast.")},
+  streng:{n:$t("Strenger Modus"),d:$t("Gefundene Hinweise müssen verwendet werden"),r:$t("Alle Hinweise müssen im nächsten Tipp verwendet werden: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.")},
+  ultra:{n:$t("Ultrastrenger Modus"),s:$t("Ultrastreng"),d:$t("Streng, und graue Buchstaben sind tabu"),r:$t("Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.")},
+  warm:{n:$t("Wärmer/Kälter"),d:$t("Pfeile zeigen die Richtung im Alphabet"),r:$t("Zusätzlich zu den Farben zeigt jede Kachel, die noch nicht grün ist, einen Pfeil. Pfeil links: Der richtige Buchstabe an dieser Stelle kommt im Alphabet weiter vorn. Pfeil rechts: Er kommt weiter hinten.")},
+  zwei:{n:$t("Zwei Wörter"),d:$t("Zwei Wörter gleichzeitig, ein Versuch mehr"),r:$t("Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Jede Taste zeigt links die Farbe für das linke und rechts die für das rechte Brett.")},
+  vier:{n:$t("Vier Wörter"),d:$t("Vier Wörter gleichzeitig, drei Versuche mehr"),r:$t("Du errätst vier Wörter gleichzeitig. Jeder Tipp zählt für alle Bretter, ein gelöstes Brett ist fertig. Dafür hast du drei Versuche mehr. Jede Taste ist in vier Viertel geteilt, jedes zeigt die Farbe für das Brett an derselben Stelle.")},
+  hinter:{n:$t("Hinterlistig"),d:$t("Das Wort weicht jedem Versuch aus"),r:$t("Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt.")},
+  flunker:{n:$t("Flunker"),d:$t("In jeder Zeile ist eine Farbe gelogen"),r:$t("In jeder Zeile ist genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen.")},
+  zaehlen:{n:$t("Nur Zählen"),d:$t("Nur die Anzahl der Treffer, nicht wo"),r:$t("Die Kacheln bleiben ungefärbt. Rechts neben jeder Zeile steht nur, wie viele Buchstaben an der richtigen Stelle stehen (grün) und wie viele woanders vorkommen (ocker). Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen. Am Ende werden die Farben aufgedeckt.")},
+  nebel:{n:$t("Nebel"),d:$t("Die Farben verschwinden nach 5 Sekunden"),r:$t("Nach jedem Tipp siehst du die Farben nur 5 Sekunden lang, dann verschwinden sie im Nebel. Merke sie dir gut: Auch die Tastatur bleibt ungefärbt. In der Pause steht der Nebel still. Am Ende werden alle Farben wieder aufgedeckt.")},
+  rueck:{n:$t("Rückwärts"),d:$t("Lösung bekannt, Wörter zum Muster finden"),r:$t("Das Lösungswort steht oben. Jede Zeile gibt ein Farbmuster vor. Finde ein Substantiv, das mit diesem Lösungswort genau dieses Muster ergäbe. Die Anzahl der Versuche bestimmt die Anzahl der Zeilen. Der Hinweis füllt die aktuelle Zeile aus und kostet 1 Minute.")},
+  letzte:{n:$t("Letzte Chance"),d:$t("Fünf Tipps stehen schon da, einer bleibt dir"),r:$t("Fünf Tipps sind schon ausgefüllt, du hast nur noch einen. Kombiniere die Hinweise: Aus der eingebauten Wortliste passt nur ein einziges Wort. Findest du ein anderes Substantiv, das auch zu allen Hinweisen passt, kostet es dich den Versuch nicht. Der Hinweis setzt hier einen richtigen Buchstaben ein und kostet nur 1 Minute, nicht deinen Versuch.")},
+  zeit:{n:$t("Zeitrennen"),d:$t("Drei Minuten, so viele Wörter wie möglich"),r:$t("Die Uhr läuft von 3 Minuten rückwärts. Jedes gelöste Wort bringt 30 Sekunden zurück, danach kommt sofort das nächste. Bei verbrauchten Versuchen gibt es ein neues Wort ohne Bonus. Ein Hinweis kostet 30 Sekunden. Gezählt wird, wie viele Wörter du schaffst.")}
 };
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","tag"]],["Streng",["streng","ultra"]],["Mehr und schneller",["zwei","vier","zeit"]],["Andere Hinweise",["warm","nebel","zaehlen"]],["Mit Tricks",["flunker","hinter"]],["Ganz anders",["letzte","rueck"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","tag"]],[$t("Streng"),["streng","ultra"]],[$t("Mehr und schneller"),["zwei","vier","zeit"]],[$t("Andere Hinweise"),["warm","nebel","zaehlen"]],[$t("Mit Tricks"),["flunker","hinter"]],[$t("Ganz anders"),["letzte","rueck"]]],MDK=GRP.flatMap(g=>g[1]);
 let N=+ls.get("wq-len")||4,cfgMd=MD[ls.get("wq-md")]?ls.get("wq-md"):"classic";MAX=+ls.get("wq-max")||8;
 let gMd="classic",secret="",secs=[],rows,cur,pos,over,t0,tEnd,pzAt=0,dead=new Set(),cands=null,tg=null,zs=null,xk=new Set(),hints=0,day="",lh=[];
 const K=()=>gMd==="zwei"?2:gMd==="vier"?4:1;
@@ -1198,10 +1217,10 @@ function showStart(){$("modal").hidden=true;$("game").hidden=true;$("start").hid
   N=+ls.get("wq-len")||4;MAX=+ls.get("wq-max")||8;
   [...lens.children].forEach(c=>c.classList.toggle("on",+c.textContent===N));[...tries.children].forEach(c=>c.classList.toggle("on",+c.textContent===MAX));
   mdUI();updCont();showDemo();fitStart()}
-function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"main ghost":"main";$("go").textContent="Neues Spiel";
-  if(s)b.innerHTML="Weiterspielen<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+s.N+" Buchstaben · "+(s.md==="zeit"?fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))+" übrig":(s.md&&s.md!=="classic"?"":"Versuch "+(s.rows.length+1)+"/"+s.MAX+" · ")+fmt(s.hb-s.t0))+"</small>"}
-$("mdc").textContent=GRP.reduce((n,g)=>n+g[1].length,0)+" Spielvarianten";
-function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?"Versuche: "+LAST+" vorgegeben, 1 frei":"Versuche"}
+function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"main ghost":"main";$("go").textContent=$t("Neues Spiel");
+  if(s)b.innerHTML=$t("Weiterspielen")+"<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+$t("{n} Buchstaben",{n:s.N})+" · "+(s.md==="zeit"?$t("{t} übrig",{t:fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))}):(s.md&&s.md!=="classic"?"":$t("Versuch {n}/{MAX}",{n:(s.rows.length+1),MAX:s.MAX})+" · ")+fmt(s.hb-s.t0))+"</small>"}
+$("mdc").textContent=$t("{n} Spielvarianten",{n:GRP.reduce((n,g)=>n+g[1].length,0)});
+function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?$t("Versuche: {LAST} vorgegeben, 1 frei",{LAST}):$t("Versuche")}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielvariante ein kleines Beispiel. Breite wie der unterste Knopf (volle Breite), nicht wie das schmalere Feld
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),q2=$("two").getBoundingClientRect(),r={left:q2.left/Z,top:q.top/Z,width:q2.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div></div>").join("");
@@ -1231,7 +1250,7 @@ $("set").onclick=e=>{if(e.target.id==="set"||e.target.id==="setx")$("set").hidde
 // Keyboard
 const HINT_SVG=IC("tip",28);
 let lpT=0,lpK=null;
-["QWERTZUIOP","ASDFGHJKL","_YXCVBNM<","!"].forEach(r=>{const d=document.createElement("div");d.className="kr";[...r].forEach(k=>{const b=document.createElement("button");b.className="k";if(k==="_"){b.className="k w hk";b.setAttribute("aria-label","Hinweis");b.innerHTML=HINT_SVG;b.onclick=()=>press("HINT");d.appendChild(b);return}if(k==="!"){b.className="k go";b.textContent="Prüfen";k="ENTER"}else if(k==="<"){b.className="k w";b.setAttribute("aria-label","Löschen");b.innerHTML=IC("erase",29);k="BACK"}else{b.textContent=k;b.dataset.l=k;
+["QWERTZUIOP","ASDFGHJKL","_YXCVBNM<","!"].forEach(r=>{const d=document.createElement("div");d.className="kr";[...r].forEach(k=>{const b=document.createElement("button");b.className="k";if(k==="_"){b.className="k w hk";b.setAttribute("aria-label",$t("Hinweis"));b.innerHTML=HINT_SVG;b.onclick=()=>press("HINT");d.appendChild(b);return}if(k==="!"){b.className="k go";b.textContent=$t("Prüfen");k="ENTER"}else if(k==="<"){b.className="k w";b.setAttribute("aria-label",$t("Löschen"));b.innerHTML=IC("erase",29);k="BACK"}else{b.textContent=k;b.dataset.l=k;
     // Flunker, Nur Zählen, Rückwärts: hold a key to cross the letter out yourself
     b.addEventListener("pointerdown",()=>{clearTimeout(lpT);lpK=null;if(!plainKb()||gMd==="nebel"||over)return;lpT=setTimeout(()=>{lpK=k;if(xk.has(k))xk.delete(k);else xk.add(k);paintKb();save()},450)});
     ["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,()=>clearTimeout(lpT)));
@@ -1242,7 +1261,7 @@ document.addEventListener("keydown",e=>{if($("game").hidden||!$("modal").hidden|
 function newGame(){
   const md=cfgMd,pm=+ls.get("wq-max")||8;N=+ls.get("wq-len")||4;
   if(md==="tag"){const k=dkey(),r=(dayRec()[k]||{})[N];
-    if(r){toast("Das Wort des Tages mit "+N+" Buchstaben hast du heute schon gespielt. Morgen gibt es ein neues.",3200);return}
+    if(r){toast($t("Das Wort des Tages mit {n} Buchstaben hast du heute schon gespielt. Morgen gibt es ein neues.",{n:N}),3200);return}
     const s=loadSt();if(s&&s.md==="tag"&&s.day===k&&s.N===N){resumeRound(s);return}}
   ls.set("wq-st","");
   gMd=md;MAX=pm+(K()-1);secs=[];cands=null;tg=null;zs=null;xk=new Set();hints=0;day="";lh=[];
@@ -1288,15 +1307,15 @@ async function isNoun(g){
   if(cache.has(g))return cache.get(g);
   const rep=(a,f,t)=>a.flatMap(w=>w.includes(f)?[w,w.split(f).join(t)]:[w]);
   const vs=rep(rep(rep(rep([g],"AE","Ä"),"OE","Ö"),"UE","Ü"),"SS","ß").map(w=>w[0]+w.slice(1).toLowerCase());
-  const NOUN="Kategorie:Substantiv (Deutsch)",FORM="Kategorie:Deklinierte Form (Deutsch)",api="https://de.wiktionary.org/w/api.php?action=query&format=json&origin=*&titles=";
+  const NOUN=$t("Kategorie:Substantiv (Deutsch)"),FORM=$t("Kategorie:Deklinierte Form (Deutsch)"),api="https://de.wiktionary.org/w/api.php?action=query&format=json&origin=*&titles=";
   const url=api+encodeURIComponent(vs.join("|"))+"&prop=categories&cllimit=max&clcategories="+encodeURIComponent(NOUN+"|"+FORM);
   const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{return await fetch(u,{signal:c.signal})}finally{clearTimeout(t)}};
-  const why=e=>e&&e.name==="AbortError"?"Zeitüberschreitung":e&&e.message==="Failed to fetch"||e&&e.name==="TypeError"?"Verbindung blockiert oder offline":(e&&e.message)||"Fehler";
+  const why=e=>e&&e.name==="AbortError"?$t("Zeitüberschreitung"):e&&e.message==="Failed to fetch"||e&&e.name==="TypeError"?$t("Verbindung blockiert oder offline"):(e&&e.message)||$t("Fehler");
   // Attempt 1: check the part of speech (up to two tries)
   for(let a=0;a<2;a++){
     try{
       const ask=async u=>{const r=await get(u);if(!r.ok)throw new Error("HTTP "+r.status);
-        const d=await r.json();if(!d.query)throw new Error(d.error&&d.error.code?"API: "+d.error.code:"leere Antwort");return Object.values(d.query.pages||{})};
+        const d=await r.json();if(!d.query)throw new Error(d.error&&d.error.code?"API: "+d.error.code:$t("leere Antwort"));return Object.values(d.query.pages||{})};
       const ps=await ask(url),inCat=c=>ps.filter(p=>(p.categories||[]).some(x=>x.title===c));
       let ok=inCat(NOUN).length>0;
       // A declined form can also be a genitive ("Hauses"): only the text of the entry says whether it is the plural
@@ -1318,23 +1337,23 @@ async function isNoun(g){
 // Ultrastrenger Modus: also no gray letters; one that was colored too may occur as often as it was colored
 function strengErr(g){
   for(const r of rows){const need={},gray=new Set();
-    for(let i=0;i<N;i++){const v=r.m[i],c=r.g[i];if((v==="c"||v==="h")&&g[i]!==c)return(i+1)+". Buchstabe muss "+c+" sein";if(v==="c"||v==="h"||v==="p")need[c]=(need[c]||0)+1;if(v==="a")gray.add(c)}
-    for(const c in need){const n=g.split(c).length-1;if(n<need[c])return need[c]>1?c+" muss "+need[c]+"-mal vorkommen":c+" muss vorkommen"}
-    if(gMd==="ultra")for(const c of gray){const k=need[c]||0;if(g.split(c).length-1>k)return k?c+" darf nur "+(k>1?k+"-mal":"einmal")+" vorkommen":c+" ist gesperrt"}}
+    for(let i=0;i<N;i++){const v=r.m[i],c=r.g[i];if((v==="c"||v==="h")&&g[i]!==c)return $t("{i}. Buchstabe muss {c} sein",{i:(i+1),c});if(v==="c"||v==="h"||v==="p")need[c]=(need[c]||0)+1;if(v==="a")gray.add(c)}
+    for(const c in need){const n=g.split(c).length-1;if(n<need[c])return $n(need[c],"{b} muss vorkommen","{b} muss {n}-mal vorkommen",{b:c})}
+    if(gMd==="ultra")for(const c of gray){const k=need[c]||0;if(g.split(c).length-1>k)return k?$n(k,"{b} darf nur einmal vorkommen","{b} darf nur {n}-mal vorkommen",{b:c}):$t("{b} ist gesperrt",{b:c})}}
   return""}
 async function submit(){
   if(busy)return;
-  if(cur.includes(""))return toast("Bitte alle "+N+" Felder füllen");
+  if(cur.includes(""))return toast($t("Bitte alle {n} Felder füllen",{n:N}));
   const g=cur.join("");
   if(gMd==="streng"||gMd==="ultra"){const e=strengErr(g);if(e)return toast(e,2200)}
-  if(gMd==="rueck"&&scoreG(g,secret,-1).join("")!==tg[rows.length].m.join(""))return toast("„"+g+"“ ergibt ein anderes Muster",2200);
+  if(gMd==="rueck"&&scoreG(g,secret,-1).join("")!==tg[rows.length].m.join(""))return toast($t("„{g}“ ergibt ein anderes Muster",{g}),2200);
   busy=true;const ok=await isNoun(g);busy=false;
   if(over)return;
-  if(ok==="pl"&&!plOk())return toast("„"+g+"“ ist ein Plural. Erlaubt ist nur die Einzahl.",2600);
-  if(ok===false)return toast("„"+g+"“ ist kein bekanntes Substantiv");
-  if(ok===null&&!warned){warned=true;toast("Wörterbuch nicht erreichbar ("+lastErr+"), Wort nicht geprüft",4500)}
+  if(ok==="pl"&&!plOk())return toast($t("„{g}“ ist ein Plural. Erlaubt ist nur die Einzahl.",{g}),2600);
+  if(ok===false)return toast($t("„{g}“ ist kein bekanntes Substantiv",{g}));
+  if(ok===null&&!warned){warned=true;toast($t("Wörterbuch nicht erreichbar ({x}), Wort nicht geprüft",{x:lastErr}),4500)}
   // Letzte Chance: another noun can agree with every hint too; that costs nothing
-  if(gMd==="letzte"&&g!==secret&&fits(g))return toast("„"+g+"“ passt zu allen Hinweisen, gesucht ist aber ein anderes Wort. Du darfst noch einmal.",3600);
+  if(gMd==="letzte"&&g!==secret&&fits(g))return toast($t("„{g}“ passt zu allen Hinweisen, gesucht ist aber ein anderes Wort. Du darfst noch einmal.",{g}),3600);
   commit(g,-1,0);
 }
 // Add a row (a guess, or with hp >= 0 a hint row) and check for the end of the round
@@ -1365,7 +1384,7 @@ function finish(win,ms){over=true;tEnd=Date.now();render();setTimeout(()=>end(wi
 const doneAt=b=>rows.findIndex(r=>done(r.ms[b]));
 // Zeitrennen: next word right away; a solved word gives 30 seconds back
 function zeitNext(ok){zs.tr+=rows.length;
-  if(ok){zs.n++;zs.ws.push(secret);zs.bon+=30000;penFx("+00:30");toast("Gelöst! +30 Sekunden")}else toast("Das Wort war „"+secret+"“",2200);
+  if(ok){zs.n++;zs.ws.push(secret);zs.bon+=30000;penFx("+00:30");toast($t("Gelöst! +30 Sekunden"))}else toast($t("Das Wort war „{secret}“",{secret}),2200);
   busy=true;render();
   setTimeout(()=>{busy=false;if(over||gMd!=="zeit")return;let w;do{w=R(pool(N))}while(w===secret&&pool(N).length>1);secret=w;rows=[];cur=Array(N).fill("");pos=0;render();tick()},ok?650:1300)}
 const zRem=()=>ZT+zs.bon-((tEnd||pzAt||Date.now())-t0);
@@ -1391,7 +1410,7 @@ function hint(){
 // Letzte Chance: the hint puts a correct letter into the row (new ones and empty fields first) and keeps the attempt
 function hintLast(){const open=[...Array(N).keys()].filter(i=>!lh.includes(i)&&cur[i]!==secret[i]);
   const nw=open.filter(i=>!rows.some(r=>r.m[i]==="c")),em=nw.filter(i=>!cur[i]),a=em.length?em:nw.length?nw:open;
-  if(!a.length)return toast(cur.includes("")?"Die fehlenden Buchstaben kennst du schon":"Alle Buchstaben sind richtig",2200);
+  if(!a.length)return toast(cur.includes("")?$t("Die fehlenden Buchstaben kennst du schon"):$t("Alle Buchstaben sind richtig"),2200);
   const i=R(a);hints++;lh.push(i);cur[i]=secret[i];const e=cur.indexOf("");pos=e<0?i:e;
   t0-=60000;penFx("+01:00");hintFx=[rows.length,i,0];tick();render()}
 function penFx(txt){const p=$("pen"),t=$("clock");p.textContent=txt||"+01:00";[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
@@ -1404,8 +1423,8 @@ function render(){
   b.querySelectorAll(".t[data-i]").forEach(t=>t.onclick=()=>{pos=+t.dataset.i;render()});
   const used=rows.length;
   const at=Math.min(used+(over?0:1),MAX);b.parentNode.classList.toggle("mny",MAX>8);
-  gsHead(gMd==="classic"?"":MD[gMd].s||MD[gMd].n,(gMd==="tag"?dayFmt(day)+" · ":"")+N+" Buchstaben","Versuch <b>"+at+"</b> von "+MAX,at/MAX);document.querySelector(".k.go").classList.toggle("due",!over&&!cur.includes(""));
-  const inf=gMd==="hinter"&&!over?"noch "+cands.length+" möglich":gMd==="zeit"?zs.n+" gelöst":"";
+  gsHead(gMd==="classic"?"":MD[gMd].s||MD[gMd].n,(gMd==="tag"?dayFmt(day)+" · ":"")+$t("{n} Buchstaben",{n:N}),$t("Versuch <b>{at}</b> von {n}",{at,n:MAX}),at/MAX);document.querySelector(".k.go").classList.toggle("due",!over&&!cur.includes(""));
+  const inf=gMd==="hinter"&&!over?$t("noch {n} möglich",{n:cands.length}):gMd==="zeit"?$t("{n} gelöst",{n:zs.n}):"";
   const ie=$("inf");ie.hidden=!inf;if(ie.textContent!==inf){const was=ie.textContent;ie.textContent=inf;if(was&&inf){ie.classList.remove("bump");void ie.offsetWidth;ie.classList.add("bump")}}
   paintKb();dbgRender();save();
 }
@@ -1500,7 +1519,7 @@ function tick(){const c=$("clock");
 const MI_PZ=IC("pause",16);
 const MI_PLAY=IC("play",16);
 function pzSet(on){if(on){if(pzAt||over||busy||!rows)return;pzAt=Date.now()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}
-  $("game").classList.toggle("pz",!!pzAt);$("pzh").hidden=true;$("pz").hidden=!pzAt;$("clock").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tick();save()}
+  $("game").classList.toggle("pz",!!pzAt);$("pzh").hidden=true;$("pz").hidden=!pzAt;$("clock").setAttribute("aria-label",pzAt?$t("Weiterspielen"):$t("Spiel pausieren"));tick();save()}
 $("clock").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
 // "Spiel abbrechen" in the pause and "Spiel beenden" in the question of the home button: drop the saved game and lead to the start screen; nothing is counted. The delay keeps a double tap from answering the question.
@@ -1527,13 +1546,13 @@ let tt;function toast(m,c){const t=$("toast"),col=typeof c==="string"?c:"",h=$("
 const HS_N=20;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const hsKey=(md,n)=>md==="classic"?String(n):md+":"+n;
-const hsName=(md,n)=>(md!=="classic"?MD[md].n+" ":"")+n+" Buchstaben";
+const hsName=(md,n)=>(md!=="classic"?MD[md].n+" ":"")+$t("{n} Buchstaben",{n});
 function hsLoad(){try{const o=JSON.parse(ls.get("wq-hs")||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
 const hsList=k=>{const a=hsLoad()[k];return Array.isArray(a)?a:[]};
 // Ranking: Zeitrennen more words, then fewer tries; Rückwärts and Letzte Chance by time; all others fewer rounds, then time
 function hsBetter(md,e,x){if(md==="zeit")return e.n>x.n||(e.n===x.n&&e.r<x.r);if(md==="rueck"||md==="letzte")return e.t<x.t;return e.r<x.r||(e.r===x.r&&e.t<x.t)}
 function hsAdd(md,n,e){const o=hsLoad(),k=hsKey(md,n),a=Array.isArray(o[k])?o[k]:[];let i=a.findIndex(x=>hsBetter(md,e,x));if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);o[k]=a;ls.set("wq-hs",JSON.stringify(o));return i+1}
-function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
+function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString(TXT.loc,{day:"2-digit",month:"2-digit",year:"2-digit"})}
 // Game history of an entry: a tap opens it, the next tap closes it
 function hpShow(e){if(!e)return;
   let rs=[];
@@ -1543,18 +1562,18 @@ function hpShow(e){if(!e)return;
   // Hinterlistig: words still possible after each row, right of the row
   const cn=rs.some(x=>x[2]),cw=cn?Math.max(...rs.map(x=>String(x[2]||"").length))*7.5+10:0,L=Math.max(...rs.map(x=>x[0].length));
   const sz=Math.max(14,Math.min(46,Math.floor((Math.min(VW(),480)-74-cw-(L-1)*3)/L),Math.floor((VH()-safeTop()-150)/rs.length-4)));
-  $("hpo").innerHTML='<div class="hp" style="--s:'+sz+'px"><div class="hpt">'+(Array.isArray(e.ws)&&e.ws.length?"Gelöste Wörter":"Spielverlauf")+"</div>"+rs.map(([g,m,n])=>'<div class="hr">'+[...g].map((c,i)=>'<div class="t m-'+m[i]+'">'+c+"</div>").join("")+(cn?'<span class="hn" style="width:'+cw+'px">'+(n||"")+"</span>":"")+"</div>").join("")+(cn?'<div class="hnl">Wörter danach noch möglich</div>':"")+'<div class="hpx">Antippen zum Schließen</div></div>';$("hpo").hidden=false}
+  $("hpo").innerHTML='<div class="hp" style="--s:'+sz+'px"><div class="hpt">'+(Array.isArray(e.ws)&&e.ws.length?$t("Gelöste Wörter"):$t("Spielverlauf"))+"</div>"+rs.map(([g,m,n])=>'<div class="hr">'+[...g].map((c,i)=>'<div class="t m-'+m[i]+'">'+c+"</div>").join("")+(cn?'<span class="hn" style="width:'+cw+'px">'+(n||"")+"</span>":"")+"</div>").join("")+(cn?'<div class="hnl">'+$t("Wörter danach noch möglich")+"</div>":"")+'<div class="hpx">'+$t("Antippen zum Schließen")+"</div></div>";$("hpo").hidden=false}
 $("hpo").onclick=()=>{$("hpo").hidden=true};
 // Words of an entry; letters revealed by a hint are red
 const hsW=e=>String(e.w||"").replace(/[^A-Z]/g,""),hsWs=e=>Array.isArray(e.ws)?e.ws.map(w=>String(w).replace(/[^A-Z]/g,"")).filter(Boolean):[],hsT=m=>m==="rueck"||m==="letzte";
 const hsWh=e=>{const hp=new Set();if(Array.isArray(e.h))e.h.forEach(x=>{const m=String(x).split(":")[1]||"";for(let q=0;q<m.length;q++)if(m[q]==="h")hp.add(q)});return[...hsW(e)].map((c,q)=>hp.has(q)?'<span class="hl-h">'+c+"</span>":c).join("")};
-const hsR=e=>(+e.r||0)+(+e.m?"/"+(+e.m):""),hsK=(e,m)=>{const k=+e.k||0,w=m==="letzte"?"Hinweis":"Tipp";return k?k+" "+w+(k>1?m==="letzte"?"e":"s":""):"ohne "+w+(m==="letzte"?"e":"s")};
-const HL={z0:5,sizes:[3,4,5,6,7,8,9,10].map(n=>[n,n]),list:(m,n)=>hsList(hsKey(m,n)).slice(0,HS_N),clear:(m,n)=>{const o=hsLoad();delete o[hsKey(m,n)];ls.set("wq-hs",JSON.stringify(o))},name:(m,n)=>"Bestenliste "+hsName(m,n),icon:m=>miniSVG(m),
-  main:(e,m)=>{const w=hsWs(e);return m==="zeit"?(+e.n||0)+(+e.n===1?" Wort":" Wörter"):!hsT(m)&&w.length>1?w[0]+' <span style="color:var(--dim)">+'+(w.length-1)+"</span>":hsT(m)?hsW(e)||"–":hsWh(e)||"–"},
-  sub:(e,m)=>m==="zeit"?(+e.r||0)+(+e.r===1?" Versuch":" Versuche"):hsT(m)?hsK(e,m):"Spielzeit "+fm1(e.t),end:(e,m)=>m==="zeit"?"":hsT(m)?fm1(e.t):hsR(e),
-  pod:(e,m)=>m==="zeit"?(+e.r||0)+(+e.r===1?" Versuch":" Versuche"):hsT(m)?fm1(e.t):hsR(e)+" · "+fm1(e.t),
-  best:(e,m)=>m==="zeit"?(+e.n||0)+" W.":hsT(m)?fm1(e.t).replace(/^0/,"").slice(0,-2):String(+e.r||0),cap:"Wenigste Runden je Wortlänge, bei Zeitrennen die meisten Wörter (W.), bei Letzte Chance und Rückwärts die Zeit. Tippen öffnet die Liste.",
-  tap:(e,m)=>m==="zeit"?hsWs(e).length>0:hsWs(e).length>0||!!hsW(e),tip:m=>m==="zeit"?"Antippen zeigt die gelösten Wörter":m==="zwei"||m==="vier"?"Antippen zeigt alle Wörter":"Antippen zeigt den Spielverlauf",show:(m,n,i)=>hpShow(hsList(hsKey(m,n))[i])};
+const hsR=e=>(+e.r||0)+(+e.m?"/"+(+e.m):""),hsK=(e,m)=>{const k=+e.k||0;return m==="letzte"?k?$n(k,"{n} Hinweis","{n} Hinweise"):$t("ohne Hinweise"):k?$n(k,"{n} Tipp","{n} Tipps"):$t("ohne Tipps")};
+const HL={z0:5,sizes:[3,4,5,6,7,8,9,10].map(n=>[n,n]),list:(m,n)=>hsList(hsKey(m,n)).slice(0,HS_N),clear:(m,n)=>{const o=hsLoad();delete o[hsKey(m,n)];ls.set("wq-hs",JSON.stringify(o))},name:(m,n)=>$t("Bestenliste {name}",{name:hsName(m,n)}),icon:m=>miniSVG(m),
+  main:(e,m)=>{const w=hsWs(e);return m==="zeit"?(+e.n||0)+(+e.n===1?" "+$t("Wort"):" "+$t("Wörter")):!hsT(m)&&w.length>1?w[0]+' <span style="color:var(--dim)">+'+(w.length-1)+"</span>":hsT(m)?hsW(e)||"–":hsWh(e)||"–"},
+  sub:(e,m)=>m==="zeit"?(+e.r||0)+(+e.r===1?" "+$t("Versuch"):" "+$t("Versuche")):hsT(m)?hsK(e,m):$t("Spielzeit {t}",{t:fm1(e.t)}),end:(e,m)=>m==="zeit"?"":hsT(m)?fm1(e.t):hsR(e),
+  pod:(e,m)=>m==="zeit"?(+e.r||0)+(+e.r===1?" "+$t("Versuch"):" "+$t("Versuche")):hsT(m)?fm1(e.t):hsR(e)+" · "+fm1(e.t),
+  best:(e,m)=>m==="zeit"?(+e.n||0)+" W.":hsT(m)?fm1(e.t).replace(/^0/,"").slice(0,-2):String(+e.r||0),cap:$t("Wenigste Runden je Wortlänge, bei Zeitrennen die meisten Wörter (W.), bei Letzte Chance und Rückwärts die Zeit. Tippen öffnet die Liste."),
+  tap:(e,m)=>m==="zeit"?hsWs(e).length>0:hsWs(e).length>0||!!hsW(e),tip:m=>m==="zeit"?$t("Antippen zeigt die gelösten Wörter"):m==="zwei"||m==="vier"?$t("Antippen zeigt alle Wörter"):$t("Antippen zeigt den Spielverlauf"),show:(m,n,i)=>hpShow(hsList(hsKey(m,n))[i])};
 // ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
 // This only reads the stored lists. They change in hsAdd() (new entry) and HL.clear() (reset after a question), nowhere else.
 let hsRs=false,hsCur=HL.z0,hsMd="classic",hsPk=false,hsAsk=false;
@@ -1568,20 +1587,20 @@ const BL=(()=>{
     return el("bl-r"+(i===hl?" hl":""),e,i,m,z,"",v=>'<span class="bl-k p'+(i+1)+'">'+(i+1)+"</span><span><b>"+HL.main(e,m)+"</b>"+(s?"<small>"+s+"</small>":"")+'</span><span class="bl-e">'+(r?"<b>"+r+"</b>":"")+fd(e.d)+"</span>"+v)};
   const rows=(a,from,m,z,hl,sm)=>'<div class="bl-l'+(sm?" hst sm":"")+(HL.tap&&a.slice(from).some(e=>HL.tap(e,m))?" go":"")+'">'+a.map((e,i)=>i<from?"":row(e,i,m,z,hl)).join("")+"</div>";
   const podium=(a,m,z)=>'<div class="bl-p">'+[1,0,2].map(i=>{const e=a[i];if(!e)return"<div></div>";const t=HL.main(e,m),s=HL.pod(e,m);
-    return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="Platz '+(i+1)+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
+    return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="'+$t("Platz {n}",{n:i+1})+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
   function list(){const m=hsMd,z=hsCur,a=HL.list(m,z);
-    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+MDK.length+" <span>Spielvarianten</span>"+DN+"</span>")+"</button>"
+    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+$t("{n} <span>Spielvarianten</span>",{n:MDK.length})+DN+"</span>")+"</button>"
       +(one(m)?"":'<div class="bl-z"><div>'+Z.map(([k,n])=>'<button data-bz="'+k+'"'+(k===z?' class="on" aria-pressed="true"':"")+(ok(m,k)?"":" disabled")+">"+n+"</button>").join("")+"</div></div>")+"</div>"
-      +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">Noch keine Einträge</div>')
-      +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">Die Liste „'+HL.name(m,z)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.<div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>':'<button class="bl-a" id="hsrst">Liste zurücksetzen</button>')}
+      +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">'+$t("Noch keine Einträge")+"</div>")
+      +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">'+$t("Die Liste „{name}“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.",{name:HL.name(m,z)})+'<div class="hsb2"><button class="main ghost" id="hsno">'+$t("Abbrechen")+'</button><button class="main dng" id="hsyes">'+$t("Ja, zurücksetzen")+'</button></div></div>':'<button class="bl-a" id="hsrst">'+$t("Liste zurücksetzen")+"</button>")}
   const pick=()=>'<div class="bl-h">'+HL.cap+'</div><div class="bl-w">'+MDK.map(m=>'<div class="bl-o'+(m===hsMd?" on":"")+'"><button class="bl-i" data-bm="'+m+'" tabindex="-1" aria-hidden="true">'+HL.icon(m)+'</button><button class="bl-pn" data-bm="'+m+'">'+MD[m].n+'</button><div class="bl-g'+(Z.length>5?" w":"")+'">'
-    +(one(m)?[[hsCur,"Alle Tage"]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
-  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?"Spielvariante wählen":"Bestenliste";$("hsx").setAttribute("aria-label",hsPk?"Zurück zur Bestenliste":"Schließen");b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
+    +(one(m)?[[hsCur,$t("Alle Tage")]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
+  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?$t("Spielvariante wählen"):$t("Bestenliste");$("hsx").setAttribute("aria-label",hsPk?$t("Zurück zur Bestenliste"):$t("Schließen"));b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
     if(hsPk){const o=b.querySelector(".on");if(o)o.scrollIntoView({block:"nearest"})}}
   $("hs").onclick=e=>{const t=e.target,b=t.closest("button");if(t===$("hs")){$("hs").hidden=true;return}if(!b)return;const d=b.dataset;
     if(b.id==="hsx"){if(hsPk){hsPk=false;draw()}else $("hs").hidden=true}
     else if(b.id==="hsrst"||b.id==="hsno"){hsAsk=b.id==="hsrst";draw(true);const q=$("hsbody").lastElementChild;if(hsAsk)q.scrollIntoView({block:"nearest"})}
-    else if(b.id==="hsyes"){const n=HL.name(hsMd,hsCur);HL.clear(hsMd,hsCur);openHs(hsCur);toast("Liste „"+n+"“ zurückgesetzt")}
+    else if(b.id==="hsyes"){const n=HL.name(hsMd,hsCur);HL.clear(hsMd,hsCur);openHs(hsCur);toast($t("Liste „{name}“ zurückgesetzt",{name:n}))}
     else if(d.bp){hsPk=true;draw()}
     else if(d.bm||d.bz){const z=d.bz&&Z.find(x=>String(x[0])===d.bz);openHs(z?z[0]:hsCur,undefined,d.bm)}};
   // A tap on an entry, in the list or right after a game
@@ -1612,9 +1631,9 @@ function dayDone(win){const o=dayRec(),k=day,keep={};keep[k]=Object.assign({},o[
   const y=new Date();y.setDate(y.getDate()-1);const p=sr[N]||{};
   sr[N]=win?{l:k,n:p.l===dkey(y)?(+p.n||0)+1:p.l===k?+p.n||1:1}:{l:k,n:0};ls.set("wq-ser",JSON.stringify(sr));return sr[N].n}
 function shareText(win){const E={c:"🟩",p:"🟨",a:"⬛",h:"🟥",q:"⬜"};
-  return"Wordle · Wort des Tages "+dayFmt(day)+" ("+N+" Buchstaben) · "+(win?rows.length:"X")+"/"+MAX+"\n"+rows.map(r=>r.m.map(v=>E[v]||"⬛").join("")).join("\n")}
+  return DKN.n("wordle")+" · "+$t("Wort des Tages {d} ({n} Buchstaben)",{d:dayFmt(day),n:N})+" · "+(win?rows.length:"X")+"/"+MAX+"\n"+rows.map(r=>r.m.map(v=>E[v]||"⬛").join("")).join("\n")}
 async function share(t){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(t);toast("Ergebnis kopiert")}catch(e){toast("Teilen nicht möglich")}}
+  try{await navigator.clipboard.writeText(t);toast($t("Ergebnis kopiert"))}catch(e){toast($t("Teilen nicht möglich"))}}
 function end(win){
   const t=tEnd-t0,hist=()=>rows.map(r=>r.g+":"+(r.t||r.m).join("")+(r.n?":"+r.n:""));
   let e=null;
@@ -1624,18 +1643,18 @@ function end(win){
     else{e={r:rows.length,m:MAX,t,w:secret,h:hist(),d:Date.now()};if(gMd==="letzte")e.k=hints}}
   STAT.add({m:gMd,z:String(N),l:"",t,win:gMd==="zeit"?undefined:!!win,nt:gMd==="zeit"||!win,x:gMd==="zeit"?zs.n:undefined,r:win&&SX.tries(gMd)?rows.length:0});
   const rank=e?hsAdd(gMd,N,e):0,ser=gMd==="tag"?dayDone(win):0;
-  const vs=n=>n===1?" Versuch":" Versuchen";
+  
   let top,word,res;
-  if(gMd==="zeit"){top="<h2>Zeit abgelaufen</h2><p>"+(zs.n?zs.n+(zs.n===1?" Wort":" Wörter")+" gelöst · "+zs.tr+(zs.tr===1?" Versuch":" Versuche"):"Kein Wort gelöst")+"</p>";
-    word='<div class="w ws">'+(zs.ws.length?zs.ws.join(" "):"–")+'</div><p>Das letzte Wort war '+secret+'</p>';res=zs.n+(zs.n===1?" Wort":" Wörter")}
-  else if(K()>1){top=win?"<h2>Geschafft!</h2><p>Alle "+K()+" Wörter in "+rows.length+vs(rows.length)+" · "+fm1(t)+"</p>":"<h2>Leider verloren</h2><p>Die gesuchten Wörter waren</p>";
-    word='<div class="w ws">'+secs.map((s,q)=>doneAt(q)>=0?s:'<span class="no">'+s+'</span>').join(" ")+'</div>';res=secs.length+" Wörter"}
-  else if(gMd==="rueck"){top="<h2>Geschafft!</h2><p>Alle "+rows.length+" Muster gefunden · "+fm1(t)+(hints?" · "+hints+(hints===1?" Tipp":" Tipps"):"")+"</p>";word='<div class="w">'+secret+'</div>';res=secret}
-  else{top=win?"<h2>Geschafft!</h2><p>"+(gMd==="letzte"?"Letzte Chance genutzt":"Gelöst in "+rows.length+vs(rows.length))+" · "+fm1(t)+(gMd==="letzte"&&hints?" · "+hints+(hints===1?" Hinweis":" Hinweise"):"")+"</p>":"<h2>Leider verloren</h2><p>Das gesuchte Wort war</p>";word='<div class="w">'+secret+'</div>';res=secret}
-  if(gMd==="tag")word+='<p>Serie: '+ser+(ser===1?" Tag":" Tage")+' · Morgen gibt es ein neues Wort</p>';
-  if(gMd==="flunker")word+='<p>Gestrichelt: die gelogene Kachel jeder Zeile</p>';
-  $("card").innerHTML='<div class="grab"></div>'+top+word+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+'</div>'+hsTable(gMd,N,rank-1)+'<div style="height:6px"></div>':'')+(gMd==="tag"?'<button class="main" id="shr">Ergebnis teilen</button>':'<button class="main" id="again">Neue Runde</button>')+'<button class="main ghost" id="chg">'+HOME_SVG+'Zur Startseite</button><button class="main ghost" id="view">Spielbrett ansehen</button>';
-  $("res").innerHTML='<span>'+(gMd==="zeit"?"Zeit um":win?"Gelöst":"Verloren")+'</span><b>'+res+'</b><span>▲ Ergebnis</span>';$("fina").hidden=gMd==="tag";$("finh").classList.toggle("ghost",gMd!=="tag");
+  if(gMd==="zeit"){top="<h2>"+$t("Zeit abgelaufen")+"</h2><p>"+(zs.n?$n(zs.n,"{n} Wort gelöst","{n} Wörter gelöst")+" · "+$n(zs.tr,"{n} Versuch","{n} Versuche"):$t("Kein Wort gelöst"))+"</p>";
+    word='<div class="w ws">'+(zs.ws.length?zs.ws.join(" "):"–")+"</div><p>"+$t("Das letzte Wort war {secret}",{secret})+"</p>";res=$n(zs.n,"{n} Wort","{n} Wörter")}
+  else if(K()>1){top=win?"<h2>"+$t("Geschafft!")+"</h2><p>"+$n(rows.length,"Alle {k} Wörter in {n} Versuch","Alle {k} Wörter in {n} Versuchen",{k:K()})+" · "+fm1(t)+"</p>":"<h2>"+$t("Leider verloren")+"</h2><p>"+$t("Die gesuchten Wörter waren")+"</p>";
+    word='<div class="w ws">'+secs.map((s,q)=>doneAt(q)>=0?s:'<span class="no">'+s+'</span>').join(" ")+'</div>';res=$n(secs.length,"{n} Wort","{n} Wörter")}
+  else if(gMd==="rueck"){top="<h2>"+$t("Geschafft!")+"</h2><p>"+$t("Alle {n} Muster gefunden",{n:rows.length})+" · "+fm1(t)+(hints?" · "+$n(hints,"{n} Tipp","{n} Tipps"):"")+"</p>";word='<div class="w">'+secret+'</div>';res=secret}
+  else{top=win?"<h2>"+$t("Geschafft!")+"</h2><p>"+(gMd==="letzte"?$t("Letzte Chance genutzt"):$n(rows.length,"Gelöst in {n} Versuch","Gelöst in {n} Versuchen"))+" · "+fm1(t)+(gMd==="letzte"&&hints?" · "+$n(hints,"{n} Hinweis","{n} Hinweise"):"")+"</p>":"<h2>"+$t("Leider verloren")+"</h2><p>"+$t("Das gesuchte Wort war")+"</p>";word='<div class="w">'+secret+'</div>';res=secret}
+  if(gMd==="tag")word+="<p>"+$n(ser,"Serie: {n} Tag","Serie: {n} Tage")+" · "+$t("Morgen gibt es ein neues Wort")+"</p>";
+  if(gMd==="flunker")word+="<p>"+$t("Gestrichelt: die gelogene Kachel jeder Zeile")+"</p>";
+  $("card").innerHTML='<div class="grab"></div>'+top+word+(rank?'<div class="nhs">'+$t("Neuer Highscore")+" · "+$t("Platz {rank}",{rank})+"</div>"+hsTable(gMd,N,rank-1)+'<div style="height:6px"></div>':'')+(gMd==="tag"?'<button class="main" id="shr">'+$t("Ergebnis teilen")+"</button>":'<button class="main" id="again">'+$t("Neue Runde")+"</button>")+'<button class="main ghost" id="chg">'+HOME_SVG+$t("Zur Startseite")+'</button><button class="main ghost" id="view">'+$t("Spielbrett ansehen")+"</button>";
+  $("res").innerHTML="<span>"+(gMd==="zeit"?$t("Zeit um"):win?$t("Gelöst"):$t("Verloren"))+"</span><b>"+res+"</b><span>"+$t("▲ Ergebnis")+"</span>";$("fina").hidden=gMd==="tag";$("finh").classList.toggle("ghost",gMd!=="tag");
   // Center the new entry only after the sheet has finished sliding in: scrolling the nested
   // table while the sheet is still animating can leave iOS tap targets out of place
   const show=()=>{$("fin").hidden=false;$("kb").hidden=true;render();openSheet();if(rank)afterSheet(()=>{const h=$("card").querySelector(".hl");if(h){const p=h.closest(".hst");p.scrollTop=Math.max(0,(h.getBoundingClientRect().top-p.getBoundingClientRect().top)/Z+p.scrollTop-p.clientHeight/2+17)}})};
@@ -1677,7 +1696,7 @@ const HELP=(()=>{
   const stop=()=>{if(run)run.off();run=null};
   // Plays a film in el, again and again; the arrows go step by step and end the automatic run
   function film(el,f){stop();const S=[];let b="";for(const s of f.st){b=s.b||b;S.push(Object.assign({},s,{b}))}
-    el.innerHTML='<div class="hf-st"><div class="hf-vp"'+(f.w?' style="--fw:'+f.w+'px"':"")+'><div class="hf-b"></div>'+(f.keys?'<div class="hf-ks'+(f.kc?" "+f.kc:"")+'">'+f.keys.map(k=>"<span>"+k+"</span>").join("")+"</div>":"")+'<i class="hf-fg"></i><i class="hf-fg"></i></div><p class="hf-cp" aria-live="polite"></p><div class="hf-nv"><button data-hf="-1" aria-label="Schritt zurück">'+arr(-1)+'</button><div class="hf-dt">'+S.map(()=>"<i></i>").join("")+'</div><button data-hf="1" aria-label="Nächster Schritt">'+arr(1)+"</button></div></div>";
+    el.innerHTML='<div class="hf-st"><div class="hf-vp"'+(f.w?' style="--fw:'+f.w+'px"':"")+'><div class="hf-b"></div>'+(f.keys?'<div class="hf-ks'+(f.kc?" "+f.kc:"")+'">'+f.keys.map(k=>"<span>"+k+"</span>").join("")+"</div>":"")+'<i class="hf-fg"></i><i class="hf-fg"></i></div><p class="hf-cp" aria-live="polite"></p><div class="hf-nv"><button data-hf="-1" aria-label="'+$t("Schritt zurück")+'">'+arr(-1)+'</button><div class="hf-dt">'+S.map(()=>"<i></i>").join("")+'</div><button data-hf="1" aria-label="'+$t("Nächster Schritt")+'">'+arr(1)+"</button></div></div>";
     const q=s=>el.querySelector(s),bd=q(".hf-b"),vp=q(".hf-vp"),cp=q(".hf-cp"),F=el.querySelectorAll(".hf-fg"),K=[...el.querySelectorAll(".hf-ks span")],T=new Set();let i=-1,auto=!still();
     if(!S.some(s=>s.z))vp.classList.add("open");
     // The text keeps the height of the longest step, so nothing below it moves
@@ -1695,31 +1714,31 @@ const HELP=(()=>{
     q(".hf-nv").onclick=e=>{const b=e.target.closest("button");if(!b)return;auto=false;go(i+ +b.dataset.hf)};
     run={off(){T.forEach(clearTimeout);T.clear()}};draw(S[0]);go(0)}
   // Films every game needs in the same way
-  const zoom=b=>({st:[{b,t:"Setze zwei Finger auf das Spielfeld."},{b,p:[.4,.5,.6,.5],m:"down",t:"Lege sie nebeneinander."},{b,p:[.14,.5,.86,.5],m:"drag",z:1.9,t:"Ziehe sie auseinander. Das Spielfeld wird größer."},{b,p:[.4,.5,.6,.5],m:"drag",t:"Ziehe sie zusammen. Du siehst wieder alles. Abschalten kannst du das in den Einstellungen auf der Startseite."}]});
+  const zoom=b=>({st:[{b,t:$t("Setze zwei Finger auf das Spielfeld.")},{b,p:[.4,.5,.6,.5],m:"down",t:$t("Lege sie nebeneinander.")},{b,p:[.14,.5,.86,.5],m:"drag",z:1.9,t:$t("Ziehe sie auseinander. Das Spielfeld wird größer.")},{b,p:[.4,.5,.6,.5],m:"drag",t:$t("Ziehe sie zusammen. Du siehst wieder alles. Abschalten kannst du das in den Einstellungen auf der Startseite.")}]});
   const zic='<svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L29 5M22 5h7v7M14 20L5 29M12 29H5v-7"/></svg>';
   // The variant the help starts with: on the start screen the chosen one, in a game the one being played
   const now=()=>{const s=!$("start").hidden,a=s?cfg.md:P&&P.day?"daily":gMd;return{day:a==="daily",cur:a==="daily"?s?dType(dKey()):gMd:a}},
-    gold=()=>document.documentElement.classList.contains("hc")?"gelb":"gold";
-  const END="Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten.",safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
-  function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl="Hier gelten nur die Grundregeln.",{cur,day}=d.now||now();stop();mo.hidden=false;
-    if(d.zb)d.ops.push({ic:zic,n:"Vergrößern",s:"Mit zwei Fingern, in Groß und Mega",film:zoom(d.zb)});
-    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>Zurück</b> "+(d.undo||"nimmt den letzten Zug zurück.")]]),...d.keys,[IC("pause",24),"<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen."]];m.className="hbox hf";m.scrollTop=0;
+    gold=()=>document.documentElement.classList.contains("hc")?$t("gelb"):$t("gold");
+  const END=$t("Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten."),safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
+  function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl=$t("Hier gelten nur die Grundregeln."),{cur,day}=d.now||now();stop();mo.hidden=false;
+    if(d.zb)d.ops.push({ic:zic,n:$t("Vergrößern"),s:$t("Mit zwei Fingern, in Groß und Mega"),film:zoom(d.zb)});
+    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>"+$t("Zurück##Taste")+"</b> "+(d.undo||$t("nimmt den letzten Zug zurück."))]]),...d.keys,[IC("pause",24),$t("<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen.")]];m.className="hbox hf";m.scrollTop=0;
     const head=(n,s,ic,at,p)=>'<button class="hf-hd" aria-expanded="false" '+at+'>'+(ic?'<div class="ic'+(p?" p":"")+'">'+ic+"</div>":"")+"<span><b>"+n+"</b>"+s+"</span>"+chev+'</button><div class="hf-bd" hidden></div>',
       // What a variant has beyond its rule: larger example, text, moving picture
       more=(k,b)=>{const x=k==="classic"||b&&d.same?"":safe(()=>d.vx(k)),e=d.vm&&d.vm[k]||{};return(x?'<div class="hf-ex">'+x+"</div>":"")+(e.t?"<p>"+e.t+"</p>":"")+(e.film?'<div class="hf-fl"></div>':"")},
       box=(k,s,x)=>'<div class="hf-v"><div class="mi">'+safe(()=>d.vp(k))+"</div><div><small>"+s+"</small><b>"+MD[k].n+"</b><p>"+(d.vr(k)||nl)+"</p></div>"+(x&&more(k,1)?'<div class="hf-vx hf-cu">'+more(k,1)+"</div>":"")+"</div>",
       own=day?"daily":cur,[g,...rs]=d.goal;
-    m.innerHTML='<div class="hh"><h2>Anleitung</h2><button class="hx" aria-label="Schließen">✕</button></div><div class="hf-sc"><h3>Ziel</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>Spielvarianten</h3>"+
-      (day?box("daily","Gewählt",0)+box(cur,"Heute",1):box(cur,"Gewählt",1))+
-      '<div class="hf-ls hf-al">'+head("Alle "+all.length+" Spielvarianten","Zum Nachlesen aufklappen","",'data-hf="all"')+'</div><h3>Bedienung</h3><p>'+d.how+'</p><p class="hf-q">Tippe auf eine Zeile, dann siehst du, wie es geht.</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
-      "</div><h3>Auf dem Spielfeld</h3>"+d.signs.map(row()).join("")+"<h3>Tasten</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||"Schwierigkeit")+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+["Leicht","Mittel","Schwer"][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">Los geht’s</button></div>';
+    m.innerHTML='<div class="hh"><h2>'+$t("Anleitung")+'</h2><button class="hx" aria-label="'+$t("Schließen")+'">✕</button></div><div class="hf-sc"><h3>'+$t("Ziel")+'</h3><p class="hf-g">'+g+'</p><ul class="hf-gl">'+rs.map(r=>"<li>"+r+"</li>").join("")+'</ul><div class="hf-ex">'+d.ex+"</div><h3>"+$t("Spielvarianten")+"</h3>"+
+      (day?box("daily",$t("Gewählt"),0)+box(cur,$t("Heute"),1):box(cur,$t("Gewählt"),1))+
+      '<div class="hf-ls hf-al">'+head($t("Alle {n} Spielvarianten",{n:all.length}),$t("Zum Nachlesen aufklappen"),"",'data-hf="all"')+'</div><h3>'+$t("Bedienung")+'</h3><p>'+d.how+'</p><p class="hf-q">'+$t("Tippe auf eine Zeile, dann siehst du, wie es geht.")+'</p><div class="hf-ls">'+d.ops.map((o,i)=>'<div class="hf-it">'+head(o.n,o.s,o.ic,'data-hf="'+i+'"')+"</div>").join("")+
+      "</div><h3>"+$t("Auf dem Spielfeld")+"</h3>"+d.signs.map(row()).join("")+"<h3>"+$t("Tasten")+"</h3>"+keys.map(row(1)).join("")+"<h3>"+(d.lvh||$t("Schwierigkeit"))+"</h3>"+(d.lvr||["leicht","mittel","schwer"].map((l,i)=>[dia(l,22),"<b>"+[$t("Leicht"),$t("Mittel"),$t("Schwer")][i]+":</b> "+d.lv[i]])).map(row()).join("")+(d.lvx?"<p>"+d.lvx+"</p>":"")+'<p class="hf-q">'+(d.end||END)+'</p>'+DKN.also()+'</div><div class="hf-ft"><button class="main" id="hpok">'+$t("Los geht’s")+'</button></div>';
     const sc=m.querySelector(".hf-sc"),cu=m.querySelector(".hf-cu .hf-fl"),mine=()=>{if(cu)film(cu,d.vm[cur].film)};mine();
     const shut=b=>{b.setAttribute("aria-expanded","false");b.nextSibling.hidden=true;b.nextSibling.innerHTML=""};
     sc.onclick=e=>{const b=e.target.closest(".hf-hd");if(!b)return;const was=b.getAttribute("aria-expanded")==="true",k=b.dataset.hf,all=k==="all",y=b.getBoundingClientRect().top,c=b.nextSibling;
       // Only one row is open at a time; the list of the variants stays open around its rows
       m.querySelectorAll('.hf-hd[aria-expanded="true"]').forEach(x=>{if(x===b||!x.nextSibling.contains(b))shut(x)});let played=false;
       if(!was){b.setAttribute("aria-expanded","true");c.hidden=false;
-        if(all){c.style.padding=0;c.innerHTML=GRP.map(([h,q])=>'<div class="hf-gp">'+h+"</div>"+q.map(v=>'<div class="hf-it">'+head(MD[v].n+(v===own||v===cur?"<em>"+(v===own?"gewählt":"heute")+"</em>":""),MD[v].d,safe(()=>d.vp(v)),'data-hf="v-'+v+'"',1)+"</div>").join("")).join("")}
+        if(all){c.style.padding=0;c.innerHTML=GRP.map(([h,q])=>'<div class="hf-gp">'+h+"</div>"+q.map(v=>'<div class="hf-it">'+head(MD[v].n+(v===own||v===cur?"<em>"+(v===own?$t("gewählt"):$t("heute"))+"</em>":""),MD[v].d,safe(()=>d.vp(v)),'data-hf="v-'+v+'"',1)+"</div>").join("")).join("")}
         else if(k.startsWith("v-")){const v=k.slice(2);c.innerHTML='<div class="hf-vx"><p class="hf-l">'+(d.vr(v)||nl)+"</p>"+(v==="daily"?"":more(v))+"</div>";const f=c.querySelector(".hf-fl");if(f){film(f,d.vm[v].film);played=true}}
         else{film(c,d.ops[k].film);played=true}}
       if(!played)mine();
@@ -1742,8 +1761,8 @@ const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.r
 document.addEventListener("click",e=>{if($("toast").classList.contains("hn-t")&&e.target.closest&&e.target.closest("button,a,input,select,label,[role=button],[data-i]")){hush();$("hp0").classList.remove("hn-p")}},true);
 const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);$("hp0").classList.remove("hn-p");hush();return op.apply(this,arguments)};
 const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
-const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
-  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine<br>Anleitung und Bedienhilfen";
+const hello=()=>{toast($t("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen"),5500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML=$t("<b>Neu hier?</b>Mit dem {zeichen} erhältst du eine<br>Anleitung und Bedienhilfen",{zeichen:"<span role='img' aria-label='"+$t("Fragezeichen")+"'>"+IC("help",20)+"</span>"});
   // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight; the tip points to the "?" (Jo, 2026-12-26)
   const q=$("hp0"),b=q.parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1,h=q.getBoundingClientRect(),l=r.right/z-t.offsetWidth;
   t.style.top=r.bottom/z+15+"px";t.style.left=l+t.offsetWidth/2+"px";t.style.setProperty("--hx",(h.left+h.width/2)/z-l+"px");glow($("hp0"))};
@@ -1813,24 +1832,24 @@ function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gi
   if(!d){go();mid&&mid();return}setTimeout(go,Math.max(1100,d*.6));if(mid)setTimeout(()=>here()&&mid(),d)}
 // ---- End of the success animation ----
 // The pictures of the help: real tiles and keys. Marks: c right place, p other place, a not in the word, h shown by the hint, q empty after a hint
-function helpData(){const O=document.documentElement.classList.contains("hc")?"Gelb":"Ocker",R=(w,m="",n=5)=>'<div style="display:flex;gap:5px;justify-content:center;margin-bottom:5px">'+[...w.padEnd(n)].map((l,i)=>'<div class="t'+(m[i]?" m-"+m[i]:"")+'" style="--s:34px">'+l+"</div>").join("")+"</div>",B=(...r)=>'<div style="padding-top:2px">'+[0,1,2].map(i=>R(...(r[i]||[""]))).join("")+"</div>",
-    k=(l,c)=>'<div class="k '+c+'" style="width:36px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:9px">'+l+"</div>",t=(l,m)=>'<div class="t m-'+m+'" style="--s:36px">'+l+"</div>",a=["NUDEL","apapp"],b=["BLUSE","cccac"],K=["B","L","U","M","E",'<small style="font-size:11px">Prüfen</small>'],KH=[IC("tip",20),"Prüfen"];
+function helpData(){const O=document.documentElement.classList.contains("hc")?$t("Gelb"):$t("Ocker"),R=(w,m="",n=5)=>'<div style="display:flex;gap:5px;justify-content:center;margin-bottom:5px">'+[...w.padEnd(n)].map((l,i)=>'<div class="t'+(m[i]?" m-"+m[i]:"")+'" style="--s:34px">'+l+"</div>").join("")+"</div>",B=(...r)=>'<div style="padding-top:2px">'+[0,1,2].map(i=>R(...(r[i]||[""]))).join("")+"</div>",
+    k=(l,c)=>'<div class="k '+c+'" style="width:36px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:9px">'+l+"</div>",t=(l,m)=>'<div class="t m-'+m+'" style="--s:36px">'+l+"</div>",a=["NUDEL","apapp"],b=["BLUSE","cccac"],K=["B","L","U","M","E",'<small style="font-size:11px">'+$t("Prüfen")+"</small>"],KH=[IC("tip",20),$t("Prüfen")];
   return{now:{day:false,cur:$("start").hidden?gMd:cfgMd},
-    goal:["Errate das gesuchte Hauptwort. Nach jedem Versuch zeigen Farben, welche Buchstaben stimmen.","Du gibst ein Wort ein, das genauso lang ist wie das gesuchte. Es muss ein echtes Hauptwort sein.","Grün heißt: richtiger Buchstabe am richtigen Platz. "+O+" heißt: Der Buchstabe kommt vor, aber woanders. Grau heißt: Er kommt nicht vor.","Mit diesen Hinweisen wählst du das nächste Wort. Umlaute schreibst du als AE, OE und UE, das ß als SS.","<b>Geschafft:</b> Alle Buchstaben sind grün, bevor deine Versuche verbraucht sind."],
+    goal:[$t("Errate das gesuchte Hauptwort. Nach jedem Versuch zeigen Farben, welche Buchstaben stimmen."),$t("Du gibst ein Wort ein, das genauso lang ist wie das gesuchte. Es muss ein echtes Hauptwort sein."),$t("Grün heißt: richtiger Buchstabe am richtigen Platz. {farbe} heißt: Der Buchstabe kommt vor, aber woanders. Grau heißt: Er kommt nicht vor.",{farbe:O}),$t("Mit diesen Hinweisen wählst du das nächste Wort. Umlaute schreibst du als AE, OE und UE, das ß als SS."),$t("<b>Geschafft:</b> Alle Buchstaben sind grün, bevor deine Versuche verbraucht sind.")],
     ex:'<div>'+B(a,b,["BLUME","ccccc"])+"</div>",vp:miniSVG,vr:q=>MD[q].r,vx:miniSVG,same:1,
-    how:"Tippe die Buchstaben ein und dann auf „Prüfen“.",
-    ops:[{ic:t("N","n"),n:"Wort eingeben",s:"Buchstaben tippen, dann prüfen",
-        film:{w:270,keys:K,st:[{b:B(a,b),t:"Zwei Versuche sind gemacht. B, L, U und E stehen schon richtig, nur der vierte Buchstabe fehlt."},{b:B(a,b,["BLU"]),k:2,on:[2],t:"Tippe das nächste Wort Buchstabe für Buchstabe."},{b:B(a,b,["BLUME"]),k:4,on:[4],t:"Vertippt? Die Löschtaste unten rechts nimmt den letzten Buchstaben weg."},{b:B(a,b,["BLUME","ccccc"]),k:5,on:[5],t:"Tippe auf „Prüfen“. Alles ist grün, das Wort ist gefunden."}]}},
-      {ic:t("U","p"),n:"Farben lesen",s:"Was dir ein Versuch verrät",
-        film:{w:240,st:[{b:B(a),t:"U, E und L sind "+O.toLowerCase()+": Sie kommen vor, aber an einem anderen Platz."},{b:B(a),t:"N und D sind grau: Diese Buchstaben kannst du weglassen."},{b:B(a,b),t:"Im nächsten Versuch stehen U, E und L an neuen Plätzen und werden grün. Nur das S kommt nicht vor."}]}},
-      {ic:IC("tip",30),n:"Hinweis holen",s:"Einen Buchstaben aufdecken",
-        film:{w:270,keys:KH,kc:"w",st:[{b:B(a),t:"Du kommst nicht weiter?"},{b:B(a,["B????","hqqqq"]),k:0,on:[0],t:"Die Taste mit der Glühbirne zeigt einen Buchstaben am richtigen Platz. Das kostet einen Versuch und 1 Minute."}]}}],
-    signs:[[t("E","c"),"<b>Grün:</b> Der Buchstabe steht am richtigen Platz."],[t("N","p"),"<b>"+O+":</b> Er kommt vor, aber an einem anderen Platz."],[t("U","a"),"<b>Grau:</b> Er kommt nicht vor."],[t("E","h"),"<b>Rot:</b> Diesen Buchstaben hat dir der Hinweis gezeigt. Er steht richtig."],
-      [k("E","s-pm"),"<b>Taste mit Strich:</b> Der Buchstabe kommt mehrfach vor, steht aber noch nirgends richtig."],[k("E","s-m"),"<b>Halb grün, halb "+O.toLowerCase()+":</b> Er kommt mehrfach vor. Einer steht schon richtig, es fehlt noch einer."],[k("E","s-hm"),"<b>Halb rot, halb "+O.toLowerCase()+":</b> Der Hinweis hat ihn gezeigt, und er kommt noch einmal vor."]],
+    how:$t("Tippe die Buchstaben ein und dann auf „Prüfen“."),
+    ops:[{ic:t("N","n"),n:$t("Wort eingeben"),s:$t("Buchstaben tippen, dann prüfen"),
+        film:{w:270,keys:K,st:[{b:B(a,b),t:$t("Zwei Versuche sind gemacht. B, L, U und E stehen schon richtig, nur der vierte Buchstabe fehlt.")},{b:B(a,b,["BLU"]),k:2,on:[2],t:$t("Tippe das nächste Wort Buchstabe für Buchstabe.")},{b:B(a,b,["BLUME"]),k:4,on:[4],t:$t("Vertippt? Die Löschtaste unten rechts nimmt den letzten Buchstaben weg.")},{b:B(a,b,["BLUME","ccccc"]),k:5,on:[5],t:$t("Tippe auf „Prüfen“. Alles ist grün, das Wort ist gefunden.")}]}},
+      {ic:t("U","p"),n:$t("Farben lesen"),s:$t("Was dir ein Versuch verrät"),
+        film:{w:240,st:[{b:B(a),t:$t("U, E und L sind {farbe}: Sie kommen vor, aber an einem anderen Platz.",{farbe:O.toLowerCase()})},{b:B(a),t:$t("N und D sind grau: Diese Buchstaben kannst du weglassen.")},{b:B(a,b),t:$t("Im nächsten Versuch stehen U, E und L an neuen Plätzen und werden grün. Nur das S kommt nicht vor.")}]}},
+      {ic:IC("tip",30),n:$t("Hinweis holen"),s:$t("Einen Buchstaben aufdecken"),
+        film:{w:270,keys:KH,kc:"w",st:[{b:B(a),t:$t("Du kommst nicht weiter?")},{b:B(a,["B????","hqqqq"]),k:0,on:[0],t:$t("Die Taste mit der Glühbirne zeigt einen Buchstaben am richtigen Platz. Das kostet einen Versuch und 1 Minute.")}]}}],
+    signs:[[t("E","c"),$t("<b>Grün:</b> Der Buchstabe steht am richtigen Platz.")],[t("N","p"),$t("<b>{farbe}:</b> Er kommt vor, aber an einem anderen Platz.",{farbe:O})],[t("U","a"),$t("<b>Grau:</b> Er kommt nicht vor.")],[t("E","h"),$t("<b>Rot:</b> Diesen Buchstaben hat dir der Hinweis gezeigt. Er steht richtig.")],
+      [k("E","s-pm"),$t("<b>Taste mit Strich:</b> Der Buchstabe kommt mehrfach vor, steht aber noch nirgends richtig.")],[k("E","s-m"),$t("<b>Halb grün, halb {farbe}:</b> Er kommt mehrfach vor. Einer steht schon richtig, es fehlt noch einer.",{farbe:O.toLowerCase()})],[k("E","s-hm"),$t("<b>Halb rot, halb {farbe}:</b> Der Hinweis hat ihn gezeigt, und er kommt noch einmal vor.",{farbe:O.toLowerCase()})]],
     undo:0,
-    keys:[[IC("tip",24),"<b>Hinweis</b> zeigt einen Buchstaben am richtigen Platz. Er kostet einen Versuch und 1 Minute."],[IC("erase",24),"<b>Löschen</b> nimmt den letzten Buchstaben weg."]],
-    lvh:"Länge und Versuche",lvr:[['<b style="font:600 15px Geist,sans-serif">5</b>',"<b>Wortlänge:</b> Sie wählst du auf dem Startbildschirm. Lange Wörter verraten mit jedem Versuch mehr, sind aber schwerer zu finden."],['<b style="font:600 15px Geist,sans-serif">8×</b>',"<b>Versuche:</b> Je weniger du wählst, desto kniffliger wird es."]],
-    end:"Wörter in der Mehrzahl zählen nur, wenn du sie in den Einstellungen erlaubst. Gesucht wird nie eines."}}
+    keys:[[IC("tip",24),$t("<b>Hinweis</b> zeigt einen Buchstaben am richtigen Platz. Er kostet einen Versuch und 1 Minute.")],[IC("erase",24),$t("<b>Löschen</b> nimmt den letzten Buchstaben weg.")]],
+    lvh:$t("Länge und Versuche"),lvr:[['<b style="font:600 15px Geist,sans-serif">5</b>',$t("<b>Wortlänge:</b> Sie wählst du auf dem Startbildschirm. Lange Wörter verraten mit jedem Versuch mehr, sind aber schwerer zu finden.")],['<b style="font:600 15px Geist,sans-serif">8×</b>',$t("<b>Versuche:</b> Je weniger du wählst, desto kniffliger wird es.")]],
+    end:$t("Wörter in der Mehrzahl zählen nur, wenn du sie in den Einstellungen erlaubst. Gesucht wird nie eines.")}}
 const help=()=>HELP.open(helpData());
 $("help").onclick=$("hp0").onclick=help;
 $("hm").onclick=e=>{if(e.target.id==="hm"||e.target.closest(".hx,#hpok")){HELP.stop();$("hm").hidden=true}};
@@ -1868,13 +1887,13 @@ const DEMO={
   warm:{b:["KATZE"],g:["LAMPE","HAFEN","KATZE"],k:"dir"},
   zwei:{b:["HONIG","WOLKE"],g:["LAUNE","WOLKE","HONIG"]},
   vier:{b:["HONIG","WOLKE","PFERD","BIRNE"],g:["LAUNE","WOLKE","BIRNE","HONIG","PFERD"]},
-  hinter:{b:["FUCHS"],g:["RASEN","BLICK","FUCHS"],cap:"noch 214 · 7 · 1 möglich"},
+  hinter:{b:["FUCHS"],g:["RASEN","BLICK","FUCHS"],cap:$t("noch 214")+" · 7 · "+$t("1 möglich")},
   flunker:{b:["TIGER"],g:["NADEL","REGEN","TIGER"],k:"lie",l:[1,3,-1]},
   zaehlen:{b:["PFERD"],g:["RASEN","HERDE","PFERD"],k:"cnt"},
   nebel:{b:["WOLKE"],g:["NADEL","KOHLE","WOLKE"],k:"fog"},
   rueck:{b:["ZWERG"],g:["ABEND","ZWECK","ZWEIG"],k:"rev"},
   letzte:{b:["BIRNE"],g:["REGEN","BLICK","BIRNE"],k:"last"},
-  zeit:{b:["LUCHS"],g:["RASEN","MOTTE","LUCHS"],cap:"03:00 · 3 gelöst"}
+  zeit:{b:["LUCHS"],g:["RASEN","MOTTE","LUCHS"],cap:"03:00 · "+$t("3 gelöst")}
 };
 // Final rows per board: [word, marks, lie index]
 function demoRows(md){const D=DEMO[md];return D.b.map(a=>{const out=[];for(let r=0;r<D.g.length;r++){const g=D.g[r],m=scoreG(g,a,-1);let l=-1;if(D.k==="lie"&&D.l[r]>=0){l=D.l[r];m[l]=m[l]==="c"?"p":m[l]==="p"?"a":"c"}out.push([g,m,l]);if(g===a)break}return out})}
@@ -1899,7 +1918,7 @@ function miniSVG(md){const D=DEMO[md],B=demoRows(md),lt=document.documentElement
 let demoRun=0;
 function showDemo(){const Dm=$("demo");if(!Dm)return;const md=cfgMd;if(Dm.dataset.m===md)return;Dm.dataset.m=md;const run=++demoRun;
   const D=DEMO[md],B=demoRows(md),cnt=D.k==="cnt",rev=D.k==="rev";Dm.className=B.length>1?"k"+B.length:"";
-  const cap=D.cap==="tag"?"Wort des Tages · "+dayFmt(dkey()):rev?"Lösung":D.cap||"";
+  const cap=D.cap==="tag"?$t("Wort des Tages")+" · "+dayFmt(dkey()):rev?$t("Lösung"):D.cap||"";
   Dm.innerHTML=(rev?'<div class="dr">'+[...D.b[0]].map(c=>'<div class="dt sl">'+c+'</div>').join("")+'</div>':"")+'<div class="dbs">'+B.map(rs=>'<div class="db">'+rs.map(([g,m])=>'<div class="dr">'+m.map(v=>'<div class="dt'+(rev?" o-"+v:"")+'"></div>').join("")+(cnt?'<div class="dc"></div>':"")+'</div>').join("")+'</div>').join("")+'</div>'+(cap&&!rev?'<div class="cap">'+cap+'</div>':"");
   const T=[...Dm.querySelectorAll(".db")].map(d=>[...d.querySelectorAll(".dr")].map(r=>[...r.querySelectorAll(".dt")]));
   const base=(q,r,i)=>"dt"+(rev?" o-"+B[q][r][1][i]:"");
@@ -1936,16 +1955,16 @@ const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const el=(tag,id,html)=>{const e=document.createElement(tag);e.id=id;e.innerHTML=html;e.hidden=true;return e};
 // Games, variants, sizes: einbauen.py counts them for the start page, which notes them for the games. A game that finds none shows none, never an old number.
 const NUM=null||(ls.get("dk-num")||"").split(",").filter(Boolean);if(null)ls.set("dk-num",NUM.join());
-const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>Voll<i>version</i> freischalten</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small><b>"+NUM[0]+"</b> Spiele<u></u><b>"+NUM[1]+"</b> Spielvarianten<u></u><b>"+NUM[2]+"</b> Größen</small>":"")+'</span>');
-const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>Ansehen</button>');
-const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">Voll<i>version</i></h2>'+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>Spiele</div><div><b>"+NUM[1]+"</b>Spielvarianten</div><div><b>"+NUM[2]+"</b>Größen</div></div>":"")+"<ul>"+["Unbegrenztes Rätselvergnügen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">Freischalten für 4,99 €</button><p>Nur zum Ausprobieren, es wird nichts gekauft.</p><div class="dmf"><button class="dml">Vielleicht später</button><button class="dmr">Kauf wiederherstellen</button></div></div>');
-host().append(h,s);
+const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>'+$t("Voll<i>version</i> freischalten")+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small>"+$t("<b>{a}</b> Spiele<u></u><b>{b}</b> Spielvarianten<u></u><b>{c}</b> Größen",{a:NUM[0],b:NUM[1],c:NUM[2]})+"</small>":"")+'</span>');
+const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>'+$t("Ansehen")+"</button>");
+const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">'+$t("Voll<i>version</i>")+"</h2>"+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>"+$t("Spiele")+"</div><div><b>"+NUM[1]+"</b>"+$t("Spielvarianten")+"</div><div><b>"+NUM[2]+"</b>"+$t("Größen")+"</div></div>":"")+"<ul>"+[$t("Unbegrenztes Rätselvergnügen"),$t("Einmal zahlen, kein Abo"),$t("Keine Werbung, kein Konto")].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">'+$t("Freischalten für 4,99 €")+"</button><p>"+$t("Nur zum Ausprobieren, es wird nichts gekauft.")+'</p><div class="dmf"><button class="dml">'+$t("Vielleicht später")+'</button><button class="dmr">'+$t("Kauf wiederherstellen")+"</button></div></div>");
+host().append(h,s);H.style.setProperty("--dmt",JSON.stringify($t("Heute gratis")));
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
-const hint=n=>say(n,"Nur in der Vollversion",true);
+const hint=n=>say(n,$t("Nur in der Vollversion"),true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
 v.onclick=h.querySelector("button").onclick=buy;s.onclick=e=>{if(e.target===s)shut()};s.querySelector(".dml").onclick=shut;
-s.querySelector(".dmr").onclick=()=>{shut();say("Noch kein Kauf vorhanden","Das geht erst in der App aus dem Store.")};
-s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say("Die Vollversion ist frei","Zurück zur Demoversion: in den Einstellungen ganz unten.")};
+s.querySelector(".dmr").onclick=()=>{shut();say($t("Noch kein Kauf vorhanden"),$t("Das geht erst in der App aus dem Store."))};
+s.querySelector(".dmy").onclick=()=>{ls.set("dk-demo","0");shut();ui();say($t("Die Vollversion ist frei"),$t("Zurück zur Demoversion: in den Einstellungen ganz unten."))};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden){shut();e.stopImmediatePropagation()}},true);
 let ui=()=>{};const look=()=>{const o=on();H.classList.toggle("dm-on",o);H.classList.toggle("dm-day",o&&day()===CUR);v.hidden=!o;if(!o)h.hidden=true};
 if(CUR!=="start"){
@@ -1962,13 +1981,13 @@ if(CUR!=="start"){
   $("two").after(v);
   // Taps on a lock never reach the game
   document.addEventListener("click",e=>{if(!on()||!e.target.closest)return;const b=e.target.closest("#szs .len,#lens .len,#mdl .mo,#flb");if(!b)return;let n="";
-    if(b.id==="flb")n="Eigene Flotte";else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
-    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=b.textContent+" Buchstaben";
+    if(b.id==="flb")n=$t("Eigene Flotte");else if(b.dataset.m){if(!free(b.dataset.m))n=MD[b.dataset.m].n}
+    else if(b.dataset.s){if(b.dataset.s!=="klein")n=SZ[b.dataset.s].n}else if(md()!=="tag"&&+b.textContent>4)n=$t("{n} Buchstaben",{n:b.textContent});
     if(n){e.preventDefault();e.stopImmediatePropagation();hint(n)}},true);
   document.addEventListener("click",e=>{if(on()&&e.target.closest&&e.target.closest("#mdl .mo")&&fix())draw()});
   // Every other way to a new puzzle (end of a game, after a continued one) keeps to the demo too
   const n0=newGame;newGame=function(){fix();return n0.apply(this,arguments)};
-  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint("Duell");return}return d0.apply(this,arguments)}}
+  if(typeof newDuel==="function"){const d0=newDuel;newDuel=function(){if(on()){hint($t("Duell"));return}return d0.apply(this,arguments)}}
   // The gold tile on the start page leads straight to the Tagesrätsel
   let t="";try{t=sessionStorage.getItem("dk-day");sessionStorage.removeItem("dk-day")}catch(e){}
   if(t===CUR&&on()&&free(D)){if(W){cfgMd=D;ls.set("wq-md",D)}else{cfg.md=D;saveCfg()}}
@@ -1978,7 +1997,7 @@ if(CUR!=="start"){
 }
 return{on,day,v,look,set ui(f){ui=f}}})();
 // ---- End of the demo version ----
-{const s=loadSt();if(s&&!s.p){resumeRound(s,true);toast("Runde wiederhergestellt")}else{if(!s)ls.set("wq-st","");updCont();fitStart()}}
+{const s=loadSt();if(s&&!s.p){resumeRound(s,true);toast($t("Runde wiederhergestellt"))}else{if(!s)ls.set("wq-st","");updCont();fitStart()}}
 
 // New version: check in the background (every 5 minutes and when the player comes back to the tab),
 // show a banner, a tap saves the round and reloads. After the update a short "Was ist neu" appears once.
@@ -2009,7 +2028,7 @@ const WN_THEME=wP('<div class="wcog"><span class="g">'+'<svg viewBox="0 0 24 24"
 const WN_VER='<div class="wnpic"><div class="wnvp"><span class="wnvt">Bestenlisten</span><u>v2026-12-19.7</u></div></div>';
 const WN_LIST='<div class="wnpic"><div class="wnw"><b>Was ist neu</b><u>v2026-12-19</u><i></i><i class="s"></i><u>v2026-12-18</u><i></i><i class="s"></i></div></div>';
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"wq-",now:()=>gMd,lab:["Runden","Runde","Runden"],szT:"Wortlänge",szU:" Bst.",sz:[3,4,5,6,7,8,9,10].map(n=>[String(n),String(n)]),lvT:"",lv:[],icon:k=>miniSVG(k),
+const SX={p:"wq-",now:()=>gMd,lab:[$t("Runden"),$t("Runde"),$t("Runden"),$t("Runden je Woche")],szT:$t("Wortlänge"),szZ:$t("Zeit je Wortlänge"),szU:" "+$t("Bst."),sz:[3,4,5,6,7,8,9,10].map(n=>[String(n),String(n)]),lvT:"",lv:[],icon:k=>miniSVG(k),
   lists:()=>MDK.flatMap(m=>[3,4,5,6,7,8,9,10].map(n=>[m,String(n),hsList(hsKey(m,n))])),
   // Zeitrennen counts words, its time is fixed. Tries only where the number of tries is open
   tries:m=>!["zeit","rueck","letzte"].includes(m),past:(m,e)=>({l:"",x:m==="zeit"?+e.n||0:undefined,nt:m==="zeit",r:SX.tries(m)?+e.r||0:0})};
@@ -2044,42 +2063,43 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
     return{T,types,lv,du,sz:SX.sz.map(([k])=>by("z",k)),nd:T.n-du.reduce((x,t)=>x+t[1].n,0)}}
   // ---- Drawing ----
   const p2=n=>String(n).padStart(2,"0"),tm=ms=>{if(!ms||!isFinite(ms))return"–";const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?h+":"+p2(m)+":"+p2(s%60):m+":"+p2(s%60)};
-  const dur=ms=>{const m=Math.round(ms/6e4);return m<60?m+" Min.":m<600?Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":""):Math.round(m/60)+" Std."},num=n=>n.toLocaleString("de-DE"),avg=s=>s.k?s.s/s.k:0;
+  const sc=n=>$t("{n} Sek.",{n}),mn=n=>$t("{n} Min.",{n}),hr=n=>$t("{n} Std.",{n}),of=(a,b)=>$t("{a} von {b}",{a:num(a),b:num(b)});
+  const dur=ms=>{const m=Math.round(ms/6e4);return m<60?mn(m):m<600?hr(Math.floor(m/60))+(m%60?" "+mn(m%60):""):hr(Math.round(m/60))},num=n=>n.toLocaleString(TXT.loc),avg=s=>s.k?s.s/s.k:0;
   const card=(t,sub,h)=>'<section class="sx-c"><h3>'+t+(sub?"<small>"+sub+"</small>":"")+"</h3>"+h+"</section>";
   const say=L=>'role="img" aria-label="'+L.map(([n,v])=>n+": "+v).join(", ")+'"';
   const cols=L=>{const mx=Math.max(1,...L.map(x=>x[1]));return'<div class="sx-k" '+say(L)+">"+L.map(([,v])=>"<div>"+(v?num(v)+'<i style="height:'+Math.max(4,88*v/mx)+'px"></i>':"")+"</div>").join("")+'</div><div class="sx-l" aria-hidden="true">'+L.map(x=>"<span>"+x[0]+"</span>").join("")+"</div>"};
   // F: which of the three shades each part gets. A part too narrow for its number shows it in the legend only
   const bar=(L,F)=>{const n=L.reduce((x,y)=>x+y[1],0);return'<div class="sx-g" '+say(L)+">"+L.map(([,v],i)=>v?'<div class="'+(v/n<.13?"s":"")+'" style="flex:'+v+" 0 0;background:var(--sx-"+F[i]+");color:var(--sx-"+F[i]+'t)">'+(v/n<.13?"":num(v))+"</div>":"").join("")+'</div><div class="sx-e" aria-hidden="true">'+L.map(([a,v],i)=>'<span><i style="background:var(--sx-'+F[i]+')"></i>'+a+(v/n<.13?"<b>"+num(v)+"</b>":"")+"</span>").join("")+"</div>"};
   // The scale grows by factors, otherwise Klein would be a dot beside Mega
-  const TK=[[1e4,"10 Sek."],[3e4,"30 Sek."],[6e4,"1 Min."],[12e4,"2 Min."],[3e5,"5 Min."],[6e5,"10 Min."],[12e5,"20 Min."],[36e5,"1 Std."],[108e5,"3 Std."],[36e6,"10 Std."]];
+  const TK=[[1e4,sc(10)],[3e4,sc(30)],[6e4,mn(1)],[12e4,mn(2)],[3e5,mn(5)],[6e5,mn(10)],[12e5,mn(20)],[36e5,hr(1)],[108e5,hr(3)],[36e6,hr(10)]];
   const range=L=>{const lo=Math.log(Math.min(...L.map(x=>x[1].l))),hi=Math.log(Math.max(...L.map(x=>x[1].h||x[1].l))),X=t=>hi-lo<.01?50:100*(Math.log(t)-lo)/(hi-lo);let last=-99;
     const tk=hi-lo<.01?[]:TK.filter(([t])=>{const x=X(t);if(x<-12||x>118||x-last<(innerWidth<370?46:32))return false;last=x;return true});
     return'<div class="sx-r">'+L.map(([n,s])=>{const a=X(s.l),b=X(s.h||s.l),m=X(avg(s)||s.l),one=!(s.h>s.l);
-      return"<span>"+n+'</span><div role="img" aria-label="'+n+": "+tm(s.l)+(s.k?", Durchschnitt "+tm(avg(s))+", längste "+tm(s.h):"")+'"><u style="left:'+a+"%;width:"+(b-a)+'%"></u>'+(s.k||one?'<s style="left:'+m+'%"></s><em class="m" style="left:'+m+'%">'+(s.k?tm(avg(s)):"ab "+tm(s.l))+"</em>":"")+(one?"":'<em style="right:'+(100-a)+'%">'+tm(s.l)+'</em><em style="left:'+b+'%">'+tm(s.h)+"</em>")+"</div>"}).join("")
+      return"<span>"+n+'</span><div role="img" aria-label="'+n+": "+(s.k?$t("{a}, Durchschnitt {b}, längste {c}",{a:tm(s.l),b:tm(avg(s)),c:tm(s.h)}):tm(s.l))+'"><u style="left:'+a+"%;width:"+(b-a)+'%"></u>'+(s.k||one?'<s style="left:'+m+'%"></s><em class="m" style="left:'+m+'%">'+(s.k?tm(avg(s)):$t("ab {t}",{t:tm(s.l)}))+"</em>":"")+(one?"":'<em style="right:'+(100-a)+'%">'+tm(s.l)+'</em><em style="left:'+b+'%">'+tm(s.h)+"</em>")+"</div>"}).join("")
       +(tk.length?'<span></span><div class="sx-x" aria-hidden="true">'+tk.map(([t,n])=>'<span style="left:'+X(t)+'%">'+n+"</span>").join("")+"</div>":"")+"</div>"};
-  const times=s=>s.x?"Meiste Wörter "+s.x+" · Durchschnitt <b>"+(s.y/s.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b>":!s.l?"":s.k>1?tm(s.l)+" bis "+tm(s.h)+" · Durchschnitt <b>"+tm(avg(s))+"</b>":"Kürzeste Zeit <b>"+tm(s.l)+"</b>";
-  function body(){load();const V=view(flt),T=V.T,part=n=>n<T.n?num(n)+" von "+num(T.n):"";let h="";
-    const back=flt?'<section class="sx-c sx-o"><span class="sx-i" aria-hidden="true">'+SX.icon(flt)+"</span><div><b>"+MD[flt].n+"</b><small>"+MD[flt].d+'</small></div><button data-sx="all">Alle</button></section>':"";
-    if(!T.n)return back+'<section class="sx-c"><h3>Noch keine Zahlen</h3><p class="sx-p" style="border:0;margin:0;padding:0">Spiele eine Runde, dann erscheinen hier deine Diagramme.</p></section>';
-    h+='<section class="sx-c"><div class="sx-t"><b>'+num(T.n)+"</b><span>"+(T.n===1?SX.lab[1]:SX.lab[0])+"</span>"+(T.p>=6e4?"<small>"+dur(T.p)+" Spielzeit</small>":"")+"</div>"
-      +(flt&&T.x?'<div class="sx-m"><div><small>Meiste Wörter</small><b>'+T.x+"</b></div><div><small>Durchschnitt</small><b>"+(T.y/T.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b></div></div>"
-      :'<div class="sx-m"><div><small>Kürzeste Zeit</small><b>'+tm(T.l)+"</b></div><div><small>Durchschnitt</small><b>"+tm(avg(T))+"</b></div><div><small>Längste Zeit</small><b>"+tm(T.h)+"</b></div></div>")+"</section>";
+  const times=s=>s.x?$t("Meiste Wörter {n} · Durchschnitt <b>{d}</b>",{n:s.x,d:(s.y/s.n).toLocaleString(TXT.loc,{maximumFractionDigits:1})}):!s.l?"":s.k>1?$t("{a} bis {b} · Durchschnitt <b>{d}</b>",{a:tm(s.l),b:tm(s.h),d:tm(avg(s))}):$t("Kürzeste Zeit <b>{t}</b>",{t:tm(s.l)});
+  function body(){load();const V=view(flt),T=V.T,part=n=>n<T.n?of(n,T.n):"";let h="";
+    const back=flt?'<section class="sx-c sx-o"><span class="sx-i" aria-hidden="true">'+SX.icon(flt)+"</span><div><b>"+MD[flt].n+"</b><small>"+MD[flt].d+'</small></div><button data-sx="all">'+$t("Alle")+"</button></section>":"";
+    if(!T.n)return back+'<section class="sx-c"><h3>'+$t("Noch keine Zahlen")+'</h3><p class="sx-p" style="border:0;margin:0;padding:0">'+$t("Spiele eine Runde, dann erscheinen hier deine Diagramme.")+"</p></section>";
+    h+='<section class="sx-c"><div class="sx-t"><b>'+num(T.n)+"</b><span>"+(T.n===1?SX.lab[1]:SX.lab[0])+"</span>"+(T.p>=6e4?"<small>"+$t("{t} Spielzeit",{t:dur(T.p)})+"</small>":"")+"</div>"
+      +(flt&&T.x?'<div class="sx-m"><div><small>'+$t("Meiste Wörter")+"</small><b>"+T.x+"</b></div><div><small>"+$t("Durchschnitt")+"</small><b>"+(T.y/T.n).toLocaleString(TXT.loc,{maximumFractionDigits:1})+"</b></div></div>"
+      :'<div class="sx-m"><div><small>'+$t("Kürzeste Zeit")+"</small><b>"+tm(T.l)+"</b></div><div><small>"+$t("Durchschnitt")+"</small><b>"+tm(avg(T))+"</b></div><div><small>"+$t("Längste Zeit")+"</small><b>"+tm(T.h)+"</b></div></div>")+"</section>";
     const sn=V.sz.reduce((x,s)=>x+s.n,0);
     if(sn&&!(flt&&SX.one&&SX.one[flt]))h+=card(SX.szT,part(sn)||SX.lab[2],cols(SX.sz.map(([,n],i)=>[n,V.sz[i].n])));
     const tl=SX.sz.map(([,n],i)=>[SX.szU?n+SX.szU:n,V.sz[i]]).filter(x=>x[1].l);
-    if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card("Zeit je "+SX.szT,"kürzeste, Durchschnitt, längste",range(tl));
+    if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card(SX.szZ,$t("kürzeste, Durchschnitt, längste"),range(tl));
     if(!flt){const L=V.types.filter(x=>x[1].n).sort((a,b)=>b[1].n-a[1].n),no=V.types.filter(x=>!x[1].n),S=all||L.length<7?L:L.slice(0,5),mx=L.length?L[0][1].n:1,vn=L.reduce((x,y)=>x+y[1].n,0);
-      if(L.length)h+=card("Spielvarianten",part(vn)||"nach Häufigkeit",S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
-        +(S.length<L.length?'<button class="sx-a" data-sx="more">Alle '+L.length+" gespielten Spielvarianten zeigen</button>":no.length?'<p class="sx-p">Noch nicht gespielt: '+no.map(x=>MD[x[0]].n).join(", ")+"</p>":""))}
-    const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?num(ln)+" von "+num(V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
-    const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card("Versuche","bis zum richtigen Wort",cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
-    if(T.w+T.v&&!V.du.length)h+=card("Ergebnis","seit "+new Date(D.d).toLocaleDateString("de-DE"),bar([["Gewonnen",T.w],["Verloren",T.v]],[2,1]));
-    const du=V.du.filter(x=>x[1].n&&(!flt||x[0]===flt));if(du.length)h+=card(flt?"Ergebnis":"Duelle","",bar([["Gewonnen",du.reduce((x,t)=>x+t[1].cw,0)],["Verloren",du.reduce((x,t)=>x+t[1].cv,0)]],[2,1]));
-    if(!flt){const w=wk(Date.now()),q=n=>(D.w[w-n]||0)+((D.ow||{})[w-n]||0);h+=card("Letzte 8 Wochen",SX.lab[2]+" je Woche",cols([7,6,5,4,3,2,1,0].map(n=>[n?"vor "+n:"jetzt",q(n)])))}
-    if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit '+new Date(D.d).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.</p>";
+      if(L.length)h+=card($t("Spielvarianten"),part(vn)||$t("nach Häufigkeit"),S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
+        +(S.length<L.length?'<button class="sx-a" data-sx="more">'+$t("Alle {n} gespielten Spielvarianten zeigen",{n:L.length})+"</button>":no.length?'<p class="sx-p">'+$t("Noch nicht gespielt: {liste}",{liste:no.map(x=>MD[x[0]].n).join(", ")})+"</p>":""))}
+    const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?of(ln,V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
+    const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card($t("Versuche"),$t("bis zum richtigen Wort"),cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
+    if(T.w+T.v&&!V.du.length)h+=card($t("Ergebnis"),$t("seit {d}",{d:new Date(D.d).toLocaleDateString(TXT.loc)}),bar([[$t("Gewonnen"),T.w],[$t("Verloren"),T.v]],[2,1]));
+    const du=V.du.filter(x=>x[1].n&&(!flt||x[0]===flt));if(du.length)h+=card(flt?$t("Ergebnis"):$t("Duelle"),"",bar([[$t("Gewonnen"),du.reduce((x,t)=>x+t[1].cw,0)],[$t("Verloren"),du.reduce((x,t)=>x+t[1].cv,0)]],[2,1]));
+    if(!flt){const w=wk(Date.now()),q=n=>(D.w[w-n]||0)+((D.ow||{})[w-n]||0);h+=card($t("Letzte 8 Wochen"),SX.lab[3],cols([7,6,5,4,3,2,1,0].map(n=>[n?$t("vor {n}",{n}):$t("jetzt"),q(n)])))}
+    if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">'+$t("Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit {d}. Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.",{d:new Date(D.d).toLocaleDateString(TXT.loc,{day:"numeric",month:"long",year:"numeric"})})+"</p>";
     return back+h}
   const draw=y=>{const s=box.querySelector(".sx-s");s.innerHTML=body();s.scrollTop=y||0};
-  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="Statistik"><div class="sx-h"><h2>Statistik</h2><button data-sx="x" aria-label="Schließen">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
+  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="'+$t("Statistik")+'"><div class="sx-h"><h2>'+$t("Statistik")+'</h2><button data-sx="x" aria-label="'+$t("Schließen")+'">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
       box.onclick=e=>{const b=e.target.closest("button"),s=box.querySelector(".sx-s");if(e.target===box||b&&b.dataset.sx==="x"){box.hidden=true;return}if(!b)return;
         if(b.dataset.sxM){top0=s.scrollTop;flt=b.dataset.sxM;draw()}else if(b.dataset.sx==="all"){flt="";draw(top0)}else if(b.dataset.sx==="more"){all=true;draw(s.scrollTop)}}}
     flt=m||"";all=false;top0=0;box.hidden=false;draw()}
@@ -2184,7 +2204,7 @@ const updKeep=()=>save();
 const updUrl=id=>new URL(id==="denkart"?"../":"../"+id+"/"+id+".html",location.href).href;
 const updVer=t=>{const m=/const APP_VER=["']([^"']+)["']/.exec(t||"");return m?verNum(m[1]):0};
 let updLast=0,updShown=false,updErr=false;
-function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent="Tippen zum Aktualisieren";$("upd").classList.add("on")}
+function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent=$t("Tippen zum Aktualisieren");$("upd").classList.add("on")}
 async function updPending(){updErr=false;
   const a=await Promise.all(UPD_ALL.map(async id=>{try{
     let v=verNum(APP_VER);
@@ -2197,33 +2217,32 @@ async function checkUpd(force){
   if(updShown||document.hidden||!navigator.onLine&&navigator.onLine!==undefined)return;
   const n=Date.now();if(!force&&n-updLast<30000)return;updLast=n;
   if((await updPending()).length)showUpd()}
-$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent="Wird geladen …";
+$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent=$t("Wird geladen …");
   const l=await updPending();let ok=0,own=false,err=updErr;
   for(const id of l)try{const u=updUrl(id),r=await fetch(u,{cache:"reload"});if(!r.ok||!updVer(await r.clone().text()))continue;
     // The Service Worker of that page serves it from this cache
     if(window.caches)await(await caches.open(id+"-page")).put(u,r);ok++;if(id===UPD_ID)own=true}catch(e){}
   if(own){try{updKeep()}catch(e){}location.reload();return}
   b.disabled=false;
-  if(err||ok<l.length){s.textContent="Das hat nicht geklappt. Noch einmal tippen";return}
-  updShown=false;b.classList.remove("on");toast("Alles ist auf dem neuesten Stand")};
+  if(err||ok<l.length){s.textContent=$t("Das hat nicht geklappt. Noch einmal tippen");return}
+  updShown=false;b.classList.remove("on");toast($t("Alles ist auf dem neuesten Stand"))};
 // Service Worker: the installed version stays until the banner is tapped (no update by reloading alone)
 if("serviceWorker"in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("wordle-sw.js",{scope:"./wordle.html"}).catch(()=>{}));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
 addEventListener("focus",()=>checkUpd());addEventListener("online",()=>checkUpd(true));
 addEventListener("pageshow",e=>{if(e.persisted)checkUpd(true)});
 setInterval(()=>checkUpd(true),5*60*1000);setTimeout(()=>checkUpd(true),3000);
-const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-function wnDate(v){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v);return m?(+m[3])+". "+MON[+m[2]-1]+" "+m[1]:""}
+function wnDate(v){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(TXT.loc,{day:"numeric",month:"long",year:"numeric"}):""}
 function showWn(since,hist){
   const pic=x=>!x?"":/^</.test(x)?x:'<div class="wnpic"><img src="'+x+'" alt=""></div>';
   // All versions are listed, newest first. The ones since the last version this player saw are marked "Neu".
   const lo=since?verNum(since):verNum(APP_VER)-1,hi=verNum(APP_VER);
   const vs=Object.keys(WHATS_NEW).filter(v=>verNum(v)<=hi).sort((a,b)=>verNum(b)-verNum(a)),nNew=vs.filter(v=>verNum(v)>lo).length;
   const items=v=>WHATS_NEW[v].map(e=>'<div class="wni">'+pic(e.img)+'<b>'+e.h+'</b>'+(e.t?'<p>'+e.t+'</p>':'')+'</div>').join("");
-  const head=v=>'<span>v'+v+'</span><small>'+wnDate(v)+'</small>'+(verNum(v)>lo?'<strong>Neu</strong>':'');
+  const head=v=>'<span>v'+v+'</span><small>'+wnDate(v)+'</small>'+(verNum(v)>lo?'<strong>'+$t("Neu")+'</strong>':'');
   // New versions open, the older ones folded (tap to open), so the list stays short
   const sec=(v,i)=>(i||hist)&&verNum(v)<=lo?'<details class="wns"><summary class="wnh">'+head(v)+'<em>'+WHATS_NEW[v].map(e=>e.h).join(", ")+'</em></summary>'+items(v)+'</details>':'<div class="wns nw"><div class="wnh">'+head(v)+'</div>'+items(v)+'</div>';
-  $("wnv").textContent=hist?"Versionsverlauf · aktuell v"+APP_VER:nNew>1?nNew+" neue Versionen seit deinem letzten Besuch":"Neu in Version v"+APP_VER;
+  $("wnv").textContent=hist?$t("Versionsverlauf · aktuell v{v}",{v:APP_VER}):nNew>1?$t("{n} neue Versionen seit deinem letzten Besuch",{n:nNew}):$t("Neu in Version v{v}",{v:APP_VER});
   $("wnb").innerHTML=vs.map(sec).join("");
   $("wn").hidden=false;$("wnb").scrollTop=0}
 $("ver").onclick=()=>showWn(APP_VER,true);
@@ -2300,7 +2319,7 @@ const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'
 // A single favourite (Jo, 2026-12-25): in its own game only "Hauptmenü"; in the others it lies to the right of "Hauptmenü", nothing repeats
 if(GM.length===1&&GM[0][0]===CUR)GM.pop();
 const two=GM.length===1;
-GM[two?"unshift":"push"](["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
+GM[two?"unshift":"push"](["menu",$t("Haupt<i>menü</i>"),'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there several times, so the band never ends; after every swipe it jumps back to the middle copy (number C) unseen.
 // With few favourites it takes more copies: at least 10 pearls on each side. "Hauptmenü" alone or with a single favourite stands there once

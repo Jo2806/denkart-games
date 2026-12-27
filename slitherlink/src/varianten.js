@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Eine Linie, Zahlen zählen die Seiten",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  station:{n:"Stationen",d:"Der Weg führt durch jeden Ring",r:"Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."},
-  bau:{n:"Baustellen",d:"Gesperrte Strecken sind tabu",r:"Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen."},
-  tiere:{n:"Schafe und Wölfe",d:"Schafe sind innen, Wölfe außen",r:"Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb."},
-  perlen:{n:"Perlen",d:"Gefüllt heißt geradeaus, offen heißt abbiegen",r:"Der Weg führt durch jede Perle. An einer gefüllten Perle läuft er geradeaus weiter, an einer offenen biegt er ab."},
-  gross:{n:"Große Felder",d:"Manche Felder sind doppelt so groß",r:"Manche Felder sind zwei Quadrate groß. Ihre Zahl zählt alle sechs Seiten, und durch das Feld hindurch führt kein Weg."},
-  waben:{n:"Waben",d:"Sechsecke statt Quadrate",r:"Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken."},
-  fliesen:{n:"Fliesen",d:"Achtecke und kleine Quadrate",r:"Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier."},
-  two:{n:"Zwei Wege",d:"Zwei getrennte Rundwege, die sich nie berühren",r:"Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett."}};
+  classic:{n:$t("Klassisch"),d:$t("Eine Linie, Zahlen zählen die Seiten"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  station:{n:$t("Stationen"),d:$t("Der Weg führt durch jeden Ring"),r:$t("Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."),hc:{r:$t("Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gelb.")}},
+  bau:{n:$t("Baustellen"),d:$t("Gesperrte Strecken sind tabu"),r:$t("Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen.")},
+  tiere:{n:$t("Schafe und Wölfe"),d:$t("Schafe sind innen, Wölfe außen"),r:$t("Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb.")},
+  perlen:{n:$t("Perlen"),d:$t("Gefüllt heißt geradeaus, offen heißt abbiegen"),r:$t("Der Weg führt durch jede Perle. An einer gefüllten Perle läuft er geradeaus weiter, an einer offenen biegt er ab.")},
+  gross:{n:$t("Große Felder"),d:$t("Manche Felder sind doppelt so groß"),r:$t("Manche Felder sind zwei Quadrate groß. Ihre Zahl zählt alle sechs Seiten, und durch das Feld hindurch führt kein Weg.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke statt Quadrate"),r:$t("Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken.")},
+  fliesen:{n:$t("Fliesen"),d:$t("Achtecke und kleine Quadrate"),r:$t("Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier.")},
+  two:{n:$t("Zwei Wege"),d:$t("Zwei getrennte Rundwege, die sich nie berühren"),r:$t("Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Auf dem Weg",["station","bau"]],["Andere Hinweise",["tiere","perlen"]],["Anderes Spielfeld",["gross","waben","fliesen"]],["Ganz anders",["two"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Auf dem Weg"),["station","bau"]],[$t("Andere Hinweise"),["tiere","perlen"]],[$t("Anderes Spielfeld"),["gross","waben","fliesen"]],[$t("Ganz anders"),["two"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones. Types with other cells have their own numbers
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[4,5],mittel:[5,6],gross:[6,9],mega:[7,11]},fliesen:{klein:[3,4],mittel:[4,4],gross:[4,6],mega:[5,7]},two:{klein:[6,6]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
@@ -72,6 +72,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
 const DTYPES=["classic","station","waben","tiere","bau","gross","perlen","fliesen","two"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"rw-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=RW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}

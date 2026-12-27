@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Mit wenigen Befehlen ans Ziel",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Muster",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  sperr:{n:"Gesperrter Befehl",d:"Ein Befehl fehlt, finde einen Umweg",r:"Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden."},
-  kasten:{n:"Baukasten",d:"Alle Befehle liegen bereit, du ordnest sie",r:"Die Befehle liegen fertig bereit. Du brauchst jeden genau einmal, und nur eine Reihenfolge führt zum Ziel."},
-  luecke:{n:"Lücken",d:"Ein Teil der Befehle steht schon da",r:"Einige Befehle stehen schon da, die anderen fehlen. Tippe eine Lücke an und wähle den Befehl. Sobald eine Zeile feststeht, siehst du ihr Muster."},
-  doppelt:{n:"Doppelt",d:"Dieselben Befehle für zwei Muster",r:"Jeder Befehl verändert beide Muster zugleich. Am Ende müssen beide ihr Ziel erreichen."},
-  zwischen:{n:"Zwischenziel",d:"Unterwegs ein zweites Muster treffen",r:"Das blaue Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel."},
-  maske:{n:"Maske",d:"UND, ODER, XOR mit festem Muster",r:"Das blaue Muster ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind. Hier geht es nur vom Start aus."},
-  zahl:{n:"Als Zahl",d:"Das Ziel steht nur als Zahl da",r:"Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters. Hier geht es nur vom Start aus."},
-  quad:{n:"Im Quadrat",d:"Zeilen und Spalten schieben, drehen",r:"Das Muster ist ein Quadrat. Du schiebst alles zur Seite, nach oben oder nach unten, drehst es um ein Viertel nach rechts oder kehrst die erste Zeile um."}};
+  classic:{n:$t("Klassisch"),d:$t("Mit wenigen Befehlen ans Ziel"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Muster"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  sperr:{n:$t("Gesperrter Befehl"),d:$t("Ein Befehl fehlt, finde einen Umweg"),r:$t("Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.")},
+  kasten:{n:$t("Baukasten"),d:$t("Alle Befehle liegen bereit, du ordnest sie"),r:$t("Die Befehle liegen fertig bereit. Du brauchst jeden genau einmal, und nur eine Reihenfolge führt zum Ziel.")},
+  luecke:{n:$t("Lücken"),d:$t("Ein Teil der Befehle steht schon da"),r:$t("Einige Befehle stehen schon da, die anderen fehlen. Tippe eine Lücke an und wähle den Befehl. Sobald eine Zeile feststeht, siehst du ihr Muster.")},
+  doppelt:{n:$t("Doppelt"),d:$t("Dieselben Befehle für zwei Muster"),r:$t("Jeder Befehl verändert beide Muster zugleich. Am Ende müssen beide ihr Ziel erreichen.")},
+  zwischen:{n:$t("Zwischenziel"),d:$t("Unterwegs ein zweites Muster treffen"),r:$t("Das blaue Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.")},
+  maske:{n:$t("Maske"),d:$t("UND, ODER, XOR mit festem Muster"),r:$t("Das blaue Muster ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind. Hier geht es nur vom Start aus.")},
+  zahl:{n:$t("Als Zahl"),d:$t("Das Ziel steht nur als Zahl da"),r:$t("Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters. Hier geht es nur vom Start aus.")},
+  quad:{n:$t("Im Quadrat"),d:$t("Zeilen und Spalten schieben, drehen"),r:$t("Das Muster ist ein Quadrat. Du schiebst alles zur Seite, nach oben oder nach unten, drehst es um ein Viertel nach rechts oder kehrst die erste Zeile um.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Vorgaben",["sperr","kasten","luecke"]],["Mehrere Muster",["doppelt","zwischen"]],["Rechnen",["maske","zahl"]],["Ganz anders",["quad"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Vorgaben"),["sperr","kasten","luecke"]],[$t("Mehrere Muster"),["doppelt","zwischen"]],[$t("Rechnen"),["maske","zahl"]],[$t("Ganz anders"),["quad"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const SZ={klein:{n:"Klein"},mittel:{n:"Mittel"},gross:{n:"Groß"},mega:{n:"Mega"}},SZK=["klein","mittel","gross","mega"];
-const dimOf=(m,n)=>m==="quad"?n+"×"+n:(m==="doppelt"?"2×":"")+n+" Bit",szTx=(m,z)=>dimOf(m,BM.sizeOf(m,z)),dimTx=p=>dimOf(p.mode,p.n);
+const SZ={klein:{n:$t("Klein")},mittel:{n:$t("Mittel##Größe")},gross:{n:$t("Groß")},mega:{n:$t("Mega")}},SZK=["klein","mittel","gross","mega"];
+const dimOf=(m,n)=>m==="quad"?n+"×"+n:$t("{x} Bit",{x:((m==="doppelt"?"2×":"")+n)}),szTx=(m,z)=>dimOf(m,BM.sizeOf(m,z)),dimTx=p=>dimOf(p.mode,p.n);
 // ---- Commands: icon centred on 0, about 24 wide, and name ----
 const f2=v=>(+v).toFixed(2),lnP=(d,w,x)=>'<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="'+(w||2.6)+'" stroke-linecap="round" stroke-linejoin="round" '+(x||"")+"/>";
 const tx=(t,s,x,y,e)=>'<text x="'+f2(x||0)+'" y="'+f2((y||0)+s*.35)+'" font-size="'+s+'" font-weight="700" text-anchor="middle" font-family="Geist,sans-serif" fill="currentColor"'+(e||"")+">"+t+"</text>";
@@ -24,10 +24,10 @@ const sq=(x,y,on,o)=>'<rect x="'+x+'" y="'+y+'" width="6" height="6" rx="1.5" fi
 const IK={l:lnP("M9 0H-9M-3-6l-6 6 6 6"),r:lnP("M-9 0H9M3-6l6 6-6 6"),u:lnP("M0 9V-9M-6-3l6-6 6 6"),d:lnP("M0-9V9M-6 3l6 6 6-6"),
   M:lnP("M0-10V10",1.8,'stroke-dasharray="2.5 4"')+lnP("M-4.5-7V7H-12Z",2.1)+'<path d="M4.5-7V7H12Z" fill="currentColor" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>',I:INV,
   H:'<rect x="-13" y="-7" width="26" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" opacity=".6"/><g transform="translate(6.5 0) scale(.62)">'+INV+"</g>",
-  P:tx("+1",17),A:tx("UND",12),O:tx("ODER",10),X:tx("XOR",12),T:lnP("M7.5-4.5A8.5 8.5 0 1 0 8.5 2M8.5-10V-4H2.5",2.4),
+  P:tx("+1",17),A:tx($t("UND"),12),O:tx($t("ODER"),10),X:tx("XOR",12),T:lnP("M7.5-4.5A8.5 8.5 0 1 0 8.5 2M8.5-10V-4H2.5",2.4),
   Z:[0,1,2].map(i=>sq(-10+i*7,-10,i!==1)).join("")+[0,1,2,3,4,5].map(i=>sq(-10+i%3*7,-3+(i/3|0)*7,0,.45)).join("")};
-const KN={l:"links",r:"rechts",u:"hoch",d:"runter",M:"spiegeln",I:"umkehren",H:"Hälfte",P:"plus eins",A:"beide",O:"einer",X:"nur einer",T:"drehen",Z:"1. Zeile"};
-const LN={H:"rechte Hälfte umkehren",A:"und",O:"oder",X:"entweder oder",Z:"erste Zeile umkehren"};
+const KN={l:$t("links"),r:$t("rechts"),u:$t("hoch"),d:$t("runter"),M:$t("spiegeln"),I:$t("umkehren"),H:$t("Hälfte"),P:$t("plus eins"),A:$t("beide"),O:$t("einer"),X:$t("nur einer"),T:$t("drehen"),Z:$t("1. Zeile")};
+const LN={H:$t("rechte Hälfte umkehren"),A:$t("und"),O:$t("oder"),X:$t("entweder oder"),Z:$t("erste Zeile umkehren")};
 // Direction of a shift as a key: l r u d
 const dirOf=c=>BM.isS(c)?(c[0]==="S"?BM.amt(c)>0?"l":"r":BM.amt(c)>0?"u":"d"):c[0],cmdN=c=>BM.isS(c)?KN[dirOf(c)]+" "+Math.abs(BM.amt(c)):LN[c]||KN[c];
 // tall: number below the arrow (chips between the squares)
@@ -69,7 +69,7 @@ function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length
   if(p.mode==="quad"){const per=3,L=Math.ceil(N/per),gx=46,S=Math.min((W-gx*(per-1)-14)/per,(H-22)/L-46,118),u=S/n,x0=(W-S*per-gx*(per-1))/2,pt=Math.min((H-14)/L,S+62),hh=8+L*pt-(pt-S)+28;
     Q.forEach((r,i)=>{const X=x0+i%per*(S+gx),Y=8+(i/per|0)*pt,v=r.v&&BM.bits(p,r.v),col=r.t==="b"?"var(--m-g)":"var(--m-1)",g=u*.08,[xa,xb]=r.x?r.x.map(q=>BM.bits(p,q)):[];let h="";
       for(let k=0;k<n*n;k++){const on=v&&v[k];if(xa){h+=duo(X+k%n*u+g,Y+(k/n|0)*u+g,u-2*g,u-2*g,xa[k],xb[k]);continue}h+='<rect x="'+f2(X+k%n*u+g)+'" y="'+f2(Y+(k/n|0)*u+g)+'" width="'+f2(u-2*g)+'" height="'+f2(u-2*g)+'" rx="'+f2(u*.2)+'" fill="'+(on?col:"none")+'" stroke="'+(on?col:v?"var(--m-0)":"var(--m-c)")+'" stroke-width="1.2"'+(v?"":' stroke-dasharray="3 3"')+"/>"+(v?digit(X+k%n*u+u/2,Y+(k/n|0)*u+u/2,on,u-2*g,u-2*g):"")}
-      if(cur===i||r.x)h+=frame(X-5,Y-5,S+10,S+10,r.x?"var(--m-e)":"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,(ne(r)?"≠ ":"")+(i?"Ziel":"Start"),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");
+      if(cur===i||r.x)h+=frame(X-5,Y-5,S+10,S+10,r.x?"var(--m-e)":"var(--m-g)");if(!i||i===N-1)h+=sTx(X+S/2,Y+S+20,(ne(r)?"≠ ":"")+(i?$t("Ziel"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");
       s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(X-8)+'" y="'+f2(Y-8)+'" width="'+f2(S+16)+'" height="'+f2(S+30)+'" fill="transparent"/>'+h+"</g>";
       if(i<N-1){const q=C[i],m=i%per<per-1;s+=m?chip(X+S+gx/2,Y+S/2,33,48,q.c,q,att(q)):chip(X+S/2,Y+S+(pt-S)/2,54,30,q.c,q,att(q))}});
     return svgOf(W,hh,s)}
@@ -77,7 +77,7 @@ function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length
     pt=Math.min((H-top-6)/N,66),ch=Math.max(12,Math.min(cw*1.5,pt-13,46)),Y=i=>top+pt*(i+.5),cx=x0+bw+side/2+4,hh=top+pt*N+5,cen=two?0:gap;
   if(vals)for(let i=0;i<n;i++)s+=sTx(x0+i*cw+(i>=n/2?gap:0)+cw/2,top-7,2**(n-1-i),"var(--gs-dim)",Math.min(13,cw*.36).toFixed(1));
   const ms=Q.some(r=>r.x&&!ne(r));// both sides fit, but the pattern on the way is missing
-  if(hv)s+=cells(x0,25,cw,Math.min(ch,34),gap,BM.bits(p,hd),n,"var(--m-b)")+sTx(cx,30,p.mask!=null?"Maske":ms?"fehlt":"Zwischen",ms?"var(--m-e)":"var(--m-b)",p.mask!=null?14:12.5)+'<path d="M'+f2(x0)+" 54H"+f2(cx+cwC/2)+'" stroke="var(--m-c)" stroke-width="1.2"/>';
+  if(hv)s+=cells(x0,25,cw,Math.min(ch,34),gap,BM.bits(p,hd),n,"var(--m-b)")+sTx(cx,30,p.mask!=null?$t("Maske"):ms?"fehlt":$t("Zwischen"),ms?"var(--m-e)":"var(--m-b)",p.mask!=null?14:12.5)+'<path d="M'+f2(x0)+" 54H"+f2(cx+cwC/2)+'" stroke="var(--m-c)" stroke-width="1.2"/>';
   Q.forEach((r,i)=>{const y=Y(i),col=r.t==="b"?"var(--m-g)":"var(--m-1)",last=i===N-1;let h="";
     if(r.x){const H=Math.min(ch+8,pt-8),p1=Math.max(1.1,cw*.07),nr=vals&&last,A=BM.parts(p,r.x[0]),Z=BM.parts(p,r.x[1]);
       for(let t=0;t<(two?2:1);t++){const a=BM.bits(p,A[t]),b=BM.bits(p,Z[t]);for(let k=0;k<n;k++)h+=duo(x0+t*(n*cw+tg)+k*cw+(k>=n/2?cen:0)+p1,y-H/2,cw-2*p1,H,a[k],nr?null:b[k])}
@@ -87,7 +87,7 @@ function boardSVG(p,R,W,H,o){o=o||{};const{Q,C,cur}=view(p,R,o),n=p.n,N=Q.length
     else if(r.v==null){h+=cells(x0,y,cw,ch,cen,null,n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,null,n,col)}
     else{const[a,b]=BM.parts(p,r.v);h+=cells(x0,y,cw,ch,cen,BM.bits(p,a),n,col);if(two)h+=cells(x0+n*cw+tg,y,cw,ch,0,BM.bits(p,b),n,col)}
     const F=(c,d)=>frame(x0-4.5,y-ch/2-4.5,bw+9,ch+9,c,d);if(r.x);else{if(r.v!=null&&r.v===p.mid)h+=F("var(--m-b)",cur===i);if(cur===i&&!(r.v===p.mid&&p.mid!=null))h+=F("var(--m-g)");else if(cur===i)h+=frame(x0-7.5,y-ch/2-7.5,bw+15,ch+15,"var(--m-g)")}
-    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),(ne(r)?"≠ ":"")+(i?"Ziel":"Start"),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");else if(ne(r))h+=sTx(cx,y+5,"≠","var(--m-e)",15);
+    if(!i||last)h+=sTx(cx,y+(i?Math.min(13,pt*.24):-Math.min(3,pt*.06)),(ne(r)?"≠ ":"")+(i?$t("Ziel"):$t("Start")),r.x?"var(--m-e)":i?"var(--m-g)":"var(--gs-dim)");else if(ne(r))h+=sTx(cx,y+5,"≠","var(--m-e)",15);
     s+="<g"+(r.side?' data-sd="'+r.side+'"':"")+'><rect x="'+f2(x0-6)+'" y="'+f2(y-pt/2)+'" width="'+f2(bw+side+4)+'" height="'+f2(pt)+'" fill="transparent"/>'+h+"</g>"});
   C.forEach((q,i)=>{s+=chip(cx,Y(i)+pt/2+(i===0?2:i===N-2?-3:0),cwC,Math.min(32,pt*.62),q.c,q,att(q))});
   return svgOf(W,hh,s)}
@@ -116,6 +116,6 @@ const demoSVG=m=>["kasten","quad","doppelt","maske","luecke"].includes(m)?pic(m)
 const DTYPES=["classic","kasten","zahl","zwischen","sperr","doppelt","luecke","maske","quad"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"bt-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const p=BM.generate(dType(k),"mittel","mittel",h>>>0);if(p)p.day=k;return p}

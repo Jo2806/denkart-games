@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Jede Galaxie sieht auf dem Kopf genauso aus",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  loch:{n:"Schwarze Löcher",d:"Diese Felder gehören zu keiner Galaxie",r:"Ein schwarzes Loch gehört zu keiner Galaxie. Liegt gegenüber von einem Feld ein schwarzes Loch, kann auch dieses Feld nicht dazugehören."},
-  planet:{n:"Planeten",d:"Jede Galaxie hat genau einen Planeten",r:"In jeder Galaxie liegt genau ein Planet. Zwei Planeten gehören also nie zum selben Stern."},
-  gurt:{n:"Asteroiden",d:"An einem Gürtel endet immer eine Galaxie",r:"Ein Asteroidengürtel ist immer eine Grenze: Die beiden Felder links und rechts davon (oder darüber und darunter) gehören zu verschiedenen Galaxien."},
-  groesse:{n:"Gezählt",d:"Die Zahl im Stern sagt, wie viele Felder",r:"Steht in einem Stern eine Zahl, besteht seine Galaxie aus genau so vielen Feldern. Sterne ohne Zahl verraten nichts."},
-  farbe:{n:"Sternfarben",d:"Gleiche Farben berühren sich nie",r:"Zwei Galaxien mit derselben Farbe dürfen nirgends nebeneinander liegen. Nur an einer Ecke dürfen sie sich treffen."},
-  paar:{n:"Verbunden",d:"Verbundene Felder gehören zusammen",r:"Zwei verbundene Felder gehören immer zur selben Galaxie. Zu welcher, musst du herausfinden."},
-  waben:{n:"Waben",d:"Sechseckige Felder",r:"Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt."},
-  achse:{n:"Spiegelbild",d:"Gespiegelt an der Linie statt gedreht",r:"Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus."}};
+  classic:{n:$t("Klassisch"),d:$t("Jede Galaxie sieht auf dem Kopf genauso aus"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  loch:{n:$t("Schwarze Löcher"),d:$t("Diese Felder gehören zu keiner Galaxie"),r:$t("Ein schwarzes Loch gehört zu keiner Galaxie. Liegt gegenüber von einem Feld ein schwarzes Loch, kann auch dieses Feld nicht dazugehören.")},
+  planet:{n:$t("Planeten"),d:$t("Jede Galaxie hat genau einen Planeten"),r:$t("In jeder Galaxie liegt genau ein Planet. Zwei Planeten gehören also nie zum selben Stern.")},
+  gurt:{n:$t("Asteroiden"),d:$t("An einem Gürtel endet immer eine Galaxie"),r:$t("Ein Asteroidengürtel ist immer eine Grenze: Die beiden Felder links und rechts davon (oder darüber und darunter) gehören zu verschiedenen Galaxien.")},
+  groesse:{n:$t("Gezählt"),d:$t("Die Zahl im Stern sagt, wie viele Felder"),r:$t("Steht in einem Stern eine Zahl, besteht seine Galaxie aus genau so vielen Feldern. Sterne ohne Zahl verraten nichts.")},
+  farbe:{n:$t("Sternfarben"),d:$t("Gleiche Farben berühren sich nie"),r:$t("Zwei Galaxien mit derselben Farbe dürfen nirgends nebeneinander liegen. Nur an einer Ecke dürfen sie sich treffen.")},
+  paar:{n:$t("Verbunden"),d:$t("Verbundene Felder gehören zusammen"),r:$t("Zwei verbundene Felder gehören immer zur selben Galaxie. Zu welcher, musst du herausfinden.")},
+  waben:{n:$t("Waben"),d:$t("Sechseckige Felder"),r:$t("Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.")},
+  achse:{n:$t("Spiegelbild"),d:$t("Gespiegelt an der Linie statt gedreht"),r:$t("Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Im Weltall",["loch","planet","gurt"]],["Andere Hinweise",["groesse","farbe","paar"]],["Andere Formen",["waben","achse"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Im Weltall"),["loch","planet","gurt"]],[$t("Andere Hinweise"),["groesse","farbe","paar"]],[$t("Andere Formen"),["waben","achse"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[5,6],mittel:[7,8]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles (seed of the generator)
@@ -76,6 +76,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const{C,S}=g,u=opt.u||40,m=opt.mini,pa
 const DTYPES=["classic","waben","loch","farbe","achse","planet","groesse","gurt","paar"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"tn-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=TN.gen(m,szOf(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}

@@ -1,25 +1,25 @@
 // ---- Game types, puzzles and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Zahlen am Rand verraten das Bild",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Bild",r:"Jeden Tag ein neues Bild in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  zwei:{n:"Zwei Farben",d:"Jede Zahl hat ihre Farbe",r:"Jede Zahl steht in der Farbe ihres Blocks. Zwischen zwei Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Blöcke verschiedener Farben dürfen direkt aneinanderstoßen. Die Farbe wählst du unter dem Spielfeld."},
-  bunt:{n:"Bunt",d:"Ein Bild aus drei oder vier Farben",r:"Wie Zwei Farben, nur mit drei oder vier Farben. Blöcke gleicher Farbe sind durch mindestens ein leeres Feld getrennt, Blöcke verschiedener Farben dürfen sich berühren. Die Farbe wählst du unter dem Spielfeld."},
-  frei:{n:"Ungeordnet",d:"Die Reihenfolge der Zahlen ist geheim",r:"Die Zahlen sagen, welche Blöcke in der Reihe liegen, aber nicht, in welcher Reihenfolge. Sie sind nur der Größe nach sortiert."},
-  luecke:{n:"Lücken",d:"Manche Zahlen sind ein Fragezeichen",r:"Ein Fragezeichen steht für einen Block, dessen Länge du nicht kennst. Er ist mindestens ein Feld lang."},
-  nebel:{n:"Nebel",d:"Fertige Reihen decken neue Zahlen auf",r:"Manche Zahlen liegen im Nebel. Sobald eine Reihe fertig ist, erscheinen die Zahlen der beiden Reihen daneben. Das gilt auch für Spalten."},
-  mosaik:{n:"Mosaik",d:"Zahlen im Bild zählen ihre Nachbarn",r:"Am Rand steht nichts, die Zahlen stehen im Bild. Jede sagt, wie viele Felder im Quadrat aus drei mal drei Feldern um sie herum ausgemalt sind. Das eigene Feld zählt mit."},
-  waben:{n:"Waben",d:"Sechsecke mit Zahlen in drei Richtungen",r:"Das Bild besteht aus Sechsecken. Die Zahlen gelten für die Reihe, auf die sie zeigen: waagerecht und in zwei schrägen Richtungen."}
+  classic:{n:$t("Klassisch"),d:$t("Zahlen am Rand verraten das Bild"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Bild"),r:$t("Jeden Tag ein neues Bild in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  zwei:{n:$t("Zwei Farben"),d:$t("Jede Zahl hat ihre Farbe"),r:$t("Jede Zahl steht in der Farbe ihres Blocks. Zwischen zwei Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Blöcke verschiedener Farben dürfen direkt aneinanderstoßen. Die Farbe wählst du unter dem Spielfeld.")},
+  bunt:{n:$t("Bunt"),d:$t("Ein Bild aus drei oder vier Farben"),r:$t("Wie Zwei Farben, nur mit drei oder vier Farben. Blöcke gleicher Farbe sind durch mindestens ein leeres Feld getrennt, Blöcke verschiedener Farben dürfen sich berühren. Die Farbe wählst du unter dem Spielfeld.")},
+  frei:{n:$t("Ungeordnet"),d:$t("Die Reihenfolge der Zahlen ist geheim"),r:$t("Die Zahlen sagen, welche Blöcke in der Reihe liegen, aber nicht, in welcher Reihenfolge. Sie sind nur der Größe nach sortiert.")},
+  luecke:{n:$t("Lücken"),d:$t("Manche Zahlen sind ein Fragezeichen"),r:$t("Ein Fragezeichen steht für einen Block, dessen Länge du nicht kennst. Er ist mindestens ein Feld lang.")},
+  nebel:{n:$t("Nebel"),d:$t("Fertige Reihen decken neue Zahlen auf"),r:$t("Manche Zahlen liegen im Nebel. Sobald eine Reihe fertig ist, erscheinen die Zahlen der beiden Reihen daneben. Das gilt auch für Spalten.")},
+  mosaik:{n:$t("Mosaik"),d:$t("Zahlen im Bild zählen ihre Nachbarn"),r:$t("Am Rand steht nichts, die Zahlen stehen im Bild. Jede sagt, wie viele Felder im Quadrat aus drei mal drei Feldern um sie herum ausgemalt sind. Das eigene Feld zählt mit.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke mit Zahlen in drei Richtungen"),r:$t("Das Bild besteht aus Sechsecken. Die Zahlen gelten für die Reihe, auf die sie zeigen: waagerecht und in zwei schrägen Richtungen.")}
 };
-const GRP=[["Original",["classic","daily"]],["Mit Farbe",["zwei","bunt"]],["Andere Hinweise",["frei","luecke","nebel"]],["Ganz anders",["mosaik","waben"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Mit Farbe"),["zwei","bunt"]],[$t("Andere Hinweise"),["frei","luecke","nebel"]],[$t("Ganz anders"),["mosaik","waben"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const SZ={klein:{n:"Klein",w:7,s:3},mittel:{n:"Mittel",w:10,s:4},gross:{n:"Groß",w:15,s:5},mega:{n:"Mega",w:20,s:6}},SZK=["klein","mittel","gross","mega"];
-const hexN=s=>3*s*(s-1)+1,szTx=(m,z)=>m==="waben"?hexN(SZ[z].s)+" Waben":SZ[z].w+"×"+SZ[z].w,dimTx=p=>p.hex?p.v.length+" Waben":p.w+"×"+p.h;
+const SZ={klein:{n:$t("Klein"),w:7,s:3},mittel:{n:$t("Mittel##Größe"),w:10,s:4},gross:{n:$t("Groß"),w:15,s:5},mega:{n:$t("Mega"),w:20,s:6}},SZK=["klein","mittel","gross","mega"];
+const hexN=s=>3*s*(s-1)+1,szTx=(m,z)=>m==="waben"?$t("{x} Waben",{x:hexN(SZ[z].s)}):SZ[z].w+"×"+SZ[z].w,dimTx=p=>p.hex?$t("{n} Waben",{n:p.v.length}):p.w+"×"+p.h;
 
 // ---- Puzzles ----
 // Every picture in BANK has been solved line by line, without guessing. Here one is chosen and gets the rules of its type
 const HEX={},hexG=s=>HEX[s]=HEX[s]||NG.hex(s),SQ={},linesOf=p=>p.hex?hexG(p.hex).L:SQ[p.w+"x"+p.h]=SQ[p.w+"x"+p.h]||NG.square(p.w,p.h);
-const PAL=["sand","rot","gruen","blau","lila","rosa","orange","braun","hell","grau"],CN={sand:"Gelb",rot:"Rot",gruen:"Grün",blau:"Blau",lila:"Lila",rosa:"Rosa",orange:"Orange",braun:"Braun",hell:"Weiß",grau:"Grau"};
+const PAL=["sand","rot","gruen","blau","lila","rosa","orange","braun","hell","grau"],CN={sand:$t("Gelb"),rot:$t("Rot"),gruen:$t("Grün"),blau:$t("Blau"),lila:$t("Lila"),rosa:$t("Rosa"),orange:$t("Orange"),braun:$t("Braun"),hell:$t("Weiß"),grau:$t("Grau")};
 const A64="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",BK={};
 // Only motifs that can be recognised while playing (Jo, 2026-12-27): drawn by hand for a small board, or chosen from BANK (AUSWAHL, src/motive-auswahl.js)
 const levZ=t=>(t.match(/../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1]]),levM=t=>(t.match(/.../g)||[]).map(q=>[A64.indexOf(q[0]),+q[1],+q[2]]);
@@ -53,7 +53,7 @@ function generate(m,z,lv,r,avoid){const wa=m==="waben",s=SZ[z],B=bank(wa?"h"+s.s
 const DTYPES=["classic","bunt","mosaik","frei","zwei","waben","luecke","nebel"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dNum=k=>Math.round(new Date(k+"T12:00:00").getTime()/864e5),dType=k=>DTYPES[dNum(k)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"hj-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;const p=generate(dType(k),"mittel","mittel",NG.rng(h>>>0),[]);if(p)p.day=k;return p}
 
 // ---- Drawing ----
@@ -110,7 +110,9 @@ const preload=id=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i
 // the solved picture as flat cells on 20 x 20 (honeycomb) or w x w units
 function flat(p){const G=p.hex?20:p.w;let s="";if(p.hex){const k=19.4/(2*p.hex-1);hexG(p.hex).C.forEach(([q,r],i)=>{if(p.v[i])s+='<path d="'+"M"+[0,1,2,3,4,5].map(j=>(10+(q+r/2)*k+k*.54*Math.sin(j*Math.PI/3)).toFixed(2)+" "+(10+r*.866*k+k*.54*Math.cos(j*Math.PI/3)).toFixed(2)).join("L")+'Z" fill="var(--nf)"/>'})}
   else p.v.forEach((v,i)=>{if(v)s+=SR(i%G+.04,(i/G|0)+.04,.92,.92,colr(p,v),' rx=".12"')});return'<svg viewBox="0 0 '+G+" "+G+'">'+s+"</svg>"}
-const wonHTML=(p,w)=>'<div class="nwn"><div class="npc" role="img" aria-label="'+NAMES[p.id]+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+"</div><b>"+NAMES[p.id]+"</b></div>";
+// The names of the pictures lie in motive-1.js; einbauen.py of the texts knows them (DATA)
+const nameOf=i=>TXT.t(NAMES[i]);
+const wonHTML=(p,w)=>'<div class="nwn"><div class="npc" role="img" aria-label="'+nameOf(p.id)+'" style="width:'+w+"px;height:"+w+'px">'+flat(p)+"</div><b>"+nameOf(p.id)+"</b></div>";
 
 // ---- The finished picture as a fine mosaic (Jo, 2026-12-24): every cell breaks up into many small stones that take on the colours of the picture ----
 const MZ_END=2500,MZN={5:8,7:6,10:4,15:4,20:4};

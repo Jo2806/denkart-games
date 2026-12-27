@@ -29,7 +29,7 @@ def built(g):
 
 def types(g):
     line = re.search(r'^ *const GRP=(\[\[.*?\]\]\])', built(g), re.M)[1]
-    return sum(len(re.findall(r'"\w+"', keys)) for keys in re.findall(r'",\[([^\]]*)\]', line))
+    return sum(len(re.findall(r'"\w+"', keys)) for keys in re.findall(r'"\)?,\[([^\]]*)\]', line))
 
 
 def sizes(g):
@@ -58,9 +58,9 @@ if set(folders) - set(games):
 count = {g: types(g) for g in games}
 num = [len(games), sum(count.values()), max(map(sizes, games))]
 # The lists of variants in "Entdecken" (GI) are written by hand
-rows = dict(re.findall(r"^(\w+):\['(.*)", idx, re.M))
+rows = dict(re.findall(r"^(\w+):\[\$t\('(.*)", idx, re.M))
 wrong = [f'{g}: {n} variants in GI, the game has {count[g]}'
-         for g in games if (n := rows[g].count("['")) != count[g]]
+         for g in games if (n := rows[g].count("[$t('")) != count[g]]
 
 old = []
 for g in ['start', *games]:

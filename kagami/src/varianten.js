@@ -1,23 +1,23 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Spiegel drehen, bis das Licht alle Brillanten trifft",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  zwei:{n:"Zwei Strahlen",d:"Gold und Violett, jeder hat eigene Brillanten",r:"Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite."},
-  teiler:{n:"Strahlteiler",d:"Halbe Spiegel teilen das Licht in zwei Strahlen",r:"Ein halber Spiegel mit gestrichelter Linie lässt das Licht geradeaus durch und lenkt es zugleich ab. So entstehen zwei Strahlen. Jeder Strahl muss am Ende in einem Ziel ankommen, und jedes Ziel braucht Licht."},
-  schatten:{n:"Schatten",d:"Eiskristalle darf das Licht nicht berühren",r:"Die blauen Eiskristalle müssen dunkel bleiben. Läuft das Licht über einen hinweg, wird er rot."},
-  reihe:{n:"Der Reihe nach",d:"Das Licht trifft die Brillanten in der Folge 1, 2, 3",r:"Die Brillanten tragen Zahlen. Von der Lampe aus muss das Licht zuerst die 1 treffen, dann die 2 und so weiter. Es leuchten nur Brillanten, die an der Reihe waren."},
-  rand:{n:"Randzahlen",d:"So viele Spiegel der Reihe trifft das Licht",r:"Eine Zahl am Rand sagt, wie viele Spiegel dieser Zeile oder Spalte das Licht am Ende trifft. Ein Spiegel zählt einmal, auch wenn das Licht beide Seiten trifft. Stimmt die Zahl gerade, wird sie blass."},
-  dunkel:{n:"Dunkelkammer",d:"Erst planen, dann dreimal Licht zur Probe",r:"Du siehst das Licht nicht. Verfolge seinen Weg im Kopf und stelle alle Spiegel ein. Die Taste „Licht“ schaltet die Lampe ein, bis du wieder etwas drehst. Dreimal ist das frei, danach kostet jede Probe 30 Sekunden. Gelöst ist das Rätsel, wenn beim Einschalten alles stimmt."},
-  randlos:{n:"Randlos",d:"Licht läuft über den Rand auf die andere Seite",r:"Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Lampe und Ziel stehen auf dem Spielfeld. Das Licht muss von der offenen Seite ins Ziel laufen."},
-  waben:{n:"Waben",d:"Sechsecke, jeder Spiegel hat drei Stellungen",r:"Das Spielfeld besteht aus Sechsecken, und das Licht läuft in sechs Richtungen. Ein Spiegel hat drei Stellungen. Liegt er genau in der Richtung des Lichts, läuft es geradeaus weiter."},
-  setzen:{n:"Spiegelvorrat",d:"Wenige Spiegel, du suchst die Plätze",r:"Du setzt die Spiegel selbst, auf ein beliebiges leeres Feld. Oben steht, wie viele du noch hast. Festgeschraubte Spiegel stehen schon richtig. Auf einen Brillanten passt kein Spiegel."},
-  raeume:{n:"Spiegelräume",d:"Ein Spiegel je Raum, gleiche Buchstaben verbinden",r:"Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot."}};
+  classic:{n:$t("Klassisch"),d:$t("Spiegel drehen, bis das Licht alle Brillanten trifft"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  zwei:{n:$t("Zwei Strahlen"),d:$t("Gold und Violett, jeder hat eigene Brillanten"),hc:{d:$t("Schwarz und Violett, jeder hat eigene Brillanten")},r:$t("Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.")},
+  teiler:{n:$t("Strahlteiler"),d:$t("Halbe Spiegel teilen das Licht in zwei Strahlen"),r:$t("Ein halber Spiegel mit gestrichelter Linie lässt das Licht geradeaus durch und lenkt es zugleich ab. So entstehen zwei Strahlen. Jeder Strahl muss am Ende in einem Ziel ankommen, und jedes Ziel braucht Licht.")},
+  schatten:{n:$t("Schatten"),d:$t("Eiskristalle darf das Licht nicht berühren"),r:$t("Die blauen Eiskristalle müssen dunkel bleiben. Läuft das Licht über einen hinweg, wird er rot.")},
+  reihe:{n:$t("Der Reihe nach"),d:$t("Das Licht trifft die Brillanten in der Folge 1, 2, 3"),r:$t("Die Brillanten tragen Zahlen. Von der Lampe aus muss das Licht zuerst die 1 treffen, dann die 2 und so weiter. Es leuchten nur Brillanten, die an der Reihe waren.")},
+  rand:{n:$t("Randzahlen"),d:$t("So viele Spiegel der Reihe trifft das Licht"),r:$t("Eine Zahl am Rand sagt, wie viele Spiegel dieser Zeile oder Spalte das Licht am Ende trifft. Ein Spiegel zählt einmal, auch wenn das Licht beide Seiten trifft. Stimmt die Zahl gerade, wird sie blass.")},
+  dunkel:{n:$t("Dunkelkammer"),d:$t("Erst planen, dann dreimal Licht zur Probe"),r:$t("Du siehst das Licht nicht. Verfolge seinen Weg im Kopf und stelle alle Spiegel ein. Die Taste „Licht“ schaltet die Lampe ein, bis du wieder etwas drehst. Dreimal ist das frei, danach kostet jede Probe 30 Sekunden. Gelöst ist das Rätsel, wenn beim Einschalten alles stimmt.")},
+  randlos:{n:$t("Randlos"),d:$t("Licht läuft über den Rand auf die andere Seite"),r:$t("Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Lampe und Ziel stehen auf dem Spielfeld. Das Licht muss von der offenen Seite ins Ziel laufen.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke, jeder Spiegel hat drei Stellungen"),r:$t("Das Spielfeld besteht aus Sechsecken, und das Licht läuft in sechs Richtungen. Ein Spiegel hat drei Stellungen. Liegt er genau in der Richtung des Lichts, läuft es geradeaus weiter.")},
+  setzen:{n:$t("Spiegelvorrat"),d:$t("Wenige Spiegel, du suchst die Plätze"),r:$t("Du setzt die Spiegel selbst, auf ein beliebiges leeres Feld. Oben steht, wie viele du noch hast. Festgeschraubte Spiegel stehen schon richtig. Auf einen Brillanten passt kein Spiegel.")},
+  raeume:{n:$t("Spiegelräume"),d:$t("Ein Spiegel je Raum, gleiche Buchstaben verbinden"),r:$t("Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Mehr Licht",["zwei","teiler"]],["Strengere Regeln",["schatten","reihe"]],["Andere Hinweise",["rand","dunkel"]],["Anderes Spielfeld",["randlos","waben"]],["Selbst setzen",["setzen","raeume"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Mehr Licht"),["zwei","teiler"]],[$t("Strengere Regeln"),["schatten","reihe"]],[$t("Andere Hinweise"),["rand","dunkel"]],[$t("Anderes Spielfeld"),["randlos","waben"]],[$t("Selbst setzen"),["setzen","raeume"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:"Klein",w:5,h:5},mittel:{n:"Mittel",w:7,h:7},gross:{n:"Groß",w:8,h:11},mega:{n:"Mega",w:10,h:14}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[4,5],mittel:[6,7],gross:[7,10],mega:[9,13]},raeume:{mega:[9,12]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
@@ -99,6 +99,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
 const DTYPES=["classic","schatten","raeume","zwei","rand","waben","teiler","dunkel","setzen","reihe"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"kg-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=KG.generate(m==="dunkel"?"classic":m,szOf(m,"mittel"),"mittel",h>>>0,{tries:3000});if(p){p.day=k;if(m==="dunkel"){p.mode=m;p.lt=0}}return p}

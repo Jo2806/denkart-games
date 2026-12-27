@@ -1,31 +1,31 @@
 // ---- Game types and drawing of the board and the program ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Freie Befehle, begrenzte Plätze",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neuer Weg",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  kasten:{n:"Baukasten",d:"Alle Teile sind vorgegeben, du ordnest sie",r:"Die Zeilen und die Pfeile stehen fest. Verteile die Pfeile richtig auf die Zeilen. Die kleine Zahl auf jeder Taste zeigt, wie viele davon noch übrig sind."},
-  weg:{n:"Wegplan",d:"Der Weg ist bekannt, fasse ihn kurz genug",r:"Der Weg ist eingezeichnet, und der Roboter muss genau ihn gehen. Finde heraus, was sich wiederholt, damit die Plätze reichen."},
-  luecke:{n:"Lücken",d:"Ein Teil des Programms steht schon da",r:"Das Programm ist schon geschrieben, aber einige Pfeile und Zahlen fehlen. Fülle die Lücken. Es gibt nur eine Lösung."},
-  sammeln:{n:"Sammeln",d:"Unterwegs alle Punkte mitnehmen",r:"Der Roboter muss über alle goldenen Punkte gehen und danach auf der Fahne stehen bleiben."},
-  zwei:{n:"Zwei Roboter",d:"Beide folgen demselben Programm",r:"Beide Roboter führen gleichzeitig dasselbe Programm aus. Am Ende muss jeder auf der Fahne in seiner Farbe stehen, und keiner darf anstoßen."},
-  wenn:{n:"Ausweichen",d:"Bei Hindernis in eine andere Richtung",r:"Ein neuer Befehl kommt dazu: Der Roboter geht in Richtung des großen Pfeils. Ist dort ein Hindernis oder der Rand, geht er stattdessen in Richtung des goldenen Pfeils."},
-  unter:{n:"Baustein",d:"Eigene Befehlsfolge mehrmals nutzen",r:"In die Zeile A schreibst du eine kurze Folge von Pfeilen. Im Programm darunter führt die Taste A diese ganze Folge aus und braucht nur einen Platz. Wiederholungen gibt es hier nicht."},
-  fehler:{n:"Fehlersuche",d:"Genau ein Befehl ist falsch",r:"Das Programm ist fertig, aber genau ein Pfeil ist falsch. Finde ihn, tippe ihn an und wähle den richtigen."}};
+  classic:{n:$t("Klassisch"),d:$t("Freie Befehle, begrenzte Plätze"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neuer Weg"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  kasten:{n:$t("Baukasten"),d:$t("Alle Teile sind vorgegeben, du ordnest sie"),r:$t("Die Zeilen und die Pfeile stehen fest. Verteile die Pfeile richtig auf die Zeilen. Die kleine Zahl auf jeder Taste zeigt, wie viele davon noch übrig sind.")},
+  weg:{n:$t("Wegplan"),d:$t("Der Weg ist bekannt, fasse ihn kurz genug"),r:$t("Der Weg ist eingezeichnet, und der Roboter muss genau ihn gehen. Finde heraus, was sich wiederholt, damit die Plätze reichen.")},
+  luecke:{n:$t("Lücken"),d:$t("Ein Teil des Programms steht schon da"),r:$t("Das Programm ist schon geschrieben, aber einige Pfeile und Zahlen fehlen. Fülle die Lücken. Es gibt nur eine Lösung.")},
+  sammeln:{n:$t("Sammeln"),d:$t("Unterwegs alle Punkte mitnehmen"),r:$t("Der Roboter muss über alle goldenen Punkte gehen und danach auf der Fahne stehen bleiben.")},
+  zwei:{n:$t("Zwei Roboter"),d:$t("Beide folgen demselben Programm"),r:$t("Beide Roboter führen gleichzeitig dasselbe Programm aus. Am Ende muss jeder auf der Fahne in seiner Farbe stehen, und keiner darf anstoßen.")},
+  wenn:{n:$t("Ausweichen"),d:$t("Bei Hindernis in eine andere Richtung"),r:$t("Ein neuer Befehl kommt dazu: Der Roboter geht in Richtung des großen Pfeils. Ist dort ein Hindernis oder der Rand, geht er stattdessen in Richtung des goldenen Pfeils.")},
+  unter:{n:$t("Baustein"),d:$t("Eigene Befehlsfolge mehrmals nutzen"),r:$t("In die Zeile A schreibst du eine kurze Folge von Pfeilen. Im Programm darunter führt die Taste A diese ganze Folge aus und braucht nur einen Platz. Wiederholungen gibt es hier nicht.")},
+  fehler:{n:$t("Fehlersuche"),d:$t("Genau ein Befehl ist falsch"),r:$t("Das Programm ist fertig, aber genau ein Pfeil ist falsch. Finde ihn, tippe ihn an und wähle den richtigen.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Vorgaben",["kasten","weg","luecke"]],["Anderes Ziel",["sammeln","zwei"]],["Andere Befehle",["wenn","unter"]],["Ganz anders",["fehler"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Vorgaben"),["kasten","weg","luecke"]],[$t("Anderes Ziel"),["sammeln","zwei"]],[$t("Andere Befehle"),["wenn","unter"]],[$t("Ganz anders"),["fehler"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height). Two robots and the block need a little more room in Klein
-const SZ={klein:{n:"Klein",w:4,h:4},mittel:{n:"Mittel",w:6,h:6},gross:{n:"Groß",w:7,h:8},mega:{n:"Mega",w:8,h:10}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),w:4,h:4},mittel:{n:$t("Mittel##Größe"),w:6,h:6},gross:{n:$t("Groß"),w:7,h:8},mega:{n:$t("Mega"),w:8,h:10}},SZK=["klein","mittel","gross","mega"];
 const szOf=(m,z)=>z==="klein"&&(m==="zwei"||m==="unter")?[5,5]:[SZ[z].w,SZ[z].h],dimTx=p=>p.w+"×"+p.h;
 // ---- Drawing: lines only, no filled areas (Jo, 2026-12-24) ----
-const f2=v=>(+v).toFixed(2),DV=[[0,-1],[1,0],[0,1],[-1,0]],DN4=["hoch","rechts","runter","links"];
+const f2=v=>(+v).toFixed(2),DV=[[0,-1],[1,0],[0,1],[-1,0]],DN4=[$t("hoch"),$t("rechts"),$t("runter"),$t("links")];
 const AR=(d,z)=>'<svg width="'+(z||20)+'" height="'+(z||20)+'" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate('+(d*90-90)+')" d="M-8 0H8M2-6l6 6-6 6"/></svg>';
 // Ausweichen: a large arrow against a wall, a gold one that turns off
 function IFA(d,e,z){const[a,b]=DV[d],[p,q]=DV[e],P=(u,v)=>f2(a*u+p*v)+" "+f2(b*u+q*v);
   return'<svg width="'+(z||26)+'" height="'+(z||26)+'" viewBox="-13 -13 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M'+P(-10,-6)+"L"+P(3,-6)+"M"+P(-1,-10)+"L"+P(3,-6)+"L"+P(-1,-2)+'"/><path d="M'+P(8.5,-11)+"L"+P(8.5,-1)+'" stroke-width="3.4" opacity=".5"/><path stroke="var(--m-g)" d="M'+P(-4,0)+"L"+P(-4,10)+"M"+P(-8,6)+"L"+P(-4,10)+"L"+P(0,6)+'"/></svg>'}
 const NLI='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4"/></svg>';
 const cmdH=c=>c==null?"?":c==="A"?"A":c.f?IFA(c.f[0],c.f[1]):AR(c);
-const cmdN=c=>c==null?"Lücke":c==="A"?"Baustein A":c.f?DN4[c.f[0]]+", bei Hindernis "+DN4[c.f[1]]:DN4[c];
+const cmdN=c=>c==null?$t("Lücke"):c==="A"?$t("Baustein A"):c.f?$t("{f}, bei Hindernis {f2}",{f:DN4[c.f[0]],f2:DN4[c.f[1]]}):DN4[c];
 const robot=(x,y,u,c)=>'<g class="rb"><g transform="translate('+f2(x)+" "+f2(y)+") scale("+f2(u)+')" fill="none" stroke="'+(c||"var(--m-r)")+'" stroke-width=".06" stroke-linecap="round" stroke-linejoin="round"><rect x="-.27" y="-.14" width=".54" height=".4" rx=".13" fill="var(--bg)"/><path d="M0-.14V-.25M-.34 0V.12M.34 0V.12"/><circle cx="0" cy="-.29" r=".045" fill="'+(c||"var(--m-g)")+'" stroke="'+(c||"var(--m-g)")+'" stroke-width=".03"/><path d="M-.11 .03V.07M.11 .03V.07" stroke="'+(c||"var(--m-g)")+'" stroke-width=".1"/></g></g>';
 const flag=(x,y,u,c)=>'<g transform="translate('+f2(x)+" "+f2(y)+") scale("+f2(u)+')" fill="none" stroke-width=".06" stroke-linecap="round" stroke-linejoin="round"><path d="M-.16 .29V-.3" stroke="var(--m-r)"/><path d="M-.16-.29L.25-.13L-.16 .04Z" stroke="'+(c||"var(--m-g)")+'" fill="'+(c?"none":"var(--m-gf)")+'"/><path d="M-.3 .3H-.02" stroke="var(--m-r)"/></g>';
 // o: at = cells of the robots, tr = walked cells of every robot, err = [cell, direction] of a bump, mini = small picture, solid = walked way as a line
@@ -72,7 +72,7 @@ const demoSVG=m=>EXK[m]||m==="weg"?pic(m):pic(m).replace("<svg ",'<svg class="dl
 const DTYPES=["classic","weg","sammeln","kasten","wenn","luecke","zwei","unter","fehler"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 // No time limit here: every device has to find the same puzzle
 function makeDaily(k){let h=1779033703;for(const ch of"mr-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k),p=MR.generate(m,szOf(m,"mittel"),"mittel","mittel",h>>>0);if(p)p.day=k;return p}

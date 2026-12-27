@@ -14,7 +14,7 @@ const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'
 // A single favourite (Jo, 2026-12-25): in its own game only "Hauptmenü"; in the others it lies to the right of "Hauptmenü", nothing repeats
 if(GM.length===1&&GM[0][0]===CUR)GM.pop();
 const two=GM.length===1;
-GM[two?"unshift":"push"](["menu","Haupt<i>menü</i>",'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
+GM[two?"unshift":"push"](["menu",$t("Haupt<i>menü</i>"),'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there several times, so the band never ends; after every swipe it jumps back to the middle copy (number C) unseen.
 // With few favourites it takes more copies: at least 10 pearls on each side. "Hauptmenü" alone or with a single favourite stands there once

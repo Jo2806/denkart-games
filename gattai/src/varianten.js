@@ -1,24 +1,24 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Schiebe Zahlen ins Ziel",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Feld",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  sperr:{n:"Gesperrtes Zeichen",d:"Ein Rechenzeichen fehlt",r:"Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen."},
-  vorrat:{n:"Zeichenvorrat",d:"Jedes Zeichen reicht nur begrenzt",r:"Auf jeder Zeichentaste steht, wie oft du sie noch benutzen darfst. Am Ende ist der Vorrat genau verbraucht. Trennst du eine Zahl wieder, bekommst du ihre Zeichen zurück."},
-  fest:{n:"Feste Zeichen",d:"Das Zeichen steht schon dazwischen",r:"Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort. Blasse Zeichen gelten erst, wenn im Goldfeld eine Zahl liegt."},
-  mauern:{n:"Mauern",d:"Hier kommt keine Zahl durch",r:"Zwischen manchen Feldern steht eine Mauer. Über eine Mauer lässt sich keine Zahl schieben."},
-  rutschen:{n:"Rutschen",d:"Zahlen gleiten über Lücken hinweg",r:"Lücken halten hier niemanden auf: Eine Zahl gleitet in ihrer Zeile oder Spalte weiter, bis sie auf die nächste Zahl trifft. Darum zählt auch die Reihenfolge."},
-  hex:{n:"Sechsecke",d:"Bis zu sechs Nachbarn",r:"Das Feld besteht aus Sechsecken. Jede Zahl hat bis zu sechs Nachbarn."},
-  frei:{n:"Freie Ziele",d:"Du bestimmst, wo jedes Ziel entsteht",r:"Es gibt keine Goldfelder. Oben stehen die Zielzahlen, und du bestimmst, wo jede entsteht. Die Punkte darunter sagen, aus wie vielen Zahlen sie bestehen muss. Stimmt beides, wird die Zahl gold."},
-  gleich:{n:"Gleichstand",d:"Am Ende sind alle Goldfelder gleich",r:"Die Zielzahl steht nicht da. Alle Goldfelder müssen am Ende dieselbe Zahl zeigen, welche das ist, findest du heraus."},
-  ein:{n:"Ein Ziel",d:"Alle Zahlen in ein einziges Feld",r:"Alle Zahlen fließen in ein einziges Goldfeld. Jedes Rechenzeichen gibt es nur so oft, wie es auf der Taste steht, und am Ende ist der Vorrat genau verbraucht."}};
+  classic:{n:$t("Klassisch"),d:$t("Schiebe Zahlen ins Ziel"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Feld"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  sperr:{n:$t("Gesperrtes Zeichen"),d:$t("Ein Rechenzeichen fehlt"),r:$t("Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen.")},
+  vorrat:{n:$t("Zeichenvorrat"),d:$t("Jedes Zeichen reicht nur begrenzt"),r:$t("Auf jeder Zeichentaste steht, wie oft du sie noch benutzen darfst. Am Ende ist der Vorrat genau verbraucht. Trennst du eine Zahl wieder, bekommst du ihre Zeichen zurück.")},
+  fest:{n:$t("Feste Zeichen"),d:$t("Das Zeichen steht schon dazwischen"),r:$t("Zwischen zwei Nachbarn steht das Zeichen schon fest. Du entscheidest nur, wohin du schiebst, gerechnet wird sofort. Blasse Zeichen gelten erst, wenn im Goldfeld eine Zahl liegt.")},
+  mauern:{n:$t("Mauern"),d:$t("Hier kommt keine Zahl durch"),r:$t("Zwischen manchen Feldern steht eine Mauer. Über eine Mauer lässt sich keine Zahl schieben.")},
+  rutschen:{n:$t("Rutschen"),d:$t("Zahlen gleiten über Lücken hinweg"),r:$t("Lücken halten hier niemanden auf: Eine Zahl gleitet in ihrer Zeile oder Spalte weiter, bis sie auf die nächste Zahl trifft. Darum zählt auch die Reihenfolge.")},
+  hex:{n:$t("Sechsecke"),d:$t("Bis zu sechs Nachbarn"),r:$t("Das Feld besteht aus Sechsecken. Jede Zahl hat bis zu sechs Nachbarn.")},
+  frei:{n:$t("Freie Ziele"),d:$t("Du bestimmst, wo jedes Ziel entsteht"),r:$t("Es gibt keine Goldfelder. Oben stehen die Zielzahlen, und du bestimmst, wo jede entsteht. Die Punkte darunter sagen, aus wie vielen Zahlen sie bestehen muss. Stimmt beides, wird die Zahl gold.")},
+  gleich:{n:$t("Gleichstand"),d:$t("Am Ende sind alle Goldfelder gleich"),r:$t("Die Zielzahl steht nicht da. Alle Goldfelder müssen am Ende dieselbe Zahl zeigen, welche das ist, findest du heraus.")},
+  ein:{n:$t("Ein Ziel"),d:$t("Alle Zahlen in ein einziges Feld"),r:$t("Alle Zahlen fließen in ein einziges Goldfeld. Jedes Rechenzeichen gibt es nur so oft, wie es auf der Taste steht, und am Ende ist der Vorrat genau verbraucht.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Zeichen",["sperr","vorrat","fest"]],["Anderes Feld",["mauern","rutschen","hex"]],["Andere Ziele",["frei","gleich","ein"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Zeichen"),["sperr","vorrat","fest"]],[$t("Anderes Feld"),["mauern","rutschen","hex"]],[$t("Andere Ziele"),["frei","gleich","ein"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const SZ={klein:{n:"Klein"},mittel:{n:"Mittel"},gross:{n:"Groß"},mega:{n:"Mega"}},SZK=["klein","mittel","gross","mega"];
-const dimOf=(m,d)=>m==="hex"?d.reduce((a,b)=>a+b)+" Felder":d.join("×"),szTx=(m,z)=>dimOf(m,GT.sizeOf(m,z)),dimTx=p=>dimOf(p.mode,p.hx||p.sh);
+const SZ={klein:{n:$t("Klein")},mittel:{n:$t("Mittel##Größe")},gross:{n:$t("Groß")},mega:{n:$t("Mega")}},SZK=["klein","mittel","gross","mega"];
+const dimOf=(m,d)=>m==="hex"?$t("{x} Felder",{x:d.reduce((a,b)=>a+b)}):d.join("×"),szTx=(m,z)=>dimOf(m,GT.sizeOf(m,z)),dimTx=p=>dimOf(p.mode,p.hx||p.sh);
 // ---- Signs and small parts ----
-const f2=v=>(+v).toFixed(2),SG={"+":"+","-":"−","*":"×","/":"÷"},SGN={"+":"plus","-":"minus","*":"mal","/":"geteilt"};
+const f2=v=>(+v).toFixed(2),SG={"+":"+","-":"−","*":"×","/":"÷"},SGN={"+":$t("plus"),"-":$t("minus"),"*":$t("mal"),"/":$t("geteilt")};
 const tx=(x,y,t,s,c,w,e)=>'<text x="'+f2(x)+'" y="'+f2(y+s*.355)+'" font-size="'+f2(s)+'" font-weight="'+(w||600)+'" text-anchor="middle" font-family="Geist,sans-serif" fill="'+c+'" '+(e||"")+">"+t+"</text>";
 // Drawn signs, the same everywhere
 const sign=(x,y,o,r,c,w)=>'<g transform="translate('+f2(x)+" "+f2(y)+") scale("+f2(r)+')"><path d="'+{"+":"M-1 0H1M0-1V1","-":"M-1 0H1","*":"M-.75-.75L.75 .75M.75-.75L-.75 .75","/":"M-1 0H1"}[o]+'" stroke="'+c+'" stroke-width="'+f2((w||2)/r)+'" stroke-linecap="round" fill="none"/>'+(o==="/"?'<circle cy="-.72" r=".22" fill="'+c+'"/><circle cy=".72" r=".22" fill="'+c+'"/>':"")+"</g>";
@@ -43,7 +43,7 @@ function boardSVG(p,L,W,H,o){o=o||{};const S=GT.state(p,L),G=geom(p,W,H,o.max),{
   const dn=S.s.map((v,i)=>GT.doneAt(p,S,i));
   if(p.mode==="frei")p.T.forEach((t,i)=>{const r=i/G.per|0,m=Math.min(G.per,p.T.length-r*G.per),x=W/2+(i%G.per-(m-1)/2)*G.cw,y=2+r*(G.ch+5),d=dn.includes(t),b=Math.min(G.cw-5,56),c=d?"var(--v-gt)":gold;
     s+='<rect x="'+f2(x-b/2)+'" y="'+f2(y)+'" width="'+f2(b)+'" height="'+G.ch+'" rx="10" fill="'+(d?gold:"var(--v-gf)")+'" stroke="'+gold+'" stroke-width="1.4"/>'+tx(x,y+G.ch*.36,t.v,G.rows>1?15:18,c,700)+dots(x,y+G.ch*.79,t.k,d?t.k:0,G.rows>1?1.9:2.2,c)});
-  if(p.mode==="gleich")s+='<rect x="'+f2(W/2-98)+'" y="3" width="196" height="32" rx="16" fill="var(--v-gf)" stroke="'+gold+'" stroke-width="1.4"/>'+tx(W/2,19,"Alle Goldfelder gleich",14.5,gold,600);
+  if(p.mode==="gleich")s+='<rect x="'+f2(W/2-98)+'" y="3" width="196" height="32" rx="16" fill="var(--v-gf)" stroke="'+gold+'" stroke-width="1.4"/>'+tx(W/2,19,$t("Alle Goldfelder gleich"),14.5,gold,600);
   // Trails of the numbers that have moved: the empty place, a line, the old number small
   const gone=S.to.map((t,i)=>t==null?-1:i).filter(i=>i>=0);
   for(const i of gone)s+=box(X(i),Y(i),"none","var(--v-e)",1.3,'stroke-dasharray="3 4"');
@@ -102,6 +102,6 @@ const demoSVG=m=>m!=="classic"&&m!=="daily"?pic(m):pic("classic",true).replace("
 const DTYPES=["classic","hex","vorrat","mauern","gleich","sperr","rutschen","fest","ein","frei"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"gt-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const p=GT.generate(dType(k),"mittel","mittel",h>>>0);if(p)p.day=k;return p}

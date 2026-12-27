@@ -12,8 +12,8 @@ const hush=()=>{const t=$("toast");if(t.classList.contains("hn-t"))t.classList.r
 document.addEventListener("click",e=>{if($("toast").classList.contains("hn-t")&&e.target.closest&&e.target.closest("button,a,input,select,label,[role=button],[data-i]")){hush();$("hp0").classList.remove("hn-p")}},true);
 const op=HELP.open;HELP.open=function(){ls.set(key(),"x");clearTimeout(tm);$("hp0").classList.remove("hn-p");hush();return op.apply(this,arguments)};
 const ts=toast;toast=function(){const t=$("toast");t.classList.remove("hn-t");t.style.left="";return ts.apply(this,arguments)};
-const hello=()=>{toast("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen",5500);const t=$("toast");t.classList.add("hn-t");
-  t.innerHTML="<b>Neu hier?</b>Mit dem <span role='img' aria-label='Fragezeichen'>"+IC("help",20)+"</span> erhältst du eine<br>Anleitung und Bedienhilfen";
+const hello=()=>{toast($t("Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen"),5500);const t=$("toast");t.classList.add("hn-t");
+  t.innerHTML=$t("<b>Neu hier?</b>Mit dem {zeichen} erhältst du eine<br>Anleitung und Bedienhilfen",{zeichen:"<span role='img' aria-label='"+$t("Fragezeichen")+"'>"+IC("help",20)+"</span>"});
   // Narrow, right below the buttons and level with their right edge, so that most of the title stays in sight; the tip points to the "?" (Jo, 2026-12-26)
   const q=$("hp0"),b=q.parentNode,r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1,h=q.getBoundingClientRect(),l=r.right/z-t.offsetWidth;
   t.style.top=r.bottom/z+15+"px";t.style.left=l+t.offsetWidth/2+"px";t.style.setProperty("--hx",(h.left+h.width/2)/z-l+"px");glow($("hp0"))};

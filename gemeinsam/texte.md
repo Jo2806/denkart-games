@@ -1,0 +1,44 @@
+# Texts that can be translated
+
+The app is German. Since 2026-12-27 its texts are being prepared for translations (planned: English and Spanish, then French, Japanese and Korean). Nothing is translated yet and there is no choice of language; that comes when Jo says so.
+
+**The German text is the key.** It stays where it is used, only inside `$t()`. So a page reads as before, a text without a translation shows in German, and a German text that is changed makes its old translation invalid by itself (`--pruefen` names it).
+
+```js
+toast($t("Rätsel bereit"));
+"<b>"+$t("Heute, {d}",{d:dTxt(k)})+"</b>"
+$n(k,"{n} Tipp","{n} Tipps")                         // first the number, then the text for one and for many
+$n(k,"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“")
+```
+
+## Rules
+
+- **Never put a sentence together from pieces.** Other languages have another order. One whole sentence with placeholders: not `"Paar "+n+" war falsch"` but `$t("Paar {n} war falsch.",{n})`. If a part is only there sometimes, write both sentences. Independent short pieces may be joined with `" · "`, whole sentences with a space.
+- **Anything with a number that changes the word** goes through `$n()`, also when German looks the same.
+- The first argument is always a plain text in quotes, never a variable or a sum; otherwise the tool can't find it. Placeholders are `{name}`, simple tags like `<b>` may stand in the text.
+- **The same word with two meanings** gets a note after `##`, which is never shown: `$t("Mittel##Größe")` beside `$t("Mittel")` for the level, `$t("Rätsel gelöst##eins")` for one.
+- **Texts in the HTML of a page** need nothing: they are found by themselves, also `aria-label`, `title`, `placeholder`, `alt` and `data-h`. What has a `lang` of its own (the names of the languages) stays as it is. A style sheet holds no texts: `demo.js` hands "Heute gratis" over as `--dmt`. `data-tc="Taste"` on the element is the note after `##`. A sentence with markup inside gets `data-t` on its element, then it counts as one text.
+- Dates and numbers: `toLocaleDateString(TXT.loc, ...)`, `toLocaleString(TXT.loc)`, never a list of months.
+- Names of games come from `DKN` as before. No texts in a `-core.js` (it runs in a worker, where `$t()` does not exist) and none as a key in stored data.
+- "Was ist neu" (`WHATS_NEW`) stays plain German text, without `$t()`.
+- Leave room: English is about as long as German, Spanish and French are often longer, Japanese is shorter but higher.
+
+## Tool
+
+`gemeinsam/texte/einbauen.py` puts the block `texte.js` in front of the names of the games. After changing `texte.js` or a translation run it, raise the versions and run the `build.sh` of the games that have one.
+
+- `einbauen.py <game>` or `einbauen.py index` puts the block into a page for the first time.
+- `einbauen.py --pruefen` names texts outside `$t()`, sentences put together, and translations that are missing or no longer used. Run it whenever a text of a prepared page changes.
+- `einbauen.py --liste <game>` prints all German texts of a page as JSON.
+
+A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games share in `alle.json`; a page gets only the texts it uses. The language comes from `dk-lang` (missing: German).
+
+- Files that only hold lists of names (`hanjie/motive-1.js`) are named in `DATA` in `einbauen.py`; the page shows such a name through `TXT.t(name)`.
+- **What is stored or compared is never a shown text.** Example: the opponents in Schiffe are stored under their German names, `AIN` holds what the player reads.
+
+## State
+
+- Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
+- Still open: `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
+- To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
+- Wordle needs its own word lists for every language, and `PLURALS` with them.
