@@ -40,7 +40,7 @@
  "Zwei Antennen mit derselben Zahl sind über Funk verbunden. Was an der einen ankommt, geht bei der anderen weiter.": "同じ数字の2つのアンテナは無線でつながっています。片方に届いたものは、もう片方から先へ進みます。",
  "Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Außen siehst du blass, was auf der anderen Seite liegt. Felder mit vier Schrauben sitzen fest und stimmen schon.": "盤面に端はありません。右に出たものは左から戻り、上下も同じです。外側には、反対側にあるものが薄く見えます。ねじが4つあるマスは固定されていて、もう正しい向きです。",
  "Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen.": "盤面は六角形でできています。マスの向きは6通りで、ケーブルは6方向に進めます。",
- "Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein.": "触れ合わない2本のケーブルがあるマスがあります。まっすぐ重なるか、2つのカーブが並びます。最後にはどちらもつながっている必要があります。",
+ "Auf vielen Feldern liegen zwei Kabel, die sich nicht berühren: als Brücke übereinander oder als zwei Kurven nebeneinander. Beide müssen am Ende verbunden sein.": "触れ合わない2本のケーブルがあるマスがたくさんあります。橋のように重なるか、2つのカーブが並びます。最後にはどちらもつながっている必要があります。",
  "Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen.": "同じ文字の2つのマスは連動しています。片方を回すと、もう片方も回ります。最後に両方が正しくなければなりません。",
  "Mehr Geräte": "機器を追加",
  "{n} Computer": {

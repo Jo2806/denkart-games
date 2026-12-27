@@ -9,7 +9,7 @@ const MD={
   funk:{n:$t("Funk"),d:$t("Antennen mit gleicher Zahl sind verbunden"),r:$t("Zwei Antennen mit derselben Zahl sind über Funk verbunden. Was an der einen ankommt, geht bei der anderen weiter.")},
   randlos:{n:$t("Randlos"),d:$t("Kabel laufen über den Rand auf die andere Seite"),r:$t("Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Außen siehst du blass, was auf der anderen Seite liegt. Felder mit vier Schrauben sitzen fest und stimmen schon.")},
   waben:{n:$t("Waben"),d:$t("Sechsecke statt Quadrate"),r:$t("Das Spielfeld besteht aus Sechsecken. Ein Feld hat sechs Stellungen, und Kabel können in sechs Richtungen laufen.")},
-  kreuz:{n:$t("Kreuzungen"),d:$t("Zwei Kabel auf einem Feld, ohne Kontakt"),r:$t("Auf manchen Feldern liegen zwei Kabel, die sich nicht berühren: gerade übereinander oder als zwei Bögen nebeneinander. Beide müssen am Ende verbunden sein.")},
+  kreuz:{n:$t("Brücken und Kurven"),d:$t("Zwei Kabel auf einem Feld, ohne Kontakt"),r:$t("Auf vielen Feldern liegen zwei Kabel, die sich nicht berühren: als Brücke übereinander oder als zwei Kurven nebeneinander. Beide müssen am Ende verbunden sein.")},
   gekoppelt:{n:$t("Gekoppelt"),d:$t("Felder mit gleichem Buchstaben drehen sich zusammen"),r:$t("Zwei Felder mit demselben Buchstaben hängen zusammen: Drehst du das eine, dreht sich das andere mit. Am Ende müssen beide stimmen.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
 const GRP=[[$t("Original"),["classic","daily"]],[$t("Hindernisse"),["firewall","einbahn"]],[$t("Mehr Geräte"),["zwei","funk"]],[$t("Anderes Spielfeld"),["randlos","waben"]],[$t("Ganz anders"),["kreuz","gekoppelt"]]],MDK=GRP.flatMap(g=>g[1]);
@@ -17,6 +17,8 @@ const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
 const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:7,h:7},gross:{n:$t("Groß"),w:8,h:11},mega:{n:$t("Mega"),w:10,h:14}},SZK=["klein","mittel","gross","mega"];
 const SZX={waben:{klein:[4,5],mittel:[6,7],gross:[7,10],mega:[9,13]}};
+// Share of cells with two cables in "Brücken und Kurven" (Jo, 2026-12-27: many more than the 10 % before); a little lower on large boards, where the search takes longer
+const twoOf=(m,z)=>m==="kreuz"?{x:{klein:.25,mittel:.25,gross:.22,mega:.2}[z]}:undefined;
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles
 const EXS={classic:3,firewall:4,einbahn:6,zwei:9,funk:5,randlos:7,waben:3,kreuz:5,gekoppelt:8},EXP={};
@@ -96,5 +98,6 @@ const DTYPES=["classic","firewall","waben","funk","kreuz","einbahn","randlos","z
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
 const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
+// More bridges and curves only from 2027 on, so that the days before stay the same on devices that update later
 function makeDaily(k){let h=1779033703;for(const ch of"ts-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
-  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=NW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j);if(p)p.day=k;return p}
+  const m=dType(k);let p=null;for(let j=0;j<20&&!p;j++)p=NW.generate(m,szOf(m,"mittel"),"mittel",(h>>>0)+j,k>="2027-01-01"?twoOf(m,"mittel"):undefined);if(p)p.day=k;return p}

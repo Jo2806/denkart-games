@@ -77,14 +77,21 @@ const LVL={leicht:1,mittel:2,schwer:4};
 // Variants whose own rule only counts from level 2 on
 const RULE2={einbahn:1,zwei:1,funk:1,kreuz:1,randlos:1};
 function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)];
-  for(let k=0;k<200;k++){const p={mode,size},g=board(p),K=g.K,n=g.n,lvl=Math.max(LVL[lv],RULE2[mode]?2:1);
+  let top=null,tries=0;const t0=Date.now();for(let k=0;k<200;k++){const p={mode,size},g=board(p),K=g.K,n=g.n,lvl=Math.max(LVL[lv],RULE2[mode]?2:1);
     const rot=Array.from({length:n},()=>1+Math.floor(r()*(K-1))),virt=[],cap=Array(n).fill(g.hex?4:3),keep=new Set(),ban=new Set(),X=new Map(),used=new Set();
     const take=f=>{for(let j=0;j<300;j++){const c=Math.floor(r()*n);if(!used.has(c)&&(!f||f(c))){used.add(c);return c}}return -1},far=(a,b)=>Math.hypot(g.P[a][0]-g.P[b][0],g.P[a][1]-g.P[b][1]),mid=(a,b)=>Math.abs(g.P[a][0]-g.W/2)<=g.W*b&&Math.abs(g.P[a][1]-g.H/2)<=g.H*b;
     p.srv=[take(c=>mid(c,.25))];if(mode==="zwei"){const a=p.srv[0]=take(c=>g.P[c][1]<g.H*.45),b=take(c=>g.P[c][1]>g.H*.55&&far(a,c)>=g.H*.4);if(b<0)continue;p.srv.push(b);virt.push([a,b])}
     if(mode==="funk"){p.radio=[];for(let i=0;i<Math.max(1,Math.round(n/30));i++){const a=take(),b=take(c=>far(a,c)>Math.min(g.W,g.H)*.45);if(b<0)break;p.radio.push([a,b]);cap[a]=cap[b]=1;virt.push([a,b])}}
     if(mode==="gekoppelt"){p.pair=[];for(let i=0;i<Math.round(n*.11);i++){const a=take(),b=take();if(b<0)break;p.pair.push([a,b]);rot[b]=rot[a]}}
     if(mode==="firewall")p.walls=shuffle(g.E.map((_,e)=>e),r).slice(0,Math.round(g.E.length*.13)),p.walls.forEach(e=>ban.add(e));
-    if(mode==="kreuz"){for(let i=0;i<Math.round(n*.1);i++){const c=take(c=>g.nb[c].every(o=>o>=0&&!X.has(o)));if(c<0)break;X.set(c,r()<.4?[5,10]:pick([[3,12],[6,9]]));g.ce[c].forEach(e=>keep.add(e))}}
+    // opt.x: share of cells with two cables ("Brücken und Kurven" since 2026-12-27), they may lie side by side. Without it the sparse way of before,
+    // which older daily puzzles and the examples need
+    if(mode==="kreuz"&&opt.x){const lk=new Map(),F=x=>{while(lk.has(x))x=lk.get(x);return x},dg=Array(n).fill(0),nd=(c,d)=>X.has(c)?c+n*(X.get(c)[0]>>d&1?1:2):c,want=Math.round(n*opt.x);
+      for(const c of shuffle([...Array(n).keys()].filter(c=>!used.has(c)&&g.nb[c].every(o=>o>=0)),r)){if(X.size>=want)break;const o=g.nb[c],sv=[...X.entries()];if(o.some(q=>!X.has(q)&&dg[q]>=2))continue;
+        X.set(c,r()<.3?[5,10]:pick([[3,12],[6,9]]));lk.clear();const E=new Set([...X.keys()].flatMap(v=>g.ce[v]));let ok=true;for(const e of E){const[a,d,b,h]=g.E[e],u=F(nd(a,d)),v=F(nd(b,h));if(u===v){ok=false;break}lk.set(u,v)}
+        if(!ok){X.clear();for(const[k,v]of sv)X.set(k,v);continue}
+        used.add(c);o.forEach(q=>dg[q]++);g.ce[c].forEach(e=>keep.add(e))}}
+    else if(mode==="kreuz"){for(let i=0;i<Math.round(n*.1);i++){const c=take(c=>g.nb[c].every(o=>o>=0&&!X.has(o)));if(c<0)break;X.set(c,r()<.4?[5,10]:pick([[3,12],[6,9]]));g.ce[c].forEach(e=>keep.add(e))}}
     const dset=mode==="einbahn"?shuffle(g.E.map((_,e)=>e),r).slice(0,Math.round(g.E.length*.2)):[];
     if(opt.fix||mode==="randlos"){p.fix=[p.srv[0]];const q=Math.round(n*(opt.fix||(lv==="leicht"?.12:lv==="mittel"?.08:.05)));while(p.fix.length<q){const c=take();if(c<0)break;p.fix.push(c)}p.fix.forEach(c=>rot[c]=0)}
     // Spanning tree over the nodes (a crossing has one node per cable)
@@ -94,24 +101,47 @@ function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a
     for(const[a,b]of virt){const x=f(a),y=f(b);if(x===y)bad=true;q.set(x,y)}for(const e of keep)if(!join(e))bad=true;if(bad)continue;
     const okc=(c,x)=>X.has(c)||deg[c]+x<=cap[c];for(let c=0;c<n;c++)if(!okc(c,0))bad=true;if(bad)continue;
     for(const e of shuffle(g.E.map((_,e)=>e),r))if(!on[e]&&!ban.has(e)&&okc(g.E[e][0],1)&&okc(g.E[e][2],1))join(e);
+    // With many crossings the caps often leave parts apart: join them anyway, then move cables away from cells that have too many
+    if(opt.x){for(const e of shuffle(g.E.map((_,e)=>e),r))if(!on[e]&&!ban.has(e))join(e);
+      for(let i=0;i<n*3;i++){const c=deg.findIndex((_,c)=>!okc(c,0));if(c<0)break;const l=g.ce[c].filter(e=>e>=0&&on[e]&&!keep.has(e));if(!l.length)break;const x=pick(l);on[x]=0;deg[g.E[x][0]]--;deg[g.E[x][2]]--;
+        q.clear();for(let e=0;e<on.length;e++)if(on[e]){const[a,b]=ends(e).map(f);q.set(a,b)}
+        const z=shuffle(g.E.map((_,e)=>e),r).filter(e=>!on[e]&&e!==x&&f(ends(e)[0])!==f(ends(e)[1])),y=z.find(e=>okc(g.E[e][0],1)&&okc(g.E[e][2],1));join(y===undefined?z.length?z[0]:x:y)}
+      if(deg.some((_,c)=>!okc(c,0)))continue}
     const nodes=n+X.size,cnt=on.reduce((a,b)=>a+b,0);if(cnt+virt.length!==nodes-1)continue;
     const okAll=()=>deg.every(d=>d>0);if(!okAll())continue;
     // Path between two nodes in the tree (list of edges), to exchange one edge for another
     const path=(a,b)=>{const pr=new Map([[a,null]]),st=[a];while(st.length){const x=st.pop();if(x===b)break;const c=x%n;for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||!on[e]||node(c,d)!==x)continue;const y=ends(e)[ends(e)[0]===x?1:0];if(!pr.has(y)){pr.set(y,[x,e]);st.push(y)}}for(const[u,v]of virt){const y=u===x?v:v===x?u:-1;if(y>=0&&!pr.has(y)){pr.set(y,[x,-1]);st.push(y)}}}
       const l=[];for(let x=b;pr.get(x);x=pr.get(x)[0])l.push(pr.get(x)[1]);return l};
+    // Two curves (A-B, C-D) are clear only if the rest of the net links two sides next to each other: then turning the cell closes a loop.
+    // If it links opposite sides, both positions work. So such links are laid another way before the search starts
+    if(opt.x){const twin=()=>[...X].filter(([c,t])=>{if(t[0]===5)return false;const l=path(c+n,c+2*n);return(g.ce[c].indexOf(l[0])+g.ce[c].indexOf(l[l.length-1]))%2===0}).map(a=>a[0]);
+      const put=(e,v)=>{on[e]=v;const z=v?1:-1;deg[g.E[e][0]]+=z;deg[g.E[e][2]]+=z};let tw=twin();
+      for(let i=0;i<150&&tw.length;i++){const c=pick(tw),l=path(c+n,c+2*n).filter(e=>!keep.has(e)&&deg[g.E[e][0]]>1&&deg[g.E[e][2]]>1);if(!l.length)continue;const x=pick(l);put(x,0);
+        q.clear();for(let e=0;e<on.length;e++)if(on[e]){const[a,b]=ends(e).map(f);q.set(a,b)}
+        const z=[];for(let e=0;e<on.length;e++)if(!on[e]&&e!==x&&okc(g.E[e][0],1)&&okc(g.E[e][2],1)&&f(ends(e)[0])!==f(ends(e)[1]))z.push(e);
+        if(!z.length){put(x,1);continue}const y=pick(z);put(y,1);const t=twin();if(t.length<=tw.length)tw=t;else{put(y,0);put(x,1)}}
+      if(tw.length)continue}
     const make=()=>{p.t=Array.from({length:n},(_,c)=>{const l=X.get(c)||[g.ce[c].reduce((m,e,d)=>m|(e>=0&&on[e]?1<<d:0),0)];return l.map(m=>turn(m,(K-rot[c])%K,K))});p.sv=rot;
       if(dset.length){const dp=new Map(p.srv.map(s=>[s,0])),st=[...p.srv];while(st.length){const c=st.pop();for(let d=0;d<K;d++){const e=g.ce[c][d];if(e>=0&&on[e]&&!dp.has(g.nb[c][d])){dp.set(g.nb[c][d],dp.get(c)+1);st.push(g.nb[c][d])}}}p.dio=dset.map((e,i)=>[e,on[e]?(dp.get(g.E[e][0])<dp.get(g.E[e][2])?0:1):i&1])}
       if(p.srv.length>1){const L=light(p,g,rot).L;p.own=[];for(let c=0;c<n;c++)if(deg[c]===1&&!p.srv.includes(c))p.own.push([c,L[c][0]])}
       return model(p,g)};
-    let o=logic(make(),lvl),best=o?o.length:1e9;if(!o)continue;const lim=opt.steps||60+n*8;
-    for(let i=0;i<lim&&best;i++){const c=pick(o),d=Math.floor(r()*K),e=g.ce[c][d];if(e<0||on[e]||ban.has(e)||!okc(g.E[e][0],1)||!okc(g.E[e][2],1))continue;
+    // "Schwer" with many crossings: the search runs on level 2, which is quick, and stops as soon as the few cells left open can be found by thinking ahead
+    const sl=opt.x&&lvl>2?2:lvl,hard=()=>{if(sl===lvl||!best||best>6+n*.12)return false;const z=logic(make(),lvl);return!!z&&!z.length};let done=false;
+    let o=logic(make(),sl),best=o?o.length:1e9;if(!o)continue;const lim=opt.steps||60+n*(opt.x?3:8);
+    // A cell with two cables that stays open gets another kind (bridge, or two curves the other way) if the net stays one tree
+    const tree=()=>{q.clear();for(let e=0;e<on.length;e++)if(on[e]){const[a,b]=ends(e).map(f);if(a===b)return false;q.set(a,b)}return true};
+    for(let i=0;i<lim&&best&&!done;i++){const c=pick(o);if(opt.x&&X.has(c)){const old=X.get(c);X.set(c,pick([[5,10],[3,12],[6,9]].filter(t=>t[0]!==old[0])));const z=tree()?logic(make(),sl):null;if(z&&z.length<=best){o=z;best=z.length;done=hard()}else X.set(c,old);continue}
+      const d=Math.floor(r()*K),e=g.ce[c][d];if(e<0||on[e]||ban.has(e)||!okc(g.E[e][0],1)||!okc(g.E[e][2],1))continue;
       const l=path(...ends(e)).filter(x=>x>=0&&!keep.has(x)&&deg[g.E[x][0]]>1&&deg[g.E[x][2]]>1);if(!l.length)continue;const x=pick(l),ch=(e,v)=>{on[e]=v;const z=v?1:-1;deg[g.E[e][0]]+=z;deg[g.E[e][2]]+=z};ch(e,1);ch(x,0);
-      const z=logic(make(),lvl);if(z&&z.length<=best){o=z;best=z.length}else{ch(e,0);ch(x,1)}}
-    if(best)continue;const m=make();if(p.srv.some(s=>deg[s]<2)&&k<60)continue;
+      const z=logic(make(),sl);if(z&&z.length<=best){o=z;best=z.length;done=hard()}else{ch(e,0);ch(x,1)}}
+    if(best&&!done)continue;const m=make();if(p.srv.some(s=>deg[s]<2)&&k<60)continue;
+    // Many crossings: puzzles that need thinking ahead are very rare, so "Schwer" takes the best of several: most cells left open by borders and neighbours alone.
+    // The clock may count here, the daily puzzle is never "Schwer"
+    if(opt.x&&lvl>2){if(solved(p,g,Array(n).fill(0)))continue;if(done)return p;const v=logic(m,1).length/n;if(!top||v>top.v)top={v,p};if(++tries<8&&Date.now()-t0<1500)continue;return top.p}
     if(lvl>1&&LVL[lv]>1&&k<80){const z=logic(m,lvl>2?2:1);if(z&&!z.length)continue}
     // The rule of the variant must be needed: without it cells stay open
     if((p.walls||p.dio||p.pair)&&k<150){const z=logic(model({...p,walls:null,dio:null,pair:null},g),lvl);if(z&&z.length<n*.1)continue}
     if(solved(p,g,Array(n).fill(0)))continue;return p}
-  return null}
+  return top&&top.p}
 return{board,generate,model,logic,count,solved,light,turn,bits}})();
 if(typeof module!=="undefined"&&module.exports)module.exports=NW;
