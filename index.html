@@ -1047,11 +1047,11 @@ function list(){
   $('abl').innerHTML=[['logik','Logik'],['zahlen','Zahlen'],['it','IT']].map(([k,n])=>'<h4>'+n+'</h4><div class="abl">'+KD.filter(([,g])=>document.querySelector('.tile[data-g="'+g+'"]').closest('.tc').dataset.k===k).map(([,g,z])=>'<button data-g="'+g+'"><span class="mi">'+picOf(g)+'</span><span class="tt"><b>'+DKN.w(g)+'</b><small>'+z+' Spielvarianten</small></span>'+ARR+'</button>').join('')+'</div>').join('');
   $('abv').textContent='Version '+APP_VER+' · © 2026 Denkart Games';dot();
 }
-// One game: g = folder, '' = back to the list
+// One game: g = folder, '' = back to the list. Only the arrow back is there, no cross: it would leave "Entdecken" altogether (Jo, 2026-12-27)
 function game(g,back){
   const s=$('abs'),d=$('abd'),was=GAME;if(g===was)return;
   if(!was)place=s.scrollTop;
-  GAME=g;s.hidden=!!g;d.hidden=!g;$('abb').hidden=!g;$('abt').className=g?'wm':'';
+  GAME=g;s.hidden=!!g;d.hidden=!g;$('abb').hidden=!g;$('abx').hidden=!!g;$('abt').className=g?'wm':'';
   if(!g){$('abt').textContent='Entdecken';$('abt').removeAttribute('aria-label');s.scrollTop=place;const b=$('abl').querySelector('[data-g="'+was+'"]');if(b)b.focus({preventScroll:true});if(AND&&!back)history.back();return}
   const[t,l]=GI[g];
   $('abt').innerHTML=DKN.w(g);$('abt').setAttribute('aria-label',DKN.n(g));
@@ -1067,7 +1067,7 @@ $('abd').onclick=e=>{
 };
 function about(on,back){
   if(on===!$('ab').hidden)return;
-  if(!on&&GAME){GAME='';$('abs').hidden=false;$('abd').hidden=true;$('abb').hidden=true;$('abt').className='';$('abt').textContent='Entdecken';$('abt').removeAttribute('aria-label')}
+  if(!on&&GAME){GAME='';$('abs').hidden=false;$('abd').hidden=true;$('abb').hidden=true;$('abx').hidden=false;$('abt').className='';$('abt').textContent='Entdecken';$('abt').removeAttribute('aria-label')}
   $('ab').hidden=!on;$('home').inert=on;
   if(on){list();$('abs').scrollTop=0;$('abs').focus({preventScroll:true});if(AND)history.pushState({dlg:1},'')}
   else{if(!back&&history.state&&history.state.dlg)history.go(history.state.game?-2:-1);$('about').focus({preventScroll:true})}
