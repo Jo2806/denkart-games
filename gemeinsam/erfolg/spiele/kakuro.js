@@ -1,0 +1,4 @@
+// Summen: "Umblättern". Die Felder klappen nacheinander um, wie kleine Kärtchen, von links oben nach rechts unten.
+const kRuns=()=>{const C=cells(".c"),k=cells(".k"),R=[];const near=(c,dx,dy,L)=>L.find(o=>Math.abs(o.cx-c.cx-dx*c.w)<4&&Math.abs(o.cy-c.cy-dy*c.h)<4);
+  C.forEach(c=>{if(near(c,-1,0,C))return;const r=[c];let n=c;while(n=near(n,1,0,C))r.push(n);const s=near(c,-1,0,k);if(s)R.push({r,s})});return{C,k,R}};
+const make=s=>{const{C}=kRuns();const hex=getComputedStyle(C[0].e).clipPath!=="none";return wave(C,c=>(c.cx+c.cy)/(s.w+s.h),{span:1300,len:560,f(c,u){mv(c.e,{sx:u>0&&u<1?Math.abs(Math.cos(Math.PI*u)):1});const b=bump(u);if(!b)return;const w=c.w*Math.abs(Math.cos(Math.PI*u));if(!hex)return rr(c.cx-w/2,c.y,w,c.h,2,b*.45,"#fff");const x=E.x;x.globalAlpha=b*.45;x.fillStyle="#fff";x.beginPath();[[0,-.5],[.5,-.25],[.5,.25],[0,.5],[-.5,.25],[-.5,-.25]].forEach(p=>x.lineTo(c.cx+p[0]*w,c.cy+p[1]*c.h));x.fill();x.globalAlpha=1}})};

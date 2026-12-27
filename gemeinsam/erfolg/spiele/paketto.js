@@ -1,0 +1,3 @@
+// Datenpakete: "Farbige Ringe". Von jedem Computer steigen Ringe in der Farbe seines Pakets auf.
+const pak=()=>{const C=q("rect.pc").map(e=>{const b=box(e),g=e.parentNode;return{e,...b,c:(m=>m&&m!=="none"?m:K.g)(getComputedStyle(e).stroke)}});return by(C,c=>c.cx)},pw=()=>q("path.pl,path.cg").map(e=>({p:poly(ptsOf(e,5)),c:getComputedStyle(e).stroke}));
+const make=s=>{const C=pak();return{d:2500,f(t){E.x.save();E.x.beginPath();E.x.rect(-4,0,s.w+8,s.h+8);E.x.clip();C.forEach((c,i)=>{for(let k=0;k<3;k++){const u=(t-i*110-k*260)/1250;if(u>0&&u<1)ring(c.cx,c.cy,mix(20,92,out(u)),2.8*(1-u)+.6,(1-u)*.85,c.c)}});E.x.restore()}}};
