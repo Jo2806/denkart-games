@@ -121,7 +121,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 ## Tsunagi
 
 - **Keys "Sperren" and "Entsperren"** (Jo, 2026-12-25 and 2026-12-27): two modes, never both on; while one is on the other key is grey (disabled). "Sperren" only locks, "Entsperren" only unlocks. Holding a cell still does either, without a key.
-- **"Verbindung anzeigen"** (Jo, 2026-12-27; settings of the game, `ts-net`, on by default): switched off, nothing tells while playing what is connected: cables, computers, counter, line of progress, gold "Prüfen". A new display must respect that too (`netOn()`). Once solved, the success animation lights up the cables from the server on its way (`litTo`), then the computers smile and the fireworks join in; the current runs only once.
+- **"Verbindung anzeigen"** (Jo, 2026-12-27; settings of the game, `ts-net`, on by default): switched off, nothing tells while playing what is connected: cables, computers, counter, line of progress, gold "Prüfen". A new display must respect that too (`netOn()`). Once solved, the success animation lights up the cables from the server on its way (`litTo`), every computer it reaches gets a laughing face that stays on the solved board (`glad`), and the fireworks join in; the current runs only once.
 
 ## Kakuro
 

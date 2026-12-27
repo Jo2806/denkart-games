@@ -1316,6 +1316,8 @@ const sLn=d=>'<path class="qn" d="'+d+'"/>',sBx=(x,y,w,h,r)=>'<rect class="qb" x
 const S_SMALL=.88;
 // net: number of the net or -1, own: net the computer belongs to (Zwei Netze) or undefined
 const comp=(net,own)=>{const k=net<0?"":" l"+net;return'<g transform="scale('+S_SMALL+')"><g class="q'+(own===undefined?k:" l"+own)+'">'+S_FT+'</g><g class="q'+k+'">'+S_SCR+(net>=0&&(own===undefined||own===net)?S_TCK:"")+"</g></g>"};
+// A laughing computer on the solved board (Jo, 2026-12-27). ink: colour of eyes and mouth. The success animation draws the same face
+const glee=(net,ink)=>'<g transform="scale('+S_SMALL+')"><g class="q l'+net+'">'+S_FT+'</g></g><g class="q l'+net+'"><rect x="-.32" y="-.31" width=".64" height=".44" rx=".06" style="fill:currentColor;stroke:none"/>'+[-1,1].map(s=>'<ellipse cx="'+s*.109+'" cy="-.152" rx=".035" ry=".045" style="fill:'+ink+';stroke:none"/>').join("")+'<path d="M.0905 .0005A.128 .128 0 0 1-.0905 .0005" style="fill:none;stroke:'+ink+';stroke-width:.045;stroke-linecap:round"/></g>';
 const antenna=(net,n)=>'<g class="q'+(net<0?"":" l"+net)+'"><circle class="qb" r=".2"/>'+sLn("M-.28-.16A.32 .32 0 0 0-.28 .16M.28-.16A.32 .32 0 0 1 .28 .16")+'<text class="qt" y=".097">'+n+"</text></g>";
 const padOf=p=>p.mode==="randlos"?.32:.06,padMini=p=>p.mode==="randlos"?.2:.3;
 let clipN=0;
@@ -1348,7 +1350,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
     const si=p.srv.indexOf(c);
     if(si>=0)ic+=put(c,'<g class="q l'+si+'">'+S_SRV+"</g>",mini?1.15:1);
     else if(ra.has(c))ic+=put(c,antenna(L[c][0],ra.get(c)),mini?1.2:1);
-    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":comp(L[c][0],own.get(c)),mini?1.3:1);
+    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":opt.glad&&L[c][0]>=0?glee(L[c][0],opt.glad):comp(L[c][0],own.get(c)),mini?1.3:1);
     if(pr.has(c)){ic+=cell(c,"cp",mini?.08:.06,' stroke-width="'+f(mini?.07:.035)+'"');if(!mini)ic+='<text class="cpt" font-size="'+f(.21)+'" x="'+X(g.P[c][0]-.4)+'" y="'+X(g.P[c][1]-.245)+'">'+String.fromCharCode(65+pr.get(c))+"</text>"}
     if(!show&&fx.has(c))for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])ic+='<circle class="scw" cx="'+X(g.P[c][0]+a*.38)+'" cy="'+X(g.P[c][1]+b*.38)+'" r="'+f(.035)+'"/>';
     else if(!show&&st[c]&LK)ic+='<g transform="translate('+X(g.P[c][0]+(g.hex?.22:.37))+" "+X(g.P[c][1]-(g.hex?.4:.36))+") scale("+u.toFixed(2)+')"><rect class="lok" x="-.07" y="-.02" width=".14" height=".11" rx=".025"/><path class="loh" d="M-.042-.02V-.05A.042 .042 0 0 1 .042-.05V-.02"/></g>'}
@@ -1483,8 +1485,10 @@ let CS=30;
 // (counter, line of progress, gold "Prüfen"). When the puzzle is solved, the success animation lights the cables up from the server (gemeinsam/erfolg/spiele/tsunagi.js).
 // litTo: how many steps from the server are shown as connected, all of them = Infinity
 const netOn=()=>ls.get("ts-net")!=="0";let litTo=Infinity;
+// Solved: from the end of the animation on, the computers keep their laughing faces; the colour of eyes and mouth, or ""
+let glad="";
 function render(){
-  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,err:errs,hin,won,trn,lit:won?litTo:netOn()?Infinity:-1});trn=null;
+  const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,err:errs,hin,won,trn,lit:won?litTo:netOn()?Infinity:-1,glad:won?glad:""});trn=null;
   const sv=bd.querySelector("svg"),pd=padOf(P);sv.setAttribute("width",Math.round(CS*(G.W+2*pd)));sv.setAttribute("height",Math.round(CS*(G.H+2*pd)));
   // Counter = computers connected to their server
   const hid=won?litTo<Infinity:!netOn(),L=NW.light(P,G,rotOf(st)).L,own=new Map(P.own||[]),n=CMP.length,ok=CMP.filter(c=>L[c][0]>=0&&(!own.has(c)||own.get(c)===L[c][0])).length;
@@ -1578,7 +1582,7 @@ function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove(
 // Check: marks the locked cells that are not right (Jo, 2026-12-25: only locked cells, all others stay out)
 $("ck").onclick=()=>{if(won||pzAt)return;const all=[...st.keys()].filter(c=>st[c]&LK);errs=new Set(all.filter(c=>!right(P,G,st,c)));render();
   toast(!all.length?$t("Du hast noch kein Feld gesperrt"):errs.size?$n(errs.size,"{n} gesperrtes Feld stimmt nicht","{n} gesperrte Felder stimmen nicht"):all.length===1?$t("Das gesperrte Feld stimmt"):$t("Alle gesperrten Felder stimmen"))};
-function fin(){if(won||!NW.solved(P,G,rotOf(st)))return;won=true;litTo=netOn()?Infinity:-1;lkSet(0);zOff();tEnd=Date.now();drag=null;render();ls.del("ts-game");
+function fin(){if(won||!NW.solved(P,G,rotOf(st)))return;won=true;glad="";litTo=netOn()?Infinity:-1;lkSet(0);zOff();tEnd=Date.now();drag=null;render();ls.del("ts-game");
   const ms=tEnd-t0,k="ts-n-"+gLv,b="ts-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
   const tip=hints?" "+$n(hints,"mit {n} Tipp","mit {n} Tipps"):"",n=dr&&dStreak(dr.o);
@@ -1779,14 +1783,15 @@ const net=()=>{const g=G,k=g.K,f=map(E.B.querySelector("svg")),pd=padOf(P),X=(x,
     parts=()=>q("g.q").map(e=>{const b=box(e);return{e,...b,i:at([b.cx,b.cy])}}).filter(o=>!P.srv.includes(o.i)).map(o=>({...o,g:W(o.e)})),
     // The colour of a face is that of its net
     fc=comps(P).map(c=>{const p=X(...g.P[c]);return{i:c,x:p[0],y:p[1]-CS*.09}});return{t,ed,parts,fc,m:Math.max(...t.flat()),S:P.srv.map(c=>X(...g.P[c]))}};
+// From then on the board itself shows the faces (glad), so they stay
 const face=(p,a,z,bl)=>{const w=CS*.64,h=CS*.44,x=E.x,e=K.l?"#fff":"#1b1c1e",k=back(a);x.save();x.translate(p.x,p.y);x.scale(z,z*cl(k,.01,1.1));rr(-w/2,-h/2,w,h,CS*.06,1,p.c);x.fillStyle=e;for(const s of[-1,1]){x.beginPath();x.ellipse(s*w*.17,-h*.14,CS*.035,CS*.045*bl,0,0,PI2);x.fill()}ring(0,0,w*.2,CS*.045,1,e,.25*Math.PI,.75*Math.PI);x.restore()};
 // "Verbindung anzeigen" off: the board is still grey. The light then turns on the cables on its way (litTo), so the current runs only once
 const make=()=>{const N=net(),D=Math.min(170,2100/N.m),t0=litTo<Infinity?450:0,d=t0+N.m*D+2100;let pc=N.parts();const color=()=>N.fc.forEach(p=>{const o=pc.find(o=>o.i===p.i);if(o)p.c=getComputedStyle(o.e).color});color();
-  const step=k=>{if(litTo===Infinity||k<=litTo)return;litTo=k>=N.m?Infinity:k;const c=E.x.canvas;render();E.B.append(c);pc=N.parts();color()};
-  return{d,f(T){const t=T-t0;if(t>=0)step(Math.floor(t/D));N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
+  const again=()=>{const c=E.x.canvas;render();E.B.append(c);pc=N.parts();color()},step=k=>{if(litTo===Infinity||k<=litTo)return;litTo=k>=N.m?Infinity:k;again()};
+  return{d,f(T){const t=T-t0;if(t>=0)step(Math.floor(t/D));if(!glad&&t>N.m*D+1400){glad=K.l?"#fff":"#1b1c1e";again()}N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
   N.ed.forEach(e=>{const u=t/D-e.t;if(u>0&&u<2){const A=e.a.n,B=e.b.n,L=A+B,v=cl(u-.9)*L,w=cl(u)*L,a=cl(2-u);line(e.a.cut(v,w),K.l?7:5,a,K.l?K.h:"#fff");line(e.b.cut(v-A,w-A),K.l?7:5,a,K.l?K.h:"#fff");if(u<1)glow(...(w<A?e.a.at(w):e.b.at(w-A)),13,.8)}});
   const hop=i=>bump((t-N.t[i][0]*D)/520);pc.forEach(p=>{const b=hop(p.i);mv(p.g,{s:1+.24*b});glow(p.cx,p.cy,CS*.75,b*.75)});
-  N.fc.forEach((p,j)=>{const a=fade(t-N.t[p.i][0]*D,d-t0-N.t[p.i][0]*D,220,350);if(a>0)face(p,a,1+.24*hop(p.i),Math.abs(t-N.m*D-1000-j*20%200)<70?.25:1)})}}};
+  N.fc.forEach((p,j)=>{const a=cl((t-N.t[p.i][0]*D)/220);if(a>0)face(p,a,1+.24*hop(p.i),Math.abs(t-N.m*D-1000-j*20%200)<70?.25:1)})}}};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;

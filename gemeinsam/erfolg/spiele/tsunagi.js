@@ -9,11 +9,12 @@ const net=()=>{const g=G,k=g.K,f=map(E.B.querySelector("svg")),pd=padOf(P),X=(x,
     parts=()=>q("g.q").map(e=>{const b=box(e);return{e,...b,i:at([b.cx,b.cy])}}).filter(o=>!P.srv.includes(o.i)).map(o=>({...o,g:W(o.e)})),
     // The colour of a face is that of its net
     fc=comps(P).map(c=>{const p=X(...g.P[c]);return{i:c,x:p[0],y:p[1]-CS*.09}});return{t,ed,parts,fc,m:Math.max(...t.flat()),S:P.srv.map(c=>X(...g.P[c]))}};
+// From then on the board itself shows the faces (glad), so they stay
 const face=(p,a,z,bl)=>{const w=CS*.64,h=CS*.44,x=E.x,e=K.l?"#fff":"#1b1c1e",k=back(a);x.save();x.translate(p.x,p.y);x.scale(z,z*cl(k,.01,1.1));rr(-w/2,-h/2,w,h,CS*.06,1,p.c);x.fillStyle=e;for(const s of[-1,1]){x.beginPath();x.ellipse(s*w*.17,-h*.14,CS*.035,CS*.045*bl,0,0,PI2);x.fill()}ring(0,0,w*.2,CS*.045,1,e,.25*Math.PI,.75*Math.PI);x.restore()};
 // "Verbindung anzeigen" off: the board is still grey. The light then turns on the cables on its way (litTo), so the current runs only once
 const make=()=>{const N=net(),D=Math.min(170,2100/N.m),t0=litTo<Infinity?450:0,d=t0+N.m*D+2100;let pc=N.parts();const color=()=>N.fc.forEach(p=>{const o=pc.find(o=>o.i===p.i);if(o)p.c=getComputedStyle(o.e).color});color();
-  const step=k=>{if(litTo===Infinity||k<=litTo)return;litTo=k>=N.m?Infinity:k;const c=E.x.canvas;render();E.B.append(c);pc=N.parts();color()};
-  return{d,f(T){const t=T-t0;if(t>=0)step(Math.floor(t/D));N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
+  const again=()=>{const c=E.x.canvas;render();E.B.append(c);pc=N.parts();color()},step=k=>{if(litTo===Infinity||k<=litTo)return;litTo=k>=N.m?Infinity:k;again()};
+  return{d,f(T){const t=T-t0;if(t>=0)step(Math.floor(t/D));if(!glad&&t>N.m*D+1400){glad=K.l?"#fff":"#1b1c1e";again()}N.S.forEach(s=>glow(...s,CS*.9,fade(t,900,150,600)*.8));
   N.ed.forEach(e=>{const u=t/D-e.t;if(u>0&&u<2){const A=e.a.n,B=e.b.n,L=A+B,v=cl(u-.9)*L,w=cl(u)*L,a=cl(2-u);line(e.a.cut(v,w),K.l?7:5,a,K.l?K.h:"#fff");line(e.b.cut(v-A,w-A),K.l?7:5,a,K.l?K.h:"#fff");if(u<1)glow(...(w<A?e.a.at(w):e.b.at(w-A)),13,.8)}});
   const hop=i=>bump((t-N.t[i][0]*D)/520);pc.forEach(p=>{const b=hop(p.i);mv(p.g,{s:1+.24*b});glow(p.cx,p.cy,CS*.75,b*.75)});
-  N.fc.forEach((p,j)=>{const a=fade(t-N.t[p.i][0]*D,d-t0-N.t[p.i][0]*D,220,350);if(a>0)face(p,a,1+.24*hop(p.i),Math.abs(t-N.m*D-1000-j*20%200)<70?.25:1)})}}};
+  N.fc.forEach((p,j)=>{const a=cl((t-N.t[p.i][0]*D)/220);if(a>0)face(p,a,1+.24*hop(p.i),Math.abs(t-N.m*D-1000-j*20%200)<70?.25:1)})}}};
