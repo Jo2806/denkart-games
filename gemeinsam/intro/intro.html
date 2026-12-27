@@ -6,7 +6,7 @@
 :root{color-scheme:dark;--au:#cfb67e;--ink:#1b1c1e;--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#d8c08a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--sel:#c9b17a;--off:#4b4c51;--noc:#8a322a;--nox:#bd6257}
 :root{--fg:#1b1c1e;--bt:#1b1c1e;--bti:#f6f1e4;--tr:rgba(27,28,30,.1);--tr2:rgba(27,28,30,.17);--ky:#6d4a17;--ed:transparent;--cb:#fffdf8;--ha:#ffd873;--sh:rgba(80,54,24,.36)}
 .zu rect,.pg,.tp circle{fill:var(--kt,var(--ink))}:root[data-c="21"]{--fg:#1b1c1e;--bt:#1b1c1e;--bti:#f6f1e4;--tr:rgba(27,28,30,.1);--tr2:rgba(27,28,30,.17);--ky:#6d4a17;--ed:transparent;--cb:#fffdf8;--ha:#ffd873;--sh:rgba(80,54,24,.36);--gr:radial-gradient(150% 26% at 50% 104%,#c7a175 0,#c7a175 67.5%,transparent 68%),radial-gradient(130% 85% at 50% 0,#fbf4e6 0,#ecdcc0 50%,#cfae84 100%)}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:transparent;color:var(--tx);font:16px/1.4 Geist,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{height:100%}body{margin:0;background:transparent;color:var(--tx);font:16px/1.4 Geist,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
 #in{position:absolute;inset:0;max-width:480px;margin:auto;overflow:hidden}
 #in{color:var(--fg);display:flex;flex-direction:column}
@@ -306,17 +306,21 @@ const SC=[
   A($('.arw'),[{transform:'none'},{transform:'translateX(5px)'},{transform:'none'}],4700,1300,{iterations:Infinity,fill:'none',easing:'ease-in-out'});
   return t=>z.forEach((e,i)=>e.textContent=Math.round(V[i]*(1-Math.pow(1-Math.max(0,Math.min(1,(t-1600-i*150)/1100)),3))))}}];
 
-let at=0,t=0,last=0,stop=false,tick=null,off=false;
+let at=0,t=0,last=0,stop=false,tick=null,off=false,built=false;
 $('.bars').innerHTML=SC.map(()=>'<b></b>').join('');
 const anis=()=>$('#sc').getAnimations({subtree:true});
 const PA='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PL='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
-function hold(on){stop=on;anis().forEach(a=>on?a.pause():a.playState==='paused'&&a.play());$('#ps').innerHTML=on?PL:PA;$('#ps').setAttribute('aria-label',on?$t('Weiter abspielen'):$t('Anhalten'))}
+function hold(on){stop=on;// What is over stays over: play() would start it again
+  anis().forEach(a=>on?a.pause():a.playState==='paused'&&(a.currentTime>=a.effect.getComputedTiming().endTime?a.finish():a.play()));$('#ps').innerHTML=on?PL:PA;$('#ps').setAttribute('aria-label',on?$t('Weiter abspielen'):$t('Anhalten'))}
 function scene(i){at=i;t=0;const s=document.createElement('section');s.className='s';s.setAttribute('aria-label',SC[i].n);$('#sc').replaceChildren(s);tick=SC[i].go(s)||null;if(tick)tick(calm?1e5:0);anis().forEach(a=>a.playbackRate=SC[i].v||1);
   if(calm){anis().forEach(a=>{const e=a.effect.getComputedTiming().endTime;isFinite(e)?a.finish():a.cancel()});}
   $('#bk').disabled=i===0;$('#fw').disabled=i===SC.length-1;
   hold(false);$$('.bars b').forEach((b,k)=>b.style.setProperty('--p',k<i||calm&&k===i?1:0))}
 function run(now){const d=Math.min(60,now-last);last=now;if(!stop&&!off&&!calm&&!document.hidden){t+=d*(SC[at].v||1);const T=SC[at].T;if(tick)tick(t);$$('.bars b')[at].style.setProperty('--p',Math.min(1,t/T));if(t>=T&&at<SC.length-1)scene(at+1)}requestAnimationFrame(run)}
 window.seek=x=>{hold(true);t=x;anis().forEach(a=>a.currentTime=x);if(tick)tick(x)};
+// Other size (phone turned, Safari's bars): scenes are measured when they are built, so the same moment is built again
+let siz=innerWidth+'x'+innerHeight;
+addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n===siz||!built||off||innerWidth<200||innerHeight<200)return;siz=n;const x=t,h=stop;scene(at);if(calm)return;seek(x);hold(h)});
 // The start page (INTRO in index.html) shows and ends this page
 const say=x=>{if(parent!==window)parent.postMessage({dkIntro:x},'*')};
 function leave(x){if(off)return;off=true;$('#in').inert=true;say(x==='buy'?x:'end')}
@@ -324,5 +328,5 @@ $('#sk').onclick=()=>leave();$('#ps').onclick=()=>hold(!stop);$('#bk').onclick=(
 // Tap: right part = next scene, left third = back
 $('#sc').onclick=e=>{const b=$('#sc').getBoundingClientRect();if(e.clientX-b.left<b.width/3){scene(Math.max(0,at-1))}else if(at<SC.length-1)scene(at+1)};
 addEventListener('keydown',e=>{if(off)return;if(e.key==='ArrowRight'&&at<SC.length-1)scene(at+1);if(e.key==='ArrowLeft')scene(Math.max(0,at-1));if(e.key===' '&&e.target===document.body&&!calm)hold(!stop);if(e.key==='Escape')leave()});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{scene(0);say('ready');requestAnimationFrame(n=>{last=n;run(n)})});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{siz=innerWidth+'x'+innerHeight;scene(0);built=true;say('ready');requestAnimationFrame(n=>{last=n;run(n)})});
 }</script></body></html>

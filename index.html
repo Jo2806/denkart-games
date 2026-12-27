@@ -211,8 +211,8 @@ html.hc button:is(.hx,.mf-x,[data-sx="x"])::before{border-width:2px}
 @media(max-width:349px){.hm .gear{gap:6px;font-size:14px}.hm .gear svg{width:20px}.vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:700px) and (min-height:600px){#ab{font-size:19px;--px:max(28px,calc((100vw - 50em)/2))}.abl{display:grid;grid-template-columns:1fr 1fr}.abl button:nth-child(2){border-top:0}.abl button:nth-child(odd){border-right:var(--bw) solid var(--ln)}.vg{grid-template-columns:repeat(6,minmax(0,1fr))}.vi{width:72px;height:72px}.abf button{display:block;max-width:20em;margin:0 auto}}
 /* The intro (ueber/intro.html, source gemeinsam/intro/) lies over everything. Its ground is here and named without a hex colour, so that no theme changes it */
-#inw{position:fixed;inset:0;z-index:60;display:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.iostab #inw{padding-top:max(env(safe-area-inset-top,0px),44px)}.in-on #inw{display:block}
-#inw iframe{position:absolute;border:0;color-scheme:dark;opacity:0;transform-origin:0 0;transition:opacity .25s}#inw.rdy iframe{opacity:1}#inw.rdy.out iframe{opacity:0}
+#inw{position:fixed;inset:0;z-index:60;display:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.iostab #inw{padding-top:max(env(safe-area-inset-top,0px),44px)}.in-on #inw{display:block}html.in-on[data-veil]{background:rgb(var(--inb))!important}
+#inw iframe{display:block;width:100%;height:100%;border:0;color-scheme:dark;opacity:0;transform-origin:0 0;transition:opacity .25s}#inw.rdy iframe{opacity:1}#inw.rdy.out iframe{opacity:0}
 /* ---- Demo version (Jo, 2026-12-26): from gemeinsam/demo/, put in by einbauen.py. Do not change it here ----
    html.dm-on: the demo version is shown, dm-day: this is the game of the day, dm-tag: in Wordle while "Wort des Tages" is chosen.
    Names start with dm. The locks are drawn by the style sheet alone, demo.js only catches the taps on them */
@@ -499,11 +499,11 @@ return{LIST,state,apply,
 <div id="inw" data-fix role="dialog" aria-modal="true" aria-label="Intro"></div>
 <script>
 // Shows ueber/intro.html, a page of its own, over the start page. INTRO.open() again from "Entdecken", INTRO.close() ends it.
-const INTRO=(()=>{const V="34328e12",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
+const INTRO=(()=>{const V="447bbd7f",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
 // The ground: top, middle, bottom, bowl. Light in every theme, in Dunkel too (Jo, 2026-12-27: same intensity, only another color)
 const GR={anthrazit:["251,244,230","236,220,192","207,174,132","196,157,112"],titan:["239,241,243","214,219,224","170,180,189","152,163,173"],saphir:["238,245,255","204,224,253","146,184,239","124,166,229"],smaragd:["235,248,241","199,231,214","133,198,167","106,183,148"],
   amethyst:["248,241,254","230,215,245","197,168,224","182,148,212"],petrol:["232,248,250","192,230,236","116,197,209","83,181,195"],espresso:["238,227,220","227,202,185","204,156,124","191,137,100"],kontrast:["255,255,255","255,255,255","240,240,240","240,205,98"]};
-function ground(t){const[a,b,c,d]=GR[t].map(x=>"rgb("+x+")");w.style.background=(t==="titan"?"repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(70,80,95,.045) 1px 2px,transparent 2px 4px),":"")+"radial-gradient(160% 100% at 50% 20%,transparent 0,transparent 67.6%,"+d+" 68%),radial-gradient(130% 85% at 50% 0,"+a+" 0,"+b+" 50%,"+c+" 100%)"}
+function ground(t){const[a,b,c,d]=GR[t].map(x=>"rgb("+x+")");H.style.setProperty("--inb",GR[t][1]);w.style.background=(t==="titan"?"repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(70,80,95,.045) 1px 2px,transparent 2px 4px),":"")+"radial-gradient(160% 100% at 50% 20%,transparent 0,transparent 67.6%,"+d+" 68%),radial-gradient(130% 85% at 50% 0,"+a+" 0,"+b+" 50%,"+c+" 100%)"}
 ground("anthrazit");
 // The end (Jo, 2026-12-27): the ground shrinks onto the key where the intro is found again, "Entdecken" on the start page or "Intro ansehen"
 // if it was opened there, and turns into it. If the key is not in view, it shrinks to the lower edge
@@ -516,9 +516,10 @@ function land(){const key=document.getElementById(document.getElementById("ab").
     w.animate([{opacity:1},{opacity:0}],{duration:FADE,delay:LAND,easing:"ease-out",fill:"forwards"})];
   if(see)key.animate([{transform:"none",boxShadow:"0 0 0 0 var(--gold)"},{transform:"scale(1.07)",boxShadow:"0 0 0 3px var(--gold)",offset:.35},{transform:"none",boxShadow:"0 0 0 3px var(--gold)",offset:.6},{transform:"none",boxShadow:"0 0 0 3px transparent"}],{duration:1100,delay:LAND-60,easing:"ease-out"});
   return LAND+FADE}
-// Phones: the page fills the screen. Tablets: a column of the size of a phone, enlarged
+// Phones: the page fills the screen by the style sheet alone, so it is always right after a turn (iOS reports the new size late or not at all).
+// Tablets: a column of the size of a phone, enlarged
 function size(){if(!f)return;const c=getComputedStyle(w),t=parseFloat(c.paddingTop),b=parseFloat(c.paddingBottom),W=w.clientWidth,h=w.clientHeight-t-b,big=W>520,k=big?Math.max(1,Math.min(W/480,h/860)):1,u=big?480:W;
-  f.style.cssText="width:"+u+"px;height:"+h/k+"px;left:"+(W-u*k)/2+"px;top:"+t+"px;transform:scale("+k+")"}
+  f.style.cssText=!big?"":"position:absolute;width:"+u+"px;height:"+h/k+"px;left:"+(W-u*k)/2+"px;top:"+t+"px;transform:scale("+k+")"}
 const rest=i=>{const r=document.getElementById("r");if(r)r.inert=i};
 // thm: theme to show it in, nothing: Anthrazit (the first time, Jo)
 const me={on:false,open(thm){if(me.on)return;me.on=true;const t=GR[thm]?thm:"anthrazit";ground(t);clearTimeout(wait);an.forEach(x=>x.cancel());an=[];w.classList.remove("out","rdy");H.classList.add("in-on");if(m){old=m.content;m.content={titan:"gainsboro",saphir:"aliceblue",smaragd:"honeydew",amethyst:"lavender",petrol:"azure",espresso:"linen",kontrast:"white"}[t]||"linen"}rest(true);
@@ -530,7 +531,7 @@ const me={on:false,open(thm){if(me.on)return;me.on=true;const t=GR[thm]?thm:"ant
 addEventListener("message",e=>{if(!f||e.source!==f.contentWindow||!e.data)return;
   if(e.data.dkIntro==="ready"){clearTimeout(late);w.classList.add("rdy");try{localStorage.setItem("dk-intro","1")}catch(x){}f.focus()}
   if(e.data.dkIntro==="end")me.close();if(e.data.dkIntro==="buy")me.close(true)});
-addEventListener("resize",size);
+addEventListener("resize",size);if(window.ResizeObserver)new ResizeObserver(size).observe(w);
 if(H.classList.contains("in-on"))me.open();
 return me})();
 </script>
@@ -757,7 +758,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.26';
+const APP_VER='2026-12-27.27';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
