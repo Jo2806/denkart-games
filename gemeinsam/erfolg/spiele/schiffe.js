@@ -1,0 +1,7 @@
+// Schiffe: "Wellen und Schaukeln". Die leisen Wellen ziehen vorbei, die Schiffe wiegen sich dazu ganz sanft.
+// In a duel the sea of the opponent shows it
+const DU_=()=>/^duel/.test(gameMd),root=()=>$(DU_()?"deb":"mid");
+const ships=()=>{const C=cells(DU_()?".dc":"#g .c:not(.gh)"),S=[],w=[];C.forEach(c=>{const u=c.e.querySelector("u");if(u&&u.offsetWidth>c.w*.5)S.push({...c,u});else w.push(c)});const G=[],see=new Set();S.forEach(s=>{if(see.has(s))return;const g=[],o=[s];see.add(s);while(o.length){const a=o.pop();g.push(a);S.forEach(b=>{if(!see.has(b)&&Math.abs(a.cx-b.cx)+Math.abs(a.cy-b.cy)<a.w*1.3){see.add(b);o.push(b)}})}const m=k=>g.reduce((a,b)=>a+b[k],0)/g.length,vx=v=>Math.max(...g.map(b=>b[v]))-Math.min(...g.map(b=>b[v]));G.push({g,cx:m("cx"),cy:m("cy"),n:g.length,ho:vx("cx")>vx("cy"),L:Math.max(vx("cx"),vx("cy"))+g[0].w})});return{G,w}};
+const SD=3600,sea=s=>{const{w}=ships();return{d:SD,f(t){const f=fade(t,SD,400,800);w.forEach(c=>{const p=t/3000*2.2-(c.cx+c.cy*.4)/(s.w*1.4),b=Math.max(0,Math.sin(p*PI2*.8)),P=[];for(let i=0;i<=10;i++){const X=c.x+c.w*(.12+.076*i);P.push([X,c.y+c.h*.76+Math.sin(X/c.w*PI2-t/170)*2.6])}line(P,2,f*(.15+.75*b),K.l?"#3f7fae":"#8fc3e6")})}}};
+const rock=()=>{const{G}=ships();return{d:SD,f(t){const a=fade(t,SD,500,1300);G.forEach(o=>{const p=t/370-(o.cx+o.cy*.4)/70,y=2.4*Math.sin(p)*a,r=(o.n>1?1.9:0)*Math.cos(p)*a;o.g.forEach(c=>mv(c.u,{x:-(c.cy-o.cy)*r*.0175,y:y+(c.cx-o.cx)*r*.0175,r}))})}}};
+const make=both(sea,rock);

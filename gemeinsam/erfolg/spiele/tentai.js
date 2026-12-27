@@ -1,0 +1,2 @@
+// Galaxien: "Sternschnuppen". Über den fertigen Galaxien ziehen drei Sternschnuppen vorbei.
+const make=s=>{const S=[[.95,.05,.2,.6,1500],[.7,-.02,.05,.42,2250],[1,.35,.35,.95,2900]];return{d:4000,f(t){E.x.save();E.x.beginPath();E.x.rect(0,0,s.w,s.h);E.x.clip();S.forEach(([a,b,c,d,z])=>{const p=poly([[a*s.w,b*s.h],[c*s.w,d*s.h]]),u=(t-z)/850;if(u>0&&u<1.3){comet(p,out(u)*p.n,p.n*.45*(1-cl(u-.5)),3.4,cl((1.3-u)/.5),K.w)}});E.x.restore()}}};
