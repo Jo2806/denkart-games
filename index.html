@@ -499,7 +499,7 @@ return{LIST,state,apply,
 <div id="inw" data-fix role="dialog" aria-modal="true" aria-label="Intro"></div>
 <script>
 // Shows ueber/intro.html, a page of its own, over the start page. INTRO.open() again from "Entdecken", INTRO.close() ends it.
-const INTRO=(()=>{const V="42d794ed",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
+const INTRO=(()=>{const V="46698994",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
 w.style.background="radial-gradient(160% 100% at 50% 20%,transparent 0,transparent 67.6%,rgb(196,157,112) 68%),radial-gradient(130% 85% at 50% 0,rgb(251,244,230) 0,rgb(236,220,192) 50%,rgb(207,174,132) 100%)";
 // The end (Jo, 2026-12-27): the ground shrinks onto the key where the intro is found again, "Entdecken" on the start page or "Intro ansehen"
 // if it was opened there, and turns into it. If the key is not in view, it shrinks to the lower edge
@@ -752,7 +752,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.23';
+const APP_VER='2026-12-27.24';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
