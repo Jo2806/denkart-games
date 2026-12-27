@@ -1817,6 +1817,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-28.1":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.33":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.32":[{h:"Neuer Name: Logitopia",t:"Logicosmos heißt jetzt Logitopia. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.26":[{h:"Kleine Anpassungen am Layout"}],
@@ -2008,8 +2009,8 @@ const box=$("dkbd"),rw=box.firstElementChild;
 {let f=null;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){}if(Array.isArray(f))GM.splice(0,GM.length,...GM.filter(g=>f.includes(g[0])))}
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
-// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
-const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="9" fill="var(--'+c+')"/></g>';
+// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24); the first one a circle, without the cross, too small for it (Jo, 2026-12-28)
+const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="'+(i?9:17.5)+'" fill="var(--'+c+')"/></g>';
 // A single favourite (Jo, 2026-12-25): in its own game only "Hauptmenü"; in the others it lies to the right of "Hauptmenü", nothing repeats
 if(GM.length===1&&GM[0][0]===CUR)GM.pop();
 const two=GM.length===1;
