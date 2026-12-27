@@ -28,7 +28,7 @@ def built(g):
 
 def types(g):
     line = re.search(r'^ *const GRP=(\[\[.*?\]\]\])', built(g), re.M)[1]
-    return sum(len(re.findall(r'"\w+"', keys)) for keys in re.findall(r'",\[([^\]]*)\]', line))
+    return sum(len(re.findall(r'"\w+"', keys)) for keys in re.findall(r'"\)?,\[([^\]]*)\]', line))
 
 
 def sizes(g):

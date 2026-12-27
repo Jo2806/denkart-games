@@ -922,7 +922,7 @@ return{LIST,state,apply,
   <div class="gs-keys">
   <div id="pal" class="ctl">
     <div class="pr">
-    <button class="pb" id="un"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
+    <button class="pb" id="un" data-tc="Taste"><b><span data-ic="undo" data-w="25"></span></b>Zurück</button>
     <button class="pb" id="hi"><b><span data-ic="tip" data-w="25"></span></b>Tipp</button>
     <button class="pb" id="ck"><b><span data-ic="check" data-w="25"></span></b>Prüfen</button>
     </div>
@@ -1006,6 +1006,25 @@ if(typeof module!=="undefined")module.exports=TO;
 
 </script>
 <script>
+// ---- Texts (Jo, 2026-12-27): from gemeinsam/texte/, put in by einbauen.py. Do not change it here ----
+// The German text is the key: $t("Rätsel bereit"), $t("Heute, {d}",{d:...}), $n(3,"{n} Tipp","{n} Tipps") for one and many. Guide: gemeinsam/texte.md
+// "Mittel##Größe": the part after ## is never shown, it only tells two meanings of the same word apart.
+// L holds the translations this page needs (none yet, so everything is German). TXT.loc is the language for dates and numbers
+const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  try{const l=localStorage.getItem("dk-lang");if(l&&own(L,l))lang=l}catch(e){}
+  const D=L[lang]||{},loc=lang==="de"?"de-DE":lang,rule=new Intl.PluralRules(loc),get=k=>own(D,k)?D[k]:null,
+    fill=(s,p)=>s.replace(/##.*$/s,"").replace(/\{(\w+)\}/g,(m,k)=>p&&own(p,k)?p[k]:m),
+    t=(k,p)=>{const v=get(k);return fill(typeof v==="string"?v:k,p)},
+    n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
+  // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
+  function page(){if(lang==="de")return;document.documentElement.lang=lang;
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+      if(e.matches(no))return;const c=e.dataset.tc;
+      if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
+      for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}
+  page();return{lang,loc,t,n}})(),$t=TXT.t,$n=TXT.n;
+// ---- End of the texts ----
 // ---- Names of the games (Jo, 2026-12-25): from gemeinsam/namen/, put in by einbauen.py. Do not change it here ----
 // dk-nam (setting on the start page): "ja" = Japanese names, anything else = German ones (default, Jo). The part after | is gold.
 // The tour and the film are always German; folders, storage keys and old entries of "Was ist neu" keep their names
@@ -1096,7 +1115,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.5";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1123,28 +1142,28 @@ function drawIcon(c){const S=c.width/180,x=c.getContext("2d");x.setTransform(S,0
 try{const c=document.createElement("canvas");c.width=c.height=180;drawIcon(c);$("icon").href=$("fav").href=c.toDataURL("image/png")}catch(e){}
 
 // ---- Settings ----
-const LV={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"},LVK=["leicht","mittel","schwer"];
+const LV={leicht:$t("Leicht"),mittel:$t("Mittel"),schwer:$t("Schwer")},LVK=["leicht","mittel","schwer"];
 // Difficulty diamond as in the printed booklet: empty = easy, lower half filled = medium, filled = hard
 function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6";
   return'<svg class="dia" viewBox="0 0 12 12" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+p+'" fill="'+(l==="schwer"?col:"none")+'" stroke="'+col+'" stroke-width="1.3" stroke-linejoin="round"/>'+(l==="mittel"?'<polygon points="1,6 11,6 6,11" fill="'+col+'"/>':"")+"</svg>"}
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Räume das Feld leer, immer zwei Zahlen mit Summe 10",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  summe:{n:"Andere Summe",d:"Jedes Rätsel hat seine eigene Summe, 12 bis 16",r:"Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16."},
-  mal:{n:"Malpaare",d:"Zwei Zahlen passen, wenn ihr Produkt stimmt",r:"Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60."},
-  mauer:{n:"Mauern",d:"Durch eine Mauer sieht keine Zahl hindurch",r:"Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch."},
-  schraeg:{n:"Schräg",d:"Freie Sicht gilt auch schräg",r:"Zwei Zahlen sehen sich auch schräg. Das gibt es bis Größe Groß."},
-  hex:{n:"Sechsecke",d:"Freie Sicht in drei Richtungen",r:"Das Feld besteht aus Sechsecken. Zahlen sehen sich waagerecht und in den beiden schrägen Richtungen."},
-  rund:{n:"Rundherum",d:"Die Sicht geht am Rand gegenüber weiter",r:"Das Feld hat keinen Rand: Wer rechts hinausschaut, schaut links wieder herein, und oben und unten genauso."},
-  schluss:{n:"Schlussstein",d:"Die Zahl im Ring darf erst als letzte gehen",r:"Eine Zahl trägt einen Ring. Sie darf erst mit dem allerletzten Paar verschwinden und versperrt bis dahin die Sicht."},
-  einzel:{n:"Einzelgänger",d:"Eine Zahl bleibt am Ende übrig. Welche?",r:"Eine Zahl hat keinen Partner und bleibt am Ende allein übrig. Tipp: Zähle nach, von welcher Zahl es eine zu viel gibt."}};
+  classic:{n:$t("Klassisch"),d:$t("Räume das Feld leer, immer zwei Zahlen mit Summe 10"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  summe:{n:$t("Andere Summe"),d:$t("Jedes Rätsel hat seine eigene Summe, 12 bis 16"),r:$t("Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16.")},
+  mal:{n:$t("Malpaare"),d:$t("Zwei Zahlen passen, wenn ihr Produkt stimmt"),r:$t("Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60.")},
+  mauer:{n:$t("Mauern"),d:$t("Durch eine Mauer sieht keine Zahl hindurch"),r:$t("Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch.")},
+  schraeg:{n:$t("Schräg"),d:$t("Freie Sicht gilt auch schräg"),r:$t("Zwei Zahlen sehen sich auch schräg. Das gibt es bis Größe Groß.")},
+  hex:{n:$t("Sechsecke"),d:$t("Freie Sicht in drei Richtungen"),r:$t("Das Feld besteht aus Sechsecken. Zahlen sehen sich waagerecht und in den beiden schrägen Richtungen.")},
+  rund:{n:$t("Rundherum"),d:$t("Die Sicht geht am Rand gegenüber weiter"),r:$t("Das Feld hat keinen Rand: Wer rechts hinausschaut, schaut links wieder herein, und oben und unten genauso.")},
+  schluss:{n:$t("Schlussstein"),d:$t("Die Zahl im Ring darf erst als letzte gehen"),r:$t("Eine Zahl trägt einen Ring. Sie darf erst mit dem allerletzten Paar verschwinden und versperrt bis dahin die Sicht.")},
+  einzel:{n:$t("Einzelgänger"),d:$t("Eine Zahl bleibt am Ende übrig. Welche?"),r:$t("Eine Zahl hat keinen Partner und bleibt am Ende allein übrig. Tipp: Zähle nach, von welcher Zahl es eine zu viel gibt.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Rechnung",["summe","mal"]],["Andere Sicht",["mauer","schraeg"]],["Anderes Feld",["hex","rund"]],["Anderes Ende",["schluss","einzel"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Rechnung"),["summe","mal"]],[$t("Andere Sicht"),["mauer","schraeg"]],[$t("Anderes Feld"),["hex","rund"]],[$t("Anderes Ende"),["schluss","einzel"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height). Schräg has no Mega: there every number has too many partners for a single solution
-const SZ={klein:{n:"Klein",s:[4,5]},mittel:{n:"Mittel",s:[6,7]},gross:{n:"Groß",s:[8,10]},mega:{n:"Mega",s:[9,12]}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),s:[4,5]},mittel:{n:$t("Mittel##Größe"),s:[6,7]},gross:{n:$t("Groß"),s:[8,10]},mega:{n:$t("Mega"),s:[9,12]}},SZK=["klein","mittel","gross","mega"];
 const hasZ=(m,z)=>m!=="schraeg"||z!=="mega",szE=(m,z)=>hasZ(m,z)?z:"gross",szOf=(m,z)=>SZ[z].s,dimTx=p=>p.size.join("×");
 // Examples for the start screen, the list and the help: small fixed puzzles with some pairs already gone.
 // ex: the board, st: state, hot: the pair shown in gold
@@ -1173,7 +1192,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
   const E=TO.edges(p,g);for(const e of E)by.set(key(e.a,e.b),e);
   const way=(a,b)=>{const e=by.get(key(a,b));return e&&(TO.free(e,o)||e.w.reduce((x,y)=>x.bt.length<=y.bt.length?x:y))};
   let lines="",h="",tx="",dots="";const cls=new Map(),lw=mini?1.7:1;
-  if(L.T)h+='<text class="tt" x="'+fx(L.W/2)+'" y=".37">Immer zwei Zahlen mit <tspan>□ '+(p.op==="x"?"×":"+")+" □ = "+p.t+"</tspan></text>";
+  if(L.T)h+='<text class="tt" x="'+fx(L.W/2)+'" y=".37">'+$t("Immer zwei Zahlen mit {x}",{x:"<tspan>□ "+(p.op==="x"?"×":"+")+" □ = "+p.t+"</tspan>"})+"</text>";
   // The end: every pair as a line between two points, longer ones bent so they don't hide the others
   if(opt.won){st.r.forEach(([a,b],i)=>{const w=way(a,b),n=w?w.bt.length:0;lines+='<g'+(opt.anim?' class="tl" style="--w:'+(i*Math.min(.06,1.6/st.r.length)).toFixed(2)+'s"':"")+">"+lineS(L,p,a,b,w,"te",n?.2+n*.13:0,0)+"</g>";o[a]=o[b]=1})}
   else{for(const[a,b]of st.r)o[a]=o[b]=1;
@@ -1196,23 +1215,23 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
 const DTYPES=["classic","mauer","schluss","hex","summe","einzel","rund","mal","schraeg"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"to-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k);for(let i=0;i<9;i++){const p=TO.gen(m,szOf(m,"mittel"),"mittel",(h>>>0)+i);if(p){p.day=k;return p}}return null}
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("to-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("to-cfg",JSON.stringify(cfg));
 // Kurztext (d) bzw. Regel (r) einer Spielvariante; im Kontrast-Modus gibt es kein Gold
-const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replace("{g}","schwarze"):MD[k][f].replace("{g}","goldene");
-$("mdc").textContent=GRP.reduce((n,g)=>n+g[1].length,0)+" Spielvarianten";
+const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replace("{g}",$t("schwarze")):MD[k][f].replace("{g}",$t("goldene"));
+$("mdc").textContent=$t("{n} Spielvarianten",{n:GRP.reduce((n,g)=>n+g[1].length,0)});
 function cfgUI(){
   $("mdn").textContent=MD[cfg.md].n;$("mdd").textContent=mdTx(cfg.md,"d");
   const dly=cfg.md==="daily";$("dly").hidden=!dly;$("opt").hidden=dly;if(dly)dlyUI();
   $("szs").innerHTML=SZK.map(k=>'<button class="len'+(k===szE(cfg.md,cfg.sz)?" on":"")+(hasZ(cfg.md,k)?"":" off")+'" data-s="'+k+'"'+(hasZ(cfg.md,k)?"":" disabled")+">"+SZ[k].n+"<small>"+szOf(cfg.md,k).join("×")+"</small></button>").join("");
   $("lvs").innerHTML=LVK.map(k=>'<button class="len'+(k===cfg.lv?" on":"")+'" data-l="'+k+'">'+dia(k,12)+LV[k]+"</button>").join("");
   const sv=loadGame();$("ct").hidden=!sv;
-  if(sv)$("ct").innerHTML="Weiterspielen<small>"+(sv.p.day?"Tagesrätsel · ":"")+(sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
-  $("go").textContent=dly?"Tagesrätsel starten":"Neues Spiel";
+  if(sv)$("ct").innerHTML=$t("Weiterspielen")+"<small>"+(sv.p.day?$t("Tagesrätsel")+" · ":"")+(sv.p.mode!=="classic"?MD[sv.p.mode].n+" · ":"")+SZ[sv.sz].n+" · "+LV[sv.lv]+" · "+fmt(sv.el)+"</small>";
+  $("go").textContent=dly?$t("Tagesrätsel starten"):$t("Neues Spiel");
   $("go").className=sv?"main ghost":"main"}
 // Tagesrätsel: card with today's type, and the days in a row up to today or yesterday
 function dLoad(){try{const o=JSON.parse(ls.get("to-daily"));if(o&&typeof o==="object"&&o.d)return o}catch(e){}return{d:{},streak:0,last:""}}
@@ -1221,7 +1240,7 @@ function dStreak(o){const t=dKey(),y=dKey(new Date(Date.now()-864e5));return o.l
 function dSolve(k,ms){const o=dLoad();if(o.d[k])return{first:false,o};o.d[k]={t:ms};
   const prev=dKey(new Date(new Date(k+"T12:00:00").getTime()-864e5));o.streak=o.last===prev?o.streak+1:1;o.last=k;ls.set("to-daily",JSON.stringify(o));return{first:true,o}}
 function dlyUI(){const k=dKey(),o=dLoad(),e=o.d[k],n=dStreak(o);
-  $("dly").innerHTML='<div class="dc"><div class="dt"><b>Heute, '+dTxt(k)+"</b><span>"+MD[dType(k)].n+" · Mittel</span><span"+(e?' class="ok"':"")+">"+(e?"Gelöst in "+fm1(e.t):"Noch nicht gelöst")+'</span></div></div><div class="ds"><span><i>'+n+"</i> "+(n===1?"Tag":"Tage")+" in Folge</span><span>"+Object.keys(o.d).length+" gelöst</span></div>"}
+  $("dly").innerHTML='<div class="dc"><div class="dt"><b>'+$t("Heute, {d}",{d:dTxt(k)})+"</b><span>"+MD[dType(k)].n+" · "+$t("Mittel")+"</span><span"+(e?' class="ok"':"")+">"+(e?$t("Gelöst in {t}",{t:fm1(e.t)}):$t("Noch nicht gelöst"))+'</span></div></div><div class="ds"><span>'+$n(n,"<i>{n}</i> Tag in Folge","<i>{n}</i> Tage in Folge")+"</span><span>"+$t("{n} gelöst",{n:Object.keys(o.d).length})+"</span></div>"}
 $("start").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="go"){newGame();return}
   if(b.id==="ct"){resume();return}
@@ -1238,7 +1257,7 @@ const calTag=(s,k=1)=>{const[x,y,w,h]=/viewBox="([^"]+)"/.exec(s)[1].split(" ").
   return s.replace(/<\/svg>$/,'<g transform="translate('+f(x+w/2+S*.09)+" "+f(y+h/2-S*.49)+") scale("+f(S*.4/22)+')"><rect width="22" height="22" rx="4" style="fill:#f4f1ea;stroke:#1b1c1e;stroke-width:1"/><path d="M.5 7V4A3.5 3.5 0 0 1 4 .5h14A3.5 3.5 0 0 1 21.5 4v3z" style="fill:#c9b17a;stroke:none"/><text x="11" y="18.5" style="font:700 11px Geist,sans-serif;text-anchor:middle;dominant-baseline:auto;letter-spacing:0;fill:#1b1c1e;stroke:none">'+new Date().getDate()+"</text></g></svg>")};
 function mini(m){const x=exP(m),s=boardSVG(x.p,x.g,x.st,{u:14,mini:1,hot:m==="schluss"?null:m==="einzel"?[x.p.lone,x.p.lone]:x.hot});return m==="daily"?calTag(s):s}
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),z=q.width/f.offsetWidth||1,fw=$("two").offsetWidth,l=$("mdl"),b=$("mdb"),u=$("mdu"),vh=innerHeight/z,ft=q.top/z;
-  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||"Spielvarianten")+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
+  u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+(t||$t("Spielvarianten"))+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfg.md?" on":"")+'" role="option" aria-selected="'+(k===cfg.md)+'" data-m="'+k+'"><span class="t"><b>'+MD[k].n+"</b><small>"+mdTx(k,"d")+"</small></span>"+mini(k)+"</button>").join("")+"</div></div>").join("");
   // Breite des Dialogs: die volle Spalte (wie der unterste Knopf), nicht das schmalere Feld
   // Opens above the field when it fits; otherwise it starts exactly at the safe top line and scrolls
   const top=safeTop(),bot=Math.max(8,parseFloat(getComputedStyle(document.body).paddingBottom)||0),gb=parseFloat(document.documentElement.style.getPropertyValue("--gapb"))||0,room=vh-top-bot;
@@ -1298,8 +1317,8 @@ let wk=null,wkBad=false,busy=false;
 function find(a,cb){const here=()=>setTimeout(()=>{let p=null;try{p=TO.gen(...a)}catch(e){console.error(e)}cb(p)},40);if(wkBad||!window.Worker)return here();
   try{if(!wk){const u=URL.createObjectURL(new Blob(["const TO=("+TOF+")();onmessage=e=>{let p=null;try{p=TO.gen(...e.data)}catch(_){}postMessage(p)}"],{type:"text/javascript"}));wk=new Worker(u)}
     wk.onmessage=e=>cb(e.data);wk.onerror=e=>{e.preventDefault&&e.preventDefault();wkBad=true;wk=null;here()};wk.postMessage(a)}catch(e){wkBad=true;wk=null;here()}}
-function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mittel":szE(cfg.md,cfg.sz),lv=dly?"mittel":cfg.lv,say=()=>toast(lv==="schwer"?"Schweres Rätsel wird gesucht …":"Rätsel wird erzeugt …");
-  busy=true;say();const iv=setInterval(say,1800),again=n=>find([cfg.md,szOf(cfg.md,sz),lv,(Math.random()*4294967296)>>>0],p=>!p&&n?again(n-1):done(p)),done=p=>{clearInterval(iv);busy=false;if(!p){toast("Kein Rätsel gefunden, bitte nochmal versuchen");return}setup(p,sz,lv,null,0,0);toast("Rätsel bereit"+zTip("to-zn"))};
+function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mittel":szE(cfg.md,cfg.sz),lv=dly?"mittel":cfg.lv,say=()=>toast(lv==="schwer"?$t("Schweres Rätsel wird gesucht …"):$t("Rätsel wird erzeugt …"));
+  busy=true;say();const iv=setInterval(say,1800),again=n=>find([cfg.md,szOf(cfg.md,sz),lv,(Math.random()*4294967296)>>>0],p=>!p&&n?again(n-1):done(p)),done=p=>{clearInterval(iv);busy=false;if(!p){toast($t("Kein Rätsel gefunden, bitte nochmal versuchen"));return}setup(p,sz,lv,null,0,0);toast($t("Rätsel bereit")+zTip("to-zn"))};
   if(dly)setTimeout(()=>{let p=null;try{p=makeDaily(dKey())}catch(e){console.error(e)}done(p)},40);
   else again(4)}
 function setup(p,sz,lv,state,el,hn,pz){
@@ -1314,7 +1333,7 @@ function render(out,anim){
   const bd=$("brd");calcCS();bd.innerHTML=boardSVG(P,G,st,{u:CS,sel,bad,won,out,way,anim});
   const sv=bd.querySelector("svg"),L=layOf(P);sv.setAttribute("width",Math.round(CS*L.W));sv.setAttribute("height",Math.round(CS*L.H));
   const k=st.r.length,n=P.sol.length;
-  gsHead(P.day?"Tagesrätsel":gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),"<b>"+k+"</b> von "+n+" Paaren",k/n);
+  gsHead(P.day?$t("Tagesrätsel"):gMd==="classic"?"":MD[gMd].n,(P.day&&gMd!=="classic"?MD[gMd].n:LV[gLv])+" · "+dimTx(P),$t("<b>{k}</b> von {n} Paaren",{k,n}),k/n);
   // "Prüfen" turns gold when nothing can be taken away any more and the board is not empty
   $("ck").classList.toggle("due",!won&&stuck());
   // After "Prüfen" found a wrong pair: the ring stays until "Zurück" has reached it
@@ -1335,11 +1354,11 @@ function tapCell(c){if(P.wall&&P.wall[c])return;if(c<0||P.v[c]==null||O[c]){if(s
   hist.push(cp(st));const a=sel,had=st.n.some(q=>same(q,a,c));
   // A number can only be noted with one partner
   st.n=st.n.filter(q=>!q.includes(a)&&!q.includes(c));if(!had)st.n.push([a,c]);sel=-1;render();save();
-  if(!had&&(a===P.last||c===P.last)&&TO.free(e,O))toast("Die Zahl im Ring geht als letzte. Das Paar ist vorgemerkt");else noteTip(had)}
+  if(!had&&(a===P.last||c===P.last)&&TO.free(e,O))toast($t("Die Zahl im Ring geht als letzte. Das Paar ist vorgemerkt"));else noteTip(had)}
 // Every new note says why the pair stays (Jo, 2026-12-26: every time, not only the first times)
-function noteTip(had){if(!had)toast("Noch keine freie Sicht: Das Paar ist vorgemerkt")}
+function noteTip(had){if(!had)toast($t("Noch keine freie Sicht: Das Paar ist vorgemerkt"))}
 function take(a,b){hist.push(cp(st));const q=[a,b];st.r=[...st.r,q];st.n=st.n.filter(z=>!z.includes(a)&&!z.includes(b));sel=-1;bad=null;render(q);save();fin();
-  if(!won&&stuck())toast("Kein Paar hat mehr freie Sicht. „Prüfen“ zeigt, woran es liegt")}
+  if(!won&&stuck())toast($t("Kein Paar hat mehr freie Sicht. „Prüfen“ zeigt, woran es liegt"))}
 // One finger moves the enlarged board, a tap chooses
 const ZG={area:$("bd"),tile:document.querySelector("#bd .gs-tile"),brd:$("brd"),ok:()=>!!P&&!won&&!pzAt&&(gSz==="gross"||gSz==="mega"),one:()=>true,
   stop(){drag=null}};
@@ -1361,7 +1380,7 @@ function zAt(k,x,y,x0,y0){k=Math.max(1,Math.min(ZMAX,k));const f=k/zk;zSet(k,x-(
 // A part of the board (layout px) comes into view, for hints and arrow keys
 function zShow(l,t,r,b){if(zk<=1)return;const m=8,f=(z,p,q,len)=>p*zk+z<m?m-p*zk:q*zk+z>len-m?len-m-q*zk:z;zSet(zk,f(zx,l,r,ZG.brd.offsetWidth),f(zy,t,b,ZG.brd.offsetHeight))}
 // The first games point to the zoom
-function zTip(k){const n=+ls.get(k)||0;if(!zOk()||n>2)return"";ls.set(k,n+1);return" · mit zwei Fingern vergrößern"}
+function zTip(k){const n=+ls.get(k)||0;if(!zOk()||n>2)return"";ls.set(k,n+1);return" · "+$t("mit zwei Fingern vergrößern")}
 const zHold=()=>zp.forEach((_,id)=>{try{ZG.area.setPointerCapture(id)}catch(e){}});
 ZG.area.addEventListener("pointerdown",e=>{if(!zOk())return;if(e.isPrimary)zp.clear();if(!zp.size){zmv=false;z1=ZG.one(e);ZG.start&&ZG.start()}
   zp.set(e.pointerId,[e.clientX,e.clientY]);if(zp.size===2){if(!zmv)ZG.stop();zmv=true;zHold()}},true);
@@ -1381,30 +1400,33 @@ $("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||drag||zp.size>1||!e
 addEventListener("pointerup",e=>{if(!e.isPrimary||!drag)return;const d=drag;drag=null;if(!won&&!pzAt&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<22)tapCell(d.c)});
 addEventListener("pointercancel",()=>{drag=null});
 $("un").onclick=()=>{if(won||pzAt||!hist.length)return;const m=mark;st=hist.pop();sel=-1;bad=null;render();save();
-  if(m)toast(mark?"Noch "+times(backN())+" „Zurück“":"Geschafft: Ab hier geht es wieder auf")};
+  if(m)toast(mark?$n(backN(),"Noch einmal „Zurück“","Noch {n}-mal „Zurück“"):$t("Geschafft: Ab hier geht es wieder auf"))};
 // How many taps on "Zurück" lead to before the first wrong pair (noted pairs are steps too)
-const backN=()=>{let k=1;while(k<hist.length&&wrongAt(hist[hist.length-k])>=0)k++;return k},times=k=>k===1?"einmal":k+"-mal";
+const backN=()=>{let k=1;while(k<hist.length&&wrongAt(hist[hist.length-k])>=0)k++;return k};
 // The first pair that does not belong together, -1 = everything still works out
 const wrongAt=(s=st)=>s.r.findIndex(([a,b])=>P.mate[a]!==b);
 // Hint (+30 s): takes back everything from the first wrong pair on; otherwise it takes away the easiest pair and says why it is certain
 $("hi").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt();sel=-1;bad=null;mark=false;hints++;t0-=30000;penFx();tickT();
   st.n=st.n.filter(([a,b])=>P.mate[a]===b);
-  if(i>=0){hist.push(cp(st));st.r=st.r.slice(0,i);render();save();return toast("Zurück bis vor das erste falsche Paar")}
+  if(i>=0){hist.push(cp(st));st.r=st.r.slice(0,i);render();save();return toast($t("Zurück bis vor das erste falsche Paar"))}
   const q=TO.next(P,G,O);if(!q)return;{const L=layOf(P),x=c=>L.X(c)*CS,y=c=>L.Y(c)*CS,m=CS*.6;zShow(Math.min(x(q.a),x(q.b))-m,Math.min(y(q.a),y(q.b))-m,Math.max(x(q.a),x(q.b))+m,Math.max(y(q.a),y(q.b))+m)}
-  take(q.a,q.b);if(!won)toast(q.one>=0&&P.v[q.a]!==P.v[q.b]?"Diese "+P.v[q.one]+" hatte nur noch einen Partner":P.v[q.a]+" und "+P.v[q.b]+" gehören zusammen",2600)};
+  take(q.a,q.b);if(!won)toast(q.one>=0&&P.v[q.a]!==P.v[q.b]?$t("Diese {z} hatte nur noch einen Partner",{z:P.v[q.one]}):$t("{a} und {b} gehören zusammen",{a:P.v[q.a],b:P.v[q.b]}),2600)};
 function penFx(){const p=$("pen"),t=$("tm");[p,t].forEach(e=>e.classList.remove("on","bump"));void p.offsetWidth;p.classList.add("on");t.classList.add("bump");clearTimeout(penFx.k);penFx.k=setTimeout(()=>{p.classList.remove("on");t.classList.remove("bump")},1800)}
 // Check: does the board still work out? Red: the numbers whose partner is gone, and noted pairs that don't belong together. Costs no time
 $("ck").onclick=()=>{if(won||pzAt||!P)return;const i=wrongAt(),nb=st.n.filter(([a,b])=>P.mate[a]!==b);sel=-1;bad=new Set(nb.flat());mark=i>=0;
   if(i>=0)for(let c=0;c<G.n;c++)if(P.v[c]!=null&&!O[c]&&P.mate[c]>=0&&O[P.mate[c]])bad.add(c);
   render();
-  toast(i>=0?(i===st.r.length-1?"Das letzte Paar":"Paar "+(i+1))+" war falsch. Tippe "+times(backN())+" auf „Zurück“":nb.length?(nb.length===1?"Ein vorgemerktes Paar gehört":nb.length+" vorgemerkte Paare gehören")+" nicht zusammen":st.r.length||st.n.length?"Bisher stimmt alles, es geht noch auf":"Du hast noch keinen Zug gemacht",3200)};
+  toast(i>=0?(i===st.r.length-1?$t("Das letzte Paar war falsch."):$t("Paar {n} war falsch.",{n:i+1}))+" "+$n(backN(),"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“"):nb.length?$n(nb.length,"Ein vorgemerktes Paar gehört nicht zusammen","{n} vorgemerkte Paare gehören nicht zusammen"):st.r.length||st.n.length?$t("Bisher stimmt alles, es geht noch auf"):$t("Du hast noch keinen Zug gemacht"),3200)};
 function fin(){if(won||st.r.length<P.sol.length)return;won=true;sel=-1;bad=null;zOff();tEnd=Date.now();drag=null;render(null,true);ls.del("to-game");
   const ms=tEnd-t0,k="to-n-"+gLv,b="to-b-"+gLv;ls.set(k,(+ls.get(k)||0)+1);if(!(+ls.get(b))||ms<+ls.get(b))ls.set(b,ms);STAT.add({m:P.day?"daily":gMd,z:gSz,l:gLv,t:ms});
   const dr=P.day?dSolve(P.day,ms):null,hm=P.day?"daily":gMd,hkey=hk(hm,gSz),rank=dr&&!dr.first?0:hsAdd({l:gLv,w:P.size[0],h:P.size[1],m:gMd,t:ms,d:Date.now(),k:hints},hkey);hsCur=gSz;hsMd=hm;
-  const tip=hints?" mit "+hints+(hints===1?" Tipp":" Tipps"):"",n=dr&&dStreak(dr.o);
-  const html='<div class="hh"><h2>Geschafft!</h2><button class="hx">✕</button></div><p>'+(P.day?"Tagesrätsel vom "+dTxt(P.day)+" ("+MD[gMd].n+") gelöst in <b>"+fm1(ms)+"</b>"+tip+"."+(dr.first?" Serie: "+n+(n===1?" Tag":" Tage")+" in Folge.":" Gewertet wird nur die erste Lösung des Tages."):(gMd==="einzel"?"Nur der Einzelgänger ist übrig":"Das Feld ist leer")+" ("+(gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P)+", Stufe "+LV[gLv]+") in <b>"+fm1(ms)+"</b>"+tip+".")+"</p>"+(rank?'<div class="nhs">Neuer Highscore · Platz '+rank+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">Neues Rätsel</button>')+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+"Zur Startseite</button>";
+  const n=dr&&dStreak(dr.o),t=fm1(ms),D={d:P.day&&dTxt(P.day),v:MD[gMd].n,t},W={wo:(gMd!=="classic"?MD[gMd].n+", ":"")+SZ[gSz].n+" "+dimTx(P),stufe:LV[gLv],t};
+  const say=P.day?(hints?$n(hints,"Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipp.","Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.",D):$t("Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.",D))+" "+(dr.first?$n(n,"Serie: {n} Tag in Folge.","Serie: {n} Tage in Folge."):$t("Gewertet wird nur die erste Lösung des Tages."))
+    :gMd==="einzel"?hints?$n(hints,"Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipp.","Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.",W):$t("Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.",W)
+    :hints?$n(hints,"Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipp.","Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.",W):$t("Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.",W);
+  const html='<div class="hh"><h2>'+$t("Geschafft!")+'</h2><button class="hx">✕</button></div><p>'+say+"</p>"+(rank?'<div class="nhs">'+$t("Neuer Highscore")+" · "+$t("Platz {n}",{n:rank})+" · "+hsName(hm,gSz)+"</div>"+hsTable(hm,gSz,rank-1)+'<div style="height:6px"></div>':"")+(P.day?"":'<button class="main" id="nw">'+$t("Neues Rätsel")+"</button>")+'<button class="main'+(P.day?"":" ghost")+'" id="cf">'+HOME_SVG+$t("Zur Startseite")+"</button>";
   const my=gid;clearTimeout(finT);
-  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:"Gelöst",w:fmt(ms),nw:P.day?"":"Neues Rätsel"})},350)})}
+  fireworks(()=>{finT=setTimeout(()=>{if(gid!==my||$("app").hidden)return;endOn(html,{l:$t("Gelöst"),w:fmt(ms),nw:P.day?"":$t("Neues Rätsel")})},350)})}
 // ---- Saving the running game ----
 function save(){if(!P||won)return;ls.set("to-game",JSON.stringify({p:P,sz:gSz,lv:gLv,st,h:hist.slice(-120),el:(pzAt||Date.now())-t0,k:hints,pz:pzAt?1:0}))}
 function loadGame(){try{const g=JSON.parse(ls.get("to-game"));if(g&&g.p&&MD[g.p.mode]&&SZ[g.sz]&&LV[g.lv]&&g.st&&Array.isArray(g.st.r)&&Array.isArray(g.st.n)&&Array.isArray(g.p.sol))return g}catch(e){}return null}
@@ -1418,7 +1440,7 @@ function showM(h){$("mb").classList.remove("hlp");$("mb").innerHTML=h;$("mo").hi
 // Nach Spielende: Ergebnisleiste (öffnet das Ergebnisfenster wieder) und Knöpfe „Startseite“ / „Neues Rätsel“ statt der Tasten
 const HOME_SVG=IC("home",20);
 let endHtml="";
-function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"+o.w+"</b><span>▲ Ergebnis</span>";
+function endOn(html,o){endHtml=html;$("res").innerHTML="<span>"+o.l+"</span><b>"+o.w+"</b><span>▲ "+$t("Ergebnis")+"</span>";
   $("fina").hidden=!o.nw;$("fina").textContent=o.nw||"";$("finh").classList.toggle("ghost",!!o.nw);
   $("app").classList.add("end");$("endb").hidden=false;fitK="";fit();endOpen()}
 function endOff(){$("app").classList.remove("end");$("endb").hidden=true}
@@ -1434,7 +1456,7 @@ function thSet(t){const r=document.documentElement;
   $("mdd").textContent=mdTx(cfg.md,"d");
   document.querySelectorAll(".tho").forEach(o=>{const on=o.dataset.th===t;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
 // Einstellungen (Zahnrad unten links auf der Startseite): Weg zu den gemeinsamen Einstellungen
-function settings(){showM('<div class="hh"><h2>Einstellungen</h2><button class="hx">✕</button></div><p class="thn">Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.</p><a class="main ghost" id="setd" href="../#einstellungen-to">Darstellung und Uhr</a><button class="main" id="xok">Fertig</button>');thSet(thGet())}
+function settings(){showM('<div class="hh"><h2>'+$t("Einstellungen")+'</h2><button class="hx">✕</button></div><p class="thn">'+$t("Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.")+'</p><a class="main ghost" id="setd" href="../#einstellungen-to">'+$t("Darstellung und Uhr")+'</a><button class="main" id="xok">'+$t("Fertig")+"</button>");thSet(thGet())}
 $("xs0").onclick=settings;$("bk").onclick=()=>pzHome();
 // Anleitung: kleine Symbole links neben jeder Zeile
 const hSv=(h,w=1)=>'<svg viewBox="'+-w/2+' -.5 '+w+' 1" width="44" height="'+Math.min(40,Math.round(44/w))+'">'+h+"</svg>",hT=(n,x,k)=>tileS(false,x,0,"tc"+k,.05)+'<text class="tx'+k+'" x="'+x+'" y=".17">'+n+"</text>",hL=(a,b,k)=>'<path class="tn'+k+'" d="M'+a+" 0H"+b+'"/>';
@@ -1536,22 +1558,22 @@ if(most())when($("hp0"),()=>!$("start").hidden&&count()<most(),hello)}
 // ---- End of the pointer to the help ----
 // The pictures of the help: always the small example of Klassisch, drawn like the board
 function helpData(){const X=exP("classic"),p=X.p,g=X.g,L=layOf(p),F=c=>[L.X(c)/L.W,L.Y(c)/L.H],B=(r,o,n=[])=>boardSVG(p,g,{r,n},Object.assign({u:40},o)),g1=[[1,2]],all=p.sol,gold=HELP.gold();
-  return{goal:["Räume das Feld leer: Nimm immer zwei Zahlen weg, die zusammen 10 ergeben und sich sehen.","Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.","Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.","<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück."],
+  return{goal:[$t("Räume das Feld leer: Nimm immer zwei Zahlen weg, die zusammen 10 ergeben und sich sehen."),$t("Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen."),$t("Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an."),$t("<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.")],
     ex:boardSVG(p,g,X.st,{u:40,hot:X.hot}),vp:mini,vr:k=>mdTx(k,"r"),vx:k=>(q=>boardSVG(q.p,q.g,q.st,{u:40,hot:k==="schluss"?null:k==="einzel"?[q.p.lone,q.p.lone]:q.hot}))(exP(k)),
-    how:"Tippe zwei Zahlen nacheinander an. Passen sie und sehen sie sich, verschwinden beide.",
-    ops:[{ic:hSv(hT(3,-.5," se")+hT(7,.5," pv"),2),n:"Paar wegnehmen",s:"Zwei Zahlen nacheinander antippen",
-        film:{st:[{b:B([]),t:"Welche zwei Zahlen ergeben 10 und sehen sich?"},{b:B([],{sel:1}),p:F(1),t:"Tippe auf die 3. Blau sind alle Zahlen, die dazu passen. Gefüllt heißt: freie Sicht."},{b:B(g1),p:F(2),t:"Tippe auf die 7. Beide verschwinden."},{b:B(g1,{sel:0}),p:F(0),t:"Jetzt sehen sich die beiden Fünfen am Rand."},{b:B([[1,2],[0,3]]),p:F(3),t:"Auch dieses Paar kann weg."}]}},
-      {ic:hSv(hL(-.5,.5," tf")+hT(3,-.5," nt")+hT(7,.5," nt"),2),n:"Paar vormerken",s:"Wenn noch etwas dazwischensteht",
-        film:{st:[{b:B([],{sel:0}),p:F(0),t:"Diese 5 passt zur 5 rechts, aber dazwischen stehen noch Zahlen. Ein blauer Rand zeigt das."},{b:B([],{},[[0,3]]),p:F(3),t:"Tippe die andere trotzdem an. Eine feine Linie merkt sich das Paar."},{b:B(g1,{},[[0,3]]),t:"Ist der Weg frei, wird die Linie kräftig."},{b:B([],{},[]),t:"Tippst du beide noch einmal an, ist die Vormerkung wieder weg."}]}},
-      {ic:IC("undo",30),n:"Zurückgehen",s:"Wenn eine Zahl allein bleibt",
-        film:{keys:[IC("undo",20)],st:[{b:B(all.slice(0,3)),t:"Eine Zahl bleibt allein übrig? Dann war ein Paar vorher falsch."},{b:B(all.slice(0,2)),k:0,t:"Tippe auf Zurück. Das letzte Paar ist wieder da."},{b:B(all.slice(0,1)),k:0,t:"Du kannst beliebig weit zurückgehen."}]}}],
+    how:$t("Tippe zwei Zahlen nacheinander an. Passen sie und sehen sie sich, verschwinden beide."),
+    ops:[{ic:hSv(hT(3,-.5," se")+hT(7,.5," pv"),2),n:$t("Paar wegnehmen"),s:$t("Zwei Zahlen nacheinander antippen"),
+        film:{st:[{b:B([]),t:$t("Welche zwei Zahlen ergeben 10 und sehen sich?")},{b:B([],{sel:1}),p:F(1),t:$t("Tippe auf die 3. Blau sind alle Zahlen, die dazu passen. Gefüllt heißt: freie Sicht.")},{b:B(g1),p:F(2),t:$t("Tippe auf die 7. Beide verschwinden.")},{b:B(g1,{sel:0}),p:F(0),t:$t("Jetzt sehen sich die beiden Fünfen am Rand.")},{b:B([[1,2],[0,3]]),p:F(3),t:$t("Auch dieses Paar kann weg.")}]}},
+      {ic:hSv(hL(-.5,.5," tf")+hT(3,-.5," nt")+hT(7,.5," nt"),2),n:$t("Paar vormerken"),s:$t("Wenn noch etwas dazwischensteht"),
+        film:{st:[{b:B([],{sel:0}),p:F(0),t:$t("Diese 5 passt zur 5 rechts, aber dazwischen stehen noch Zahlen. Ein blauer Rand zeigt das.")},{b:B([],{},[[0,3]]),p:F(3),t:$t("Tippe die andere trotzdem an. Eine feine Linie merkt sich das Paar.")},{b:B(g1,{},[[0,3]]),t:$t("Ist der Weg frei, wird die Linie kräftig.")},{b:B([],{},[]),t:$t("Tippst du beide noch einmal an, ist die Vormerkung wieder weg.")}]}},
+      {ic:IC("undo",30),n:$t("Zurückgehen"),s:$t("Wenn eine Zahl allein bleibt"),
+        film:{keys:[IC("undo",20)],st:[{b:B(all.slice(0,3)),t:$t("Eine Zahl bleibt allein übrig? Dann war ein Paar vorher falsch.")},{b:B(all.slice(0,2)),k:0,t:$t("Tippe auf Zurück. Das letzte Paar ist wieder da.")},{b:B(all.slice(0,1)),k:0,t:$t("Du kannst beliebig weit zurückgehen.")}]}}],
     zb:B(g1),
-    signs:[[hSv(hT(3,0," se")),"<b>Gewählt:</b> Diese Zahl hast du angetippt."],[hSv(hT(7,0," pv")),"<b>Blau gefüllt:</b> passt und hat freie Sicht. Nur ein blauer Rand heißt: Es steht noch etwas dazwischen."],
-      [hSv(hT(6,0," vi")),"<b>Tipp zum Planen:</b> Hat eine Zahl nur einen möglichen Partner, gehören die beiden sicher zusammen."],[hSv(hT(4,-.5," vi")+hT(9,.5,""),2),"<b>Tipp zur Reihenfolge:</b> Steht etwas im Weg, muss es zuerst weg, mit seinem eigenen Partner."]],
-    undo:"nimmt einen Schritt zurück, beliebig oft.",
-    keys:[[IC("tip",24),"<b>Tipp</b> nimmt ein sicheres Paar weg oder geht vor das erste falsche Paar zurück. Er kostet 30 Sekunden."],[IC("check",24),"<b>Prüfen</b> sagt dir, ob das Feld noch aufgeht, und sonst, wie oft du auf Zurück tippen musst. Die Taste wird "+gold+", wenn kein Paar mehr freie Sicht hat."]],
-    lv:["Am Anfang gibt es kaum falsche Paare mit freier Sicht.","Mehr falsche Paare locken. Suche Zahlen, die nur einen Partner haben.","Viele falsche Paare. Du musst auch erkennen, welche Paare sich gegenseitig den Weg versperren."],
-    end:"In jedem Rätsel ist eindeutig, welche Zahlen zusammengehören. Du findest es ohne Raten heraus."}}
+    signs:[[hSv(hT(3,0," se")),$t("<b>Gewählt:</b> Diese Zahl hast du angetippt.")],[hSv(hT(7,0," pv")),$t("<b>Blau gefüllt:</b> passt und hat freie Sicht. Nur ein blauer Rand heißt: Es steht noch etwas dazwischen.")],
+      [hSv(hT(6,0," vi")),$t("<b>Tipp zum Planen:</b> Hat eine Zahl nur einen möglichen Partner, gehören die beiden sicher zusammen.")],[hSv(hT(4,-.5," vi")+hT(9,.5,""),2),$t("<b>Tipp zur Reihenfolge:</b> Steht etwas im Weg, muss es zuerst weg, mit seinem eigenen Partner.")]],
+    undo:$t("nimmt einen Schritt zurück, beliebig oft."),
+    keys:[[IC("tip",24),$t("<b>Tipp</b> nimmt ein sicheres Paar weg oder geht vor das erste falsche Paar zurück. Er kostet 30 Sekunden.")],[IC("check",24),$t("<b>Prüfen</b> sagt dir, ob das Feld noch aufgeht, und sonst, wie oft du auf Zurück tippen musst. Die Taste wird {gold}, wenn kein Paar mehr freie Sicht hat.",{gold})]],
+    lv:[$t("Am Anfang gibt es kaum falsche Paare mit freier Sicht."),$t("Mehr falsche Paare locken. Suche Zahlen, die nur einen Partner haben."),$t("Viele falsche Paare. Du musst auch erkennen, welche Paare sich gegenseitig den Weg versperren.")],
+    end:$t("In jedem Rätsel ist eindeutig, welche Zahlen zusammengehören. Du findest es ohne Raten heraus.")}}
 const help=()=>HELP.open(helpData());
 $("hp").onclick=$("hp0").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;
@@ -1565,10 +1587,10 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 function hsLoad(k){try{const a=JSON.parse(ls.get("to-hs-"+k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function hsAdd(e,k){const a=hsLoad(k);let i=a.findIndex(x=>e.t<x.t);if(i<0)i=a.length;if(i>=HS_N)return 0;a.splice(i,0,e);a.length=Math.min(a.length,HS_N);ls.set("to-hs-"+k,JSON.stringify(a));return i+1}
 function fm1(ms){const q=Math.floor(Math.max(0,+ms||0)/100),t=Math.floor(q/10);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+"."+q%10}
-function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})}
-const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),one:m=>m==="daily",ok:hasZ,list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("to-hs-"+hk(m,z),"[]"),name:(m,z)=>"Bestenliste "+hsName(m,z),icon:m=>mini(m),
-  main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+(e.k>1?" Tipps":" Tipp"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+e.k+" T.":""),
-  best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:"Bestzeiten aller Spielvarianten. Tippen öffnet die Liste."};
+function fd(d){const x=new Date(+d);return isNaN(x)?"–":x.toLocaleDateString(TXT.loc,{day:"2-digit",month:"2-digit",year:"2-digit"})}
+const HL={z0:"mittel",sizes:SZK.map(k=>[k,SZ[k].n]),one:m=>m==="daily",ok:hasZ,list:(m,z)=>hsLoad(hk(m,z)).slice(0,HS_N),clear:(m,z)=>ls.set("to-hs-"+hk(m,z),"[]"),name:(m,z)=>$t("Bestenliste {name}",{name:hsName(m,z)}),icon:m=>mini(m),
+  main:e=>fm1(e.t),sub:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+$n(e.k,"{n} Tipp","{n} Tipps"):""),pod:e=>(LV[e.l]?dia(e.l,11)+LV[e.l]:"")+(e.k?" · "+$t("{n} T.",{n:e.k}):""),
+  best:e=>fm1(e.t).replace(/^0/,"").slice(0,-2),cap:$t("Bestzeiten aller Spielvarianten. Tippen öffnet die Liste.")};
 // ---- High score lists (the same block in every game; Jo, 2026-12-24). What differs is in HL above it.
 // This only reads the stored lists. They change in hsAdd() (new entry) and HL.clear() (reset after a question), nowhere else.
 let hsRs=false,hsCur=HL.z0,hsMd="classic",hsPk=false,hsAsk=false;
@@ -1582,20 +1604,20 @@ const BL=(()=>{
     return el("bl-r"+(i===hl?" hl":""),e,i,m,z,"",v=>'<span class="bl-k p'+(i+1)+'">'+(i+1)+"</span><span><b>"+HL.main(e,m)+"</b>"+(s?"<small>"+s+"</small>":"")+'</span><span class="bl-e">'+(r?"<b>"+r+"</b>":"")+fd(e.d)+"</span>"+v)};
   const rows=(a,from,m,z,hl,sm)=>'<div class="bl-l'+(sm?" hst sm":"")+(HL.tap&&a.slice(from).some(e=>HL.tap(e,m))?" go":"")+'">'+a.map((e,i)=>i<from?"":row(e,i,m,z,hl)).join("")+"</div>";
   const podium=(a,m,z)=>'<div class="bl-p">'+[1,0,2].map(i=>{const e=a[i];if(!e)return"<div></div>";const t=HL.main(e,m),s=HL.pod(e,m);
-    return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="Platz '+(i+1)+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
+    return el(i?"":"f",e,i,m,z,' style="--n:'+len(t)+";--k:"+len(s)+'" aria-label="'+$t("Platz {n}",{n:i+1})+'"',v=>"<b>"+t+"</b><small>"+(s||"&nbsp;")+'</small><i style="height:'+[64,53,43][i]+"px;background:var(--bl-"+(i+1)+");color:var(--bl-"+(i+1)+'x)">'+(i+1)+"<u>"+fd(e.d)+v+"</u></i>")}).join("")+"</div>";
   function list(){const m=hsMd,z=hsCur,a=HL.list(m,z);
-    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+MDK.length+" <span>Spielvarianten</span>"+DN+"</span>")+"</button>"
+    return'<div class="bl-c"><button class="bl-t" data-bp="1"'+(MDK.length<2?" disabled":"")+'><span class="bl-i" aria-hidden="true">'+HL.icon(m)+"</span><b>"+MD[m].n+"</b>"+(MDK.length<2?"":'<span class="bl-n">'+$t("{n} <span>Spielvarianten</span>",{n:MDK.length})+DN+"</span>")+"</button>"
       +(one(m)?"":'<div class="bl-z"><div>'+Z.map(([k,n])=>'<button data-bz="'+k+'"'+(k===z?' class="on" aria-pressed="true"':"")+(ok(m,k)?"":" disabled")+">"+n+"</button>").join("")+"</div></div>")+"</div>"
-      +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">Noch keine Einträge</div>')
-      +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">Die Liste „'+HL.name(m,z)+'“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.<div class="hsb2"><button class="main ghost" id="hsno">Abbrechen</button><button class="main dng" id="hsyes">Ja, zurücksetzen</button></div></div>':'<button class="bl-a" id="hsrst">Liste zurücksetzen</button>')}
+      +(a.length?podium(a,m,z)+(HL.tap&&a.some(e=>HL.tap(e,m))?'<div class="bl-h">'+HL.tip(m)+"</div>":"")+(a.length>3?rows(a,3,m,z,-1):"")+(HL.note?'<div class="bl-h">'+HL.note(m)+"</div>":""):'<div class="bl-0">'+$t("Noch keine Einträge")+"</div>")
+      +(!hsRs||!a.length?"":hsAsk?'<div class="bl-q">'+$t("Die Liste „{name}“ wirklich komplett löschen? Das lässt sich nicht rückgängig machen. Die anderen Listen bleiben erhalten.",{name:HL.name(m,z)})+'<div class="hsb2"><button class="main ghost" id="hsno">'+$t("Abbrechen")+'</button><button class="main dng" id="hsyes">'+$t("Ja, zurücksetzen")+'</button></div></div>':'<button class="bl-a" id="hsrst">'+$t("Liste zurücksetzen")+"</button>")}
   const pick=()=>'<div class="bl-h">'+HL.cap+'</div><div class="bl-w">'+MDK.map(m=>'<div class="bl-o'+(m===hsMd?" on":"")+'"><button class="bl-i" data-bm="'+m+'" tabindex="-1" aria-hidden="true">'+HL.icon(m)+'</button><button class="bl-pn" data-bm="'+m+'">'+MD[m].n+'</button><div class="bl-g'+(Z.length>5?" w":"")+'">'
-    +(one(m)?[[hsCur,"Alle Tage"]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
-  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?"Spielvariante wählen":"Bestenliste";$("hsx").setAttribute("aria-label",hsPk?"Zurück zur Bestenliste":"Schließen");b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
+    +(one(m)?[[hsCur,$t("Alle Tage")]]:Z).map(([k,n])=>{const e=HL.list(m,k)[0],t=e?HL.best(e,m):"–";return'<button class="bl-pc'+(m===hsMd&&k===hsCur?" on":"")+(e?"":" no")+'" data-bm="'+m+'" data-bz="'+k+'" style="--n:'+len(t)+'"'+(ok(m,k)?"":" disabled")+"><small>"+n+"</small><b>"+t+"</b></button>"}).join("")+"</div></div>").join("")+"</div>";
+  function draw(keep){const b=$("hsbody"),y=b.scrollTop;$("hst").textContent=hsPk?$t("Spielvariante wählen"):$t("Bestenliste");$("hsx").setAttribute("aria-label",hsPk?$t("Zurück zur Bestenliste"):$t("Schließen"));b.innerHTML=hsPk?pick():list();$("hs").hidden=false;b.scrollTop=keep?y:0;
     if(hsPk){const o=b.querySelector(".on");if(o)o.scrollIntoView({block:"nearest"})}}
   $("hs").onclick=e=>{const t=e.target,b=t.closest("button");if(t===$("hs")){$("hs").hidden=true;return}if(!b)return;const d=b.dataset;
     if(b.id==="hsx"){if(hsPk){hsPk=false;draw()}else $("hs").hidden=true}
     else if(b.id==="hsrst"||b.id==="hsno"){hsAsk=b.id==="hsrst";draw(true);const q=$("hsbody").lastElementChild;if(hsAsk)q.scrollIntoView({block:"nearest"})}
-    else if(b.id==="hsyes"){const n=HL.name(hsMd,hsCur);HL.clear(hsMd,hsCur);openHs(hsCur);toast("Liste „"+n+"“ zurückgesetzt")}
+    else if(b.id==="hsyes"){const n=HL.name(hsMd,hsCur);HL.clear(hsMd,hsCur);openHs(hsCur);toast($t("Liste „{name}“ zurückgesetzt",{name:n}))}
     else if(d.bp){hsPk=true;draw()}
     else if(d.bm||d.bz){const z=d.bz&&Z.find(x=>String(x[0])===d.bz);openHs(z?z[0]:hsCur,undefined,d.bm)}};
   // A tap on an entry, in the list or right after a game
@@ -1634,7 +1656,7 @@ function tickT(){const c=$("tm");
   const ic=won?"":pzAt?"p":"z";if(c.dataset.mi!==ic||!c.querySelector("span")){c.innerHTML=(ic?ic==="p"?MI_PLAY:MI_PZ:"")+"<span></span>";c.dataset.mi=ic}
   c.querySelector("span").textContent=fmt((tEnd||pzAt||Date.now())-t0)}
 function pzSet(on){if(on){if(pzAt||won||!P||$("app").hidden)return;pzAt=Date.now();drag=null;sel=-1;render()}else if(pzAt){t0+=Date.now()-pzAt;pzAt=0}else return;
-  $("app").classList.toggle("pz",!!pzAt);$("pzh").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?"Weiterspielen":"Spiel pausieren");tickT();save()}
+  $("app").classList.toggle("pz",!!pzAt);$("pzh").hidden=true;$("pz").hidden=!pzAt;$("tm").setAttribute("aria-label",pzAt?$t("Weiterspielen"):$t("Spiel pausieren"));tickT();save()}
 $("tm").onclick=()=>pzSet(!pzAt);
 $("pzb").onclick=()=>pzSet(false);
 // "Spiel abbrechen" in the pause and "Spiel beenden" in the question of the home button: drop the saved game and lead to the start screen; nothing is counted. The delay keeps a double tap from answering the question.
@@ -1664,7 +1686,7 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const WN_PIC={first:()=>{const x=exP("classic");return wP(boardSVG(x.p,x.g,x.st,{u:40,hot:x.hot}))}};
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"to-",now:()=>P&&P.day?"daily":gMd,lab:["Rätsel gelöst","Rätsel gelöst","gelöste Rätsel"],szT:"Spielgröße",sz:SZK.map(k=>[k,SZ[k].n]),lvT:"Schwierigkeit",lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
+const SX={p:"to-",now:()=>P&&P.day?"daily":gMd,lab:[$t("Rätsel gelöst"),$t("Rätsel gelöst##eins"),$t("gelöste Rätsel"),$t("gelöste Rätsel je Woche")],szT:$t("Spielgröße"),szZ:$t("Zeit je Spielgröße"),sz:SZK.map(k=>[k,SZ[k].n]),lvT:$t("Schwierigkeit"),lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
   lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK.filter(z=>hasZ(m,z))).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>LVK.map(l=>({l,n:+ls.get("to-n-"+l)||0,b:+ls.get("to-b-"+l)||0}))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
@@ -1697,42 +1719,43 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
     return{T,types,lv,du,sz:SX.sz.map(([k])=>by("z",k)),nd:T.n-du.reduce((x,t)=>x+t[1].n,0)}}
   // ---- Drawing ----
   const p2=n=>String(n).padStart(2,"0"),tm=ms=>{if(!ms||!isFinite(ms))return"–";const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?h+":"+p2(m)+":"+p2(s%60):m+":"+p2(s%60)};
-  const dur=ms=>{const m=Math.round(ms/6e4);return m<60?m+" Min.":m<600?Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":""):Math.round(m/60)+" Std."},num=n=>n.toLocaleString("de-DE"),avg=s=>s.k?s.s/s.k:0;
+  const sc=n=>$t("{n} Sek.",{n}),mn=n=>$t("{n} Min.",{n}),hr=n=>$t("{n} Std.",{n}),of=(a,b)=>$t("{a} von {b}",{a:num(a),b:num(b)});
+  const dur=ms=>{const m=Math.round(ms/6e4);return m<60?mn(m):m<600?hr(Math.floor(m/60))+(m%60?" "+mn(m%60):""):hr(Math.round(m/60))},num=n=>n.toLocaleString(TXT.loc),avg=s=>s.k?s.s/s.k:0;
   const card=(t,sub,h)=>'<section class="sx-c"><h3>'+t+(sub?"<small>"+sub+"</small>":"")+"</h3>"+h+"</section>";
   const say=L=>'role="img" aria-label="'+L.map(([n,v])=>n+": "+v).join(", ")+'"';
   const cols=L=>{const mx=Math.max(1,...L.map(x=>x[1]));return'<div class="sx-k" '+say(L)+">"+L.map(([,v])=>"<div>"+(v?num(v)+'<i style="height:'+Math.max(4,88*v/mx)+'px"></i>':"")+"</div>").join("")+'</div><div class="sx-l" aria-hidden="true">'+L.map(x=>"<span>"+x[0]+"</span>").join("")+"</div>"};
   // F: which of the three shades each part gets. A part too narrow for its number shows it in the legend only
   const bar=(L,F)=>{const n=L.reduce((x,y)=>x+y[1],0);return'<div class="sx-g" '+say(L)+">"+L.map(([,v],i)=>v?'<div class="'+(v/n<.13?"s":"")+'" style="flex:'+v+" 0 0;background:var(--sx-"+F[i]+");color:var(--sx-"+F[i]+'t)">'+(v/n<.13?"":num(v))+"</div>":"").join("")+'</div><div class="sx-e" aria-hidden="true">'+L.map(([a,v],i)=>'<span><i style="background:var(--sx-'+F[i]+')"></i>'+a+(v/n<.13?"<b>"+num(v)+"</b>":"")+"</span>").join("")+"</div>"};
   // The scale grows by factors, otherwise Klein would be a dot beside Mega
-  const TK=[[1e4,"10 Sek."],[3e4,"30 Sek."],[6e4,"1 Min."],[12e4,"2 Min."],[3e5,"5 Min."],[6e5,"10 Min."],[12e5,"20 Min."],[36e5,"1 Std."],[108e5,"3 Std."],[36e6,"10 Std."]];
+  const TK=[[1e4,sc(10)],[3e4,sc(30)],[6e4,mn(1)],[12e4,mn(2)],[3e5,mn(5)],[6e5,mn(10)],[12e5,mn(20)],[36e5,hr(1)],[108e5,hr(3)],[36e6,hr(10)]];
   const range=L=>{const lo=Math.log(Math.min(...L.map(x=>x[1].l))),hi=Math.log(Math.max(...L.map(x=>x[1].h||x[1].l))),X=t=>hi-lo<.01?50:100*(Math.log(t)-lo)/(hi-lo);let last=-99;
     const tk=hi-lo<.01?[]:TK.filter(([t])=>{const x=X(t);if(x<-12||x>118||x-last<(innerWidth<370?46:32))return false;last=x;return true});
     return'<div class="sx-r">'+L.map(([n,s])=>{const a=X(s.l),b=X(s.h||s.l),m=X(avg(s)||s.l),one=!(s.h>s.l);
-      return"<span>"+n+'</span><div role="img" aria-label="'+n+": "+tm(s.l)+(s.k?", Durchschnitt "+tm(avg(s))+", längste "+tm(s.h):"")+'"><u style="left:'+a+"%;width:"+(b-a)+'%"></u>'+(s.k||one?'<s style="left:'+m+'%"></s><em class="m" style="left:'+m+'%">'+(s.k?tm(avg(s)):"ab "+tm(s.l))+"</em>":"")+(one?"":'<em style="right:'+(100-a)+'%">'+tm(s.l)+'</em><em style="left:'+b+'%">'+tm(s.h)+"</em>")+"</div>"}).join("")
+      return"<span>"+n+'</span><div role="img" aria-label="'+n+": "+(s.k?$t("{a}, Durchschnitt {b}, längste {c}",{a:tm(s.l),b:tm(avg(s)),c:tm(s.h)}):tm(s.l))+'"><u style="left:'+a+"%;width:"+(b-a)+'%"></u>'+(s.k||one?'<s style="left:'+m+'%"></s><em class="m" style="left:'+m+'%">'+(s.k?tm(avg(s)):$t("ab {t}",{t:tm(s.l)}))+"</em>":"")+(one?"":'<em style="right:'+(100-a)+'%">'+tm(s.l)+'</em><em style="left:'+b+'%">'+tm(s.h)+"</em>")+"</div>"}).join("")
       +(tk.length?'<span></span><div class="sx-x" aria-hidden="true">'+tk.map(([t,n])=>'<span style="left:'+X(t)+'%">'+n+"</span>").join("")+"</div>":"")+"</div>"};
-  const times=s=>s.x?"Meiste Wörter "+s.x+" · Durchschnitt <b>"+(s.y/s.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b>":!s.l?"":s.k>1?tm(s.l)+" bis "+tm(s.h)+" · Durchschnitt <b>"+tm(avg(s))+"</b>":"Kürzeste Zeit <b>"+tm(s.l)+"</b>";
-  function body(){load();const V=view(flt),T=V.T,part=n=>n<T.n?num(n)+" von "+num(T.n):"";let h="";
-    const back=flt?'<section class="sx-c sx-o"><span class="sx-i" aria-hidden="true">'+SX.icon(flt)+"</span><div><b>"+MD[flt].n+"</b><small>"+MD[flt].d+'</small></div><button data-sx="all">Alle</button></section>':"";
-    if(!T.n)return back+'<section class="sx-c"><h3>Noch keine Zahlen</h3><p class="sx-p" style="border:0;margin:0;padding:0">Spiele eine Runde, dann erscheinen hier deine Diagramme.</p></section>';
-    h+='<section class="sx-c"><div class="sx-t"><b>'+num(T.n)+"</b><span>"+(T.n===1?SX.lab[1]:SX.lab[0])+"</span>"+(T.p>=6e4?"<small>"+dur(T.p)+" Spielzeit</small>":"")+"</div>"
-      +(flt&&T.x?'<div class="sx-m"><div><small>Meiste Wörter</small><b>'+T.x+"</b></div><div><small>Durchschnitt</small><b>"+(T.y/T.n).toLocaleString("de-DE",{maximumFractionDigits:1})+"</b></div></div>"
-      :'<div class="sx-m"><div><small>Kürzeste Zeit</small><b>'+tm(T.l)+"</b></div><div><small>Durchschnitt</small><b>"+tm(avg(T))+"</b></div><div><small>Längste Zeit</small><b>"+tm(T.h)+"</b></div></div>")+"</section>";
+  const times=s=>s.x?$t("Meiste Wörter {n} · Durchschnitt <b>{d}</b>",{n:s.x,d:(s.y/s.n).toLocaleString(TXT.loc,{maximumFractionDigits:1})}):!s.l?"":s.k>1?$t("{a} bis {b} · Durchschnitt <b>{d}</b>",{a:tm(s.l),b:tm(s.h),d:tm(avg(s))}):$t("Kürzeste Zeit <b>{t}</b>",{t:tm(s.l)});
+  function body(){load();const V=view(flt),T=V.T,part=n=>n<T.n?of(n,T.n):"";let h="";
+    const back=flt?'<section class="sx-c sx-o"><span class="sx-i" aria-hidden="true">'+SX.icon(flt)+"</span><div><b>"+MD[flt].n+"</b><small>"+MD[flt].d+'</small></div><button data-sx="all">'+$t("Alle")+"</button></section>":"";
+    if(!T.n)return back+'<section class="sx-c"><h3>'+$t("Noch keine Zahlen")+'</h3><p class="sx-p" style="border:0;margin:0;padding:0">'+$t("Spiele eine Runde, dann erscheinen hier deine Diagramme.")+"</p></section>";
+    h+='<section class="sx-c"><div class="sx-t"><b>'+num(T.n)+"</b><span>"+(T.n===1?SX.lab[1]:SX.lab[0])+"</span>"+(T.p>=6e4?"<small>"+$t("{t} Spielzeit",{t:dur(T.p)})+"</small>":"")+"</div>"
+      +(flt&&T.x?'<div class="sx-m"><div><small>'+$t("Meiste Wörter")+"</small><b>"+T.x+"</b></div><div><small>"+$t("Durchschnitt")+"</small><b>"+(T.y/T.n).toLocaleString(TXT.loc,{maximumFractionDigits:1})+"</b></div></div>"
+      :'<div class="sx-m"><div><small>'+$t("Kürzeste Zeit")+"</small><b>"+tm(T.l)+"</b></div><div><small>"+$t("Durchschnitt")+"</small><b>"+tm(avg(T))+"</b></div><div><small>"+$t("Längste Zeit")+"</small><b>"+tm(T.h)+"</b></div></div>")+"</section>";
     const sn=V.sz.reduce((x,s)=>x+s.n,0);
     if(sn&&!(flt&&SX.one&&SX.one[flt]))h+=card(SX.szT,part(sn)||SX.lab[2],cols(SX.sz.map(([,n],i)=>[n,V.sz[i].n])));
     const tl=SX.sz.map(([,n],i)=>[SX.szU?n+SX.szU:n,V.sz[i]]).filter(x=>x[1].l);
-    if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card("Zeit je "+SX.szT,"kürzeste, Durchschnitt, längste",range(tl));
+    if(tl.length&&!(flt&&SX.one&&SX.one[flt]))h+=card(SX.szZ,$t("kürzeste, Durchschnitt, längste"),range(tl));
     if(!flt){const L=V.types.filter(x=>x[1].n).sort((a,b)=>b[1].n-a[1].n),no=V.types.filter(x=>!x[1].n),S=all||L.length<7?L:L.slice(0,5),mx=L.length?L[0][1].n:1,vn=L.reduce((x,y)=>x+y[1].n,0);
-      if(L.length)h+=card("Spielvarianten",part(vn)||"nach Häufigkeit",S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
-        +(S.length<L.length?'<button class="sx-a" data-sx="more">Alle '+L.length+" gespielten Spielvarianten zeigen</button>":no.length?'<p class="sx-p">Noch nicht gespielt: '+no.map(x=>MD[x[0]].n).join(", ")+"</p>":""))}
-    const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?num(ln)+" von "+num(V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
-    const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card("Versuche","bis zum richtigen Wort",cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
-    if(T.w+T.v&&!V.du.length)h+=card("Ergebnis","seit "+new Date(D.d).toLocaleDateString("de-DE"),bar([["Gewonnen",T.w],["Verloren",T.v]],[2,1]));
-    const du=V.du.filter(x=>x[1].n&&(!flt||x[0]===flt));if(du.length)h+=card(flt?"Ergebnis":"Duelle","",bar([["Gewonnen",du.reduce((x,t)=>x+t[1].cw,0)],["Verloren",du.reduce((x,t)=>x+t[1].cv,0)]],[2,1]));
-    if(!flt){const w=wk(Date.now()),q=n=>(D.w[w-n]||0)+((D.ow||{})[w-n]||0);h+=card("Letzte 8 Wochen",SX.lab[2]+" je Woche",cols([7,6,5,4,3,2,1,0].map(n=>[n?"vor "+n:"jetzt",q(n)])))}
-    if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit '+new Date(D.d).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.</p>";
+      if(L.length)h+=card($t("Spielvarianten"),part(vn)||$t("nach Häufigkeit"),S.map(([m,s])=>'<button class="sx-v" data-sx-m="'+m+'"><span class="sx-i" aria-hidden="true">'+SX.icon(m)+'</span><span><span class="sx-n">'+MD[m].n+'</span><span class="sx-b"><i style="width:calc((100% - 44px)*'+(s.n/mx).toFixed(3)+')"></i>'+num(s.n)+"</span><small>"+times(s)+'</small></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></button>').join("")
+        +(S.length<L.length?'<button class="sx-a" data-sx="more">'+$t("Alle {n} gespielten Spielvarianten zeigen",{n:L.length})+"</button>":no.length?'<p class="sx-p">'+$t("Noch nicht gespielt: {liste}",{liste:no.map(x=>MD[x[0]].n).join(", ")})+"</p>":""))}
+    const ln=V.lv.reduce((x,s)=>x+s.n,0);if(ln)h+=card(SX.lvT,ln<V.nd?of(ln,V.nd):"",bar(SX.lv.map(([,n],i)=>[n,V.lv[i].n]),[1,2,3]));
+    const rk=Object.keys(T.r);if(rk.length){const hi=Math.min(8,Math.max(6,...rk));h+=card($t("Versuche"),$t("bis zum richtigen Wort"),cols(Array.from({length:hi},(_,i)=>[i===7?"8+":String(i+1),i===7?rk.reduce((x,q)=>x+(q>7?T.r[q]:0),0):T.r[i+1]||0])))}
+    if(T.w+T.v&&!V.du.length)h+=card($t("Ergebnis"),$t("seit {d}",{d:new Date(D.d).toLocaleDateString(TXT.loc)}),bar([[$t("Gewonnen"),T.w],[$t("Verloren"),T.v]],[2,1]));
+    const du=V.du.filter(x=>x[1].n&&(!flt||x[0]===flt));if(du.length)h+=card(flt?$t("Ergebnis"):$t("Duelle"),"",bar([[$t("Gewonnen"),du.reduce((x,t)=>x+t[1].cw,0)],[$t("Verloren"),du.reduce((x,t)=>x+t[1].cv,0)]],[2,1]));
+    if(!flt){const w=wk(Date.now()),q=n=>(D.w[w-n]||0)+((D.ow||{})[w-n]||0);h+=card($t("Letzte 8 Wochen"),SX.lab[3],cols([7,6,5,4,3,2,1,0].map(n=>[n?$t("vor {n}",{n}):$t("jetzt"),q(n)])))}
+    if(Object.keys(D.o).length||T.n>sum(Object.values(D.a)).n&&!flt)h+='<p class="sx-p">'+$t("Ältere Spiele sind nur teilweise erfasst. Vollständig gezählt wird seit {d}. Durchschnitt und längste Zeit stammen aus den Spielen, deren Zeit bekannt ist.",{d:new Date(D.d).toLocaleDateString(TXT.loc,{day:"numeric",month:"long",year:"numeric"})})+"</p>";
     return back+h}
   const draw=y=>{const s=box.querySelector(".sx-s");s.innerHTML=body();s.scrollTop=y||0};
-  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="Statistik"><div class="sx-h"><h2>Statistik</h2><button data-sx="x" aria-label="Schließen">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
+  function open(m){if(!box){box=document.createElement("div");box.id="stx";box.innerHTML='<div class="sx-w" role="dialog" aria-modal="true" aria-label="'+$t("Statistik")+'"><div class="sx-h"><h2>'+$t("Statistik")+'</h2><button data-sx="x" aria-label="'+$t("Schließen")+'">✕</button></div><div class="sx-s"></div></div>';$("hs").after(box);
       box.onclick=e=>{const b=e.target.closest("button"),s=box.querySelector(".sx-s");if(e.target===box||b&&b.dataset.sx==="x"){box.hidden=true;return}if(!b)return;
         if(b.dataset.sxM){top0=s.scrollTop;flt=b.dataset.sxM;draw()}else if(b.dataset.sx==="all"){flt="";draw(top0)}else if(b.dataset.sx==="more"){all=true;draw(s.scrollTop)}}}
     flt=m||"";all=false;top0=0;box.hidden=false;draw()}
@@ -1763,7 +1786,7 @@ const updKeep=()=>{if(!$("app").hidden&&P&&!won){save();ls.set("to-upres",JSON.s
 const updUrl=id=>new URL(id==="denkart"?"../":"../"+id+"/"+id+".html",location.href).href;
 const updVer=t=>{const m=/const APP_VER=["']([^"']+)["']/.exec(t||"");return m?verNum(m[1]):0};
 let updLast=0,updShown=false,updErr=false;
-function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent="Tippen zum Aktualisieren";$("upd").classList.add("on")}
+function showUpd(){if(updShown)return;updShown=true;$("upd").querySelector("small").textContent=$t("Tippen zum Aktualisieren");$("upd").classList.add("on")}
 async function updPending(){updErr=false;
   const a=await Promise.all(UPD_ALL.map(async id=>{try{
     let v=verNum(APP_VER);
@@ -1776,31 +1799,30 @@ async function checkUpd(force){
   if(updShown||document.hidden||!navigator.onLine&&navigator.onLine!==undefined)return;
   const n=Date.now();if(!force&&n-updLast<30000)return;updLast=n;
   if((await updPending()).length)showUpd()}
-$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent="Wird geladen …";
+$("upd").onclick=async()=>{const b=$("upd"),s=b.querySelector("small");b.disabled=true;s.textContent=$t("Wird geladen …");
   const l=await updPending();let ok=0,own=false,err=updErr;
   for(const id of l)try{const u=updUrl(id),r=await fetch(u,{cache:"reload"});if(!r.ok||!updVer(await r.clone().text()))continue;
     // The Service Worker of that page serves it from this cache
     if(window.caches)await(await caches.open(id+"-page")).put(u,r);ok++;if(id===UPD_ID)own=true}catch(e){}
   if(own){try{updKeep()}catch(e){}location.reload();return}
   b.disabled=false;
-  if(err||ok<l.length){s.textContent="Das hat nicht geklappt. Noch einmal tippen";return}
-  updShown=false;b.classList.remove("on");toast("Alles ist auf dem neuesten Stand")};
+  if(err||ok<l.length){s.textContent=$t("Das hat nicht geklappt. Noch einmal tippen");return}
+  updShown=false;b.classList.remove("on");toast($t("Alles ist auf dem neuesten Stand"))};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd()});
 addEventListener("focus",()=>checkUpd());addEventListener("online",()=>checkUpd(true));
 addEventListener("pageshow",e=>{if(e.persisted)checkUpd(true)});
 setInterval(()=>checkUpd(true),5*60*1000);setTimeout(()=>checkUpd(true),3000);
-const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-function wnDate(v){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v);return m?(+m[3])+". "+MON[+m[2]-1]+" "+m[1]:""}
+function wnDate(v){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(TXT.loc,{day:"numeric",month:"long",year:"numeric"}):""}
 function showWn(since,hist){
   const pic=x=>{try{return x&&WN_PIC[x]?WN_PIC[x]():""}catch(e){return""}};
   // Alle Versionen, neueste oben. Die seit der zuletzt gesehenen Version sind „Neu“ und aufgeklappt.
   const lo=since?verNum(since):verNum(APP_VER)-1,hi=verNum(APP_VER);
   const vs=Object.keys(WHATS_NEW).filter(v=>verNum(v)<=hi).sort((a,b)=>verNum(b)-verNum(a)),nNew=vs.filter(v=>verNum(v)>lo).length;
   const items=v=>WHATS_NEW[v].map(e=>'<div class="wni">'+pic(e.img)+'<b>'+e.h+'</b>'+(e.t?'<p>'+e.t+'</p>':'')+'</div>').join("");
-  const head=v=>'<span>v'+v+'</span><small>'+wnDate(v)+'</small>'+(verNum(v)>lo?'<strong>Neu</strong>':'');
+  const head=v=>'<span>v'+v+'</span><small>'+wnDate(v)+'</small>'+(verNum(v)>lo?'<strong>'+$t("Neu")+'</strong>':'');
   // Ältere Versionen zugeklappt (Antippen klappt auf), damit die Liste kurz bleibt
   const sec=(v,i)=>(i||hist)&&verNum(v)<=lo?'<details class="wns"><summary class="wnh">'+head(v)+'<em>'+WHATS_NEW[v].map(e=>e.h).join(", ")+'</em></summary>'+items(v)+'</details>':'<div class="wns nw"><div class="wnh">'+head(v)+'</div>'+items(v)+'</div>';
-  $("wnv").textContent=hist?"Versionsverlauf · aktuell v"+APP_VER:nNew>1?nNew+" neue Versionen seit deinem letzten Besuch":"Neu in Version v"+APP_VER;
+  $("wnv").textContent=hist?$t("Versionsverlauf · aktuell v{v}",{v:APP_VER}):nNew>1?$t("{n} neue Versionen seit deinem letzten Besuch",{n:nNew}):$t("Neu in Version v{v}",{v:APP_VER});
   $("wnb").innerHTML=vs.map(sec).join("");
   $("wn").hidden=false;$("wnb").scrollTop=0}
 $("ver").onclick=()=>showWn(APP_VER,true);
@@ -1864,7 +1886,7 @@ if(CUR!=="start"){
 return{on,day,v,look,set ui(f){ui=f}}})();
 // ---- End of the demo version ----
 // After an update the puzzle that was open opens again, paused if it was paused
-if(ls.get("to-upres")){const u=ls.get("to-upres");ls.del("to-upres");const o=loadGame();if(o){resume();try{hist=JSON.parse(u);render()}catch(e){}if(o.pz)pzSet(true);toast("Spiel wiederhergestellt")}}
+if(ls.get("to-upres")){const u=ls.get("to-upres");ls.del("to-upres");const o=loadGame();if(o){resume();try{hist=JSON.parse(u);render()}catch(e){}if(o.pz)pzSet(true);toast($t("Spiel wiederhergestellt"))}}
 // ---- Start screen (Jo, 2026-12-25): from gemeinsam/start/, put in by einbauen.py. Do not change it here ----
 // The options are points on a line. A tap on a point is an ordinary click; whoever drags along the line chooses the nearest point.
 // The row keeps the pointer, because a game draws its points anew after every choice

@@ -1,21 +1,21 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:"Klassisch",d:"Räume das Feld leer, immer zwei Zahlen mit Summe 10",r:""},
-  daily:{n:"Tagesrätsel",d:"Jeden Tag ein neues Rätsel",r:"Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."},
-  summe:{n:"Andere Summe",d:"Jedes Rätsel hat seine eigene Summe, 12 bis 16",r:"Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16."},
-  mal:{n:"Malpaare",d:"Zwei Zahlen passen, wenn ihr Produkt stimmt",r:"Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60."},
-  mauer:{n:"Mauern",d:"Durch eine Mauer sieht keine Zahl hindurch",r:"Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch."},
-  schraeg:{n:"Schräg",d:"Freie Sicht gilt auch schräg",r:"Zwei Zahlen sehen sich auch schräg. Das gibt es bis Größe Groß."},
-  hex:{n:"Sechsecke",d:"Freie Sicht in drei Richtungen",r:"Das Feld besteht aus Sechsecken. Zahlen sehen sich waagerecht und in den beiden schrägen Richtungen."},
-  rund:{n:"Rundherum",d:"Die Sicht geht am Rand gegenüber weiter",r:"Das Feld hat keinen Rand: Wer rechts hinausschaut, schaut links wieder herein, und oben und unten genauso."},
-  schluss:{n:"Schlussstein",d:"Die Zahl im Ring darf erst als letzte gehen",r:"Eine Zahl trägt einen Ring. Sie darf erst mit dem allerletzten Paar verschwinden und versperrt bis dahin die Sicht."},
-  einzel:{n:"Einzelgänger",d:"Eine Zahl bleibt am Ende übrig. Welche?",r:"Eine Zahl hat keinen Partner und bleibt am Ende allein übrig. Tipp: Zähle nach, von welcher Zahl es eine zu viel gibt."}};
+  classic:{n:$t("Klassisch"),d:$t("Räume das Feld leer, immer zwei Zahlen mit Summe 10"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  summe:{n:$t("Andere Summe"),d:$t("Jedes Rätsel hat seine eigene Summe, 12 bis 16"),r:$t("Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16.")},
+  mal:{n:$t("Malpaare"),d:$t("Zwei Zahlen passen, wenn ihr Produkt stimmt"),r:$t("Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60.")},
+  mauer:{n:$t("Mauern"),d:$t("Durch eine Mauer sieht keine Zahl hindurch"),r:$t("Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch.")},
+  schraeg:{n:$t("Schräg"),d:$t("Freie Sicht gilt auch schräg"),r:$t("Zwei Zahlen sehen sich auch schräg. Das gibt es bis Größe Groß.")},
+  hex:{n:$t("Sechsecke"),d:$t("Freie Sicht in drei Richtungen"),r:$t("Das Feld besteht aus Sechsecken. Zahlen sehen sich waagerecht und in den beiden schrägen Richtungen.")},
+  rund:{n:$t("Rundherum"),d:$t("Die Sicht geht am Rand gegenüber weiter"),r:$t("Das Feld hat keinen Rand: Wer rechts hinausschaut, schaut links wieder herein, und oben und unten genauso.")},
+  schluss:{n:$t("Schlussstein"),d:$t("Die Zahl im Ring darf erst als letzte gehen"),r:$t("Eine Zahl trägt einen Ring. Sie darf erst mit dem allerletzten Paar verschwinden und versperrt bis dahin die Sicht.")},
+  einzel:{n:$t("Einzelgänger"),d:$t("Eine Zahl bleibt am Ende übrig. Welche?"),r:$t("Eine Zahl hat keinen Partner und bleibt am Ende allein übrig. Tipp: Zähle nach, von welcher Zahl es eine zu viel gibt.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[["Original",["classic","daily"]],["Andere Rechnung",["summe","mal"]],["Andere Sicht",["mauer","schraeg"]],["Anderes Feld",["hex","rund"]],["Anderes Ende",["schluss","einzel"]]],MDK=GRP.flatMap(g=>g[1]);
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Rechnung"),["summe","mal"]],[$t("Andere Sicht"),["mauer","schraeg"]],[$t("Anderes Feld"),["hex","rund"]],[$t("Anderes Ende"),["schluss","einzel"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height). Schräg has no Mega: there every number has too many partners for a single solution
-const SZ={klein:{n:"Klein",s:[4,5]},mittel:{n:"Mittel",s:[6,7]},gross:{n:"Groß",s:[8,10]},mega:{n:"Mega",s:[9,12]}},SZK=["klein","mittel","gross","mega"];
+const SZ={klein:{n:$t("Klein"),s:[4,5]},mittel:{n:$t("Mittel##Größe"),s:[6,7]},gross:{n:$t("Groß"),s:[8,10]},mega:{n:$t("Mega"),s:[9,12]}},SZK=["klein","mittel","gross","mega"];
 const hasZ=(m,z)=>m!=="schraeg"||z!=="mega",szE=(m,z)=>hasZ(m,z)?z:"gross",szOf=(m,z)=>SZ[z].s,dimTx=p=>p.size.join("×");
 // Examples for the start screen, the list and the help: small fixed puzzles with some pairs already gone.
 // ex: the board, st: state, hot: the pair shown in gold
@@ -44,7 +44,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
   const E=TO.edges(p,g);for(const e of E)by.set(key(e.a,e.b),e);
   const way=(a,b)=>{const e=by.get(key(a,b));return e&&(TO.free(e,o)||e.w.reduce((x,y)=>x.bt.length<=y.bt.length?x:y))};
   let lines="",h="",tx="",dots="";const cls=new Map(),lw=mini?1.7:1;
-  if(L.T)h+='<text class="tt" x="'+fx(L.W/2)+'" y=".37">Immer zwei Zahlen mit <tspan>□ '+(p.op==="x"?"×":"+")+" □ = "+p.t+"</tspan></text>";
+  if(L.T)h+='<text class="tt" x="'+fx(L.W/2)+'" y=".37">'+$t("Immer zwei Zahlen mit {x}",{x:"<tspan>□ "+(p.op==="x"?"×":"+")+" □ = "+p.t+"</tspan>"})+"</text>";
   // The end: every pair as a line between two points, longer ones bent so they don't hide the others
   if(opt.won){st.r.forEach(([a,b],i)=>{const w=way(a,b),n=w?w.bt.length:0;lines+='<g'+(opt.anim?' class="tl" style="--w:'+(i*Math.min(.06,1.6/st.r.length)).toFixed(2)+'s"':"")+">"+lineS(L,p,a,b,w,"te",n?.2+n*.13:0,0)+"</g>";o[a]=o[b]=1})}
   else{for(const[a,b]of st.r)o[a]=o[b]=1;
@@ -67,6 +67,6 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,L=layO
 const DTYPES=["classic","mauer","schluss","hex","summe","einzel","rund","mal","schraeg"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
-const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
 function makeDaily(k){let h=1779033703;for(const ch of"to-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
   const m=dType(k);for(let i=0;i<9;i++){const p=TO.gen(m,szOf(m,"mittel"),"mittel",(h>>>0)+i);if(p){p.day=k;return p}}return null}

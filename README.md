@@ -38,6 +38,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 | `gemeinsam/hinweis/` | The pointer to the help: the "?" lights up for new players, one source for all games |
 | `gemeinsam/demo/` | The demo version: locks, hint, purchase window, one source for the start page and all games |
 | `gemeinsam/namen/` | The Japanese and German names of all games, one source for the start page and all games |
+| `gemeinsam/texte/` | The texts block for translations, one source for all prepared pages, see `gemeinsam/texte.md` |
 | `gemeinsam/farbwelt/` | The eight themes (Anthrazit, Saphir, Smaragd ...), one source for the start page and all games |
 | `gemeinsam/hochformat/` | Keeps the page upright when a phone is turned, one source for the start page and all games |
 | `gemeinsam/` | Guides that apply to every game: look (`darstellung.md`), end of a game (`spielende.md`), update notice (`update-hinweis.md`), order, groups and dialog of the game types (`spielarten.md`). They were written for the Games repository, so paths in them still name its files |
@@ -54,6 +55,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
   - `dk-zoom`: `"0"` turns off the zoom, anything else leaves it on (Jo, 2026-12-24: on by default)
   - `dk-demo`: `"1"` shows the demo version, anything else the full one (default)
   - `dk-nam`: `"ja"` shows the Japanese names of the games, anything else the German ones
+- **Texts** (Jo, 2026-12-27): they are being prepared for translations, so far in Zehnerpaare. In a prepared page every text the player sees stands in `$t("...")` or `$n(...)`, whole sentences only. Rules in `gemeinsam/texte.md`; `python3 gemeinsam/texte/einbauen.py --pruefen` must report nothing.
 - **Names of the games** (Jo, 2026-12-25): the player chooses German (default) or Japanese names in the settings of the start page. All names stand in `gemeinsam/namen/namen.js`, the part after `|` is gold; a new game needs a line there. After a change run `python3 gemeinsam/namen/einbauen.py`, raise the version of every page and run the `build.sh` of those that have one.
   - Never write the name of a game into a text the player sees: use `DKN.n(id)` (plain), `DKN.w(id)` (wordmark) or `<span data-nm="id">`. `DKN.also()` is the line with the other name at the end of the help.
   - The word is "Spielvariante", plural "Spielvarianten" (Jo, 2026-12-26), never "Spielart".
