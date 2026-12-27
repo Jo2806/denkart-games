@@ -10,7 +10,7 @@ new = (Path(__file__).resolve().parent / 'namen.js').read_text()
 A, B, C = '// ---- Names of the games', '// ---- End of the names ----\n', '// ---- Icons (the same block'
 M = '// ---- Report a bug or a wish (Jo'
 
-DE = {k: d.split('|') for k, d in re.findall(r'(\w+):\["[^"]+","([^"]+)","[^"]+"\]', new)}
+DE = {k: d.split('|') for k, d in re.findall(r'(\w+):\["[^"]+","([^"]+)"(?:,"[^"]+")+\]', new)}
 plain = lambda g: ''.join(DE[g])
 mark = lambda g: '%s<i>%s</i>' % tuple(DE[g])
 
