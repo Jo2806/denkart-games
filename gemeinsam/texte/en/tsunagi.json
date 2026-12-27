@@ -62,6 +62,7 @@
  "Schalte Entsperren wieder aus, dann drehst du weiter.": "Turn Unlock off again to go on turning.",
  "<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Verbindung anzeigen“ aus. Dann siehst du erst am Ende, was verbunden ist.": "<b>Prefer no help?</b> Turn off “Show connection” in this game’s settings. Then you only see at the end what is connected.",
  "<b>Entsperren</b> löst auf dieselbe Weise Sperren. Solange eine der beiden Tasten an ist, ist die andere grau.": "<b>Unlock</b> removes locks in the same way. While one of the two keys is on, the other is gray.",
+ "Gedrückt halten sperrt oder entsperrt ein einzelnes Feld immer, auch wenn eine der beiden Tasten an ist.": "Pressing and holding always locks or unlocks a single cell, even while one of the two keys is on.",
  "Das Spielfeld hat dann einen Rahmen in der Farbe der Taste.": "The board then has a frame in the color of the key.",
  "Entsperren": "Unlock"
 }
