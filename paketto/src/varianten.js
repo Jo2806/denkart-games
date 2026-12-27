@@ -19,7 +19,7 @@ const SZ={klein:{n:$t("Klein"),s:[4,4]},mittel:{n:$t("Mittel##Größe"),s:[5,7]}
 const szOf=(m,z)=>SZ[z].s,dimTx=p=>$t("{n} Linien",{n:p.n});
 // Examples for the start screen, the list and the help: small fixed puzzles
 const EXS={classic:5,fern:4,koppel:3,firewall:3,bruch:2,zwilling:3,unbekannt:6,laufzeit:8,fehler:7},EXP={};
-function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])EXP[m]=PK.generate(m,[4,4],"mittel",EXS[m]);return EXP[m]}
+function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])EXP[m]=PK.generate(m,[4,4],"bild",EXS[m]);return EXP[m]}
 // ---- State ----
 // One entry per switch: null open, 0 straight, 1 crossed
 const newSt=p=>p.st0?p.st0.slice():p.sw.map(()=>null),AB="ABCDEFGH";
