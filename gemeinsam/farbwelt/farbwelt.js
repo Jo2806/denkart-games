@@ -105,14 +105,20 @@ const WX=/(^|[^\wäöüßÄÖÜ])(gold(?:en)?|violett|blau|schwarz)(e[nrsm]?)?(?
 const SW=/^(schiffe|sudoku|kakuro|skyline)$/.test(PG)?"Weiß":/^(akari|bruecken|kagami|denki|kakurasu|paketto|to|tsunagi)$/.test(PG)?"Gelb":"";
 function word(s){const st=now;return s.replace(WX,(m,p,w,e)=>{const i={g:0,v:1,b:2,s:3}[w[0].toLowerCase()];let o;if(st.t==="kontrast"){if(i!==3||!SW)return m;o=SW}else{if(i===3)return m;o=WD[st.t][st.lt?1:0][i];if("gvb"[i]===o[0].toLowerCase()&&o!=="Grün"&&["Gold","Violett","Blau"][i]===o)return m}
   if(e)o=({Gold:"Golden",Türkis:"Türkisfarben",Petrol:"Petrolfarben"}[o]||o)+e;return p+(w[0]===w[0].toUpperCase()?o:o.toLowerCase())})}
+// The same in the other languages, WO: [gold, violet, blue, black], words for the colors above and for the light digits or marks of Kontrast
+const LG=get("dk-lang"),WO={en:{of:/\b(gold(?:en)?|purple|blue|black)\b/gi,w:{Blau:"Blue",Gold:"Gold",Türkis:"Turquoise",Violett:"Purple",Grün:"Green",Petrol:"Teal",Braun:"Brown",Weiß:"White",Gelb:"Yellow"}}}[LG];
+function wordOf(s){const st=now;return s.replace(WO.of,m=>{const i="gpb".indexOf(m[0].toLowerCase()),k=/^black$/i.test(m);let o;
+  if(st.t==="kontrast"){if(!k||!SW)return m;o=SW}else{if(k)return m;o=WD[st.t][st.lt?1:0][i];if(o===["Gold","Violett","Blau"][i])return m}
+  o=WO.w[o];return m[0]===m[0].toUpperCase()?o:o.toLowerCase()})}
+const WQ=WO?/gold|purple|blue|black/i:/gold|violett|blau|schwarz/i;
 // What scripts write: colors in attributes and words in texts. AT, TX remember the original, for a change of the theme
 const NA=["fill","stroke","stop-color","style","content"],SEL='[fill^="#"],[stroke^="#"],[stop-color^="#"],[style*="#"],[style*="rgb"]',OFF="svg.fl,[data-fix]",NOW="#wn,#wnv,#ab,[data-fix],script,style";let AT=new WeakMap(),TX=new WeakMap(),now={t:"anthrazit",lt:false},mo=null,own=null;const ST=[];
 function col(e,h,rec){h=h.toLowerCase();if(rec.has(h)||OUT.has(h)&&!SRC.has(h))return h;const o=one(T[now.t],now.lt,h);if(o!==h)rec.set(o,h);return o}
 function attr(e,a){const v=e.getAttribute(a);if(!v)return;if(a==="content"){if(e.name!=="theme-color")return;if(now.t==="kontrast"){if(v!=="#000000"){let r=AT.get(e);if(!r)AT.set(e,r=new Map());r.set("#000000",v);e.setAttribute(a,"#000000")}return}}else if(now.t==="kontrast"||e===D.body||e.closest(OFF))return;
   if(!/#|rgb/.test(v))return;let r=AT.get(e);const r0=r||new Map(),n=v.replace(CX,(m,n,h,x,f,R,G,B)=>{const q=h||x||hex([+R,+G,+B]),o=col(e,q,r0);return o===q.toLowerCase()?m:n?n+":"+o:x?o:f+num(o)});
   if(n!==v){if(!r)AT.set(e,r0);e.setAttribute(a,n)}}
-function text(n){if(n.nodeType!==3){if(!/gold|violett|blau|schwarz/i.test(n.textContent))return;const w=D.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(text);return}
-  const v=n.data,r=TX.get(n);if(r&&r[1]===v||!/gold|violett|blau|schwarz/i.test(v)||PG==="hanjie"||!n.parentElement||n.parentElement.closest(NOW))return;const o=word(v);if(o!==v){TX.set(n,[v,o]);n.data=o}}
+function text(n){if(n.nodeType!==3){if(!WQ.test(n.textContent))return;const w=D.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(text);return}
+  const v=n.data,r=TX.get(n);if(r&&r[1]===v||!WQ.test(v)||PG==="hanjie"||!n.parentElement||n.parentElement.closest(NOW))return;const o=WO?wordOf(v):word(v);if(o!==v){TX.set(n,[v,o]);n.data=o}}
 function scan(n){if(n.nodeType===1){if(n.matches(SEL))NA.forEach(a=>attr(n,a));if(now.t!=="kontrast")n.querySelectorAll(SEL).forEach(e=>NA.forEach(a=>attr(e,a)))}if(n.nodeType===1||n.nodeType===3)text(n)}
 function watch(){const m=D.querySelector('meta[name="theme-color"]');if(m)attr(m,"content");scan(R);if(!mo){mo=new MutationObserver(L=>{for(const x of L){if(x.type==="attributes")attr(x.target,x.attributeName);else if(x.type==="characterData")text(x.target);else x.addedNodes.forEach(scan)}mo.takeRecords()});
   mo.observe(R,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:NA})}}

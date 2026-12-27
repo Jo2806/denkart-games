@@ -101,7 +101,7 @@ def calls(s):
     lit = {a: (e, v) for a, e, v in literals(s, dead)}
     dead += [(a, e) for a, (e, _) in lit.items()]
     keys, used, bad = {}, set(), []
-    for m in re.finditer(r'(?<![\w$.])\$([tn])\(', s):
+    for m in re.finditer(r'(?<![\w$])(?<!(?<!\.\.)\.)\$([tn])\(', s):
         if any(a < m.start() < e for a, e in dead):
             continue
         i = m.end()
@@ -157,7 +157,7 @@ class Page(HTMLParser):
             for k in ('aria-label', 'title', 'placeholder', 'alt', 'data-h'):
                 if a.get(k):
                     self.add(a[k])
-        off = off or tag in ('script', 'style', 'svg', 'h1', 'head') or 'data-nm' in a or 'lang' in a or {'gs-wm', 'cr'} & set((a.get('class') or '').split())
+        off = off or tag in ('script', 'style', 'svg', 'h1', 'head') or 'data-nm' in a or 'lang' in a or {'gs-wm', 'cr', 'tile'} & set((a.get('class') or '').split())  # tiles get their names from DKN
         if tag not in self.VOID and not closed:
             self.st.append({'tag': tag, 'off': off or 't' in a or 'data-t' in a, 'c': a.get('data-tc'), 't': self.at() + len(self.get_starttag_text()) if 'data-t' in a and not off else None})
 
@@ -165,7 +165,7 @@ class Page(HTMLParser):
         self.handle_starttag(tag, attrs, True)
 
     def handle_endtag(self, tag):
-        while self.st:
+        while any(e['tag'] == tag for e in self.st):
             e = self.st.pop()
             if e['tag'] == tag:
                 if e['t']:
@@ -194,7 +194,7 @@ def loose(s):
     """Literals that look like a text for the player and stand outside $t() and $n()."""
     used = calls(s)[1]
     for a, _, v in literals(s):
-        if a in used or v in NOT or re.search(r'Geist(?: Mono)?,', v) or re.fullmatch(r'\w+\|\w+|[ÄÖÜß]+', v) or re.search(r'throw (?:new )?Error\($', s[max(0, a - 16):a]):
+        if a in used or v in NOT or re.search(r'Geist(?: Mono)?,', v) or re.fullmatch(r'\w+ ?\|\w+|[ÄÖÜß]+', v) or re.search(r'throw (?:new )?Error\($', s[max(0, a - 16):a]):
             continue
         x = ' '.join(re.findall(r'(?:aria-label|title|placeholder|alt)="([^"<>]*)', v)) + ' ' + re.sub(r'<[^<>]*$', '', re.sub(r'^[^<>]*">', '', re.sub(r'<[^<>]*>', ' ', v)))
         if (re.search(r'[äöüßÄÖÜ„“]|\b[A-Z][a-z]{2,}\b', x) or ' ' in v and PIECE.search(x)) and not re.search(r'^[\s\w:;,.()%#/+*!-]*[:{][^ ]*;', x):
