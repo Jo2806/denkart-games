@@ -21,64 +21,83 @@ function run(p,R,A){const W=world(p);let s=first(W);const tr=s.p.map(q=>[q]),at=
   for(const[c,i,j]of steps(R,A||p.A)){const t=step(W,s,c);if(!t){const k=s.p.findIndex(q=>!step({...W,pts:null},{p:[q],m:0},c));return{tr,at,err:[k,c.f?c.f[1]:c],bad:[i,j],ok:false}}s=t;s.p.forEach((q,k)=>tr[k].push(q));at.push([i,j])}
   return{tr,at,s,ok:goal(W,s)&&(!p.way||p.way.join()===tr[0].join())}}
 // Shortest program (exact): cheapest first over the positions. From every position all bodies are walked that don't bump, each with 2 to 9 repeats.
-// o: from = other start (see run().s), al = commands, max = give up above this cost, loops = false: without repeats, len = longest body, A = block, seeds = several starts [cost, state], end = time limit (then undefined). A step straight back never helps unless points are to be collected.
-function solve(W,o={}){const al=o.al||ALL,max=o.max??20,len=o.len||9,best=new Map(),bk=[];
-  const add=(d,s,prev,r)=>{if(d>max)return;const k=id(s),z=best.get(k);if(z&&z.d<=d)return;const e={d,s,prev,r};best.set(k,e);(bk[d]=bk[d]||[]).push(e)};if(o.seeds)for(const[d,s]of o.seeds)add(d,s);else add(0,o.from||first(W));
-  for(let d=0;d<=max;d++)for(let q=0;q<(bk[d]||[]).length;q++){if(o.end&&Date.now()>o.end)return;const e=bk[d][q];if(best.get(id(e.s))!==e)continue;
-    if(goal(W,e.s)){const R=[];for(let x=e;x.prev;x=x.prev)R.unshift(x.r);return{d,R:join(R)}}
-    for(const c of al){const t=step(W,e.s,c);if(t)add(d+1,t,e,{n:1,b:[c]})}
-    if(o.A){const t=go(W,e.s,o.A);if(t)add(d+1,t,e,{n:1,b:["A"]})}
+// o: from = other start (see run().s), al = commands, max = give up above this cost, loops = false: without repeats, len = longest body, straight = no body that steps back (up and down, or left and right), many = most bodies with several arrows, A = block, seeds = several starts [cost, state], end = time limit (then undefined). A step straight back never helps unless points are to be collected.
+// A state is one number: cells of the robots, collected points; beside it the bodies with several arrows used so far.
+const turns=b=>b.includes(0)&&b.includes(2)||b.includes(1)&&b.includes(3);
+function solve(W,o={}){const al=o.al||ALL,max=o.max??20,len=o.len||9,N=W.w*W.h,two=W.s.length>1,PB=two?N*N:N,K=PB*(W.pts?1<<W.pts.length:1),many=o.many??-1,best=new Uint8Array(K*(many+2)).fill(255),bk=[];
+  const pt=new Int32Array(N);if(W.pts)W.pts.forEach((q,i)=>pt[q]|=1<<i);
+  const mv=ALL.map(d=>Int32Array.from({length:N},(_,c)=>W.wall.has(c)?-1:nx(W,c,d))),tb=c=>c.f?mv[c.f[0]].map((q,i)=>q<0?mv[c.f[1]][i]:q):mv[c],T=al.map(tb),TA=o.A&&o.A.map(tb);
+  const st=(u,t)=>{if(two){const a=t[u%N],b=t[u/N|0];return a<0||b<0?-1:a+N*b}const a=t[u%N];return a<0?-1:W.pts?a+PB*(u/PB|pt[a]):a};
+  const run=(u,L)=>{for(let i=0;i<L.length&&u>=0;i++)u=st(u,L[i]);return u};
+  const enc=s=>s.p[0]+(two?N*s.p[1]:0)+PB*s.m,gl=W.g[0]+(two?N*W.g[1]:0)+(W.pts?PB*((1<<W.pts.length)-1):0);
+  const add=(d,u,k,prev,r)=>{if(d>max)return;const z=u+K*k;if(best[z]<=d)return;best[z]=d;(bk[d]=bk[d]||[]).push({u,k,prev,r})};
+  if(o.seeds)for(const[d,q]of o.seeds)add(d,enc(q),0);else add(0,enc(o.from||first(W)),0);
+  for(let d=0;d<=max;d++)for(let q=0;q<(bk[d]||[]).length;q++){if(o.end&&Date.now()>o.end)return;const e=bk[d][q];if(best[e.u+K*e.k]!==d)continue;
+    if(e.u===gl){const R=[];for(let x=e;x.prev;x=x.prev)R.unshift(x.r);return{d,R:join(R)}}
+    al.forEach((c,i)=>{const t=st(e.u,T[i]);if(t>=0)add(d+1,t,e.k,e,{n:1,b:[c]})});
+    if(TA){const t=run(e.u,TA);if(t>=0)add(d+1,t,e.k,e,{n:1,b:["A"]})}
     if(o.loops===false)continue;
-    (function body(s,b){if(b.length>=len)return;for(const c of al){if(!W.pts&&b.length&&(b[b.length-1]+2)%4===c)continue;const t=step(W,s,c);if(!t)continue;const B=[...b,c],k=d+1+B.length;if(k>max)continue;
-      let u=t;for(let n=2;n<=9;n++){u=go(W,u,B);if(!u)break;add(k,u,e,{n,b:B})}body(t,B)}})(e.s,[])}
+    const b=[],L=[],body=v=>{if(b.length>=len||d+2+b.length>max)return;for(let i=0;i<al.length;i++){const c=al[i];if(!W.pts&&b.length&&(b[b.length-1]+2)%4===c)continue;const t=st(v,T[i]);if(t<0)continue;b.push(c);L.push(T[i]);
+      const k=e.k+(many>=0&&b.length>1?1:0),z=d+1+b.length;if(!(o.straight&&turns(b))){if(many<0||k<=many){let u=t;for(let n=2;n<=9;n++){u=run(u,L);if(u<0)break;if(best[u+K*k]>z)add(z,u,k,e,{n,b:b.slice()})}}body(t)}b.pop();L.pop()}};
+    body(e.u)}
   return null}
 // Neighbouring rows that run once belong together
 function join(R){const o=[];for(const r of R){const l=o[o.length-1];if(l&&l.n===1&&r.n===1)l.b.push(...r.b);else o.push({n:r.n,b:r.b.slice()})}return o}
-// Shortest program for one fixed way
-function pack(f){const B=[{d:0,p:[]}];for(let i=1;i<=f.length;i++){B[i]={d:B[i-1].d+1,p:[...B[i-1].p,{n:1,b:[f[i-1]]}]};
-  for(let l=1;l<=i/2;l++)for(let r=2;r<=9&&l*r<=i;r++){let same=true;for(let j=l;j<l*r&&same;j++)same=f[i-1-j]===f[i-1-j+l];if(!same)break;const z=B[i-l*r];if(z.d+1+l<B[i].d)B[i]={d:z.d+1+l,p:[...z.p,{n:r,b:f.slice(i-l,i)}]}}}
+// Shortest program for one fixed way. ok: which bodies may be used
+function pack(f,ok){const B=[{d:0,p:[]}];for(let i=1;i<=f.length;i++){B[i]={d:B[i-1].d+1,p:[...B[i-1].p,{n:1,b:[f[i-1]]}]};
+  for(let l=1;l<=i/2;l++)for(let r=2;r<=9&&l*r<=i;r++){let same=true;for(let j=l;j<l*r&&same;j++)same=f[i-1-j]===f[i-1-j+l];if(!same||ok&&!ok(f.slice(i-l,i)))break;const z=B[i-l*r];if(z.d+1+l<B[i].d)B[i]={d:z.d+1+l,p:[...z.p,{n:r,b:f.slice(i-l,i)}]}}}
   return{d:B[f.length].d,R:join(B[f.length].p)}}
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---- Generator ----
 const BASE={klein:[4,3],mittel:[6,4],gross:[7,4],mega:[8,5]};// places of the solution, most rows
 const copy=R=>R.map(r=>({n:r.n,b:r.b.slice()}));
 const dodges=ALL.flatMap(a=>[1,3].map(k=>({f:[a,(a+k)%4]})));
-// A random program with C places in at most mr rows
-function shape(R,C,mr,mode){const r=n=>R()*n|0,o=[];let c=C,last=-1;
-  const dir=b=>{let d;do d=r(4);while(b.length&&(b[b.length-1]+2)%4===d);return d};
+// A random program with C places in at most mr rows, for Leicht
+const dirs=(R,l)=>{const b=[];while(b.length<l){const d=R()*4|0;if(!b.length||(b[b.length-1]+2)%4!==d)b.push(d)}return b};
+function shape(R,C,mr){const r=n=>R()*n|0,o=[];let c=C,last=-1;
   while(c>0){if(o.length===mr)return null;const pl=last!==1&&(c===1||R()<.35),l=pl?Math.min(c,1+r(2)):Math.min(c-1,1+r(3));if(l<1)return null;
-    const b=[];for(let i=0;i<l;i++)b.push(dir(b));o.push({n:pl?1:2+r(l===1?5:l===2?4:2),b});c-=l+(pl?0:1);last=pl?1:0}
+    o.push({n:pl?1:2+r(l===1?5:l===2?4:2),b:dirs(R,l)});c-=l+(pl?0:1);last=pl?1:0}
   return o.some(q=>q.n>1)?o:null}
-function one(mode,w,h,sz,lv,R){const r=n=>R()*n|0,l=["leicht","mittel","schwer"].indexOf(lv),[bs,mr]=BASE[sz],kl=sz==="klein"&&(mode==="zwei"||mode==="unter"),slack=kl?[1,1,0][l]:[2,1,0][l],n=w*h;
-  let C=bs+(kl?mode==="unter"&&l<2?2:1:mode==="unter"&&sz==="mittel"?1:[r(2)-1,r(2),1][l]),sol,A=null,al=ALL,dod=null;
-  if(mode==="wenn"){C=Math.max(3,C-2+(sz==="klein"?1:0));dod=dodges[r(8)];const b=[dod];if(R()<.3)b.push(r(4));const rest=C-1-b.length;if(rest<0)return null;const ex=rest?shape(R,rest,2,mode)||[{n:1,b:Array.from({length:rest},()=>r(4))}]:[];
-    sol=[{n:3+r(sz==="klein"?3:6),b}];for(const q of ex)R()<.5?sol.push(q):sol.unshift(q);sol=join(sol);if(sol.length>mr)return null;al=[...ALL,dod]}
-  else if(mode==="unter"){const k=2+r(sz==="klein"?2:sz==="mittel"?2:3);A=[];while(A.length<k){const d=r(4);if(!A.length||(A[A.length-1]+2)%4!==d)A.push(d)}
-    const m=C-k,b=[];if(m<2)return null;for(let i=0;i<m;i++)b.push(R()<.6?"A":r(4));if(b.filter(c=>c==="A").length<2)return null;sol=[{n:1,b}]}
-  else{sol=shape(R,C,mr,mode);if(!sol)return null}
-  C=cost(sol)+(A?A.length:0);
-  // Obstacles come first only where the way depends on them (Ausweichen)
-  const W={w,h,wall:new Set(),s:[],g:[]},f=plain(sol,A);if(f.length>45||f.length<=C+(mode==="weg"?slack:0))return null;
-  if(dod){for(let i=0;i<n;i++)if(R()<.27)W.wall.add(i);const fr=ALL.length&&[...Array(n).keys()].filter(c=>!W.wall.has(c));if(!fr.length)return null;W.s=[fr[r(fr.length)]]}
+// Mittel and Schwer (Jo, 2026-12-27: loops around obstacles, not "4 times up, 3 times right"). Rows of the solution, one of the lists by chance:
+// D = the long loop (longest() arrows or one more), M = loop with two or three arrows, S = loop with one, digits = that many arrows once.
+// Only points can force a loop that steps back on its way round an obstacle (T), without them there is nearly always a shorter one and the length of the loop decides
+const HARD={klein:[["D1","1D","D2","2D"],["D2","2D","1D1","DM","MD"]],mittel:[["DM","MD","D1M"],["DM","MD","DM1","1MD","DD","D1M"]],gross:[["DM1","MD1","1DM","DMS"],["DD","DD1","D1D","DMM","MDM"]],mega:[["DMM","MDM","DD1","DMS1"],["DDM","DMD","MDD","DMM1"]]};
+const HARDPT={...HARD,gross:[HARD.gross[0],["DM1","MD1","DMS"]],mega:[["DM1","MD1","DMS"],["DMS1","1DMS","DMM"]]};// Sammeln: looking for easier programs takes longest
+const longest=(sz,l,m)=>l<1?2:l<2||sz==="klein"||m==="zwei"&&sz==="mittel"?3:4;
+function loop(R,k,q){for(;;){const l=k==="S"?1:k==="M"?2+(R()*2|0):k==="T"?4+(R()*2|0):q+(R()*2|0),b=dirs(R,l);if(k==="T"&&!turns(b)||l>1&&((b[l-1]+2)%4===b[0]||!b.some(c=>c!==b[0]))||l===4&&b[0]===b[2]&&b[1]===b[3])continue;
+  const x=b.reduce((a,c)=>a+DX[c],0),y=b.reduce((a,c)=>a+DY[c],0);if(x||y)return{n:2+(R()*(k==="S"?4:l>3?1.5:3)|0),b}}}
+const hard=(R,sz,l,m)=>{const L=(m==="sammeln"?HARDPT:HARD)[sz][l-1];return[...L[R()*L.length|0]].map(k=>+k?{n:1,b:dirs(R,+k)}:loop(R,k==="D"&&m==="sammeln"?"T":k,longest(sz,l,m)))};
+// What must not be possible within the places, so that a puzzle is as hard as its level says: no loops, only shorter loops, only one loop with several arrows
+const bans=(W,lim,C,sz,l,m)=>[{loops:false,max:lim},{len:longest(sz,l,m)-1,max:lim},...l&&W.pts?[{straight:true,max:lim,len:5}]:[],...l&&sz!=="klein"&&!W.pts?[{many:1,max:lim,len:6}]:[],{max:C-1,len:7}];
+function one(mode,w,h,sz,lv,R){const r=n=>R()*n|0,l=["leicht","mittel","schwer"].indexOf(lv),[bs,mr]=BASE[sz],slack=l<2?1:0,n=w*h,free=mode==="kasten"||mode==="luecke"||mode==="fehler";
+  let sol,A=null,al=ALL,dod=null;
+  if(mode==="wenn"){const C=Math.max(3,bs-1+l+r(2)-(sz==="klein"?0:1));dod=dodges[r(8)];const b=[dod,...dirs(R,l?1+r(2):r(2))],rest=C-1-b.length;if(rest<0)return null;const ex=rest?shape(R,rest,2)||[{n:1,b:dirs(R,rest)}]:[];
+    sol=[{n:(l?2:3)+r(sz==="klein"?3:5),b}];for(const q of ex)R()<.5?sol.push(q):sol.unshift(q);sol=join(sol);if(sol.length>mr)return null;al=[...ALL,dod]}
+  else if(mode==="unter"){A=dirs(R,longest(sz,l)+r(l?2:1));
+    const m=(sz==="klein"?3:sz==="mittel"?4:sz==="gross"?5:6)-(l?1:0)+r(2)+(l>1?1:0),b=[];for(let i=0;i<m;i++)b.push(R()<.6?"A":r(4));if(b.filter(c=>c==="A").length<2)return null;sol=[{n:1,b}]}
+  else{sol=l?hard(R,sz,l,mode):shape(R,bs+r(2),mr);if(!sol)return null;sol=join(sol)}
+  const C=cost(sol)+(A?A.length:0),lim=C+(free?0:slack);
+  const W={w,h,wall:new Set(),s:[],g:[]},f=plain(sol,A);if(f.length>45||f.length<=lim)return null;
+  // Ausweichen: the way decides on its obstacles, at every new command one stands ahead or not. Later ones only lie beside the way, so it stays as it is
+  if(dod){let c=r(n),hit=0,free=0;W.s=[c];const u=new Set([c]);for(const q of f){let t;if(q.f){t=nx(W,c,q.f[0]);if(t>=0&&!u.has(t)&&R()<.5){W.wall.add(t);t=-1}if(t<0){hit++;t=nx(W,c,q.f[1])}else free++}else t=nx(W,c,q);if(t<0||u.has(t))return null;u.add(c=t)}if(!hit||!free)return null}
   else{let x=0,y=0,a=0,b=0,c=0,d=0;for(const q of f){x+=DX[q];y+=DY[q];a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}
-    const sx=b-a+1,sy=d-c+1;if(sx>w-(mode==="zwei"?1:0)||sy>h||sx<w*.6||sy<h*.6||sx+sy<(w+h)*.72)return null;W.s=[(r(h-sy+1)-c)*w+r(w-sx+1)-a];
+    const sx=b-a+1,sy=d-c+1;if(sx>w-(mode==="zwei"?1:0)||sy>h||sx+sy<(w+h)*(l?.6:.72))return null;W.s=[(r(h-sy+1)-c)*w+r(w-sx+1)-a];
     if(mode==="zwei"){const q=r(h-sy+1),v=r(w-sx+1);W.s.push((q-c)*w+v-a);if(W.s[0]===W.s[1])return null}}
   let s=first(W);const tr=[s.p];for(const c of f){s=step(W,s,c);if(!s)return null;tr.push(s.p)}
   for(const k in W.s)if(new Set(tr.map(q=>q[k])).size<tr.length)return null;
   if(mode==="zwei"&&tr.some(q=>q[0]===q[1]))return null;
   W.g=s.p.slice();if(new Set([...W.s,...W.g]).size<W.s.length*2)return null;
-  if(dod){const c=tr.map(q=>q[0]),X=c.map(q=>q%w),Y=c.map(q=>q/w|0);if(Math.max(...X)-Math.min(...X)+Math.max(...Y)-Math.min(...Y)<(w+h)*.45)return null;
-    // Free cells beside the way may become obstacles as long as the way stays the same
-    for(let i=0;i<n;i++)if(!W.wall.has(i)&&!c.includes(i)&&R()<.12){W.wall.add(i);const t=go(W,first(W),f);if(!t||t.p[0]!==W.g[0])W.wall.delete(i)}}
-  else{const used=new Set(tr.flat()),dn=.26+R()*.2;for(let i=0;i<n;i++)if(!used.has(i)&&R()<dn)W.wall.add(i)}
-  const way=tr.map(q=>q[0]);
-  if(mode==="sammeln"){const c=way.slice(1,-1);W.pts=[];const k=Math.min(c.length,{klein:2,mittel:3,gross:4,mega:5}[sz]);while(W.pts.length<k)W.pts.push(c.splice(r(c.length),1)[0])}
-  const free=mode==="kasten"||mode==="luecke"||mode==="fehler",lim=C+(free?0:slack);
-  if(mode==="weg"){const q=pack(f);if(q.d!==C)return null}
-  else if(mode==="unter"){if(solve(W,{loops:false,max:lim}))return null;for(let k=2;k<=C-2&&k<6;k++)if(blocks(k).some(a=>solve(W,{loops:false,A:a,max:C-1-k})))return null}
-  else{if(solve(W,{loops:false,max:lim}))return null;if(solve(W,{al,max:C-1}))return null;
-    // The new command has to be needed, and so have the points
-    if(dod&&solve(W,{max:lim,len:3}))return null;if(W.pts&&R()<.8&&!solve({...W,pts:null},{max:C-1}))return null}
+  const way=tr.map(q=>q[0]),used=new Set(tr.flat());
+  if(mode==="sammeln"){const c=way.slice(1,-1);W.pts=[];const k=Math.min(c.length,{klein:2,mittel:3,gross:3,mega:3}[sz]);while(W.pts.length<k)W.pts.push(c.splice(r(c.length),1)[0])}
+  if(dod){const X=way.map(q=>q%w),Y=way.map(q=>q/w|0);if(Math.max(...X)-Math.min(...X)+Math.max(...Y)-Math.min(...Y)<(w+h)*.4)return null}
+  if(mode==="weg"){if(pack(f).d!==C||pack(f,b=>b.length<longest(sz,l)).d<=lim)return null;for(let i=0;i<n;i++)if(!used.has(i)&&R()<.3)W.wall.add(i)}
+  else{// Every obstacle has a job: as long as an easier program solves the puzzle, one more is put in its way
+    const easy=mode==="unter"?()=>{let q=solve(W,{loops:false,max:lim});for(let k=2;!q&&k<=Math.min(C-2,5);k++)for(const a of blocks(k)){const x=k<longest(sz,l)?lim-k:C-1-k;if(x>1&&(q=solve(W,{loops:false,A:a,max:x}))){q.A=a;break}}return q}
+      :()=>{// Ausweichen: the new command has to be needed, from Mittel on together with others in one loop
+        for(const o of dod?[{max:lim,len:5},...l?[{al,max:lim,len:1}]:[],{al,max:C-1,len:6}]:bans(W,lim,C,sz,l,mode)){const q=solve(W,o);if(q)return q}return null};
+    for(let q,t=0;q=easy();t++){if(t>n)return null;let u=first(W);const c=[];for(const d of plain(q.R,q.A)){u=step(W,u,d);c.push(...u.p)}const o=c.filter(i=>!used.has(i));if(!o.length)return null;W.wall.add(o[r(o.length)])}
+    // A few more, so that they don't give the way away
+    const more=n*(.2+R()*.12);for(let t=0;t<n&&W.wall.size<more;t++){const i=r(n);if(!used.has(i))W.wall.add(i)}}
   const p={mode,w,h,wall:[...W.wall],s:W.s,g:W.g,sol,lim,min:C};if(W.pts)p.pts=W.pts;if(A)p.A=A;if(mode==="weg")p.way=way;
   if(dod){p.dod=[dod];if(l){let e;do e=dodges[r(8)];while(e.f.join()===dod.f.join());p.dod.push(e);p.dod.sort((a,b)=>a.f[0]*4+a.f[1]-b.f[0]*4-b.f[1])}}
   if(mode==="luecke")return gaps(p,W,l,R);if(mode==="fehler")return fault(p,W,R);return p}
