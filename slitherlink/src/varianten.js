@@ -31,10 +31,12 @@ const S_SHEEP='<path class="shp" d="M-.2 .08C-.32 .06-.33-.1-.22-.12C-.22-.25-.0
 function pieces(g,st){const q=g.V.map((_,i)=>i),f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x},cl=[];
   st.forEach((v,e)=>{if(v===1){const a=f(g.E[e][0]),b=f(g.E[e][1]);if(a===b)cl.push(e);else q[a]=b}});
   return{id:e=>f(g.E[e][0]),closed:cl.map(e=>f(g.E[e][0]))}}
-function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=mini?padOf(p)*2.2:padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2),show=opt.won||opt.anim||mini;let s="";
+// opt.lu: measure for grid lines, dots, way and crosses. Waben and Fliesen have shorter sides than the square board that
+// fills the same space, so they take the measure of that board; otherwise everything on them is thinner (Jo, 2026-12-27)
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=mini?padOf(p)*2.2:padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2),show=opt.won||opt.anim||mini,lu=opt.lu||(!mini&&(p.mode==="waben"||p.mode==="fliesen")?Math.max(u,Math.max(W,H)/4.32):u),l=v=>(v*lu).toFixed(2);let s="";
   const poly=c=>"M"+c.v.map(v=>X(g.V[v][0])+" "+X(g.V[v][1])).join("L")+"Z",
     line=(e,c,w,x)=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]];return'<line class="'+c+'" stroke-width="'+w+'" x1="'+X(a[0])+'" y1="'+X(a[1])+'" x2="'+X(b[0])+'" y2="'+X(b[1])+'"'+(x||"")+"/>"},
-    dot=(v,c,r,w)=>'<circle class="'+c+'"'+(w?' stroke-width="'+f(w)+'"':"")+' cx="'+X(g.V[v][0])+'" cy="'+X(g.V[v][1])+'" r="'+f(r)+'"/>',
+    dot=(v,c,r,w)=>'<circle class="'+c+'"'+(w?' stroke-width="'+l(w)+'"':"")+' cx="'+X(g.V[v][0])+'" cy="'+X(g.V[v][1])+'" r="'+l(r)+'"/>',
     cnt=v=>g.ve[v].filter(e=>st[e]===1).length;
   if(mini)s+='<rect width="'+W+'" height="'+H+'" rx="'+u*.35+'" class="mbg"/>';
   // Zwei Wege: the way that was closed first is violet
@@ -43,7 +45,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
   if(show){const S=RW.inside(g,st);let vIn=null;if(vi>=0){vIn=RW.inside(g,st.map((v,e)=>v===1&&isV(e)?1:0))}
     s+='<g class="ins">'+g.C.map((c,i)=>S[i]?'<path class="rin'+(vIn&&vIn[i]?" vi":"")+'" d="'+poly(c)+'"/>':"").join("")+"</g>"}
   else if(p.mode==="gross")g.C.forEach(c=>{if(c.e.length>4)s+='<path class="rbg" d="'+poly(c)+'"/>'});
-  const off=new Set(p.off||[]),gw=Math.max(mini?.6:1,u*.028).toFixed(2);
+  const off=new Set(p.off||[]),gw=Math.max(mini?.6:1,lu*.028).toFixed(2);
   g.E.forEach((_,e)=>{if(!off.has(e))s+=line(e,"gl",gw)});
   // Corners; red where the way would fork
   if(!mini)g.V.forEach((_,v)=>{s+=dot(v,"rd",.055)});
@@ -54,15 +56,15 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
     s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
   // The way. On the start screen every closed way is one single path, so the line grows evenly from one end;
   // one animation per side made it look broken (Jo, 2026-12-24)
-  const ord=[],has=(q,e)=>q&&q.has(e),bw=f(mini?.15:.11);
+  const ord=[],has=(q,e)=>q&&q.has(e),bw=l(mini?.15:.11);
   if(opt.anim){const left=new Set(g.E.map((_,e)=>e).filter(e=>st[e]===1));
     while(left.size){let e=left.values().next().value,v=g.E[e][0];const c="bl dr"+(isV(e)?" vi":""),at=v=>X(g.V[v][0])+" "+X(g.V[v][1]);let d="M"+at(v);
       while(e!==undefined){left.delete(e);v=g.E[e][g.E[e][0]===v?1:0];d+="L"+at(v);e=g.ve[v].find(x=>left.has(x))}
       s+='<path class="'+c+'" stroke-width="'+bw+'" pathLength="1" d="'+d+'"/>'}}
   else st.forEach((v,e)=>{if(v===1)ord.push(e)});
   ord.forEach(e=>{s+=line(e,"bl"+(isV(e)?" vi":"")+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"")+(has(opt.cm,e)?" cm":""),bw)});
-  if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085;
-    const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+f(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
+  if(!show)st.forEach((v,e)=>{if(v!==0||off.has(e))return;const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,r=.085*lu/u;
+    const c="rx"+(has(opt.err,e)?" err":"")+(has(opt.hin,e)?" hin":"");for(const z of[1,-1])s+='<line class="'+c+'" stroke-width="'+l(.045)+'" x1="'+X(x-r)+'" y1="'+X(y-r*z)+'" x2="'+X(x+r)+'" y2="'+X(y+r*z)+'"/>'});
   if(!mini)g.V.forEach((_,v)=>{if(cnt(v)>2)s+=dot(v,"rd ov",.13)});
   for(const v of p.must||[])s+=dot(v,"rst"+(cnt(v)===2?" ok":""),mini?.27:.16,mini?.09:.06);
   for(const[v,b]of p.beads||[])s+=dot(v,"rp"+b,mini?.27:.17,mini?.09:.055);
