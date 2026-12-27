@@ -41,8 +41,9 @@ const antenna=(net,n)=>'<g class="q'+(net<0?"":" l"+net)+'"><circle class="qb" r
 const padOf=p=>p.mode==="randlos"?.32:.06,padMini=p=>p.mode==="randlos"?.2:.3;
 let clipN=0;
 // st: state per cell. opt: u = px per cell, mini (list), won, anim (start screen: the cells turn into place),
+// lit: only cells up to so many steps from the server are drawn as connected (-1: none, missing: all),
 // err, hin: sets of cells (wrong, just turned by a hint), trn: Map cell -> steps it has just been turned
-function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L}=NW.light(p,g,rot),pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
+function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,rot=rotOf(st),{T,L:L0}=NW.light(p,g,rot),near=opt.lit===undefined||opt.lit===Infinity?null:opt.lit<0?[]:far(p,g,T),L=near?L0.map((l,c)=>near[c]<=opt.lit?l:l.map(()=>-1)):L0,pd=mini?padMini(p):padOf(p),W=(g.W+2*pd)*u,H=(g.H+2*pd)*u,X=v=>((v+pd)*u).toFixed(1),f=v=>(v*u).toFixed(2);
   const A=Array.from({length:K},(_,d)=>[Math.cos(d*2*Math.PI/K),Math.sin(d*2*Math.PI/K)]),at=(d,l)=>(A[d][0]*l).toFixed(3)+" "+(A[d][1]*l).toFixed(3),dirs=m=>[...Array(K).keys()].filter(d=>m>>d&1),col=n=>n<0?"":" l"+n;
   const own=new Map(p.own||[]),ra=radioOf(p),pr=new Map((p.pair||[]).flatMap(([a,b],i)=>[[a,i],[b,i]])),fx=new Set(p.fix||[]),wl=new Set(p.walls||[]),has=(q,c)=>q&&q.has(c),show=opt.won||opt.anim||mini;
   const hex=(c,r)=>"M"+[0,1,2,3,4,5].map(i=>{const a=Math.PI/6+i*Math.PI/3;return X(g.P[c][0]+Math.cos(a)*r)+" "+X(g.P[c][1]+Math.sin(a)*r)}).join("L")+"Z",
