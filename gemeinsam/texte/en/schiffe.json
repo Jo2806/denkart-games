@@ -13,7 +13,7 @@
  },
  "{n}er versenkt": "size {n} sunk",
  "{n}× Wasser": "{n}× water",
- "{n}er": "size {n}",
+ "{n}er": "{n}",
  "Welche Schiffe fahren, wird ausgelost: 1 bis {mx} Felder lang, zusammen {cells} Schiffsfelder": "The ships are drawn at random: 1 to {mx} cells long, {cells} ship cells in total",
  "{n} Schiffe": {
   "one": "{n} ship",
