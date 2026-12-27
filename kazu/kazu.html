@@ -293,6 +293,8 @@ html.lt .mo svg{background:#fff;border-color:#d3d4da}html.hc .mo svg{background:
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1{width:max-content}#start h1 .l1{display:block;white-space:nowrap}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+/* The first o of Logicosmos: a disc with a cross cut out (Jo, 2026-12-27) */
+#start h1 .lgo{display:inline-block;overflow:visible;width:.52em;height:.535em;margin:0 .01em 0 -.008em;vertical-align:-.011em;fill:currentColor}
 #start h1 s{position:relative;flex:1 0 1em;height:2.6px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:13px;height:13px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2.6px solid var(--gold)}
 /* The card */
 #start .blk{margin:0 var(--s-in);border-radius:20px;background:var(--s-cd);border:var(--s-bo) solid var(--s-ed);overflow:hidden}
@@ -1000,7 +1002,7 @@ return{LIST,state,apply,
 <body>
 <section id="start">
   <div class="stt"><button id="hp0" aria-label="Anleitung"><span data-ic="help" data-w="26"></span></button><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
-  <h1 aria-label="Zielzahl"><span class="l1" aria-hidden="true">Ziel<i>zahl</i></span><span class="l2" aria-hidden="true"><s></s><span>Logi<i>cosmos</i></span></span></h1>
+  <h1 aria-label="Zielzahl"><span class="l1" aria-hidden="true">Ziel<i>zahl</i></span><span class="l2" aria-hidden="true"><s></s><span>L<svg class="lgo" viewBox="37 -548 544 560"><path fill-rule="evenodd" d="M37-268a272 280 0 1 0 544 0a272 280 0 1 0-544 0zM361 -268L441 -189A37 37 0 0 1 388 -136L309 -216L230 -136A37 37 0 0 1 177 -189L257 -268L177 -347A37 37 0 0 1 230 -400L309 -320L388 -400A37 37 0 0 1 441 -347z"/></svg>gi<i>cosmos</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -1371,7 +1373,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.25";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.26";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -2214,6 +2216,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
 // Each entry: {h: short title, t: one short sentence, img: optional picture (HTML, or a function returning HTML), left out for plain fixes}
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
+  "2026-12-27.26":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.25":[{h:"Spielvarianten fallen mehr auf",t:"Hinter dem Bild auf dem Startbildschirm schauen jetzt zwei weitere Spielvarianten hervor, und der Knopf zur Liste ist golden."}],
   "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.22":[{h:"Animation beim Lösen läuft weiter",t:"Auch wenn sich das Spielfeld währenddessen neu zeichnet, etwa beim Drehen des Geräts."}],

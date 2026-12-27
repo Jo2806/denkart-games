@@ -312,6 +312,8 @@ html.hc .mgh{color:#000;font-weight:700}html.hc .mgc{background:#fff;border:2px 
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1{width:max-content}#start h1 .l1{display:block;white-space:nowrap}
 #start h1 .l2{display:flex;align-items:center;gap:.3em;margin-top:.3em;padding-left:.12em;font-size:.41em;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+/* The first o of Logicosmos: a disc with a cross cut out (Jo, 2026-12-27) */
+#start h1 .lgo{display:inline-block;overflow:visible;width:.52em;height:.535em;margin:0 .01em 0 -.008em;vertical-align:-.011em;fill:currentColor}
 #start h1 s{position:relative;flex:1 0 1em;height:2.6px;border-radius:1px;background:var(--gold)}#start h1 s::before{content:"";position:absolute;left:0;top:50%;width:13px;height:13px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2.6px solid var(--gold)}
 /* The card */
 #start .blk{margin:0 var(--s-in);border-radius:20px;background:var(--s-cd);border:var(--s-bo) solid var(--s-ed);overflow:hidden}
@@ -964,7 +966,7 @@ return{LIST,state,apply,
 <body>
 <section id="start">
   <div class="stt"><button id="hp0" aria-label="Anleitung"><span data-ic="help" data-w="26"></span></button><button id="hs0" aria-label="Bestenliste"><span data-ic="cup" data-w="26"></span></button><button id="st0" aria-label="Statistik"><span data-ic="stat" data-w="26"></span></button><button id="xs0" aria-label="Einstellungen"><span data-ic="gear" data-w="26"></span></button></div>
-  <h1 aria-label="Netzwerk"><span class="l1" aria-hidden="true">Netz<i>werk</i></span><span class="l2" aria-hidden="true"><s></s><span>Logi<i>cosmos</i></span></span></h1>
+  <h1 aria-label="Netzwerk"><span class="l1" aria-hidden="true">Netz<i>werk</i></span><span class="l2" aria-hidden="true"><s></s><span>L<svg class="lgo" viewBox="37 -548 544 560"><path fill-rule="evenodd" d="M37-268a272 280 0 1 0 544 0a272 280 0 1 0-544 0zM361 -268L441 -189A37 37 0 0 1 388 -136L309 -216L230 -136A37 37 0 0 1 177 -189L257 -268L177 -347A37 37 0 0 1 230 -400L309 -320L388 -400A37 37 0 0 1 441 -347z"/></svg>gi<i>cosmos</i></span></span></h1>
   <!-- The upper part of the block is one button: it opens the list of game types -->
   <div class="blk">
   <button id="md" aria-haspopup="listbox" aria-expanded="false"><span class="sbx" aria-hidden="true"><span id="demo"></span></span><span class="mdt"><b id="mdn"></b><small id="mdd"></small><span class="chg"><span id="mdc"></span><svg class="chv" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button>
@@ -1858,6 +1860,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-27.31":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.30":[{h:"Gedrückt halten geht immer",t:"Auch wenn „Sperren“ oder „Entsperren“ an ist, sperrt oder entsperrt langes Drücken ein einzelnes Feld."}],
   "2026-12-27.29":[{h:"Spielvarianten fallen mehr auf",t:"Hinter dem Bild auf dem Startbildschirm schauen jetzt zwei weitere Spielvarianten hervor, und der Knopf zur Liste ist golden."}],
   "2026-12-27.28":[{h:"„Kurven und Brücken“ mit mehr Kurven",t:"„Brücken und Kurven“ heißt jetzt „Kurven und Brücken“. Die Felder mit zwei Kabeln sind fast alle Doppelkurven, denn eine Brücke muss man nicht drehen."}],
