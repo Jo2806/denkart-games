@@ -597,7 +597,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.6';
+const APP_VER='2026-12-27.7';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -831,7 +831,7 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
-  "2026-12-27.6":[{h:"Nonogramm mit klareren Motiven",t:"In „Über Denkart“ sind Bild und Zahl der Motive von Nonogramm auf dem neuen Stand."}],
+  "2026-12-27.7":[{h:"Nonogramm mit klareren Motiven",t:"In „Über Denkart“ sind Bild und Zahl der Motive von Nonogramm auf dem neuen Stand."}],
   "2026-12-27.4":[{h:"Podest passt zum Theme",t:"Gold, Silber und Bronze in den Bestenlisten der Spiele sind jetzt fein auf jedes Theme abgestimmt."}],
   "2026-12-27.3":[{h:"Titan rückt nach vorn",t:"In der Auswahl der Themes steht Titan jetzt an zweiter Stelle, direkt nach Anthrazit."}],
   "2026-12-27.2":[{h:"Titan mit passender Statusleiste",t:"Im Theme Titan ist der Bereich mit der Uhrzeit oben jetzt metallfarben statt weiß."}],
