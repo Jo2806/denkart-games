@@ -100,11 +100,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
    around the board; the small locks on the cells have the color of "Sperren". The other key is grey meanwhile. The colors are written as hsl() so that
    the themes don't map them: copper and dove blue (chosen by Jo from five pairs) are easy to tell apart also for people who hardly see red and green.
    --lkc, --ulc: the colors, --lkt: the text on them */
-:root{--lkc:hsl(25 50% 58%);--ulc:hsl(212 38% 64%);--lkt:hsl(0 0% 7%)}html.lt{--lkc:hsl(27 60% 43%);--ulc:hsl(212 38% 43%);--lkt:hsl(0 0% 100%)}
+:root{--lkc:hsl(25 38% 55%);--ulc:hsl(212 28% 60%);--lkt:hsl(0 0% 7%)}html.lt{--lkc:hsl(27 49% 42%);--ulc:hsl(212 28% 44%);--lkt:hsl(0 0% 100%)}
 /* Where the accent of the theme is blue: a soft green-blue. Petrol: a blue between its turquoise and the violet of the second net. Espresso: a brighter copper, clear of its brown. Copper keeps away from the red for wrong */
-html:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(165 32% 56%)}html.lt:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(170 48% 30%)}
-html[data-dkt=petrol]{--ulc:hsl(226 48% 72%)}html.lt[data-dkt=petrol]{--ulc:hsl(218 48% 46%)}
-html[data-dkt=espresso]{--lkc:hsl(23 56% 61%)}html.lt[data-dkt=espresso]{--lkc:hsl(25 70% 45%)}
+html:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(165 24% 53%)}html.lt:is([data-dkt=saphir],[data-dkt=titan]){--ulc:hsl(170 36% 32%)}
+html[data-dkt=petrol]{--ulc:hsl(226 36% 68%)}html.lt[data-dkt=petrol]{--ulc:hsl(218 36% 47%)}
+html[data-dkt=espresso]{--lkc:hsl(23 43% 58%)}html.lt[data-dkt=espresso]{--lkc:hsl(25 54% 43%)}
 /* Kontrast, in Hell and in Dunkel (.hcd, set beside lkSet) */
 html.hc{--lkc:hsl(28 88% 35%);--ulc:hsl(214 75% 40%);--lkt:hsl(0 0% 100%)}html.hc.hcd{--lkc:hsl(29 85% 62%);--ulc:hsl(211 80% 70%);--lkt:hsl(0 0% 7%)}
 #app.lk1{--mdc:var(--lkc)}#app.lk2{--mdc:var(--ulc)}
@@ -1846,7 +1846,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2026-12-27.27":[{h:"„Kreuzungen“ heißt jetzt „Brücken und Kurven“",t:"In dieser Spielvariante liegen jetzt mehr als doppelt so viele Brücken und Doppelkurven auf dem Spielfeld."}],
+  "2026-12-27.27":[{h:"Ruhigere Farben für „Sperren“ und „Entsperren“",t:"Kupfer und Taubenblau sind etwas dezenter, in jedem Theme."},{h:"„Kreuzungen“ heißt jetzt „Brücken und Kurven“",t:"In dieser Spielvariante liegen jetzt mehr als doppelt so viele Brücken und Doppelkurven auf dem Spielfeld."}],
   "2026-12-27.26":[{h:"Farben für „Sperren“ und „Entsperren“",t:"Beide Tasten haben jetzt eine eigene Farbe. Solange eine an ist, bekommt das Spielfeld einen Rahmen in dieser Farbe. Auch die kleinen Schlösser tragen die Farbe von „Sperren“."}],
   "2026-12-27.25":[{h:"Weniger Hinweise bei „Sperren“ und „Entsperren“",t:"Der Hinweis kommt in jedem Rätsel nur noch bei den ersten zwei Malen je Taste."}],
   "2026-12-27.23":[{h:"Kleine Anpassungen am Layout"}],
