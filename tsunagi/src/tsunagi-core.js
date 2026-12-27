@@ -84,11 +84,13 @@ function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a
     if(mode==="funk"){p.radio=[];for(let i=0;i<Math.max(1,Math.round(n/30));i++){const a=take(),b=take(c=>far(a,c)>Math.min(g.W,g.H)*.45);if(b<0)break;p.radio.push([a,b]);cap[a]=cap[b]=1;virt.push([a,b])}}
     if(mode==="gekoppelt"){p.pair=[];for(let i=0;i<Math.round(n*.11);i++){const a=take(),b=take();if(b<0)break;p.pair.push([a,b]);rot[b]=rot[a]}}
     if(mode==="firewall")p.walls=shuffle(g.E.map((_,e)=>e),r).slice(0,Math.round(g.E.length*.13)),p.walls.forEach(e=>ban.add(e));
-    // opt.x: share of cells with two cables ("Brücken und Kurven" since 2026-12-27), they may lie side by side. Without it the sparse way of before,
+    // opt.x: share of cells with two cables ("Kurven und Brücken" since 2026-12-27), they may lie side by side. Without it the sparse way of before,
     // which older daily puzzles and the examples need
+    // A bridge looks the same in every position, there is nothing to turn. So only one in ten of these cells is one, at least one per board (Jo, 2026-12-27)
+    const maxB=opt.x?Math.max(1,Math.round(n*opt.x*.1)):0,bridges=()=>[...X.values()].filter(t=>t[0]===5).length;
     if(mode==="kreuz"&&opt.x){const lk=new Map(),F=x=>{while(lk.has(x))x=lk.get(x);return x},dg=Array(n).fill(0),nd=(c,d)=>X.has(c)?c+n*(X.get(c)[0]>>d&1?1:2):c,want=Math.round(n*opt.x);
       for(const c of shuffle([...Array(n).keys()].filter(c=>!used.has(c)&&g.nb[c].every(o=>o>=0)),r)){if(X.size>=want)break;const o=g.nb[c],sv=[...X.entries()];if(o.some(q=>!X.has(q)&&dg[q]>=2))continue;
-        X.set(c,r()<.3?[5,10]:pick([[3,12],[6,9]]));lk.clear();const E=new Set([...X.keys()].flatMap(v=>g.ce[v]));let ok=true;for(const e of E){const[a,d,b,h]=g.E[e],u=F(nd(a,d)),v=F(nd(b,h));if(u===v){ok=false;break}lk.set(u,v)}
+        X.set(c,bridges()<maxB?[5,10]:pick([[3,12],[6,9]]));lk.clear();const E=new Set([...X.keys()].flatMap(v=>g.ce[v]));let ok=true;for(const e of E){const[a,d,b,h]=g.E[e],u=F(nd(a,d)),v=F(nd(b,h));if(u===v){ok=false;break}lk.set(u,v)}
         if(!ok){X.clear();for(const[k,v]of sv)X.set(k,v);continue}
         used.add(c);o.forEach(q=>dg[q]++);g.ce[c].forEach(e=>keep.add(e))}}
     else if(mode==="kreuz"){for(let i=0;i<Math.round(n*.1);i++){const c=take(c=>g.nb[c].every(o=>o>=0&&!X.has(o)));if(c<0)break;X.set(c,r()<.4?[5,10]:pick([[3,12],[6,9]]));g.ce[c].forEach(e=>keep.add(e))}}
@@ -113,10 +115,13 @@ function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a
     const path=(a,b)=>{const pr=new Map([[a,null]]),st=[a];while(st.length){const x=st.pop();if(x===b)break;const c=x%n;for(let d=0;d<K;d++){const e=g.ce[c][d];if(e<0||!on[e]||node(c,d)!==x)continue;const y=ends(e)[ends(e)[0]===x?1:0];if(!pr.has(y)){pr.set(y,[x,e]);st.push(y)}}for(const[u,v]of virt){const y=u===x?v:v===x?u:-1;if(y>=0&&!pr.has(y)){pr.set(y,[x,-1]);st.push(y)}}}
       const l=[];for(let x=b;pr.get(x);x=pr.get(x)[0])l.push(pr.get(x)[1]);return l};
     // Two curves (A-B, C-D) are clear only if the rest of the net links two sides next to each other: then turning the cell closes a loop.
-    // If it links opposite sides, both positions work. So such links are laid another way before the search starts
-    if(opt.x){const twin=()=>[...X].filter(([c,t])=>{if(t[0]===5)return false;const l=path(c+n,c+2*n);return(g.ce[c].indexOf(l[0])+g.ce[c].indexOf(l[l.length-1]))%2===0}).map(a=>a[0]);
+    // If it links opposite sides, both positions work. And the link may only run through curves that are clear already, so that the player can
+    // settle one after the other. Links that don't fit are laid another way before the search starts. twin() lists the curves that are not clear
+    if(opt.x){const twin=()=>{let l=[];for(const[c,t]of X)if(t[0]!==5){const w=path(c+n,c+2*n),v=new Set();for(const e of w)for(const i of[0,2]){const o=g.E[e][i];if(o!==c&&X.has(o)&&X.get(o)[0]!==5)v.add(o)}
+          l.push([c,(g.ce[c].indexOf(w[0])+g.ce[c].indexOf(w[w.length-1]))%2===0,v])}
+        const left=new Set(l.map(a=>a[0]));for(let ch=true;ch;){ch=false;l=l.filter(([c,x,v])=>{if(x||[...v].some(o=>left.has(o)))return true;left.delete(c);ch=true;return false})}return[...left]};
       const put=(e,v)=>{on[e]=v;const z=v?1:-1;deg[g.E[e][0]]+=z;deg[g.E[e][2]]+=z};let tw=twin();
-      for(let i=0;i<150&&tw.length;i++){const c=pick(tw),l=path(c+n,c+2*n).filter(e=>!keep.has(e)&&deg[g.E[e][0]]>1&&deg[g.E[e][2]]>1);if(!l.length)continue;const x=pick(l);put(x,0);
+      for(let i=0;i<400&&tw.length;i++){const c=pick(tw),l=path(c+n,c+2*n).filter(e=>!keep.has(e)&&deg[g.E[e][0]]>1&&deg[g.E[e][2]]>1);if(!l.length)continue;const x=pick(l);put(x,0);
         q.clear();for(let e=0;e<on.length;e++)if(on[e]){const[a,b]=ends(e).map(f);q.set(a,b)}
         const z=[];for(let e=0;e<on.length;e++)if(!on[e]&&e!==x&&okc(g.E[e][0],1)&&okc(g.E[e][2],1)&&f(ends(e)[0])!==f(ends(e)[1]))z.push(e);
         if(!z.length){put(x,1);continue}const y=pick(z);put(y,1);const t=twin();if(t.length<=tw.length)tw=t;else{put(y,0);put(x,1)}}
@@ -130,7 +135,7 @@ function generate(mode,size,lv,seed,opt){opt=opt||{};const r=rng(seed),pick=a=>a
     let o=logic(make(),sl),best=o?o.length:1e9;if(!o)continue;const lim=opt.steps||60+n*(opt.x?3:8);
     // A cell with two cables that stays open gets another kind (bridge, or two curves the other way) if the net stays one tree
     const tree=()=>{q.clear();for(let e=0;e<on.length;e++)if(on[e]){const[a,b]=ends(e).map(f);if(a===b)return false;q.set(a,b)}return true};
-    for(let i=0;i<lim&&best&&!done;i++){const c=pick(o);if(opt.x&&X.has(c)){const old=X.get(c);X.set(c,pick([[5,10],[3,12],[6,9]].filter(t=>t[0]!==old[0])));const z=tree()?logic(make(),sl):null;if(z&&z.length<=best){o=z;best=z.length;done=hard()}else X.set(c,old);continue}
+    for(let i=0;i<lim&&best&&!done;i++){const c=pick(o);if(opt.x&&X.has(c)){const old=X.get(c);X.set(c,pick([[5,10],[3,12],[6,9]].filter(t=>t[0]!==old[0]&&(t[0]!==5||bridges()<maxB))));const z=tree()?logic(make(),sl):null;if(z&&z.length<=best){o=z;best=z.length;done=hard()}else X.set(c,old);continue}
       const d=Math.floor(r()*K),e=g.ce[c][d];if(e<0||on[e]||ban.has(e)||!okc(g.E[e][0],1)||!okc(g.E[e][2],1))continue;
       const l=path(...ends(e)).filter(x=>x>=0&&!keep.has(x)&&deg[g.E[x][0]]>1&&deg[g.E[x][2]]>1);if(!l.length)continue;const x=pick(l),ch=(e,v)=>{on[e]=v;const z=v?1:-1;deg[g.E[e][0]]+=z;deg[g.E[e][2]]+=z};ch(e,1);ch(x,0);
       const z=logic(make(),sl);if(z&&z.length<=best){o=z;best=z.length;done=hard()}else{ch(e,0);ch(x,1)}}
