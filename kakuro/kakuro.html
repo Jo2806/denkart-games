@@ -541,6 +541,14 @@ html.hc .hf-ks span.on{background:#ffd60a;color:#000}
 @media(max-height:620px){#mld textarea{height:92px}}
 @media(min-width:700px) and (min-height:700px){#mld .mf-b{zoom:1.25}}
 /* ---- End of the report ---- */
+/* ---- Cross of the windows (Jo, 2026-12-27): from gemeinsam/kreuz/, put in by einbauen.py. Do not change it here ---- */
+/* Round key of 36 px with a drawn cross, 44 px to tap. The sign ✕ in the button is only hidden, so no window has to change */
+button:is(.hx,.mf-x,[data-sx="x"]){position:relative!important;z-index:0;flex:none!important;width:44px!important;height:44px!important;margin:-4px!important;padding:0!important;background:none!important;border:0!important;border-radius:50%!important;box-shadow:none!important;font-size:0!important;color:var(--tx)!important}
+button:is(.hx,.mf-x,[data-sx="x"])::before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:50%;background:var(--tile);border:1px solid var(--line,var(--ln))}
+button:is(.hx,.mf-x,[data-sx="x"]):active::before{background:var(--line,var(--ln))}
+button:is(.hx,.mf-x,[data-sx="x"])::after{content:"";position:absolute;inset:12.5px;background:currentColor;--kz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");-webkit-mask:var(--kz) center/100% no-repeat;mask:var(--kz) center/100% no-repeat}
+html.hc button:is(.hx,.mf-x,[data-sx="x"])::before{border-width:2px}
+/* ---- End of the cross ---- */
 /* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
 .hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
 @keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -1459,7 +1467,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-27.13";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-27.14";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
