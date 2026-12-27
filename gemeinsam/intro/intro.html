@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><title>Intro</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Outfit:wght@600;700&display=swap">
+<!-- beside the page, not before it: the font server must not hold back the intro -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Outfit:wght@600;700&display=swap" media="print" onload="this.media='all';this.ok=true;if(this.go)this.go()" id="fo">
 <style>
 :root{color-scheme:dark;--au:#cfb67e;--ink:#1b1c1e;--bg:#1b1c1e;--panel:#252628;--tile:#2d2e31;--ln:#3b3c40;--ln2:#66676c;--tx:#ece8df;--dim:#a3a19b;--gold:#d8c08a;--gd:#2a2519;--cell:#1f2022;--br:#cdbf9c;--ok:#4f7a5a;--okt:#fff;--oc:#a98a3f;--oct:#fff;--no:#3b3c40;--not:#c4c1b9;--wa:#7d90a5;--main:#c9b17a;--mt:#1b1c1e;--sel:#c9b17a;--off:#4b4c51;--noc:#8a322a;--nox:#bd6257}
 :root{--fg:#1b1c1e;--bt:#1b1c1e;--bti:#f6f1e4;--tr:rgba(27,28,30,.1);--tr2:rgba(27,28,30,.17);--ky:#6d4a17;--ed:transparent;--cb:#fffdf8;--ha:#ffd873;--sh:rgba(80,54,24,.36)}
@@ -296,5 +297,7 @@ $('#sk').onclick=()=>leave();$('#ps').onclick=()=>hold(!stop);$('#bk').onclick=(
 // Tap: right part = next scene, left third = back
 $('#sc').onclick=e=>{const b=$('#sc').getBoundingClientRect();if(e.clientX-b.left<b.width/3){scene(Math.max(0,at-1))}else if(at<SC.length-1)scene(at+1)};
 addEventListener('keydown',e=>{if(off)return;if(e.key==='ArrowRight'&&at<SC.length-1)scene(at+1);if(e.key==='ArrowLeft')scene(Math.max(0,at-1));if(e.key===' '&&e.target===document.body&&!calm)hold(!stop);if(e.key==='Escape')leave()});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{siz=innerWidth+'x'+innerHeight;scene(0);built=true;say('ready');requestAnimationFrame(n=>{last=n;run(n)})});
+// Waits for the fonts, at most 1.2 s; if they come later, they are swapped in while the intro runs
+const fonts=()=>new Promise(r=>{const l=$('#fo');if(l.ok)r();else{l.go=r;l.onerror=r}}).then(()=>document.fonts?Promise.all([...document.fonts].map(f=>/^U\+0{1,4}-/i.test(f.unicodeRange)?f.load():0)):0).catch(()=>{});
+Promise.race([fonts(),new Promise(r=>setTimeout(r,1200))]).then(()=>{siz=innerWidth+'x'+innerHeight;scene(0);built=true;say('ready');requestAnimationFrame(n=>{last=n;run(n)})});
 }</script></body></html>

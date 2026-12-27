@@ -23,7 +23,14 @@ var DK={move:location.hash==="#hinzu",old:false};
 </script>
 <link rel="apple-touch-icon" sizes="180x180" href="denkart-icon-180.png?v=4">
 <link rel="icon" type="image/png" sizes="180x180" href="denkart-icon-180.png?v=4">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+// The fonts hold back the first picture until they are there, so nothing jumps. Only at the very first start, when the intro covers the page and
+// nothing is stored yet, they load beside it: otherwise the screen stays black for as long as the font server takes (Jo, 2026-12-28)
+(function(){var u="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap",first=false;
+  try{first=!localStorage.getItem("dk-intro")&&!DK.old}catch(e){}
+  document.write('<link rel="stylesheet" href="'+u+'"'+(first?' media="print" onload="this.media=\'all\'"':"")+">")})();
+</script>
 <script>
 // Safari tab on iPhone/iPad (not the home screen app): may report a safe area of 0, so the upper edge gets a minimum (html.iostab)
 (function(){try{var n=navigator,i=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(i&&!n.standalone)document.documentElement.classList.add("iostab")}catch(e){}})();
@@ -502,7 +509,7 @@ return{LIST,state,apply,
 <div id="inw" data-fix role="dialog" aria-modal="true" aria-label="Intro"></div>
 <script>
 // Shows ueber/intro.html, a page of its own, over the start page. INTRO.open() again from "Entdecken", INTRO.close() ends it.
-const INTRO=(()=>{const V="270cf6a4",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
+const INTRO=(()=>{const V="a1da3047",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
 // The ground: top, middle, bottom, bowl. Light in every theme, in Dunkel too (Jo, 2026-12-27: same intensity, only another color)
 const GR={anthrazit:["251,244,230","236,220,192","207,174,132","196,157,112"],titan:["239,241,243","214,219,224","170,180,189","152,163,173"],saphir:["238,245,255","204,224,253","146,184,239","124,166,229"],smaragd:["235,248,241","199,231,214","133,198,167","106,183,148"],
   amethyst:["248,241,254","230,215,245","197,168,224","182,148,212"],petrol:["232,248,250","192,230,236","116,197,209","83,181,195"],espresso:["238,227,220","227,202,185","204,156,124","191,137,100"],kontrast:["255,255,255","255,255,255","240,240,240","240,205,98"]};
@@ -770,7 +777,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.34';
+const APP_VER='2026-12-28.1';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1033,6 +1040,7 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-28.1":[{h:"Schnellerer erster Start",t:"Beim allerersten Öffnen erscheint das Intro sofort, der Bildschirm bleibt nicht mehr lange schwarz."}],
   "2026-12-27.34":[{h:"Neues App-Symbol",t:"Ein Feld ist jetzt das „o“ mit dem Kreuz aus dem Schriftzug. Du siehst es, wenn du die App neu zum Homebildschirm hinzufügst."},{h:"Spielstände sichern",t:"Für den Umzug auf das Symbol mit dem neuen Namen: In den Einstellungen unter „Allgemein“ kannst du alles in eine Datei sichern und im neuen Symbol zurückholen."}],
   "2026-12-27.33":[{h:"Neuer Name: Logitopia",t:"Logicosmos heißt jetzt Logitopia. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.32":[{h:"Logicosmos mit Kreuzchen",t:"Im ersten O des Schriftzugs sitzt jetzt ein kleines Kreuz, auf der Startseite und in allen Spielen."}],
