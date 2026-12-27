@@ -158,7 +158,37 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 #abs h3{margin:28px 0 2px;font:700 1.35em/1.15 var(--fd);letter-spacing:-.02em}#abs h4{margin:18px 0 8px;font-size:.88em;font-weight:600;color:var(--dim)}
 .abl{border-radius:18px;overflow:hidden;border:var(--bw) solid var(--ln);background:var(--panel)}.abl button{display:flex;align-items:center;gap:13px;width:100%;min-height:72px;padding:9px 12px 9px 9px;border:0;border-top:var(--bw) solid var(--ln);background:none;text-align:left}.abl button:first-child{border-top:0}
 .abl .mi{flex:none;width:72px;padding:3px 0;border-radius:11px;background:var(--bg)}.abl .tt{flex:1;min-width:0}.abl b{display:block;font-size:1.12em;font-weight:700;line-height:1.15;letter-spacing:-.04em}.abl b i,.abd1 i{font-style:normal;color:var(--gold)}.abl small{display:block;margin-top:3px;font-size:.84em;color:var(--dim)}.abl .ch{flex:none;width:18px;height:18px;color:var(--dim)}
+/* the row on "Entdecken", below the two tiles */
+#mlb{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:12px 0 0;padding:8px 16px 8px 14px;border-radius:18px;border:var(--bw) solid var(--ln);background:var(--tile);font-weight:600;text-align:left}#mlb span{flex:1}#mlb svg:first-child{flex:none;color:var(--gold)}#mlb .ch{flex:none;color:var(--dim)}
 .abv{margin-top:26px!important;text-align:center;font-size:.82em;color:var(--dim)}
+/* ---- Report a bug or a wish (Jo, 2026-12-27): from gemeinsam/melden/, put in by einbauen.py. Do not change it here ---- */
+#mld{--l:var(--ln,var(--line));--m:var(--main,var(--gs-m));--mx:var(--mt,var(--gs-mx));--w:1px;position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(10,10,11,.72);color:var(--tx);font:16px/1.4 Geist,system-ui,sans-serif}
+.lt #mld,.hc #mld{background:rgba(20,22,30,.5)}.hc #mld{--w:2px}#mld[hidden],#mld [hidden]{display:none!important}#mld *{box-sizing:border-box;min-width:0}
+#mld .mf-b{width:100%;max-width:440px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;border-radius:22px;background:var(--panel);border:var(--w) solid var(--l)}#mld .mf-b:focus{outline:none}
+#mld .mf-h{display:flex;align-items:center;gap:10px;margin:0 0 14px}#mld h2{flex:1;margin:0;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-align:left}
+#mld button,#mld select,#mld textarea{font:inherit;color:inherit;margin:0;box-shadow:none}#mld button{cursor:pointer}
+#mld .mf-x{flex:none;width:44px;height:44px;padding:0;border-radius:13px;background:var(--tile);border:var(--w) solid var(--l)}
+#mld .mf-s{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:var(--w) solid var(--l)}
+#mld .mf-s button{min-height:44px;padding:0;border:var(--w) solid transparent;border-radius:11px;background:none;color:var(--dim);font-weight:600}
+#mld .mf-s [aria-pressed=true]{background:var(--gd,var(--gold-d));border-color:var(--gold);color:var(--gold)}
+#mld textarea{display:block;width:100%;height:132px;margin:12px 0 0;padding:12px 14px;resize:none;border-radius:14px;border:var(--w) solid var(--l);background:var(--bg);line-height:1.4;-webkit-user-select:text;user-select:text}
+#mld textarea::placeholder{color:var(--dim);opacity:1}#mld textarea:focus{outline:2px solid var(--gold);outline-offset:-1px}
+#mld .mf-e{margin:6px 2px 0;font-size:14px;color:var(--gold);font-weight:600}
+#mld .mf-l{margin:12px 0 0;border-radius:14px;overflow:hidden;background:var(--tile);border:var(--w) solid var(--l)}
+#mld .mf-r{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:0;background:none;text-align:left;font-size:15.5px;font-weight:500}#mld .mf-r+.mf-r{border-top:1px solid var(--l)}
+#mld .mf-r span{flex:1}#mld .mf-r small{display:block;margin-top:2px;font-size:13px;line-height:1.4;font-weight:400;color:var(--dim)}#mld .mf-r em{font-style:normal;font-weight:400;color:var(--dim)}
+#mld select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}#mld select:focus-visible+em{outline:2px solid var(--gold)}
+#mld .mf-k{flex:none;width:46px;height:28px;border-radius:14px;background:var(--off,#5a5b60);position:relative}#mld .mf-k::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}#mld [aria-checked=true] .mf-k{background:var(--m)}#mld [aria-checked=true] .mf-k::after{transform:translateX(18px)}
+.hc #mld .mf-k{border:2px solid #000}.hc #mld .mf-k::after{top:1px;left:1px;background:#000}.hc #mld [aria-checked=false] .mf-k{background:#fff}
+#mld .mf-g{display:block;width:100%;min-height:52px;margin:14px 0 0;border:var(--w) solid var(--m);border-radius:15px;background:var(--m);color:var(--mx);font-size:17px;font-weight:700}.hc #mld .mf-g{border-color:#000}
+#mld .mf-g2{display:block;width:100%;min-height:48px;margin:10px 0 0;border-radius:15px;background:var(--tile);border:var(--w) solid var(--l);font-weight:600}
+#mld .mf-n{margin:10px 4px 0;font-size:13.5px;line-height:1.4;color:var(--dim);text-align:center}
+#mld .mf-q{margin:2px 2px 8px;font-size:16px;line-height:1.45;color:var(--tx);text-align:left}
+/* the row at the end of the help of a game */
+.hf .mld-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:18px 0 10px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:600 15.5px/1.3 Geist,system-ui,sans-serif;text-align:left;box-shadow:none}.hf .mld-h svg{flex:none;color:var(--dim)}.hc .hf .mld-h{border:2px solid #000}
+@media(max-height:620px){#mld textarea{height:92px}}
+@media(min-width:700px) and (min-height:700px){#mld .mf-b{zoom:1.25}}
+/* ---- End of the report ---- */
 #abd[hidden],#abs[hidden]{display:none}#abd{padding-bottom:0;display:flex;flex-direction:column}
 .abp{width:100%;max-width:17em;margin:0 auto 14px;padding:10px 6px;border-radius:20px;background:var(--panel);border:var(--bw) solid var(--ln)}.abg{font-size:1.12em;line-height:1.4}#abd h3{margin:22px 0 10px;font:700 1.35em/1.15 var(--fd);letter-spacing:-.02em}
 /* variants: icons from one strip per game (ueber/arten-<game>.webp), a tap shows the rule above "Spielen" */
@@ -532,6 +562,7 @@ return me})();
 <div id="lk" role="dialog" aria-modal="true" aria-labelledby="lkh" data-fix hidden><h2 id="lkh"></h2><p id="lkp"></p><div id="lkr" tabindex="0" aria-label="Rätsel im gewählten Theme, zum Wischen"></div><div id="lkd" aria-hidden="true"></div><button id="lkx">Zurück zu den Einstellungen</button></div>
 <div id="ab" role="dialog" aria-modal="true" aria-labelledby="abt" hidden><div class="abh"><button id="abb" aria-label="Zurück zu allen Spielen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="abt">Entdecken</h2><button id="abx" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="abs" tabindex="-1"><div class="abq"><button id="abi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><span><b>Intro ansehen</b><small>Alles Wichtige in einer Minute</small></span></button><button id="ver"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.100 6 4 8.900 10 10-6 1.100-8.900 4-10 10-1.100-6-4-8.900-10-10 6-1.100 8.900-4 10-10z"/></svg><span><b>Was ist neu</b><small>Alle Änderungen nach Spielen</small></span></button></div>
+<button id="mlb" aria-haspopup="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.500h14a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-6.500L8 20.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></svg><span>Fehler oder Wunsch melden</span><svg class="ch" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>
 <h3>Alle Spiele</h3><div id="abl"></div><p class="abv" id="abv"></p></div>
 <div id="abd" tabindex="-1" hidden></div></div>
 <button id="upd" aria-live="polite" tabindex="-1"><span data-ic="load" data-w="22"></span><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
@@ -591,6 +622,50 @@ put();
 addEventListener("pageshow",e=>{if(e.persisted){put();dispatchEvent(new Event("resize"))}});
 return{ids:L,n,w,de,also,put}})();
 // ---- End of the names ----
+// ---- Report a bug or a wish (Jo, 2026-12-27): from gemeinsam/melden/, put in by einbauen.py. Do not change it here ----
+// MLD.open({v: [variant, size, level], ver: version of the page if APP_VER is not global}).
+// Nothing is sent by the app: it opens the player's own mail program with the finished mail
+const MLD=(()=>{
+  const CUR=""; // folder of the game, empty on the start page; einbauen.py puts it in
+  const TO="feedback@example.com"; // PLACEHOLDER, the only place of the address. Jo: a real one must stand here before the app goes on sale
+  const GS=["sudoku","kakuro","kazu","skyline","michi","to","gattai","kakurasu","bruecken","slitherlink","tsunagi","senro","schiffe","hanjie","akari","tentai","denki","kagami","meirei","paketto","bitto","wordle"];
+  const ch='<svg viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg>';
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+  const PH={f:$t("Was ist passiert? Was hast du davor getippt?"),w:$t("Was wünschst du dir? Was stört dich?")},AND=/Android/i.test(navigator.userAgent);
+  let el,ctx={},kind="f",txt="",game="",info=true,back=null,skip=false;
+  function dev(){const n=navigator,u=n.userAgent,pad=/iPad/.test(u)||n.platform==="MacIntel"&&n.maxTouchPoints>1,m=/Version\/(\d+)/.exec(u),a=/Android (\d+)/.exec(u);
+    return(pad?"iPad":/iPhone/.test(u)?"iPhone":a?"Android "+a[1]:$t("Computer"))+((pad||/iPhone/.test(u))&&m?", iOS "+m[1]:"")+", "+innerWidth+"×"+innerHeight}
+  function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":get("dk-thm")||"anthrazit",lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
+    const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
+  const name=()=>game?DKN.n(game):$t("Allgemein");
+  const mail=()=>({to:TO,s:kind==="f"?$t("Denkart Games: Fehler ({g})",{g:name()}):$t("Denkart Games: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
+  const keep=()=>put("dk-mld",txt.trim()?JSON.stringify({kind,txt,game}):null);
+  const q=s=>el.querySelector(s);
+  function form(){
+    el.firstChild.innerHTML='<div class="mf-h"><h2>'+$t("Fehler oder Wunsch melden")+'</h2><button class="mf-x" aria-label="'+$t("Schließen")+'">✕</button></div><div class="mf-s" role="group" aria-label="'+$t("Art")+'"><button data-k="f">'+$t("Fehler")+'</button><button data-k="w">'+$t("Wunsch")+'</button></div><textarea maxlength="1500" aria-label="'+$t("Deine Nachricht")+'"></textarea><p class="mf-e" role="alert" hidden>'+$t("Schreib bitte zuerst ein paar Worte.")+'</p><div class="mf-l"><label class="mf-r"><span>'+$t("Betrifft")+'</span><select aria-label="'+$t("Betrifft")+'"><option value="">'+$t("Allgemein")+'</option>'+GS.map(g=>'<option value="'+g+'">'+DKN.n(g)+"</option>").join("")+'</select><em></em>'+ch+'</label><button class="mf-r" role="switch"><span>'+$t("Technische Angaben mitschicken")+'<small></small></span><i class="mf-k"></i></button></div><button class="mf-g">'+$t("E-Mail öffnen")+'</button><p class="mf-n">'+$t("Du siehst die fertige E-Mail in deinem Mailprogramm und schickst sie dort selbst ab.")+'</p>';
+    q("textarea").value=txt;q("select").value=game;q(".mf-x").onclick=shut;
+    q("textarea").oninput=e=>{txt=e.target.value;q(".mf-e").hidden=true;keep()};
+    q("select").onchange=e=>{game=e.target.value;keep();ui()};
+    q(".mf-s").onclick=e=>{const b=e.target.closest("button");if(b){kind=b.dataset.k;keep();ui()}};
+    q("[role=switch]").onclick=()=>{info=!info;ui()};
+    q(".mf-g").onclick=()=>{if(!txt.trim()){q(".mf-e").hidden=false;q("textarea").focus();return}send();after()};ui()}
+  function ui(){el.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===kind));q("textarea").placeholder=PH[kind];q("em").textContent=name();q("[role=switch]").setAttribute("aria-checked",info);q(".mf-r small").textContent=facts().join(" · ").replace(/-/g,"\u2011")}
+  function send(){const m=mail();location.href="mailto:"+m.to+"?subject="+encodeURIComponent(m.s)+"&body="+encodeURIComponent(m.b.replace(/\n/g,"\r\n"))}
+  // The app can't know whether the mail was sent, so it asks and keeps the text until then
+  function after(){
+    el.firstChild.innerHTML='<div class="mf-h"><h2>'+$t("Hast du die E-Mail abgeschickt?")+'</h2><button class="mf-x" aria-label="'+$t("Schließen")+'">✕</button></div><p class="mf-q">'+$t("Dann ist alles erledigt. Danke, das hilft uns, die Spiele besser zu machen!")+'</p><button class="mf-g">'+$t("Ja, fertig")+'</button><button class="mf-g2" data-a="z">'+$t("Zurück zum Text")+'</button><button class="mf-g2" data-a="c">'+$t("Text kopieren")+'</button><p class="mf-n">'+$t("Ohne Mailprogramm: Text kopieren und senden an {a}",{a:"<br><b>"+TO+"</b>"})+"</p>";
+    q(".mf-x").onclick=shut;q(".mf-g").onclick=()=>{txt="";keep();shut()};el.firstChild.focus({preventScroll:true});q("[data-a=z]").onclick=form;
+    q("[data-a=c]").onclick=async e=>{const b=e.currentTarget,t=mail().b;let ok=true;try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement("textarea");a.value=t;el.append(a);a.select();try{ok=document.execCommand("copy")}catch(y){ok=false}a.remove()}b.textContent=ok?$t("Kopiert ✓"):$t("Kopieren geht hier nicht")}}
+  // On Android the back key closes only this window: it has a history entry of its own, and this listener stands before those of the page
+  addEventListener("popstate",e=>{if(skip){skip=false;e.stopImmediatePropagation()}else if(el&&!el.hidden){e.stopImmediatePropagation();shut(true)}});
+  // No key reaches the page behind the window
+  addEventListener("keydown",e=>{if(!el||el.hidden)return;e.stopImmediatePropagation();if(e.key==="Escape")shut()},true);
+  function shut(key){if(key!==true&&AND&&history.state&&history.state.mld){skip=true;history.back()}el.hidden=true;if(back&&back.isConnected)back.focus({preventScroll:true})}
+  return{ch,mail,open(c){ctx=c||{};back=document.activeElement;game=CUR;let d=null;try{d=JSON.parse(get("dk-mld"))}catch(e){}
+      if(d&&d.txt){txt=d.txt;kind=d.kind;if(!CUR)game=d.game||""}
+      if(!el){el=document.createElement("div");el.id="mld";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",$t("Fehler oder Wunsch melden"));el.innerHTML='<div class="mf-b" tabindex="-1"></div>';(document.getElementById("r")||document.body).append(el)}
+      el.hidden=false;form();el.firstChild.scrollTop=0;el.firstChild.focus({preventScroll:true});if(AND)history.pushState(Object.assign({},history.state,{mld:1}),"")}}})();
+// ---- End of the report ----
 // ---- Icons (the same block in every game and on the start page) ----
 // IC(name, size): filled shapes for Dunkel, strong outlines for Hell and Kontrast; the CSS of the block shows one of the two.
 // <span data-ic="name" data-w="24"> in the HTML is filled by the last line.
@@ -635,7 +710,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.13';
+const APP_VER='2026-12-27.14';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -892,6 +967,7 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
+  "2026-12-27.14":[{h:"Fehler oder Wunsch melden",t:"Unter „Entdecken“ und in jedem Spiel ganz unten in der Anleitung schreibst du uns, was nicht stimmt oder was du dir wünschst."}],
   "2026-12-27.11":[{h:"Neues Intro",t:"Ein kurzes Intro zeigt dir in einer Minute, was in Denkart Games steckt. Es läuft einmal von selbst."},{h:"„Über Denkart“ heißt jetzt „Entdecken“",t:"Dort findest du das Intro, alle Spiele mit ihren Spielvarianten und „Was ist neu“. Der alte Rundgang und das Video sind weg."}],
   "2026-12-27.10":[{h:"Einstellungen auf einen Blick",t:"Die Einstellungen sind jetzt kurz und nach Themen geordnet. Bei „Sprache der App“ siehst du schon, welche Sprachen noch kommen."}],
   "2026-12-27.7":[{h:"Nonogramm mit klareren Motiven",t:"In „Über Denkart“ sind Bild und Zahl der Motive von Nonogramm auf dem neuen Stand."}],
@@ -1103,7 +1179,7 @@ function about(on,back){
   if(on){list();$('abs').scrollTop=0;$('abs').focus({preventScroll:true});if(AND)history.pushState({dlg:1},'')}
   else{if(!back&&history.state&&history.state.dlg)history.go(history.state.game?-2:-1);$('about').focus({preventScroll:true})}
 }
-$('about').onclick=()=>about(true);$('abx').onclick=()=>about(false);$('abb').onclick=()=>game('');$('ver').onclick=whatsNew;$('abi').onclick=()=>INTRO.open();
+$('about').onclick=()=>about(true);$('abx').onclick=()=>about(false);$('abb').onclick=()=>game('');$('ver').onclick=whatsNew;$('mlb').onclick=()=>MLD.open({ver:APP_VER});$('abi').onclick=()=>INTRO.open();
 // Android back key: first the intro or "Was ist neu", then the game, then the page
 addEventListener('popstate',()=>{
   if($('ab').hidden)return;const st=history.state||{};
