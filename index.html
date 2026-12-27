@@ -238,7 +238,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 /* The lock stands instead of the arrow, both together are too wide for a phone */
 .dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
 .dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
-.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
+.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:var(--dmt);width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
 /* Hint after a tap on a lock */
 #dmh{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(420px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:13px;box-sizing:border-box;padding:12px 6px 12px 14px;border-radius:18px;background:var(--dmb);border:var(--dmw) solid var(--dmu);box-shadow:0 12px 30px rgba(0,0,0,.4);color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
 #dmh[hidden],#dms[hidden]{display:none}#dmh .dmk{width:23px;height:31px;color:var(--dmg)}#dmh div{flex:1;min-width:0}#dmh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}#dmh span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--dms)}
@@ -555,8 +555,8 @@ const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Ob
     n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
   // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
   function page(){if(lang==="de")return;document.documentElement.lang=lang;
-    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
-    (function go(e){for(const a of["aria-label","title","placeholder","alt"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt","data-h"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
       if(e.matches(no))return;const c=e.dataset.tc;
       if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
       for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}
@@ -639,7 +639,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-27.11';
+const APP_VER='2026-12-27.12';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -649,20 +649,20 @@ const SEEN=ls.get('dk-th')!==null;
 const show=v=>{const on=v==='prefs';if(on===!$('prefs').hidden)return;$('prefs').hidden=!on;if(on){sub('');$('prb').scrollTop=0;$('prh').parentNode.querySelector('.back').focus({preventScroll:true});if(AND&&!from)history.pushState({dlg:1},'')}else{if(history.state&&history.state.dlg)history.go(history.state.sub?-2:-1);$('gear').focus({preventScroll:true})}};
 // Small pages of the settings, named after the row that opens them ('' = the list). On Android the back key leads back to the list
 let SUB='';function sub(id,key){
-  const was=SUB;SUB=id;$('prb').hidden=!!id;document.querySelectorAll('.sub').forEach(x=>x.hidden=x.id!=='s-'+id);$('sbk').hidden=!id;$('prh').textContent=id?$('s-'+id).dataset.h:'Einstellungen';
+  const was=SUB;SUB=id;$('prb').hidden=!!id;document.querySelectorAll('.sub').forEach(x=>x.hidden=x.id!=='s-'+id);$('sbk').hidden=!id;$('prh').textContent=id?$('s-'+id).dataset.h:$t('Einstellungen');
   if(id){$('sbk').focus({preventScroll:true});if(AND&&!from)history.pushState({dlg:1,sub:1},'')}
   else if(was){$(was).focus({preventScroll:true});if(!key&&history.state&&history.state.sub&&!$('prefs').hidden)history.back()}}
 ['lnb','hnb','orb'].forEach(i=>$(i).onclick=()=>sub(i));$('sbk').onclick=()=>sub('');
 addEventListener('popstate',()=>{if(SUB&&!$('prefs').hidden&&history.state&&history.state.dlg&&!history.state.sub)sub('',true)});
 // A puzzle in the chosen theme. Must stand before the other popstate listeners: the back key closes only this screen
-const LKG=[['sudoku','Sudoku'],['bruecken','Brücken'],['wordle','Wordle']];let lkBack=false;
+const LKG=['sudoku','bruecken','wordle'];let lkBack=false;
 function look(on,key){
   const d=$('lk');if(on===!d.hidden)return;d.hidden=!on;$('prefs').inert=on;
   if(!on){$('lkr').replaceChildren();if(history.state&&history.state.lk&&!key){lkBack=true;history.back()}$('lkb').focus({preventScroll:true});return}
   const {t,lt}=DKF.state(),l=lt?'hell':'dunkel';d.style.cssText=lt?'background:#e6e8ea;color:#15171a':'background:#0b0c0e;color:#f2f2f2';
-  $('lkh').textContent=t[0].toUpperCase()+t.slice(1);$('lkp').textContent=(lt?'Hell':'Dunkel')+' im Rätsel';
-  $('lkr').innerHTML=LKG.map(g=>'<figure><img src="ueber/rv-'+g[0]+'-'+t+'-'+l+'.webp?v='+PV+'" alt="'+g[1]+' im Theme '+$('lkh').textContent+'"></figure>').join('');
-  $('lkr').querySelectorAll('img').forEach(i=>i.onerror=()=>{const c=document.createElement('figcaption');c.textContent='Für dieses Bild brauchst du einmal Internet.';i.replaceWith(c)});
+  $('lkh').textContent=THN[t];$('lkp').textContent=lt?$t('Hell im Rätsel'):$t('Dunkel im Rätsel');
+  $('lkr').innerHTML=LKG.map(g=>'<figure><img src="ueber/rv-'+g+'-'+t+'-'+l+'.webp?v='+PV+'" alt="'+$t('{spiel} im Theme {theme}',{spiel:DKN.n(g),theme:THN[t]})+'"></figure>').join('');
+  $('lkr').querySelectorAll('img').forEach(i=>i.onerror=()=>{const c=document.createElement('figcaption');c.textContent=$t('Für dieses Bild brauchst du einmal Internet.');i.replaceWith(c)});
   $('lkd').innerHTML=LKG.map((g,i)=>'<i'+(i?'':' class="cur"')+'></i>').join('');$('lkr').scrollLeft=0;$('lkx').focus({preventScroll:true});
   if(AND)history.pushState({lk:1},'')}
 $('lkb').onclick=()=>look(true);$('lkx').onclick=()=>look(false);
@@ -697,7 +697,7 @@ const NUM=[22,236,4]||(ls.get("dk-num")||"").split(",").filter(Boolean);if([22,2
 const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>'+$t("Voll<i>version</i> freischalten")+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small>"+$t("<b>{a}</b> Spiele<u></u><b>{b}</b> Spielvarianten<u></u><b>{c}</b> Größen",{a:NUM[0],b:NUM[1],c:NUM[2]})+"</small>":"")+'</span>');
 const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>'+$t("Ansehen")+"</button>");
 const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">'+$t("Voll<i>version</i>")+"</h2>"+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>"+$t("Spiele")+"</div><div><b>"+NUM[1]+"</b>"+$t("Spielvarianten")+"</div><div><b>"+NUM[2]+"</b>"+$t("Größen")+"</div></div>":"")+"<ul>"+[$t("Unbegrenztes Rätselvergnügen"),$t("Einmal zahlen, kein Abo"),$t("Keine Werbung, kein Konto")].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">'+$t("Freischalten für 4,99 €")+"</button><p>"+$t("Nur zum Ausprobieren, es wird nichts gekauft.")+'</p><div class="dmf"><button class="dml">'+$t("Vielleicht später")+'</button><button class="dmr">'+$t("Kauf wiederherstellen")+"</button></div></div>");
-host().append(h,s);
+host().append(h,s);H.style.setProperty("--dmt",JSON.stringify($t("Heute gratis")));
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
 const hint=n=>say(n,$t("Nur in der Vollversion"),true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};
@@ -783,7 +783,7 @@ document.querySelectorAll('.tile').forEach(t=>{
 // Two things must not move the row when a tile is tapped: the snap point lies on .tc, which is never scaled (the tile inside is),
 // and the hidden switches (.hs) stand outside the row, because the browser scrolls to a focused field.
 // ---- Groups and favourites (Jo, 2026-12-25). dk-fav = folders of the favourites, dk-grp = group shown last. The group of a game is data-k on its .tc
-const row=$('g'),GRP=[['alle','Alle'],['fav','Favoriten'],['logik','Logik'],['zahlen','Zahlen'],['it','IT']];
+const row=$('g'),GRP=[['alle',$t('Alle')],['fav',$t('Favoriten')],['logik',$t('Logik')],['zahlen',$t('Zahlen')],['it',$t('IT')]];
 let fav;try{fav=JSON.parse(ls.get('dk-fav'))}catch(e){}fav=new Set(Array.isArray(fav)?fav:[]);
 let grp=ls.get('dk-grp');if(!GRP.some(g=>g[0]===grp))grp='alle';
 const inGrp=c=>grp==='alle'||(grp==='fav'?fav.has(gid(c)):c.dataset.k===grp);
@@ -803,7 +803,7 @@ $('grp').innerHTML=GRP.map(([k,n])=>'<button data-k="'+k+'"><i></i>'+n+'</button
   const r=bar.getBoundingClientRect();choose(GRP[Math.max(0,Math.min(4,Math.floor((e.clientX-r.left)/r.width*5)))][0])});
  for(const n of['pointerup','pointercancel'])bar.addEventListener(n,e=>{if(e.pointerId===id)id=null})}
 // The stars. A game whose star goes off stays in "Favoriten" until the group changes, so a slip can be undone at once
-const star=()=>document.querySelectorAll('.fv').forEach(b=>{const g=b.parentNode.dataset.g;b.setAttribute('aria-label',DKN.n(g)+' als Favorit');b.setAttribute('aria-pressed',fav.has(g))});
+const star=()=>document.querySelectorAll('.fv').forEach(b=>{const g=b.parentNode.dataset.g;b.setAttribute('aria-label',$t('{name} als Favorit',{name:DKN.n(g)}));b.setAttribute('aria-pressed',fav.has(g))});
 document.querySelectorAll('.tc>.tile').forEach(t=>{const b=document.createElement('button');b.className='fv';b.innerHTML=$('nofv').querySelector('svg').outerHTML;t.append(b);
  b.addEventListener('pointerdown',()=>setTimeout(()=>t.classList.remove('dn')));
  b.onclick=()=>{if(held)return;const g=t.dataset.g;if(!fav.delete(g))fav.add(g);ls.set('dk-fav',JSON.stringify([...fav]));if(navigator.vibrate)navigator.vibrate(10);star()}});
@@ -819,16 +819,17 @@ let ask=null;
 const MOVE=DK.move,OLDAPP=DK.old;
 const IOS=OLDAPP||document.documentElement.classList.contains('iostab'),AND=/Android/.test(navigator.userAgent),APP=!OLDAPP&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
 const COMPASS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" role="img" aria-label="Safari"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></svg>';
-const SHARE='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Teilen" style="vertical-align:-3px"><path d="M12 15V3.5M8 7l4-3.8L16 7M8.5 10.5H6V21h12V10.5h-2.5"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+$t('Teilen')+'" style="vertical-align:-3px"><path d="M12 15V3.5M8 7l4-3.8L16 7M8.5 10.5H6V21h12V10.5h-2.5"/></svg>';
 function guide(){
-  const li=IOS?[['Auf Teilen '+SHARE+' tippen','Meist unten in der Leiste. Nicht zu sehen? Tippe zuerst auf •••.'],['„Zum Home-Bildschirm“ wählen','Eventuell nach unten wischen oder „Mehr anzeigen“ antippen.'+(OLDAPP?' Fehlt der Eintrag, öffne die Seite mit dem Kompass '+COMPASS+' in Safari und tippe dort auf Teilen.':'')],['Auf „Hinzufügen“ tippen',''],['Denkart Games über das neue Symbol starten','']]
-    :ask?[['Auf „Jetzt installieren“ tippen','und die Frage von Chrome bestätigen.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']]
-    :[['Oben rechts auf ⋮ tippen',''],['„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen','Fehlt der Eintrag, wähle zuerst „In Chrome öffnen“.'],['Denkart Games über das neue Symbol starten',MOVE?'Deine Bestenlisten sind dort schon da.':'']];
-  $('hzh').textContent=IOS?'Zum Homebildschirm':'App installieren';
+  const last=[$t('Denkart Games über das neue Symbol starten'),MOVE&&!IOS?$t('Deine Bestenlisten sind dort schon da.'):''];
+  const li=IOS?[[$t('Auf Teilen {symbol} tippen',{symbol:SHARE}),$t('Meist unten in der Leiste. Nicht zu sehen? Tippe zuerst auf •••.')],[$t('„Zum Home-Bildschirm“ wählen'),$t('Eventuell nach unten wischen oder „Mehr anzeigen“ antippen.')+(OLDAPP?' '+$t('Fehlt der Eintrag, öffne die Seite mit dem Kompass {symbol} in Safari und tippe dort auf Teilen.',{symbol:COMPASS}):'')],[$t('Auf „Hinzufügen“ tippen'),''],last]
+    :ask?[[$t('Auf „Jetzt installieren“ tippen'),$t('und die Frage von Chrome bestätigen.')],last]
+    :[[$t('Oben rechts auf ⋮ tippen'),''],[$t('„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen'),$t('Fehlt der Eintrag, wähle zuerst „In Chrome öffnen“.')],last];
+  $('hzh').textContent=IOS?$t('Zum Homebildschirm'):$t('App installieren');
   $('hzl').innerHTML=li.map((x,i)=>'<li><i>'+(i+1)+'</i><span><b>'+x[0]+'</b>'+(x[1]?'<small>'+x[1]+'</small>':'')+'</span></li>').join('');
-  $('hzok').textContent=ask?'Jetzt installieren':'Verstanden';$('hz').hidden=false}
+  $('hzok').textContent=ask?$t('Jetzt installieren'):$t('Verstanden');$('hz').hidden=false}
 const install=async()=>{const a=ask;ask=null;$('hz').hidden=$('inst').hidden=true;try{await a.prompt()}catch(e){}};
-if(IOS){$('instt').textContent='Zum Homebildschirm';$('inst').hidden=false}
+if(IOS){$('instt').textContent=$t('Zum Homebildschirm');$('inst').hidden=false}
 // Android: old games, browser and app share one storage, so dk-inst tells that the app is there and the steps are not needed again
 if(APP&&AND)ls.set('dk-inst','1');
 if(MOVE&&!APP&&(IOS||(AND&&ls.get('dk-inst')!=='1')))guide();
@@ -846,7 +847,7 @@ $('prefs').addEventListener('click',e=>{if(e.target===$('prefs'))$('prefs').quer
 addEventListener('hashchange',route);route();
 const mark=(b,all)=>all.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
 // Themes: gemeinsam/farbwelt/ holds the colors, here are the choice and its small pictures. First the theme, below it Dunkel or Hell for that theme
-const big=t=>t[0].toUpperCase()+t.slice(1);
+const THN={anthrazit:$t('Anthrazit'),titan:$t('Titan'),saphir:$t('Saphir'),smaragd:$t('Smaragd'),amethyst:$t('Amethyst'),petrol:$t('Petrol'),espresso:$t('Espresso'),kontrast:$t('Kontrast')};
 // Page, board, given cell, digit, own digit, selected cell, line, button
 const PCOL=[['#111214','#1b1c1e','#2d2e31','#ece8df','#c9b17a','#355270','#45464b','#c9b17a'],['#dadbe0','#f0f0f2','#ffffff','#1b1c1e','#8a6414','#a9c9ed','#cfd0d6','#d6b565']],
   PKON=[['#000000','#000000','#000000','#ffffff','#f0cd62','#1f5fbf','#ffffff','#f0cd62'],['#d6d6d6','#ffffff','#ffffff','#000000','#000000','#1f5fbf','#000000','#ffd60a']];
@@ -863,12 +864,12 @@ function pview(t,lt,wide){
 function theme(t,lt){
   DKF.set(t,lt);DKF.apply();
   root.className='r'+(t==='kontrast'?' hc':lt?' lt':'');document.querySelector('meta[name="theme-color"]').content=t==='kontrast'?(lt?'#ffffff':'#000000'):lt?'#f0f0f2':'#1b1c1e';document.body.style.background=getComputedStyle(root).backgroundColor;
-  $('thl').innerHTML=DKF.LIST.map(x=>'<button class="tho" data-thm="'+x+'">'+pview(x,lt)+'<b>'+big(x)+'</b></button>').join('');
-  $('thd').innerHTML=[['0','Dunkel'],['1','Hell']].map(a=>'<button class="tho" data-lt="'+a[0]+'">'+pview(t,a[0]==='1',true)+'<span><b>'+a[1]+'</b><small>'+big(t)+'</small></span></button>').join('');
+  $('thl').innerHTML=DKF.LIST.map(x=>'<button class="tho" data-thm="'+x+'">'+pview(x,lt)+'<b>'+THN[x]+'</b></button>').join('');
+  $('thd').innerHTML=[['0',$t('Dunkel')],['1',$t('Hell')]].map(a=>'<button class="tho" data-lt="'+a[0]+'">'+pview(t,a[0]==='1',true)+'<span><b>'+a[1]+'</b><small>'+THN[t]+'</small></span></button>').join('');
   mark($('thl').querySelector('[data-thm='+t+']'),$('thl').querySelectorAll('.tho'));mark($('thd').querySelector('[data-lt="'+(+lt)+'"]'),$('thd').querySelectorAll('.tho'))}
 // Names of the games: dk-nam = ja | de, read by DKN
 const nam=()=>mark(document.querySelector('[data-nam="'+(DKN.de()?'de':'ja')+'"]'),document.querySelectorAll('[data-nam]'));
-const hin=()=>{const n=ls.get('dk-hin')||'5';$('hnv').textContent=n==='0'?'Aus':n+' Spiele';mark(document.querySelector('[data-hin="'+n+'"]'),document.querySelectorAll('[data-hin]'))};
+const hin=()=>{const n=ls.get('dk-hin')||'5';$('hnv').textContent=n==='0'?$t('Aus'):$n(+n,'{n} Spiel','{n} Spiele');mark(document.querySelector('[data-hin="'+n+'"]'),document.querySelectorAll('[data-hin]'))};
 const sw=(id,on)=>{$(id).setAttribute('aria-checked',on);$(id).querySelector('.k').classList.toggle('k1',on)};
 $('prefs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -882,7 +883,7 @@ $('prefs').addEventListener('click',e=>{
 });
 {const s=DKF.state();theme(s.t,s.lt)}
 // Demo version: dk-demo, see gemeinsam/demo/
-document.querySelector('.ft').before(DM.v);document.querySelectorAll('.tc>.tile').forEach(t=>t.insertAdjacentHTML('beforeend','<span class="rib">Heute gratis</span>'));
+document.querySelector('.ft').before(DM.v);document.querySelectorAll('.tc>.tile').forEach(t=>t.insertAdjacentHTML('beforeend','<span class="rib">'+$t('Heute gratis')+'</span>'));
 let dmDay='';function demo(){const o=DM.on();dmDay=o?DM.day():'';DM.look();mark(document.querySelector('[data-dem="'+(o?1:0)+'"]'),document.querySelectorAll('[data-dem]'));
   document.querySelectorAll('.tc>.tile').forEach(t=>t.classList.toggle('day',t.dataset.g===dmDay));arrange(shown());group()}
 DM.ui=demo;demo();
@@ -961,10 +962,10 @@ const WHATS_NEW={
   "2026-12-22.10":[{h:"Alte Bestenlisten übernehmen",t:"In den Einstellungen kannst du deine Listen aus den alten Spielen einfügen."}],
   "2026-12-22.9":[{h:"Alle vier Spiele an einem Ort",t:"Sudoku, Brücken, Wordle und Schiffe versenken mit gemeinsamer Darstellung und Uhr."}]
 };
-const HOME={id:'denkart',n:'Startseite',url:new URL('./',location.href).href,ver:'dk-ver'};
+const HOME={id:'denkart',n:$t('Startseite'),url:new URL('./',location.href).href,ver:'dk-ver'};
 const PARTS=[HOME,...[['sudoku','Sudoku','sd'],['wordle','Wordle','wq'],['slitherlink','Slitherlink','rw'],['bruecken','Hashi','hb'],['schiffe','Bimaru','sv'],['hanjie','Hanjie','hj'],['skyline','Skyline','sl'],['tentai','Tentai','tn'],['akari','Akari','ar'],['senro','Senro','sn'],['kakuro','Kakuro','kk'],['michi','Michi','mi'],['kazu','Kazu','zl'],['gattai','Gattai','gt'],['kakurasu','Kakurasu','gw'],['to','Tō','to'],['tsunagi','Tsunagi','ts'],['denki','Denki','sk'],['paketto','Paketto','pk'],['kagami','Kagami','kg'],['bitto','Bitto','bt'],['meirei','Meirei','mr']].map(([id,n,p])=>({id,n,url:new URL(id+'/'+id+'.html',HOME.url).href,ver:p+'-ver'}))];
 const num=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||'');return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0};
-const day=v=>new Date(v.slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const day=v=>new Date(v.slice(0,10)+'T12:00:00').toLocaleDateString(TXT.loc,{day:'numeric',month:'long',year:'numeric'});
 const verOf=t=>(/const APP_VER=["']([^"']+)["']/.exec(t||'')||[])[1]||'';
 // Reads the WHATS_NEW list out of the text of a page, without running it. Entries need the form h:"…" or h:"…",t:"…"
 function news(t){
@@ -990,10 +991,10 @@ async function check(force){
   const n=(await pending()).length;if(!busy)$('upd').classList.toggle('up',n>0);
 }
 $('upd').onclick=async()=>{
-  if(busy)return;busy=true;const s=$('upd').querySelector('small');s.textContent='Wird geladen …';let ok=0;
+  if(busy)return;busy=true;const s=$('upd').querySelector('small');s.textContent=$t('Wird geladen …');let ok=0;
   for(const p of await pending())try{const r=await online(p,'reload'),t=await r.clone().text();if(!verOf(t))continue;await(await store(p)).put(p.url,r);ok++}catch(e){}
   if(ok){location.reload();return}
-  busy=false;s.textContent='Das hat nicht geklappt. Noch einmal tippen';
+  busy=false;s.textContent=$t('Das hat nicht geklappt. Noch einmal tippen');
 };
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 // One card per part with all its versions, newest first. Newer than since (last version the player saw): marked "Neu" and open.
@@ -1002,14 +1003,14 @@ function card(p,ver,list,since){
   const vs=Object.keys(list).filter(v=>num(v)<=num(ver)).sort((a,b)=>num(b)-num(a)),fr=vs.filter(v=>num(v)>since),old=vs.slice(fr.length);if(!vs.length)return null;
   const box=el('details','wg'),h=el('summary','wgh'),l=el('div','wgl');let i;
   if(p===HOME){i=el('span','wgi d');for(let k=0;k<4;k++)i.append(el('i'))}else{i=el('span','wgi');i.append(document.querySelector('.tile[data-g="'+p.id+'"] svg').cloneNode(true))}
-  const n=el('div','wgn');n.append(el('b','',p.id in DKN.ids?DKN.n(p.id):p.n),el('small','','Version '+ver));h.append(i,n);if(fr.length){h.append(el('em','','Neu'));box.open=true}
+  const n=el('div','wgn');n.append(el('b','',p.id in DKN.ids?DKN.n(p.id):p.n),el('small','',$t('Version {v}',{v:ver})));h.append(i,n);if(fr.length){h.append(el('em','',$t('Neu')));box.open=true}
   const row=(v,nw)=>{
     const d=el(nw?'div':'details','wv'+(nw?' nw':'')),t=el(nw?'div':'summary','wvh');t.append(el('b','','v'+v),el('span','',day(v)));
-    t.append(nw?el('em','','Neu'):el('i','',list[v].map(e=>e[0]).join(', ')));d.append(t);
+    t.append(nw?el('em','',$t('Neu')):el('i','',list[v].map(e=>e[0]).join(', ')));d.append(t);
     for(const[a,x]of list[v]){const e=el('p','wge');e.append(el('b','',a));if(x)e.append(el('span','',x));d.append(e)}
     return d};
   l.append(...fr.map(v=>row(v,true)));
-  if(fr.length&&old.length){const o=el('details','wv wo'),t=el('summary','wvh');t.append(el('span','','Frühere Versionen ('+old.length+')'));o.append(t,...old.map(v=>row(v)));l.append(o)}
+  if(fr.length&&old.length){const o=el('details','wv wo'),t=el('summary','wvh');t.append(el('span','',$t('Frühere Versionen ({n})',{n:old.length})));o.append(t,...old.map(v=>row(v)));l.append(o)}
   else l.append(...old.map(v=>row(v)));
   box.append(h,l);return box;
 }
@@ -1041,7 +1042,7 @@ async function fresh(){
 async function whatsNew(){
   const u=unseen(),has=p=>p.id in u,n=PARTS.filter(has);
   const c=await Promise.all([...n,...PARTS.filter(p=>!has(p))].map(p=>cardOf(p,has(p)?u[p.id]:Infinity)));
-  open(c.filter(Boolean),n.length?'Neues seit deinem letzten Blick ist markiert.':'Tippe auf einen Bereich, um alle Änderungen zu sehen.','Was ist neu','Schließen');
+  open(c.filter(Boolean),n.length?$t('Neues seit deinem letzten Blick ist markiert.'):$t('Tippe auf einen Bereich, um alle Änderungen zu sehen.'),$t('Was ist neu'),$t('Schließen'));
   ls.set('dk-neu','{}');dot();
 }
 // ---- "Über Denkart": the tour. Pictures are in ueber/; the Service Worker keeps them, so the tour also works offline once it was open.

@@ -10,8 +10,8 @@ const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Ob
     n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
   // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
   function page(){if(lang==="de")return;document.documentElement.lang=lang;
-    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
-    (function go(e){for(const a of["aria-label","title","placeholder","alt"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt","data-h"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
       if(e.matches(no))return;const c=e.dataset.tc;
       if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
       for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}

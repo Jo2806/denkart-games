@@ -589,7 +589,7 @@ html.hc .bd-pc::before,html.hc .bd-pc::after{border-color:#000}html.hc #dkbd b{o
 /* The lock stands instead of the arrow, both together are too wide for a phone */
 .dm-on #start .chg .chv{display:none}.dm-on #start .chg{padding-right:11px}
 .dm-on #flb .t b::before{margin-right:6px;vertical-align:-1px}.dm-on #mdl .mo:not([data-m=classic]) b::after{margin-left:7px;vertical-align:-1px}
-.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:"Heute gratis";width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
+.dm-on.dm-day #mdl .mo:is([data-m=daily],[data-m=tag]) b::after{content:var(--dmt);width:auto;height:auto;padding:2px 8px;border-radius:99px;background:var(--dmm);color:var(--dmx);-webkit-mask:none;mask:none;font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.3;vertical-align:1px;white-space:nowrap}
 /* Hint after a tap on a lock */
 #dmh{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(420px,calc(100% - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:13px;box-sizing:border-box;padding:12px 6px 12px 14px;border-radius:18px;background:var(--dmb);border:var(--dmw) solid var(--dmu);box-shadow:0 12px 30px rgba(0,0,0,.4);color:var(--dmt);font-family:Geist,-apple-system,system-ui,sans-serif;text-align:left}
 #dmh[hidden],#dms[hidden]{display:none}#dmh .dmk{width:23px;height:31px;color:var(--dmg)}#dmh div{flex:1;min-width:0}#dmh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}#dmh span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--dms)}
@@ -1281,8 +1281,8 @@ const TXT=(()=>{const L=/*SPRACHEN*/{}/*ENDE*/;let lang="de";const own=(o,k)=>Ob
     n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})};
   // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
   function page(){if(lang==="de")return;document.documentElement.lang=lang;
-    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
-    (function go(e){for(const a of["aria-label","title","placeholder","alt"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
+    const no="script,style,svg,h1,.gs-wm,.cr,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null};
+    (function go(e){for(const a of["aria-label","title","placeholder","alt","data-h"])if(e.hasAttribute(a)){const v=put(e.getAttribute(a));if(v!==null)e.setAttribute(a,v)}
       if(e.matches(no))return;const c=e.dataset.tc;
       if("t"in e.dataset){const v=put(e.innerHTML,c);if(v!==null)e.innerHTML=v;return}
       for(const x of[...e.childNodes])if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.data.trim()){const v=put(x.data,c);if(v!==null)x.data=x.data.replace(/\S[^]*\S|\S/,()=>v)}})(document.body)}
@@ -2167,7 +2167,7 @@ const NUM=null||(ls.get("dk-num")||"").split(",").filter(Boolean);if(null)ls.set
 const v=el("button","dmv",LOCK+'<span><span class="dmn"><span>'+$t("Voll<i>version</i> freischalten")+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>'+(NUM.length===3?"<small>"+$t("<b>{a}</b> Spiele<u></u><b>{b}</b> Spielvarianten<u></u><b>{c}</b> Größen",{a:NUM[0],b:NUM[1],c:NUM[2]})+"</small>":"")+'</span>');
 const h=el("div","dmh",LOCK+'<div role="status"><b></b><span></span></div><button>'+$t("Ansehen")+"</button>");
 const s=el("div","dms",'<div class="dms" role="dialog" aria-modal="true" aria-labelledby="dmq">'+LOCK+'<h2 id="dmq">'+$t("Voll<i>version</i>")+"</h2>"+(NUM.length===3?'<div class="dmz"><div><b>'+NUM[0]+"</b>"+$t("Spiele")+"</div><div><b>"+NUM[1]+"</b>"+$t("Spielvarianten")+"</div><div><b>"+NUM[2]+"</b>"+$t("Größen")+"</div></div>":"")+"<ul>"+[$t("Unbegrenztes Rätselvergnügen"),$t("Einmal zahlen, kein Abo"),$t("Keine Werbung, kein Konto")].map(t=>"<li>"+OK+t+"</li>").join("")+'</ul><button class="dmy">'+$t("Freischalten für 4,99 €")+"</button><p>"+$t("Nur zum Ausprobieren, es wird nichts gekauft.")+'</p><div class="dmf"><button class="dml">'+$t("Vielleicht später")+'</button><button class="dmr">'+$t("Kauf wiederherstellen")+"</button></div></div>");
-host().append(h,s);
+host().append(h,s);H.style.setProperty("--dmt",JSON.stringify($t("Heute gratis")));
 let tm=0;const say=(b,t,go)=>{h.querySelector("b").textContent=b;h.querySelector("span").textContent=t;h.querySelector("button").hidden=!go;h.hidden=false;clearTimeout(tm);tm=setTimeout(()=>h.hidden=true,5000)};
 const hint=n=>say(n,$t("Nur in der Vollversion"),true);
 const buy=()=>{h.hidden=true;s.hidden=false;s.querySelector(".dmy").focus({preventScroll:true})},shut=()=>{s.hidden=true};

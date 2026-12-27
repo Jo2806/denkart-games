@@ -17,7 +17,7 @@ $n(k,"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“")
 - **Anything with a number that changes the word** goes through `$n()`, also when German looks the same.
 - The first argument is always a plain text in quotes, never a variable or a sum; otherwise the tool can't find it. Placeholders are `{name}`, simple tags like `<b>` may stand in the text.
 - **The same word with two meanings** gets a note after `##`, which is never shown: `$t("Mittel##Größe")` beside `$t("Mittel")` for the level, `$t("Rätsel gelöst##eins")` for one.
-- **Texts in the HTML of a page** need nothing: they are found by themselves, also `aria-label`, `title`, `placeholder` and `alt`. `data-tc="Taste"` on the element is the note after `##`. A sentence with markup inside gets `data-t` on its element, then it counts as one text.
+- **Texts in the HTML of a page** need nothing: they are found by themselves, also `aria-label`, `title`, `placeholder`, `alt` and `data-h`. What has a `lang` of its own (the names of the languages) stays as it is. A style sheet holds no texts: `demo.js` hands "Heute gratis" over as `--dmt`. `data-tc="Taste"` on the element is the note after `##`. A sentence with markup inside gets `data-t` on its element, then it counts as one text.
 - Dates and numbers: `toLocaleDateString(TXT.loc, ...)`, `toLocaleString(TXT.loc)`, never a list of months.
 - Names of games come from `DKN` as before. No texts in a `-core.js` (it runs in a worker, where `$t()` does not exist) and none as a key in stored data.
 - "Was ist neu" (`WHATS_NEW`) stays plain German text, without `$t()`.
@@ -38,7 +38,7 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 
 ## State
 
-- Prepared (2026-12-27): all 22 games and the shared blocks for help, pointer, demo, band and names. The German texts are the same as before.
-- Still open: the start page's own texts (`PARTLY` in `einbauen.py`; the texts block is in already), among them the settings, the tour and the first start. And `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
+- Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, and of the start page the settings, the installation steps, the update and "Was ist neu". The German texts are the same as before.
+- Still open: the rest of the start page (`PARTLY` in `einbauen.py`), which is the tour or what comes in its place. And `farbwelt.js` (`OPEN`): it replaces German words for colors ("Gold", "Blau") in the finished texts and needs such a list for every language.
 - To find forgotten texts, let `$t()` and `$n()` return the text in ‹ › and look at the page: whatever stands outside is not prepared.
 - Wordle needs its own word lists for every language, and `PLURALS` with them.

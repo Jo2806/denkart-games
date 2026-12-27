@@ -154,10 +154,10 @@ class Page(HTMLParser):
         a = dict(attrs)
         off = self.st and self.st[-1]['off']
         if not off:
-            for k in ('aria-label', 'title', 'placeholder', 'alt'):
+            for k in ('aria-label', 'title', 'placeholder', 'alt', 'data-h'):
                 if a.get(k):
                     self.add(a[k])
-        off = off or tag in ('script', 'style', 'svg', 'h1', 'head') or 'data-nm' in a or {'gs-wm', 'cr'} & set((a.get('class') or '').split())
+        off = off or tag in ('script', 'style', 'svg', 'h1', 'head') or 'data-nm' in a or 'lang' in a or {'gs-wm', 'cr'} & set((a.get('class') or '').split())
         if tag not in self.VOID and not closed:
             self.st.append({'tag': tag, 'off': off or 't' in a or 'data-t' in a, 'c': a.get('data-tc'), 't': self.at() + len(self.get_starttag_text()) if 'data-t' in a and not off else None})
 
