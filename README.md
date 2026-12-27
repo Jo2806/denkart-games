@@ -8,6 +8,7 @@ Puzzle and thinking games as one web app for iPhone and iPad (plain HTML, CSS an
 |---|---|
 | `index.html` | Start page: tiles for the games and the two shared settings |
 | `ueber/` | Pictures for the tour "Über Denkart" on the start page |
+| `ueber/rv-*.webp` | "In einem Rätsel ansehen" in the settings: Sudoku, Brücken and Wordle in every theme, Dunkel and Hell (48 pictures, `rv-<game>-<theme>-<dunkel or hell>`). Take them again when a theme, one of the three game screens or its keys change visibly, and raise `PV` |
 | `video/` | Short film for "Über Denkart" and its poster |
 | `sudoku/` | Sudoku, a self-contained game with its own version, icons and Service Worker |
 | `bruecken/` | Hashi (called Brücken until 2026-12-24; folder and keys keep the old name). Edit the files in `src/`, then run `./build.sh <version>`; it writes `bruecken.html` |
