@@ -10,7 +10,7 @@ const MD={
   schwer:{n:$t("Doppelt schwer"),d:$t("Felder mit ×2 zählen doppelt"),r:$t("Auf einem Platz mit ×2 zählt ein Gewicht doppelt, in der Zeile und in der Spalte.")},
   abstand:{n:$t("Abstand"),d:$t("Gewichte berühren sich nicht an der Seite"),r:$t("Zwei Gewichte liegen nie direkt nebeneinander oder übereinander. Schräg dürfen sie sich berühren.")},
   stapel:{n:$t("Stapel"),d:$t("Bis zu zwei Gewichte auf einem Feld"),r:$t("Auf jedem Platz liegen kein, ein oder zwei Gewichte. Zwei Gewichte zählen doppelt. Tippe noch einmal auf ein Gewicht, um ein zweites daraufzulegen.")},
-  farben:{n:$t("Zwei Farben"),d:$t("{g} und Blau haben eigene Summen"),r:$t("Es gibt zwei Sorten von Gewichten. {g} und Blau werden getrennt gezählt: Außen steht die Summe für Blau, innen die für {g}.")}};
+  farben:{n:$t("Zwei Farben"),d:$t("{g} und Violett haben eigene Summen"),r:$t("Es gibt zwei Sorten von Gewichten. {g} und Violett werden getrennt gezählt: Außen steht die Summe für Violett, innen die für {g}.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
 const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Gewichte"),["eigen","gegen"]],[$t("Fehlende Angaben"),["verdeckt","geheim"]],[$t("Neue Regeln"),["schwer","abstand"]],[$t("Ganz anders"),["stapel","farben"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
@@ -31,11 +31,12 @@ function sumOf(l,st,k){let a=0,u=false;l.c.forEach((c,j)=>{if(!isW(st[c])||k&&st
 // Everything in units of a place. The places begin at EL (space for the weights at the edge), then follow the rings
 const EL=.95,erOf=p=>p.mode==="farben"?1.78:1,dimOf=p=>[p.size[0]+EL+erOf(p),p.size[1]+EL+erOf(p)];
 const gf=x=>(+x).toFixed(3),gt=(x,y,t,s,c)=>'<text class="gwt" x="'+gf(x)+'" y="'+gf(y+s*.355)+'" font-size="'+gf(s)+'" fill="'+c+'">'+t+"</text>";
-const G_X='<path d="M-.09-.09L.09 .09M.09-.09L-.09 .09" fill="none" stroke="var(--gwx)" stroke-width=".05" stroke-linecap="round"/>';
-// Plate: a round weight with a hole; blue ones have a notch on both sides, so the colour is not the only difference
+// Cross on a place that stays empty, larger since 2026-12-27 (Jo)
+const G_X='<path d="M-.14-.14L.14 .14M.14-.14L-.14 .14" fill="none" stroke="var(--gwx)" stroke-width=".06" stroke-linecap="round"/>';
+// Plate: a round weight with a hole; those of the second color (Zwei Farben) have a notch on both sides, so the colour is not the only difference
 const plate=(col,s=1)=>{const r=.36*s;return'<circle r="'+gf(r)+'" fill="'+col+'"/><circle r="'+gf(r*.72)+'" fill="none" stroke="var(--gwk)" stroke-width=".03" opacity=".5"/><circle r="'+gf(r*.27)+'" fill="var(--gwb)"/>'};
 const notch='<path d="M-.36 0H-.12M.12 0H.36" stroke="var(--gwb)" stroke-width=".05"/>';
-function weightS(v,o={}){const c=o.err?"var(--gwe)":v===4?"var(--gw2)":o.won?"var(--gwg)":"var(--gw1)";
+function weightS(v,o={}){const c=o.err?"var(--gwe)":v===4?"var(--gwv)":o.two?"var(--gwa)":o.won?"var(--gwg)":"var(--gw1)";
   return v===3?'<g transform="translate(.1 .1)">'+plate(c,.8)+'</g><circle cx="-.1" cy="-.1" r=".34" fill="var(--gwb)"/><g transform="translate(-.1 -.1)">'+plate(c,.8)+"</g>":plate(c,o.s||1)+(v===4&&!o.mini?notch:"")}
 // Weight at the edge, larger the more it weighs: steel with a brass handle and edge (Jo, 2026-12-26); negative ones are balloons.
 // The shine is a layer of its own (gradient #gwsh in the page), not in Kontrast. t: number or null (still to find), own: entered by the player
@@ -48,12 +49,13 @@ function iron(t,mx,o={}){const a=Math.abs(t||mx*.6)/mx,on=o.on,c=on?"var(--gwf)"
 // straight ends, because round ends and dashes make it longer. cur: what lies there, u: there is a weight without a number,
 // bad: too much. More than s although negative weights can still bring it down: the whole ring, dashed.
 // Below the sum stands small what is still missing, or with a plus what is too much (Jo, 2026-12-26); not before the first weight.
-// nd: without this number (setting of the game)
+// nd: without this number (setting of the game). tint: ring and number always in the color of their weights (Zwei Farben; Jo, 2026-12-27);
+// a reached sum is then a full ring on a ground of its color
 const RR=.4,arcS=(q,c,w)=>{const a=2*Math.PI*q;return'<path class="ga" d="M0 '+-RR+"A"+RR+" "+RR+" 0 "+(q>.5?1:0)+" 1 "+(RR*Math.sin(a)).toFixed(4)+" "+(-RR*Math.cos(a)).toFixed(4)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'};
 function ring(cur,s,o={}){const col=o.col||"var(--gwg)",sel=o.sel?'<circle r=".47" fill="none" stroke="var(--gwf)" stroke-width=".05"/>':"",ci=(c,w,x)=>'<circle r="'+RR+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(x||"")+"/>";
   if(s==null)return ci("var(--gwr)",.04,' stroke-dasharray=".09 .08"')+gt(0,0,"?",.34,"var(--gwl)");
   const ok=cur===s&&!o.u,bad=o.bad,q=s?cur/s:0,n=String(s).replace("-","−"),d=o.nd||!cur||cur===s||o.u?"":cur<s?s-cur:"+"+(cur-s);
-  return sel+ci("var(--gwr)",.055)+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,d?-.085:0,n,n.length>2?.29:d?.34:.37,bad?"var(--gwe)":ok?col:"var(--gwt)")+(d?gt(0,.2,d,.24,bad?"var(--gwe)":"var(--gwd)").replace('class="gwt"','class="gwt gd"'):"")}
+  return sel+(o.tint&&!bad?(ok?'<circle r="'+RR+'" fill="'+col+'" opacity=".2"/>':"")+ci(col,.05,' opacity=".4"'):ci("var(--gwr)",.055))+(bad?ci("var(--gwe)",.07):ok?ci(col,.085):q>1?ci(col,.07,' stroke-dasharray=".1 .1094"'):q===1?ci(col,.055):q>0?arcS(q,col,.07):"")+gt(0,d?-.085:0,n,n.length>2?.29:d?.34:.37,bad?"var(--gwe)":ok||o.tint?col:"var(--gwt)")+(d?gt(0,.2,d,.24,bad?"var(--gwe)":"var(--gwd)").replace('class="gwt"','class="gwt gd"'):"")}
 // Can no weight make the sum smaller again? Only then too much is really too much
 const tooMuch=(l,a,s)=>s!=null&&a>s&&!l.w.some(x=>x<0);
 // st: state. opt: u = px per place, won, err / hin: sets of places (wrong, just set by a hint; behind the places the entered weights),
@@ -63,7 +65,7 @@ function boardSVG(p,st,opt){opt=opt||{};const u=opt.u||40,[w,h]=p.size,n=w*h,[W,
   s+='<rect x="'+EL+'" y="'+EL+'" width="'+w+'" height="'+h+'" rx=".28" fill="none" stroke="var(--gwq)" stroke-width=".04"/>';
   if(sel.i!=null){const r=sel.i<h;s+='<rect x="'+gf(EL+(r?.03:sel.i-h+.04))+'" y="'+gf(EL+(r?sel.i+.04:.03))+'" width="'+(r?w-.06:.92)+'" height="'+(r?.92:h-.06)+'" rx=".46" fill="none" stroke="var(--gwf)" stroke-width=".04"/>'}
   for(let i=0;i<n;i++){const x=EL+i%w+.5,y=EL+(i/w|0)+.5,v=st[i],m2=p.mul&&p.mul.includes(i),tch=p.mode==="abstand"&&isW(v)&&GW.near(st.slice(0,n).map(isW),w,n,i);
-    let t=isW(v)?weightS(v,{won:opt.won,err:tch}):v===1&&!opt.won?G_X:'<circle r=".11" fill="none" stroke="var(--gwo)" stroke-width=".04"/>';
+    let t=isW(v)?weightS(v,{won:opt.won,err:tch,two}):v===1&&!opt.won?G_X:'<circle r=".11" fill="none" stroke="var(--gwo)" stroke-width=".04"/>';
     if(m2)t='<circle r=".45" fill="none" stroke="var(--gwg)" stroke-width=".035" stroke-dasharray=".1 .076"/>'+t+'<g transform="translate(.33 .35)"><rect x="-.19" y="-.14" width=".38" height=".28" rx=".09" fill="var(--gwb)"/>'+gt(0,0,"×2",.27,"var(--gwg)")+"</g>";
     if(has(opt.hin,i))t+='<rect class="ahi" x="-.45" y="-.45" width=".9" height=".9" rx=".2" stroke-width=".05"/>';if(has(opt.err,i))t+='<rect class="aer" x="-.45" y="-.45" width=".9" height=".9" rx=".2" stroke-width=".055"/>';s+=at(x,y,t)}
   // Edge: every item stands in a group of its own, so stick() can keep it in view on the enlarged board
@@ -72,8 +74,8 @@ function boardSVG(p,st,opt){opt=opt||{};const u=opt.u||40,[w,h]=p.size,n=w*h,[W,
   const band=(sd,x,y,a,b)=>{e+='<rect class="eb" data-s="'+sd+'" x="'+gf(x)+'" y="'+gf(y)+'" width="'+gf(a)+'" height="'+gf(b)+'" fill="none"/>'},er=erOf(p);
   band("l",0,0,EL,H);band("r",EL+w,0,er,H);
   for(let r=0;r<h;r++){ei("l",r,.45,EL+r+.44,iron(wt(p.hr,r,p.rw[r],n+w),mx,{on:foc.r===r||sel.i>=h,own:p.hr&&p.hr.includes(r),err:has(opt.err,n+w+r)}))}
-  const sums=(i)=>{const l=lineOf(p,i,st),f=(k,s,col)=>{const q=sumOf(l,st,k);return ring(q.a,s,{nd:opt.nd,u:q.u&&!opt.won,col,bad:tooMuch(l,q.a,s),sel:sel.i===i&&(sel.k||0)===k})};
-    return two?[f(2,l.s),f(4,l.s2,"var(--gw2)")]:[opt.won&&l.s!=null?ring(l.s,l.s):f(0,l.s)]},z=two?.86:.96;
+  const sums=(i)=>{const l=lineOf(p,i,st),f=(k,s,col)=>{const q=sumOf(l,st,k);return ring(q.a,s,{nd:opt.nd,tint:two,u:q.u&&!opt.won,col,bad:tooMuch(l,q.a,s),sel:sel.i===i&&(sel.k||0)===k})};
+    return two?[f(2,l.s,"var(--gwa)"),f(4,l.s2,"var(--gwv)")]:[opt.won&&l.s!=null?ring(l.s,l.s):f(0,l.s)]},z=two?.86:.96;
   for(let r=0;r<h;r++)sums(r).forEach((t,k)=>ei("r"+(k||""),r,EL+w+.55+.82*k,EL+r+.5,'<g transform="scale('+z+')">'+t+"</g>"));
   band("t",0,0,W,EL);band("b",0,EL+h,W,er);
   for(let c=0;c<w;c++){ei("t",c,EL+c+.5,.5,iron(wt(p.hc,c,p.cw[c],n),mx,{on:foc.c===c||sel.i<h,own:p.hc&&p.hc.includes(c),err:has(opt.err,n+c)}));
@@ -88,7 +90,7 @@ function miniSVG(k,anim){if(k==="daily")k=dType(dKey());const V="var(--gwt)",Y="
   if(k==="eigen"){tp=[[7,V],[3,V],[9,V]];lf=[[4,V],[8,V],[2,V]]}if(k==="gegen"){tp=[[1,V],["−2",B],[3,V]];lf=[[1,V],[2,V],["−3",B]]}
   if(k==="geheim"){tp=[[2,V],["?",Y],[1,V]];lf=[["?",Y],[3,V],[1,V]]}if(k==="verdeckt"){bt=[[5,Y],["?",D],[3,Y]];rt=[["?",D],[5,Y],[3,Y]]}
   const x0=tp?1.05:0,W=n+(tp||bt?1.05:0),a=W+.5;let s="",q=0;
-  g.forEach((v,i)=>{const o=mul.includes(i)?'<circle r=".45" fill="none" stroke="var(--gwg)" stroke-width=".05" stroke-dasharray=".1 .076"/>':"",t=v?weightS(v+1===4?4:v+1,{mini:1}):'<circle r=".13" fill="none" stroke="var(--gwo)" stroke-width=".06"/>';
+  g.forEach((v,i)=>{const o=mul.includes(i)?'<circle r=".45" fill="none" stroke="var(--gwg)" stroke-width=".05" stroke-dasharray=".1 .076"/>':"",t=v?weightS(v+1===4?4:v+1,{mini:1,two:k==="farben"}):'<circle r=".13" fill="none" stroke="var(--gwo)" stroke-width=".06"/>';
     s+='<g transform="translate('+(x0+i%n+.5)+" "+(x0+(i/n|0)+.5)+')">'+o+(v&&anim?'<g class="lo" style="--w:'+(.35+q++*.16).toFixed(2)+'s">'+t+"</g>":t)+"</g>"});
   const row=(A,f)=>A&&A.forEach(([t,c],i)=>{const[x,y]=f(i);s+=gt(x,y,t,.62,c)});row(tp,i=>[x0+i+.5,.5]);row(lf,i=>[.5,x0+i+.5]);row(bt,i=>[i+.5,n+.55]);row(rt,i=>[n+.55,i+.5]);
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70" class="gw mini"><g transform="scale('+gf(70/a)+') translate(.25 .25)">'+s+"</g></svg>"}
