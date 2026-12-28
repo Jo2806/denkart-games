@@ -123,7 +123,7 @@ const keys='<g class="ks">'+[1,2,3,4,5,6].map((n,i)=>'<rect class="k'+n+'" x="'+
 
 const SC=[
 {T:5200,v:1.12,n:$t('Alle Spiele'),go(s){
-  let i=0;const O=[4,5,4,5,4],ord=[...G];s.innerHTML=hue(head($t('<span id="ct">{n}</span> Spiele',{n:NUM[0]}),'')+'<div class="st"><div class="hc">'+O.map(n=>'<div>'+ord.slice(i,i+=n).map(g=>'<span class="t" data-k="'+g.k+'">'+g.pic+'</span>').join('')+'</div>').join('')+'</div></div>');
+  let i=0;const O=[5,5,4,5,5],ord=[...G];s.innerHTML=hue(head($t('<span id="ct">{n}</span> Spiele',{n:NUM[0]}),'')+'<div class="st"><div class="hc">'+O.map(n=>'<div>'+ord.slice(i,i+=n).map(g=>'<span class="t" data-k="'+g.k+'">'+g.pic+'</span>').join('')+'</div>').join('')+'</div></div>');
   s.querySelector('.sub').innerHTML='<div class="gp">'+[['logik',$t('Logik')],['zahlen',$t('Zahlen')],['it',$t('IT')]].map(([k,n])=>'<b data-n="'+k+'">'+n+'</b>').join('')+'</div>';
   $$('.t').forEach((t,i)=>{const a=i*2.400;A(t,[{opacity:0,transform:'translate('+Math.cos(a)*420+'px,'+Math.sin(a)*520+'px) rotate('+(i%2?200:-200)+'deg) scale(.5)'},{opacity:1,transform:'none'}],i*55,850);
     const w={logik:2100,zahlen:3000,it:3900}[t.dataset.k];A(t,[{transform:'none'},{transform:'translateY(-9px) scale(1.13)',offset:.4},{transform:'none'}],w+i%5*40,750,{fill:'none',easing:'ease-in-out'})});

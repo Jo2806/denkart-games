@@ -28,6 +28,6 @@ def page(f, css, cur):
 
 
 page(R / 'index.html', '.abv{', '')
-for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists()):
+for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists() and p.name != 'creator'):
     f = d / 'src' / f'{d.name}.html'
     page(f if f.exists() else d / f'{d.name}.html', '/* ---- End of the help ---- */', d.name)
