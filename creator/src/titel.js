@@ -252,7 +252,7 @@ function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,
 const SCHMAL={kacheln:9,slitherlink:6,hanjie:7,stapel:6,kubus:6};
 function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
-  G.at(RAND,RAND,()=>{const lo=(back?34:28)*f,s=(back?17:15)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(14+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
+  G.at(RAND,RAND,()=>{const lo=(back?32:25)*f,s=(back?14.5:12.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(14+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
     if(back)return rueckText(G,C,P,w,h,f,X,y=>{const h2=Math.min(hb-y,w*.62);if(h2>12)bild(hb-h2,h2-2)});
     if(m==="raster")return bild(0,hb,T);
     const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y)})}
