@@ -144,5 +144,13 @@
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "複数形のことばも入力できます。答えのことばは変わりません。",
  "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}回中<b>{at}</b>回目",
  "Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Auf jedem Brett ist in jeder Zeile genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen.": "2つのことばを同時に当てます。1回の入力が両方の盤面に使われ、解けた盤面は終わりです。その分、回数が1回多くなります。それぞれの盤面で、どの行にも、色が間違っているタイルがちょうど1つあります。どれかは最後にわかります（点線）。そのため、キーボードに色はつきません。キーを長押しすると、自分で文字に線を引けます。",
- "Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "はじめは答えが決まっていません。入力のたびに、内蔵の一覧からできるだけ多くのことばが残るように、アプリが色を選びます。右上に、残りの数が出ます。入力したことばだけが残れば勝ちです。ハードモードのルールがすべて使われます。緑の文字は同じ場所に残し、黄土色の文字は必ずまた入れます。さらに、灰色の文字は使えません。1回の入力で同じ文字に色つきと灰色があるときは、色がついた数だけ使えます。そうでない入力は受け付けられません。"
+ "Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "はじめは答えが決まっていません。入力のたびに、内蔵の一覧からできるだけ多くのことばが残るように、アプリが色を選びます。右上に、残りの数が出ます。入力したことばだけが残れば勝ちです。ハードモードのルールがすべて使われます。緑の文字は同じ場所に残し、黄土色の文字は必ずまた入れます。さらに、灰色の文字は使えません。1回の入力で同じ文字に色つきと灰色があるときは、色がついた数だけ使えます。そうでない入力は受け付けられません。",
+ "3 Minuten, so viele Wörter wie möglich": "3分間でできるだけ多くのことば",
+ "Bestenlisten": "ハイスコア",
+ "Ein Wort für alle": "みんな同じことば",
+ "Hinweise müssen verwendet werden": "ヒントを必ず使う",
+ "Spiel fortsetzen": "ゲームを続ける",
+ "Strenger Modus · 5 Buchstaben": "ハードモード・5文字",
+ "noch 14 Wörter": "残り14語",
+ "noch 3 Wörter": "残り3語"
 }

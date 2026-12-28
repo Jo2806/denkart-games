@@ -52,5 +52,10 @@
  "In ein Feld passt nur eine Ziffer, oder eine Ziffer passt nur in ein Feld.": "Un seul chiffre convient dans une case, ou un chiffre ne va que dans une case.",
  "Dazu kommen Paare und Zeilen, die eine Box einschränken.": "S’y ajoutent des paires et des lignes qui limitent un bloc.",
  "Dazu kommen Drillinge und die Muster X-Wing, Swordfish und XY-Wing.": "S’y ajoutent des triplets et les motifs X-Wing, Swordfish et XY-Wing.",
- "{farbe}: Vorgaben": "{farbe} : chiffres donnés"
+ "{farbe}: Vorgaben": "{farbe} : chiffres donnés",
+ "Uhr aus: nur Pause-Symbol": "Sans horloge : symbole de pause",
+ "Versionsverlauf": "Historique des versions",
+ "Ziffer lange drücken": "Appui long sur un chiffre",
+ "auch ohne Internet": "même sans internet",
+ "Uhr anzeigen": "Afficher l’horloge"
 }

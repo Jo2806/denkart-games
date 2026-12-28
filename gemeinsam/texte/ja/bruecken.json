@@ -60,5 +60,9 @@
  "Andere Brücken": "別の橋",
  "Zwei Bretter liegen übereinander, und jedes ist an seinen Rändern verbunden: Eine Brücke darf am Rand hinaus und auf der gegenüberliegenden Seite derselben Etage wieder herein. Eckige Inseln sind Treppen. Sie stehen auf beiden Etagen, haben auf jeder mindestens eine Brücke, und ihre Zahl zählt beide Etagen zusammen. Alle Inseln bilden ein einziges Netz.": "2つの盤面が上下に重なり、それぞれの端がつながっています。橋は端から出て、同じ階の反対側から入ることができます。四角い島は階段です。両方の階にあり、どちらの階にも橋が1本以上かかり、数字は両方の階の橋の合計です。すべての島が1つのネットになるようにします。",
  "Das Brett ist an den Rändern verbunden: Eine Brücke darf am Rand hinaus und auf der gegenüberliegenden Seite wieder herein. Dazu dürfen zwischen zwei Inseln bis zu drei Brücken liegen, auch über den Rand. Zwei Inseln können direkt und über den Rand zugleich verbunden sein.": "盤面の端はつながっています。橋は端から出て、反対側から入ることができます。さらに、2つの島の間には橋を3本までかけられ、端を越える橋も同じです。2つの島を、直接と端越しの両方で同時につなぐこともできます。",
- "Zwei Bretter liegen übereinander. Brücken laufen auf beiden auch schräg im 45°-Winkel, und zwischen zwei Inseln dürfen bis zu drei liegen. Kreuzen dürfen sie sich nicht. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen, haben auf jeder mindestens eine Brücke, und ihre Zahl zählt beide Etagen zusammen. Alle Inseln bilden ein einziges Netz.": "2つの盤面が上下に重なっています。どちらの階でも橋は45°の斜めにもかけられ、2つの島の間に3本までかけられます。橋は交差できません。四角い島は階段です。両方の階にあり、どちらの階にも橋が1本以上かかり、数字は両方の階の橋の合計です。すべての島が1つのネットになるようにします。"
+ "Zwei Bretter liegen übereinander. Brücken laufen auf beiden auch schräg im 45°-Winkel, und zwischen zwei Inseln dürfen bis zu drei liegen. Kreuzen dürfen sie sich nicht. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen, haben auf jeder mindestens eine Brücke, und ihre Zahl zählt beide Etagen zusammen. Alle Inseln bilden ein einziges Netz.": "2つの盤面が上下に重なっています。どちらの階でも橋は45°の斜めにもかけられ、2つの島の間に3本までかけられます。橋は交差できません。四角い島は階段です。両方の階にあり、どちらの階にも橋が1本以上かかり、数字は両方の階の橋の合計です。すべての島が1つのネットになるようにします。",
+ "/18 fertige Zahlen": "/18 完成した数字",
+ "Die Zeit läuft trotzdem.": "時間はそのまま進みます。",
+ "Mittel · 9×9 ·": "中・9×9・",
+ "Uhr anzeigen": "時計を表示"
 }
