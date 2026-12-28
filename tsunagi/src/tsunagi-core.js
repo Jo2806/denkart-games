@@ -5,7 +5,7 @@
 // Solved: every cable is connected to a server, with two nets each computer to its own. The number of cables leaves no room for loops or loose ends then.
 const NW=(()=>{
 // Group "Extrem" (Jo, 2026-12-28): types that combine the rules of others. has(mode, rule) asks for a rule, never compare the mode itself
-const MIX={fernfunk:["randlos","funk"],kurvenwaben:["kreuz","waben"],doppelnetz:["kreuz","zwei"]},has=(m,r)=>m===r||!!MIX[m]&&MIX[m].includes(r);
+const MIX={fernfunk:["randlos","funk"],wabennetz:["kreuz","waben"],doppelnetz:["kreuz","zwei"]},has=(m,r)=>m===r||!!MIX[m]&&MIX[m].includes(r);
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Do two cables on a hexagon cross?
