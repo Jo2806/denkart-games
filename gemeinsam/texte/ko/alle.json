@@ -775,5 +775,18 @@
  "Kopiert ✓": "복사됨 ✓",
  "Kopieren geht hier nicht": "여기서는 복사할 수 없습니다",
  "KATZENUDELINSEL##Kachel": "ㄷㅏㄴㅊㅜㅇㅣㅂㅜㄹㄱㅓㅇㅜㄹ",
- "UND##Kachel": "AND"
+ "UND##Kachel": "AND",
+ "Doppelring": "이중 고리",
+ "Kombination aus Ringwelt und Zwei Etagen": "이어진 세계 + 두 층 조합",
+ "Dreierring": "삼중 고리",
+ "Kombination aus Ringwelt und Drei Brücken": "이어진 세계 + 세 겹 다리 조합",
+ "Schräge Etagen": "대각선 층",
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "두 층 + 대각선 + 세 겹 다리 조합",
+ "Geheimlast": "비밀 하중",
+ "Gegenlast": "반대 하중",
+ "Turmlast": "탑 하중",
+ "Kombination aus Geheime Gewichte und Doppelt schwer": "비밀 추 + 두 배 무게 조합",
+ "Kombination aus Freie Gewichte, Gegengewichte und Doppelt schwer": "자유로운 추 + 반대 추 + 두 배 무게 조합",
+ "Kombination aus Stapel und Doppelt schwer": "쌓기 + 두 배 무게 조합",
+ "Extrem": "익스트림"
 }

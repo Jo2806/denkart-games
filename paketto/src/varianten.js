@@ -8,7 +8,7 @@ const MD={
   firewall:{n:$t("Firewall"),d:$t("Manche Stellen sperren ein Paket"),r:$t("Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon.")},
   bruch:{n:$t("Kabelbruch"),d:$t("Wo das Kabel kaputt ist, kommt nichts durch"),r:$t("Es gibt weniger Pakete als Linien. An einer Bruchstelle darf kein Paket vorbei, dort muss also eine leere Leitung liegen.")},
   zwilling:{n:$t("Zwillinge"),d:$t("Gleiche Pakete, gleiche Ziele"),r:$t("Manche Buchstaben gibt es zweimal, als Paket und als Computer. Welches der beiden Pakete an welchem der beiden Computer ankommt, ist egal.")},
-  unbekannt:{n:$t("Unbekannt"),d:$t("Bei manchen Paketen fehlt der Name"),r:$t("Bei Paketen mit Fragezeichen fehlt der Name. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.")},
+  unbekannt:{n:$t("Unbekannt"),d:$t("Bei manchen Paketen fehlt der Name"),r:$t("Bei Paketen mit Fragezeichen fehlt der Name. Oben stehen die Pakete gemischt, die Reihenfolge verrät also nichts. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.")},
   laufzeit:{n:$t("Umwege"),d:$t("Eine Zahl sagt, wie oft ein Paket die Linie wechselt"),r:$t("Die Zahl unter einem Computer sagt, wie oft sein Paket unterwegs die Linie wechselt, also durch eine gekreuzte Weiche läuft.")},
   fehler:{n:$t("Fehlersuche"),d:$t("Alles ist gestellt, aber ein paar Weichen sind falsch"),r:$t("Alle Weichen sind schon gestellt, aber ein paar davon falsch. Wie viele es sind, steht oben rechts. Weichen, die du geändert hast, tragen einen Punkt.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]

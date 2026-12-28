@@ -46,7 +46,7 @@
  "Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon.": "線の上で消された文字は通行止めです。そのパケットだけが通れず、ほかは通れます。",
  "Es gibt weniger Pakete als Linien. An einer Bruchstelle darf kein Paket vorbei, dort muss also eine leere Leitung liegen.": "パケットは線より少なくなっています。断線した場所はどのパケットも通れないので、そこは空の線になります。",
  "Manche Buchstaben gibt es zweimal, als Paket und als Computer. Welches der beiden Pakete an welchem der beiden Computer ankommt, ist egal.": "同じ文字のパケットとコンピューターが2つずつあることがあります。どちらのパケットがどちらのコンピューターに届いてもかまいません。",
- "Bei Paketen mit Fragezeichen fehlt der Name. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.": "はてなのパケットには名前がありません。コンピューターから上へ、どこから来たパケットかをたどるとわかります。",
+ "Bei Paketen mit Fragezeichen fehlt der Name. Oben stehen die Pakete gemischt, die Reihenfolge verrät also nichts. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.": "はてなのパケットには名前がありません。上のパケットは順番がばらばらなので、並び順は手がかりになりません。コンピューターから上へ、どこから来たパケットかをたどるとわかります。",
  "Die Zahl unter einem Computer sagt, wie oft sein Paket unterwegs die Linie wechselt, also durch eine gekreuzte Weiche läuft.": "コンピューターの下の数字は、そのパケットが途中で線を移る回数、つまり交差したスイッチを通る回数です。",
  "Alle Weichen sind schon gestellt, aber ein paar davon falsch. Wie viele es sind, steht oben rechts. Weichen, die du geändert hast, tragen einen Punkt.": "スイッチはすべて設定済みですが、いくつか間違っています。その数は右上にあります。変えたスイッチには点がつきます。",
  "Andere Weichen": "別のスイッチ",

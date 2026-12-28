@@ -54,7 +54,8 @@ function make(mode,n,R,g,lv,free,from){const p={mode,n,R,marks:{},hid:[],sw:from
     if(!from){p.kind=nm.slice();
     if(mode==="zwilling"){for(let i=0;i<n;i++)p.kind[i]=i>>1;p.kind=shuf(p.kind,g)}
     if(mode==="bruch"){const e=n>5?2:1;p.kind=shuf([...Array(n-e).keys(),...Array(e).fill(9)],g);let z=0;p.kind=p.kind.map(k=>k===9?9:z++)}
-    if(mode==="unbekannt")p.hid=shuf(nm,g).slice(0,n>5?4:n>4?3:2).sort()}
+    // The order at the top is mixed, otherwise the missing names would be given away (Jo, 2026-12-28)
+    if(mode==="unbekannt"){p.kind=shuf(p.kind,g);p.hid=shuf(nm,g).slice(0,n>5?4:n>4?3:2).sort()}}
     p.kinds=[...new Set(p.kind)].map(id=>({id,m:p.kind.filter(k=>k===id).length}));
     if(!from){S=p.sw.map(()=>+(g()<.5));
     if(mode==="koppel"){const o=shuf(p.sw.map((_,i)=>i),g);p.grp=[];const G=n>4?3:2;for(let k=0;k<G;k++)p.grp.push(o.splice(0,2));p.grp.forEach(x=>x.forEach(i=>S[i]=S[x[0]]))}}
