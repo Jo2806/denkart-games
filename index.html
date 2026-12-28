@@ -1010,7 +1010,7 @@ star();group();addEventListener('resize',group);document.fonts.ready.then(group)
 addEventListener('pageshow',()=>{root.classList.remove('busy');document.querySelectorAll('.tile').forEach(t=>{t.classList.remove('sel','dn');t.querySelector('.pic').classList.remove('play')})});
 // ---- Printing (Jo, 2026-12-28): the choice of the games for a puzzle book. "Weiter" hands it to creator/creator.html, which starts with "Format"
 // lc-wahl = {g: games in the order of tapping, h: chosen by hand}, taken over by the Creator. Without it the games of the saved book (lc-buch) count,
-// or as long as nothing was chosen by hand the favourites that can be printed, else three classics. #drucken opens this half
+// or as long as nothing was chosen by hand the favourites that can be printed, else three classics. lc-zur in the session opens this half
 const PR=(()=>{const CAN=['sudoku','kakuro','skyline','michi','kakurasu','bruecken','slitherlink','senro','schiffe','hanjie','akari','tentai','kagami','denki','to','kazu'];
   const read=k=>{try{return JSON.parse(ls.get(k))}catch(e){return null}},ok=a=>Array.isArray(a)?a.filter(g=>CAN.includes(g)):[],home=$('home'),wf=$('wf');
   const first=()=>{const f=ok(read('dk-fav')),y=CAN.filter(g=>f.includes(g));return y.length?y:['sudoku','bruecken','slitherlink']};
@@ -1024,20 +1024,21 @@ const PR=(()=>{const CAN=['sudoku','kakuro','skyline','michi','kakurasu','brueck
   const ask=on=>{clearTimeout(tw);if(on){const b=$('wad'),W=home.clientWidth,w=wf.offsetWidth,o=b.offsetParent===home?{offsetLeft:0,offsetTop:0}:b.offsetParent,x=o.offsetLeft+b.offsetLeft+b.offsetWidth/2-(W-w)/2;wf.style.top=o.offsetTop+b.offsetTop+b.offsetHeight+13+'px';wf.style.setProperty('--sp',Math.max(30,Math.min(w-30,x))+'px');tw=setTimeout(()=>ask(false),5000)}wf.classList.toggle('auf',on)};
   const say=(t,go)=>{const m=$('ml'),b=m.querySelector('button');clearTimeout(tm);m.hidden=!t;if(!t)return;m.querySelector('span').textContent=t;b.hidden=!go;b.onclick=go||null;tm=setTimeout(()=>say(''),go?8000:4000)};
   const me={on:false,say,
-    show(on,q){if(on===me.on&&!q)return;me.on=on;say('');if(on)load();paint();ask(on);try{history.replaceState(history.state,'',location.pathname+location.search+(on?'#drucken':''))}catch(e){}},
+    show(on,q){if(on===me.on&&!q)return;me.on=on;say('');if(on)load();paint();ask(on)},
     tick(t){t.classList.remove('dn');const g=t.dataset.g;if(!CAN.includes(g)){say($t('{name} gibt es nur zum Spielen.',{name:DKN.n(g)}));return}say('');if(navigator.vibrate)navigator.vibrate(10);const i=sel.indexOf(g);i<0?sel.push(g):sel.splice(i,1);hand=true;keep();paint()},
     // Back from the Creator, also when the browser shows the frozen page
-    again(){if(!me.on)return;load();paint();let a=null;try{a=sessionStorage.getItem('lc-alt');sessionStorage.removeItem('lc-alt')}catch(e){}
-      if(a)say($t('Alles zurückgesetzt.'),()=>{try{localStorage.removeItem('lc-wahl')}catch(e){}ls.set('lc-buch',a);location.href='creator/creator.html'})}};
+    again(){let p=null;try{p=sessionStorage.getItem('lc-zur');sessionStorage.removeItem('lc-zur')}catch(e){}if(p&&!me.on)me.show(true);if(!me.on)return;load();paint();let a=null;try{a=sessionStorage.getItem('lc-alt');sessionStorage.removeItem('lc-alt')}catch(e){}
+      if(a)say($t('Alles zurückgesetzt.'),()=>{try{localStorage.removeItem('lc-wahl')}catch(e){}ls.set('lc-buch',a);try{sessionStorage.setItem('lc-zur','1')}catch(e){}location.href='creator/creator.html'})}};
   wf.innerHTML=$t('Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?');document.querySelectorAll('.wa span').forEach(e=>e.dataset.t=e.textContent);
   document.querySelectorAll('.tc>.tile').forEach(t=>{t.classList.toggle('nu',!CAN.includes(t.dataset.g));t.insertAdjacentHTML('beforeend','<span class="hk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg></span>')});
   document.addEventListener('pointerdown',()=>ask(false));
   $('was').onclick=()=>me.show(false);$('wad').onclick=()=>me.show(true);
   $('alw').onclick=()=>{say('');if(sel.length)sel=[];else{const a=[...CAN];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}sel=a.slice(0,5)}hand=true;keep();paint()};
-  $('lbw').onclick=()=>{if(!sel.length)return;keep();location.href='creator/creator.html#format'};
+  $('lbw').onclick=()=>{if(!sel.length)return;keep();try{sessionStorage.setItem('lc-zur','1')}catch(e){}location.href='creator/creator.html#format'};
   addEventListener('pageshow',()=>me.again());
   return me})();
-if(location.hash==='#drucken')PR.show(true,true);addEventListener('hashchange',()=>{if(location.hash==='#drucken')PR.show(true)});
+// The app always starts with playing (Jo, 2026-12-28). Only the way back from the Creator opens the printing half: lc-zur, kept for the session
+{let z=null;try{z=sessionStorage.getItem('lc-zur');sessionStorage.removeItem('lc-zur')}catch(e){}if(location.hash==='#drucken')try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}if(z)PR.show(true)}
 $('gear').onclick=()=>show('prefs');
 // Android (and Chrome on a computer) offers the installation with an event. Safari does not, so there the button explains the steps.
 // The old single games link here with #hinzu: the steps open by themselves unless the app is already running from its icon.
