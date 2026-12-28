@@ -111,32 +111,38 @@ function inhaltFluss(B,F,P){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+1.5,R=inhaltLi
 // Smallest scale of a solution against its puzzle: numbers at least about 5.5 pt, clues about 4.5 pt. Not in the list: .46
 const LMIN={sudoku:.42,tentai:.42,kakuro:.56,kakurasu:.6,schiffe:.56,senro:.56,to:.55,kagami:.52,kazu:.52,denki:.56,hanjie:.48},LMAX=.66,ENG=.9; // ENG: a little smaller where that saves a page
 // The solutions of one puzzle page in rows, W wide, all with the scale sc. null: too wide
-function loesungBlock(F,s,W,sc){const L=layoutVon(F,s),f=F.f,gx=3.2*f,R=[];let k=0;for(const z of L.rows.join("")){const q=fuss(F,s.g,s.v,z),w=q[0]*sc,h=q[1]*sc,r=R[R.length-1];if(w>W+.2)return null;const e={k:k++,z,w,h};if(r&&r.w+gx+w<=W+.2&&Math.abs(r.h-h)<.35*Math.max(h,r.h)){r.e.push(e);r.w+=gx+w;r.h=Math.max(r.h,h)}else R.push({e:[e],w,h})}
+const LBM=new Map(); // the same rows are asked for again and again while the number of pages is searched
+function loesungBlock(F,s,W,sc){const k=[F.w,F.h,F.f,F.u,F.k,s.g,s.v,s.lv,s.lay,W,sc].join();if(!LBM.has(k)){if(LBM.size>6000)LBM.clear();LBM.set(k,loesungBlock1(F,s,W,sc))}return LBM.get(k)}
+function loesungBlock1(F,s,W,sc){const L=layoutVon(F,s),f=F.f,gx=3.2*f,R=[];let k=0;for(const z of L.rows.join("")){const q=fuss(F,s.g,s.v,z),w=q[0]*sc,h=q[1]*sc,r=R[R.length-1];if(w>W+.2)return null;const e={k:k++,z,w,h};if(r&&r.w+gx+w<=W+.2&&Math.abs(r.h-h)<.35*Math.max(h,r.h)){r.e.push(e);r.w+=gx+w;r.h=Math.max(r.h,h)}else R.push({e:[e],w,h})}
   let y=6.6*f;const E=[];for(const r of R){const n=r.e.length,g=n>1?Math.min(9*f,(W-r.w+gx*(n-1))/(n-1)):0;let x=0;for(const e of r.e){E.push({...e,x,y,sc});x+=e.w+g}y+=r.h+5.6*f}return{h:y,E}}
 const lmin=s=>LMIN[s.g]||.46;
 // All solution pages: two puzzle pages side by side where both are narrow enough, else one below the other. What is left of a page makes its solutions larger.
-function loesungFluss(F,L){const f=F.f,gx=6*f,gy=3*f,R=F.h-F.top-F.bot+4*f,cw=(F.u-gx)/2,out=[];
+function loesungFluss(F,L,mehr=0){const f=F.f,gx=6*f,gy=3*f,R=F.h-F.top-F.bot+4*f,cw=(F.u-gx)/2,out=[];
   const reihe=(I,t)=>{const b=I.map(p=>loesungBlock(F,p.s,I.length>1?cw:F.u,Math.min(LMAX,lmin(p.s)*t)));return b.some(q=>!q)?null:{I,b,h:Math.max(...b.map(q=>q.h))}};
-  let page=[],y=0;const zu=()=>{if(!page.length)return;let best=page;for(let t=1.4;t>.92;t-=.05){const Q=page.map(r=>reihe(r.I,t));if(Q.every(Boolean)&&Q.reduce((a,r)=>a+r.h+gy,-gy)<=R){best=Q;break}}out.push({it:best.flatMap(r=>r.I),rows:best});page=[];y=0};
+  let page=[],y=0;const roh=[],zu=()=>{if(page.length)roh.push(page);page=[];y=0},fertig=page=>{let best=page;for(let t=1.4;t>.92;t-=.05){const Q=page.map(r=>reihe(r.I,t));if(Q.every(Boolean)&&Q.reduce((a,r)=>a+r.h+gy,-gy)<=R){best=Q;break}}out.push({it:best.flatMap(r=>r.I),rows:best})};
   for(let i=0;i<L.length;){let one=reihe([L[i]],ENG);for(let t=ENG-.05;(!one||one.h>R)&&t>.5;t-=.05)one=reihe([L[i]],t);const two=L[i+1]&&reihe([L[i],L[i+1]],ENG),nxt=two&&reihe([L[i+1]],ENG),r=two&&two.h<=R&&two.h<one.h+nxt.h+gy?two:one;if(page.length&&y+r.h>R)zu();page.push(r);y+=r.h+gy;i+=r.I.length}
-  zu();return out}
+  zu();for(;mehr>0;mehr--){const n=p=>p.reduce((a,r)=>a+r.I.length,0),i=roh.reduce((a,p,i)=>n(p)>n(roh[a])?i:a,0);let p=roh[i];if(!p||n(p)<2)break;if(p.length<2)p=p[0].I.map(q=>{let one=null;for(let t=ENG;(!one||one.h>R)&&t>.5;t-=.05)one=reihe([q],t);return one});const k=Math.ceil(p.length/2);roh.splice(i,1,p.slice(0,k),p.slice(k))}
+  roh.forEach(fertig);return out}
 function loesungSeite(G,F,x,p,get){const f=F.f,gx=6*f,H=p.rows.reduce((a,r)=>a+r.h,0),R=F.h-F.top-F.bot+4*f,gy=p.rows.length>1?Math.min(9*f,(R-H)/(p.rows.length-1)):0;let Y=F.top-1.5*f;
   for(const r of p.rows){const cw=r.I.length>1?(F.u-gx)/2:F.u;r.I.forEach((q,j)=>{const X=x+j*(cw+gx),s=q.s,D=SPIELE[s.g],c=D.c*F.k,J=jobs(s),t="Seite "+q.n,nm=D.n+(s.v==="classic"?"":" "+VARI[s.g].v[s.v].n),w=TW(t,3*f,"B")+2*f;
       G.tx(X,Y+3*f,t,3*f,{a:"s",b:1,base:1});G.tx(X+w,Y+3*f,nm,Math.min(2.7*f,2.7*f*(cw-w)/TW(nm,2.7*f)),{a:"s",base:1,c:"#555555"});G.ln(X,Y+4.6*f,X+cw,Y+4.6*f,.15,"#8b8b8b");
       for(const e of r.b[j].E){const sz=D.sz(s.v)[e.z],pz=get(J[e.k]);G.at(X+e.x,Y+e.y,()=>{pz?D.draw(G,pz,1,s.v,sz):leer(G,D.foot(s.v,sz))},c*e.sc);G.tx(X+e.x+(D.li?D.li(s.v,sz)*c*e.sc:0),Y+e.y+e.h+3.1*f,String(q.nr+e.k),2.6*f,{a:"s",b:1,base:1})}});Y+=r.h+gy}}
 // How the printer works: "auto" both sides by itself, "hand" the stack is turned over once, "ein" one side only. A booklet needs both sides. (duplex: books saved before)
 const druck=B=>{const d=B.opt.druck||(B.opt.duplex===false?"ein":"auto");return d==="ein"&&B.art==="heft"?"hand":d},beide=B=>B.art==="heft"||B.art==="buch"&&druck(B)!=="ein";
+// B.lsMehr: that many solution pages more than needed
 function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
   const toc=o.inhalt?1:0;let nt=toc;const make=nt=>{const P=[];if(o.cover)P.push({t:"cover"});for(let i=0;i<nt;i++)P.push({t:"inhalt",i});if(o.regeln&&B.seiten.length)regelFluss(B,F).forEach((r,i)=>P.push({t:"regeln",r,i}));
       let nr=1;const L=[];for(const s of B.seiten){const p={t:"raetsel",s,nr};nr+=s.lay.replace(/[~/]/g,"").length;P.push(p);L.push(p)}
-      if(o.loesung)for(const l of loesungFluss(F,L)){P.push({t:"loesung",...l});const n=P.length;l.it.forEach(p=>p.ls=n)}
+      if(o.loesung)for(const l of loesungFluss(F,L,B.lsMehr||0)){P.push({t:"loesung",...l});const n=P.length;l.it.forEach(p=>p.ls=n)}
       const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});else if(B.art==="buch"&&end&&beide(B)&&P.length%2===0)P.push({t:"notiz"}); // printed on both sides, the back cover must lie outside
       if(end)P.push({t:"rueck"});return P};
   let A=make(nt);if(toc){for(let k=0;k<3;k++){const n=inhaltFluss(B,F,A).length;if(n===nt)break;nt=n;A=make(nt)}}
   let i=0;A.forEach((p,k)=>{p.n=k+1;if(p.t==="raetsel")p.idx=i++});return A}
 // As many puzzle pages as fit into the wanted number of pages
-function auto(B){const seq=[];let best=null;const t=B.umfang;let lo=1,hi=t;const at=n=>{B.seiten=plane(B,n);return aufbau(B)};
+function auto(B){const seq=[];let best=null;const t=B.umfang;B.lsMehr=0;let lo=1,hi=t;const at=n=>{B.seiten=plane(B,n);return aufbau(B)};
   while(lo<hi){const m=lo+hi+1>>1,A=at(m);A.length<=t?lo=m:hi=m-1}let A=at(lo);for(let k=0;k<4;k++){const n=A.filter(p=>p.t==="notiz").length;if(!n)break;const C=at(lo+1);if(C.length<=t){lo++;A=C}else{A=at(lo);break}}
+  // one more puzzle page can bring a solution page with it: then the solutions get the free page and more room, so that the number is met
+  for(let m=t-A.length,k=1;m>0&&m<4&&k<=m;k++){B.lsMehr=k;const C=aufbau(B);if(C.length<=t)A=C}
   return A}
 // ---- Colours and cover ---------------------------------------------------------
 const FARBEN={anthrazit:{n:"Anthrazit",a:"#1d1e20",b:"#2b2c2f",c:"#c9b17a",t:"#f1ede4"},titan:{n:"Titan",a:"#3a3f45",b:"#4c525a",c:"#d5dbe2",t:"#ffffff"},saphir:{n:"Saphir",a:"#142640",b:"#1f3a5f",c:"#8fbbe8",t:"#f2f6fb"},smaragd:{n:"Smaragd",a:"#0f2e27",b:"#1a463b",c:"#8fd0b2",t:"#f0f7f3"},amethyst:{n:"Amethyst",a:"#2b1d3d",b:"#40305a",c:"#c5a6ea",t:"#f7f3fc"},petrol:{n:"Petrol",a:"#0c3238",b:"#164a52",c:"#7fd0d6",t:"#eef8f9"},espresso:{n:"Espresso",a:"#2e2018",b:"#463226",c:"#dcb48a",t:"#fbf5ef"},rubin:{n:"Rubin",a:"#3c1420",b:"#581f30",c:"#ec9fae",t:"#fdf3f5"}};

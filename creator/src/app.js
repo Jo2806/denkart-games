@@ -22,9 +22,11 @@ const zurueckAuf=a=>{B=JSON.parse(a);if(B.spiele.length)P=aufbau(B);merke();zeig
 // How many pages the app proposes: about two puzzle pages for every game
 function vorschlag(){for(const u of UMF()){if(B.spiele.length*2+huelle(u)<=u)return u}return UMF().slice(-1)[0]}
 function huelle(u){const o=B.opt,n=B.spiele.length,k=format(B).w<160;return(o.cover?1:0)+(o.cover&&o.rueck?1:0)+(o.inhalt?n<=(k?3:4)||n<=(k?6:8)&&u<20?1:Math.max(2,Math.ceil(n/(k?6:8))):0)+(o.regeln?Math.ceil(n*(k?.85:.5)):0)+(o.loesung?Math.ceil((u-3)/6):0)}
-const UMF=()=>B.art==="heft"?[8,12,16,20,24,28,32,36,40,48,56,64]:[4,6,8,10,12,16,20,24,28,32,40,48,56,64,80,96];
+// Numbers of pages to choose from: a booklet in fours (a folded sheet has four pages), a book in twos (two pages to a sheet), single sheets every number (Jo, 2026-12-28). It starts where cover, rules and one puzzle page fit
+let umfK="",umfV=[];
+const UMF=()=>{const k=JSON.stringify([B.art,B.papier,B.zwei,B.opt,B.spiele,B.je,B.gross,B.wurf]);if(k!==umfK){const alt=B.seiten,ls=B.lsMehr,s=B.art==="heft"?4:B.art==="buch"?2:1,m=B.art==="heft"?64:96;B.seiten=plane(B,1);B.lsMehr=0;const n=Math.min(m,Math.ceil(aufbau(B).length/s)*s);B.seiten=alt;B.lsMehr=ls;umfK=k;umfV=[];for(let u=n;u<=m;u+=s)umfV.push(u)}return umfV};
 // Puts the book together again. Pages that were changed by hand stay
-function neu(o={}){const alt=davor,hand=B.eigen||o.halten;if(!hand||o.alles){if(B.umfangAuto!==false)B.umfang=vorschlag();else if(!UMF().includes(B.umfang))B.umfang=UMF().find(u=>u>=B.umfang)||64;P=auto(B);B.eigen=false;if(hand&&alt)meldung("Die Seiten sind neu zusammengestellt.","Zurück",()=>zurueckAuf(alt))}
+function neu(o={}){const alt=davor,hand=B.eigen||o.halten;if(!hand||o.alles){if(B.umfangAuto!==false)B.umfang=vorschlag();else if(!UMF().includes(B.umfang))B.umfang=UMF().find(u=>u>=B.umfang)||UMF().slice(-1)[0];P=auto(B);B.eigen=false;if(hand&&alt)meldung("Die Seiten sind neu zusammengestellt.","Zurück",()=>zurueckAuf(alt))}
   else{const F=format(B);B.seiten=B.seiten.filter(s=>{const l=passt(F,s.g,s.v,s.lay.replace("~","").split("/"))?s.lay:aehnlich(F,s.g,s.v,s.lv,s.lay);if(!l)return false;s.lay=l;return true});P=aufbau(B);B.umfang=P.length}
   merke()}
 const raetselZahl=()=>B.seiten.reduce((a,s)=>a+s.lay.replace(/[~/]/g,"").length,0),mz=(n,a,b)=>n+" "+(n===1?a:b);
