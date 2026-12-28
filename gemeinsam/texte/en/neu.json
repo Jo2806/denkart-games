@@ -707,5 +707,13 @@
  "Neue Gruppe „Extrem“: Doppelflunker": "New group “Extreme”: Double Fibber",
  "Zwei Wörter gleichzeitig, und auf jedem Brett ist in jeder Zeile eine Farbe gelogen.": "Two words at once, and on each board one color in every row is a lie.",
  "Hinterhalt": "Ambush",
- "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "The word evades you, and you still have to use every hint."
+ "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "The word evades you, and you still have to use every hint.",
+ "Drei extreme Spielvarianten für Netzwerk": "Three extreme variants for Network",
+ "„Entdecken“ zeigt jetzt auch Fernfunk, Wabennetz und Doppelnetz.": "“Discover” now also shows Long-Range Radio, Curved Combs and Double Network.",
+ "Neue Gruppe „Extrem“: Fernfunk": "New group “Extreme”: Long-Range Radio",
+ "Kabel laufen über den Rand auf die andere Seite, und Antennen verbinden weit entfernte Felder.": "Cables run across the edge to the other side, and antennas link cells that are far apart.",
+ "Wabennetz": "Curved Combs",
+ "Sechsecke, auf vielen liegen zwei Kabel.": "Hexagons, many of them with two cables.",
+ "Doppelnetz": "Double Network",
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Two servers, and many cells hold two cables, sometimes one from each network."
 }
