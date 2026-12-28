@@ -3,18 +3,18 @@ async function pdfAus(sheets,title,onStep){
   const K=72/25.4,f=n=>{const s=n.toFixed(2);return s.replace(/\.?0+$/,"")||"0"},enc=new TextEncoder(),bin=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255);
   const zip=async u=>{try{const s=new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"));return[new Uint8Array(await new Response(s).arrayBuffer()),"/Filter/FlateDecode"]}catch(e){return[u,""]}};
   const objs=[],put=o=>objs.push(o),str=(d,extra="")=>async()=>{const[b,z]=await zip(d);return[bin("<<"+extra+z+"/Length "+b.length+">>stream\n"),b,bin("\nendstream")]};
-  // 1 catalog, 2 pages, 3 info, 4.. fonts (5 objects each), 19 transparency
-  const FK=["R","M","B"],hex=n=>n.toString(16).padStart(4,"0"),utf=t=>"<FEFF"+[...t].map(c=>hex(c.charCodeAt(0))).join("")+">";
+  // 1 catalog, 2 pages, 3 info, 4.. fonts (5 objects each), then transparency
+  const FK=["R","M","B","S","O"],GS=4+FK.length*5,hex=n=>n.toString(16).padStart(4,"0"),utf=t=>"<FEFF"+[...t].map(c=>hex(c.charCodeAt(0))).join("")+">";
   objs[0]="<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>";objs[2]="<</Title "+utf(title)+"/Creator(Logitopia)/Producer(Logitopia)>>";
-  FK.forEach((k,i)=>{const F=FONT[k],b=4+i*5,W=Object.values(F.m).sort((a,b)=>a[0]-b[0]).map(m=>m[0]+"["+m[1]+"]").join(""),n="/LOGITO+Geist-"+{R:"Regular",M:"Medium",B:"Bold"}[k];
+  FK.forEach((k,i)=>{const F=FONT[k],b=4+i*5,W=Object.values(F.m).sort((a,b)=>a[0]-b[0]).map(m=>m[0]+"["+m[1]+"]").join(""),n="/LOGITO+"+{R:"Geist-Regular",M:"Geist-Medium",B:"Geist-Bold",S:"Outfit-SemiBold",O:"Outfit-Bold"}[k];
     objs[b-1]=(`<</Type/Font/Subtype/Type0/BaseFont${n}/Encoding/Identity-H/DescendantFonts[${b+1} 0 R]/ToUnicode ${b+4} 0 R>>`);
     objs[b]=`<</Type/Font/Subtype/CIDFontType2/BaseFont${n}/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor ${b+2} 0 R/DW 600/W[${W}]/CIDToGIDMap/Identity>>`;
-    objs[b+1]=`<</Type/FontDescriptor/FontName${n}/Flags 4/FontBBox[${F.bb.join(" ")}]/ItalicAngle 0/Ascent ${F.as}/Descent ${F.de}/CapHeight 710/StemV ${k==="B"?140:80}/FontFile2 ${b+3} 0 R>>`;
+    objs[b+1]=`<</Type/FontDescriptor/FontName${n}/Flags 4/FontBBox[${F.bb.join(" ")}]/ItalicAngle 0/Ascent ${F.as}/Descent ${F.de}/CapHeight 710/StemV ${"BSO".includes(k)?140:80}/FontFile2 ${b+3} 0 R>>`;
     const raw=Uint8Array.from(atob(F.d),c=>c.charCodeAt(0));objs[b+2]=str(raw,"/Length1 "+raw.length);
     const M=Object.entries(F.m).map(([c,m])=>`<${hex(m[0])}><${hex(c.charCodeAt(0))}>`);let cm="/CIDInit/ProcSet findresource begin 12 dict begin begincmap/CMapName/L def/CMapType 2 def 1 begincodespacerange<0000><FFFF>endcodespacerange\n";
     for(let q=0;q<M.length;q+=90)cm+=Math.min(90,M.length-q)+" beginbfchar\n"+M.slice(q,q+90).join("\n")+"\nendbfchar\n";objs[b+3]=str(bin(cm+"endcmap CMapName currentdict/CMap defineresource pop end end"))});
-  const AL=[.06,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9];objs[18]="<<"+AL.map((a,i)=>`/A${i}<</ca ${a}/CA ${a}>>`).join("")+"/A99<</ca 1/CA 1>>>>";
-  const kids=[],RES="<</Font<</R 4 0 R/M 9 0 R/B 14 0 R>>/ExtGState 19 0 R>>";
+  const AL=[.06,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9];objs[GS-1]="<<"+AL.map((a,i)=>`/A${i}<</ca ${a}/CA ${a}>>`).join("")+"/A99<</ca 1/CA 1>>>>";
+  const kids=[],RES="<</Font<<"+FK.map((k,i)=>`/${k} ${4+i*5} 0 R`).join("")+`>>/ExtGState ${GS} 0 R>>`;
   const col=(c,s)=>{const n=parseInt(c.slice(1),16),r=[n>>16,n>>8&255,n&255].map(v=>f(v/255)==="0"?"0":(v/255).toFixed(3));return r[0]===r[1]&&r[1]===r[2]?r[0]+(s?" G":" g"):r.join(" ")+(s?" RG":" rg")};
   let i=0;for(const S of sheets){const out=[];
     const X=v=>f(v*K),part=P=>{const H=P.h,Y=v=>f((H-v)*K);let sc="",fc="",lw="",da="",cap="";const st=(c,w,d,cp)=>{const a=col(c,1),b=f(w*K)+" w",e=(d?"["+d.map(v=>f(v*K)).join(" ")+"]":"[]")+"0 d",g=(cp?1:0)+" J";if(a!==sc)out.push(sc=a);if(b!==lw)out.push(lw=b);if(e!==da)out.push(da=e);if(g!==cap)out.push(cap=g)},fi=c=>{const a=col(c);if(a!==fc)out.push(fc=a)};

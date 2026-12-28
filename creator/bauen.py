@@ -3,7 +3,7 @@ import sys,json,pathlib
 D=pathlib.Path(__file__).parent;S=D/'src';r=lambda n:(S/n).read_text()
 def page(test):
     h=r('vorlage.html').replace('/*CSS*/',r('stil.css').strip())
-    sc=[('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js'))]
+    sc=[('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('motive',r('motive.js')),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js'))]
     out=''.join(f'<script id="s-{n}">\n{c.strip().replace("</script","<\\/script")}\n</script>\n' for n,c in sc)
     if test:h=h.replace('<!--META-->','<meta name="claude:search" content="Baukasten für eigene Logikrätsel-Bücher. Man wählt aus 16 Spielen, bestimmt Papier, Spielvarianten und Schwierigkeit, verschiebt Seiten, gestaltet den Umschlag und speichert das fertige Heft als PDF. Dunkle Oberfläche mit Gold, für das Handy gemacht.">')
     return h.replace('<!--META-->\n','').replace('<!--SCRIPTS-->\n',out)
