@@ -46,8 +46,11 @@ const mix=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r
 let PID=1;const pid=()=>"p"+(PID++)+Math.floor(Math.random()*1e5).toString(36);
 const cfgOf=(B,g)=>B.je[g]||(B.je[g]={});
 function varAuswahl(B,g,r){const c=cfgOf(B,g);if(c.v&&c.v.length)return c.v;const all=vars(g);if(B.arten==="klassik")return["classic"];const rest=mix(all.filter(v=>v!=="classic"),r);return B.arten==="bunt"?["classic",...rest]:["classic",...rest.slice(0,2)]}
+const WUNSCH={klein:"nk",mittel:"m",gross:"gx"};
 function layoutWahl(F,B,g,v,lv,r,last){let L=layouts(F,g,v,lv);const c=cfgOf(B,g);if(!L.length)return null;
   if(c.z&&c.z.length){const q=L.filter(l=>l.rows.join("").split("").every(z=>c.z.includes(z)));if(q.length)L=q}
+  else if(WUNSCH[B.groesse]){// the wished size: pages with nothing else, or the ones that come closest
+    const W=WUNSCH[B.groesse],ab=l=>{const a=l.rows.join("").split("");return a.reduce((s,z)=>s+Math.min(...[...W].map(w=>Math.abs(ZK.indexOf(z)-ZK.indexOf(w)))),0)/a.length},d=Math.min(...L.map(ab));L=L.filter(l=>ab(l)<=d+.01)}
   for(const m of[.62,.5,.4]){const q=L.filter(l=>l.fill>m);if(q.length>1||m===.4&&q.length){L=q;break}}
   const wt=l=>{let w=l.fill*l.fill;const big=l.rows.join("").split("").reduce((a,z)=>a+ZK.indexOf(z),0)/l.n;w*=lv==="leicht"?1.7-big*.45:lv==="schwer"?.7+big*.35:1.1;if(l.mix)w*=1.15;if(/x/.test(l.id))w*=.45;if(l.id===last)w*=.25;return Math.max(.03,w)};
   const W=L.map(wt),sum=W.reduce((a,b)=>a+b,0);let q=r()*sum;for(let i=0;i<L.length;i++)if((q-=W[i])<0)return L[i].id;return L[0].id}
@@ -166,5 +169,5 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
   for(let i=0;i<n;i++)S.push({w:F.w,h:F.h,parts:[{ops:ops(i),x:0,y:0,w:F.w,h:F.h}]});return S}
 const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):B.art==="buch"&&B.opt.duplex?Math.ceil(P.length/2):P.length;
 // A fresh book
-const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
+const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
   cover:{motiv:"linien",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,duplex:true,linien:true,perf:false,loch:false}});
