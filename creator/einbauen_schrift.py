@@ -3,7 +3,7 @@ Needs the ttf files of the npm package geist: python3 einbauen_schrift.py <folde
 and of Outfit-SemiBold.ttf and Outfit-Bold.ttf (static files from Google Fonts), put into the same folder.
 With JP-400.ttf, JP-700.ttf, KR-400.ttf, KR-700.ttf there (Noto Sans JP and KR from Google Fonts, SIL Open Font License, made static with
 fontTools.varLib.instancer) it also writes schrift-ja.js and schrift-ko.js beside creator.html, which the page loads only in these languages.
-Run it again when a Japanese or Korean text needs a character that is not in there (texte pruefen: node pruefe_schrift.js)."""
+Run it again when a Japanese or Korean text needs a character that is not in there (it takes them from gemeinsam/texte/ and prints those the font lacks)."""
 import sys,base64,json,io,pathlib
 from fontTools import subset
 from fontTools.ttLib import TTFont

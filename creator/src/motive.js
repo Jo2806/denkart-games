@@ -170,10 +170,10 @@ const kagami={
 const sch=(G,x,y,t,o={})=>{G.ci(x,y,.38,{f:WHITE,s:INK,w:.06});G.tx(x,y,String(t),.5,{b:1});if(o.l){G.ci(x+.36,y-.34,.21,{f:INK});G.tx(x+.36,y-.34,o.l,.28,{b:1,c:WHITE})}},bau=(G,x,y,t,o={})=>{G.re(x-.68,y-.38,1.36,.76,{f:o.f||(BUNT&&{UND:BLL,ODER:GRL,"NUR 1":ORL}[t])||WHITE,s:INK,w:.06,r:.13,d:o.d?[.15,.11]:0});if(t)baustein(G,x,y,t,t.length>4?.33:.38,1.24);if(o.p!=null)G.ci(x+.68,y-.38,.2,{f:o.p?INK:WHITE,s:INK,w:.05})},dr=(G,a,b,c,d,on)=>G.ln(a,b,c,d,on?.12:.05,on?fb("#d99a14",INK):"#777777"),punkt=(G,x,y)=>G.ci(x,y,.17,{f:INK,s:WHITE,w:.05});
 const zweig=(G,t,a,b,o)=>{dr(G,.6,2.4,1.2,1,a);dr(G,2.4,2.4,1.8,1,b);sch(G,.6,2.45,a);sch(G,2.4,2.45,b);bau(G,1.5,.75,t,o)};
 const denki={
- nicht(G){dr(G,1.5,2.4,1.5,1.5,1);dr(G,1.5,1.5,1.5,.5,0);sch(G,1.5,2.5,1);G.ci(1.5,1.5,.2,{f:INK});G.tx(1.5,.42,"0",.72,{b:1});G.tx(2.35,2.5,"an",.38,{c:DARK});G.tx(2.35,.42,"aus",.38,{c:DARK})},
+ nicht(G){dr(G,1.5,2.4,1.5,1.5,1);dr(G,1.5,1.5,1.5,.5,0);sch(G,1.5,2.5,1);G.ci(1.5,1.5,.2,{f:INK});G.tx(1.5,.42,"0",.72,{b:1});G.tx(2.35,2.5,$t("an##Schalter"),.38,{c:DARK});G.tx(2.35,.42,$t("aus##Schalter"),.38,{c:DARK})},
  xor:G=>zweig(G,"NUR 1",1,0,{p:1}),
  mix(G){dr(G,.85,2.4,1.3,1.5);dr(G,2.15,2.4,1.7,1.5);dr(G,1.5,1.4,1.5,.5);bau(G,.72,2.55,"UND");bau(G,2.28,2.55,"ODER");bau(G,1.5,1.5,"NUR 1");punkt(G,1.5,.9);bau(G,1.5,.42,"UND")},
- zaehl(G){G.tx(1.5,.7,"2 an",.7,{b:1});[1,0,1].forEach((t,i)=>sch(G,.45+i*1.05,2,t))},
+ zaehl(G){G.tx(1.5,.7,$t("2 an##Schalter"),.7,{b:1});[1,0,1].forEach((t,i)=>sch(G,.45+i*1.05,2,t))},
  paar(G){sch(G,.7,1.5,1,{l:"A"});sch(G,2.2,1.5,1,{l:"A"});G.tx(1.45,1.5,"=",.6,{b:1})},
  ring(G){linie(G,[[1.1,1.6],[.7,2.4],[-.02,2.4]],{w:.08});pfeil(G,.12,2.4,-1,0,INK,.26);pfeil(G,2.72,2.4,-1,0,INK,.26);sch(G,2.02,2.42,1);bau(G,1.5,1.2,"UND");G.ln(0,.4,0,2.05,.05,"#9a9a9a",[.13,.11]);G.ln(3,.4,3,2.05,.05,"#9a9a9a",[.13,.11])},
  offen:G=>zweig(G,"?",1,1,{p:1,d:1}),

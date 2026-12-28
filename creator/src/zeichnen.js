@@ -23,12 +23,15 @@ class Zeichnung{
   clip(x,y,w,h,f){const a=this.p(x,y);this.o.push(["(",a[0],a[1],w*this.s,h*this.s]);f(this);this.o.push([")"])}
 }
 // Lines of a text in a column of width w
-function wrap(t,z,w,f){const L=[];let l="";for(const[p,s]of stuecke(t)){const n=l+(l?s:"")+p;if(l&&TW(n,z,f)>w){L.push(l);l=p}else l=n}if(l)L.push(l);return L}
+function wrap(t,z,w,f){const L=[];let l="";for(let[p,s]of stuecke(t)){
+    // a Japanese piece wider than the column is cut, but no line begins with a small sign or a closing one
+    if(TW(p,z,f)>w&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(p)){if(l){L.push(l);l=""}let C=[...p];while(TW(C.join(""),z,f)>w){let i=1;while(i<C.length&&TW(C.slice(0,i+1).join(""),z,f)<=w)i++;while(i>1&&/[ぁぃぅぇぉっゃゅょァィゥェォッャュョー、。！？」）]/.test(C[i]))i--;L.push(C.splice(0,i).join(""))}p=C.join("")}
+    const n=l+(l?s:"")+p;if(l&&TW(n,z,f)>w){L.push(l);l=p}else l=n}if(l)L.push(l);return L}
 // The pieces of a text that stay in one line, each with what stands before it. Japanese has no spaces: there a line may end after a word with
 // its endings (words in Hiragana belong to the one before), but not before a closing sign or after an opening one
 const WORTE=(()=>{try{return new Intl.Segmenter("ja",{granularity:"word"})}catch(e){return null}})(),SK=new Map();
 function stuecke(t){if(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(t))return t.split(" ").map(p=>[p," "]);if(SK.has(t))return SK.get(t);const L=[];for(const q of t.split(" ")){let s=" ",auf=false;for(const p of WORTE?[...WORTE.segment(q)].map(x=>x.segment):[...q]){const k=L[L.length-1];
-    if(s===""&&k&&(auf||/^[\u3040-\u309f\u30fc、。，．・：；！？!?,.:;)）\]」』】〉》”’…〜%％]+$/.test(p)||/[0-9A-Za-z×]$/.test(k[0])))k[0]+=p;else{L.push([p,s]);s=""}auf=/[(（\[「『【〈《“‘]$/.test(p)}}
+    if(s===""&&k&&(auf||/^[\u3040-\u309f]+$/.test(p)&&!/[、。！？]$/.test(k[0])||/^[\u30fc、。，．・：；！？!?,.:;)）\]」』】〉》”’…〜%％]+$/.test(p)||/[0-9A-Za-z×]$/.test(k[0])))k[0]+=p;else L.push([p,s]);s="";auf=/[(（\[「『【〈《“‘]$/.test(p)}}
   if(SK.size>3000)SK.clear();SK.set(t,L);return L}
 function para(G,x,y,t,z,w,o={}){const L=wrap(t,z,w,o.b?"B":"R");L.forEach((l,i)=>G.tx(x,y+i*z*(o.lh||1.42),l,z,{...o,a:"s",base:1}));return y+L.length*z*(o.lh||1.42)}
 // ---- Screen ----

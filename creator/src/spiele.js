@@ -258,7 +258,7 @@ denki:{n:"Schaltkreis",c:9.8,
         if(v){const t=.45;G.ci(x1+(Math.abs(q.x-a.x)>1?-Math.sign(a.x-q.x)*.18:(x2-x1)*t),y1+(y2-y1)*(Math.abs(q.x-a.x)>1?.3:t),.1,{f:INK,s:WHITE,w:.04})}}});
     p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
       else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
-    if(p.sum!=null)G.tx(.1,.2,"Schalter an: "+p.sum,.34,{a:"s",b:1})}},
+    if(p.sum!=null)G.tx(.1,.2,$t("Schalter an: {n}",{n:p.sum}),.34,{a:"s",b:1})}},
 to:{n:"Zehnerpaare",c:8,
   sz:v=>v==="schraeg"?{k:[4,5],m:[6,7],g:[8,10]}:all4([4,5],[6,7],[8,10],[9,12]),foot:(v,s)=>v==="hex"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="summe"||v==="mal"?.9:0)],
   gen:(v,s,lv,r)=>eng("to").gen(v,s,lv,r),
@@ -284,7 +284,7 @@ kazu:{n:"Zielzahl",c:8,
     p.N.forEach((a,i)=>{const x=(i%C)*cw,y=(i/C|0)*1.1;G.re(x+.04,y+.05,cw-.1,.95,{s:INK,w:.035,r:.14});G.tx(x+cw/2,y+.53,String(a),String(a).length>2?.4:.5,{b:1})});
     const room=SPIELE.kazu.foot(p.mode,s)[1]-rows*1.1-.2,T=p.T.length,h=room/T;let q=0;
     p.T.forEach((t,r)=>{const y=rows*1.1+.2+r*h;G.re(0,y+.05,W,.8,{f:fb(GOL,"#ececec"),r:.12});G.tx(.2,y+.46,$t("Ziel##Zahl"),.36,{a:"s"});G.tx(W-.2,y+.46,String(t),.54,{b:1,a:"e"});
-      if(!r&&(p.no||p.max)){G.tx(W/2-.2,y+.46,p.no?"ohne "+({"+":"Plus","-":"Minus","*":"Mal"})[p.no]:"höchstens "+p.max+" Schritte",.3,{})}
+      if(!r&&(p.no||p.max)){const w=p.no?({"+":$t("ohne Plus"),"-":$t("ohne Minus"),"*":$t("ohne Mal")})[p.no]:$t("höchstens {n} Schritte",{n:p.max}),l=.2+TW($t("Ziel##Zahl"),.36),e=W-.2-TW(String(t),.54,"B"),z=TXT.lang==="de"?.3:Math.min(.3,.3*(e-l-.3)/TW(w,.3));G.tx(TXT.lang==="de"?W/2-.2:(l+e)/2,y+.46,w,z,{})}
       const L=Math.max(1,Math.floor((h-1)/.82));let st=[];if(sol)while(q<p.sol.length){st.push(p.sol[q]);if(p.sol[q++][3]===t)break}
       for(let k=0;k<L;k++){const yy=y+.95+(k+1)*.82-.12;G.ln(0,yy,W,yy,.022,SOFT)}
       const zs=Math.min(.82,(h-1)/Math.max(1,st.length));st.forEach((a,k)=>G.tx(.2,y+.95+(k+1)*zs-zs/2,a[0]+" "+sg[a[1]]+" "+a[2]+" = "+a[3],Math.min(.42,zs*.56),{a:"s"}))})}}
