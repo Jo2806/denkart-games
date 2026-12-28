@@ -14,6 +14,7 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 - `src/titel.js`: cover and back page. `BILD` holds one picture per game (its core idea, not a whole puzzle), five that combine the games of the book (`KOMBI`, with real puzzles as cards) and ten for every book (`ALLG`); `motive(B)` lists those on offer. A new game needs a picture in `BILD` and a strip in `ornament()` in `buch.js`. The logo is on every cover (Jo). 6 mm stay free all around, because printers at home cannot print to the edge.
 - `src/buch.js`: paper, layouts, order of the pages, page drawing, sheets for the printer. `src/pdf.js`: PDF writer. `src/app.js`: the wizard. `src/ansicht.js`: full screen view of the pages, `gross(page)`.
 - "Drucken" writes the sheets as SVG into the page (`druckSeiten`, `alsSvg`) and calls `window.print()`. Landscape sheets are turned upright. If the call is ignored (no `beforeprint` within a second), the PDF goes to the share window or is saved.
+- The wizard itself follows the theme of the app and Dunkel/Hell: `bauen.py` puts in `gemeinsam/farbwelt/farbwelt.js`, `stil.css` has the colours of `.lt` (Hell) and `.hc` (Kontrast). Small pictures use `var(--gold)`, `var(--pap)` and so on, never fixed colours. Whatever shows or prints the book keeps its colours: `data-fix` on the element. Do not use the class `r`, Titan clears its background.
 - Demo (`dk-demo`): the whole wizard works, only printing, sharing and saving belong to the full version.
 
 ## Languages

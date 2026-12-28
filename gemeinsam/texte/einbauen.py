@@ -37,7 +37,7 @@ NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End
 
 
 # Only in the Creator: names stored or used as a key, sizes of paper, parts of markup, and the switches of its test version
-NOT_CREATOR = re.compile(r'Mein Rätselbuch|Letter|Demo|Deutsch|English|Leicht|Mittel|Schwer| Denkart Games|" data-von="|\nlet seen=.*|</div><div class="zl"><span>Sprache.*', re.S)
+NOT_CREATOR = re.compile(r'Mein Rätselbuch|Letter|Demo|Deutsch|English|Leicht|Mittel|Schwer| Denkart Games|" data-von="|\nlet seen=.*|</div><div class="zl"><span>Sprache.*|</select></div><div class="zl"><span>Theme.*', re.S)
 
 
 def creator(f, s):
