@@ -153,7 +153,9 @@ function kopf(G,F,x,rechts,nr,t1,t2,sub,ref){const f=F.f,y=F.kopf,R=x+F.u,Z0=6.4
   const wr=ref?TW(ref,3*f,"B")+6*f:0;if(sub){const zs=3*f*Math.min(1,(F.u-wr)/TW(sub,3*f));G.tx(rechts?x:R,y+5*f,sub,zs,{a:rechts?"s":"e",base:1,c:g})}if(ref)G.tx(rechts?R:x,y+5*f,ref,3*f,{a:rechts?"e":"s",b:1,base:1});
   G.ln(x,y+7.4*f,R,y+7.4*f,.35,INK)}
 // get(job): the puzzle or null while it is still being made
-function seite(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=B.art!=="blatt"?(i%2===0):true,x=rechts?F.i:F.a,C=farbe(B),f=F.f,W=F.w,H=F.h;
+// A right-hand page, with the margin for binding on its left. Printed on one side only, every page is one
+const rechteSeite=(B,i)=>B.art==="blatt"||B.art==="buch"&&!B.opt.duplex||i%2===0;
+function seite(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,C=farbe(B),f=F.f,W=F.w,H=F.h;
   if(p.t==="cover"){G.re(0,0,W,H,{f:C.a});const m=W*.085,[z,L]=titelZ(B.cover.titel||"Rätselbuch",W-2*m,W*.135,3);let y=m+z*.8;L.forEach((l,k)=>G.tx(m,y+k*z*1.04,l,z,{a:"s",b:1,base:1,c:C.t}));y+=(L.length-1)*z*1.04;if(B.cover.unter){const q=wrap(B.cover.unter,W*.04,W-2*m);q.slice(0,2).forEach((l,k)=>G.tx(m,y+W*(.066+k*.05),l,W*.04,{a:"s",base:1,c:C.c}));y+=W*(.066+(Math.min(2,q.length)-1)*.05)}
     const my=y+W*.075,mh=H-my-(B.cover.motiv==="stadt"?0:H*.085)-(B.cover.motiv==="stadt"?H*.0:0),full=B.cover.motiv==="stadt",mx=full?0:m;const foot=H-m*.72;
     G.clip(mx,my,W-2*mx,full?mh:mh,()=>motiv(G,B.cover.motiv,C,mx,my,W-2*mx,mh,B.cover.s));
@@ -170,7 +172,7 @@ function seite(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=B.art!=="bla
   if(p.t==="loesung"){K("Lösungen",p.it.length>1?"Seite "+p.it[0].n+" bis "+p.it[p.it.length-1].n:"Seite "+p.it[0].n);const gx=6*f,gy=9*f,R=H-F.top-F.bot,cw=(F.u-gx)/2,ch=(R-gy)/2+2;p.it.forEach((q,k)=>{const X=x+(k%2)*(cw+gx),Y=F.top-1.5*f+(k>>1)*(ch+gy-4),s=q.s,D=SPIELE[s.g];
         G.tx(X,Y+3*f,"Seite "+q.n,3*f,{a:"s",b:1,base:1});const nm=D.n+" "+(s.v==="classic"?"":VARI[s.g].v[s.v].n),w=TW("Seite "+q.n,3*f,"B")+2*f,zz=Math.min(2.7*f,2.7*f*(cw-w)/TW(nm,2.7*f));G.tx(X+w,Y+3*f,nm,zz,{a:"s",base:1,c:"#555555"});G.ln(X,Y+4.6*f,X+cw,Y+4.6*f,.15,"#8b8b8b");
         // the page in small, cut to the puzzles on it
-        const F2=F,L=layoutVon(F,s),re=B.art==="blatt"||q.n%2===1,pl=plaetze(F2,s.g,s.v,L,re),x0=Math.min(...pl.map(a=>a.x)),y0=Math.min(...pl.map(a=>a.y)),x1=Math.max(...pl.map(a=>a.x+a.w)),y1=Math.max(...pl.map(a=>a.y+a.h))+CAP*f,av=ch-8*f,sc=Math.min(cw/(x1-x0),av/(y1-y0),.62);
+        const F2=F,L=layoutVon(F,s),re=rechteSeite(B,q.n-1),pl=plaetze(F2,s.g,s.v,L,re),x0=Math.min(...pl.map(a=>a.x)),y0=Math.min(...pl.map(a=>a.y)),x1=Math.max(...pl.map(a=>a.x+a.w)),y1=Math.max(...pl.map(a=>a.y+a.h))+CAP*f,av=ch-8*f,sc=Math.min(cw/(x1-x0),av/(y1-y0),.62);
         G.at(X+(cw-(x1-x0)*sc)/2-x0*sc,Y+6.4*f-y0*sc,()=>raetselFeld(G,F2,0,0,q,get,1,re),sc)})}}
 const layoutVon=(F,s)=>layouts(F,s.g,s.v,s.lv).find(l=>l.id===s.lay)||{id:s.lay,st:s.lay[0]==="~",rows:s.lay.replace("~","").split("/"),n:s.lay.replace(/[~/]/g,"").length};
 const leer=(G,ft)=>{G.re(0,0,ft[0],ft[1],{f:"#f3f3f3",r:.2})};
