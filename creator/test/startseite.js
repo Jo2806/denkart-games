@@ -7,7 +7,7 @@ const CSS=`
 .hm.nw::before,.hm.nw .gw::before,.hm.nw .gw::after{display:none!important}
 .hm.nw>*{flex-shrink:0}
 .hm.nw .logo{margin:calc(env(safe-area-inset-top) + var(--kopf) + 30px) auto 0!important;font-size:clamp(38px,12vw,48px)}
-.hm.nw .l2{width:3.05em;margin:.12em .04em 0 auto;padding:0}.hm.nw .l2 span{font-size:.33em}
+.hm.nw .l2{width:auto;margin:.12em -.03em 0 .065em;padding:0}.hm.nw .l2 span{font-size:.33em}
 .hm.nw .wa{display:flex;justify-content:center;align-items:center;margin:22px auto 0}
 .hm.nw .wa button{border:0;background:none;font-size:17px;font-weight:500;color:var(--dim);padding:6px 0 8px;position:relative}
 .hm.nw .wa button::before{content:"";position:absolute;inset:-6px -8px}
