@@ -3,7 +3,7 @@
 // A picture is BILD[key](G,C,x,y,w,h,r,o): it fills the room x,y,w,h in the tones C. r: random numbers, o.L: the games of the book, o.back: on the back page.
 // The picture keeps RAND mm free all around: printers at home cannot print to the edge.
 const RAND=6,ALLG={raster:"Titel im Rätsel",mosaik:"Mosaik",zeichen:"Zeichen",kosmos:"Kosmos",labyrinth:"Labyrinth",wellen:"Wellen",boegen:"Bögen",teile:"Puzzleteile",wuerfel:"Würfel",stift:"Bleistift"},
-  KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"3D-Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"zeichen"};
+  KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"zeichen"};
 // The motifs for a book, in the order of the choice: [key, name, group]
 const motive=B=>[...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"]),...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...Object.entries(ALLG).map(e=>[...e,"allg"])];
 // The motif in use. The motif of a game that is no longer in the book gives way to the tiles
@@ -107,11 +107,10 @@ const BILD={
 // ---- the games of the book together ----
  kacheln(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,1),n=L.length,b=w/h>1.6;let R=n<2?[1]:n===2?[2]:n===3?b?[3]:[1,2]:n===4?b?[4]:[2,2]:n===5?[2,3]:n===6?b?[3,3]:[2,2,2]:n===7?b?[3,4]:[2,2,3]:n===8?b?[4,4]:[2,3,3]:n===9?b?[4,5]:[3,3,3]:null;if(!R){const c=b?Math.ceil(n/2):4;R=Array.from({length:Math.ceil(n/c)},(_,i)=>Math.min(c,n-i*c))}
    const g=n>9?2:3,H=(h-g*(R.length-1))/R.length;let m=0;R.forEach((c,j)=>{const W=(w-g*(c-1))/c;for(let i=0;i<c;i++){karte(G,C,L[m],x+i*(W+g),y+j*(H+g),W,H,m%5===0?3:0,o.back);m++}})},
- faecher(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,5).slice(0,7),n=L.length,H=Math.min(h*.72,w*.52),W=H*.7,A=Math.min(.24,1/(n-1)),e=A*(n-1)/2,R=Math.min(H*2.2,(w/2-W*.62*Math.cos(e)-H*Math.sin(e)*0-3)/Math.sin(e)),cx=x+w/2,cy=y+(h-H-R*(1-Math.cos(e))-W*.3*Math.sin(e))/2+R,z=1;
-   G.clip(x,y,w,h,()=>{L.forEach((g,i)=>{const a=(i-(n-1)/2)*A,c=Math.cos(a),s=Math.sin(a);G.mat([c*z,s*z,-s*z,c*z],cx+R*s,cy-R*c,()=>karte(G,C,g,-W/2,0,W,H,[1,3,0,2][i%4],0,1))})})},
- stapel(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,4).slice(0,6),n=L.length,a=Math.min(w*.47,h*.56),b=a*.5,d=(h-2*b-2)/(n-.6),cx=x+w/2,y0=y+h-2*b-1;L.slice().reverse().forEach((g,i)=>{const Y=y0-i*d,f=karteFarbe(C,[0,2,1,3][(n-1-i)%4===0?3:(n-1-i)%4-1]),e=Math.min(3,d*.35),P=(u,v,q=0)=>[cx+(u-v)*a,Y+(u+v)*b+q];
-     G.po([P(0,1),P(1,1),P(1,1,e),P(0,1,e)],{f:mixc(f,"#000000",C.hell?.18:.3),s:C.hell?C.c:0,w:.25});G.po([P(1,1),P(1,0),P(1,0,e),P(1,1,e)],{f:mixc(f,"#000000",C.hell?.3:.45),s:C.hell?C.c:0,w:.25});G.po([P(0,0),P(1,0),P(1,1),P(0,1)],{f,s:C.hell?C.c:C.a,w:.3});
-     G.mat([a/100,b/100,-a/100,b/100],cx,Y,()=>brett(G,C,g,9,9,82,82,f))})},
+ faecher(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,5).slice(0,7),n=L.length,S=Math.min(h*.64,w*.43),A=Math.min(.22,.88/(n-1)),e=A*(n-1)/2,co=Math.cos(e),si=Math.sin(e),R=Math.min(S*1.9,(w/2-S*.5*co-3)/si-S),
+   top=-R-S,unt=-R*co+S*.5*si,cx=x+w/2,cy=y+(h-(unt-top))/2-top;L.forEach((g,i)=>{const t=-e+A*i,c=Math.cos(t),s=Math.sin(t);G.mat([c,s,-s,c],cx,cy,()=>karte(G,C,g,-S/2,-R-S,S,S,i===n-1?1:[3,0,2,1][i%4],0,1))})},
+ stapel(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,5).slice(0,6),n=L.length,m=n-1,ax=.8,ay=.2,dx=1.16/m,dy=.62/m,W=Math.min((w-4)/(ax+dx*m),(h-3)/(1+ay+dy*m)),x0=x+(w-W*(ax+dx*m))/2,y0=y+(h-W*(1+ay+dy*m))/2+dy*m*W;
+   for(let i=m;i>=0;i--)G.mat([ax,ay,0,1],x0+i*dx*W,y0-i*dy*W,()=>karte(G,C,L[i],0,0,W,W,[1,3,0,2][i%4],0,1))},
  kubus(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,3),a=Math.min(w*.46,(h-2)/2.12),b=a*.56,e=h-2*b-2>a*1.02?a*1.02:h-2*b-2,cx=x+w/2,Y=y+(h-e-2*b)/2,k=Math.floor(r()*L.length),T=[karteFarbe(C,1),karteFarbe(C,3),karteFarbe(C,0)];
    [[[a/100,b/100,-a/100,b/100],cx,Y],[[a/100,b/100,0,e/100],cx-a,Y+b],[[a/100,-b/100,0,e/100],cx,Y+2*b]].forEach(([m,X,Z],i)=>G.mat(m,X,Z,()=>{G.re(0,0,100,100,{f:T[i],s:C.hell?C.c:C.a,w:.8});brett(G,C,L[(k+i)%L.length],11,11,78,78,T[i])}))},
  wand(G,C,x,y,w,h,r,o){const L=blaetterVon(o.L,6),W=w*.36,H=W*1.12,g=W*.09,a=-.24,c=Math.cos(a),s=Math.sin(a);G.clip(x,y,w,h,()=>G.mat([c,s,-s,c],x+w/2,y+h/2,()=>{let m=0;for(let i=-3;i<3;i++)for(let j=-3;j<3;j++){const X=i*(W+g),Y=j*(H+g)+(i&1?H*.45:0),u=Math.abs(X*c-Y*s+W/2),v=Math.abs(X*s+Y*c+H/2),k=(((i+3)*2+(j+3))%L.length);if(u>w*.85||v>h/2+H)continue;karte(G,C,L[k],X,Y,W,H,[0,3,1,2,0][(i*2+j+20)%5],0,1)}}))},
@@ -163,7 +162,7 @@ function brett(G,C,[g,v],x,y,w,h,f,sol){const D=SPIELE[g],b=BEISPIEL[g][v],sz=D.
 function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,w*.1),d=Math.min(w,h)*.09,vo=C.hell&&k===3?"#ffffff":auf(C,f);G.re(x,y,w,h,{f,s:C.hell?C.c:rand?C.a:0,w:rand?.6:.45,r:Math.min(3.2,w*.07)});brett(G,C,g,x+d,y+d,w-2*d,h-2*d-z*1.7,f,sol);const t=SPIELE[g[0]].n,q=Math.min(z,(w-d)/TW(t,1,"M"));G.tx(x+w/2,y+h-d*.8-z*.1,t,q,{m:1,base:1,c:f===C.b||f===C.a?C.c:vo})}
 // ---- the pages ----
 // Motifs that keep a margin left and right, and motifs with the title below the picture
-const SCHMAL={kacheln:9,zeichen:10,slitherlink:0,hanjie:7,stapel:3,kubus:6},UNTEN={hanjie:1,to:1,tentai:1,wellen:1,kosmos:1,denki:1,wand:1};
+const SCHMAL={kacheln:9,zeichen:10,slitherlink:0,hanjie:7,stapel:6,kubus:6},UNTEN={hanjie:1,to:1,tentai:1,wellen:1,kosmos:1,denki:1,wand:1};
 function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
   G.at(RAND,RAND,()=>{const lo=(back?31:22)*f,s=(back?13:10.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(8.15+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
