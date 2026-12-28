@@ -124,7 +124,7 @@
  "Mit Anleitungen und allen Lösungen.": "Avec les règles et toutes les solutions.",
  "Drucken": "Imprimer",
  "Nicht druckbar": "Non imprimable",
- "Weitermachen oder neu beginnen?": "Continuer ou recommencer ?",
+ "Weitermachen oder neu beginnen?": "Continuer ou recommencer ?",
  "Weitermachen": "Continuer",
  "Neues Rätselbuch": "Nouveau livre de jeux",
  "Dein angefangenes Buch wird ersetzt.": "Il remplace le livre commencé.",
@@ -134,9 +134,12 @@
   "other": "{n} pages"
  },
  "Mein Rätselbuch": "Mon livre de jeux",
- "So entsteht dein Rätselbuch": "Voici comment naît ton livre",
+ "So entsteht dein neues Rätselbuch": "Voici comment naît ton nouveau livre",
  "Rätsel auswählen": "Choisis les jeux",
  "Tippe alle an, die ins Buch sollen.": "Touche ceux que tu veux dans le livre.",
  "In 6 Schritten zum Buch": "Ton livre en 6 étapes",
- "Der Button {pfeil} leitet dich durch die Schritte.": "Le bouton {pfeil} te guide d’étape en étape."
+ "Der Button {pfeil} leitet dich durch die Schritte.": "Le bouton {pfeil} te guide d’étape en étape.",
+ "Altes Buch ersetzen?": "Remplacer l’ancien livre ?",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "Le nouveau livre remplacera « {titel} ».",
+ "Ersetzen": "Remplacer"
 }

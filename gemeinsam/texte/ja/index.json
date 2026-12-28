@@ -130,9 +130,12 @@
   "other": "{n}ページ"
  },
  "Mein Rätselbuch": "わたしのパズルブック",
- "So entsteht dein Rätselbuch": "パズルブックの作り方",
+ "So entsteht dein neues Rätselbuch": "新しいパズルブックの作り方",
  "Rätsel auswählen": "パズルを選ぶ",
  "Tippe alle an, die ins Buch sollen.": "本に入れるものをタップします。",
  "In 6 Schritten zum Buch": "6ステップで完成",
- "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil}ボタンで順に進みます。"
+ "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil}ボタンで順に進みます。",
+ "Altes Buch ersetzen?": "前の本を置き換えますか？",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "「{titel}」は新しいパズルブックに置き換えられます。",
+ "Ersetzen": "置き換える"
 }

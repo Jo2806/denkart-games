@@ -134,9 +134,12 @@
   "other": "{n} páginas"
  },
  "Mein Rätselbuch": "Mi libro de pasatiempos",
- "So entsteht dein Rätselbuch": "Así nace tu libro",
+ "So entsteht dein neues Rätselbuch": "Así nace tu nuevo libro",
  "Rätsel auswählen": "Elige los juegos",
  "Tippe alle an, die ins Buch sollen.": "Toca los que quieras en el libro.",
  "In 6 Schritten zum Buch": "Tu libro en 6 pasos",
- "Der Button {pfeil} leitet dich durch die Schritte.": "El botón {pfeil} te guía por los pasos."
+ "Der Button {pfeil} leitet dich durch die Schritte.": "El botón {pfeil} te guía por los pasos.",
+ "Altes Buch ersetzen?": "¿Sustituir el libro anterior?",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "El nuevo libro sustituirá a «{titel}».",
+ "Ersetzen": "Sustituir"
 }

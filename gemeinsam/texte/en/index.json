@@ -134,9 +134,12 @@
   "other": "{n} pages"
  },
  "Mein Rätselbuch": "My Puzzle Book",
- "So entsteht dein Rätselbuch": "How your puzzle book is made",
+ "So entsteht dein neues Rätselbuch": "How your new puzzle book is made",
  "Rätsel auswählen": "Choose puzzles",
  "Tippe alle an, die ins Buch sollen.": "Tap all that should go into the book.",
  "In 6 Schritten zum Buch": "Your book in 6 steps",
- "Der Button {pfeil} leitet dich durch die Schritte.": "The {pfeil} button leads you through the steps."
+ "Der Button {pfeil} leitet dich durch die Schritte.": "The {pfeil} button leads you through the steps.",
+ "Altes Buch ersetzen?": "Replace the old book?",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "“{titel}” will be replaced by the new puzzle book.",
+ "Ersetzen": "Replace"
 }
