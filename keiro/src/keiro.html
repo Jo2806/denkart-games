@@ -1662,7 +1662,7 @@ function helpData(){const p=exP("classic"),g=KE.view(p),pd=padOf(p),F=c=>[(g.C[c
       [hSv(hBar("cl","kub",h3)),$t("<b>Blauer Weg:</b> Er ist noch nicht fertig. Du kannst an seinem Ende weiterziehen oder weitertippen.")],
       [hSv(hBar("er","ker",h3)),$t("<b>Roter Weg:</b> Prüfen hat einen Köder gefunden.")]],
     keys:[[IC("tip",24),$t("<b>Tipp</b> entfernt einen falschen Weg oder zeigt, wo ein Weg beginnt. Der nächste Tipp legt ihn. Jeder kostet 30 Sekunden.")],[IC("check",24),$t("<b>Prüfen</b> färbt Köder rot. Die Taste wird {gold}, wenn in die freien Felder kein Weg mehr passt.",{gold:HELP.gold()})]],
-    lv:[$t("Nur Plus und Minus, fast keine Köder."),$t("Alle vier Rechenarten und ein paar Köder."),$t("Längere Rechnungen und viele Köder.")],lvx:$t("Wie viele Köder es gibt, steht unter dem Spielfeld.")}}
+    lv:[$t("Nur Plus und Minus mit kleinen Zahlen, fast keine Köder."),$t("Auch Mal und Geteilt, meist mit einem Rechenzeichen. Wenige Köder."),$t("Größere Zahlen, öfter zwei Rechenzeichen und mehr Köder.")],lvx:$t("Wie viele Köder es gibt, steht unter dem Spielfeld.")}}
 const help=()=>HELP.open(helpData());
 $("hp").onclick=$("hp0").onclick=help;
 $("mo").onclick=e=>{const t=e.target.closest("button")||e.target;

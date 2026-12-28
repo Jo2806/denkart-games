@@ -15,8 +15,8 @@ const MD={
 const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Rechnungen"),["mal","beide","verdeckt"]],[$t("Hindernisse"),["mauern","luecken","uebrig"]],[$t("Andere Nachbarn"),["randlos","waben"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 // Sizes in cells (width x height); portrait format for the larger ones
-const SZ={klein:{n:$t("Klein"),w:5,h:5},mittel:{n:$t("Mittel##Größe"),w:6,h:7},gross:{n:$t("Groß"),w:8,h:10},mega:{n:$t("Mega"),w:10,h:13}},SZK=["klein","mittel","gross","mega"];
-const SZX={waben:{klein:[4,5],mittel:[5,6],gross:[6,8],mega:[7,10]}};
+const SZ={klein:{n:$t("Klein"),w:4,h:4},mittel:{n:$t("Mittel##Größe"),w:5,h:5},gross:{n:$t("Groß"),w:6,h:7},mega:{n:$t("Mega"),w:8,h:10}},SZK=["klein","mittel","gross","mega"];
+const SZX={waben:{klein:[4,4],mittel:[4,5],gross:[5,6],mega:[6,8]}};
 const szOf=(m,z)=>SZX[m]&&SZX[m][z]||[SZ[z].w,SZ[z].h],dimTx=p=>p.size[0]+"×"+p.size[1];
 // Examples for the start screen, the list and the help: small fixed puzzles (seed of the generator)
 const EXS={classic:3,mal:2,beide:1,verdeckt:1,mauern:1,luecken:1,uebrig:1,randlos:4,waben:1},EXP={};

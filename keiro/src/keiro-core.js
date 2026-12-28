@@ -63,14 +63,16 @@ function grade(g,E,must){const n=g.n,al=E.map(()=>true),at=Array.from({length:n}
     if(!ch)return{lv:9,rounds}}}
 // ---- Equations for the generator, by length. Only whole numbers on the way, nothing below 0, no single 0, nothing times or divided by 1 ----
 const pool={};
-function eqs(m,lvl){const key=(m==="mal"||m==="beide"?m:"")+lvl;if(pool[key])return pool[key];const r=rng(77),B=Array.from({length:LMAX+1},()=>[]),S=new Set(),ops=m==="mal"?"**/":lvl==="leicht"?"+-":lvl==="mittel"?"++--**/":"+-**//";
-  const side=k=>{let s="",sum=0,t=0,sg=1,o="";for(let i=0;i<=k;i++){const z=r(),mul=o==="*"||o==="/",nx=()=>z<(mul?.8:k>1?.72:.45)?2+(r()*8|0):10+(r()*(mul?16:90)|0);let x=nx();if(!mul&&z<.06)x=1;
+function eqs(m,lvl){const key=(m==="mal"||m==="beide"?m:"")+lvl;if(pool[key])return pool[key];const r=rng(77),B=Array.from({length:LMAX+1},()=>[]),S=new Set(),ops=m==="mal"?"**/":lvl==="leicht"?"+-":lvl==="mittel"?"++--**/":"+-**//",
+    // Largest number to add or take away, largest result, how often one sign is enough (Jo, 2026-12-29: easier than the first draft)
+    [top,most,one]=lvl==="leicht"?[20,m==="mal"?100:30,1]:lvl==="mittel"?[50,100,.85]:[80,200,.6];
+  const side=k=>{let s="",sum=0,t=0,sg=1,o="";for(let i=0;i<=k;i++){const z=r(),mul=o==="*"||o==="/",nx=()=>z<(mul?.8:k>1?.72:.45)?2+(r()*8|0):10+(r()*(mul?lvl==="schwer"?15:3:top-9)|0);let x=nx();if(!mul&&z<.06)x=1;
         if(o==="/")for(let j=0;j<14&&(t%x);j++)x=nx();if(o==="/"&&t%x)return null;t=o==="*"?t*x:o==="/"?t/x:x;s+=x;if(sum+sg*t<0)return null;if(i===k)return[s,sum+sg*t];
         o=ops[r()*ops.length|0];
         // A division needs something to divide: a product of two small numbers
         if(o==="/"&&!i){const d=2+(r()*8|0),q=2+(r()*11|0);if(k===1){t=d*q;return[t+"/"+d,q]}if(t<10){t=d*q;s=String(t)}}
         if(o==="+"||o==="-"){sum+=sg*t;sg=o==="+"?1:-1;t=0}s+=o}};
-  const by=new Map();for(let i=0;i<60000;i++){const a=side(m==="beide"?(r()<.8?1:2):lvl==="leicht"?(r()<.8?1:2):lvl==="mittel"?(r()<.62?1:2):(r()<.35?1:2));if(!a||!a[1]||a[1]>(lvl==="leicht"?120:400))continue;
+  const by=new Map();for(let i=0;i<60000;i++){const a=side(m==="beide"?(r()<.8?1:2):r()<one?1:2);if(!a||!a[1]||a[1]>most)continue;
     if(m==="beide"){const l=by.get(a[1])||[];if(l.length){const b=l[r()*l.length|0],s=a[0]+"="+b;if([...a[0]].sort().join()!==[...b].sort().join()&&s.length<=LMAX&&!S.has(s)){S.add(s);B[s.length].push(s)}}if(l.length<30)l.push(a[0]);by.set(a[1],l);continue}
     const s=a[0]+"="+a[1];if(s.length<=LMAX&&!S.has(s)){S.add(s);B[s.length].push(s)}}
   return pool[key]=B}
@@ -88,7 +90,7 @@ function make(m,size,lvl,seed){const r=rng(seed),[W,H]=size,big=W*H,B=eqs(m,lvl)
     // Holes: where the way makes a U-turn, the two cells of the bend are taken out
     if(m==="luecken"){const ho=new Set(),w=q.slice();let t=Math.max(1,Math.round(big*.05));for(const i of mix([...Array(w.length-3).keys()],r)){if(!t)break;const[a,b,c,d]=w.slice(i,i+4);if([a,b,c,d].includes(undefined)||!g.nb[a].includes(d)||[b,c].some(x=>g.nb[x].some(y=>ho.has(y))))continue;ho.add(b);ho.add(c);w[i+1]=w[i+2]=undefined;t--}
       if(!ho.size)continue;holes=[...ho].sort((a,b)=>a-b);const old=g.C;g=board(m,W,H,holes);const at=new Map(g.C.map((c,i)=>[c.id,i]));q=w.filter(c=>c!==undefined).map(c=>at.get(old[c].id))}
-    const n=g.n,left=m==="uebrig"?LEFT(n):0,L=lens(n-left,m==="beide"?7:LMIN+(diff?1:0),lvl==="leicht"&&m!=="beide"?8:LMAX,r);if(!L)continue;
+    const n=g.n,left=m==="uebrig"?LEFT(n):0,L=lens(n-left,m==="beide"?7:LMIN,m==="beide"||diff?LMAX:lvl==="leicht"?7:8,r);if(!L)continue;
     // The digits that stay over lie between the snakes
     const gap=L.map(()=>0);for(let i=0;i<left;i++)gap[r()*L.length|0]++;const S=[],free=[];{let i=0;L.forEach((l,k)=>{for(let j=0;j<gap[k];j++)free.push(q[i++]);const s=q.slice(i,i+l);i+=l;S.push(r()<.5?s:s.reverse())})}
     const ch=Array(n).fill("0"),own=new Int16Array(n).fill(-1);S.forEach((s,i)=>s.forEach(c=>own[c]=i));
@@ -117,7 +119,7 @@ function make(m,size,lvl,seed){const r=rng(seed),[W,H]=size,big=W*H,B=eqs(m,lvl)
     return{mode:m,size,level:lvl,ch:ch.join(""),sol:S,dec:D(),...(holes?{holes}:{}),...(wall?{wall}:{}),...(hid?{hid}:{}),...(left?{left}:{}),lg:A.G.lv}}
   return null}
 // How many decoys a level has: hardly any, a few, many (Jo, 2026-12-29: the decoys belong to the level, not to a type)
-const target=(n,l)=>l==="leicht"?[0,Math.round(n*.03)]:l==="mittel"?[Math.round(n*.08),Math.round(n*.13)]:[Math.round(n*.24),Math.round(n*.36)];
+const target=(n,l)=>l==="leicht"?[0,Math.round(n*.03)]:l==="mittel"?[Math.round(n*.04),Math.round(n*.09)]:[Math.round(n*.12),Math.round(n*.2)];
 const gen=make;
 return{LMAX,LMIN,rng,mix,board,view,calc,isEq,read,all,covers,grade,gen,target}};
 const KE=KEF();
