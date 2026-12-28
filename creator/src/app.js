@@ -22,7 +22,7 @@ function folge(){const v=vorwahl();if(!schritt&&!B.eigen&&B.spiele.join()===B.vo
 try{const a=JSON.parse(localStorage.getItem(SPEICHER));if(a&&a.B&&Array.isArray(a.B.spiele)){const n=neuesBuch();B={...n,...a.B,opt:{...n.opt,...a.B.opt},cover:{...n.cover,...a.B.cover}};{const c=B.cover,g=(a.B.cover||{}).gew;if(g===false||g==null&&c.farbe==="anthrazit")c.farbe=n.cover.farbe;else c.gew=true}B.spiele=B.spiele.filter(g=>SPIELE[g]);let i=a.schritt|0;if(!a.v&&i>2)i++;if(a.v!==3)i={4:5,5:4}[i]||i;schritt=B.spiele.length?Math.min(6,i):0;if(B.cover.titel===(a.titel0||"Mein Rätselbuch"))B.cover.titel=TITEL0;B.vor=a.B.vor||"sudoku,bruecken,slitherlink";folge()}}catch(e){}
 // In the app the games are chosen on the start page (index.html, PR): it hands them over in lc-wahl and opens the "Format" step with #format
 let gewaehlt=null;if(!TEST)try{if(location.hash==="#format"){const w=JSON.parse(localStorage.getItem("lc-wahl")),g=w&&Array.isArray(w.g)?w.g.filter(x=>SPIELE[x]):[];localStorage.removeItem("lc-wahl");history.replaceState(null,"",location.pathname);schritt=1;if(g.length&&g.join()!==B.spiele.join())gewaehlt=g;if(g.length&&!w.h)B.vor=g.join()}}catch(e){}
-const sichern=()=>{clearTimeout(merke.t);try{localStorage.setItem(SPEICHER,JSON.stringify({B,schritt,v:3,titel0:TITEL0}))}catch(e){}},zurWahl=()=>{sichern();location.href="../index.html#drucken"};
+const sichern=()=>{clearTimeout(merke.t);try{localStorage.setItem(SPEICHER,JSON.stringify({B,schritt,v:3,titel0:TITEL0}))}catch(e){}},zurWahl=()=>{sichern();try{sessionStorage.setItem("lc-zur","1")}catch(e){}location.href="../index.html#drucken"};
 const merke=()=>{davor=klon();clearTimeout(merke.t);merke.t=setTimeout(()=>{try{localStorage.setItem(SPEICHER,JSON.stringify({B,schritt,v:3,titel0:TITEL0}))}catch(e){}},250)};
 const klon=()=>JSON.stringify(B);
 let davor=null; // the book as it was before the last change, for "Zurück"
@@ -95,7 +95,7 @@ const STEPS=[$t("Spiele"),$t("Format"),$t("Inhalt##Schritt"),$t("Aufbau"),$t("La
 // The way back to the games: on the start screen the same choice at the same place as on the app's start page, in the steps a small key
 const auswahl='<div class="wa"><button data-spielen><span data-t="Rätsel spielen">Rätsel spielen</span></button><s></s><button class="a" aria-current="true"><span data-t="Rätselbuch drucken">Rätselbuch drucken</span></button></div>',zurueck=()=>`<button class="zs" data-spielen>${I.li}${$t("Rätsel spielen")}</button>`;
 function geh(n){if(!n&&!TEST){schritt=1;return zurWahl()}modus="druck";$(".meld")?.remove();const d=n-schritt;schritt=n;merke();zeige();const m=$("main");m.classList.add(d>0?"in":"zu");m.addEventListener("animationend",()=>m.classList.remove("in","zu"),{once:true});m.scrollTop=0;if(n)$("h1",m)?.focus({preventScroll:true})}
-function zurueckZumSpiel(){if(TEST&&$("#st-css")){merke();startseite("spiel")}else{sichern();location.href="../index.html"}}
+function zurueckZumSpiel(){if(TEST&&$("#st-css")){merke();startseite("spiel")}else{sichern();try{sessionStorage.removeItem("lc-zur")}catch(e){}location.href="../index.html"}}
 // Only in the test version: a copy of the start page (test/startseite.js) that carries both halves of the choice. Playing and printing are
 // the same tiles in the same places (Jo, 2026-12-28); class dr turns pictures to black and white, stars to ticks, the two keys below to the bar
 let modus="druck";
@@ -413,7 +413,7 @@ function anleitung(){const S=blatt($t("Anleitung##Creator"),{hoch:true}),A=el('<
 const schriftDatei=l=>new Promise((ja,nein)=>{const s=document.createElement("script");s.src="schrift-"+l+".js?v=1";s.onload=ja;s.onerror=nein;document.head.append(s)});
 (async()=>{if(TXT.lang==="ja"||TXT.lang==="ko"){$("#app").innerHTML=`<p class="leise lade" role="status">${$t("Einen Moment …")}</p>`;try{await schriftDatei(TXT.lang)}catch(e){setTimeout(()=>meldung($t("Die Schrift für die gedruckten Seiten fehlt noch. Prüfe deine Internetverbindung."),$t("Noch einmal"),()=>location.reload()),600)}}
   for(const[k,w]of Object.entries(CF)){if(!FONT[k])continue;const b=Uint8Array.from(atob(FONT[k].d),c=>c.charCodeAt(0));for(const n of CN[k]?[CN[k]]:["GeistB","Geist"])try{const f=new FontFace(n,b.buffer.slice(0),{weight:w});await f.load();document.fonts.add(f)}catch(e){}}
-  if(!TEST&&!schritt)return location.replace("../index.html#drucken");
-  if(gewaehlt){B.spiele=gewaehlt;wechsel();if(!B.seiten.length)neu()}else if(B.seiten.length)P=aufbau(B);else neu();merke();zeige();if(!schritt)setTimeout(()=>blase(true),350);
+  if(!TEST&&!schritt)return zurWahl();
+  if(gewaehlt){B.spiele=gewaehlt;wechsel();if(!B.seiten.length)neu()}else if(B.seiten.length)P=aufbau(B);else neu();merke();zeige();if(TEST&&$("#st-css"))startseite("spiel");
   let bw=innerWidth;addEventListener("resize",()=>{if(innerWidth===bw)return;bw=innerWidth;clearTimeout(zeige.t);zeige.t=setTimeout(()=>{if(!$(".tuch"))zeige(true)},200)});
   try{if(!localStorage.getItem("lc-buch-hilfe")){localStorage.setItem("lc-buch-hilfe","1")}}catch(e){}})();

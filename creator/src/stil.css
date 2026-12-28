@@ -143,3 +143,4 @@ main>h1:not(.logo){font-size:24px;font-weight:600;margin:14px 0 10px}main>h1+.le
 /* step "Layout" */
 .tf{display:grid;gap:24px;margin-top:-4px}.tf label{display:block;font-size:13.5px;color:var(--dim)}.tf span{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--ln2)}.tf input{flex:1;min-width:0;height:42px;border:0;border-radius:0;background:none;padding:0;font-size:16.5px;font-weight:400;color:var(--tx)}.tf input:focus{outline:0}.tf span:focus-within{border-color:var(--gold);box-shadow:0 1.5px var(--gold)}.tf svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round}.tf input::placeholder{color:var(--dim);opacity:.75}
 .st4{grid-template-columns:repeat(4,1fr)}.farb{margin-top:8px}.gw.hd{margin-top:22px}
+#app .lade{margin:auto;padding:24px;text-align:center}
