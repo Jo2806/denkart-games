@@ -3769,7 +3769,7 @@ const bildVon=(G,g,v,x,y,w,h,sol)=>{const b=BEISPIEL[g][v],D=SPIELE[g],s=D.sz(v)
 // Three groups of motifs: one for every game in the book, five that combine the games of the book, ten that fit every book. Logitopia is on every one.
 // A picture is BILD[key](G,C,x,y,w,h,r,o): it fills the room x,y,w,h in the tones C. r: random numbers, o.L: the games of the book, o.back: on the back page.
 // The picture keeps RAND mm free all around: printers at home cannot print to the edge.
-const RAND=6,ALLG={raster:"Titel im Rätsel",kopf:"Denkkopf",labyrinth:"Labyrinth",raeder:"Räderwerk",dreieck:"Unmögliches Dreieck",platine:"Platine",rosette:"Rosette",teile:"Puzzleteile",wuerfel:"Würfel",stift:"Bleistift"},
+const RAND=6,ALLG={teile:"Puzzleteile",stift:"Bleistift",kopf:"Denkkopf",raeder:"Räderwerk",rosette:"Rosette",platine:"Platine",labyrinth:"Labyrinth",wuerfel:"Würfel",dreieck:"Unmögliches Dreieck",raster:"Titel im Rätsel"},
   KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"kopf",zeichen:"kopf",mosaik:"rosette",kosmos:"raeder",wellen:"dreieck",boegen:"platine"};
 // The motifs for a book, in the order of the choice: [key, name, group]
 const motive=B=>[...Object.entries(ALLG).map(e=>[...e,"allg"]),...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"])];
@@ -4278,7 +4278,7 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
 const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):beide(B)?Math.ceil(P.length/2):P.length;
 // A fresh book
 const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
-  ton:"bunt",stil:2,stilG:2,cover:{motiv:"raster",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
+  ton:"bunt",stil:2,stilG:2,cover:{motiv:"teile",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
 </script>
 <script id="s-ansicht">
 // Full screen view of the pages: swipe to turn, a string of pearls below to jump, two fingers or a double tap to zoom.

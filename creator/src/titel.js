@@ -2,7 +2,7 @@
 // Three groups of motifs: one for every game in the book, five that combine the games of the book, ten that fit every book. Logitopia is on every one.
 // A picture is BILD[key](G,C,x,y,w,h,r,o): it fills the room x,y,w,h in the tones C. r: random numbers, o.L: the games of the book, o.back: on the back page.
 // The picture keeps RAND mm free all around: printers at home cannot print to the edge.
-const RAND=6,ALLG={raster:"Titel im Rätsel",kopf:"Denkkopf",labyrinth:"Labyrinth",raeder:"Räderwerk",dreieck:"Unmögliches Dreieck",platine:"Platine",rosette:"Rosette",teile:"Puzzleteile",wuerfel:"Würfel",stift:"Bleistift"},
+const RAND=6,ALLG={teile:"Puzzleteile",stift:"Bleistift",kopf:"Denkkopf",raeder:"Räderwerk",rosette:"Rosette",platine:"Platine",labyrinth:"Labyrinth",wuerfel:"Würfel",dreieck:"Unmögliches Dreieck",raster:"Titel im Rätsel"},
   KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"kopf",zeichen:"kopf",mosaik:"rosette",kosmos:"raeder",wellen:"dreieck",boegen:"platine"};
 // The motifs for a book, in the order of the choice: [key, name, group]
 const motive=B=>[...Object.entries(ALLG).map(e=>[...e,"allg"]),...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"])];
