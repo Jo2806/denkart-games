@@ -4405,12 +4405,13 @@ function layoutWahl(F,B,g,v,lv,r,last){let L=layouts(F,g,v,lv);const c=cfgOf(B,g
   const W=L.map(wt),sum=W.reduce((a,b)=>a+b,0);let q=r()*sum;for(let i=0;i<L.length;i++)if((q-=W[i])<0)return L[i].id;return L[0].id}
 // levels chosen for one game: none (as for the whole book), one or several, in rising order
 const stufenVon=c=>LVS.filter(l=>[].concat(c&&c.lv||[]).includes(l));
-function stufe(B,g,i,n,r,gi){const L=stufenVon(cfgOf(B,g)),m=B.stufe;if(L.length)return n<L.length?L[(gi+i)%L.length]:L[Math.min(L.length-1,Math.floor(i*L.length/n))];if(LVS.includes(m))return m;if(m==="steigend"&&n<3)return LVS[(gi+i)%3];if(m==="steigend")return LVS[Math.min(2,Math.floor(i*3/Math.max(1,n)))];return LVS[Math.floor(r()*3)]}
+// "gemischt": every three pages hold each level once, in an order of their own, so that a thin booklet is not all hard by chance
+function stufe(B,g,i,n,pos,gi){const L=stufenVon(cfgOf(B,g)),m=B.stufe;if(L.length)return n<L.length?L[(gi+i)%L.length]:L[Math.min(L.length-1,Math.floor(i*L.length/n))];if(LVS.includes(m))return m;if(m==="steigend"&&n<3)return LVS[(gi+i)%3];if(m==="steigend")return LVS[Math.min(2,Math.floor(i*3/Math.max(1,n)))];const q=Math.floor(rngOf(B.wurf*31+Math.floor(pos/3)*977+5)()*6),a=q%3,o=q<3?1:2;return LVS[(a+pos%3*o)%3]}
 // n puzzle pages, shared out among the games in their order
 function verteile(B,n){const G=B.spiele,fix=G.map(g=>cfgOf(B,g).n||0),open=G.filter((_,i)=>!fix[i]).length;let rest=n-fix.reduce((a,b)=>a+b,0);const out=fix.slice();if(open){const base=Math.max(0,Math.floor(rest/open));let ex=Math.max(0,rest-base*open);G.forEach((g,i)=>{if(!fix[i]){out[i]=base+(ex>0?1:0);ex--}})}return out}
 function plane(B,n){const F=format(B),r=rngOf(B.wurf*7919+13),N=verteile(B,n),out=[];
   B.spiele.forEach((g,gi)=>{const m=N[gi],rr=rngOf(B.wurf*7919+gi*331+HASH(g));if(!m)return;const V=varAuswahl(B,g,rr).filter(v=>layouts(F,g,v,"mittel").length),order=vars(g).filter(v=>V.includes(v)),take=V.slice(0,Math.max(1,m)),use=order.filter(v=>take.includes(v));
-    if(!use.length)return;let last="",k=0;use.forEach((v,vi)=>{const c=Math.floor(m/use.length)+(vi<m%use.length?1:0);for(let i=0;i<c;i++){const lv=stufe(B,g,c>2?i:k,c>2?c:m,rr,gi);k++;const lay=layoutWahl(F,B,g,v,lv,rr,last);last=lay;out.push({id:pid(),g,v,lv,lay,s:1+Math.floor(rr()*9e5)})}})});
+    if(!use.length)return;let last="",k=0;use.forEach((v,vi)=>{const c=Math.floor(m/use.length)+(vi<m%use.length?1:0);for(let i=0;i<c;i++){const lv=stufe(B,g,c>2?i:k,c>2?c:m,out.length,gi);k++;const lay=layoutWahl(F,B,g,v,lv,rr,last);last=lay;out.push({id:pid(),g,v,lv,lay,s:1+Math.floor(rr()*9e5)})}})});
   return out}
 function HASH(s){let h=7;for(const c of s)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h>>>1}
 // ---- Rules pages ------------------------------------------------------------
@@ -4605,7 +4606,7 @@ const favs=()=>{let f;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){
 const vorwahl=()=>{const a=favs(),f=Object.keys(SPIELE).filter(g=>a.includes(g));return f.length?f:["sudoku","bruecken","slitherlink"]};
 // Letter where printers have it (the region of the device, not the language of the app), else A4
 const papier0=()=>/[-_](US|CA|MX|CO|CL|VE|CR|GT|PA|DO|SV|NI|HN|PR|PH)\b/i.test(navigator.language||"")?"Letter":"A4",TITEL0=$t("Mein Rätselbuch");
-const neuesBuch=()=>({spiele:vorwahl(),vor:vorwahl().join(),art:"heft",papier:papier0(),gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
+const neuesBuch=()=>({spiele:vorwahl(),vor:vorwahl().join(),art:"heft",papier:papier0(),gross:false,zwei:false,umfang:16,arten:"einige",stufe:"gemischt",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
   ton:"bunt",stil:2,stilG:2,cover:{motiv:"teile",farbe:appFarbe(),gew:false,hell:false,titel:TITEL0,unter:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
 </script>
 <script id="s-ansicht">
