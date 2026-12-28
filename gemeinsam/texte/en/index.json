@@ -114,5 +114,8 @@
  "{name} gibt es nur zum Spielen.": "{name} is for playing only.",
  "Alles zurückgesetzt.": "Everything has been reset.",
  "Weiter": "Next",
- "Zurück": "Undo"
+ "Zurück": "Undo",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "Print your own <i>puzzle books</i>",
+ "Aus {n} Spielen, als Heft oder Buch": "From {n} games, as a booklet or book",
+ "Und das Allerbeste …": "And the best part …"
 }

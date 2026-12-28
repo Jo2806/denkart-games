@@ -111,5 +111,8 @@
  "{name} gibt es nur zum Spielen.": "{name}は遊ぶ専用です。",
  "Alles zurückgesetzt.": "すべてリセットしました。",
  "Weiter": "次へ",
- "Zurück": "元に戻す"
+ "Zurück": "元に戻す",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "自分だけの<i>パズルブック</i>を印刷",
+ "Aus {n} Spielen, als Heft oder Buch": "{n}種のゲームから、冊子や本に",
+ "Und das Allerbeste …": "そして、いちばんの楽しみ"
 }

@@ -114,5 +114,8 @@
  "{name} gibt es nur zum Spielen.": "{name} est uniquement pour jouer.",
  "Alles zurückgesetzt.": "Tout a été réinitialisé.",
  "Weiter": "Suivant",
- "Zurück": "Annuler"
+ "Zurück": "Annuler",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "Imprime tes propres <i>livres de jeux</i>",
+ "Aus {n} Spielen, als Heft oder Buch": "Avec {n} jeux, en livret ou en livre",
+ "Und das Allerbeste …": "Et le meilleur pour la fin …"
 }

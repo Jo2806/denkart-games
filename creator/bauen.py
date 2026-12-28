@@ -18,7 +18,7 @@ def spieltexte():
 def kaufstil():
     """The styles of the purchase window, taken from the demo version of the app"""
     c=(D.parent/'gemeinsam/demo/demo.css').read_text()
-    return '\n'+re.search(r'^:root\{[^}]*?;(?=\n)',c,re.M)[0]+'}\n.dmk{flex:none}\n'+c[c.index('#dms{position'):c.index('/* ---- End of the demo')].strip()+'\n.dms h2 i{font-style:normal;color:var(--dmg)}'
+    return '\n'+re.search(r'^:root\{[^}]*?;(?=\n)',c,re.M)[0]+'}\n.dmk{flex:none}\n'+c[c.index('#dms{position'):c.index('/* ---- End of the demo')].strip()+'\n.dms .dmk{display:inline}.dms h2 i{font-style:normal;color:var(--dmg)}'
 def page(test):
     h=r('vorlage.html').replace('/*CSS*/',r('stil.css').strip()+kaufstil())
     sc=[('texte',r('texte.js')),('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const ZAHLEN='+re.search(r'const NUM=(\[[\d,]+\])',(D.parent/'index.html').read_text())[1]+';\nconst VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst VARL='+json.dumps(spieltexte(),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('motive',r('motive.js')),('titel',r('titel.js')),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js'))]

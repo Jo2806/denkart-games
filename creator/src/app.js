@@ -127,6 +127,9 @@ function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();cons
     if(druck){if(k)k.classList.contains("nu")?meldung($("b",k).textContent+" gibt es nur zum Spielen."):waehle(k.dataset.g);return}
     if(t.closest(".fv")){const L=new Set(favs());if(!L.delete(k.dataset.g))L.add(k.dataset.g);try{localStorage.setItem("dk-fav",JSON.stringify([...L]))}catch(e){}return stMalen()}
     if(t.closest("#gear"))return meldung("Die Einstellungen gibt es nur in der App.",demo()?"Vollversion zeigen":"Demo zeigen",()=>{demoSetzen(!demo());startseite()});
+    // "Entdecken" of the test version: the intro and the card of the puzzle books work
+    if(t.closest("#about")){r.append($("#st-ab").content.cloneNode(true));return}
+    if(t.closest("#ab")){if(t.closest("#abx"))return $("#ab",r).remove();if(t.closest("#abi"))return testIntro(w=>{if(w&&demo()){$("#ab",r)?.remove();kaufen(()=>startseite())}});if(t.closest("#abr")){$("#ab",r).remove();return $("[data-buch]",r).click()}return t.closest("button")&&meldung("In dieser Testversion gehen hier nur das Intro und die Rätselbücher.")}
     if(k||t.closest(".ft button"))meldung("In dieser Testversion geht es nur zum Rätselbuch.")});
   $("#app").inert=true;document.body.append(d);stMalen()}
 // The question opens for a moment when one comes to the printing side (Jo, 2026-12-28), and closes with a tap outside the tiles and the pearls
