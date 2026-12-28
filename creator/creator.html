@@ -3798,20 +3798,15 @@ function inhaltGross(r,W,pw,ohne){const x=pw+13,zd=2.75,n=r.v.length,viele=ohne|
 // A card over the whole width with a small puzzle, the variants in two columns
 function inhaltMittel(r,W,pw){const x=pw+9,z=3.1,n=r.v.length>1?Math.ceil(r.v.length/2):0,h=Math.max(pw+4,12.5+n*4.9),sw=(W-x-7.5-7)/2;
   return{h:h+3,f(G){G.re(0,0,W,h,{f:LG,r:2.5});G.re(2,(h-pw)/2,pw,pw,{f:WHITE,r:1.5});bildVon(G,r.g,"classic",3.2,(h-pw)/2+1.2,pw-2.4,pw-2.4,1);G.tx(x,7.6,r.n,5.2,{f:"O",a:"s",base:1});seitenPille(G,W-3,3,String(r.s),3.5);if(n)r.v.forEach((q,i)=>{const X=x+(i/n|0)*(sw+7),Y=13.4+(i%n)*4.9;G.tx(X,Y,q.n,z,{a:"s",base:1,c:"#333333"});G.tx(X+sw,Y,String(q.s),z,{a:"e",base:1,c:"#333333"})})}}}
-// A small card, two next to each other
-function inhaltKlein(r,cw,b){const x=b+5,z=2.55,L=[];let l="";const tw=cw-x-3;if(!(r.v.length===1&&r.v[0].v==="classic"))for(const q of r.v){const t=q.n+" "+q.s,n=l?l+"  ·  "+t:t;if(l&&TW(n,z)>tw){L.push(l);l=t}else l=n}if(l)L.push(l);const h=Math.max(b+3.4,9.8+L.length*3.7);
-  return{h,f(G,h){G.re(0,0,cw,h,{f:LG,r:2});G.at(2,(h-b)/2,()=>bildVon(G,r.g,"classic",0,0,b,b,1));G.tx(x,6,r.n,4.1,{f:"O",a:"s",base:1});G.tx(cw-3,6,String(r.s),4.1,{f:"O",a:"e",base:1});zeilen(G,x,10.4,L,z,{c:"#444444",lh:1.45})}}}
 // A line for the rules and the solutions
 const inhaltZeile=(R,W)=>({h:8,f(G){const cw=(W-4)/2;R.forEach((r,i)=>{const w=R.length>1?cw:W,x=i*(cw+4);G.re(x,0,w,8,{f:LG,r:2});G.tx(x+4,5.45,r.n,3.8,{f:"S",a:"s",base:1});G.tx(x+w-4,5.45,String(r.s),3.8,{f:"O",a:"e",base:1})})}});
 function inhaltFluss(B,F,P){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+1.5,R=inhaltListe(B,P),S=R.filter(r=>r.k==="spiel"),X=R.filter(r=>r.k!=="spiel"),Z=X.length?inhaltZeile(X,W):null,zh=Z?12:0;
   const legen=E=>{const out=[];let page=[],y=0;if(Z){page.push({y:0,e:Z});y=zh}for(const e of E){if(y+e.h-4>H&&page.length){out.push(page);page=[];y=0}page.push({y,e});y+=e.h}out.push(page);return out};
-  // large cards on one page, if need be with a smaller puzzle; a thicker book has two pages for them; then flat cards, and small ones for many games
+  // Always one column (Jo): large cards on one page, if need be with a smaller puzzle; a thicker book has two pages for them
   const gross=(n,ohne)=>{for(const pw of[46,40,34]){const A=legen(S.map(r=>inhaltGross(r,W,pw,ohne)));if(A.length<=n)return A}},ein=gross(1)||gross(1,1);if(ein)return ein;
   if(B.umfang>=20&&S.length<=(F.w<160?6:8)){const A=gross(2)||gross(2,1);if(A)return A}
-  for(const pw of[26,20]){const A=legen(S.map(r=>inhaltMittel(r,W,pw)));if(A.length===1)return A}
-  let A;for(const b of[24,18,15.8]){const cw=(W-5)/2,K=S.map(r=>inhaltKlein(r,cw,b)),n=Math.ceil(K.length/2),E=[];for(let i=0;i<n;i++){const k=K[i],q=K[i+n],h=Math.max(k.h,q?q.h:0);E.push({h:h+2,f(G){k.f(G,h);if(q)G.at(cw+5,0,()=>q.f(G,h))}})}
-    A=legen(E);if(A.length===1)break}
-  return A}
+  // many games: flat cards on as few pages as possible, with the largest puzzle that allows this
+  return[30,28,26,24,22,20].map(pw=>legen(S.map(r=>inhaltMittel(r,W,pw)))).reduce((a,b)=>b.length<a.length?b:a)}
 // ---- Order of all pages. Pads a booklet to a multiple of 4, a book to an even number ---------------------
 const PROL=4;
 function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
@@ -4023,7 +4018,7 @@ let davor=null; // the book as it was before the last change, for "Zurück"
 const zurueckAuf=a=>{B=JSON.parse(a);if(B.spiele.length)P=aufbau(B);merke();zeige(true)};
 // How many pages the app proposes: about two puzzle pages for every game
 function vorschlag(){for(const u of UMF()){if(B.spiele.length*2+huelle(u)<=u)return u}return UMF().slice(-1)[0]}
-function huelle(u){const o=B.opt,n=B.spiele.length,k=format(B).w<160;return(o.cover?1:0)+(o.cover&&o.rueck?1:0)+(o.inhalt?u>=20&&n>(k?3:4)&&n<=(k?6:8)?2:1:0)+(o.regeln?Math.ceil(n/(k?1:2)):0)+(o.loesung?Math.ceil((u-3)/6):0)}
+function huelle(u){const o=B.opt,n=B.spiele.length,k=format(B).w<160;return(o.cover?1:0)+(o.cover&&o.rueck?1:0)+(o.inhalt?n<=(k?3:4)||n<=(k?6:8)&&u<20?1:Math.max(2,Math.ceil(n/(k?6:8))):0)+(o.regeln?Math.ceil(n*(k?.85:.5)):0)+(o.loesung?Math.ceil((u-3)/6):0)}
 const UMF=()=>B.art==="heft"?[8,12,16,20,24,28,32,36,40,48,56,64]:[4,6,8,10,12,16,20,24,28,32,40,48,56,64,80,96];
 // Puts the book together again. Pages that were changed by hand stay
 function neu(o={}){const alt=davor,hand=B.eigen||o.halten;if(!hand||o.alles){if(B.umfangAuto!==false)B.umfang=vorschlag();else if(!UMF().includes(B.umfang))B.umfang=UMF().find(u=>u>=B.umfang)||64;P=auto(B);B.eigen=false;if(hand&&alt)meldung("Die Seiten sind neu zusammengestellt.","Zurück",()=>zurueckAuf(alt))}
