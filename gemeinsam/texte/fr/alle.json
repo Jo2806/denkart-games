@@ -901,7 +901,7 @@
  "Vier Gleichungen gleichzeitig, drei Versuche mehr": "Quatre équations à la fois, trois essais de plus",
  "Fünf Minuten, so viele Gleichungen wie möglich": "Cinq minutes, le plus d’équations possible",
  "Pfeile zeigen, ob die Ziffer größer sein muss": "Des flèches montrent si le chiffre doit être plus grand",
- "Beide Seiten": "Deux côtés",
+ "Beide Seiten": "Des deux côtés",
  "Links und rechts vom = steht eine Rechnung": "Calcul à gauche et à droite du =",
  "Klammern": "Parenthèses",
  "In der Gleichung steckt eine Klammer": "L’équation contient des parenthèses",
@@ -911,5 +911,17 @@
  "Lösung bekannt, Gleichungen zum Muster finden": "Solution connue, trouve des équations pour le motif",
  "Kombination aus Zwei Gleichungen und Flunker": "Combinaison de Deux équations et Menteur",
  "Finde die versteckte Gleichung. Nach jedem Versuch zeigen Farben, welche Zeichen stimmen.": "Trouve l’équation cachée. Après chaque essai, des couleurs montrent quels caractères sont justes.",
- "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "Tu veux chercher des équations de <b>{n} caractères</b> ?"
+ "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "Tu veux chercher des équations de <b>{n} caractères</b> ?",
+ "Durch 0 kann man nicht teilen": "On ne peut pas diviser par 0",
+ "Links kommt {a} heraus, rechts {b}": "À gauche on obtient {a}, à droite {b}",
+ "{r} ergibt {a}, nicht {b}": "{r} donne {a}, pas {b}",
+ "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Remplis toute la grille de fils. Chaque fil est un calcul juste.",
+ "Rechnungen füllen das ganze Feld": "Des calculs remplissent toute la grille",
+ "Mal und Geteilt": "Fois et divisé",
+ "Nur Malnehmen und Teilen": "Seulement multiplier et diviser",
+ "Links und rechts steht eine Rechnung": "Un calcul à gauche et un à droite",
+ "Verdeckt": "Caché",
+ "Hinter jedem ? steckt eine Ziffer": "Un chiffre se cache derrière chaque ?",
+ "Übrig": "En trop",
+ "Ein paar Ziffern bleiben übrig": "Quelques chiffres restent en trop"
 }

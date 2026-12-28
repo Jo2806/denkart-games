@@ -901,7 +901,7 @@
  "Vier Gleichungen gleichzeitig, drei Versuche mehr": "Cuatro ecuaciones a la vez, tres intentos más",
  "Fünf Minuten, so viele Gleichungen wie möglich": "Cinco minutos, todas las ecuaciones que puedas",
  "Pfeile zeigen, ob die Ziffer größer sein muss": "Las flechas indican si la cifra debe ser mayor",
- "Beide Seiten": "Dos lados",
+ "Beide Seiten": "Ambos lados",
  "Links und rechts vom = steht eine Rechnung": "Hay un cálculo a la izquierda y a la derecha del =",
  "Klammern": "Paréntesis",
  "In der Gleichung steckt eine Klammer": "En la ecuación hay un paréntesis",
@@ -911,5 +911,17 @@
  "Lösung bekannt, Gleichungen zum Muster finden": "Solución conocida, busca ecuaciones para el patrón",
  "Kombination aus Zwei Gleichungen und Flunker": "Combinación de Dos ecuaciones y Mentiroso",
  "Finde die versteckte Gleichung. Nach jedem Versuch zeigen Farben, welche Zeichen stimmen.": "Encuentra la ecuación oculta. Después de cada intento, los colores muestran qué caracteres son correctos.",
- "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "¿Quieres buscar ecuaciones de <b>{n} caracteres</b>?"
+ "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "¿Quieres buscar ecuaciones de <b>{n} caracteres</b>?",
+ "Durch 0 kann man nicht teilen": "No se puede dividir entre 0",
+ "Links kommt {a} heraus, rechts {b}": "A la izquierda sale {a}, a la derecha {b}",
+ "{r} ergibt {a}, nicht {b}": "{r} da {a}, no {b}",
+ "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Llena todo el tablero de rutas. Cada ruta es un cálculo correcto.",
+ "Rechnungen füllen das ganze Feld": "Los cálculos llenan todo el tablero",
+ "Mal und Geteilt": "Por y entre",
+ "Nur Malnehmen und Teilen": "Solo multiplicar y dividir",
+ "Links und rechts steht eine Rechnung": "Un cálculo a la izquierda y otro a la derecha",
+ "Verdeckt": "Oculto",
+ "Hinter jedem ? steckt eine Ziffer": "Detrás de cada ? hay una cifra",
+ "Übrig": "Sobrantes",
+ "Ein paar Ziffern bleiben übrig": "Sobran unas cuantas cifras"
 }

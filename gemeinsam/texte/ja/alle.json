@@ -894,5 +894,17 @@
  "Lösung bekannt, Gleichungen zum Muster finden": "答えは見えている。模様に合う数式を探す",
  "Kombination aus Zwei Gleichungen und Flunker": "「2つの数式」と「うそつき」の組み合わせ",
  "Finde die versteckte Gleichung. Nach jedem Versuch zeigen Farben, welche Zeichen stimmen.": "隠された数式を当てましょう。入力するたびに、どの文字が合っているかを色で示します。",
- "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "<b>{n}文字</b>の数式で遊びませんか？"
+ "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "<b>{n}文字</b>の数式で遊びませんか？",
+ "Durch 0 kann man nicht teilen": "0で割ることはできません",
+ "Links kommt {a} heraus, rechts {b}": "左は{a}、右は{b}になります",
+ "{r} ergibt {a}, nicht {b}": "{r}は{b}ではなく{a}です",
+ "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "盤面全体を道で埋めます。どの道も正しい計算になります。",
+ "Rechnungen füllen das ganze Feld": "計算で盤面全体を埋める",
+ "Mal und Geteilt": "かけ算と割り算",
+ "Nur Malnehmen und Teilen": "かけ算と割り算だけ",
+ "Links und rechts steht eine Rechnung": "左にも右にも計算がある",
+ "Verdeckt": "隠れた数字",
+ "Hinter jedem ? steckt eine Ziffer": "どの「?」にも数字が隠れている",
+ "Übrig": "余り",
+ "Ein paar Ziffern bleiben übrig": "数字がいくつか余る"
 }

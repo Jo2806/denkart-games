@@ -894,5 +894,17 @@
  "Lösung bekannt, Gleichungen zum Muster finden": "정답은 공개, 무늬에 맞는 등식 찾기",
  "Kombination aus Zwei Gleichungen und Flunker": "두 등식과 거짓말의 조합",
  "Finde die versteckte Gleichung. Nach jedem Versuch zeigen Farben, welche Zeichen stimmen.": "숨은 등식을 찾아보세요. 시도할 때마다 어떤 글자가 맞는지 색으로 보여 줍니다.",
- "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "<b>{n}글자</b> 등식을 찾아볼까요?"
+ "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "<b>{n}글자</b> 등식을 찾아볼까요?",
+ "Durch 0 kann man nicht teilen": "0으로 나눌 수 없습니다",
+ "Links kommt {a} heraus, rechts {b}": "왼쪽: {a}, 오른쪽: {b}",
+ "{r} ergibt {a}, nicht {b}": "{r}의 답: {b} 아님, {a}",
+ "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "판 전체를 길로 채우세요. 모든 길은 올바른 계산이 됩니다.",
+ "Rechnungen füllen das ganze Feld": "계산으로 판 전체를 채우기",
+ "Mal und Geteilt": "곱하기와 나누기",
+ "Nur Malnehmen und Teilen": "곱하기와 나누기만",
+ "Links und rechts steht eine Rechnung": "왼쪽에도 오른쪽에도 계산",
+ "Verdeckt": "가려진 숫자",
+ "Hinter jedem ? steckt eine Ziffer": "? 뒤마다 숫자가 하나씩",
+ "Übrig": "남는 숫자",
+ "Ein paar Ziffern bleiben übrig": "숫자 몇 개가 남음"
 }

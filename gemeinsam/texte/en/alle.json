@@ -911,5 +911,17 @@
  "Lösung bekannt, Gleichungen zum Muster finden": "Solution known, find equations for the pattern",
  "Kombination aus Zwei Gleichungen und Flunker": "Combination of Two Equations and Fibber",
  "Finde die versteckte Gleichung. Nach jedem Versuch zeigen Farben, welche Zeichen stimmen.": "Find the hidden equation. After each guess, colors show which characters are right.",
- "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "Would you like to find equations with <b>{n} characters</b>?"
+ "Du möchtest Gleichungen mit <b>{n} Zeichen</b> suchen?": "Would you like to find equations with <b>{n} characters</b>?",
+ "Durch 0 kann man nicht teilen": "You can’t divide by 0",
+ "Links kommt {a} heraus, rechts {b}": "The left side gives {a}, the right side {b}",
+ "{r} ergibt {a}, nicht {b}": "{r} gives {a}, not {b}",
+ "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Fill the whole board with trails. Every trail is a correct calculation.",
+ "Rechnungen füllen das ganze Feld": "Calculations fill the whole board",
+ "Mal und Geteilt": "Times and Divide",
+ "Nur Malnehmen und Teilen": "Only multiplying and dividing",
+ "Links und rechts steht eine Rechnung": "A calculation on the left and on the right",
+ "Verdeckt": "Hidden",
+ "Hinter jedem ? steckt eine Ziffer": "There is a digit behind every ?",
+ "Übrig": "Left Over",
+ "Ein paar Ziffern bleiben übrig": "A few digits are left over"
 }
