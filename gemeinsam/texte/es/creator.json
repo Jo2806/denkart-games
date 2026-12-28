@@ -502,7 +502,7 @@
  "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "Las islas doradas y las moradas forman cada una su propia red. Los puentes solo unen islas del mismo color y tampoco se cruzan entre redes.",
  "Weiß und Grau bilden je ein eigenes Netz": "Blanco y gris forman cada uno su propia red",
  "Weiße und graue Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "Las islas blancas y las grises forman cada una su propia red. Los puentes solo unen islas del mismo color y tampoco se cruzan entre redes.",
- "Über jede Boje (roter Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "Al final tiene que pasar un puente, simple o doble, por encima de cada boya (anillo rojo).",
+ "Über jede Boje (rot-weißer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "Al final tiene que pasar un puente, simple o doble, por encima de cada boya (anillo rojo y blanco).",
  "Über jede Boje (grauer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "Al final tiene que pasar un puente, simple o doble, por encima de cada boya (anillo gris).",
  "Jedes Schiff braucht freie Fahrt zum Rand, waagerecht und senkrecht über freies Wasser. Dabei darf es abbiegen. Inseln und Brücken versperren den Weg. Über ein Schiff führt keine Brücke.": "Cada barco necesita paso libre hasta el borde, en horizontal y en vertical, por agua libre. Puede girar por el camino. Las islas y los puentes cierran el paso. Ningún puente pasa sobre un barco.",
  "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen.": "Entre dos islas puede haber hasta tres puentes.",
@@ -574,5 +574,10 @@
  "höchstens {n} Schritte": "máximo {n} pasos",
  "Schließen": "Cerrar",
  "Zur Startseite": "Volver al inicio",
- "Rätselbuch erstellen": "Crear un libro"
+ "Rätselbuch erstellen": "Crear un libro",
+ "Neues Rätselbuch beginnen": "Empezar un nuevo libro",
+ "Neues Rätselbuch begonnen.": "Nuevo libro empezado.",
+ "Altes zurückholen": "Recuperar el anterior",
+ "Das PDF liegt in deinen Downloads.": "El PDF está en tus descargas.",
+ "PDF öffnen": "Abrir PDF"
 }

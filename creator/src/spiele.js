@@ -5,6 +5,8 @@ const INK="#111111",MID="#8b8b8b",SOFT="#c4c4c4",PALE="#e6e6e6",WHITE="#ffffff",
 // Colour or black and white: BUNT follows the book (seite and aufbau set it). fb(colour, grey) picks the one that is printed.
 let BUNT=true;const fb=(c,g)=>BUNT?c:g;
 const GO="#e3a92b",GOL="#fbe6ae",VI="#8a5fb0",VIL="#dccbec",RO="#c8402f",BL="#3f78b8",BLL="#d5e5f5",GR="#4f9a55",GRL="#d6ebd3",ORL="#fbdcc2";
+// Symbols in the grid have fixed colours of their own, whatever the theme of the app or the colour of the cover (Jo, 2026-12-28)
+const ROCK="#a48a6e",SHIP="#2f6aa8",WOLF="#a3622f",WOLLE="#fff0cf",GESICHT="#6d4a35";
 const TINT=[GOL,BLL,GRL,VIL,ORL];
 // One tint per area, so that neighbours differ. of: area of every cell (null = none), w: cells in a row
 function faerbe(of,w){const nb=new Map(),C=new Map(),add=(a,b)=>{if(a==null||b==null||a===b)return;for(const[x,y]of[[a,b],[b,a]]){if(!nb.has(x))nb.set(x,new Set());nb.get(x).add(y)}};of.forEach((a,i)=>{if(i%w<w-1)add(a,of[i+1]);add(a,of[i+w])});for(const a of of){if(a==null||C.has(a))continue;let c=0;while([...(nb.get(a)||[])].some(b=>C.get(b)===c))c++;C.set(a,c)}return a=>TINT[C.get(a)%5]}
@@ -122,10 +124,10 @@ bruecken:{n:"Brücken",c:7.2347,
       for(let x=0;x<W;x++)G.ln(x,-q,x,H-1+q,.02,"#9a9a9a",[.02,.085]);for(let y=0;y<H;y++)G.ln(-q,y,W-1+q,y,.02,"#9a9a9a",[.02,.085]);
       if(R){for(let x=0;x<W;x++){G.ln(x,-.79,x,-1.06,.03,"#555555");G.ln(x,H-.21,x,H+.06,.03,"#555555")}for(let y=0;y<H;y++){G.ln(-.79,y,-1.06,y,.03,"#555555");G.ln(W-.21,y,W+.06,y,.03,"#555555")}}
       const sh=(x,y,s,P,c)=>G.po(P.map(([a,b])=>[x+a*s,y+b*s]),{f:c});
-      for(const[x,y]of p.rocks||[])sh(x,y,.34,[[-1,.5],[-.75,-.35],[-.1,-.82],[.62,-.55],[1,.2],[.6,.74],[-.45,.8]],"#737373");
-      for(const[x,y]of p.buoys||[])G.ci(x,y,.21,{f:WHITE,s:fb(RO,"#8b8b8b"),w:.15});
+      for(const[x,y]of p.rocks||[])sh(x,y,.34,[[-1,.5],[-.75,-.35],[-.1,-.82],[.62,-.55],[1,.2],[.6,.74],[-.45,.8]],fb(ROCK,"#737373"));
+      for(const[x,y]of p.buoys||[]){if(!BUNT){G.ci(x,y,.21,{f:WHITE,s:"#8b8b8b",w:.15});continue}G.ci(x,y,.31,{f:WHITE,s:INK,w:.025});for(let k=0;k<4;k++)G.po(Array.from({length:7},(_,i)=>{const a=k*Math.PI/2+Math.PI/8+i*Math.PI/24;return[x+.22*Math.cos(a),y+.22*Math.sin(a)]}),{s:"#d8392b",w:.155,open:1});G.ci(x,y,.135,{f:WHITE,s:INK,w:.025})}
       for(const[x,y,n]of p.toll||[]){sh(x,y,.44,[[0,-1],[1,0],[0,1],[-1,0]],fb("#f8d67c","#dcdcdc"));G.tx(x,y,String(n),.42,{b:1})}
-      for(const[x,y]of p.ships||[]){sh(x,y,1,[[-.38,.1],[.4,.1],[.27,.33],[-.25,.33]],fb(BL,"#5a5a5a"));sh(x,y,1,[[.03,-.38],[.03,.04],[.32,.04]],SOFT);sh(x,y,1,[[-.04,-.28],[-.04,.04],[-.26,.04]],SOFT)}
+      for(const[x,y]of p.ships||[]){sh(x,y,1,[[-.38,.1],[.4,.1],[.27,.33],[-.25,.33]],fb(SHIP,"#5a5a5a"));sh(x,y,1,[[.03,-.38],[.03,.04],[.32,.04]],fb("#e0912f",SOFT));sh(x,y,1,[[-.04,-.28],[-.04,.04],[-.26,.04]],fb("#f3c668",SOFT))}
       if(sol)G.clip(R?-1.07:-.7,R?-1.07:-.7,W+(R?1.14:.4),H+(R?1.14:.4),()=>{for(const l of p.lines)for(const q of l.seg){let[x1,y1,x2,y2]=q;const D=Math.hypot(l.dx,l.dy),nx=-l.dy/D,ny=l.dx/D;for(const k of({1:[0],2:[-.13,.13],3:[-.2,0,.2]})[l.v])G.ln(x1+nx*k,y1+ny*k,x2+nx*k,y2+ny*k,.05,INK)}});
       p.islands.forEach((a,i)=>{const cs=p.cells[i],[x,y]=cs[0],[u,w]=cs[cs.length-1],n=p.hid&&p.hid.includes(i)?"?":String(a[2]),f=p.col?p.col[i]?fb(VIL,"#d2d2d2"):fb(GOL,WHITE):WHITE;
         cs.length>1?G.re(x-.43,y-.43,u-x+.86,w-y+.86,{f,s:INK,w:.038,r:.43}):G.ci(x,y,.43,{f,s:INK,w:.038});G.tx((x+u)/2,(y+w)/2,n,n.length>1&&cs.length<2?.54:.64,{})})})}},
@@ -144,8 +146,8 @@ slitherlink:{n:"Rundweg",c:7.4,
     for(const v of p.must||[])G.ci(V[v][0],V[v][1],.17,{f:fb("#f8d67c",WHITE),s:INK,w:.05});
     for(const[v,t]of p.beads||[])G.ci(V[v][0],V[v][1],.17,{f:t==="w"?INK:WHITE,s:INK,w:.05}); // w = straight on = filled, as in the game
     p.cl.forEach((n,c)=>{if(n!=null)G.tx(X(g.C[c].x),X(g.C[c].y),String(n),.58,{m:1})});
-    for(const[c,t]of p.an||[]){const x=X(g.C[c].x),y=X(g.C[c].y);if(t==="s"){for(const[a,b]of[[-.13,-.06],[.02,-.13],[.15,-.03],[-.05,.07],[.1,.08]])G.ci(x+a,y+b,.12,{f:WHITE,s:INK,w:.03});for(const[a,b]of[[-.13,-.06],[.02,-.13],[.15,-.03],[-.05,.07],[.1,.08],[0,0]])G.ci(x+a,y+b,.1,{f:WHITE});G.ci(x-.25,y-.06,.09,{f:INK});G.ln(x-.06,y+.17,x-.06,y+.3,.04,INK);G.ln(x+.1,y+.17,x+.1,y+.3,.04,INK)}
-      else G.po([[x-.27,y-.28],[x-.12,y-.13],[x+.12,y-.13],[x+.27,y-.28],[x+.25,y+.04],[x+.06,y+.3],[x-.06,y+.3],[x-.25,y+.04]],{f:"#4a4a4a"})}}},
+    for(const[c,t]of p.an||[]){const x=X(g.C[c].x),y=X(g.C[c].y);if(t==="s"){for(const[a,b]of[[-.13,-.06],[.02,-.13],[.15,-.03],[-.05,.07],[.1,.08]])G.ci(x+a,y+b,.12,{f:WHITE,s:INK,w:.03});for(const[a,b]of[[-.13,-.06],[.02,-.13],[.15,-.03],[-.05,.07],[.1,.08],[0,0]])G.ci(x+a,y+b,.1,{f:fb(WOLLE,WHITE)});G.ci(x-.25,y-.06,.09,{f:fb(GESICHT,INK)});G.ln(x-.06,y+.17,x-.06,y+.3,.04,fb(GESICHT,INK));G.ln(x+.1,y+.17,x+.1,y+.3,.04,fb(GESICHT,INK))}
+      else G.po([[x-.27,y-.28],[x-.12,y-.13],[x+.12,y-.13],[x+.27,y-.28],[x+.25,y+.04],[x+.06,y+.3],[x-.06,y+.3],[x-.25,y+.04]],{f:fb(WOLF,"#4a4a4a")}),BUNT&&[-1,1].forEach(k=>G.ci(x+k*.1,y,.035,{f:"#ffe08a"}))}}},
 senro:{n:"Gleise",c:7.8,li:()=>.7,
   sz:v=>all4([6,6],[8,8],[9,11],[11,14]),foot:(v,s)=>[s[0]+1.4,s[1]+1.4],
   gen:(v,s,lv,r)=>eng("senro").generate(v,s,lv,r,9000),
@@ -158,7 +160,7 @@ senro:{n:"Gleise",c:7.8,li:()=>.7,
       for(const c in p.sp)if(p.sp[c].t==="sw")G.re(c%W+.06,(c/W|0)+.06,.88,.88,{s:INK,w:.03,d:[.12,.09]});
       p.sv.forEach((m,c)=>{if(sol&&m)tr(c,m,p.giv[c]!=null?INK:"#4d4d4d");else if(p.giv[c]!=null)tr(c,p.giv[c],INK)});
       for(const c in p.sp){const s=p.sp[c],x=c%W+.5,y=(c/W|0)+.5;
-        if(s.t==="end"){G.re(x-.3,y-.3,.6,.6,{f:s.l?fb(VI,"#9a9a9a"):p.mode==="zwei"?fb("#b97f10",INK):INK,r:.1});G.tx(x,y,s.s,.44,{b:1,c:WHITE})}
+        if(s.t==="end"){G.re(x-.3,y-.3,.6,.6,{f:s.l?fb(VI,"#9a9a9a"):fb("#b97f10",INK),r:.1});G.tx(x,y,s.s,.44,{b:1,c:WHITE})}
         else if(s.t==="st"){G.ci(x,y,.31,{f:fb(GOL,WHITE),s:INK,w:.05});G.tx(x,y,String(s.s),String(s.s).length>1?.34:.42,{b:1})}
         else if(s.t==="tun"){G.po([[x-.33,y+.33],[x-.33,y-.02],[x-.24,y-.24],[x,y-.34],[x+.24,y-.24],[x+.33,y-.02],[x+.33,y+.33]],{f:fb([BL,VI,GR,RO][s.i%4],INK)});G.tx(x,y+.06,String(s.i+1),.38,{b:1,c:WHITE})}
         else if(s.t==="x"&&!sol)tr(+c,15,INK)}})}},
@@ -170,11 +172,11 @@ schiffe:{n:"Schiffe",c:7.4,li:v=>v==="colors"?1.8:1,
   ziel:$t("Finde die versteckte Flotte."),
   schritte:[[$t("Zahlen am Rand"),$t("Sie sagen, wie viele Schiffsfelder in jeder Zeile und Spalte liegen.")],[$t("Abstand"),$t("Schiffe liegen gerade und berühren sich nicht, auch nicht schräg.")],[$t("Flotte"),$t("Unter dem Spielfeld siehst du, welche Schiffe versteckt sind.")],[$t("Hinweise"),$t("Rund ist ein Ende, eckig ein Mittelstück, ein Kreis ein einzelnes Boot.")]],
   draw(G,p,sol){const z=p.z,two=p.mode==="colors",o=two?1.8:1,oy=two?1.8:1;G.at(o,oy,()=>{
-      for(const i of p.rf)G.po([[-1,.5],[-.75,-.35],[-.1,-.82],[.62,-.55],[1,.2],[.6,.74],[-.45,.8]].map(([a,b])=>[i%z+.5+a*.33,(i/z|0)+.5+b*.33]),{f:"#737373"});
+      for(const i of p.rf)G.po([[-1,.5],[-.75,-.35],[-.1,-.82],[.62,-.55],[1,.2],[.6,.74],[-.45,.8]].map(([a,b])=>[i%z+.5+a*.33,(i/z|0)+.5+b*.33]),{f:fb(ROCK,"#737373")});
       const pc=(i,c)=>{const x=i%z,y=i/z|0,t=p.T[i];piece(G,x,y,t,c)},g=new Set(p.giv);
-      for(let i=0;i<z*z;i++)if(p.S[i]&&(sol||g.has(i)))pc(i,p.S[i]===2?fb(VI,"#9a9a9a"):two?fb(GO,INK):INK);
+      for(let i=0;i<z*z;i++)if(p.S[i]&&(sol||g.has(i)))pc(i,p.S[i]===2?fb(VI,"#9a9a9a"):two?fb(GO,INK):fb(SHIP,INK));
       for(const[i,n]of p.son){const x=i%z+.5,y=(i/z|0)+.5;G.ci(x,y,.36,BUNT?{f:BLL}:{s:MID,w:.03});G.tx(x,y,String(n),.44,{b:1})}
-      for(const[i,d]of p.arw)arrow(G,i%z+.5,(i/z|0)+.5,(d-1)*Math.PI/2,.26,fb(BL,"#555555"),.07);
+      for(const[i,d]of p.arw)arrow(G,i%z+.5,(i/z|0)+.5,(d-1)*Math.PI/2,.26,fb("#d9772e","#555555"),.07);
       grid(G,0,0,z,z);
       const N=(x,y,t,h,k)=>{if(k||two&&BUNT)G.re(x-.32,y-.32,.64,.64,{f:k?fb(VIL,"#d2d2d2"):GOL,r:.1});G.tx(x,y,h?"?":String(t),.46,{b:1})};
       p.R.forEach((t,j)=>N(-.45,j+.5,t-(two?p.r2[j]:0),p.hr&&p.hr[j]));p.C.forEach((t,i)=>N(i+.5,-.45,t-(two?p.c2[i]:0),p.hc&&p.hc[i]));
@@ -205,7 +207,7 @@ akari:{n:"Lampen",c:7.5,
     if(g.hex)g.P.forEach(([x,y],c)=>G.po(hexPts(x,y,1/S3),{f:S.has(c)?D:WHITE,s:S.has(c)?D:"#8b8b8b",w:.03}));else{p.walls.forEach(c=>G.re(c%g.w,c/g.w|0,1,1,{f:D}));grid(G,0,0,g.w,g.h)}
     if(p.mode==="randlos")for(let i=0;i<g.w;i++){} 
     for(const[c,n]of p.nums)G.tx(g.P[c][0],g.P[c][1],String(n),.56,{b:1,c:WHITE});
-    for(const c of p.moon||[])moon(G,g.P[c][0]-.03,g.P[c][1],.25,fb(VI,"#8b8b8b"));for(const c of p.dbl||[])G.ci(g.P[c][0],g.P[c][1],.28,{s:INK,w:.07});
+    for(const c of p.moon||[])moon(G,g.P[c][0]-.03,g.P[c][1],.25,fb(VI,"#8b8b8b"));for(const c of p.dbl||[])G.ci(g.P[c][0],g.P[c][1],.28,{s:fb(BL,INK),w:.07});
     const di=(x,y,r,k)=>G.po([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],{f:k===4?fb(VI,"#8b8b8b"):fb("#f2c04a",WHITE),s:INK,w:.04}),L=new Map(sol?p.sol:[]);
     for(const[c,k]of p.dot||[])L.has(c)?0:di(g.P[c][0],g.P[c][1],.2,k);
     if(sol)for(const[c,k]of p.sol){const[x,y]=g.P[c];for(let a=0;a<8;a++){const t=a*Math.PI/4;G.ln(x+.27*Math.cos(t),y+.27*Math.sin(t),x+.38*Math.cos(t),y+.38*Math.sin(t),.05,INK)}G.ci(x,y,.2,{f:k===4?fb(VI,"#8b8b8b"):p.mode==="zwei"?fb("#f2c04a",WHITE):fb("#f2c04a",INK),s:INK,w:.05})}}},
@@ -216,7 +218,7 @@ tentai:{n:"Galaxien",c:7.5,
   schritte:[[$t("Grenzen ziehen"),$t("Zeichne Grenzen auf den Linien ein, bis das ganze Feld aufgeteilt ist.")],[$t("Ein Stern"),$t("Jede Galaxie ist ein zusammenhängendes Stück mit genau einem Stern in der Mitte.")],[$t("Auf den Kopf"),$t("Dreht man eine Galaxie um ihren Stern auf den Kopf, sieht sie genauso aus.")]],
   draw(G,p,sol){const w=eng("tentai").view(p),B=w.B,C=B.C,ed=(i,k)=>[C[i].v[k],C[i].v[(k+1)%C[i].v.length]],near=(a,b)=>Math.abs(a-b)<.01;
     if(sol&&p.mode!=="farbe"){const sh=["#ffffff","#ededed","#dadada","#f6f6f6"],nb=p.stars.map(()=>new Set());p.sol.forEach((s,i)=>B.nb[i].forEach(u=>p.sol[u]!==s&&nb[s].add(p.sol[u])));const cc=[];p.stars.forEach((_,s)=>{let c=0;while([...nb[s]].some(t=>cc[t]===c))c++;cc[s]=c});C.forEach((c,i)=>G.po(c.v,{f:BUNT?TINT[cc[p.sol[i]]%5]:sh[cc[p.sol[i]]%4]}))}
-    if(p.holes)for(const h of p.holes)G.re(h%p.size[0],h/p.size[0]|0,1,1,{f:"#3a3a3a"});
+    if(p.holes)for(const h of p.holes)G.re(h%p.size[0],h/p.size[0]|0,1,1,{f:fb("#3a2f63","#3a3a3a")});
     C.forEach(c=>G.po(c.v,{s:sol?"#cfcfcf":"#a5a5a5",w:.025}));
     const wall=new Set((p.wall||[]).map(([a,b])=>a+","+b));
     C.forEach((c,i)=>c.v.forEach((a,k)=>{const b=c.v[(k+1)%c.v.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,j=B.nb[i].find(u=>near((C[u].x+c.x)/2,mx)&&near((C[u].y+c.y)/2,my));
@@ -227,7 +229,7 @@ tentai:{n:"Galaxien",c:7.5,
     p.stars.forEach(([x,y,ax],s)=>{if(ax!=null){const[a,b]=[[0,1],[1,0],[.7,.7],[.7,-.7]][ax];G.ln(x-a*.36,y-b*.36,x+a*.36,y+b*.36,.05,INK)}
       if(p.cnt&&p.cnt[s]){G.ci(x,y,.29,{f:WHITE,s:INK,w:.045});G.tx(x,y,String(p.cnt[s]),p.cnt[s]>9?.32:.38,{b:1})}
       else if(p.col){const k=p.col[s];k===3?(G.po(star(x,y,.27),{f:FS[3][0],s:INK,w:.04}),G.ci(x,y,.06,{f:INK})):G.po(star(x,y,.27),{f:FS[k][0],s:INK,w:.04})}
-      else G.po(star(x,y,.23),{f:ax!=null?WHITE:INK,s:INK,w:.04})})}},
+      else G.po(star(x,y,.23),{f:fb(GO,ax!=null?WHITE:INK),s:INK,w:.04})})}},
 kagami:{n:"Spiegel",c:8,li:v=>v==="randlos"?0:.85,
   sz:v=>v==="waben"?{k:[4,5],m:[6,7],g:[7,10]}:v==="raeume"?{k:[5,5],m:[7,7]}:all4([5,5],[7,7],[8,10],[10,13]),foot(v,s){const g=eng("kagami").board({mode:v,size:s}),e=v==="randlos"?0:1.7;return[g.W+e,g.H+e]},
   gen(v,s,lv,r){return eng("kagami").generate(v,s,lv,r,{ms:9000})},
@@ -243,7 +245,7 @@ kagami:{n:"Spiegel",c:8,li:v=>v==="randlos"?0:.85,
       for(let c=0;c<g.n;c++){const k=at(c);if(k>=0&&(fix.has(c)||sol&&(lit.has(c)||!(p.mir||[]).includes(c))))mir(c,k,spl.has(c))}
       let q=0;for(const[c,k]of p.cry||[]){const[x,y]=g.P[c],r=.24;G.po([[x-r*.6,y-r],[x+r*.6,y-r],[x+r,y-r*.35],[x,y+r],[x-r,y-r*.35]],{f:k?fb("#b893d6","#b5b5b5"):fb("#f8d67c",WHITE),s:INK,w:.045});if(p.order){q++;G.tx(x,y-.02,String(q),.3,{b:1})}else G.po([[x-r,y-r*.35],[x+r,y-r*.35]],{s:INK,w:.03,open:1})}
       for(const c of p.ice||[]){const[x,y]=g.P[c];for(let k=0;k<3;k++){const a=k*Math.PI/3+Math.PI/6;G.ln(x-.26*Math.cos(a),y-.26*Math.sin(a),x+.26*Math.cos(a),y+.26*Math.sin(a),.055,fb(BL,"#666666"))}}
-      const zw=BUNT&&p.mode==="zwei",lamp=(x,y,a,k)=>{G.ci(x,y,.27,{f:k?fb(VI,"#b5b5b5"):zw?GO:INK,s:INK,w:.04});const c=k?fb(WHITE,INK):zw?INK:WHITE;arrow(G,x-Math.cos(a)*.03,y-Math.sin(a)*.03,a,.17,c,.06)},flag=(x,y,k)=>{G.ln(x-.16,y-.28,x-.16,y+.3,.06,INK);G.po([[x-.13,y-.28],[x+.26,y-.12],[x-.13,y+.05]],{f:k?fb(VI,"#b5b5b5"):zw?GO:INK,s:INK,w:.03})};
+      const zw=BUNT&&p.mode==="zwei",lamp=(x,y,a,k)=>{G.ci(x,y,.27,{f:k?fb(VI,"#b5b5b5"):fb(GO,INK),s:INK,w:.04});const c=k?fb(WHITE,INK):fb(INK,WHITE);arrow(G,x-Math.cos(a)*.03,y-Math.sin(a)*.03,a,.17,c,.06)},flag=(x,y,k)=>{G.ln(x-.16,y-.28,x-.16,y+.3,.06,INK);G.po([[x-.13,y-.28],[x+.26,y-.12],[x-.13,y+.05]],{f:k?fb(VI,"#b5b5b5"):zw?GO:fb(RO,INK),s:INK,w:.03})};
       p.lamps.forEach((l,i)=>{const[a,b]=dir(l.d),z=g.wrap?0:-.93,x=g.P[l.c][0]+a*z,y=g.P[l.c][1]+b*z;p.room?G.tx(x,y,LET[i],.44,{b:1}):lamp(x,y,Math.atan2(b,a),l.col)});
       p.goals.forEach((l,i)=>{const[a,b]=dir(l.d),z=g.wrap?0:.93,x=g.P[l.c][0]+a*z,y=g.P[l.c][1]+b*z;p.room?G.tx(x,y,LET[i],.44,{b:1}):flag(x,y,l.col)});
       if(p.rand){p.rand[0].forEach((n,x)=>G.tx(x+.5,-.4,String(n),.42,{b:1}));p.rand[1].forEach((n,y)=>G.tx(-.4,y+.5,String(n),.42,{b:1}))}
@@ -259,7 +261,7 @@ denki:{n:"Schaltkreis",c:9.8,
         if(Math.abs(q.x-a.x)>1){const e=q.x<a.x?-1:1,WW=n*k+1.22,b=e<0?.08:WW;G.ln(x1,y1,b,(y1+y2)/2-.05,w,c);G.ln(e<0?WW:.08,(y1+y2)/2-.05,x2,y2,w,c)}else G.ln(x1,y1,x2,y2,w,c);
         if(v){const t=.45;G.ci(x1+(Math.abs(q.x-a.x)>1?-Math.sign(a.x-q.x)*.18:(x2-x1)*t),y1+(y2-y1)*(Math.abs(q.x-a.x)>1?.3:t),.1,{f:INK,s:WHITE,w:.04})}}});
     p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
-      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
+      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?fb("#f2b01e",INK):WHITE,s:INK,w:.035})}});
     if(p.sum!=null)G.tx(.1,.2,$t("Schalter an: {n}",{n:p.sum}),.34,{a:"s",b:1})}},
 to:{n:"Zehnerpaare",c:8,
   sz:v=>v==="schraeg"?{k:[4,5],m:[6,7],g:[8,10]}:all4([4,5],[6,7],[8,10],[9,12]),foot:(v,s)=>v==="hex"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="summe"||v==="mal"?.9:0)],
@@ -305,7 +307,7 @@ function piece(G,x,y,t,c){const m=.08,cx=x+.5,cy=y+.5,r=.42;if(t===2)return G.ci
   const a0={4:Math.PI,5:-Math.PI/2,6:0,7:Math.PI/2}[t],P=[];for(let k=0;k<=12;k++){const a=a0+k*Math.PI/12;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}const[u,w]={4:[0,r],5:[-r,0],6:[0,-r],7:[r,0]}[t],n=P.length-1;P.push([P[n][0]+u,P[n][1]+w],[P[0][0]+u,P[0][1]+w]);G.po(P,{f:c})}
 function fleet(G,p,y){const z=p.z;if(p.mode==="secret"){G.tx(z/2,y+.05,$n(p.mx,"Längstes Schiff: {n} Feld","Längstes Schiff: {n} Felder"),.4,{});return}
   const k=.44,two=p.mode==="colors",n0=Math.ceil(p.fl.length/2);let L=p.shp?p.shp:p.fl.map(l=>Array.from({length:l},(_,i)=>[0,i]));
-  const T=L.map((s,i)=>({s:s.map(([a,b])=>p.shp&&Math.max(...s.map(q=>q[0]))>Math.max(...s.map(q=>q[1]))?[b,a]:[a,b]),c:two?i>=flSplit(p.fl)?fb(VI,"#9a9a9a"):fb(GO,INK):INK}));if(!two)T.sort((a,b)=>b.s.length-a.s.length);
+  const T=L.map((s,i)=>({s:s.map(([a,b])=>p.shp&&Math.max(...s.map(q=>q[0]))>Math.max(...s.map(q=>q[1]))?[b,a]:[a,b]),c:two?i>=flSplit(p.fl)?fb(VI,"#9a9a9a"):fb(GO,INK):fb(SHIP,INK)}));if(!two)T.sort((a,b)=>b.s.length-a.s.length);
   let x=0,row=0,hh=0;const rows=[[]];for(const t of T){const w=(Math.max(...t.s.map(q=>q[1]))+1)*k,h=(Math.max(...t.s.map(q=>q[0]))+1)*k;if(x+w>z+.01){x=0;rows.push([])}rows[rows.length-1].push({...t,x,w,h});x+=w+.32}
   let yy=y;for(const r of rows){const w=r[r.length-1].x+r[r.length-1].w,h=Math.max(...r.map(t=>t.h));for(const t of r)for(const[a,b]of t.s)G.re(t.x+(z-w)/2+b*k+.015,yy+a*k+.015,k-.03,k-.03,{f:t.c,r:.07});yy+=h+.24}}
 const flSplit=f=>{for(let i=1;i<f.length;i++)if(f[i]>f[i-1])return i;return f.length};

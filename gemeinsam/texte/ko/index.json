@@ -100,8 +100,6 @@
  "Rätsel spielen": "퍼즐 풀기",
  "Rätselbuch drucken": "퍼즐북 인쇄",
  "Spielen oder drucken": "풀기 또는 인쇄",
- "Welche Rätsel sollen ins Buch?": "퍼즐북에 어떤 퍼즐을 넣을까요?",
- "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "이제 {pfeil} 버튼으로 6단계만 거치면 퍼즐북이 완성됩니다.",
  "{n} Spiele gewählt": {
   "other": "게임 {n}개 선택"
  },
@@ -122,5 +120,22 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "표지의 그림과 색, 제목을 정합니다.",
  "Mit Anleitungen und allen Lösungen.": "놀이 방법과 모든 정답이 들어 있습니다.",
  "Drucken": "인쇄",
- "Nicht druckbar": "인쇄 불가"
+ "Nicht druckbar": "인쇄 불가",
+ "Weitermachen oder neu beginnen?": "이어서 할까요, 새로 시작할까요?",
+ "Weitermachen": "이어서 하기",
+ "Neues Rätselbuch": "새 퍼즐북",
+ "Dein angefangenes Buch wird ersetzt.": "만들던 책은 새 책으로 바뀝니다.",
+ "„{titel}“, {seiten}": "‘{titel}’, {seiten}",
+ "{n} Seiten": {
+  "other": "{n}쪽"
+ },
+ "Mein Rätselbuch": "나만의 퍼즐북",
+ "So entsteht dein neues Rätselbuch": "새 퍼즐북은 이렇게 만들어요",
+ "Rätsel auswählen": "퍼즐 고르기",
+ "Tippe alle an, die ins Buch sollen.": "책에 넣을 퍼즐을 모두 누르세요.",
+ "In 6 Schritten zum Buch": "6단계로 완성",
+ "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil} 버튼이 단계별로 안내합니다.",
+ "Altes Buch ersetzen?": "이전 책을 바꿀까요?",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "‘{titel}’은(는) 새 퍼즐북으로 바뀝니다.",
+ "Ersetzen": "바꾸기"
 }

@@ -502,7 +502,7 @@
  "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "Les îles dorées et les îles violettes forment chacune leur propre réseau. Les ponts ne relient que des îles de même couleur et ne se croisent pas non plus entre les réseaux.",
  "Weiß und Grau bilden je ein eigenes Netz": "Blanc et gris forment chacun leur propre réseau",
  "Weiße und graue Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "Les îles blanches et les îles grises forment chacune leur propre réseau. Les ponts ne relient que des îles de même couleur et ne se croisent pas non plus entre les réseaux.",
- "Über jede Boje (roter Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "À la fin, un pont simple ou double doit passer au-dessus de chaque bouée (anneau rouge).",
+ "Über jede Boje (rot-weißer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "À la fin, un pont simple ou double doit passer au-dessus de chaque bouée (anneau rouge et blanc).",
  "Über jede Boje (grauer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "À la fin, un pont simple ou double doit passer au-dessus de chaque bouée (anneau gris).",
  "Jedes Schiff braucht freie Fahrt zum Rand, waagerecht und senkrecht über freies Wasser. Dabei darf es abbiegen. Inseln und Brücken versperren den Weg. Über ein Schiff führt keine Brücke.": "Chaque bateau a besoin d’un passage libre jusqu’au bord, à l’horizontale et à la verticale sur l’eau libre. Il peut tourner en route. Les îles et les ponts barrent le passage. Aucun pont ne passe au-dessus d’un bateau.",
  "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen.": "Il peut y avoir jusqu’à trois ponts entre deux îles.",
@@ -574,5 +574,10 @@
  "höchstens {n} Schritte": "{n} étapes maximum",
  "Schließen": "Fermer",
  "Zur Startseite": "Vers l’accueil",
- "Rätselbuch erstellen": "Créer un livre de jeux"
+ "Rätselbuch erstellen": "Créer un livre de jeux",
+ "Neues Rätselbuch beginnen": "Commencer un nouveau livre",
+ "Neues Rätselbuch begonnen.": "Nouveau livre commencé.",
+ "Altes zurückholen": "Reprendre l’ancien",
+ "Das PDF liegt in deinen Downloads.": "Le PDF est dans tes téléchargements.",
+ "PDF öffnen": "Ouvrir le PDF"
 }

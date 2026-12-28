@@ -487,7 +487,7 @@
  "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "금색 섬과 보라색 섬은 각각 하나의 망을 이룹니다. 다리는 같은 색의 섬만 잇고, 서로 다른 망끼리도 교차하지 않습니다.",
  "Weiß und Grau bilden je ein eigenes Netz": "흰색과 회색이 각각 하나의 망을 이룸",
  "Weiße und graue Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "흰색 섬과 회색 섬은 각각 하나의 망을 이룹니다. 다리는 같은 색의 섬만 잇고, 서로 다른 망끼리도 교차하지 않습니다.",
- "Über jede Boje (roter Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "마지막에는 모든 부표(빨간 고리) 위로 다리가 한 줄이나 두 줄 지나가야 합니다.",
+ "Über jede Boje (rot-weißer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "마지막에는 모든 부표(빨간색과 흰색 고리) 위로 다리가 한 줄이나 두 줄 지나가야 합니다.",
  "Über jede Boje (grauer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "마지막에는 모든 부표(회색 고리) 위로 다리가 한 줄이나 두 줄 지나가야 합니다.",
  "Jedes Schiff braucht freie Fahrt zum Rand, waagerecht und senkrecht über freies Wasser. Dabei darf es abbiegen. Inseln und Brücken versperren den Weg. Über ein Schiff führt keine Brücke.": "모든 배에는 빈 물 위를 가로세로로 지나 가장자리까지 가는 길이 필요합니다. 도중에 꺾어도 됩니다. 섬과 다리는 길을 막습니다. 배 위로는 다리가 지나지 않습니다.",
  "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen.": "두 섬 사이에는 다리를 세 개까지 놓을 수 있습니다.",
@@ -559,5 +559,10 @@
  "höchstens {n} Schritte": "최대 {n}단계",
  "Schließen": "닫기",
  "Zur Startseite": "시작 화면으로",
- "Rätselbuch erstellen": "퍼즐북 만들기"
+ "Rätselbuch erstellen": "퍼즐북 만들기",
+ "Neues Rätselbuch beginnen": "새 퍼즐북 만들기",
+ "Neues Rätselbuch begonnen.": "새 퍼즐북을 시작했습니다.",
+ "Altes zurückholen": "이전 책 되돌리기",
+ "Das PDF liegt in deinen Downloads.": "PDF가 다운로드에 저장되었습니다.",
+ "PDF öffnen": "PDF 열기"
 }

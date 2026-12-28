@@ -102,8 +102,6 @@
  "Rätsel spielen": "Jouer",
  "Rätselbuch drucken": "Imprimer un livre",
  "Spielen oder drucken": "Jouer ou imprimer",
- "Welche Rätsel sollen ins Buch?": "Quels jeux veux-tu dans le livre ?",
- "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Ensuite, {pfeil} te mène en 6 étapes à ton livre de jeux.",
  "{n} Spiele gewählt": {
   "one": "{n} jeu choisi",
   "other": "{n} jeux choisis"
@@ -125,5 +123,23 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "Motif, couleur et titre pour ta couverture.",
  "Mit Anleitungen und allen Lösungen.": "Avec les règles et toutes les solutions.",
  "Drucken": "Imprimer",
- "Nicht druckbar": "Non imprimable"
+ "Nicht druckbar": "Non imprimable",
+ "Weitermachen oder neu beginnen?": "Continuer ou recommencer ?",
+ "Weitermachen": "Continuer",
+ "Neues Rätselbuch": "Nouveau livre de jeux",
+ "Dein angefangenes Buch wird ersetzt.": "Il remplace le livre commencé.",
+ "„{titel}“, {seiten}": "« {titel} », {seiten}",
+ "{n} Seiten": {
+  "one": "{n} page",
+  "other": "{n} pages"
+ },
+ "Mein Rätselbuch": "Mon livre de jeux",
+ "So entsteht dein neues Rätselbuch": "Voici comment naît ton nouveau livre",
+ "Rätsel auswählen": "Choisis les jeux",
+ "Tippe alle an, die ins Buch sollen.": "Touche ceux que tu veux dans le livre.",
+ "In 6 Schritten zum Buch": "Ton livre en 6 étapes",
+ "Der Button {pfeil} leitet dich durch die Schritte.": "Le bouton {pfeil} te guide d’étape en étape.",
+ "Altes Buch ersetzen?": "Remplacer l’ancien livre ?",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "Le nouveau livre remplacera « {titel} ».",
+ "Ersetzen": "Remplacer"
 }

@@ -100,8 +100,6 @@
  "Rätsel spielen": "パズルで遊ぶ",
  "Rätselbuch drucken": "パズルブックを印刷",
  "Spielen oder drucken": "遊ぶか印刷するか",
- "Welche Rätsel sollen ins Buch?": "どのパズルを本に入れますか？",
- "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "あとは{pfeil}で進めば、6ステップでパズルブックが完成します。",
  "{n} Spiele gewählt": {
   "other": "{n}種類を選択中"
  },
@@ -122,5 +120,22 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "表紙の絵柄、色、タイトルを選びます。",
  "Mit Anleitungen und allen Lösungen.": "遊び方とすべての解答つき。",
  "Drucken": "印刷",
- "Nicht druckbar": "印刷不可"
+ "Nicht druckbar": "印刷不可",
+ "Weitermachen oder neu beginnen?": "続けますか、新しく始めますか？",
+ "Weitermachen": "続ける",
+ "Neues Rätselbuch": "新しいパズルブック",
+ "Dein angefangenes Buch wird ersetzt.": "作りかけの本は置き換えられます。",
+ "„{titel}“, {seiten}": "「{titel}」、{seiten}",
+ "{n} Seiten": {
+  "other": "{n}ページ"
+ },
+ "Mein Rätselbuch": "わたしのパズルブック",
+ "So entsteht dein neues Rätselbuch": "新しいパズルブックの作り方",
+ "Rätsel auswählen": "パズルを選ぶ",
+ "Tippe alle an, die ins Buch sollen.": "本に入れるものをタップします。",
+ "In 6 Schritten zum Buch": "6ステップで完成",
+ "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil}ボタンで順に進みます。",
+ "Altes Buch ersetzen?": "前の本を置き換えますか？",
+ "„{titel}“ wird durch das neue Rätselbuch ersetzt.": "「{titel}」は新しいパズルブックに置き換えられます。",
+ "Ersetzen": "置き換える"
 }
