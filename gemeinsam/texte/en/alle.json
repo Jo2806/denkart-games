@@ -786,5 +786,11 @@
  "Kopiert ✓": "Copied ✓",
  "Kopieren geht hier nicht": "Copying isn’t possible here",
  "KATZENUDELINSEL##Kachel": "FROSTAPPLETABLE",
- "UND##Kachel": "AND"
+ "UND##Kachel": "AND",
+ "Doppelring": "Double Ring",
+ "Ringwelt auf zwei Etagen": "Wraparound World on two floors",
+ "Dreierring": "Triple Ring",
+ "Ringwelt mit bis zu drei Brücken": "Wraparound World with up to three bridges",
+ "Schräge Etagen": "Diagonal Floors",
+ "Zwei Etagen, schräg und bis zu dreifach": "Two floors, diagonal and up to triple"
 }

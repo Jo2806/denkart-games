@@ -775,5 +775,11 @@
  "Kopiert ✓": "복사됨 ✓",
  "Kopieren geht hier nicht": "여기서는 복사할 수 없습니다",
  "KATZENUDELINSEL##Kachel": "ㄷㅏㄴㅊㅜㅇㅣㅂㅜㄹㄱㅓㅇㅜㄹ",
- "UND##Kachel": "AND"
+ "UND##Kachel": "AND",
+ "Doppelring": "이중 고리",
+ "Ringwelt auf zwei Etagen": "두 층으로 된 이어진 세계",
+ "Dreierring": "삼중 고리",
+ "Ringwelt mit bis zu drei Brücken": "다리를 세 개까지 놓는 이어진 세계",
+ "Schräge Etagen": "대각선 층",
+ "Zwei Etagen, schräg und bis zu dreifach": "두 층, 대각선과 세 겹 다리까지"
 }
