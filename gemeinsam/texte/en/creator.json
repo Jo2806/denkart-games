@@ -502,7 +502,7 @@
  "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "Golden and purple islands each form their own network. Bridges only connect islands of the same color and don’t cross between the networks either.",
  "Weiß und Grau bilden je ein eigenes Netz": "White and gray each form their own network",
  "Weiße und graue Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "White and gray islands each form their own network. Bridges only connect islands of the same color and don’t cross between the networks either.",
- "Über jede Boje (roter Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "In the end a bridge must pass over every buoy (red ring), single or double.",
+ "Über jede Boje (rot-weißer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "In the end a bridge must pass over every buoy (red and white ring), single or double.",
  "Über jede Boje (grauer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "In the end a bridge must pass over every buoy (gray ring), single or double.",
  "Jedes Schiff braucht freie Fahrt zum Rand, waagerecht und senkrecht über freies Wasser. Dabei darf es abbiegen. Inseln und Brücken versperren den Weg. Über ein Schiff führt keine Brücke.": "Every ship needs a clear way to the edge, horizontally and vertically over open water. It may turn on the way. Islands and bridges block it. No bridge passes over a ship.",
  "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen.": "There may be up to three bridges between two islands.",
@@ -574,5 +574,10 @@
  "höchstens {n} Schritte": "at most {n} steps",
  "Schließen": "Close",
  "Zur Startseite": "Back to start",
- "Rätselbuch erstellen": "Create a puzzle book"
+ "Rätselbuch erstellen": "Create a puzzle book",
+ "Neues Rätselbuch beginnen": "Start a new puzzle book",
+ "Neues Rätselbuch begonnen.": "New puzzle book started.",
+ "Altes zurückholen": "Bring back the old one",
+ "Das PDF liegt in deinen Downloads.": "The PDF is in your downloads.",
+ "PDF öffnen": "Open PDF"
 }

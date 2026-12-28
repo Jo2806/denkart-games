@@ -33,6 +33,9 @@ self.addEventListener("fetch", e => {
       try { const res = await fetch(CREATOR, { cache: "no-cache" }); if (res.ok) { await c.put(CREATOR, res.clone()); return res; } } catch (err) {}
       return (await c.match(CREATOR)) || fetch(req);
     })());
+  } else if (url.startsWith(PAGE + "creator/pdf/")) {
+    // The finished puzzle book, put there by the Creator: Firefox on Android does not save it reliably from the memory of the page
+    e.respondWith((async () => (await (await caches.open("creator-pdf")).match(req.url)) || fetch(req))());
   } else if (url.startsWith(PAGE + "creator/schrift-")) {
     // Japanese and Korean fonts of the Creator, up to 3 MB: cache first, the address carries a version
     e.respondWith((async () => {
