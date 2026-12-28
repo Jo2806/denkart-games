@@ -177,8 +177,6 @@ hanjie:{n:"Nonogramm",c:4.9,li:(v,s)=>v==="mosaik"?0:SPIELE.hanjie.foot(v,s)[0]-
   draw(G,p,sol,v,s){const w=p.w,h=p.h,mo=p.mode==="mosaik",f=mo?[w,h]:SPIELE.hanjie.foot(p.mode,w),ox=f[0]-w,oy=f[1]-h,col=k=>p.k>1?HC[p.pal[k-1]]:sol?"#3a3a3a":INK;G.at(ox,oy,()=>{
       if(!mo){for(let j=0;j<h;j++)if(j%2)G.re(-ox,j,ox,1,{f:"#f1f1f1"});for(let i=0;i<w;i++)if(i%2)G.re(i,-oy,1,oy,{f:"#f1f1f1"})}
       if(sol)p.v.forEach((k,i)=>k&&G.re(i%w,i/w|0,1,1,{f:mo?"#c9c9c9":col(k)}));
-      // printed in black: a dot or a stroke tells the colours apart, like the shapes of the numbers
-      if(sol&&p.k>1)p.v.forEach((k,i)=>{const x=i%w,y=i/w|0,c=HD.has(p.pal[k-1])?WHITE:INK;if(k===2||k===4)G.ci(x+.5,y+.5,.12,{f:c});if(k>2)G.ln(x+.25,y+.75,x+.75,y+.25,.07,c)});
       grid(G,0,0,w,h,{w:.03});for(let i=5;i<w;i+=5)G.ln(i,0,i,h,.07,INK);for(let j=5;j<h;j+=5)G.ln(0,j,w,j,.07,INK);G.re(0,0,w,h,{s:INK,w:.09});
       if(mo){p.mos.forEach((n,i)=>n!=null&&G.tx(i%w+.5,(i/w|0)+.5,String(n),.64,{b:1}));return}
       const cl=p.free?p.cl.map(c=>c.slice().sort((a,b)=>b[0]-a[0])):p.cl;
