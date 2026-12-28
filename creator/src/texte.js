@@ -31,6 +31,7 @@ const TXT=(()=>{const L=/*SPRACHEN*/{"en":{"Der japanische Name dieses Spiels is
 const DKN=(()=>{const CUR="",L={
   sudoku:["Su|doku","Su|doku","Su|doku","Su|doku","Su|doku","ナン|プレ","스도|쿠"],kakuro:["Kaku|ro","Sum|men","Kaku|ro","Kaku|ro","Kaku|ro","クロス|サム","카쿠|로"],
   bruecken:["Ha|shi","Brü|cken","Brid|ges","Puen|tes","Pon|ts","橋|かけ","다리 |놓기"],slitherlink:["Slither|link","Rund|weg","Fen|ces","Va|llas","Clô|tures","フェ|ンス","울타|리"],
+  shiki:["Shi|ki","Kal|kule","Math |Guess","Cuenta |oculta","Calcul |caché","数式|当て","등식 |맞히기"],
   wordle:["Word|le","Word|le","Word |Guess","Palabra |oculta","Mot |caché","ことば|当て","단어 |맞히기"],kazu:["Ka|zu","Ziel|zahl","Tar|get","Obje|tivo","Ci|ble","ター|ゲット","목표 |숫자"],
   schiffe:["Bima|ru","Schif|fe","Fle|et","Flo|ta","Flot|te","船|さがし","함|대"],hanjie:["Han|jie","Nono|gramm","Nono|gram","Nono|grama","Nono|gramme","ノノ|グラム","노노|그램"],
   tsunagi:["Tsu|nagi","Netz|werk","Net|work","Re|des","Ré|seau","ネット|ワーク","네트|워크"],denki:["Den|ki","Schalt|kreis","Cir|cuit","Cir|cuito","Cir|cuit","回|路","회|로"],

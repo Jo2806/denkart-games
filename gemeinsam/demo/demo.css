@@ -1,5 +1,5 @@
 /* ---- Demo version (Jo, 2026-12-26): from gemeinsam/demo/, put in by einbauen.py. Do not change it here ----
-   html.dm-on: the demo version is shown, dm-day: this is the game of the day, dm-tag: in Wordle while "Wort des Tages" is chosen.
+   html.dm-on: the demo version is shown, dm-day: this is the game of the day, dm-tag: in Wordle and Shiki while their puzzle of the day is chosen.
    Names start with dm. The locks are drawn by the style sheet alone, demo.js only catches the taps on them */
 :root{--dmg:#c9b17a;--dmk:#6b6046;--dmt:#ece8df;--dms:#b9b5ab;--dmu:#6d6143;--dmp:#232427;--dmb:#1b1c1e;--dml:#4a463c;--dmm:#c9b17a;--dmx:#1b1c1e;--dmw:1px;
   --dmi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11' fill='none' stroke='%23000' stroke-width='2.600'/%3E%3Crect x='4' y='10.500' width='16' height='12' rx='2.800'/%3E%3C/svg%3E")}

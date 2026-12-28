@@ -4,7 +4,7 @@
 const MLD=(()=>{
   const CUR="CUR_"; // folder of the game, empty on the start page; einbauen.py puts it in
   const TO="feedback@example.com"; // PLACEHOLDER, the only place of the address. Jo: a real one must stand here before the app goes on sale
-  const GS=["sudoku","kakuro","kazu","skyline","michi","to","gattai","kakurasu","bruecken","slitherlink","tsunagi","senro","schiffe","hanjie","akari","tentai","denki","kagami","meirei","paketto","bitto","wordle"];
+  const GS=["sudoku","kakuro","kazu","skyline","michi","to","gattai","kakurasu","bruecken","slitherlink","tsunagi","senro","schiffe","hanjie","akari","tentai","denki","kagami","meirei","paketto","bitto","wordle","shiki"];
   const ch='<svg viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg>';
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
   const PH={f:$t("Was ist passiert? Was hast du davor getippt?"),w:$t("Was wünschst du dir? Was stört dich?")},AND=/Android/i.test(navigator.userAgent);
