@@ -57,7 +57,9 @@ function layoutWahl(F,B,g,v,lv,r,last){let L=layouts(F,g,v,lv);const c=cfgOf(B,g
   for(const m of[.62,.5,.4]){const q=L.filter(l=>l.fill>m);if(q.length>1||m===.4&&q.length){L=q;break}}
   const wt=l=>{let w=l.fill*l.fill;const big=l.rows.join("").split("").reduce((a,z)=>a+ZK.indexOf(z),0)/l.n;w*=lv==="leicht"?1.7-big*.45:lv==="schwer"?.7+big*.35:1.1;if(l.mix)w*=1.15;if(/x/.test(l.id))w*=.45;if(l.id===last)w*=.25;return Math.max(.03,w)};
   const W=L.map(wt),sum=W.reduce((a,b)=>a+b,0);let q=r()*sum;for(let i=0;i<L.length;i++)if((q-=W[i])<0)return L[i].id;return L[0].id}
-function stufe(B,g,i,n,r,gi){const m=cfgOf(B,g).lv||B.stufe;if(LVS.includes(m))return m;if(m==="steigend"&&n<3)return LVS[(gi+i)%3];if(m==="steigend")return LVS[Math.min(2,Math.floor(i*3/Math.max(1,n)))];return LVS[Math.floor(r()*3)]}
+// levels chosen for one game: none (as for the whole book), one or several, in rising order
+const stufenVon=c=>LVS.filter(l=>[].concat(c&&c.lv||[]).includes(l));
+function stufe(B,g,i,n,r,gi){const L=stufenVon(cfgOf(B,g)),m=B.stufe;if(L.length)return n<L.length?L[(gi+i)%L.length]:L[Math.min(L.length-1,Math.floor(i*L.length/n))];if(LVS.includes(m))return m;if(m==="steigend"&&n<3)return LVS[(gi+i)%3];if(m==="steigend")return LVS[Math.min(2,Math.floor(i*3/Math.max(1,n)))];return LVS[Math.floor(r()*3)]}
 // n puzzle pages, shared out among the games in their order
 function verteile(B,n){const G=B.spiele,fix=G.map(g=>cfgOf(B,g).n||0),open=G.filter((_,i)=>!fix[i]).length;let rest=n-fix.reduce((a,b)=>a+b,0);const out=fix.slice();if(open){const base=Math.max(0,Math.floor(rest/open));let ex=Math.max(0,rest-base*open);G.forEach((g,i)=>{if(!fix[i]){out[i]=base+(ex>0?1:0);ex--}})}return out}
 function plane(B,n){const F=format(B),r=rngOf(B.wurf*7919+13),N=verteile(B,n),out=[];
