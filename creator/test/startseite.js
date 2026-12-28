@@ -25,7 +25,13 @@ const CSS=`
 .hm.nw #dmv>svg:last-child{margin-left:auto;width:19px;height:19px;color:var(--dmg)}
 @media(max-height:700px){.hm.nw{--kopf:50px;padding-bottom:12px}.hm.nw .logo{margin-top:calc(env(safe-area-inset-top) + var(--kp) + 22px)!important;font-size:clamp(34px,6vh,40px)}.hm.nw.nw .wa{margin-top:8px}.hm.nw .pic svg{max-height:calc((var(--u) - 468px - var(--kp))/2)!important}.hm.nw .tile{padding-bottom:11px}.hm.nw .pic{margin-bottom:9px}.hm.nw .grp{margin-top:4px}}
 @media(max-height:600px){.hm.nw .logo{margin-top:calc(env(safe-area-inset-top) + var(--kp) + 22px)!important}.hm.nw .pic svg{max-height:calc((var(--u) - 426px - var(--kp))/2)!important}}
-@media(max-width:340px){.hm.nw .wa button{font-size:15px}.hm.nw .wa s{margin:0 11px}.hm.nw .kopf #dmv{padding:0 16px;gap:10px}.hm.nw #dmv small{font-size:11px}}`;
+@media(max-width:340px){.hm.nw .wa button{font-size:15px}.hm.nw .wa s{margin:0 11px}.hm.nw .kopf #dmv{padding:0 16px;gap:10px}.hm.nw #dmv small{font-size:11px}}
+/* Full version (Jo, 15:51): wordmark a little higher than live, tiles and pearls a little lower, the choice between them with air on both sides, a bit nearer to the tiles */
+:not(.dm-on)>.hm.nw{--v:calc(100svh - env(safe-area-inset-top));--lo:calc(env(safe-area-inset-top) + clamp(24px,calc(var(--v)*.2 - 98px),80px));padding-bottom:20px}
+:not(.dm-on)>.hm.nw.nw .logo{margin-top:var(--lo)!important}
+:not(.dm-on)>.hm.nw.nw .wa{margin-top:clamp(16px,calc(var(--v)*.09 - 40px),40px)}
+:not(.dm-on)>.hm.nw.nw .gw{margin-top:clamp(12px,calc(var(--v)*.07 - 33px),30px)!important}
+@media(max-height:700px){:not(.dm-on)>.hm.nw{padding-bottom:12px}}`;
 // ---- Printing: the same page, only the pictures, the stars and the two keys change
 const DRUCK=`
 .hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kp) + 31px)}
@@ -44,6 +50,7 @@ const DRUCK=`
 .puls{animation:puls 2.2s ease-in-out infinite}@keyframes puls{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(201,177,122,.45)}45%{transform:scale(1.06)}75%{box-shadow:0 0 0 13px rgba(201,177,122,0)}}
 .hm.nw .dz{position:absolute;right:20px;top:calc(var(--lt) + 6px);width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--panel);color:var(--dim);font-weight:700;font-size:16px;display:grid;place-items:center}.hm.nw .dz.li{right:auto;left:20px}.dz svg{width:18px;height:18px;stroke-width:2}.hm.nw .dz::before{content:"";position:absolute;inset:-6px}
 @media(max-height:700px){.hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kp) + 20px)}.hm.nw .alw{bottom:100%;height:24px}}
+:not(.dm-on)>.hm.nw.nw{--lt:var(--lo)}
 @media(prefers-reduced-motion:reduce){.hm.nw *{animation:none!important;transition:none!important}}`;
 (async()=>{const b=await chromium.launch(),out={};let css='';
  for(const dm of['0','1']){const c=await b.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,locale:'de-DE'});
