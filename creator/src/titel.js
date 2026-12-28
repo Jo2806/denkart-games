@@ -25,7 +25,7 @@ function satz(t,w,z0,n){const f=schriftT(t);for(let z=z0;;z*=.96){const L=wrap(t
 // Title and subtitle from y on, returns their lower edge
 function titelBlock(G,C,T,x,y,w,z0,n){const S=satz(T.titel,w,z0,n);let b=y+S.z*.74;S.L.forEach((l,i)=>G.tx(x,b+i*S.z*1.02,l,S.z,{a:"s",f:S.f,base:1,c:C.t}));b+=(S.L.length-1)*S.z*1.02;
   if(T.unter){const z=Math.min(z0*.27,6.4),L=wrap(T.unter,z,w).slice(0,2);L.forEach((l,i)=>G.tx(x,b+z*1.95+i*z*1.3,l,z,{a:"s",base:1,c:C.c}));b+=z*1.95+(L.length-1)*z*1.3}return b}
-const SPA=-.045,ZUSATZ="Gestaltet mit";
+const SPA=-.045,ZUSATZ="Gestaltet mit",RECHTE=()=>"© "+new Date().getFullYear()+" Denkart Games";
 const kreuzO=(G,cx,cy,r,f,loch,k=1)=>{G.ci(cx,cy,r,{f});const d=r*.385*k;for(const s of[1,-1])G.ln(cx-d,cy-d*s,cx+d,cy+d*s,r*.274*k,loch)};
 // The four fields of the app icon, and the wordmark with the cross in the first o
 function vierFelder(G,C,x,y,s){const q=s*.466,p=s-q,r=q*.257;kreuzO(G,x+q/2,y+q/2,q/2,C.t,C.a,1.25);G.re(x+p,y,q,q,{f:C.c,r});G.re(x,y+p,q,q,{f:mixc(C.a,C.t,.36),r});G.re(x+p,y+p,q,q,{f:C.t,r})}
@@ -252,7 +252,7 @@ function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,
 const SCHMAL={kacheln:9,slitherlink:6,hanjie:7,stapel:6,kubus:6};
 function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
-  G.at(RAND,RAND,()=>{const lo=(back?31:22)*f,s=(back?13:10.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(8.15+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
+  G.at(RAND,RAND,()=>{const lo=(back?34:28)*f,s=(back?17:15)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(14+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
     if(back)return rueckText(G,C,P,w,h,f,X,y=>{const h2=Math.min(hb-y,w*.62);if(h2>12)bild(hb-h2,h2-2)});
     if(m==="raster")return bild(0,hb,T);
     const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y)})}
