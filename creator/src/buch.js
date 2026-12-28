@@ -2,11 +2,11 @@
 const PAPIER={A4:[210,297],A5:[148,210],Letter:[215.9,279.4]},HALB={A4:[148.5,210],Letter:[139.7,215.9]};
 const LVW={leicht:"leicht",mittel:"mittel",schwer:"schwer"},LVS=["leicht","mittel","schwer"];
 // Page of a book: size, margins (i inner, a outer), top and bottom of the room for puzzles, scale of the cells.
-// fu: height of the line with the copyright above the edge, frei: what contents, rules and solutions leave free for it (puzzles end higher anyway).
+// fu: height of the line with the copyright above the edge, frei: what contents, rules and solutions leave free for it (puzzles end higher anyway; heb: on small pages they start a little higher for it).
 // The A5 page is the one of Jo's Brücken Generator: narrow margins, a title bar at the top with the page number, the number of a puzzle below its frame.
 function format(B){const half=B.art==="heft"||B.art==="blatt"&&B.zwei,[w,h]=half?HALB[B.papier]||HALB.A4:PAPIER[B.papier],big=B.gross&&!half&&B.papier!=="A5"?1.4:1,small=w<160;
   const buch=B.art==="buch",i=small?(buch?14.5:8.5):buch?20:big>1?14:17,a=small?7.5:big>1?12:buch?13:17,u=w-i-a,f=big>1?1.42:small?1:1.12,k=Math.min(big,u/124.6);
-  return{w,h,i,a,u,k,big,f,top:small?23.5:big>1?32:28,bot:small?5:big>1?6.5:10,kopf:small?11:big>1?15:14,fu:small?4.1:big>1?4.7:6.2,frei:small?6:big>1?7.2:8.6,half}}
+  return{w,h,i,a,u,k,big,f,top:small?23.5:big>1?32:28,bot:small?5:big>1?6.5:10,kopf:small?11:big>1?15:14,fu:small?3.9:big>1?4.6:6.2,frei:small?7:big>1?8:8.6,heb:small?.8:0,half}}
 const lueckeY=F=>F.w<160?2:4; // least room between a label and the next frame
 // Combinations that are too rare or take too long
 function geht(g,v,z,lv){if(g==="hanjie"&&v==="bunt"&&(z==="k"||z==="m"&&lv!=="schwer"))return false;if(z==="x"){if(g==="kakuro")return lv!=="leicht"&&["classic","diag","par","gt"].includes(v);if(g==="bruecken"&&["drei","kreuz","gross"].includes(v))return lv==="leicht";if(g==="to"&&v==="hex")return lv==="leicht"}
@@ -220,12 +220,12 @@ function seite(G,B,P,i,get){BUNT=B.ton!=="grau";const n=G.o.length;seiteBunt(G,B
 function seiteBunt(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,f=F.f,W=F.w,H=F.h;
   if(p.t==="cover"||p.t==="rueck")return umschlag(G,B,P,W,H,p.t==="rueck");
   const sg=B.stilG??2;THEMA={stil:BUNT?B.stil:sg===5?3:sg,muster:!BUNT&&sg===5,farbe:B.cover.farbe,motiv:motivVon(B),spiele:B.spiele};const K=(a,b,c,d,g)=>kopf(G,F,x,rechts,p.n,a,b,c,d,g,p.t==="inhalt"||p.t==="regeln");
-  G.tx(x+F.u/2,H-F.fu,RECHTE(),1.75*f,{base:1,c:"#a3a3a3"});
+  G.tx(x+F.u/2,H-F.fu,RECHTE(),1.65*f,{base:1,c:"#a3a3a3"});
   if(o.perf&&B.art==="buch"){const X=rechts?8:W-8;G.ln(X,0,X,H,.12,"#9a9a9a",[1.6,1.4])}
   if(o.loch&&B.art==="buch"){const X=rechts?(o.perf?12.5:10):W-(o.perf?12.5:10);for(const d of[-40,40]){G.ci(X,H/2+d,.5,{s:"#b0b0b0",w:.1});G.ln(X-1.6,H/2+d,X+1.6,H/2+d,.1,"#c4c4c4");G.ln(X,H/2+d-1.6,X,H/2+d+1.6,.1,"#c4c4c4")}}
   if(p.t==="inhalt"||p.t==="regeln"){K(p.t==="inhalt"?"Inhalt":"So geht’s");for(const{y,e}of p.t==="inhalt"?inhaltFluss(B,F,P)[p.i]||[]:p.r)G.at(x,F.top+y*f,()=>e.f(G),f);return}
   if(p.t==="notiz"){K("Notizen");const q=5;for(let a=0;a<=Math.floor(F.u/q);a++)for(let b=0;b<=Math.floor((H-F.top-F.bot)/q);b++)G.ci(x+(F.u%q)/2+a*q,F.top+b*q,.16,{f:"#b5b5b5"});return}
-  if(p.t==="raetsel"){const s=p.s,V=VARI[s.g].v[s.v];K(SPIELE[s.g].n,V.n,s.v==="classic"?"":V.d,p.ls?"Lösung auf Seite "+p.ls:"",s.g);raetselFeld(G,F,x,F.top,p,get,0,rechts);return}
+  if(p.t==="raetsel"){const s=p.s,V=VARI[s.g].v[s.v];K(SPIELE[s.g].n,V.n,s.v==="classic"?"":V.d,p.ls?"Lösung auf Seite "+p.ls:"",s.g);raetselFeld(G,F,x,F.top-F.heb,p,get,0,rechts);return}
   if(p.t==="loesung"){K("Lösungen",p.it.length>1?"Seite "+p.it[0].n+" bis "+p.it[p.it.length-1].n:"Seite "+p.it[0].n);loesungSeite(G,F,x,p,get);return}}
 const layoutVon=(F,s)=>layouts(F,s.g,s.v,s.lv).find(l=>l.id===s.lay)||{id:s.lay,st:s.lay[0]==="~",rows:s.lay.replace("~","").split("/"),n:s.lay.replace(/[~/]/g,"").length};
 const leer=(G,ft)=>{G.re(0,0,ft[0],ft[1],{f:"#f3f3f3",r:.2})};
