@@ -134,5 +134,5 @@
  "Rätsel auswählen": "パズルを選ぶ",
  "Tippe alle an, die ins Buch sollen.": "本に入れるものをタップします。",
  "In 6 Schritten zum Buch": "6ステップで完成",
- "Der goldene Pfeil führt dich.": "金色の矢印が案内します。"
+ "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil}ボタンで順に進みます。"
 }

@@ -134,5 +134,5 @@
  "Rätsel auswählen": "퍼즐 고르기",
  "Tippe alle an, die ins Buch sollen.": "책에 넣을 퍼즐을 모두 누르세요.",
  "In 6 Schritten zum Buch": "6단계로 완성",
- "Der goldene Pfeil führt dich.": "금색 화살표를 따라가세요."
+ "Der Button {pfeil} leitet dich durch die Schritte.": "{pfeil} 버튼이 단계별로 안내합니다."
 }
