@@ -15,3 +15,7 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 - `src/buch.js`: paper, layouts, order of the pages, page drawing, sheets for the printer. `src/pdf.js`: PDF writer. `src/app.js`: the wizard. `src/ansicht.js`: full screen view of the pages, `gross(page)`.
 - "Drucken" writes the sheets as SVG into the page (`druckSeiten`, `alsSvg`) and calls `window.print()`. Landscape sheets are turned upright. If the call is ignored (no `beforeprint` within a second), the PDF goes to the share window or is saved.
 - Demo (`dk-demo`): the whole wizard works, only printing, sharing and saving belong to the full version.
+
+## Start page in the test version
+
+`test/startseite.js` takes a still copy of the app's start page with the choice "Rätsel spielen | Rätselbuch drucken" (`test/startseite.html`, only used by `bauen.py --test`). Its CSS is the draft for the real start page. Wordmark and choice must stand at the same place there and on the start screen of the Creator. Remove the folder once the choice is part of `index.html`.
