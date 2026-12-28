@@ -703,5 +703,13 @@
  "Neue Gruppe „Extrem“: Doppelflunker": "新しいグループ「エクストリーム」：ダブルうそつき",
  "Zwei Wörter gleichzeitig, und auf jedem Brett ist in jeder Zeile eine Farbe gelogen.": "2つのことばを同時に当てます。どちらの盤面でも、各行に1つうその色があります。",
  "Hinterhalt": "待ち伏せ",
- "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "ことばが逃げるのに、ヒントはすべて使わなければなりません。"
+ "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "ことばが逃げるのに、ヒントはすべて使わなければなりません。",
+ "Drei extreme Spielvarianten für Netzwerk": "「ネットワーク」に3つのエクストリームルール",
+ "„Entdecken“ zeigt jetzt auch Fernfunk, Kurvenwaben und Doppelnetz.": "「見つける」に「遠距離無線」「カーブハニカム」「ダブルネット」も表示されるようになりました。",
+ "Neue Gruppe „Extrem“: Fernfunk": "新しいグループ「エクストリーム」：遠距離無線",
+ "Kabel laufen über den Rand auf die andere Seite, und Antennen verbinden weit entfernte Felder.": "ケーブルは端を越えて反対側へ続き、アンテナが離れたマスをつなぎます。",
+ "Kurvenwaben": "カーブハニカム",
+ "Sechsecke, auf vielen liegen zwei Kabel.": "六角形のマスで、多くのマスにケーブルが2本あります。",
+ "Doppelnetz": "ダブルネット",
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "サーバーが2台あり、多くのマスにケーブルが2本あります。それぞれ別のネットワークのこともあります。"
 }
