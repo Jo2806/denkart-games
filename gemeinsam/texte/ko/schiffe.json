@@ -256,5 +256,13 @@
  "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>Löschen": "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>지우기",
  "Flotte": "함대",
  "Feldgröße": "판 크기",
- "Automatisch": "자동"
+ "Automatisch": "자동",
+ "8 Schiffe · 21 Felder": "배 8척 · 21칸",
+ "Aus: nur das Pause-Symbol": "끔: 일시정지 기호만",
+ "Ende": "끝",
+ "Mitte": "가운데",
+ "Flotte und Feld · 8×8": "함대와 판 · 8×8",
+ "Klassisch · Mittel · 8×8": "클래식 · 중형 · 8×8",
+ "Spiel fortsetzen": "게임 이어 하기",
+ "Uhr anzeigen": "시계 표시"
 }

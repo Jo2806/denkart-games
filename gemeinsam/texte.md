@@ -20,7 +20,7 @@ $n(k,"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“")
 - **Texts in the HTML of a page** need nothing: they are found by themselves, also `aria-label`, `title`, `placeholder`, `alt` and `data-h`. What has a `lang` of its own (the names of the languages) stays as it is. A style sheet holds no texts: `demo.js` hands "Heute gratis" over as `--dmt`. `data-tc="Taste"` on the element is the note after `##`. A sentence with markup inside gets `data-t` on its element, then it counts as one text.
 - Dates and numbers: `toLocaleDateString(TXT.loc, ...)`, `toLocaleString(TXT.loc)`, never a list of months.
 - Names of games come from `DKN` as before. No texts in a `-core.js` (it runs in a worker, where `$t()` does not exist) and none as a key in stored data.
-- "Was ist neu" (`WHATS_NEW`) stays plain German text, without `$t()`.
+- "Was ist neu" (`WHATS_NEW`) stays plain German text, without `$t()`, always in the form `h:"…",t:"…"`. Its translations lie in `neu.json`, see below.
 - Leave room: English is about as long as German, Spanish and French are often longer, Japanese is shorter but higher.
 
 ## Tool
@@ -34,13 +34,14 @@ $n(k,"Tippe einmal auf „Zurück“","Tippe {n}-mal auf „Zurück“")
 A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games share in `alle.json`; a page gets only the texts it uses. The language comes from `dk-lang` (missing: German).
 
 - Files that only hold lists of names (`hanjie/motive-1.js`) are named in `DATA` in `einbauen.py`; the page shows such a name through `TXT.t(name)`.
+- **"Was ist neu" in every language (Jo, 2026-12-28):** a new entry is written in German in `WHATS_NEW` and gets its translations in the same pull request, in `gemeinsam/texte/<language>/neu.json` (German text → translation, one file for all pages; the same text needs only one line). `einbauen.py --neu` prints what is still missing, as JSON for each language. Then run `einbauen.py`: it writes the texts of a page into its slot `/*NEUES*/`, `TXT.neu(text)` shows them, and the start page reads them from there for all games. `--pruefen` reports missing and left-over translations. Words on the pictures of an entry go into the `<game>.json` like all other texts; `TXT.go(element)` translates them.
 - **What is stored or compared is never a shown text.** Example: the opponents in Schiffe are stored under their German names, `AIN` holds what the player reads.
 
 ## State
 
 - Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
 - English (2026-12-27): and Spanish, French (same day): `en/`, `es/`, `fr/`, every page. Names of the games: one entry for each language in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language. Spanish and French words for colors agree with their noun (`ES`, `FR` there).
-- Still German in every language: the version history ("Was ist neu") and the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
+- Still German in every language: the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
 - Wordle in English: `WL` = language of the words. Answers (`WORDS`), keyboard (`KEYS`), examples (`DEMO`, `helpData()`) in `wordle.html`; `words-en.js` holds the 86,000 words that count as a guess, loaded only in English, source and licence in `words-en-LICENSE.txt`. Any word is allowed, also plurals. Word of the day, its series and the saved round are kept per language.
 - Wordle in Spanish and French: the same, with `words-es.js` (366,000 words) and `words-fr.js` (182,000). No accents; Ñ is a letter of its own, Œ is OE.
 - Tone: Spanish "tú", French "tu". The JSON of French has narrow no-break spaces before ; ! ? and no-break spaces before : and inside « ». Color words only as dorado, morado, azul, negro and doré, violet, bleu, noir, otherwise the themes can't change them.

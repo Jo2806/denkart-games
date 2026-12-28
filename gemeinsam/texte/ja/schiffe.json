@@ -256,5 +256,13 @@
  "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>Löschen": "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>消す",
  "Flotte": "艦隊",
  "Feldgröße": "盤面のサイズ",
- "Automatisch": "自動"
+ "Automatisch": "自動",
+ "8 Schiffe · 21 Felder": "船8隻・21マス",
+ "Aus: nur das Pause-Symbol": "オフ：一時停止のマークだけ",
+ "Ende": "端",
+ "Mitte": "中央",
+ "Flotte und Feld · 8×8": "艦隊と盤面・8×8",
+ "Klassisch · Mittel · 8×8": "クラシック・中・8×8",
+ "Spiel fortsetzen": "ゲームを続ける",
+ "Uhr anzeigen": "時計を表示"
 }

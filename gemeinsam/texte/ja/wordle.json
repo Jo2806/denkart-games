@@ -142,5 +142,13 @@
  "Wordle": "ことば当て",
  "Plural-Wörter erlauben": "複数形を許可",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "複数形のことばも入力できます。答えのことばは変わりません。",
- "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}回中<b>{at}</b>回目"
+ "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}回中<b>{at}</b>回目",
+ "3 Minuten, so viele Wörter wie möglich": "3分間でできるだけ多くのことば",
+ "Bestenlisten": "ハイスコア",
+ "Ein Wort für alle": "みんな同じことば",
+ "Hinweise müssen verwendet werden": "ヒントを必ず使う",
+ "Spiel fortsetzen": "ゲームを続ける",
+ "Strenger Modus · 5 Buchstaben": "ハードモード・5文字",
+ "noch 14 Wörter": "残り14語",
+ "noch 3 Wörter": "残り3語"
 }
