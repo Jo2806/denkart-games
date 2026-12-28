@@ -42,13 +42,12 @@ const CSS=`
 @media(max-height:600px){.dm-on>.hm.nw.nw .pic svg{max-height:calc((var(--v) - 470px)/2)!important}}`;
 // ---- Printing: the same page, only the pictures, the stars and the two keys change
 const DRUCK=`
-.hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kp) + 31px)}
 .hm.nw .pic{transition:filter .3s,opacity .3s}.dr .pic{filter:invert(1) grayscale(1) contrast(1.12) brightness(1.04)}
 .hm.nw .tile{transition:transform .12s ease-out,opacity .3s,border-color .3s}.dr .tile.day{background:var(--tile)!important;border-color:var(--ln)}.dr .tile.ja{border-color:var(--gold)!important}.dr .tile.nu{opacity:.38}
-.hm.nw .fv,.hm.nw .rib,.hm.nw .hk,.hm.nw .gear,.hm.nw .lb,.hm.nw .alw,.hm.nw .dz{transition:opacity .3s,visibility .3s}
-.dr .fv,.dr .rib,.dr .gear,.hm.nw:not(.dr) :is(.hk,.lb,.alw,.dz),.dr .nu .hk{opacity:0;visibility:hidden}
+.hm.nw .fv,.hm.nw .rib,.hm.nw .hk,.hm.nw .gear,.hm.nw .lb,.hm.nw .alw{transition:opacity .3s,visibility .3s}
+.dr .fv,.dr .rib,.dr .gear,.hm.nw:not(.dr) :is(.hk,.lb,.alw),.dr .nu .hk{opacity:0;visibility:hidden}
 .hm.nw .hk{position:absolute;z-index:1;right:7px;bottom:12px;width:23px;height:23px;border-radius:7px;border:1.8px solid var(--ln2);display:grid;place-items:center;pointer-events:none}.hk svg{width:15px;height:15px;stroke-width:2.6;opacity:0}.ja .hk{background:var(--gold);border-color:var(--gold);color:#1b1c1e}.ja .hk svg{opacity:1}
-.hm.nw svg.i,.hm.nw .hk svg,.hm.nw .lb svg,.hm.nw .dz svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.hm.nw svg.i,.hm.nw .hk svg,.hm.nw .lb svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .hm.nw .wf{--hb:#4c4a45;position:absolute;z-index:5;left:50%;margin:0;transform:translate(-50%,-6px) scale(.96);transform-origin:70% 0;padding:12px 20px 13px;border-radius:22px;background:var(--hb);color:var(--tx);font-size:16px;font-weight:600;line-height:1.35;text-align:center;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}.hm.nw .wf.auf{opacity:1;visibility:visible;transform:translateX(-50%)}
 .hm.nw .wf::before{content:"";position:absolute;left:70%;top:-13px;width:26px;height:14px;margin-left:-13px;background:var(--hb);clip-path:path("M0 14C7 14 10 8 13 0C16 8 19 14 26 14Z")}
 .hm.nw .ft{position:relative}.hm.nw .lb{position:absolute;inset:0;display:flex;align-items:center}
@@ -56,9 +55,7 @@ const DRUCK=`
 .lb p{flex:1;display:flex;align-items:center;gap:12px;margin:0;font-weight:700;font-size:min(15.5px,4vw);white-space:nowrap}.lb p::before,.lb p::after{content:"";flex:1;height:2px;background:var(--gold);opacity:.75}
 .zk{width:58px;height:58px;padding:0;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);display:grid;place-items:center;flex:none}.zk svg{width:25px;height:25px;stroke-width:2.2}.zk.w{background:var(--gold);color:#1b1c1e}.zk:disabled{border-color:var(--ln);background:none;color:var(--ln2)}
 .puls{animation:puls 2.2s ease-in-out infinite}@keyframes puls{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(201,177,122,.45)}45%{transform:scale(1.06)}75%{box-shadow:0 0 0 13px rgba(201,177,122,0)}}
-.hm.nw .dz{position:absolute;right:20px;top:calc(var(--lt) + 6px);width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--panel);color:var(--dim);font-weight:700;font-size:16px;display:grid;place-items:center}.hm.nw .dz.li{right:auto;left:20px}.dz svg{width:18px;height:18px;stroke-width:2}.hm.nw .dz::before{content:"";position:absolute;inset:-6px}
-@media(max-height:700px){.hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kp) + 20px)}.hm.nw .alw{bottom:100%;height:24px}}
-:not(.dm-on)>.hm.nw.nw{--lt:var(--lo)}
+@media(max-height:700px){.hm.nw .alw{bottom:100%;height:24px}}
 @media(prefers-reduced-motion:reduce){.hm.nw *{animation:none!important;transition:none!important}}`;
 (async()=>{const b=await chromium.launch(),out={};let css='';
  for(const dm of['0','1']){const c=await b.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,locale:'de-DE'});
