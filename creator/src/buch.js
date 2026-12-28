@@ -106,11 +106,13 @@ function inhaltFluss(B,F,P){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+1.5,R=inhaltLi
   return[30,28,26,24,22,20].map(pw=>legen(S.map(r=>inhaltMittel(r,W,pw)))).reduce((a,b)=>b.length<a.length?b:a)}
 // ---- Order of all pages. Pads a booklet to a multiple of 4, a book to an even number ---------------------
 const PROL=4;
+// How the printer works: "auto" both sides by itself, "hand" the stack is turned over once, "ein" one side only. A booklet needs both sides. (duplex: books saved before)
+const druck=B=>{const d=B.opt.druck||(B.opt.duplex===false?"ein":"auto");return d==="ein"&&B.art==="heft"?"hand":d},beide=B=>B.art==="heft"||B.art==="buch"&&druck(B)!=="ein";
 function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
   const toc=o.inhalt?1:0;let nt=toc;const make=nt=>{const P=[];if(o.cover)P.push({t:"cover"});for(let i=0;i<nt;i++)P.push({t:"inhalt",i});if(o.regeln&&B.seiten.length)regelFluss(B,F).forEach((r,i)=>P.push({t:"regeln",r,i}));
       let nr=1;const L=[];for(const s of B.seiten){const p={t:"raetsel",s,nr};nr+=s.lay.replace(/[~/]/g,"").length;P.push(p);L.push(p)}
       if(o.loesung)for(let i=0;i<L.length;i+=PROL){const q={t:"loesung",it:L.slice(i,i+PROL)};P.push(q);const n=P.length;q.it.forEach(p=>p.ls=n)}
-      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});else if(B.art==="buch"&&end&&o.duplex&&P.length%2===0)P.push({t:"notiz"}); // printed on both sides, the back cover must lie outside
+      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});else if(B.art==="buch"&&end&&beide(B)&&P.length%2===0)P.push({t:"notiz"}); // printed on both sides, the back cover must lie outside
       if(end)P.push({t:"rueck"});return P};
   let A=make(nt);if(toc){for(let k=0;k<3;k++){const n=inhaltFluss(B,F,A).length;if(n===nt)break;nt=n;A=make(nt)}}
   let i=0;A.forEach((p,k)=>{p.n=k+1;if(p.t==="raetsel")p.idx=i++});return A}
@@ -154,7 +156,7 @@ function kopf(G,F,x,rechts,nr,t1,t2,sub,ref){const f=F.f,y=F.kopf,R=x+F.u,Z0=6.4
   G.ln(x,y+7.4*f,R,y+7.4*f,.35,INK)}
 // get(job): the puzzle or null while it is still being made
 // A right-hand page, with the margin for binding on its left. Printed on one side only, every page is one
-const rechteSeite=(B,i)=>B.art==="blatt"||B.art==="buch"&&!B.opt.duplex||i%2===0;
+const rechteSeite=(B,i)=>B.art==="blatt"||!beide(B)||i%2===0;
 function seite(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,C=farbe(B),f=F.f,W=F.w,H=F.h;
   if(p.t==="cover"){G.re(0,0,W,H,{f:C.a});const m=W*.085,[z,L]=titelZ(B.cover.titel||"Rätselbuch",W-2*m,W*.135,3);let y=m+z*.8;L.forEach((l,k)=>G.tx(m,y+k*z*1.04,l,z,{a:"s",b:1,base:1,c:C.t}));y+=(L.length-1)*z*1.04;if(B.cover.unter){const q=wrap(B.cover.unter,W*.04,W-2*m);q.slice(0,2).forEach((l,k)=>G.tx(m,y+W*(.066+k*.05),l,W*.04,{a:"s",base:1,c:C.c}));y+=W*(.066+(Math.min(2,q.length)-1)*.05)}
     const my=y+W*.075,mh=H-my-(B.cover.motiv==="stadt"?0:H*.085)-(B.cover.motiv==="stadt"?H*.0:0),full=B.cover.motiv==="stadt",mx=full?0:m;const foot=H-m*.72;
@@ -188,10 +190,13 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
   if(B.art==="heft"){const[pw,ph]=PAPIER[B.papier],w=ph,h=pw,hw=w/2,front=[],back=[];const pt=(i,x)=>i<n?{ops:ops(i),x:x+(hw-F.w)/2,y:(h-F.h)/2,w:F.w,h:F.h}:null;
     for(let k=0;k<n/4;k++){front.push([n-1-2*k,2*k]);back.push([2*k+1,n-2-2*k])}
     const mk=([a,b])=>{const parts=[pt(a,0),pt(b,hw)].filter(Boolean),G=new Zeichnung();if(o.linien){G.ln(hw,0,hw,4,.15,"#8b8b8b");G.ln(hw,h-4,hw,h,.15,"#8b8b8b")}parts.push({ops:G.o,x:0,y:0,w,h});return{w,h,parts}};
-    if(o.duplex)front.forEach((f,k)=>S.push(mk(f),mk(back[k])));else{front.forEach(f=>S.push(mk(f)));back.forEach(f=>S.push(mk(f)))}return S}
+    if(druck(B)==="auto")front.forEach((f,k)=>S.push(mk(f),mk(back[k])));else{front.forEach(f=>S.push(mk(f)));back.forEach(f=>S.push(mk(f)))}return S}
   if(F.half){const[pw,ph]=PAPIER[B.papier],w=ph,h=pw,hw=w/2;for(let i=0;i<n;i+=2){const G=new Zeichnung(),parts=[];for(const k of[0,1])if(i+k<n)parts.push({ops:ops(i+k),x:k*hw+(hw-F.w)/2,y:(h-F.h)/2,w:F.w,h:F.h});if(o.linien)G.ln(hw,0,hw,h,.15,"#8b8b8b",[2,1.6]);parts.push({ops:G.o,x:0,y:0,w,h});S.push({w,h,parts})}return S}
-  for(let i=0;i<n;i++)S.push({w:F.w,h:F.h,parts:[{ops:ops(i),x:0,y:0,w:F.w,h:F.h}]});return S}
-const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):B.art==="buch"&&B.opt.duplex?Math.ceil(P.length/2):P.length;
+  const blatt=i=>S.push({w:F.w,h:F.h,parts:[{ops:i<n?ops(i):[],x:0,y:0,w:F.w,h:F.h}]});
+  // turned over by hand: all fronts, then all backs, with an empty one if the last sheet has none
+  if(beide(B)&&druck(B)==="hand"){for(let i=0;i<n;i+=2)blatt(i);for(let i=1;i<=n;i+=2)if(i<n||n%2)blatt(i);return S}
+  for(let i=0;i<n;i++)blatt(i);return S}
+const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):beide(B)?Math.ceil(P.length/2):P.length;
 // A fresh book
 const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
-  cover:{motiv:"linien",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,duplex:true,linien:true,perf:false,loch:false}});
+  cover:{motiv:"linien",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
