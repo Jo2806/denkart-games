@@ -28,7 +28,8 @@ OPEN = ['farbwelt/farbwelt.js']
 # Pages that carry the block already but still have German texts of their own
 PARTLY = []
 # Files with a list of texts, "text|text|...": the page shows them through TXT.t()
-DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
+DATA = {'creator': ('creator/src/regeltexte.json', re.compile(r'"texte":\s*"([^"]*)"')),
+        'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
 NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', ' · © 2026 Denkart Games'}
 
@@ -219,6 +220,9 @@ def source(name):
         return [R / 'index.html']
     if name == 'intro':
         return [H.parent / 'intro/intro.html']
+    if name == 'creator':                     # no game: the blocks stand in a file of their own, the generators hold no texts
+        d = R / 'creator/src'
+        return [d / 'texte.js', *(f for f in sorted(d.glob('*.js')) if f.name not in ('texte.js', 'motoren.js', 'schrift.js'))]
     d = R / name / 'src'
     return [d / f'{name}.html', *sorted(d.glob('*.js'))] if d.exists() else [R / name / f'{name}.html']
 
@@ -270,6 +274,8 @@ def main():
         for n in ready():
             for f in source(n) if n not in PARTLY else []:
                 s = f.read_text()
+                if f.name in ('texte.js', 'regeln.js') and n == 'creator':  # made of the blocks; the rules come from DATA
+                    continue
                 if f.suffix == '.html':
                     s = scripts(blank(s))
                 bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(s)]

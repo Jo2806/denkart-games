@@ -164,10 +164,10 @@ const kagami={
  rand(G){G.at(.72,.72,()=>{gr(G);licht(G,[[0,1.5],[1.5,1.5],[1.5,.5],[3,.5]]);sp(G,1.5,1.5,0);sp(G,1.5,.5,0);["1","1","0"].forEach((t,i)=>G.tx(-.42,i+.5,t,.6,{b:1}));["0","2","0"].forEach((t,i)=>G.tx(i+.5,-.42,t,.6,{b:1}))},3/3.72)},
  randlos(G){G.at(.45,.45,()=>{gr(G);licht(G,[[1.5,2.6],[1.5,1.5],[3.3,1.5]]);licht(G,[[-.3,1.5],[.9,1.5]]);sp(G,1.5,1.5,0);pfeil(G,3.4,1.5,1,0,INK,.24);pfeil(G,-.42,1.5,1,0,INK,.24)},.7)},
  waben(G){wabe(G,1.5,1.5,1.45,{w:.06});for(let k=0;k<3;k++){const a=k*Math.PI/3,r=.85;G.ln(1.5-r*Math.cos(a),1.5-r*Math.sin(a),1.5+r*Math.cos(a),1.5+r*Math.sin(a),k===1?.17:.09,k===1?INK:"#9a9a9a",k===1?null:[.17,.12])}},
- setzen(G){G.at(0,.62,()=>{gr(G);licht(G,[[0,1.5],[1.5,1.5],[1.5,0]]);G.re(1.12,1.12,.76,.76,{f:WHITE,s:"#777777",w:.05,d:[.14,.1]});sp(G,1.5,1.5,0)},.79);G.at(.1,0,()=>{G.tx(0,.28,"noch 1×",.42,{b:1,a:"s"});sp(G,2,.28,0)})},
+ setzen(G){G.at(0,.62,()=>{gr(G);licht(G,[[0,1.5],[1.5,1.5],[1.5,0]]);G.re(1.12,1.12,.76,.76,{f:WHITE,s:"#777777",w:.05,d:[.14,.1]});sp(G,1.5,1.5,0)},.79);G.at(.1,0,()=>{G.tx(0,.28,$t("noch 1×"),.42,{b:1,a:"s"});sp(G,2,.28,0)})},
  raeume(G){G.at(.6,.6,()=>{gr(G);licht(G,[[0,1.5],[1.5,1.5],[1.5,0]]);for(const[a,b,c,d]of[[1,0,1,1],[1,1,0,1],[2,0,2,2],[2,2,1,2],[1,2,1,3]])G.ln(a,b,c,d,.12,INK);sp(G,1.5,1.5,0);G.tx(-.36,1.5,"A",.6,{b:1});G.tx(1.5,-.38,"A",.6,{b:1})},.8)}};
 // ---- Schaltkreis: s switch, b box, lamp of a box
-const sch=(G,x,y,t,o={})=>{G.ci(x,y,.38,{f:WHITE,s:INK,w:.06});G.tx(x,y,String(t),.5,{b:1});if(o.l){G.ci(x+.36,y-.34,.21,{f:INK});G.tx(x+.36,y-.34,o.l,.28,{b:1,c:WHITE})}},bau=(G,x,y,t,o={})=>{G.re(x-.68,y-.38,1.36,.76,{f:o.f||(BUNT&&{UND:BLL,ODER:GRL,"NUR 1":ORL}[t])||WHITE,s:INK,w:.06,r:.13,d:o.d?[.15,.11]:0});if(t)G.tx(x,y,t,t.length>4?.33:.38,{b:1});if(o.p!=null)G.ci(x+.68,y-.38,.2,{f:o.p?INK:WHITE,s:INK,w:.05})},dr=(G,a,b,c,d,on)=>G.ln(a,b,c,d,on?.12:.05,on?fb("#d99a14",INK):"#777777"),punkt=(G,x,y)=>G.ci(x,y,.17,{f:INK,s:WHITE,w:.05});
+const sch=(G,x,y,t,o={})=>{G.ci(x,y,.38,{f:WHITE,s:INK,w:.06});G.tx(x,y,String(t),.5,{b:1});if(o.l){G.ci(x+.36,y-.34,.21,{f:INK});G.tx(x+.36,y-.34,o.l,.28,{b:1,c:WHITE})}},bau=(G,x,y,t,o={})=>{G.re(x-.68,y-.38,1.36,.76,{f:o.f||(BUNT&&{UND:BLL,ODER:GRL,"NUR 1":ORL}[t])||WHITE,s:INK,w:.06,r:.13,d:o.d?[.15,.11]:0});if(t)baustein(G,x,y,t,t.length>4?.33:.38,1.24);if(o.p!=null)G.ci(x+.68,y-.38,.2,{f:o.p?INK:WHITE,s:INK,w:.05})},dr=(G,a,b,c,d,on)=>G.ln(a,b,c,d,on?.12:.05,on?fb("#d99a14",INK):"#777777"),punkt=(G,x,y)=>G.ci(x,y,.17,{f:INK,s:WHITE,w:.05});
 const zweig=(G,t,a,b,o)=>{dr(G,.6,2.4,1.2,1,a);dr(G,2.4,2.4,1.8,1,b);sch(G,.6,2.45,a);sch(G,2.4,2.45,b);bau(G,1.5,.75,t,o)};
 const denki={
  nicht(G){dr(G,1.5,2.4,1.5,1.5,1);dr(G,1.5,1.5,1.5,.5,0);sch(G,1.5,2.5,1);G.ci(1.5,1.5,.2,{f:INK});G.tx(1.5,.42,"0",.72,{b:1});G.tx(2.35,2.5,"an",.38,{c:DARK});G.tx(2.35,.42,"aus",.38,{c:DARK})},
@@ -181,8 +181,8 @@ const denki={
 // ---- Zehnerpaare
 const band=(G,a,b,c,d)=>G.ln(a+.5,b+.5,c+.5,d+.5,.2,"#c9c9c9"),ueber=(G,t)=>G.tx(1.5,.45,t,.52,{b:1});
 const to={
- summe(G){ueber(G,"Summe 12");G.at(0,1.2,()=>{band(G,0,0,2,0);gr(G,3,1);dg(G,0,0,5);dg(G,2,0,7)})},
- mal(G){ueber(G,"Produkt 12");G.at(0,1.2,()=>{band(G,0,0,2,0);gr(G,3,1);dg(G,0,0,3);dg(G,2,0,4)})},
+ summe(G){ueber(G,$t("Summe {a}",{a:12}));G.at(0,1.2,()=>{band(G,0,0,2,0);gr(G,3,1);dg(G,0,0,5);dg(G,2,0,7)})},
+ mal(G){ueber(G,$t("Produkt {a}",{a:12}));G.at(0,1.2,()=>{band(G,0,0,2,0);gr(G,3,1);dg(G,0,0,3);dg(G,2,0,4)})},
  mauer(G){band(G,0,2,2,2);cells(G,3,3,[[1,0],[1,1]],DARK);gr(G);dg(G,0,0,4);dg(G,2,0,6);dg(G,0,2,3);dg(G,2,2,7)},
  schraeg(G){band(G,0,0,2,2);gr(G);dg(G,0,0,3);dg(G,2,2,7);dg(G,2,0,5);dg(G,0,2,1)},
  hex(G){const B=blume();B.forEach(([x,y])=>wabe(G,x,y,.58));for(const k of[1,2,3])G.ln(...B[k],...B[k+3],.2,"#c9c9c9");wabe(G,1.5,1.5,.58);G.ci(1.5,1.5,.05,{f:SOFT});B.slice(1).forEach(([x,y],i)=>G.tx(x,y,String([4,3,1,6,7,9][i]),.52,{m:1}))},
@@ -190,13 +190,13 @@ const to={
  schluss(G){gr(G);dg(G,1,1,8);G.ci(1.5,1.5,.43,{s:INK,w:.07});dg(G,2,1,2);G.ln(.12,.88,.88,.12,.06,"#777777");G.ln(1.12,.88,1.88,.12,.06,"#777777");dg(G,0,0,4,{c:"#9a9a9a"});dg(G,1,0,6,{c:"#9a9a9a"})},
  einzel(G){G.at(0,.5,()=>{band(G,0,0,1,0);band(G,2,0,2,1);gr(G,3,2);dg(G,0,0,4);dg(G,1,0,6);dg(G,2,0,9);dg(G,2,1,1);G.re(.1,1.1,.8,.8,{f:WHITE,s:INK,w:.08,r:.12});dg(G,0,1,7)})}};
 // ---- Zielzahl
-const stein=(G,x,y,t,o={})=>{const w=o.w||.8;G.re(x-w/2,y-.4,w,.8,{f:o.f||WHITE,s:INK,w:.055,r:.14});G.tx(x,y,String(t),String(t).length>1?.44:.54,{b:1,c:o.c})},ziel=(G,y,t)=>{G.re(.05,y-.36,2.9,.72,{f:LITE,r:.14});G.tx(.25,y,"Ziel",.38,{a:"s"});G.tx(2.75,y,String(t),.52,{b:1,a:"e"})};
+const stein=(G,x,y,t,o={})=>{const w=o.w||.8;G.re(x-w/2,y-.4,w,.8,{f:o.f||WHITE,s:INK,w:.055,r:.14});G.tx(x,y,String(t),String(t).length>1?.44:.54,{b:1,c:o.c})},ziel=(G,y,t)=>{G.re(.05,y-.36,2.9,.72,{f:LITE,r:.14});G.tx(.25,y,$t("Ziel##Zahl"),.38,{a:"s"});G.tx(2.75,y,String(t),.52,{b:1,a:"e"})};
 const kazu={
  alle(G){[2,3,4].forEach((n,i)=>stein(G,.5+i,.55,n,{f:INK,c:WHITE}));G.tx(1.5,1.52,"2 · 3 + 4",.48,{});ziel(G,2.45,10)},
  kurz(G){ziel(G,.45,20);["2 + 3 = 5","5 · 4 = 20"].forEach((t,i)=>{G.tx(.15,1.5+i*.85,String(i+1),.42,{b:1,a:"s"});G.tx(.65,1.5+i*.85,t,.42,{a:"s"})})},
  sperr(G){["+","−","·",":"].forEach((t,i)=>{const x=.75+(i%2)*1.5,y=.75+(i/2|0)*1.5;G.re(x-.55,y-.55,1.1,1.1,{f:i===1?"#dcdcdc":WHITE,s:i===1?"#8b8b8b":INK,w:.055,r:.18});G.tx(x,y,t,.8,{b:1,c:i===2?"#8b8b8b":INK})});G.ln(1.7,1.3,2.8,.2,.1,INK)},
  einmal(G){["+","−","·",":"].forEach((t,i)=>{const x=.75+(i%2)*1.5,y=.75+(i/2|0)*1.5;G.re(x-.6,y-.5,1.2,1,{s:INK,w:.055,r:.18});G.tx(x-.24,y,t,.66,{b:1});G.tx(x+.26,y,"1×",.36,{c:DARK})})},
- kette(G){stein(G,.55,.5,8,{f:INK,c:WHITE});G.tx(1.75,.5,"1. Ziel",.36,{});pfeil(G,.55,1.35,0,1,INK,.3);stein(G,.55,2.3,8);G.tx(1.2,2.3,"+ 5 = 13",.42,{a:"s"})},
+ kette(G){stein(G,.55,.5,8,{f:INK,c:WHITE});G.tx(1.75,.5,$t("1. Ziel"),.36,{});pfeil(G,.55,1.35,0,1,INK,.3);stein(G,.55,2.3,8);G.tx(1.2,2.3,"+ 5 = 13",.42,{a:"s"})},
  gleich(G){[4,4,4,4].forEach((n,i)=>stein(G,.75+(i%2)*1.5,.75+(i/2|0)*1.5,n,{w:.8}))},
  zeichen(G){G.tx(.25,1.5,"3",.6,{b:1});G.re(.6,1.12,.7,.76,{s:INK,w:.055,r:.12});G.tx(.95,1.5,"·",.7,{b:1});G.tx(1.6,1.5,"4",.6,{b:1});G.tx(1.95,1.5,"= 12",.46,{b:1,a:"s"})}};
 return{sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();

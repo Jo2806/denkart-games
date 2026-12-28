@@ -24,8 +24,12 @@ const REGELB={sudoku:{windoku:"Auch in den vier gelben Blöcken steht jede Ziffe
 hanjie:{zwei:"Jede Zahl steht in der Farbe ihres Blocks. Zwischen Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Verschiedene Farben dürfen sich berühren. Du brauchst Farbstifte.",bunt:"Jede Zahl steht in der Farbe ihres Blocks. Zwischen Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Verschiedene Farben dürfen sich berühren. Du brauchst Farbstifte."}};
 const BW=[["weiße und graue","goldene und violette"],["Weiße und graue","Goldene und violette"],["schwarze und eine graue","goldene und eine violette"],["schwarzen und einen grauen","goldenen und einen violetten"],["weiße Kreis","goldene Kreis"],["die weißen","die goldenen"],["der graue","der violette"],["die grauen","die violetten"],["weiße Raute","goldene Raute"],["weißes Licht","goldenes Licht"],["eine graue","eine violette"],["graues","violettes"],["auf Weiß","auf Gold"],["auf Grau","auf Violett"],["schwarze Felder","goldene Felder"],["(grauer Ring)","(roter Ring)"]];
 const bunteRegel=(g,v,t)=>(REGELB[g]||{})[v]||BW.reduce((t,[a,b])=>t.replaceAll(a,b),t);
+// Texts that come from the games unchanged have their translation there: VARL, put in by bauen.py. All others are in creator.json,
+// the list of them is regeltexte.json (made by bauen.py)
+const spielText=(g,v,f,t)=>((VARL[TXT.lang]||{})[g+"."+v]||{})[f]||t;
+for(const g in SPIELE)SPIELE[g].n=DKN.n(g); // the names as in the app
 // n: name, d: short line, r: rule, for every variant that can be printed, in the order of the app
 const VARI={};
 for(const g in SPIELE){const no=[...OHNE["*"],...(OHNE[g]||[])];VARI[g]={g:VAR[g].g.map(([n,l])=>[n,l.filter(v=>!no.includes(v))]).filter(x=>x[1].length),v:{}};
-  for(const[,l]of VARI[g].g)for(const v of l){const a=VAR[g].v[v];VARI[g].v[v]={n:a.n,get d(){return BUNT?a.d.replace("{g}","Gold"):a.d.replace("Gold und Violett",g==="kagami"?"Schwarz und Grau":"Weiß und Grau").replace("{g} und Violett","Weiß und Grau").replace("rote Mauern","Mauern")},get r(){const t=v==="classic"?"":(REGEL[g]||{})[v]||a.r||a.d+".";return BUNT?bunteRegel(g,v,t):t}}}}
+  for(const[,l]of VARI[g].g)for(const v of l){const a=VAR[g].v[v];VARI[g].v[v]={n:spielText(g,v,"n",a.n),get d(){const t=BUNT?a.d.replace("{g}","Gold"):a.d.replace("Gold und Violett",g==="kagami"?"Schwarz und Grau":"Weiß und Grau").replace("{g} und Violett","Weiß und Grau").replace("rote Mauern","Mauern");return t===a.d?spielText(g,v,"d",t):TXT.t(t)},get r(){const t=v==="classic"?"":(REGEL[g]||{})[v]||a.r||a.d+".",u=BUNT?bunteRegel(g,v,t):t;return u&&u===a.r?spielText(g,v,"r",u):TXT.t(u)}}}}
 const vars=g=>VARI[g].g.flatMap(x=>x[1]);

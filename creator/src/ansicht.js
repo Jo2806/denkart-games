@@ -1,6 +1,6 @@
 // Full screen view of the pages: swipe to turn, a string of pearls below to jump, two fingers or a double tap to zoom.
 // Opened with gross(page) from the preview, the storyboard, the page editor and the cover.
-const NAME_SEITE={cover:"Titelseite",inhalt:"Inhalt",regeln:"So geht’s",loesung:"Lösungen",notiz:"Notizen",rueck:"Rückseite"};
+const NAME_SEITE={cover:$t("Titelseite"),inhalt:$t("Inhalt"),regeln:$t("So geht’s"),loesung:$t("Lösungen"),notiz:$t("Notizen"),rueck:$t("Rückseite")};
 const seitenName=p=>p.t==="raetsel"?SPIELE[p.s.g].n+(p.s.v==="classic"?"":", "+VARI[p.s.g].v[p.s.v].n):NAME_SEITE[p.t];
 
 // Which pearls get a number: the first, the last and round steps between them, "platz" pixels apart
@@ -12,11 +12,11 @@ function perlenZahlen(n,breite,platz=32){
 
 function gross(start){
   const n=P.length,F=format(B),GAP=16,ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches,app=$("#app"),vorher=document.activeElement;
-  const g=el(`<div class="gross" role="dialog" aria-modal="true" aria-label="Seiten groß ansehen">
-    <div class="spur"></div><button class="gz" aria-label="Schließen">${I.x}</button>
-    <button class="gp" data-d="-1" aria-label="Vorherige Seite">${I.li}</button><button class="gp" data-d="1" aria-label="Nächste Seite">${I.re}</button>
+  const g=el(`<div class="gross" role="dialog" aria-modal="true" aria-label="${$t("Seiten groß ansehen")}">
+    <div class="spur"></div><button class="gz" aria-label="${$t("Schließen")}">${I.x}</button>
+    <button class="gp" data-d="-1" aria-label="${$t("Vorherige Seite")}">${I.li}</button><button class="gp" data-d="1" aria-label="${$t("Nächste Seite")}">${I.re}</button>
     <div class="gu"><div class="gt"><span></span><b role="status"></b></div>
-      <div class="kette" role="slider" tabindex="0" aria-label="Seite" aria-valuemin="1" aria-valuemax="${n}"><div class="kl"><u></u><s></s></div></div></div></div>`);
+      <div class="kette" role="slider" tabindex="0" aria-label="${$t("Seite")}" aria-valuemin="1" aria-valuemax="${n}"><div class="kl"><u></u><s></s></div></div></div></div>`);
   const T=$(".spur",g),K=$(".kette",g),L=$(".kl",K),knopf=$("s",L),name=$(".gt span",g),zahl=$(".gt b",g);
   let W,H,per,w,h,oben,S=[],cur=start,s=0,z=1,ziehen=false,ziel=null,pumpe=0,ruhe=0;
   // slide <-> pages. Two pages side by side (as in the open booklet) when the screen is wide
@@ -48,9 +48,9 @@ function gross(start){
     const V=seitenVon(s),p=P[cur]||P[V[0]];if(!p)return;
     knopf.style.left=(n>1?100*Math.max(0,Math.min(n-1,pos??cur))/(n-1):50)+"%";
     const zwei=V.length>1&&V.every(i=>P[i].t==="raetsel")&&V.map(i=>P[i].s.g);
-    name.textContent=!zwei||seitenName(P[V[0]])===seitenName(P[V[1]])?seitenName(p):zwei[0]===zwei[1]?SPIELE[zwei[0]].n:SPIELE[zwei[0]].n+" und "+SPIELE[zwei[1]].n;
-    zahl.textContent=V.length>1&&!ziehen?`${V[0]+1} und ${V[1]+1} von ${n}`:`${cur+1} von ${n}`;
-    K.setAttribute("aria-valuenow",cur+1);K.setAttribute("aria-valuetext",`Seite ${cur+1} von ${n}, ${seitenName(p)}`);
+    name.textContent=!zwei||seitenName(P[V[0]])===seitenName(P[V[1]])?seitenName(p):zwei[0]===zwei[1]?SPIELE[zwei[0]].n:$t("{a} und {b}",{a:SPIELE[zwei[0]].n,b:SPIELE[zwei[1]].n});
+    zahl.textContent=V.length>1&&!ziehen?$t("{a} und {b} von {c}",{a:V[0]+1,b:V[1]+1,c:n}):$t("{a} von {b}",{a:cur+1,b:n});
+    K.setAttribute("aria-valuenow",cur+1);K.setAttribute("aria-valuetext",$t("Seite {a} von {b}",{a:cur+1,b:n})+", "+seitenName(p));
     knopf.dataset.n=cur+1;
     $$("[data-p]",L).forEach(e=>{e.classList.toggle("y",+e.dataset.p===cur);if(e.tagName==="I")e.classList.toggle("f",+e.dataset.p<cur)});
     $("[data-d='-1']",g).disabled=s<=0;$("[data-d='1']",g).disabled=s>=S.length-1}
@@ -95,7 +95,7 @@ function gross(start){
 // Cover and back page side by side, both the same size. A tap on one of them opens it alone, there it can be zoomed
 function paar(...L){
   const app=$("#app"),vorher=document.activeElement,F=format(B);
-  const g=el(`<div class="gross paar" role="dialog" aria-modal="true" aria-label="Titelseite und Rückseite"><button class="gz" aria-label="Schließen">${I.x}</button><div class="pa">${L.map(i=>`<button data-p="${i}" aria-label="${NAME_SEITE[P[i].t]} groß ansehen"><canvas></canvas><b>${NAME_SEITE[P[i].t]}</b></button>`).join("")}</div><p>Antippen zum Vergrößern</p></div>`);
+  const g=el(`<div class="gross paar" role="dialog" aria-modal="true" aria-label="${$t("Titelseite und Rückseite")}"><button class="gz" aria-label="${$t("Schließen")}">${I.x}</button><div class="pa">${L.map(i=>`<button data-p="${i}" aria-label="${$t("{t} groß ansehen",{t:NAME_SEITE[P[i].t]})}"><canvas></canvas><b>${NAME_SEITE[P[i].t]}</b></button>`).join("")}</div><p>${$t("Antippen zum Vergrößern")}</p></div>`);
   const malen2=()=>{const w=Math.min((g.clientWidth-40-16)/2,(g.clientHeight-230)*F.w/F.h);$$("[data-p]",g).forEach(b=>{const c=$("canvas",b);maleSeite(c,+b.dataset.p,w,0,true);c.style.width=w+"px"})};
   const oben=()=>$$(".gross").pop()===g;
   function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",malen2);g.remove();app.inert=false;vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}

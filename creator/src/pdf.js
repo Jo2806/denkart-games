@@ -4,14 +4,17 @@ async function pdfAus(sheets,title,onStep){
   const zip=async u=>{try{const s=new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"));return[new Uint8Array(await new Response(s).arrayBuffer()),"/Filter/FlateDecode"]}catch(e){return[u,""]}};
   const objs=[],put=o=>objs.push(o),str=(d,extra="")=>async()=>{const[b,z]=await zip(d);return[bin("<<"+extra+z+"/Length "+b.length+">>stream\n"),b,bin("\nendstream")]};
   // 1 catalog, 2 pages, 3 info, 4.. fonts (5 objects each), then transparency
-  const FK=["R","M","B","S","O"],GS=4+FK.length*5,hex=n=>n.toString(16).padStart(4,"0"),utf=t=>"<FEFF"+[...t].map(c=>hex(c.charCodeAt(0))).join("")+">";
+  const FK=["R","M","B","S","O"];
+  // Japanese and Korean: only the characters that are used go into the file
+  const nutz={};for(const S of sheets)for(const P of S.parts)for(const o of P.ops)if(o[0]==="t"&&(o[5]==="J"||o[5]==="K"))for(const c of o[3])(nutz[o[5]]||(nutz[o[5]]=new Set())).add(c);for(const k of["J","K"])if(nutz[k])FK.push(k);
+  const GS=4+FK.length*5,hex=n=>n.toString(16).padStart(4,"0"),utf=t=>"<FEFF"+[...t].map(c=>hex(c.charCodeAt(0))).join("")+">";
   objs[0]="<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>";objs[2]="<</Title "+utf(title)+"/Creator(Logitopia)/Producer(Logitopia)>>";
-  FK.forEach((k,i)=>{const F=FONT[k],b=4+i*5,W=Object.values(F.m).sort((a,b)=>a[0]-b[0]).map(m=>m[0]+"["+m[1]+"]").join(""),n="/LOGITO+"+{R:"Geist-Regular",M:"Geist-Medium",B:"Geist-Bold",S:"Outfit-SemiBold",O:"Outfit-Bold"}[k];
+  FK.forEach((k,i)=>{const F=FONT[k],b=4+i*5,m=nutz[k]?Object.fromEntries([...nutz[k]].filter(c=>F.m[c]).map(c=>[c,F.m[c]])):Object.fromEntries(Object.entries(F.m).filter(([c])=>c!=="\u00a0"&&c!=="\u202f")),W=Object.values(m).sort((a,b)=>a[0]-b[0]).map(m=>m[0]+"["+m[1]+"]").join(""),n="/LOGITO+"+{R:"Geist-Regular",M:"Geist-Medium",B:"Geist-Bold",S:"Outfit-SemiBold",O:"Outfit-Bold",J:"NotoSansCJK-Regular",K:"NotoSansCJK-Bold"}[k];
     objs[b-1]=(`<</Type/Font/Subtype/Type0/BaseFont${n}/Encoding/Identity-H/DescendantFonts[${b+1} 0 R]/ToUnicode ${b+4} 0 R>>`);
-    objs[b]=`<</Type/Font/Subtype/CIDFontType2/BaseFont${n}/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor ${b+2} 0 R/DW 600/W[${W}]/CIDToGIDMap/Identity>>`;
-    objs[b+1]=`<</Type/FontDescriptor/FontName${n}/Flags 4/FontBBox[${F.bb.join(" ")}]/ItalicAngle 0/Ascent ${F.as}/Descent ${F.de}/CapHeight 710/StemV ${"BSO".includes(k)?140:80}/FontFile2 ${b+3} 0 R>>`;
-    const raw=Uint8Array.from(atob(F.d),c=>c.charCodeAt(0));objs[b+2]=str(raw,"/Length1 "+raw.length);
-    const M=Object.entries(F.m).map(([c,m])=>`<${hex(m[0])}><${hex(c.charCodeAt(0))}>`);let cm="/CIDInit/ProcSet findresource begin 12 dict begin begincmap/CMapName/L def/CMapType 2 def 1 begincodespacerange<0000><FFFF>endcodespacerange\n";
+    objs[b]=`<</Type/Font/Subtype/CIDFontType2/BaseFont${n}/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor ${b+2} 0 R/DW ${nutz[k]?1000:600}/W[${W}]/CIDToGIDMap/Identity>>`;
+    objs[b+1]=`<</Type/FontDescriptor/FontName${n}/Flags 4/FontBBox[${F.bb.join(" ")}]/ItalicAngle 0/Ascent ${F.as}/Descent ${F.de}/CapHeight 710/StemV ${"BSOK".includes(k)?140:80}/FontFile2 ${b+3} 0 R>>`;
+    let raw=Uint8Array.from(atob(F.d),c=>c.charCodeAt(0));if(nutz[k])raw=nurZeichen(raw,Object.values(m).map(q=>q[0]));objs[b+2]=str(raw,"/Length1 "+raw.length);
+    const M=Object.entries(m).map(([c,m])=>`<${hex(m[0])}><${hex(c.charCodeAt(0))}>`);let cm="/CIDInit/ProcSet findresource begin 12 dict begin begincmap/CMapName/L def/CMapType 2 def 1 begincodespacerange<0000><FFFF>endcodespacerange\n";
     for(let q=0;q<M.length;q+=90)cm+=Math.min(90,M.length-q)+" beginbfchar\n"+M.slice(q,q+90).join("\n")+"\nendbfchar\n";objs[b+3]=str(bin(cm+"endcmap CMapName currentdict/CMap defineresource pop end end"))});
   const AL=[.06,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9];objs[GS-1]="<<"+AL.map((a,i)=>`/A${i}<</ca ${a}/CA ${a}>>`).join("")+"/A99<</ca 1/CA 1>>>>";
   const kids=[],RES="<</Font<<"+FK.map((k,i)=>`/${k} ${4+i*5} 0 R`).join("")+`>>/ExtGState ${GS} 0 R>>`;
@@ -39,3 +42,9 @@ async function pdfAus(sheets,title,onStep){
   for(let k=0;k<objs.length;k++){off[k]=len;add(bin(k+1+" 0 obj\n"));const o=objs[k];if(typeof o==="function")for(const u of await o())add(u);else add(bin(o));add(bin("\nendobj\n"))}
   const at=len;add(bin("xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n"+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer<</Size ${objs.length+1}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${at}\n%%EOF`));
   return new Blob(parts,{type:"application/pdf"})}
+// The same TrueType font with the outlines of the glyphs L only. The numbers of the glyphs stay, so widths and codes stay right
+function nurZeichen(u,L){const v=new DataView(u.buffer,u.byteOffset,u.length),T={},n=v.getUint16(4);for(let i=0;i<n;i++){const o=12+16*i;T[String.fromCharCode(...u.subarray(o,o+4))]=u.subarray(v.getUint32(o+8),v.getUint32(o+8)+v.getUint32(o+12))}
+  const dv=a=>new DataView(a.buffer,a.byteOffset,a.length),head=T.head.slice(),lang=dv(head).getInt16(50),lo=dv(T.loca),at=i=>lang?lo.getUint32(4*i):2*lo.getUint16(2*i),N=dv(T.maxp).getUint16(4),S=new Set([0,...L]),loca=new Uint8Array(4*(N+1)),lw=dv(loca),P=[];let z=0;
+  for(let i=0;i<N;i++){lw.setUint32(4*i,z);if(S.has(i)){const g=T.glyf.subarray(at(i),at(i+1));P.push([z,g]);z+=g.length+3&~3}}lw.setUint32(4*N,z);const glyf=new Uint8Array(z);for(const[o,g]of P)glyf.set(g,o);dv(head).setInt16(50,1);dv(head).setUint32(8,0);
+  const O=[["glyf",glyf],["head",head],["hhea",T.hhea],["hmtx",T.hmtx],["loca",loca],["maxp",T.maxp]],k=O.length;let e=12+16*k;const out=new Uint8Array(e+O.reduce((a,[,b])=>a+(b.length+3&~3),0)),w=dv(out);w.setUint32(0,65536);w.setUint16(4,k);w.setUint16(6,64);w.setUint16(8,2);w.setUint16(10,16*k-64);
+  O.forEach(([t,b],i)=>{const o=12+16*i;for(let j=0;j<4;j++)out[o+j]=t.charCodeAt(j);out.set(b,e);let s=0;for(let j=e;j<e+b.length;j+=4)s=s+w.getUint32(j)>>>0;w.setUint32(o+4,s);w.setUint32(o+8,e);w.setUint32(o+12,b.length);e+=b.length+3&~3});return out}

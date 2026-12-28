@@ -8,9 +8,11 @@ const GO="#e3a92b",GOL="#fbe6ae",VI="#8a5fb0",VIL="#dccbec",RO="#c8402f",BL="#3f
 const TINT=[GOL,BLL,GRL,VIL,ORL];
 // One tint per area, so that neighbours differ. of: area of every cell (null = none), w: cells in a row
 function faerbe(of,w){const nb=new Map(),C=new Map(),add=(a,b)=>{if(a==null||b==null||a===b)return;for(const[x,y]of[[a,b],[b,a]]){if(!nb.has(x))nb.set(x,new Set());nb.get(x).add(y)}};of.forEach((a,i)=>{if(i%w<w-1)add(a,of[i+1]);add(a,of[i+w])});for(const a of of){if(a==null||C.has(a))continue;let c=0;while([...(nb.get(a)||[])].some(b=>C.get(b)===c))c++;C.set(a,c)}return a=>TINT[C.get(a)%5]}
-const LVN={leicht:1,mittel:2,schwer:3},ZK=["k","n","m","g","x"],ZN={k:"klein",n:"klein",m:"mittel",g:"groß",x:"mega"};
+const LVN={leicht:1,mittel:2,schwer:3},ZK=["k","n","m","g","x"],ZN={k:$t("klein"),n:$t("klein"),m:$t("mittel##Größe"),g:$t("groß"),x:$t("mega")};
 // Name of a size: the grid, or a word where the grid says nothing
 const zName=(g,v,z)=>{const s=SPIELE[g].sz(v)[z];return g==="kazu"||g==="denki"?ZN[z]:g==="schiffe"?FLEETS[s][0]+"×"+FLEETS[s][0]:Array.isArray(s)?s[0]+"×"+s[1]:s+"×"+s};
+// The word on a gate of Schaltkreis, not wider than w. The key stays German, the pictures ask for it
+const baustein=(G,x,y,k,z,w)=>{const t={UND:$t("UND"),ODER:$t("ODER"),"NUR 1":$t("NUR 1")}[k]||k;G.tx(x,y,t,TXT.lang==="de"?z:Math.min(z,w/TW(t,1,"B")),{b:1})};
 const E={},eng=g=>E[g]||(E[g]=M[g]());
 const R32=()=>Math.floor(Math.random()*1e6)+1;
 const rngOf=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -26,9 +28,9 @@ const SPIELE={
 sudoku:{n:"Sudoku",c:8.4,
   sz:v=>v==="windoku"?{m:9}:v==="jigsaw"||v==="killer"?{k:6,m:9}:all4(6,9,12,16),foot:(v,s)=>[s,s],
   gen:(v,s,lv,r)=>eng("sudoku").generate(s,...({6:[2,3],9:[3,3],12:[3,4],16:[4,4]})[s],LVN[lv],r,9000,{mode:v}),
-  ziel:"Jede Ziffer einmal pro Zeile, Spalte und Block.",
-  schritte:[["Zeile","In jeder Zeile kommt jede Ziffer genau einmal vor."],["Spalte","In jeder Spalte kommt jede Ziffer genau einmal vor."],["Block","Und auch in jedem dick umrandeten Block genau einmal."]],
-  tipp:"In großen Rätseln geht es nach der 9 mit A, B, C weiter.",
+  ziel:$t("Jede Ziffer einmal pro Zeile, Spalte und Block."),
+  schritte:[[$t("Zeile"),$t("In jeder Zeile kommt jede Ziffer genau einmal vor.")],[$t("Spalte"),$t("In jeder Spalte kommt jede Ziffer genau einmal vor.")],[$t("Block"),$t("Und auch in jedem dick umrandeten Block genau einmal.")]],
+  tipp:$t("In großen Rätseln geht es nach der 9 mit A, B, C weiter."),
   draw(G,p,sol){const N=p.N,rc=i=>[i%N,i/N|0],SYM="123456789ABCDEFG",reg=i=>p.reg?p.reg[i]:(i/N/p.br|0)*N+(i%N/p.bc|0);
     if(p.mode==="windoku")for(const[a,b]of[[1,1],[1,5],[5,1],[5,5]])G.re(b,a,3,3,{f:fb(GOL,PALE)});
     if(BUNT&&p.mode==="jigsaw"){const T=faerbe([...p.reg],N);for(let i=0;i<N*N;i++)G.re(i%N,i/N|0,1.01,1.01,{f:T(p.reg[i])})}
@@ -50,8 +52,8 @@ sudoku:{n:"Sudoku",c:8.4,
 kakuro:{n:"Summen",c:7.5,
   sz:v=>v==="mal"?{k:[6,6],m:[9,9],g:[10,13]}:v==="pm"?{k:[6,6],m:[9,9],g:[10,13]}:all4([6,6],[9,9],[10,13],[12,16]),foot:(v,s)=>s,
   gen(v,s,lv,r){return eng("kakuro").generate(s[0],s[1],LVN[lv],r,8000,v)},
-  ziel:"Ziffern, die ihre Summe ergeben.",
-  schritte:[["Eintragen","In jedes weiße Feld kommt eine Ziffer von 1 bis 9."],["Summen","Rechts oben im grauen Feld steht die Summe der Felder rechts daneben, links unten die Summe der Felder darunter."],["Nichts doppelt","Innerhalb einer Reihe kommt keine Ziffer zweimal vor."]],
+  ziel:$t("Ziffern, die ihre Summe ergeben."),
+  schritte:[[$t("Eintragen"),$t("In jedes weiße Feld kommt eine Ziffer von 1 bis 9.")],[$t("Summen"),$t("Rechts oben im grauen Feld steht die Summe der Felder rechts daneben, links unten die Summe der Felder darunter.")],[$t("Nichts doppelt"),$t("Innerhalb einer Reihe kommt keine Ziffer zweimal vor.")]],
   draw(G,p,sol,v){const{W,H}=p,s=p.sol,m=p.mode||v,at=(x,y)=>x<W&&y<H?s[y*W+x]:0;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(s[i])continue;const run=(dx,dy)=>{const o=[];for(let a=x+dx,b=y+dy;at(a,b);a+=dx,b+=dy)o.push(at(a,b));return o},h=run(1,0),d=run(0,1),mul=(l,c)=>m==="mal"||m==="pm"&&c?l.reduce((a,b)=>a*b,1):l.reduce((a,b)=>a+b,0),hid=m==="hid"&&p.x?p.x[i]:0;
         G.re(x,y,1,1,{f:"#dedede"});if(h.length||d.length)G.ln(x,y,x+1,y+1,.022,MID);
@@ -64,8 +66,8 @@ kakuro:{n:"Summen",c:7.5,
 skyline:{n:"Hochhäuser",c:8.8,li:v=>v==="platz"?0:.75,
   sz:v=>v==="hex"?null:v==="luege"||v==="frei"||v==="sonne"||v==="park"||v==="platz"?{k:4,m:5,g:6}:all4(4,5,6,8),foot:(v,s)=>v==="platz"?[s,s]:[s+1.5,s+1.5],
   gen:(v,s,lv,r)=>eng("skyline").generate(v,s,LVN[lv],r,8000),
-  ziel:"Bau eine Stadt mit der richtigen Aussicht.",
-  schritte:[["Häuser bauen","In jedes Feld kommt ein Hochhaus. Seine Zahl sagt, wie viele Stockwerke es hat."],["Jede Höhe einmal","In jeder Zeile und Spalte kommt jede Höhe von 1 bis zur Breite des Feldes genau einmal vor."],["Aussicht","Eine Zahl am Rand sagt, wie viele Häuser du von dort siehst. Höhere verdecken niedrigere dahinter."]],
+  ziel:$t("Bau eine Stadt mit der richtigen Aussicht."),
+  schritte:[[$t("Häuser bauen"),$t("In jedes Feld kommt ein Hochhaus. Seine Zahl sagt, wie viele Stockwerke es hat.")],[$t("Jede Höhe einmal"),$t("In jeder Zeile und Spalte kommt jede Höhe von 1 bis zur Breite des Feldes genau einmal vor.")],[$t("Aussicht"),$t("Eine Zahl am Rand sagt, wie viele Häuser du von dort siehst. Höhere verdecken niedrigere dahinter.")]],
   draw(G,p,sol){const N=p.N,m=p.mode,o=m==="platz"?0:.75;G.at(o,o,()=>{
       if(m==="diag"){G.ln(0,0,N,N,.09,fb("#f6d88a",PALE));G.ln(N,0,0,N,.09,fb("#f6d88a",PALE))}
       grid(G,0,0,N,N);
@@ -81,8 +83,8 @@ michi:{n:"Zahlenweg",c:8,
   sz:v=>v==="waben"?all4([4,5],[6,7],[7,10],[9,13]):v==="ring"?all4([5,6],[6,7],[8,11],[10,14]):v==="springer"?{k:[5,5],m:[6,6],g:[7,9]}:v==="wegweiser"?{k:[4,4],m:[5,5],g:[6,7]}:all4([5,5],[7,7],[8,10],[10,13]),
   foot:(v,s)=>v==="waben"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:s,
   gen:(v,s,lv,r)=>eng("michi").generate(v,s,lv,r),
-  ziel:"Ein Weg durch alle Felder, Zahl für Zahl.",
-  schritte:[["Alle Zahlen","Trage alle Zahlen ein, von der 1 bis zur größten. Jede kommt genau einmal vor."],["Nachbarn","Aufeinanderfolgende Zahlen liegen direkt nebeneinander oder übereinander."],["Anfang und Ende","Die erste und die letzte Zahl sind eingekreist, wenn sie schon dastehen."]],
+  ziel:$t("Ein Weg durch alle Felder, Zahl für Zahl."),
+  schritte:[[$t("Alle Zahlen"),$t("Trage alle Zahlen ein, von der 1 bis zur größten. Jede kommt genau einmal vor.")],[$t("Nachbarn"),$t("Aufeinanderfolgende Zahlen liegen direkt nebeneinander oder übereinander.")],[$t("Anfang und Ende"),$t("Die erste und die letzte Zahl sind eingekreist, wenn sie schon dastehen.")]],
   draw(G,p,sol){const g=p.g||(p.g=eng("michi").board(p.mode,p.size,p.hole?new Set(p.hole):null)),W=p.size[0],H=p.size[1],P=g.P.map(([x,y])=>g.hex?[x+.5+(y&1?.5:0),y*S3/2+1/S3]:[x+.5,y+.5]),L0=p.len[0],two=p.mode==="zwei",giv=new Set(p.given),lab=k=>two&&k>=L0?k-L0+1:k+1,at=[];p.sv.forEach((c,k)=>at[c]=k);
     if(g.hex)P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.03}));
     else{if(p.hole){const S=new Set(p.hole);for(let i=0;i<W*H;i++)if(S.has(i))G.re(i%W,i/W|0,1,1,{f:"#5a5a5a"})}grid(G,0,0,W,H)}
@@ -96,8 +98,8 @@ michi:{n:"Zahlenweg",c:8,
 kakurasu:{n:"Gewichte",c:8,li:()=>.75,
   sz:v=>v==="stapel"?all4([4,4],[5,5],[6,6],[7,7]):all4([5,5],[6,6],[8,8],[10,10]),foot:(v,s)=>[s[0]+(v==="farben"?2.7:1.9),s[1]+(v==="farben"?2.7:1.9)],
   gen:(v,s,lv,r)=>eng("kakurasu").gen(v,s,lv,r),
-  ziel:"Setze Gewichte, bis jede Summe stimmt.",
-  schritte:[["Gewichte setzen","Fülle Felder aus. Jedes gefüllte Feld ist ein Gewicht."],["Was es zählt","In seiner Zeile zählt es so viel wie die Zahl oben in seiner Spalte, in seiner Spalte so viel wie die Zahl links in seiner Zeile."],["Summen","Im Kreis rechts und unten steht, wie viel zusammenkommen muss."]],
+  ziel:$t("Setze Gewichte, bis jede Summe stimmt."),
+  schritte:[[$t("Gewichte setzen"),$t("Fülle Felder aus. Jedes gefüllte Feld ist ein Gewicht.")],[$t("Was es zählt"),$t("In seiner Zeile zählt es so viel wie die Zahl oben in seiner Spalte, in seiner Spalte so viel wie die Zahl links in seiner Zeile.")],[$t("Summen"),$t("Im Kreis rechts und unten steht, wie viel zusammenkommen muss.")]],
   draw(G,p,sol){const[w,h]=p.size,o=.75,sg=x=>x<0?"−"+-x:String(x),two=p.mode==="farben";G.at(o,o,()=>{
       for(const c of p.mul||[]){const x=c%w,y=c/w|0;G.re(x,y,1,1,{f:fb(GOL,PALE)});G.tx(x+.93,y+.2,"×2",.26,{a:"e",b:1})}
       grid(G,0,0,w,h);
@@ -112,8 +114,8 @@ bruecken:{n:"Brücken",c:7.2347,
   gen(v,s,lv,r){const B=eng("bruecken");let p=null;const make=()=>{if(v!=="classic")return B.generateV(v,s[0],s[1],lv);const q=B.HashiCore.generate(s[0],s[1],lv,(Math.random()*2**32)>>>0);return q};
     for(let k=0;k<6&&!p;k++){try{p=make()}catch(e){}}if(!p)return null;
     if(p.solution&&!p.lines)p={...p,mode:"classic"};return paperBridges(B,p)},
-  ziel:"Verbinde alle Inseln.",
-  schritte:[["Zählen","Die Zahl auf einer Insel sagt, wie viele Brücken dort enden."],["Bauen","Brücken laufen waagerecht oder senkrecht, höchstens zwei zwischen zwei Inseln."],["Verbinden","Brücken kreuzen sich nicht, und am Ende hängen alle Inseln zusammen."]],
+  ziel:$t("Verbinde alle Inseln."),
+  schritte:[[$t("Zählen"),$t("Die Zahl auf einer Insel sagt, wie viele Brücken dort enden.")],[$t("Bauen"),$t("Brücken laufen waagerecht oder senkrecht, höchstens zwei zwischen zwei Inseln.")],[$t("Verbinden"),$t("Brücken kreuzen sich nicht, und am Ende hängen alle Inseln zusammen.")]],
   draw(G,p,sol){const W=p.w,H=p.h;const R=p.mode==="ring",e=R?1.07:.72;G.re(R?.35:0,R?.35:0,W+.44,H+.44,{s:INK,w:.0415});G.at(e,e,()=>{const q=R?.72:0;
       for(let x=0;x<W;x++)G.ln(x,-q,x,H-1+q,.02,"#9a9a9a",[.02,.085]);for(let y=0;y<H;y++)G.ln(-q,y,W-1+q,y,.02,"#9a9a9a",[.02,.085]);
       if(R){for(let x=0;x<W;x++){G.ln(x,-.79,x,-1.06,.03,"#555555");G.ln(x,H-.21,x,H+.06,.03,"#555555")}for(let y=0;y<H;y++){G.ln(-.79,y,-1.06,y,.03,"#555555");G.ln(W-.21,y,W+.06,y,.03,"#555555")}}
@@ -129,8 +131,8 @@ slitherlink:{n:"Rundweg",c:7.4,
   sz:v=>v==="waben"?{k:[4,5],m:[5,6],g:[6,9]}:v==="fliesen"?{k:[3,4],m:[4,4],g:[4,6]}:v==="two"?{k:[6,6],m:[8,8],g:[10,12]}:all4([6,6],[8,8],[10,12],[14,18]),
   foot(v,s){const g=eng("slitherlink").board({mode:v,size:s,big:[],an:[]}),k=v==="waben"?1.3:v==="fliesen"?1.15:1;return[g.W*k+.2,g.H*k+.2]},
   gen:(v,s,lv,r)=>eng("slitherlink").generate(v,s,lv,r,s[0]*s[1]>150?5000:3000),
-  ziel:"Ein Weg, der wieder am Anfang ankommt.",
-  schritte:[["Ein Weg","Zeichne einen einzigen geschlossenen Weg von Punkt zu Punkt."],["Keine Kreuzung","Er kreuzt und verzweigt sich nirgends."],["Zahlen","Eine Zahl sagt, an wie vielen Seiten ihres Feldes der Weg entlangläuft. Bei Feldern ohne Zahl ist das offen."]],
+  ziel:$t("Ein Weg, der wieder am Anfang ankommt."),
+  schritte:[[$t("Ein Weg"),$t("Zeichne einen einzigen geschlossenen Weg von Punkt zu Punkt.")],[$t("Keine Kreuzung"),$t("Er kreuzt und verzweigt sich nirgends.")],[$t("Zahlen"),$t("Eine Zahl sagt, an wie vielen Seiten ihres Feldes der Weg entlangläuft. Bei Feldern ohne Zahl ist das offen.")]],
   draw(G,p,sol){const g=eng("slitherlink").board(p),k=p.mode==="waben"?1.3:p.mode==="fliesen"?1.15:1,X=v=>v*k+.1,V=g.V.map(([x,y])=>[X(x),X(y)]);
     const ln=(e,w,c,d)=>{const[a,b]=g.E[e];G.ln(V[a][0],V[a][1],V[b][0],V[b][1],w,c,d)};
     g.E.forEach((_,e)=>ln(e,.02,"#d0d0d0"));
@@ -145,8 +147,8 @@ slitherlink:{n:"Rundweg",c:7.4,
 senro:{n:"Gleise",c:7.8,li:()=>.7,
   sz:v=>all4([6,6],[8,8],[9,11],[11,14]),foot:(v,s)=>[s[0]+1.4,s[1]+1.4],
   gen:(v,s,lv,r)=>eng("senro").generate(v,s,lv,r,9000),
-  ziel:"Verlege das Gleis von A nach B.",
-  schritte:[["Gleis verlegen","Ein durchgehendes Gleis führt von A nach B, geradeaus oder in Kurven. Es kreuzt und verzweigt sich nicht."],["Zahlen am Rand","Sie sagen, auf wie vielen Feldern der Zeile oder Spalte ein Gleis liegt. A und B zählen mit."],["Anfangen","Einige Gleisstücke sind schon verlegt."]],
+  ziel:$t("Verlege das Gleis von A nach B."),
+  schritte:[[$t("Gleis verlegen"),$t("Ein durchgehendes Gleis führt von A nach B, geradeaus oder in Kurven. Es kreuzt und verzweigt sich nicht.")],[$t("Zahlen am Rand"),$t("Sie sagen, auf wie vielen Feldern der Zeile oder Spalte ein Gleis liegt. A und B zählen mit.")],[$t("Anfangen"),$t("Einige Gleisstücke sind schon verlegt.")]],
   draw(G,p,sol){const W=p.w,H=p.h,DX=[0,1,0,-1],DY=[-1,0,1,0];G.at(.7,.7,()=>{
       grid(G,0,0,W,H);p.cols.forEach((n,x)=>G.tx(x+.5,-.36,n==null?"?":String(n),.46,{b:1}));p.rows.forEach((n,y)=>G.tx(-.36,y+.5,n==null?"?":String(n),.46,{b:1}));
       const tr=(c,m,k)=>{if(!m)return;const x=c%W+.5,y=(c/W|0)+.5,ds=[0,1,2,3].filter(d=>m>>d&1),rail=(P)=>{G.po(P,{s:k,w:.3,open:1});G.po(P,{s:WHITE,w:.19,open:1});for(let t=1;t<P.length;t+=2){const[a,b]=P[t-1],[u,w]=P[t],l=Math.hypot(u-a,w-b)||1,nx=-(w-b)/l*.2,ny=(u-a)/l*.2;G.ln(u-nx,w-ny,u+nx,w+ny,.05,k)}},pt=(d,q)=>[x+DX[d]*q,y+DY[d]*q],curve=(a,b)=>{const P=[];for(let i=0;i<=8;i++){const t=i/8,u=1-t,A=pt(a,.5),B=pt(b,.5);P.push([u*u*A[0]+2*u*t*x+t*t*B[0],u*u*A[1]+2*u*t*y+t*t*B[1]])}return P};
@@ -163,8 +165,8 @@ schiffe:{n:"Schiffe",c:7.4,li:v=>v==="colors"?1.8:1,
   foot(v,s){const z=FLEETS[s][0];return[z+(v==="colors"?1.8:1),z+1+(v==="colors"?.8:0)+(v==="secret"?.3:FLEET_H(v,s))]},
   gen(v,s,lv){const[z,f]=FLEETS[s];let p=null;for(let k=0;k<4;k++){p=eng("schiffe").makePuzzle(z,f,{leicht:"Leicht",mittel:"Mittel",schwer:"Schwer"}[lv],v==="classic"?undefined:v);if(p&&p.uniq)break}if(!p||!p.uniq)return null;
     return{mode:v,z,s,S:[...p.S],T:[...p.T],R:p.R,C:p.C,giv:[...p.giv],rf:[...p.rf||[]],son:[...p.son||[]],arw:[...p.arw||[]],hr:p.hr,hc:p.hc,r2:p.r2,c2:p.c2,shp:p.shp,fl:p.fl||f,mx:p.mx||f[0]}},
-  ziel:"Finde die versteckte Flotte.",
-  schritte:[["Zahlen am Rand","Sie sagen, wie viele Schiffsfelder in jeder Zeile und Spalte liegen."],["Abstand","Schiffe liegen gerade und berühren sich nicht, auch nicht schräg."],["Flotte","Unter dem Spielfeld siehst du, welche Schiffe versteckt sind."],["Hinweise","Rund ist ein Ende, eckig ein Mittelstück, ein Kreis ein einzelnes Boot."]],
+  ziel:$t("Finde die versteckte Flotte."),
+  schritte:[[$t("Zahlen am Rand"),$t("Sie sagen, wie viele Schiffsfelder in jeder Zeile und Spalte liegen.")],[$t("Abstand"),$t("Schiffe liegen gerade und berühren sich nicht, auch nicht schräg.")],[$t("Flotte"),$t("Unter dem Spielfeld siehst du, welche Schiffe versteckt sind.")],[$t("Hinweise"),$t("Rund ist ein Ende, eckig ein Mittelstück, ein Kreis ein einzelnes Boot.")]],
   draw(G,p,sol){const z=p.z,two=p.mode==="colors",o=two?1.8:1,oy=two?1.8:1;G.at(o,oy,()=>{
       for(const i of p.rf)G.po([[-1,.5],[-.75,-.35],[-.1,-.82],[.62,-.55],[1,.2],[.6,.74],[-.45,.8]].map(([a,b])=>[i%z+.5+a*.33,(i/z|0)+.5+b*.33]),{f:"#737373"});
       const pc=(i,c)=>{const x=i%z,y=i/z|0,t=p.T[i];piece(G,x,y,t,c)},g=new Set(p.giv);
@@ -181,8 +183,8 @@ hanjie:{n:"Nonogramm",c:4.9,li:(v,s)=>v==="mosaik"?0:SPIELE.hanjie.foot(v,s)[0]-
   gen(v,s,lv,r,seen){const z={7:"klein",10:"mittel",15:"gross",20:"mega"}[s];// The seed of a job is a multiple of 1212 plus 101 for every puzzle before it on the page: make those first and avoid their motifs
     const n=Math.floor(r%1212/101),av=(seen||[]).slice(),one=r=>{for(let k=0;k<40;k++){const p=eng("hanjie").generate(v,z,lv,rngOf(r+k*977),av);if(!p)return null;if(v==="mosaik")return p;const[w,h]=this.foot(v,s),[a,b]=clueRoom(p);if(a<=w-s+.01&&b<=h-s+.01){delete p.L;return p}}return null};
     for(let i=n;i>0;i--){const q=one(r-101*i);if(q&&q.id!=null)av.push(q.id)}return one(r)},
-  ziel:"Male Felder aus, bis ein Bild entsteht.",
-  schritte:[["Zahlen lesen","Sie sagen der Reihe nach, wie lang die ausgemalten Blöcke in der Zeile oder Spalte sind."],["Ein Block","Eine 3 steht für drei ausgemalte Felder nebeneinander."],["Lücke","Zwischen zwei Blöcken liegt mindestens ein leeres Feld."]],
+  ziel:$t("Male Felder aus, bis ein Bild entsteht."),
+  schritte:[[$t("Zahlen lesen"),$t("Sie sagen der Reihe nach, wie lang die ausgemalten Blöcke in der Zeile oder Spalte sind.")],[$t("Ein Block"),$t("Eine 3 steht für drei ausgemalte Felder nebeneinander.")],[$t("Lücke"),$t("Zwischen zwei Blöcken liegt mindestens ein leeres Feld.")]],
   draw(G,p,sol,v,s){const w=p.w,h=p.h,mo=p.mode==="mosaik",f=mo?[w,h]:SPIELE.hanjie.foot(p.mode,w),ox=f[0]-w,oy=f[1]-h,hc=k=>fb(HC[p.pal[k-1]],HG[k-1]),col=k=>p.k>1?hc(k):sol?"#3a3a3a":INK;G.at(ox,oy,()=>{
       if(!mo){for(let j=0;j<h;j++)if(j%2)G.re(-ox,j,ox,1,{f:"#f1f1f1"});for(let i=0;i<w;i++)if(i%2)G.re(i,-oy,1,oy,{f:"#f1f1f1"})}
       if(sol)p.v.forEach((k,i)=>k&&G.re(i%w,i/w|0,1,1,{f:mo?fb("#f6d88a","#c9c9c9"):col(k)}));
@@ -195,8 +197,8 @@ hanjie:{n:"Nonogramm",c:4.9,li:(v,s)=>v==="mosaik"?0:SPIELE.hanjie.foot(v,s)[0]-
 akari:{n:"Lampen",c:7.5,
   sz:v=>v==="waben"?{k:[5,6],m:[7,8],g:[8,11]}:all4([6,6],[8,8],[9,12],[12,16]),foot(v,s){const g=eng("akari").grid({mode:v,size:s});return[g.W,g.H]},
   gen:(v,s,lv,r)=>eng("akari").gen(v,s,lv,r),
-  ziel:"Mach jedes freie Feld hell.",
-  schritte:[["Licht","Eine Lampe leuchtet waagerecht und senkrecht bis zur nächsten Mauer."],["Nicht blenden","Keine Lampe darf eine andere anleuchten."],["Zahlen","Sie sagen, wie viele Lampen direkt an der Mauer stehen. Mauern ohne Zahl verraten nichts."]],
+  ziel:$t("Mach jedes freie Feld hell."),
+  schritte:[[$t("Licht"),$t("Eine Lampe leuchtet waagerecht und senkrecht bis zur nächsten Mauer.")],[$t("Nicht blenden"),$t("Keine Lampe darf eine andere anleuchten.")],[$t("Zahlen"),$t("Sie sagen, wie viele Lampen direkt an der Mauer stehen. Mauern ohne Zahl verraten nichts.")]],
   draw(G,p,sol){const g=eng("akari").grid(p),S=new Set(p.walls),D="#4a4a4a";
     if(g.hex)g.P.forEach(([x,y],c)=>G.po(hexPts(x,y,1/S3),{f:S.has(c)?D:WHITE,s:S.has(c)?D:"#8b8b8b",w:.03}));else{p.walls.forEach(c=>G.re(c%g.w,c/g.w|0,1,1,{f:D}));grid(G,0,0,g.w,g.h)}
     if(p.mode==="randlos")for(let i=0;i<g.w;i++){} 
@@ -208,8 +210,8 @@ akari:{n:"Lampen",c:7.5,
 tentai:{n:"Galaxien",c:7.5,
   sz:v=>v==="waben"?{k:[5,6],m:[7,8]}:all4([6,6],[8,8],[9,11],[11,14]),foot(v,s){return v==="waben"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:s},
   gen:(v,s,lv,r)=>eng("tentai").gen(v,s,lv,r),
-  ziel:"Teile das Feld in Galaxien auf.",
-  schritte:[["Grenzen ziehen","Zeichne Grenzen auf den Linien ein, bis das ganze Feld aufgeteilt ist."],["Ein Stern","Jede Galaxie ist ein zusammenhängendes Stück mit genau einem Stern in der Mitte."],["Auf den Kopf","Dreht man eine Galaxie um ihren Stern auf den Kopf, sieht sie genauso aus."]],
+  ziel:$t("Teile das Feld in Galaxien auf."),
+  schritte:[[$t("Grenzen ziehen"),$t("Zeichne Grenzen auf den Linien ein, bis das ganze Feld aufgeteilt ist.")],[$t("Ein Stern"),$t("Jede Galaxie ist ein zusammenhängendes Stück mit genau einem Stern in der Mitte.")],[$t("Auf den Kopf"),$t("Dreht man eine Galaxie um ihren Stern auf den Kopf, sieht sie genauso aus.")]],
   draw(G,p,sol){const w=eng("tentai").view(p),B=w.B,C=B.C,ed=(i,k)=>[C[i].v[k],C[i].v[(k+1)%C[i].v.length]],near=(a,b)=>Math.abs(a-b)<.01;
     if(sol&&p.mode!=="farbe"){const sh=["#ffffff","#ededed","#dadada","#f6f6f6"],nb=p.stars.map(()=>new Set());p.sol.forEach((s,i)=>B.nb[i].forEach(u=>p.sol[u]!==s&&nb[s].add(p.sol[u])));const cc=[];p.stars.forEach((_,s)=>{let c=0;while([...nb[s]].some(t=>cc[t]===c))c++;cc[s]=c});C.forEach((c,i)=>G.po(c.v,{f:BUNT?TINT[cc[p.sol[i]]%5]:sh[cc[p.sol[i]]%4]}))}
     if(p.holes)for(const h of p.holes)G.re(h%p.size[0],h/p.size[0]|0,1,1,{f:"#3a3a3a"});
@@ -227,8 +229,8 @@ tentai:{n:"Galaxien",c:7.5,
 kagami:{n:"Spiegel",c:8,li:v=>v==="randlos"?0:.85,
   sz:v=>v==="waben"?{k:[4,5],m:[6,7],g:[7,10]}:v==="raeume"?{k:[5,5],m:[7,7]}:all4([5,5],[7,7],[8,10],[10,13]),foot(v,s){const g=eng("kagami").board({mode:v,size:s}),e=v==="randlos"?0:1.7;return[g.W+e,g.H+e]},
   gen(v,s,lv,r){return eng("kagami").generate(v,s,lv,r,{ms:9000})},
-  ziel:"Lenke das Licht von der Lampe zur Flagge.",
-  schritte:[["Licht","Es läuft von der Lampe geradeaus. An einem Spiegel biegt es im rechten Winkel ab."],["Spiegel","Zeichne sie schräg in die Kreise, wie / oder wie \\. Kommt das Licht nie vorbei, bleibt der Kreis leer."],["Ziel","Das Licht trifft jeden Brillanten und kommt bei der Flagge heraus."]],
+  ziel:$t("Lenke das Licht von der Lampe zur Flagge."),
+  schritte:[[$t("Licht"),$t("Es läuft von der Lampe geradeaus. An einem Spiegel biegt es im rechten Winkel ab.")],[$t("Spiegel"),$t("Zeichne sie schräg in die Kreise, wie / oder wie \\. Kommt das Licht nie vorbei, bleibt der Kreis leer.")],[$t("Ziel"),$t("Das Licht trifft jeden Brillanten und kommt bei der Flagge heraus.")]],
   draw(G,p,sol){const K=eng("kagami"),g=K.board(p),o=g.wrap?0:.85,dir=d=>g.hex?[Math.cos(d*Math.PI/3),Math.sin(d*Math.PI/3)]:[[1,0],[0,1],[-1,0],[0,-1]][d],fix=new Map(p.fix||[]),spl=new Set(p.spl||[]);G.at(o,o,()=>{
       if(g.hex)g.P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#9a9a9a",w:.025}));else grid(G,0,0,g.w,g.h);
       if(p.room){p.room.forEach((r,c)=>{const x=c%g.w,y=c/g.w|0;if(x<g.w-1&&p.room[c+1]!==r)G.ln(x+1,y,x+1,y+1,.08,INK);if(y<g.h-1&&p.room[c+g.w]!==r)G.ln(x,y+1,x+1,y+1,.08,INK)})}
@@ -247,24 +249,24 @@ kagami:{n:"Spiegel",c:8,li:v=>v==="randlos"?0:.85,
 denki:{n:"Schaltkreis",c:9.8,
   sz:v=>all4([4,4],[5,6],[6,8],[7,10]),foot:(v,s)=>[s[0]*1.35+(v==="ring"?1.3:.1),s[1]*1.35-.12+(v==="zaehl"?.5:0)],
   gen:(v,s,lv,r)=>eng("denki").generate(v,s,lv,r),
-  ziel:"Stell die Schalter richtig.",
-  schritte:[["Schalter","Strom fließt von unten nach oben. Schreibe in jeden Schalter 1 für an oder 0 für aus."],["Bausteine","UND gibt Strom weiter, wenn beide Leitungen darunter Strom führen, ODER, wenn mindestens eine Strom führt."],["Punkte","Ein voller Punkt am Baustein heißt: Hier kommt Strom heraus. Ein leerer: Hier kommt keiner."]],
+  ziel:$t("Stell die Schalter richtig."),
+  schritte:[[$t("Schalter"),$t("Strom fließt von unten nach oben. Schreibe in jeden Schalter 1 für an oder 0 für aus.")],[$t("Bausteine"),$t("UND gibt Strom weiter, wenn beide Leitungen darunter Strom führen, ODER, wenn mindestens eine Strom führt.")],[$t("Punkte"),$t("Ein voller Punkt am Baustein heißt: Hier kommt Strom heraus. Ein leerer: Hier kommt keiner.")]],
   draw(G,p,sol){const k=1.35,[n,h]=p.size,oy=p.mode==="zaehl"?.5:0,X=q=>q.x*k+k/2+(p.mode==="ring"?.35:.05),Y=q=>oy+.4+(h-1-q.r)*k+.42;
     const pair=new Map();(p.pairs||[]).forEach(([a,b],i)=>{pair.set(a,LET[i]);pair.set(b,LET[i])});
     p.N.forEach((q,i)=>{if(q.k==="S")return;for(const[s,j,v]of[[-1,q.a,q.ia],[1,q.b,q.ib]]){const a=p.N[j],x1=X(q)+s*.24,y1=Y(q)+.3;let x2=X(a),y2=Y(a)-.36;const on=sol&&p.sv[j];const w=on?.09:.035,c=on?fb("#d99a14",INK):"#777777";
         if(Math.abs(q.x-a.x)>1){const e=q.x<a.x?-1:1,WW=n*k+1.22,b=e<0?.08:WW;G.ln(x1,y1,b,(y1+y2)/2-.05,w,c);G.ln(e<0?WW:.08,(y1+y2)/2-.05,x2,y2,w,c)}else G.ln(x1,y1,x2,y2,w,c);
         if(v){const t=.45;G.ci(x1+(Math.abs(q.x-a.x)>1?-Math.sign(a.x-q.x)*.18:(x2-x1)*t),y1+(y2-y1)*(Math.abs(q.x-a.x)>1?.3:t),.1,{f:INK,s:WHITE,w:.04})}}});
     p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
-      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)G.tx(x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,{b:1});if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
+      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
     if(p.sum!=null)G.tx(.1,.2,"Schalter an: "+p.sum,.34,{a:"s",b:1})}},
 to:{n:"Zehnerpaare",c:8,
   sz:v=>v==="schraeg"?{k:[4,5],m:[6,7],g:[8,10]}:all4([4,5],[6,7],[8,10],[9,12]),foot:(v,s)=>v==="hex"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="summe"||v==="mal"?.9:0)],
   gen:(v,s,lv,r)=>eng("to").gen(v,s,lv,r),
-  ziel:"Räume das Feld leer.",
-  schritte:[["Paare","Streiche immer zwei Zahlen durch, die zusammen 10 ergeben, bis das Feld leer ist."],["Freie Sicht","Die zwei stehen in derselben Zeile oder Spalte. Dazwischen liegen nur leere oder durchgestrichene Felder."]],
-  tipp:"In der Lösung sagt die kleine Zahl, als wievieltes Paar du sie streichst.",
+  ziel:$t("Räume das Feld leer."),
+  schritte:[[$t("Paare"),$t("Streiche immer zwei Zahlen durch, die zusammen 10 ergeben, bis das Feld leer ist.")],[$t("Freie Sicht"),$t("Die zwei stehen in derselben Zeile oder Spalte. Dazwischen liegen nur leere oder durchgestrichene Felder.")]],
+  tipp:$t("In der Lösung sagt die kleine Zahl, als wievieltes Paar du sie streichst."),
   draw(G,p,sol){const hex=p.mode==="hex",oy=p.mode==="summe"||p.mode==="mal"?.9:0,P=p.v.map((_,i)=>{const x=i%p.C,y=i/p.C|0;return hex?[x+.5+(y&1?.5:0),y*S3/2+1/S3]:[x+.5,y+.5]});
-    if(oy)G.tx(0,.38,(p.op==="x"?"Produkt ":"Summe ")+p.t,.5,{b:1,a:"s"});
+    if(oy)G.tx(0,.38,p.op==="x"?$t("Produkt {a}",{a:p.t}):$t("Summe {a}",{a:p.t}),.5,{b:1,a:"s"});
     G.at(0,oy,()=>{if(sol)p.sol.forEach(([a,b])=>{const[x,y]=P[a],[u,v]=P[b];if(p.mode==="rund"){const e=eng("to").geo("classic",p.C,p.R).paths;const ok=x===u||y===v;if(!ok)return}G.ln(x,y,u,v,.1,fb("#f6d88a","#dedede"))});
       if(hex)P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#8b8b8b",w:.03}));else grid(G,0,0,p.C,p.R);
       const nr=[];if(sol)p.sol.forEach(([a,b],k)=>nr[a]=nr[b]=k+1);
@@ -274,14 +276,14 @@ kazu:{n:"Zielzahl",c:8,
   sz:v=>v==="zeichen"||v==="kette"?{k:"klein",m:"mittel",g:"gross"}:all4("klein","mittel","gross","mega"),
   foot(v,s){const T=v==="kette"?{klein:2,mittel:3,gross:4}[s]:v==="zeichen"?{klein:1,mittel:1,gross:2}[s]:{klein:1,mittel:1,gross:2,mega:3}[s];return v==="zeichen"?[s==="klein"?6.4:8.4,T*1.5+.2]:[s==="klein"?6.4:7.4,(s==="gross"||s==="mega"||false?2.5:1.3)+T*(s==="klein"?3.7:s==="mittel"?5.25:4.4)]},
   gen:(v,s,lv,r)=>eng("kazu").generate(s,LVN[lv],v,r),
-  ziel:"Rechne dich genau zum Ziel.",
-  schritte:[["Zahlen","Jede Zahl im Kasten darfst du nur einmal benutzen, auch bei mehreren Zielen. Es dürfen Zahlen übrig bleiben."],["Rechnen","Erlaubt sind Plus, Minus, Mal und Geteilt. Jedes Ergebnis ist eine ganze Zahl über 0, mit der du weiterrechnen darfst."],["Aufschreiben","In jede Zeile kommt ein Rechenschritt."]],
+  ziel:$t("Rechne dich genau zum Ziel."),
+  schritte:[[$t("Zahlen"),$t("Jede Zahl im Kasten darfst du nur einmal benutzen, auch bei mehreren Zielen. Es dürfen Zahlen übrig bleiben.")],[$t("Rechnen"),$t("Erlaubt sind Plus, Minus, Mal und Geteilt. Jedes Ergebnis ist eine ganze Zahl über 0, mit der du weiterrechnen darfst.")],[$t("Aufschreiben"),$t("In jede Zeile kommt ein Rechenschritt.")]],
   draw(G,p,sol,v,s){const[W]=SPIELE.kazu.foot(p.mode,s),sg={"+":"+","-":"−","*":"·","/":":"};
     if(p.rows){let q=0,g=0;p.T.forEach((t,r)=>{const n=p.rows[r],N=p.N.slice(q,q+n);q+=n;const w=W/(n*2),y=r*1.5+.7;N.forEach((a,i)=>{G.tx((i*2+.45)*w,y,String(a),.5,{b:1});if(i<n-1){const x=(i*2+1.42)*w;G.re(x-.26,y-.28,.52,.56,{s:MID,w:.03,r:.08});if(sol)G.tx(x,y,sg[p.sg[g]],.46,{});g++}});G.tx((n*2-1+.35)*w,y,"= "+t,.5,{b:1})});return}
     const C=p.N.length>6?Math.ceil(p.N.length/2):p.N.length,cw=Math.min(1.18,W/C),rows=Math.ceil(p.N.length/C);
     p.N.forEach((a,i)=>{const x=(i%C)*cw,y=(i/C|0)*1.1;G.re(x+.04,y+.05,cw-.1,.95,{s:INK,w:.035,r:.14});G.tx(x+cw/2,y+.53,String(a),String(a).length>2?.4:.5,{b:1})});
     const room=SPIELE.kazu.foot(p.mode,s)[1]-rows*1.1-.2,T=p.T.length,h=room/T;let q=0;
-    p.T.forEach((t,r)=>{const y=rows*1.1+.2+r*h;G.re(0,y+.05,W,.8,{f:fb(GOL,"#ececec"),r:.12});G.tx(.2,y+.46,"Ziel",.36,{a:"s"});G.tx(W-.2,y+.46,String(t),.54,{b:1,a:"e"});
+    p.T.forEach((t,r)=>{const y=rows*1.1+.2+r*h;G.re(0,y+.05,W,.8,{f:fb(GOL,"#ececec"),r:.12});G.tx(.2,y+.46,$t("Ziel##Zahl"),.36,{a:"s"});G.tx(W-.2,y+.46,String(t),.54,{b:1,a:"e"});
       if(!r&&(p.no||p.max)){G.tx(W/2-.2,y+.46,p.no?"ohne "+({"+":"Plus","-":"Minus","*":"Mal"})[p.no]:"höchstens "+p.max+" Schritte",.3,{})}
       const L=Math.max(1,Math.floor((h-1)/.82));let st=[];if(sol)while(q<p.sol.length){st.push(p.sol[q]);if(p.sol[q++][3]===t)break}
       for(let k=0;k<L;k++){const yy=y+.95+(k+1)*.82-.12;G.ln(0,yy,W,yy,.022,SOFT)}
@@ -299,7 +301,7 @@ const FLEET_H=(v,s)=>v==="tetris"?s?2.6:2.2:1.7;
 function piece(G,x,y,t,c){const m=.08,cx=x+.5,cy=y+.5,r=.42;if(t===2)return G.ci(cx,cy,r-.02,{f:c});if(t===3||t===1||t===8)return G.re(x+m,y+m,1-2*m,1-2*m,{f:c});
   // rounded end: 4 up, 5 right, 6 down, 7 left
   const a0={4:Math.PI,5:-Math.PI/2,6:0,7:Math.PI/2}[t],P=[];for(let k=0;k<=12;k++){const a=a0+k*Math.PI/12;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}const[u,w]={4:[0,r],5:[-r,0],6:[0,-r],7:[r,0]}[t],n=P.length-1;P.push([P[n][0]+u,P[n][1]+w],[P[0][0]+u,P[0][1]+w]);G.po(P,{f:c})}
-function fleet(G,p,y){const z=p.z;if(p.mode==="secret"){G.tx(z/2,y+.05,"Längstes Schiff: "+p.mx+" Felder",.4,{});return}
+function fleet(G,p,y){const z=p.z;if(p.mode==="secret"){G.tx(z/2,y+.05,$n(p.mx,"Längstes Schiff: {n} Feld","Längstes Schiff: {n} Felder"),.4,{});return}
   const k=.44,two=p.mode==="colors",n0=Math.ceil(p.fl.length/2);let L=p.shp?p.shp:p.fl.map(l=>Array.from({length:l},(_,i)=>[0,i]));
   const T=L.map((s,i)=>({s:s.map(([a,b])=>p.shp&&Math.max(...s.map(q=>q[0]))>Math.max(...s.map(q=>q[1]))?[b,a]:[a,b]),c:two?i>=flSplit(p.fl)?fb(VI,"#9a9a9a"):fb(GO,INK):INK}));if(!two)T.sort((a,b)=>b.s.length-a.s.length);
   let x=0,row=0,hh=0;const rows=[[]];for(const t of T){const w=(Math.max(...t.s.map(q=>q[1]))+1)*k,h=(Math.max(...t.s.map(q=>q[0]))+1)*k;if(x+w>z+.01){x=0;rows.push([])}rows[rows.length-1].push({...t,x,w,h});x+=w+.32}

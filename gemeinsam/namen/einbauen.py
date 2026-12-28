@@ -22,7 +22,7 @@ def sub(pat, rep, s):
 
 
 pages = [(R / 'index.html', '')]
-for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists()):
+for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists() and p.name != 'creator'):
     f = d / 'src' / f'{d.name}.html'
     pages.append((f if f.exists() else d / f'{d.name}.html', d.name))
 for f, cur in pages:
@@ -43,4 +43,11 @@ for f, cur in pages:
             s = re.sub(r'(<span data-nm="%s">)[^<]*' % g, lambda m: m[1] + plain(g), s)
     i = s.index(M) if M in s else s.index(C)  # gemeinsam/melden/ uses the names, so it stands below them
     f.write_text(s[:i] + new.replace('CUR_', cur) + s[i:])
+    print(f.relative_to(R))
+# The Creator keeps the names behind the texts in a file of its own (then run creator/bauen.py)
+f = R / 'creator/src/texte.js'
+if f.exists():
+    s = f.read_text()
+    i = s.index(A)
+    f.write_text(s[:i] + new.replace('CUR_', '') + s[s.index(B, i) + len(B):])
     print(f.relative_to(R))

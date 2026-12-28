@@ -2,8 +2,8 @@
 // Three groups of motifs: one for every game in the book, five that combine the games of the book, ten that fit every book. Logitopia is on every one.
 // A picture is BILD[key](G,C,x,y,w,h,r,o): it fills the room x,y,w,h in the tones C. r: random numbers, o.L: the games of the book, o.back: on the back page.
 // The picture keeps RAND mm free all around: printers at home cannot print to the edge.
-const RAND=6,ALLG={teile:"Puzzleteile",stift:"Bleistift",kopf:"Denkkopf",raeder:"Räderwerk",rosette:"Rosette",platine:"Platine",labyrinth:"Labyrinth",wuerfel:"Würfel",dreieck:"Unmögliches Dreieck",raster:"Titel im Rätsel"},
-  KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"kopf",zeichen:"kopf",mosaik:"rosette",kosmos:"raeder",wellen:"dreieck",boegen:"platine"};
+const RAND=6,ALLG={teile:$t("Puzzleteile"),stift:$t("Bleistift"),kopf:$t("Denkkopf"),raeder:$t("Räderwerk"),rosette:$t("Rosette"),platine:$t("Platine"),labyrinth:$t("Labyrinth"),wuerfel:$t("Würfel"),dreieck:$t("Unmögliches Dreieck"),raster:$t("Titel im Rätsel")},
+  KOMBI={kacheln:$t("Kacheln"),faecher:$t("Fächer"),stapel:$t("Stapel##Motiv"),kubus:$t("Spielwürfel"),wand:$t("Bilderwand")},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"kopf",zeichen:"kopf",mosaik:"rosette",kosmos:"raeder",wellen:"dreieck",boegen:"platine"};
 // The motifs for a book, in the order of the choice: [key, name, group]
 const motive=B=>[...Object.entries(ALLG).map(e=>[...e,"allg"]),...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"])];
 // The motif in use. The motif of a game that is no longer in the book gives way to the tiles
@@ -14,7 +14,7 @@ const mi=(C,k)=>mixc(C.a,C.c,k),toene=C=>C.hell?[mi(C,.12),mi(C,.3),mi(C,.58),C.
   // the colour that reads on an area f
   auf=(C,f)=>{const[d,l]=C.hell?[C.t,"#ffffff"]:[C.a,C.t];return helle(f)>.5?d:l},aus1=(r,L)=>L[Math.floor(r()*L.length)];
 const misch=(r,L)=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L},inset=(x,y,w,h,m)=>[x+m,y,w-2*m,h];
-const schriftT=t=>[...t].every(c=>FONT.O.m[c])?"O":"B";
+const schriftT=t=>[...t].every(c=>FONT[fuer(c,"O")].m[c])?"O":"B";
 // Rows and columns that fill w x h with nearly square cells: the number of columns from L that fits best
 const zellen=(w,h,L)=>{let b=null;for(const n of L){const k=Math.max(1,Math.round(h*n/w)),e=Math.abs(h*n/w/k-1);if(!b||e<b.e-.015)b={e,n,k}}return{n:b.n,k:b.k,qx:w/b.n,qy:h/b.k,q:Math.min(w/b.n,h/b.k)}};
 // A line through points with round corners
@@ -25,7 +25,7 @@ function satz(t,w,z0,n){const f=schriftT(t);for(let z=z0;;z*=.96){const L=wrap(t
 // Title and subtitle from y on, returns their lower edge
 function titelBlock(G,C,T,x,y,w,z0,n){const S=satz(T.titel,w,z0,n);let b=y+S.z*.74;S.L.forEach((l,i)=>G.tx(x,b+i*S.z*1.02,l,S.z,{a:"s",f:S.f,base:1,c:C.t}));b+=(S.L.length-1)*S.z*1.02;
   if(T.unter){const z=Math.min(z0*.27,6.4),L=wrap(T.unter,z,w).slice(0,2);L.forEach((l,i)=>G.tx(x,b+z*1.95+i*z*1.3,l,z,{a:"s",base:1,c:C.c}));b+=z*1.95+(L.length-1)*z*1.3}return b}
-const SPA=-.045,ZUSATZ="Gestaltet mit",RECHTE=()=>"© "+new Date().getFullYear()+" Denkart Games";
+const SPA=-.045,ZUSATZ=$t("Gestaltet mit"),RECHTE=()=>"© "+new Date().getFullYear()+" Denkart Games";
 const kreuzO=(G,cx,cy,r,f,loch,k=1)=>{G.ci(cx,cy,r,{f});const d=r*.385*k;for(const s of[1,-1])G.ln(cx-d,cy-d*s,cx+d,cy+d*s,r*.274*k,loch)};
 // The four fields of the app icon, and the wordmark with the cross in the first o
 function vierFelder(G,C,x,y,s){const q=s*.466,p=s-q,r=q*.257;kreuzO(G,x+q/2,y+q/2,q/2,C.t,C.a,1.25);G.re(x+p,y,q,q,{f:C.c,r});G.re(x,y+p,q,q,{f:mixc(C.a,C.t,.36),r});G.re(x+p,y+p,q,q,{f:C.t,r})}
@@ -130,7 +130,7 @@ const BILD={
  denki(G,C,x,y,w,h,r){const b=h<w*.55,X=b?[.1,.37,.63,.9]:[.12,.375,.625,.88],Y=[.2,.45,.68,.9].map(v=>y+h*v),px=X.map(v=>x+w*v),q=Math.min(w*.23,h*.27);let s,t,o;do{s=[0,1,2,3].map(()=>r()<.5);t=[0,1,2].map(()=>r()<.5);const g=(k,a,b)=>k?a&&b:a||b;o=[g(t[0],s[0],s[1]),g(t[1],s[2],s[3])];o.push(g(t[2],o[0],o[1]))}while(!o[2]||s.every(Boolean)||t[0]===t[1]&&t[1]===t[2]);
    const gx=[(px[0]+px[1])/2,(px[2]+px[3])/2,x+w/2],leit=(a,b,c,d,an)=>{const m=(b+d)/2;G.po(rund([[a,b],[a,m],[c,m],[c,d]],q*.16),{s:an?C.c:mi(C,.32),w:q*(an?.1:.06),open:1,cap:1})};
    const L=[];s.forEach((v,i)=>L.push([px[i],Y[3],gx[i>>1]+(i%2?1:-1)*q*.22,Y[2],v]));[0,1].forEach(i=>L.push([gx[i],Y[2],gx[2]+(i?1:-1)*q*.22,Y[1],o[i]]));L.push([gx[2],Y[1],gx[2],Y[0],o[2]]);L.sort((a,b)=>a[4]-b[4]).forEach(l=>leit(...l));
-   [[gx[0],Y[2],0],[gx[1],Y[2],1],[gx[2],Y[1],2]].forEach(([a,b,i])=>{const W=q*1.12,H=q*.56,f=o[i]?C.t:C.hell?mi(C,.16):mi(C,.2);G.re(a-W/2,b-H/2,W,H,{f,r:q*.14,s:C.a,w:q*.05});G.tx(a,b,t[i]?"UND":"ODER",q*.3,{f:"B",c:o[i]?auf(C,f):C.c})});
+   [[gx[0],Y[2],0],[gx[1],Y[2],1],[gx[2],Y[1],2]].forEach(([a,b,i])=>{const W=q*1.12,H=q*.56,f=o[i]?C.t:C.hell?mi(C,.16):mi(C,.2);G.re(a-W/2,b-H/2,W,H,{f,r:q*.14,s:C.a,w:q*.05});G.tx(a,b,t[i]?$t("UND"):$t("ODER"),q*.3,{f:"B",c:o[i]?auf(C,f):C.c})});
    s.forEach((v,i)=>{const R=q*.31;G.ci(px[i],Y[3],R,{f:v?C.c:C.a,s:v?0:mi(C,.6),w:q*.05});G.tx(px[i],Y[3],v?"1":"0",q*.4,{f:"O",c:v?auf(C,C.c):mi(C,.8)})});
    const R=q*.34;for(let i=0;i<12;i++){const u=i*Math.PI/6;if(Math.abs(i-3)<1)continue;G.ln(gx[2]+R*1.3*Math.cos(u),Y[0]+R*1.3*Math.sin(u),gx[2]+R*(i%2?1.5:1.68)*Math.cos(u),Y[0]+R*(i%2?1.5:1.68)*Math.sin(u),q*.05,C.c)}G.ci(gx[2],Y[0],R,{f:C.c});G.ci(gx[2],Y[0],R*.42,{f:auf(C,C.c)})},
  // Numbers in a grid; pairs that make 10 or are equal have found each other
@@ -194,7 +194,7 @@ const BILD={
    // from outside to inside, every ring turned by half a kite
    for(let i=0,R=R0*f;R>w*.035;i++,R/=f){const A=T[F[(i+o)%F.length]],e=i%2*d,a=R/f**2.02,b=R/f*1.02;for(let k=0;k<n;k++){const u=e+k*2*d;G.po([P(a,u),P(b,u-d),P(R,u)],{f:A[0],s:C.a,w:R*.006});G.po([P(a,u),P(b,u+d),P(R,u)],{f:A[1],s:C.a,w:R*.006});if(R>w*.12)G.ci(...P(b*1.05,u),R*.017,{f:C.a})}}
    G.ci(cx,cy,w*.045,{f:C.a});G.po(star(cx,cy,w*.036),{f:C.c})},
- raster(G,C,x,y,w,h,r,o){const V=o.titel?o.titel.toUpperCase().split(" ").filter(Boolean):[],n=o.titel?Math.max(9,Math.min(15,Math.max(...V.map(v=>v.length))+1)):11,q=w/n,k=o.titel?Math.floor(h/q):Math.max(2,Math.floor(h/q)),L=[],z0=2,hq=k*q;let l="";for(const v of V){const m=l?l+" "+v:v;if(m.length>n-1&&l){L.push(l);l=v}else l=m}if(l)L.push(l.slice(0,n));
+ raster(G,C,x,y,w,h,r,o){const V=o.titel?stuecke(o.titel.toUpperCase()).map(p=>p[0]).filter(Boolean):[],fuge=/[\u3040-\u30ff\u4e00-\u9fff]/.test(o.titel||"")?"":" ",n=o.titel?Math.max(9,Math.min(15,Math.max(...V.map(v=>v.length))+1)):11,q=w/n,k=o.titel?Math.floor(h/q):Math.max(2,Math.floor(h/q)),L=[],z0=2,hq=k*q;let l="";for(const v of V){const m=l?l+fuge+v:v;if(m.length>n-1&&l){L.push(l);l=v}else l=m}if(l)L.push(l.slice(0,n));
    const Z=new Set();L.forEach((t,j)=>[...t].forEach((c,i)=>c!==" "&&Z.add((j+z0)*n+i)));const last=z0+L.length,su=o.unter?last:-1;
    for(let j=0;j<k;j++)for(let i=0;i<n;i++){if(L.length&&(j===su||j>=z0&&j<last))continue;const X=x+i*q,Y=y+j*q,t=r();if(t<.09)G.re(X,Y,q,q,{f:mi(C,C.hell?.16:.22)});else if(t<.125)G.re(X,Y,q,q,{f:C.c});else if(t>.62)G.tx(X+q/2,Y+q/2,String(1+(j*3+(j/3|0)+i)%9),q*.56,{m:1,c:t>.9?C.c:mi(C,C.hell?.5:.45)})}
    for(let i=1;i<n;i++)G.ln(x+i*q,y,x+i*q,y+hq,i%3?.16:.4,mi(C,C.hell?.35:i%3?.25:.5));for(let j=1;j<=k;j++)G.ln(x,y+j*q,x+w,y+j*q,j%3?.16:.4,mi(C,C.hell?.35:j%3?.25:.5));
@@ -250,16 +250,17 @@ function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,
 // ---- the pages ----
 // Motifs that keep a margin left and right, and motifs with the title below the picture
 const SCHMAL={kacheln:9,slitherlink:6,hanjie:7,stapel:6,kubus:6};
-function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
+function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||$t("Rätselbuch"),unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
   G.at(RAND,RAND,()=>{const lo=(back?32:25)*f,s=(back?14.5:12.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});const schild=y=>c.band&&bandSchild(G,C,String(c.band),w-X,y,f,w*.45);
     if(back)return rueckText(G,C,P,w,h,f,X,y=>{const h2=Math.min(hb-y,w*.62);if(h2>12)bild(hb-h2,h2-2)});
     if(m==="raster"){bild(0,hb,T);return schild(hb*.5)}
     const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y);schild(y+6*f)})}
 // The number of the volume: a tile on the motif, x,y is its top right corner (at the bottom right the small back page in "Layout" would hide it)
-function bandSchild(G,C,t,x,y,f,max){const nr=/^(?:band\s*)?(\d{1,3})$/i.exec(t.trim());if(nr)t=nr[1];else{// free text: one line, as wide as it needs to be
+const BAND=$t("Band##Nummer"),BANDNR=/^(?:(?:band|volume|vol\.?|volumen|tome|tomo|nr\.?|no\.?|第)\s*)?(\d{1,3})\s*[巻권]?$/i;
+function bandSchild(G,C,t,x,y,f,max){const nr=BANDNR.exec(t.trim());if(nr)t=nr[1];else{// free text: one line, as wide as it needs to be
     t=t.trim();if(!t)return;const z=Math.min(6.6*f,6.6*f*(max-10*f)/TW(t,6.6*f,"O")),b=TW(t,z,"O")+10*f,h=13*f,u=1.3*f;y+=h;G.re(x-b-u,y-h-u,b+2*u,h+2*u,{f:C.a,r:5.3*f});G.re(x-b,y-h,b,h,{f:C.c,r:4*f});G.tx(x-b/2,y-h/2,t,z,{f:"O",m:1,c:C.a});return}
-  const z=Math.min(13*f,(max-8*f)/TW(t,1,"O")),b=Math.max(20*f,TW(t,z,"O")+8*f),h=22*f,u=1.3*f,m=x-b/2;y+=h;G.re(x-b-u,y-h-u,b+2*u,h+2*u,{f:C.a,r:5.3*f});G.re(x-b,y-h,b,h,{f:C.c,r:4*f});G.tx(m,y-h+5.6*f,"Band",4.2*f,{m:1,c:C.a});G.tx(m,y-4.2*f-(13*f-z)*.3,t,z,{f:"O",base:1,c:C.a})}
+  const z=Math.min(13*f,(max-8*f)/TW(t,1,"O")),b=Math.max(20*f,TW(t,z,"O")+8*f),h=22*f,u=1.3*f,m=x-b/2;y+=h;G.re(x-b-u,y-h-u,b+2*u,h+2*u,{f:C.a,r:5.3*f});G.re(x-b,y-h,b,h,{f:C.c,r:4*f});G.tx(m,y-h+5.6*f,BAND,Math.min(4.2*f,(b-3*f)/TW(BAND,1,"M")),{m:1,c:C.a});G.tx(m,y-4.2*f-(13*f-z)*.3,t,z,{f:"O",base:1,c:C.a})}
 // The back page: what is in the book
-function rueckText(G,C,P,w,h,f,x,bild){const s=new Map();P.forEach(q=>{if(q.t==="raetsel")s.set(q.s.g,(s.get(q.s.g)||0)+q.s.lay.replace(/[~/]/g,"").length)});const n=[...s.values()].reduce((a,b)=>a+b,0);let y=20*f;G.tx(x,y,n+" Rätsel",13*f,{a:"s",f:"O",base:1,c:C.t});y+=7.5*f;G.tx(x,y,s.size+(s.size===1?" Spiel":" Spiele"),5.4*f,{a:"s",base:1,c:C.c});y+=11*f;
+function rueckText(G,C,P,w,h,f,x,bild){const s=new Map();P.forEach(q=>{if(q.t==="raetsel")s.set(q.s.g,(s.get(q.s.g)||0)+q.s.lay.replace(/[~/]/g,"").length)});const n=[...s.values()].reduce((a,b)=>a+b,0);let y=20*f;G.tx(x,y,$n(n,"{n} Rätsel##eins","{n} Rätsel"),13*f,{a:"s",f:"O",base:1,c:C.t});y+=7.5*f;G.tx(x,y,$n(s.size,"{n} Spiel","{n} Spiele"),5.4*f,{a:"s",base:1,c:C.c});y+=11*f;
   const zw=s.size>8,z=5*f,sp=zw?(w-2*x-8*f)/2:w-2*x,hz=Math.ceil(s.size/2),y0=y;let i=0;for(const[g,k]of s){const X=x+(zw&&i>=hz?sp+8*f:0);if(zw&&i===hz)y=y0;G.tx(X,y,SPIELE[g].n,z,{a:"s",base:1,c:C.t});G.tx(X+sp,y,String(k),z,{a:"e",m:1,base:1,c:C.c});G.ln(X,y+z*.6,X+sp,y+z*.6,.16,mi(C,.35));y+=z*1.72;i++}bild(y0+(zw?hz:s.size)*z*1.72+2*f)}
