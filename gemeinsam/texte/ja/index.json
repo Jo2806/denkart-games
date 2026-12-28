@@ -100,8 +100,6 @@
  "Rätsel spielen": "パズルで遊ぶ",
  "Rätselbuch drucken": "パズルブックを印刷",
  "Spielen oder drucken": "遊ぶか印刷するか",
- "Welche Rätsel sollen ins Buch?": "どのパズルを本に入れますか？",
- "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "あとは{pfeil}で進めば、6ステップでパズルブックが完成します。",
  "{n} Spiele gewählt": {
   "other": "{n}種類を選択中"
  },
@@ -131,5 +129,10 @@
  "{n} Seiten": {
   "other": "{n}ページ"
  },
- "Mein Rätselbuch": "わたしのパズルブック"
+ "Mein Rätselbuch": "わたしのパズルブック",
+ "So entsteht dein Rätselbuch": "パズルブックの作り方",
+ "Rätsel auswählen": "パズルを選ぶ",
+ "Tippe alle an, die ins Buch sollen.": "本に入れるものをタップします。",
+ "In 6 Schritten zum Buch": "6ステップで完成",
+ "Der goldene Pfeil führt dich.": "金色の矢印が案内します。"
 }

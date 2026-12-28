@@ -102,8 +102,6 @@
  "Rätsel spielen": "Jugar",
  "Rätselbuch drucken": "Imprimir un libro",
  "Spielen oder drucken": "Jugar o imprimir",
- "Welche Rätsel sollen ins Buch?": "¿Qué juegos quieres en el libro?",
- "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Después, {pfeil} te lleva en 6 pasos a tu libro de pasatiempos.",
  "{n} Spiele gewählt": {
   "one": "{n} juego elegido",
   "other": "{n} juegos elegidos"
@@ -135,5 +133,10 @@
   "one": "{n} página",
   "other": "{n} páginas"
  },
- "Mein Rätselbuch": "Mi libro de pasatiempos"
+ "Mein Rätselbuch": "Mi libro de pasatiempos",
+ "So entsteht dein Rätselbuch": "Así nace tu libro",
+ "Rätsel auswählen": "Elige los juegos",
+ "Tippe alle an, die ins Buch sollen.": "Toca los que quieras en el libro.",
+ "In 6 Schritten zum Buch": "Tu libro en 6 pasos",
+ "Der goldene Pfeil führt dich.": "La flecha dorada te guía."
 }
