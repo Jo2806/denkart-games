@@ -125,5 +125,15 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "Motif, couleur et titre pour ta couverture.",
  "Mit Anleitungen und allen Lösungen.": "Avec les règles et toutes les solutions.",
  "Drucken": "Imprimer",
- "Nicht druckbar": "Non imprimable"
+ "Nicht druckbar": "Non imprimable",
+ "Weitermachen oder neu beginnen?": "Continuer ou recommencer ?",
+ "Weitermachen": "Continuer",
+ "Neues Rätselbuch": "Nouveau livre de jeux",
+ "Dein angefangenes Buch wird ersetzt.": "Il remplace le livre commencé.",
+ "„{titel}“, {seiten}": "« {titel} », {seiten}",
+ "{n} Seiten": {
+  "one": "{n} page",
+  "other": "{n} pages"
+ },
+ "Mein Rätselbuch": "Mon livre de jeux"
 }

@@ -125,5 +125,15 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "Motivo, color y título para tu portada.",
  "Mit Anleitungen und allen Lösungen.": "Con instrucciones y todas las soluciones.",
  "Drucken": "Imprimir",
- "Nicht druckbar": "No imprimible"
+ "Nicht druckbar": "No imprimible",
+ "Weitermachen oder neu beginnen?": "¿Continuar o empezar de nuevo?",
+ "Weitermachen": "Continuar",
+ "Neues Rätselbuch": "Nuevo libro de pasatiempos",
+ "Dein angefangenes Buch wird ersetzt.": "Sustituye al libro que empezaste.",
+ "„{titel}“, {seiten}": "«{titel}», {seiten}",
+ "{n} Seiten": {
+  "one": "{n} página",
+  "other": "{n} páginas"
+ },
+ "Mein Rätselbuch": "Mi libro de pasatiempos"
 }

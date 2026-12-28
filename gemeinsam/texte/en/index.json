@@ -125,5 +125,15 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "A picture, a color and a title for your front cover.",
  "Mit Anleitungen und allen Lösungen.": "With instructions and all solutions.",
  "Drucken": "Print",
- "Nicht druckbar": "Not printable"
+ "Nicht druckbar": "Not printable",
+ "Weitermachen oder neu beginnen?": "Continue or start new?",
+ "Weitermachen": "Continue",
+ "Neues Rätselbuch": "New puzzle book",
+ "Dein angefangenes Buch wird ersetzt.": "It replaces the book you started.",
+ "„{titel}“, {seiten}": "“{titel}”, {seiten}",
+ "{n} Seiten": {
+  "one": "{n} page",
+  "other": "{n} pages"
+ },
+ "Mein Rätselbuch": "My Puzzle Book"
 }

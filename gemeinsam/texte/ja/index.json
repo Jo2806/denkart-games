@@ -122,5 +122,14 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "表紙の絵柄、色、タイトルを選びます。",
  "Mit Anleitungen und allen Lösungen.": "遊び方とすべての解答つき。",
  "Drucken": "印刷",
- "Nicht druckbar": "印刷不可"
+ "Nicht druckbar": "印刷不可",
+ "Weitermachen oder neu beginnen?": "続けますか、新しく始めますか？",
+ "Weitermachen": "続ける",
+ "Neues Rätselbuch": "新しいパズルブック",
+ "Dein angefangenes Buch wird ersetzt.": "作りかけの本は置き換えられます。",
+ "„{titel}“, {seiten}": "「{titel}」、{seiten}",
+ "{n} Seiten": {
+  "other": "{n}ページ"
+ },
+ "Mein Rätselbuch": "わたしのパズルブック"
 }

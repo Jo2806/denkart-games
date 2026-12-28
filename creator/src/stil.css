@@ -154,3 +154,5 @@ main>h1:not(.logo){font-size:24px;font-weight:600;margin:14px 0 10px}main>h1+.le
 .st4{grid-template-columns:repeat(4,1fr)}.farb{margin-top:8px}.gw.hd{margin-top:22px}
 #app .lade{margin:auto;padding:24px;text-align:center}
 #t-spr,#t-thm{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--ln2);border-radius:10px;padding:9px 12px}
+.nbu{display:block;width:100%;margin:46px 0 8px}
+.nkk{display:grid;gap:10px;padding:2px 20px 14px}.nk{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:12px 16px;border:1px solid var(--ln);border-radius:16px;background:var(--panel);text-align:left;color:var(--tx)}.nk:first-child{border:1.5px solid var(--gold)}.nk>canvas,.nk>i{flex:none;width:55px!important;height:78px!important;border-radius:3px}.nk>i{border:1.5px dashed var(--gold);display:grid;place-items:center}.np::before{content:"+";font:400 30px/1 Geist,sans-serif;color:var(--gold)}.nk span{min-width:0}.nk b{display:block;font-size:17.5px;line-height:1.25}.nk small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--dim)}

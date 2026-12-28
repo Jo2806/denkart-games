@@ -122,5 +122,14 @@
  "Motiv, Farbe und Titel für deine Titelseite.": "표지의 그림과 색, 제목을 정합니다.",
  "Mit Anleitungen und allen Lösungen.": "놀이 방법과 모든 정답이 들어 있습니다.",
  "Drucken": "인쇄",
- "Nicht druckbar": "인쇄 불가"
+ "Nicht druckbar": "인쇄 불가",
+ "Weitermachen oder neu beginnen?": "이어서 할까요, 새로 시작할까요?",
+ "Weitermachen": "이어서 하기",
+ "Neues Rätselbuch": "새 퍼즐북",
+ "Dein angefangenes Buch wird ersetzt.": "만들던 책은 새 책으로 바뀝니다.",
+ "„{titel}“, {seiten}": "‘{titel}’, {seiten}",
+ "{n} Seiten": {
+  "other": "{n}쪽"
+ },
+ "Mein Rätselbuch": "나만의 퍼즐북"
 }

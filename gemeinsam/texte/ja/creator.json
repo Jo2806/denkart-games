@@ -487,7 +487,7 @@
  "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "金色の島と紫色の島は、それぞれ1つのネットになります。橋は同じ色の島だけをつなぎ、ネットどうしでも交差しません。",
  "Weiß und Grau bilden je ein eigenes Netz": "白とグレーがそれぞれ1つのネットになる",
  "Weiße und graue Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und kreuzen sich auch zwischen den Netzen nicht.": "白い島とグレーの島は、それぞれ1つのネットになります。橋は同じ色の島だけをつなぎ、ネットどうしでも交差しません。",
- "Über jede Boje (roter Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "どのブイ（赤い輪）の上にも、最後に橋が通ります。1本でも2本でもかまいません。",
+ "Über jede Boje (rot-weißer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "どのブイ（赤と白の輪）の上にも、最後に橋が通ります。1本でも2本でもかまいません。",
  "Über jede Boje (grauer Ring) muss am Ende eine Brücke führen, einfach oder doppelt.": "どのブイ（グレーの輪）の上にも、最後に橋が通ります。1本でも2本でもかまいません。",
  "Jedes Schiff braucht freie Fahrt zum Rand, waagerecht und senkrecht über freies Wasser. Dabei darf es abbiegen. Inseln und Brücken versperren den Weg. Über ein Schiff führt keine Brücke.": "どの船にも、外側まで何もない水面を縦横に進める道が必要です。途中で曲がってもかまいません。島と橋は道をふさぎます。船の上に橋は通りません。",
  "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen.": "2つの島の間には3本まで橋をかけられます。",
@@ -559,5 +559,10 @@
  "höchstens {n} Schritte": "計算は{n}回まで",
  "Schließen": "閉じる",
  "Zur Startseite": "スタート画面へ",
- "Rätselbuch erstellen": "パズルブックを作る"
+ "Rätselbuch erstellen": "パズルブックを作る",
+ "Neues Rätselbuch beginnen": "新しいパズルブックを作る",
+ "Neues Rätselbuch begonnen.": "新しいパズルブックを始めました。",
+ "Altes zurückholen": "前の本に戻す",
+ "Das PDF liegt in deinen Downloads.": "PDFはダウンロードに保存されました。",
+ "PDF öffnen": "PDFを開く"
 }
