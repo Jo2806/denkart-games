@@ -127,3 +127,4 @@ main>h1:not(.logo){font-size:24px;font-weight:600;margin:14px 0 10px}main>h1+.le
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:600px){.kz .bd{height:62px}}
 .hd{grid-template-columns:repeat(2,1fr);max-width:300px;margin:22px auto 0}.hd canvas{width:46px;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--ln2),0 4px 12px rgba(0,0,0,.45)}
+.lnk{position:relative;color:var(--gold);font-weight:600;border-bottom:1.5px solid}.lnk::after{content:"";position:absolute;inset:-12px -10px}
