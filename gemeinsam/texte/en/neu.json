@@ -717,5 +717,7 @@
  "Wabennetz": "Curved Combs",
  "Sechsecke, auf vielen liegen zwei Kabel.": "Hexagons, many of them with two cables.",
  "Doppelnetz": "Double Network",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Two servers, and many cells hold two cables, sometimes one from each network."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Two servers, and many cells hold two cables, sometimes one from each network.",
+ "Kleinerer Server": "Smaller server",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "The server is a little smaller, so you can see more clearly on every side which cables connect to it."
 }

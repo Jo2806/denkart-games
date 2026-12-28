@@ -717,5 +717,7 @@
  "Wabennetz": "カーブハニカム",
  "Sechsecke, auf vielen liegen zwei Kabel.": "六角形のマスで、多くのマスにケーブルが2本あります。",
  "Doppelnetz": "ダブルネット",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "サーバーが2台あり、多くのマスにケーブルが2本あります。それぞれ別のネットワークのこともあります。"
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "サーバーが2台あり、多くのマスにケーブルが2本あります。それぞれ別のネットワークのこともあります。",
+ "Kleinerer Server": "サーバーを小さく",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "サーバーを少し小さくしました。どの側にケーブルがつながっているか、見やすくなりました。"
 }

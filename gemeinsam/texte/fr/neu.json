@@ -717,5 +717,7 @@
  "Wabennetz": "Alvéoles courbes",
  "Sechsecke, auf vielen liegen zwei Kabel.": "Des hexagones, dont beaucoup portent deux câbles.",
  "Doppelnetz": "Double réseau",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Deux serveurs, et beaucoup de cases portent deux câbles, parfois un de chaque réseau."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Deux serveurs, et beaucoup de cases portent deux câbles, parfois un de chaque réseau.",
+ "Kleinerer Server": "Serveur plus petit",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "Le serveur est un peu plus petit. Tu vois ainsi mieux, de chaque côté, quels câbles s’y raccordent."
 }

@@ -717,5 +717,7 @@
  "Wabennetz": "Panal curvo",
  "Sechsecke, auf vielen liegen zwei Kabel.": "Hexágonos, muchos de ellos con dos cables.",
  "Doppelnetz": "Red doble",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Dos servidores y muchas casillas con dos cables, a veces uno de cada red."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Dos servidores y muchas casillas con dos cables, a veces uno de cada red.",
+ "Kleinerer Server": "Servidor más pequeño",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "El servidor es un poco más pequeño. Así ves mejor por todos los lados qué cables se conectan a él."
 }
