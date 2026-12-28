@@ -8,5 +8,6 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 - `src/spiele.js`: size of a cell in mm (`c`), sizes, drawing and basic rules of every game. Brücken has the spacing and frame of the Brücken Generator (repo Games, `hashi-src/`): keep it. All puzzles of a game have the same cell size.
 - `src/regeln.js`: rules of the variants for paper, and the variants that do not work on paper (`OHNE`).
 - `src/motive.js`: a small picture for every variant, for the rules pages. A new variant needs one (without it the example puzzle is shown) and a rule in `regeln.js`.
+- Colour or black and white (`B.ton`: `bunt` or `grau`): every drawing says both with `fb(colour, grey)`; `BUNT` is set by `aufbau` and `seite`. Rules that name colours are written for grey and turned into the colour words by `bunteRegel` (`src/regeln.js`); the small pictures of the variants by `MF` (`src/motive.js`). A grey book holds no colour at all, the cover included.
 - `src/buch.js`: paper, layouts, order of the pages, page drawing, sheets for the printer. `src/pdf.js`: PDF writer. `src/app.js`: the wizard. `src/ansicht.js`: full screen view of the pages, `gross(page)`.
 - Demo (`dk-demo`): the whole wizard works, only printing, sharing and saving belong to the full version.

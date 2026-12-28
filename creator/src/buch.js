@@ -132,7 +132,7 @@ function loesungSeite(G,F,x,p,get){const f=F.f,gx=6*f,H=p.rows.reduce((a,r)=>a+r
 // How the printer works: "auto" both sides by itself, "hand" the stack is turned over once, "ein" one side only. A booklet needs both sides. (duplex: books saved before)
 const druck=B=>{const d=B.opt.druck||(B.opt.duplex===false?"ein":"auto");return d==="ein"&&B.art==="heft"?"hand":d},beide=B=>B.art==="heft"||B.art==="buch"&&druck(B)!=="ein";
 // B.lsMehr: that many solution pages more than needed
-function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
+function aufbau(B){BUNT=B.ton!=="grau";const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
   const toc=o.inhalt?1:0;let nt=toc;const make=nt=>{const P=[];if(o.cover)P.push({t:"cover"});for(let i=0;i<nt;i++)P.push({t:"inhalt",i});if(o.regeln&&B.seiten.length)regelFluss(B,F).forEach((r,i)=>P.push({t:"regeln",r,i}));
       let nr=1;const L=[];for(const s of B.seiten){const p={t:"raetsel",s,nr};nr+=s.lay.replace(/[~/]/g,"").length;P.push(p);L.push(p)}
       if(o.loesung)for(const l of loesungFluss(F,L,B.lsMehr||0)){P.push({t:"loesung",...l});const n=P.length;l.it.forEach(p=>p.ls=n)}
@@ -183,7 +183,10 @@ function kopf(G,F,x,rechts,nr,t1,t2,sub,ref){const f=F.f,y=F.kopf,R=x+F.u,Z0=6.4
 // get(job): the puzzle or null while it is still being made
 // A right-hand page, with the margin for binding on its left. Printed on one side only, every page is one
 const rechteSeite=(B,i)=>B.art==="blatt"||!beide(B)||i%2===0;
-function seite(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,C=farbe(B),f=F.f,W=F.w,H=F.h;
+// In a black and white book the page as it leaves the printer: every colour that is left becomes its grey
+const grauVon=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),h=Math.round(v[0]*.299+v[1]*.587+v[2]*.114).toString(16).padStart(2,"0");return"#"+h+h+h};
+function seite(G,B,P,i,get){BUNT=B.ton!=="grau";const n=G.o.length;seiteBunt(G,B,P,i,get);if(!BUNT)for(const o of G.o.slice(n))o.forEach((c,k)=>{if(!(o[0]==="t"&&k===3)&&typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c))o[k]=grauVon(c)})}
+function seiteBunt(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,C=farbe(B),f=F.f,W=F.w,H=F.h;
   if(p.t==="cover"){G.re(0,0,W,H,{f:C.a});const m=W*.085,[z,L]=titelZ(B.cover.titel||"Rätselbuch",W-2*m,W*.135,3);let y=m+z*.8;L.forEach((l,k)=>G.tx(m,y+k*z*1.04,l,z,{a:"s",b:1,base:1,c:C.t}));y+=(L.length-1)*z*1.04;if(B.cover.unter){const q=wrap(B.cover.unter,W*.04,W-2*m);q.slice(0,2).forEach((l,k)=>G.tx(m,y+W*(.066+k*.05),l,W*.04,{a:"s",base:1,c:C.c}));y+=W*(.066+(Math.min(2,q.length)-1)*.05)}
     const my=y+W*.075,mh=H-my-(B.cover.motiv==="stadt"?0:H*.085)-(B.cover.motiv==="stadt"?H*.0:0),full=B.cover.motiv==="stadt",mx=full?0:m;const foot=H-m*.72;
     G.clip(mx,my,W-2*mx,full?mh:mh,()=>motiv(G,B.cover.motiv,C,mx,my,W-2*mx,mh,B.cover.s));
@@ -221,4 +224,4 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
 const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):beide(B)?Math.ceil(P.length/2):P.length;
 // A fresh book
 const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
-  cover:{motiv:"linien",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
+  ton:"bunt",cover:{motiv:"linien",farbe:"anthrazit",hell:false,titel:"Mein Rätselbuch",unter:"",name:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
