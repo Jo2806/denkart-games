@@ -4588,7 +4588,8 @@ function braucht(B,P,i){const p=P[i];if(!p)return[];if(p.t==="raetsel")return jo
 function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
   if(B.art==="heft"){const[pw,ph]=PAPIER[B.papier],w=ph,h=pw,hw=w/2,front=[],back=[];const pt=(i,x)=>i<n?{ops:ops(i),x:x+(hw-F.w)/2,y:(h-F.h)/2,w:F.w,h:F.h}:null;
     for(let k=0;k<n/4;k++){front.push([n-1-2*k,2*k]);back.push([2*k+1,n-2-2*k])}
-    const mk=([a,b])=>{const parts=[pt(a,0),pt(b,hw)].filter(Boolean),G=new Zeichnung();if(o.linien){G.ln(hw,0,hw,4,.15,"#8b8b8b");G.ln(hw,h-4,hw,h,.15,"#8b8b8b")}parts.push({ops:G.o,x:0,y:0,w,h});return{w,h,parts}};
+    // marks for folding: 10 mm, because most printers leave the outer 3 to 6 mm of the paper white
+    const mk=([a,b])=>{const parts=[pt(a,0),pt(b,hw)].filter(Boolean),G=new Zeichnung();if(o.linien){G.ln(hw,0,hw,10,.2,"#8b8b8b");G.ln(hw,h-10,hw,h,.2,"#8b8b8b")}parts.push({ops:G.o,x:0,y:0,w,h});return{w,h,parts}};
     if(druck(B)==="auto")front.forEach((f,k)=>S.push(mk(f),mk(back[k])));else{front.forEach(f=>S.push(mk(f)));back.forEach(f=>S.push(mk(f)))}return S}
   if(F.half){const[pw,ph]=PAPIER[B.papier],w=ph,h=pw,hw=w/2;for(let i=0;i<n;i+=2){const G=new Zeichnung(),parts=[];for(const k of[0,1])if(i+k<n)parts.push({ops:ops(i+k),x:k*hw+(hw-F.w)/2,y:(h-F.h)/2,w:F.w,h:F.h});if(o.linien)G.ln(hw,0,hw,h,.15,"#8b8b8b",[2,1.6]);parts.push({ops:G.o,x:0,y:0,w,h});S.push({w,h,parts})}return S}
   const blatt=i=>S.push({w:F.w,h:F.h,parts:[{ops:i<n?ops(i):[],x:0,y:0,w:F.w,h:F.h}]});
