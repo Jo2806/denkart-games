@@ -88,15 +88,39 @@ function sortierbar(root,sel,fertig,o={}){ziehbar(root,sel,{...o,move(x,y,it){co
 const STEPS=["Spiele","Format","Inhalt","Aufbau","Layout","Seiten","Fertig"];
 // The way back to the games: on the start screen the same choice at the same place as on the app's start page, in the steps a small key
 const auswahl='<div class="wa"><button data-spielen><span data-t="Rätsel spielen">Rätsel spielen</span></button><s></s><button class="a" aria-current="true"><span data-t="Rätselbuch drucken">Rätselbuch drucken</span></button></div>',zurueck=()=>`<button class="zs" data-spielen>${I.li}Rätsel spielen</button>`;
-function geh(n){$(".meld")?.remove();const d=n-schritt;schritt=n;merke();zeige();const m=$("main");m.classList.add(d>0?"in":"zu");m.addEventListener("animationend",()=>m.classList.remove("in","zu"),{once:true});m.scrollTop=0;if(n)$("h1",m)?.focus({preventScroll:true})}
-function zurueckZumSpiel(){merke();if(TEST&&$("#st-css"))startseite();else location.href="../index.html"}
-// Only in the test version: a still copy of the start page (test/startseite.js), to try the change between playing and printing
-function startseite(){$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
-  S.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-buch]")){d.remove();folge();if(!B.seiten.length&&B.spiele.length)neu();return geh(0)}const f=t.closest(".fv");if(f){const g=f.parentNode.dataset.g,L=new Set(favs());if(!L.delete(g))L.add(g);try{localStorage.setItem("dk-fav",JSON.stringify([...L]))}catch(e){}return stern()}if(t.closest("#dmv"))return kaufen(startseite);if(t.closest("#gear"))return meldung("Die Einstellungen gibt es nur in der App.",demo()?"Vollversion zeigen":"Demo zeigen",()=>{demoSetzen(!demo());zeige(true);startseite()});if(t.closest(".wa .a"))return;if(t.closest("button,.tile"))meldung("In dieser Testversion geht es nur zum Rätselbuch.")});const stern=()=>S.querySelectorAll(".fv").forEach(b=>b.setAttribute("aria-pressed",favs().includes(b.parentNode.dataset.g)));stern();document.body.append(d)}
+function geh(n){modus="druck";$(".meld")?.remove();const d=n-schritt;schritt=n;merke();zeige();const m=$("main");m.classList.add(d>0?"in":"zu");m.addEventListener("animationend",()=>m.classList.remove("in","zu"),{once:true});m.scrollTop=0;if(n)$("h1",m)?.focus({preventScroll:true})}
+function zurueckZumSpiel(){merke();if(TEST&&$("#st-css"))startseite("spiel");else location.href="../index.html"}
+// Only in the test version: a copy of the start page (test/startseite.js) that carries both halves of the choice. Playing and printing are
+// the same tiles in the same places (Jo, 2026-12-28); class dr turns pictures to black and white, stars to ticks, the two keys below to the bar
+let modus="druck";
+const spielZeile=()=>{const n=B.spiele.length;return leiste(n?mz(n,"Spiel","Spiele")+" gewählt":"Wähle ein Spiel",{aus:!n,puls:n})};
+function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
+  $$(".tile",r).forEach(t=>{const g=t.dataset.g;t.append(el(`<span class="hk">${I.ok}</span>`));t.classList.toggle("nu",!SPIELE[g])});
+  $(".hm",r).append(el(`<button class="dz li" data-neuanf aria-label="Neu anfangen">${I.neu}</button>`),el('<button class="dz" data-hilfe aria-label="Anleitung">?</button>'));
+  $(".wa",r).append(el('<p class="wf">Welche Spiele sollen in dein gedrucktes Rätselbuch?</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
+  S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck",k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
+    if(t.closest("[data-buch]")){if(druck)return;folge();if(!B.seiten.length&&B.spiele.length)neu();schritt=0;modus="druck";merke();return zeige(true)}
+    if(t.closest("[data-sp]")){modus="spiel";$(".meld")?.remove();return stMalen()}
+    if(w){gruppe=w.dataset.k;stMalen();const g=$("#g",r);g.scrollLeft=0;g.classList.remove("neu");void g.offsetWidth;return g.classList.add("neu")}
+    if(z)return geh(+z.dataset.geh);if(t.closest("[data-hilfe]"))return anleitung();if(t.closest("[data-neuanf]"))return neuAnfangen();if(t.closest("[data-wahl]"))return alleOderKeine();
+    if(t.closest("#dmv"))return kaufen(()=>startseite());
+    if(druck){if(k)k.classList.contains("nu")?meldung($("b",k).textContent+" gibt es nur zum Spielen."):waehle(k.dataset.g);return}
+    if(t.closest(".fv")){const L=new Set(favs());if(!L.delete(k.dataset.g))L.add(k.dataset.g);try{localStorage.setItem("dk-fav",JSON.stringify([...L]))}catch(e){}return stMalen()}
+    if(t.closest("#gear"))return meldung("Die Einstellungen gibt es nur in der App.",demo()?"Vollversion zeigen":"Demo zeigen",()=>{demoSetzen(!demo());startseite()});
+    if(k||t.closest(".ft button"))meldung("In dieser Testversion geht es nur zum Rätselbuch.")});
+  $("#app").inert=true;document.body.append(d);stMalen()}
+function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return;const h=$(".hm",r),druck=modus==="druck",F=favs(),row=$("#g",r);h.classList.toggle("dr",druck);
+  $$(".wa button",h).forEach((b,i)=>{b.classList.toggle("a",!!i===druck);b.setAttribute("aria-current",!!i===druck)});
+  $$(".tile",h).forEach(t=>{const g=t.dataset.g,y=B.spiele.includes(g);t.classList.toggle("ja",y);$("button:not(.fv)",t)?.setAttribute("aria-pressed",druck&&y);$(".fv",t).setAttribute("aria-pressed",F.includes(g))});
+  // the groups as in index.html, function group()
+  const T=$$(".tc",row);row.style.minHeight="";row.classList.remove("part","few","mid");T.forEach(c=>c.classList.remove("off"));const H=gruppe==="alle"?0:row.offsetHeight,n=T.filter(c=>{const y=gruppe==="alle"||(gruppe==="fav"?F.includes(c.firstElementChild.dataset.g):c.dataset.k===gruppe);c.classList.toggle("off",!y);return y}).length;
+  if(H){row.classList.add("part");row.classList.toggle("few",n<3);row.classList.toggle("mid",n<5);row.style.setProperty("--c",Math.min(n<5?4:Math.ceil(n/2),6));row.style.minHeight=H+"px"}
+  $("#nofv",h).hidden=n>0;$$(".grp button",h).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gruppe));
+  $("[data-wahl]",h).textContent=B.spiele.length?"Alle abwählen":"Überrasch mich";const l=$(".lb",h),neu=spielZeile();if(l._t!==neu){l.innerHTML=neu;l._t=neu}}
 function zeige(still){const A=$("#app"),m=$("main"),st=m?m.scrollTop:0,sx=$$(".reihe,.band,.lauf",A).map(e=>e.scrollLeft),n=schritt;
   A.innerHTML=`<header class="${n?"":"st0"}"><div class="hz"><button class="fr li" data-neuanf aria-label="Neu anfangen">${I.neu}</button>${n?zurueck():""}<button class="fr" data-hilfe aria-label="Anleitung">?</button></div>${n?`<nav class="pk" aria-label="Schritte">${STEPS.slice(1).map((s,i)=>`<button data-geh="${i+1}" class="${i+1===n?"a":i+1<n?"f":""}" ${i+1===n?'aria-current="step"':""}><i></i>${s}</button>`).join("")}</nav>`:""}</header><main></main><footer></footer>`;
   const M=$("main"),F=$("footer");[sSpiele,sFormat,sInhalt,sAufbau,sUmschlag,sSeiten,sFertig][n](M,F);
-  M.scrollTop=st;$$(".reihe,.band,.lauf",A).forEach((e,i)=>e.scrollLeft=sx[i]||0);if(n>=4)Motor.will(alleJobs())}
+  M.scrollTop=st;$$(".reihe,.band,.lauf",A).forEach((e,i)=>e.scrollLeft=sx[i]||0);if(n>=4)Motor.will(alleJobs());if(!TEST||!$("#st-css"))return;if(!n)$("#st")?stMalen():startseite("druck");else if(modus==="druck"){$("#st")?.remove();A.inert=false}}
 document.addEventListener("click",e=>{const t=e.target,g=t.closest("[data-geh]");if(g)return geh(+g.dataset.geh);if(t.closest("[data-spielen]"))return zurueckZumSpiel();if(t.closest("[data-hilfe]"))return anleitung();if(t.closest("[data-neuanf]"))return neuAnfangen();const m=t.closest("[data-mehr]");if(m){const k=m.dataset.mehr;mehr[k]=!mehr[k];m.parentNode.classList.toggle("auf",mehr[k]);m.parentNode.classList.toggle("jetzt",mehr[k]);m.setAttribute("aria-expanded",!!mehr[k]);if(mehr[k])setTimeout(()=>m.scrollIntoView({block:"nearest",behavior:"smooth"}),60)}});
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[role=button]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click()}});
 // The bar below every step: two round keys joined by the gold line of the pearls, the text sits on the line.
@@ -111,13 +135,15 @@ const info=()=>mz(P.length,"Seite","Seiten")+" · "+mz(raetselZahl(),"Rätsel","
 // ---- 1 Games ------------------------------------------------------------------------
 function sSpiele(M,F){M.innerHTML=`<h1 class="logo" aria-label="Logitopia"><span aria-hidden="true">L<svg viewBox="37 -548 544 560"><path fill-rule="evenodd" d="M37-268a272 280 0 1 0 544 0a272 280 0 1 0-544 0zM361 -268L441 -189A37 37 0 0 1 388 -136L309 -216L230 -136A37 37 0 0 1 177 -189L257 -268L177 -347A37 37 0 0 1 230 -400L309 -320L388 -400A37 37 0 0 1 441 -347z"/></svg>gi<i>topia</i></span><span class="l2" aria-hidden="true"><s></s><span>Denkart Games</span></span></h1>${auswahl}<p class="leise wf" style="text-align:center;font-size:min(15px,3.65vw);white-space:nowrap;letter-spacing:-.01em">Welche Spiele sollen in dein gedrucktes Rätselbuch?</p>
   <div class="band"></div><nav class="pk grp">${[["alle","Alle"],["logik","Logik"],["zahlen","Zahlen"],["it","IT"]].map(([k,t])=>`<button data-gr="${k}" class="${gruppe===k?"a":""}" aria-pressed="${gruppe===k}"><i></i>${t}</button>`).join("")}</nav><button class="txt alw" data-wahl></button>`;
-  const band=$(".band",M),fuss=()=>{const n=B.spiele.length;F.innerHTML=leiste(n?mz(n,"Spiel","Spiele")+" gewählt":"Wähle ein Spiel",{aus:!n,puls:n})};
+  const band=$(".band",M),fuss=()=>{F.innerHTML=spielZeile()};
   const kacheln=()=>{band.innerHTML="";for(const g of ALLE.filter(g=>gruppe==="alle"||GRUPPE[g]===gruppe)){const on=B.spiele.includes(g),k=el(`<button class="kz ${on?"y":""}" data-g="${g}" aria-pressed="${on}"><span class="bd"></span><b>${gn(g)}</b><span class="hk">${I.ok}</span></button>`);band.append(k);const d=$(".bd",k);d.append(variantenBild(g,"classic",d.clientWidth-10,d.clientHeight-16))}};
   const wahl=$("[data-wahl]",M),alles=()=>wahl.textContent=B.spiele.length?"Alle abwählen":"Überrasch mich";
-  wahl.onclick=()=>{const alt=klon(),n=B.spiele.length;B.spiele=n?[]:mix(ALLE,Math.random).slice(0,5);wechsel();kacheln();alles();fuss();if(n)rueck(alt,"Alle Spiele abgewählt.")};
-  const an=g=>{const alt=klon(),i=B.spiele.indexOf(g),hand=B.eigen&&i>=0;i<0?B.spiele.push(g):B.spiele.splice(i,1);wechsel();const k=$(`[data-g=${g}]`,band);if(k){k.classList.toggle("y",i<0);k.setAttribute("aria-pressed",i<0)}alles();fuss();if(hand)rueck(alt,SPIELE[g].n+" und seine Seiten entfernt.")};
+  wahl.onclick=()=>{alleOderKeine();kacheln();alles();fuss()};
+  const an=g=>{waehle(g);const k=$(`[data-g=${g}]`,band),y=B.spiele.includes(g);if(k){k.classList.toggle("y",y);k.setAttribute("aria-pressed",y)}alles();fuss()};
   band.onclick=e=>{const k=e.target.closest("[data-g]");if(k)an(k.dataset.g)};$(".grp",M).onclick=e=>{const b=e.target.closest("[data-gr]");if(!b)return;gruppe=b.dataset.gr;$$("[data-gr]",M).forEach(x=>{x.classList.toggle("a",x===b);x.setAttribute("aria-pressed",x===b)});kacheln();band.scrollLeft=0};
   kacheln();alles();fuss()}
+function waehle(g){const alt=klon(),i=B.spiele.indexOf(g),hand=B.eigen&&i>=0;i<0?B.spiele.push(g):B.spiele.splice(i,1);wechsel();stMalen();if(hand)rueck(alt,SPIELE[g].n+" und seine Seiten entfernt.")}
+function alleOderKeine(){const alt=klon(),n=B.spiele.length;B.spiele=n?[]:mix(ALLE,Math.random).slice(0,5);wechsel();stMalen();if(n)rueck(alt,"Alle Spiele abgewählt.")}
 // The set or the order of the games has changed
 function wechsel(nurFolge){if(!B.spiele.length){merke();return}if(B.eigen){const have=new Set(B.seiten.map(s=>s.g)),keep=B.seiten.filter(s=>B.spiele.includes(s.g));if(nurFolge)keep.sort((a,b)=>B.spiele.indexOf(a.g)-B.spiele.indexOf(b.g));const add=B.spiele.filter(g=>!have.has(g));if(add.length){const q={...B,spiele:add,je:B.je};keep.push(...plane(q,add.length*2))}B.seiten=keep}neu()}
 // ---- 2 Format -------------------------------------------------------------------------
