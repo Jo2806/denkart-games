@@ -13,12 +13,12 @@ function perlenZahlen(n,breite,platz=32){
 function gross(start){
   const n=P.length,F=format(B),GAP=16,ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches,app=$("#app"),vorher=document.activeElement;
   const g=el(`<div class="gross" role="dialog" aria-modal="true" aria-label="Seiten groß ansehen">
-    <div class="spur"></div>
+    <div class="spur"></div><button class="gz" aria-label="Schließen">${I.x}</button>
     <button class="gp" data-d="-1" aria-label="Vorherige Seite">${I.li}</button><button class="gp" data-d="1" aria-label="Nächste Seite">${I.re}</button>
-    <div class="gu"><div class="gt"><button class="gz" aria-label="Schließen">${I.x}</button><span></span><b role="status"></b></div>
+    <div class="gu"><div class="gt"><span></span><b role="status"></b></div>
       <div class="kette" role="slider" tabindex="0" aria-label="Seite" aria-valuemin="1" aria-valuemax="${n}"><div class="kl"><u></u><s></s></div></div></div></div>`);
   const T=$(".spur",g),K=$(".kette",g),L=$(".kl",K),knopf=$("s",L),name=$(".gt span",g),zahl=$(".gt b",g);
-  let W,H,per,w,h,S=[],cur=start,s=0,z=1,ziehen=false,ziel=null,pumpe=0,ruhe=0;
+  let W,H,per,w,h,oben,S=[],cur=start,s=0,z=1,ziehen=false,ziel=null,pumpe=0,ruhe=0;
   // slide <-> pages. Two pages side by side (as in the open booklet) when the screen is wide
   const slideVon=i=>per===2?Math.ceil(i/2):i,seitenVon=k=>(per===2?[2*k-1,2*k]:[k]).filter(i=>i>=0&&i<n);
   const schritt1=()=>W+GAP;
@@ -31,17 +31,19 @@ function gross(start){
 
   // ---- layout, again after the screen was turned
   function bauen(){
-    W=g.clientWidth;H=g.clientHeight;per=B.art!=="blatt"&&W>H*1.1?2:1;
-    w=Math.min(W/per,H*F.w/F.h);h=w*F.h/F.w;z=1;S.forEach((_,k)=>leeren(k));T.innerHTML="";S=[];
+    T.style.bottom=$(".gu",g).offsetHeight+"px";W=T.clientWidth;H=T.clientHeight;per=B.art!=="blatt"&&W>H*1.1?2:1;
+    // the X never covers a page: the page stays below it or leaves room beside it, whatever is larger
+    const x0=$(".gz",g),r=F.w/F.h,unter=x0.offsetTop+x0.offsetHeight+8,a=Math.min(W/per,(H-unter)*r),b=Math.min((W-2*(W-x0.offsetLeft+8))/per,H*r);w=Math.max(a,b);h=w/r;oben=a>=b?unter:0;
+    z=1;S.forEach((_,k)=>leeren(k));T.innerHTML="";S=[];
     const m=slideVon(n-1)+1;
     for(let k=0;k<m;k++){const e=el('<div class="gs"><div class="gb"></div></div>'),b=$(".gb",e);for(const i of seitenVon(k)){b.style.setProperty("--n",seitenVon(k).length)}S.push({e,b,c:[],z:1});T.append(e);legen(k,1)}
     const bw=L.clientWidth,x=i=>n>1?100*i/(n-1):50,zahlen=perlenZahlen(n,bw),alle=bw/Math.max(1,n-1)>=9;
     $$("i,em",L).forEach(e=>e.remove());
     for(let i=0;i<n;i++){const t=zahlen.includes(i+1);if(alle||t)L.append(el(`<i class="${t?"":"kln"}" data-p="${i}" style="left:${x(i)}%"></i>`));if(t)L.append(el(`<em data-p="${i}" style="left:${x(i)}%">${i+1}</em>`))}
     s=slideVon(cur);T.scrollLeft=s*schritt1();zeigen();pumpen()}
-  // size and place of the pages of one slide. If there is room, they sit above the string of pearls
-  function legen(k,zoom){const o=S[k],m=seitenVon(k).length,bw=w*m*zoom,bh=h*zoom,unten=$(".gu",g).offsetHeight,frei=H-h>=unten?H-unten:H;
-    o.b.style.width=bw+"px";o.b.style.height=bh+"px";o.b.style.marginLeft=Math.max(0,(W-bw)/2)+"px";o.b.style.marginTop=Math.max(0,((zoom>1?H:frei)-bh)/2)+"px";o.e.classList.toggle("zoom",zoom>1)}
+  // size and place of the pages of one slide
+  function legen(k,zoom){const o=S[k],m=seitenVon(k).length,bw=w*m*zoom,bh=h*zoom;
+    o.b.style.width=bw+"px";o.b.style.height=bh+"px";o.b.style.marginLeft=Math.max(0,(W-bw)/2)+"px";o.b.style.marginTop=Math.max(zoom>1?$(".gz",g).offsetTop+54:oben,(H-bh)/2)+"px";o.e.classList.toggle("zoom",zoom>1)}
   function zeigen(pos){
     const V=seitenVon(s),p=P[cur]||P[V[0]];if(!p)return;
     knopf.style.left=(n>1?100*Math.max(0,Math.min(n-1,pos??cur))/(n-1):50)+"%";
@@ -76,17 +78,16 @@ function gross(start){
   T.addEventListener("touchmove",e=>{if(!kneif||e.touches.length<2)return;e.preventDefault();const m=mitte(e.touches);zoomen(kneif.z*abstand(e.touches)/kneif.d,...m);S[s].e.scrollLeft-=m[0]-kneif.m[0];S[s].e.scrollTop-=m[1]-kneif.m[1];kneif.m=m},{passive:false});
   const los=e=>{if(kneif&&e.touches.length<2){kneif=null;T.classList.remove("fest");fertigZoom()}};T.addEventListener("touchend",los);T.addEventListener("touchcancel",los);
   T.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoomen(z*Math.exp(-e.deltaY/120),e.clientX,e.clientY);clearTimeout(T._w);T._w=setTimeout(fertigZoom,160)}},{passive:false});
-  // one tap hides or shows the bar, two taps zoom
-  let tipp=null;T.onclick=e=>{if(tipp&&e.timeStamp-tipp.t<320&&Math.hypot(e.clientX-tipp.x,e.clientY-tipp.y)<40){clearTimeout(tipp.w);tipp=null;zoomen(z>1?1:2.4,e.clientX,e.clientY,true)}else tipp={t:e.timeStamp,x:e.clientX,y:e.clientY,w:setTimeout(()=>{tipp=null;g.classList.toggle("leer")},280)}};
+  // two taps zoom
+  let tipp=null;T.onclick=e=>{if(tipp&&e.timeStamp-tipp.t<320&&Math.hypot(e.clientX-tipp.x,e.clientY-tipp.y)<40){tipp=null;zoomen(z>1?1:2.4,e.clientX,e.clientY,true)}else tipp={t:e.timeStamp,x:e.clientX,y:e.clientY}};
 
   // ---- open and close
-  function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",dreh);cancelAnimationFrame(pumpe);clearTimeout(ruhe);if(tipp)clearTimeout(tipp.w);S.forEach((_,k)=>leeren(k));g.remove();app.inert=false;if(buehne.zu&&$(".buehne"))buehne.zu(cur);vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}
+  function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",dreh);cancelAnimationFrame(pumpe);clearTimeout(ruhe);S.forEach((_,k)=>leeren(k));g.remove();app.inert=false;if(buehne.zu&&$(".buehne"))buehne.zu(cur);vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}
   function taste(e){const k=e.key,d={ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1}[k];
     if(k==="Escape"){e.stopPropagation();e.preventDefault();zu()}
     else if(d){e.stopPropagation();e.preventDefault();weiterBlaettern(d)}
     else if(k==="Home"||k==="End"){e.stopPropagation();e.preventDefault();springen(k==="Home"?0:n-1)}
-    else if(k==="Tab"){e.stopPropagation();e.preventDefault();const Q=$$("button:not(:disabled),[tabindex]",g).filter(b=>b.offsetWidth),i=Q.indexOf(document.activeElement);Q[(i+(e.shiftKey?-1:1)+Q.length)%Q.length].focus()}
-    if(k!=="Escape")g.classList.remove("leer")}
-  const dreh=()=>{clearTimeout(dreh.t);dreh.t=setTimeout(()=>{if(g.isConnected&&(g.clientWidth!==W||g.clientHeight!==H))bauen()},120)};
+    else if(k==="Tab"){e.stopPropagation();e.preventDefault();const Q=$$("button:not(:disabled),[tabindex]",g).filter(b=>b.offsetWidth),i=Q.indexOf(document.activeElement);Q[(i+(e.shiftKey?-1:1)+Q.length)%Q.length].focus()}}
+  const dreh=()=>{clearTimeout(dreh.t);dreh.t=setTimeout(()=>{if(g.isConnected&&(T.clientWidth!==W||g.clientHeight-$(".gu",g).offsetHeight!==H))bauen()},120)};
   g.addEventListener("click",e=>{const b=e.target.closest(".gp");if(b)weiterBlaettern(+b.dataset.d);else if(e.target.closest(".gz"))zu()});
   addEventListener("keydown",taste,true);addEventListener("resize",dreh);document.body.append(g);app.inert=true;bauen();$(".gz",g).focus({preventScroll:true})}

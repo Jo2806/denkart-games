@@ -88,11 +88,11 @@ label.fe{display:block;font-size:13.5px;color:var(--dim);margin-top:11px}label.f
 .gross{position:fixed;inset:0;z-index:50;background:#0d0d0e;animation:tu .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
 .spur{position:absolute;inset:0;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}.spur::-webkit-scrollbar,.gs::-webkit-scrollbar{display:none}.spur.fest{overflow:hidden}.zieht .spur{scroll-snap-type:none}
 .gs{flex:none;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;scrollbar-width:none}.gs.zoom{overflow:auto;touch-action:pan-x pan-y}.gb{display:flex;background:#fff}.gb canvas{width:calc(100%/var(--n));height:100%}
-.gz{width:46px;height:44px;margin:-4px 0 -4px -6px;border-radius:14px;background:var(--tile);display:grid;place-items:center;border:1px solid var(--ln2);flex:none}.gz svg{width:17px;height:17px}
+.gz{position:absolute;right:12px;top:max(12px,calc(env(safe-area-inset-top) + 32px));width:46px;height:46px;border-radius:50%;background:rgba(37,38,40,.9);display:grid;place-items:center;border:1px solid var(--ln2)}.gz svg{width:18px;height:18px}
+@media(display-mode:browser){.gz{top:max(12px,env(safe-area-inset-top))}}
 .gp{position:absolute;top:50%;margin-top:-30px;width:46px;height:60px;border-radius:15px;background:rgba(37,38,40,.86);border:1px solid var(--ln2);display:none;place-items:center}.gp svg{width:20px;height:20px}.gp[data-d="-1"]{left:14px}.gp[data-d="1"]{right:14px}.gp:disabled{visibility:hidden}@media(hover:hover) and (pointer:fine){.gp{display:grid}}
 .gu{position:absolute;left:0;right:0;bottom:0;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:rgba(27,28,30,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
-.gu,.gp{transition:opacity .2s,visibility .2s}.leer :is(.gu,.gp){opacity:0;visibility:hidden}
-.gt{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:0 20px;font-size:15px}.gt span{flex:1;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gt b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gt{height:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:0 20px;font-size:15px}.gt span{flex:1;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gt b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kette{height:60px;max-width:760px;margin:0 auto;padding:0 30px;touch-action:none;cursor:pointer;outline-offset:-4px!important}.kl{position:relative;height:100%}.kl u{position:absolute;left:0;right:0;top:21px;height:2px;background:var(--gold);opacity:.7}
 .kl i{position:absolute;top:22px;width:11px;height:11px;margin:-5.5px;border-radius:50%;border:2px solid var(--gold);background:var(--bg)}.kl i.kln{width:7px;height:7px;margin:-3.5px;border-width:1.5px}.kl i.f{background:var(--gold)}
 .kl em{position:absolute;top:36px;width:40px;margin-left:-20px;text-align:center;font-style:normal;font-size:13px;line-height:18px;color:var(--dim);font-variant-numeric:tabular-nums}.kl em.y{color:var(--tx);font-weight:700}
@@ -3655,12 +3655,12 @@ function perlenZahlen(n,breite,platz=32){
 function gross(start){
   const n=P.length,F=format(B),GAP=16,ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches,app=$("#app"),vorher=document.activeElement;
   const g=el(`<div class="gross" role="dialog" aria-modal="true" aria-label="Seiten groß ansehen">
-    <div class="spur"></div>
+    <div class="spur"></div><button class="gz" aria-label="Schließen">${I.x}</button>
     <button class="gp" data-d="-1" aria-label="Vorherige Seite">${I.li}</button><button class="gp" data-d="1" aria-label="Nächste Seite">${I.re}</button>
-    <div class="gu"><div class="gt"><button class="gz" aria-label="Schließen">${I.x}</button><span></span><b role="status"></b></div>
+    <div class="gu"><div class="gt"><span></span><b role="status"></b></div>
       <div class="kette" role="slider" tabindex="0" aria-label="Seite" aria-valuemin="1" aria-valuemax="${n}"><div class="kl"><u></u><s></s></div></div></div></div>`);
   const T=$(".spur",g),K=$(".kette",g),L=$(".kl",K),knopf=$("s",L),name=$(".gt span",g),zahl=$(".gt b",g);
-  let W,H,per,w,h,S=[],cur=start,s=0,z=1,ziehen=false,ziel=null,pumpe=0,ruhe=0;
+  let W,H,per,w,h,oben,S=[],cur=start,s=0,z=1,ziehen=false,ziel=null,pumpe=0,ruhe=0;
   // slide <-> pages. Two pages side by side (as in the open booklet) when the screen is wide
   const slideVon=i=>per===2?Math.ceil(i/2):i,seitenVon=k=>(per===2?[2*k-1,2*k]:[k]).filter(i=>i>=0&&i<n);
   const schritt1=()=>W+GAP;
@@ -3673,17 +3673,19 @@ function gross(start){
 
   // ---- layout, again after the screen was turned
   function bauen(){
-    W=g.clientWidth;H=g.clientHeight;per=B.art!=="blatt"&&W>H*1.1?2:1;
-    w=Math.min(W/per,H*F.w/F.h);h=w*F.h/F.w;z=1;S.forEach((_,k)=>leeren(k));T.innerHTML="";S=[];
+    T.style.bottom=$(".gu",g).offsetHeight+"px";W=T.clientWidth;H=T.clientHeight;per=B.art!=="blatt"&&W>H*1.1?2:1;
+    // the X never covers a page: the page stays below it or leaves room beside it, whatever is larger
+    const x0=$(".gz",g),r=F.w/F.h,unter=x0.offsetTop+x0.offsetHeight+8,a=Math.min(W/per,(H-unter)*r),b=Math.min((W-2*(W-x0.offsetLeft+8))/per,H*r);w=Math.max(a,b);h=w/r;oben=a>=b?unter:0;
+    z=1;S.forEach((_,k)=>leeren(k));T.innerHTML="";S=[];
     const m=slideVon(n-1)+1;
     for(let k=0;k<m;k++){const e=el('<div class="gs"><div class="gb"></div></div>'),b=$(".gb",e);for(const i of seitenVon(k)){b.style.setProperty("--n",seitenVon(k).length)}S.push({e,b,c:[],z:1});T.append(e);legen(k,1)}
     const bw=L.clientWidth,x=i=>n>1?100*i/(n-1):50,zahlen=perlenZahlen(n,bw),alle=bw/Math.max(1,n-1)>=9;
     $$("i,em",L).forEach(e=>e.remove());
     for(let i=0;i<n;i++){const t=zahlen.includes(i+1);if(alle||t)L.append(el(`<i class="${t?"":"kln"}" data-p="${i}" style="left:${x(i)}%"></i>`));if(t)L.append(el(`<em data-p="${i}" style="left:${x(i)}%">${i+1}</em>`))}
     s=slideVon(cur);T.scrollLeft=s*schritt1();zeigen();pumpen()}
-  // size and place of the pages of one slide. If there is room, they sit above the string of pearls
-  function legen(k,zoom){const o=S[k],m=seitenVon(k).length,bw=w*m*zoom,bh=h*zoom,unten=$(".gu",g).offsetHeight,frei=H-h>=unten?H-unten:H;
-    o.b.style.width=bw+"px";o.b.style.height=bh+"px";o.b.style.marginLeft=Math.max(0,(W-bw)/2)+"px";o.b.style.marginTop=Math.max(0,((zoom>1?H:frei)-bh)/2)+"px";o.e.classList.toggle("zoom",zoom>1)}
+  // size and place of the pages of one slide
+  function legen(k,zoom){const o=S[k],m=seitenVon(k).length,bw=w*m*zoom,bh=h*zoom;
+    o.b.style.width=bw+"px";o.b.style.height=bh+"px";o.b.style.marginLeft=Math.max(0,(W-bw)/2)+"px";o.b.style.marginTop=Math.max(zoom>1?$(".gz",g).offsetTop+54:oben,(H-bh)/2)+"px";o.e.classList.toggle("zoom",zoom>1)}
   function zeigen(pos){
     const V=seitenVon(s),p=P[cur]||P[V[0]];if(!p)return;
     knopf.style.left=(n>1?100*Math.max(0,Math.min(n-1,pos??cur))/(n-1):50)+"%";
@@ -3718,18 +3720,17 @@ function gross(start){
   T.addEventListener("touchmove",e=>{if(!kneif||e.touches.length<2)return;e.preventDefault();const m=mitte(e.touches);zoomen(kneif.z*abstand(e.touches)/kneif.d,...m);S[s].e.scrollLeft-=m[0]-kneif.m[0];S[s].e.scrollTop-=m[1]-kneif.m[1];kneif.m=m},{passive:false});
   const los=e=>{if(kneif&&e.touches.length<2){kneif=null;T.classList.remove("fest");fertigZoom()}};T.addEventListener("touchend",los);T.addEventListener("touchcancel",los);
   T.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoomen(z*Math.exp(-e.deltaY/120),e.clientX,e.clientY);clearTimeout(T._w);T._w=setTimeout(fertigZoom,160)}},{passive:false});
-  // one tap hides or shows the bar, two taps zoom
-  let tipp=null;T.onclick=e=>{if(tipp&&e.timeStamp-tipp.t<320&&Math.hypot(e.clientX-tipp.x,e.clientY-tipp.y)<40){clearTimeout(tipp.w);tipp=null;zoomen(z>1?1:2.4,e.clientX,e.clientY,true)}else tipp={t:e.timeStamp,x:e.clientX,y:e.clientY,w:setTimeout(()=>{tipp=null;g.classList.toggle("leer")},280)}};
+  // two taps zoom
+  let tipp=null;T.onclick=e=>{if(tipp&&e.timeStamp-tipp.t<320&&Math.hypot(e.clientX-tipp.x,e.clientY-tipp.y)<40){tipp=null;zoomen(z>1?1:2.4,e.clientX,e.clientY,true)}else tipp={t:e.timeStamp,x:e.clientX,y:e.clientY}};
 
   // ---- open and close
-  function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",dreh);cancelAnimationFrame(pumpe);clearTimeout(ruhe);if(tipp)clearTimeout(tipp.w);S.forEach((_,k)=>leeren(k));g.remove();app.inert=false;if(buehne.zu&&$(".buehne"))buehne.zu(cur);vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}
+  function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",dreh);cancelAnimationFrame(pumpe);clearTimeout(ruhe);S.forEach((_,k)=>leeren(k));g.remove();app.inert=false;if(buehne.zu&&$(".buehne"))buehne.zu(cur);vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}
   function taste(e){const k=e.key,d={ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1}[k];
     if(k==="Escape"){e.stopPropagation();e.preventDefault();zu()}
     else if(d){e.stopPropagation();e.preventDefault();weiterBlaettern(d)}
     else if(k==="Home"||k==="End"){e.stopPropagation();e.preventDefault();springen(k==="Home"?0:n-1)}
-    else if(k==="Tab"){e.stopPropagation();e.preventDefault();const Q=$$("button:not(:disabled),[tabindex]",g).filter(b=>b.offsetWidth),i=Q.indexOf(document.activeElement);Q[(i+(e.shiftKey?-1:1)+Q.length)%Q.length].focus()}
-    if(k!=="Escape")g.classList.remove("leer")}
-  const dreh=()=>{clearTimeout(dreh.t);dreh.t=setTimeout(()=>{if(g.isConnected&&(g.clientWidth!==W||g.clientHeight!==H))bauen()},120)};
+    else if(k==="Tab"){e.stopPropagation();e.preventDefault();const Q=$$("button:not(:disabled),[tabindex]",g).filter(b=>b.offsetWidth),i=Q.indexOf(document.activeElement);Q[(i+(e.shiftKey?-1:1)+Q.length)%Q.length].focus()}}
+  const dreh=()=>{clearTimeout(dreh.t);dreh.t=setTimeout(()=>{if(g.isConnected&&(T.clientWidth!==W||g.clientHeight-$(".gu",g).offsetHeight!==H))bauen()},120)};
   g.addEventListener("click",e=>{const b=e.target.closest(".gp");if(b)weiterBlaettern(+b.dataset.d);else if(e.target.closest(".gz"))zu()});
   addEventListener("keydown",taste,true);addEventListener("resize",dreh);document.body.append(g);app.inert=true;bauen();$(".gz",g).focus({preventScroll:true})}
 </script>
@@ -3937,7 +3938,7 @@ const SCHLOSS='<svg class="sls" viewBox="0 0 46 63" aria-hidden="true"><path d="
 // The purchase window. In the app this will be the common one from gemeinsam/demo
 function kaufen(){const S=blatt("Vollversion"),K=el(`<div style="padding:4px 24px 14px"><div style="display:flex;justify-content:center;margin:4px 0 18px"></div><ul class="kl3">${["Deine Rätselbücher drucken, teilen und speichern","Alle Spiele, Spielvarianten und Größen","Einmal zahlen, kein Abo","Keine Werbung, kein Konto"].map(t=>`<li>${I.ok}${t}</li>`).join("")}</ul><button class="mk" style="width:100%">Vollversion freischalten</button></div>`);if(B.opt.cover){const c=document.createElement("canvas");c.style.cssText="width:104px;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.5)";maleSeite(c,0,104);$("div",K).append(c)}S.b.append(K);$(".mk",K).onclick=()=>{demoSetzen(false);S.zu();zeige(true);meldung("Die Vollversion ist frei. Jetzt kannst du drucken.")}}
 // Turning the pages like a real booklet
-function buehne(V,N){const F=format(B),n=P.length,buch=B.art!=="blatt",w=Math.min(V.clientWidth/(buch?2:1),innerHeight*.62*F.w/F.h),h=w*F.h/F.w,max=buch?Math.floor(n/2):n-1;vs=Math.min(vs,max);let busy=null;V.style.height=h+"px";const H=el(`<div class="heft" style="width:${buch?2*w:w}px"></div>`);V.append(H);const cv=i=>{if(i<0||i>=n)return null;const c=seitenBild(i,0,h);c._da=true;c._neu();c.style.cssText=`height:${h}px;width:${w}px`;return c};
+function buehne(V,N){const F=format(B),n=P.length,buch=B.art!=="blatt",w=Math.min(V.clientWidth/2,innerHeight*.62*F.w/F.h),h=w*F.h/F.w,max=buch?Math.floor(n/2):n-1;vs=Math.min(vs,max);let busy=null;V.style.height=h+"px";const H=el(`<div class="heft" style="width:${buch?2*w:w}px"></div>`);V.append(H);const cv=i=>{if(i<0||i>=n)return null;const c=seitenBild(i,0,h);c._da=true;c._neu();c.style.cssText=`height:${h}px;width:${w}px`;return c};
   // spread s: pages 2s-1 and 2s (counted from 0)
   const lr=s=>[2*s-1,2*s],mitte=s=>buch?(s===0?-w/2:2*s>=n?w/2:0):0,text=()=>{const[a,b]=lr(vs);$("span",N).textContent=!buch?`Seite ${vs+1} von ${n}`:a<0?"Umschlag vorne":b>=n?(P[a].t==="rueck"?"Rückseite":"Seite "+(a+1)):`Seite ${a+1} und ${b+1} von ${n}`;if(buch&&a<0&&P[0].t!=="cover")$("span",N).textContent="Seite 1 von "+n;$("[data-b='-1']",N).disabled=vs<=0;$("[data-b='1']",N).disabled=vs>=max};
   const halb=(i,s)=>{const c=cv(i);if(!c)return null;const d=el(`<div class="hs ${s}" data-i="${i}"></div>`);d.style.width=w+"px";d.append(c);return d};
