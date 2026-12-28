@@ -46,7 +46,7 @@
  "Ein durchgestrichener Buchstabe auf einer Linie ist eine Sperre: Dieses Paket darf dort nicht durch, alle anderen schon.": "선 위에 줄이 그어진 글자는 차단입니다. 그 패킷은 지날 수 없고 다른 패킷은 지날 수 있습니다.",
  "Es gibt weniger Pakete als Linien. An einer Bruchstelle darf kein Paket vorbei, dort muss also eine leere Leitung liegen.": "패킷이 선보다 적습니다. 끊어진 곳으로는 어떤 패킷도 지날 수 없으므로 그곳은 빈 선이어야 합니다.",
  "Manche Buchstaben gibt es zweimal, als Paket und als Computer. Welches der beiden Pakete an welchem der beiden Computer ankommt, ist egal.": "어떤 글자는 패킷과 컴퓨터로 두 번씩 있습니다. 두 패킷 중 어느 것이 어느 컴퓨터에 도착하든 상관없습니다.",
- "Bei Paketen mit Fragezeichen fehlt der Name. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.": "물음표가 있는 패킷은 이름이 없습니다. 컴퓨터에서 위로 패킷이 어디서 와야 하는지 따라가면 알 수 있습니다.",
+ "Bei Paketen mit Fragezeichen fehlt der Name. Oben stehen die Pakete gemischt, die Reihenfolge verrät also nichts. Du findest ihn heraus, wenn du vom Computer aus nach oben verfolgst, woher das Paket kommen muss.": "물음표가 있는 패킷은 이름이 없습니다. 위쪽 패킷은 섞여 있어서 순서로는 아무것도 알 수 없습니다. 컴퓨터에서 위로 패킷이 어디서 와야 하는지 따라가면 알 수 있습니다.",
  "Die Zahl unter einem Computer sagt, wie oft sein Paket unterwegs die Linie wechselt, also durch eine gekreuzte Weiche läuft.": "컴퓨터 아래 숫자는 그 패킷이 도중에 선을 바꾸는 횟수, 즉 교차된 스위치를 지나는 횟수입니다.",
  "Alle Weichen sind schon gestellt, aber ein paar davon falsch. Wie viele es sind, steht oben rechts. Weichen, die du geändert hast, tragen einen Punkt.": "모든 스위치가 이미 맞춰져 있지만 몇 개는 틀렸습니다. 몇 개인지는 오른쪽 위에 나옵니다. 바꾼 스위치에는 점이 있습니다.",
  "Andere Weichen": "다른 스위치",
