@@ -7,5 +7,5 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 - `python3 einbauen_schrift.py` makes the embedded subset of Geist (`src/schrift.js`, licence in `schrift/`).
 - `src/spiele.js`: size of a cell in mm (`c`), sizes, drawing and basic rules of every game. Brücken has the spacing and frame of the Brücken Generator (repo Games, `hashi-src/`): keep it. All puzzles of a game have the same cell size.
 - `src/regeln.js`: rules of the variants for paper, and the variants that do not work on paper (`OHNE`).
-- `src/buch.js`: paper, layouts, order of the pages, page drawing, sheets for the printer. `src/pdf.js`: PDF writer. `src/app.js`: the wizard.
+- `src/buch.js`: paper, layouts, order of the pages, page drawing, sheets for the printer. `src/pdf.js`: PDF writer. `src/app.js`: the wizard. `src/ansicht.js`: full screen view of the pages, `gross(page)`.
 - Demo (`dk-demo`): the whole wizard works, only printing, sharing and saving belong to the full version.
