@@ -98,5 +98,32 @@
   "other": "{n} variants"
  },
  "Deutsch##Sprache": "German",
- "Englisch": "English"
+ "Englisch": "English",
+ "Rätsel spielen": "Play puzzles",
+ "Rätselbuch drucken": "Print puzzle book",
+ "Spielen oder drucken": "Play or print",
+ "Welche Rätsel sollen ins Buch?": "Which puzzles should go into the book?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Then {pfeil} takes you to your finished puzzle book in 6 steps.",
+ "{n} Spiele gewählt": {
+  "one": "{n} game chosen",
+  "other": "{n} games chosen"
+ },
+ "Wähle ein Spiel": "Choose a game",
+ "Alle abwählen": "Deselect all",
+ "Überrasch mich": "Surprise me",
+ "{name} gibt es nur zum Spielen.": "{name} is for playing only.",
+ "Alles zurückgesetzt.": "Everything has been reset.",
+ "Weiter": "Next",
+ "Zurück": "Undo",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "Print your own <i>puzzle books</i>",
+ "Aus {n} Spielen, als Heft oder Buch": "From {n} games, as a booklet or book",
+ "Das Allerbeste …": "The best part …",
+ "Stell dir aus {n} Spielen dein eigenes Heft oder Buch auf Papier zusammen.": "Put together your own booklet or book on paper from {n} games.",
+ "Aussuchen": "Choose",
+ "Deine Spiele, wie groß und wie schwer sie sind.": "Your games, their size and how hard they are.",
+ "Gestalten": "Design",
+ "Motiv, Farbe und Titel für deine Titelseite.": "A picture, a color and a title for your front cover.",
+ "Mit Anleitungen und allen Lösungen.": "With instructions and all solutions.",
+ "Drucken": "Print",
+ "Nicht druckbar": "Not printable"
 }

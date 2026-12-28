@@ -30,9 +30,24 @@ OPEN = ['farbwelt/farbwelt.js']
 # Pages that carry the block already but still have German texts of their own
 PARTLY = []
 # Files with a list of texts, "text|text|...": the page shows them through TXT.t()
-DATA = {'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
+DATA = {'creator': ('creator/src/regeltexte.json', re.compile(r'"texte":\s*"([^"]*)"')),
+        'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
 NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', ' · © 2026 Denkart Games'}
+
+
+# Only in the Creator: names stored or used as a key, sizes of paper, parts of markup, and the switches of its test version
+NOT_CREATOR = re.compile(r'Mein Rätselbuch|Letter|Demo|Deutsch|English|Leicht|Mittel|Schwer| Denkart Games|" data-von="|\nlet seen=.*|</div><div class="zl"><span>Sprache.*', re.S)
+
+
+def creator(f, s):
+    """The places of a Creator file where a text is no text for the player: the PDF writer, parts for the test version only, and the German names in SPIELE, which give way to DKN."""
+    if f.name in ('texte.js', 'regeln.js', 'pdf.js'):  # texte.js: made of the blocks; the rules of regeln.js come from DATA
+        return []
+    s = re.sub(r'// texte: only in the test version.*?// texte: end', lambda m: '\n' * m[0].count('\n'), s, flags=re.S)
+    if f.name == 'spiele.js':
+        s = re.sub(r'^(\w+:\{n:)"[^"]*"', r'\1""', s, flags=re.M)
+    return [(l, v) for l, v in loose(s) if not NOT_CREATOR.fullmatch(v)]
 
 
 def literals(s, dead=None):
@@ -221,6 +236,9 @@ def source(name):
         return [R / 'index.html']
     if name == 'intro':
         return [H.parent / 'intro/intro.html']
+    if name == 'creator':                     # no game: the blocks stand in a file of their own, the generators hold no texts
+        d = R / 'creator/src'
+        return [d / 'texte.js', *(f for f in sorted(d.glob('*.js')) if f.name not in ('texte.js', 'motoren.js', 'schrift.js'))]
     d = R / name / 'src'
     return [d / f'{name}.html', *sorted(d.glob('*.js'))] if d.exists() else [R / name / f'{name}.html']
 
@@ -336,7 +354,7 @@ def main():
                 s = f.read_text()
                 if f.suffix == '.html':
                     s = scripts(blank(s))
-                bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(s)]
+                bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in (creator(f, s) if n == 'creator' else loose(s))]
             k, b = texts(n)
             page = (source(n)[0] if n in ('index', 'intro') else R / n / f'{n}.html').read_text()
             first = re.search(r'^(?!//).*\$[tn]\(', page, re.M)

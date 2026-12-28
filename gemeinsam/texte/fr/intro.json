@@ -23,7 +23,6 @@
  "Gratis und Vollversion": "Gratuit et version complète",
  "Fang gleich an": "Commence tout de suite",
  "Gra<i>tis</i>": "Gra<i>tuit</i>",
- "Alle {n} Spiele in Klein": "Les {n} jeux en Petit",
  "Jeden Tag ein Tagesrätsel": "Chaque jour une énigme du jour",
  "Vollversion ansehen": "Voir la version complète",
  "Weiter abspielen": "Reprendre la lecture",
@@ -32,5 +31,10 @@
  "Eine Szene zurück": "Scène précédente",
  "Eine Szene weiter": "Scène suivante",
  "Su|doku": "Su|doku",
- "Brü|cken": "Po|nts"
+ "Brü|cken": "Po|nts",
+ "Und das Allerbeste …": "Et le meilleur pour la fin …",
+ "Druck dir deine eigenen Rätselbücher!": "Imprime tes propres livres de jeux !",
+ "Deine <i>Rätselbücher</i>": "Tes <i>livres de jeux</i>",
+ "Such dir Spiele aus, gestalte Titelseiten und drucke sie als Heft oder Buch.": "Choisis des jeux, crée des couvertures et imprime le tout en livret ou en livre.",
+ "Alle {n} Spiele in Klein spielen": "Joue aux {n} jeux en Petit"
 }

@@ -1,6 +1,8 @@
 // Denkart Games Service Worker: keeps the installed start page until the player taps the blue update banner,
 // and lets it start without network after the first visit. The games have their own Service Workers.
 // Page: cache first. The banner (update() in index.html) stores the new page here and reloads.
+// The Creator for puzzle books: always the newest version, without network the last one.
+const CC = "creator-page", CREATOR = new URL("./creator/creator.html", self.location).href;
 const PC = "denkart-page", FC = "denkart-fonts", IC = "denkart-ueber";
 const PAGE = new URL("./", self.location).href;
 
@@ -25,6 +27,21 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   if (req.mode === "navigate" && (url === PAGE || url === PAGE + "index.html")) {
     e.respondWith((async () => (await (await caches.open(PC)).match(PAGE)) || fromNet())());
+  } else if (req.mode === "navigate" && url === CREATOR) {
+    e.respondWith((async () => {
+      const c = await caches.open(CC);
+      try { const res = await fetch(CREATOR, { cache: "no-cache" }); if (res.ok) { await c.put(CREATOR, res.clone()); return res; } } catch (err) {}
+      return (await c.match(CREATOR)) || fetch(req);
+    })());
+  } else if (url.startsWith(PAGE + "creator/schrift-")) {
+    // Japanese and Korean fonts of the Creator, up to 3 MB: cache first, the address carries a version
+    e.respondWith((async () => {
+      const c = await caches.open(CC), hit = await c.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) { for (const k of await c.keys()) if (k.url.split("?")[0] === url) await c.delete(k); await c.put(req, res.clone()); }
+      return res;
+    })());
   } else if (url.startsWith(PAGE + "ueber/")) {
     // Intro and pictures of "Entdecken": cache first, the address carries a version (PV and INTRO in index.html)
     e.respondWith((async () => {
