@@ -111,7 +111,7 @@ const BILD={
  // Ways that wind through the field, each one a calculation; the last ones are still open
  keiro(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6,7]),T=toene(C),V={5:["3+4=7","8−2=6","2×3=6","8÷2=4","9−4=5"],6:["7+5=12","4×6=24","13−5=8","9+8=17"],7:["9+14=23","2+3×2=8","25−7=18"]};let P=[];for(let j=0;j<k;j++)for(let i=0;i<n;i++)P.push([j%2?n-1-i:i,j]);
    for(let t=0;t<n*k*14;t++){if(r()<.5)P.reverse();const[a,b]=P[P.length-1],[u,v]=aus1(r,[[1,0],[-1,0],[0,1],[0,-1]]),i=P.findIndex(p=>p[0]===a+u&&p[1]===b+v);if(i>=0&&i<P.length-2)P=[...P.slice(0,i+1),...P.slice(i+1).reverse()]}
-   const X=p=>[x+(p[0]+.5)*qx,y+(p[1]+.5)*qy],W=[];let a=0;while(P.length-a>=5){const R=P.length-a,l=aus1(r,[5,6,7].filter(l=>l===R||R-l>=5||R<8&&l<=R));W.push([P.slice(a,a+l),aus1(r,V[l])]);a+=l}
+   const X=p=>[x+(p[0]+.5)*qx,y+(p[1]+.5)*qy],W=[];let a=0;while(P.length-a>=5){const R=P.length-a,l=aus1(r,[5,6,7].filter(l=>l===R||R-l>=5||R<10&&l<=R));W.push([P.slice(a,a+l),aus1(r,V[l])]);a+=l}
    for(let j=0;j<k;j++)for(let i=0;i<n;i++)G.re(x+(i+.03)*qx,y+(j+.03)*qy,qx*.94,qy*.94,{f:C.hell?mi(C,.08):C.b,r:q*.12});
    const offen=Math.max(1,Math.round(W.length*.3));W.forEach(([L,t],i)=>{const zu=i<W.length-offen,f=[C.c,T[1],T[2]][i%3];if(zu)G.po(L.map(X),{s:f,w:q*.72,open:1,cap:1});L.forEach((p,j)=>G.tx(...X(p),t[j],q*.48,{f:"O",c:zu?auf(C,f):mi(C,.75)}))});
    P.slice(a).forEach(p=>G.tx(...X(p),String(1+Math.floor(r()*9)),q*.48,{f:"O",c:mi(C,.75)}))},

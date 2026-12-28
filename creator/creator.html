@@ -4221,7 +4221,7 @@ const keiro={
  verdeckt(G){rw(G,"5+?47=−18",[[0,1,2,5,8]])},
  mauern(G){rw(G,"4+172=−35",[[0,1,2,5,8]],()=>mau(G,[0,1,2,1],[2,1,2,2]))},
  luecken(G){rw(G,"2+37 =−45",[[0,1,2,5,8]],()=>G.re(1,1,1,1,{f:DARK}))},
- uebrig(G){rw(G,"6−2 7= 14",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
+ uebrig(G){rw(G,"6−2+7=314",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
  randlos(G){for(let i=1;i<3;i++){G.ln(i,0,i,3,.03,MID);G.ln(0,i,3,i,.03,MID)}for(const l of[[0,0,3,0],[3,0,3,3],[0,3,3,3],[0,0,0,3]])G.ln(...l,.06,INK,[.16,.12]);for(const[w,c]of[[.78,INK],[.68,LITE]]){for(const P of[[[1.5,.5],[3,.5]],[[0,.5],[.5,.5],[.5,2.5]]])G.po(P,{s:c,w,open:1});G.ci(1.5,.5,w/2,{f:c});G.ci(.5,2.5,w/2,{f:c})}[..."12+=7−348"].forEach((t,i)=>dg(G,i%3,i/3|0,t,{z:.56,c:[0,1,2,3,6].includes(i)?INK:"#8b8b8b"}))},
  waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2],P=[[.5,Y[1]],[1,Y[0]],[2,Y[0]],[2.5,Y[1]],[2,Y[2]],[1.5,Y[1]],[1,Y[2]]];P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.035}));for(const[w,c]of[[.66,INK],[.56,LITE]])G.po(P.slice(0,5),{s:c,w,open:1,cap:1});P.forEach(([x,y],i)=>G.tx(x,y,"2+4=67−"[i],.5,{m:1,c:i<5?INK:"#8b8b8b"}))}};
 return{keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
@@ -4348,7 +4348,7 @@ const BILD={
  // Ways that wind through the field, each one a calculation; the last ones are still open
  keiro(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6,7]),T=toene(C),V={5:["3+4=7","8−2=6","2×3=6","8÷2=4","9−4=5"],6:["7+5=12","4×6=24","13−5=8","9+8=17"],7:["9+14=23","2+3×2=8","25−7=18"]};let P=[];for(let j=0;j<k;j++)for(let i=0;i<n;i++)P.push([j%2?n-1-i:i,j]);
    for(let t=0;t<n*k*14;t++){if(r()<.5)P.reverse();const[a,b]=P[P.length-1],[u,v]=aus1(r,[[1,0],[-1,0],[0,1],[0,-1]]),i=P.findIndex(p=>p[0]===a+u&&p[1]===b+v);if(i>=0&&i<P.length-2)P=[...P.slice(0,i+1),...P.slice(i+1).reverse()]}
-   const X=p=>[x+(p[0]+.5)*qx,y+(p[1]+.5)*qy],W=[];let a=0;while(P.length-a>=5){const R=P.length-a,l=aus1(r,[5,6,7].filter(l=>l===R||R-l>=5||R<8&&l<=R));W.push([P.slice(a,a+l),aus1(r,V[l])]);a+=l}
+   const X=p=>[x+(p[0]+.5)*qx,y+(p[1]+.5)*qy],W=[];let a=0;while(P.length-a>=5){const R=P.length-a,l=aus1(r,[5,6,7].filter(l=>l===R||R-l>=5||R<10&&l<=R));W.push([P.slice(a,a+l),aus1(r,V[l])]);a+=l}
    for(let j=0;j<k;j++)for(let i=0;i<n;i++)G.re(x+(i+.03)*qx,y+(j+.03)*qy,qx*.94,qy*.94,{f:C.hell?mi(C,.08):C.b,r:q*.12});
    const offen=Math.max(1,Math.round(W.length*.3));W.forEach(([L,t],i)=>{const zu=i<W.length-offen,f=[C.c,T[1],T[2]][i%3];if(zu)G.po(L.map(X),{s:f,w:q*.72,open:1,cap:1});L.forEach((p,j)=>G.tx(...X(p),t[j],q*.48,{f:"O",c:zu?auf(C,f):mi(C,.75)}))});
    P.slice(a).forEach(p=>G.tx(...X(p),String(1+Math.floor(r()*9)),q*.48,{f:"O",c:mi(C,.75)}))},

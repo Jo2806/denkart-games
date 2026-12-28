@@ -207,7 +207,7 @@ const keiro={
  verdeckt(G){rw(G,"5+?47=−18",[[0,1,2,5,8]])},
  mauern(G){rw(G,"4+172=−35",[[0,1,2,5,8]],()=>mau(G,[0,1,2,1],[2,1,2,2]))},
  luecken(G){rw(G,"2+37 =−45",[[0,1,2,5,8]],()=>G.re(1,1,1,1,{f:DARK}))},
- uebrig(G){rw(G,"6−2 7= 14",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
+ uebrig(G){rw(G,"6−2+7=314",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
  randlos(G){for(let i=1;i<3;i++){G.ln(i,0,i,3,.03,MID);G.ln(0,i,3,i,.03,MID)}for(const l of[[0,0,3,0],[3,0,3,3],[0,3,3,3],[0,0,0,3]])G.ln(...l,.06,INK,[.16,.12]);for(const[w,c]of[[.78,INK],[.68,LITE]]){for(const P of[[[1.5,.5],[3,.5]],[[0,.5],[.5,.5],[.5,2.5]]])G.po(P,{s:c,w,open:1});G.ci(1.5,.5,w/2,{f:c});G.ci(.5,2.5,w/2,{f:c})}[..."12+=7−348"].forEach((t,i)=>dg(G,i%3,i/3|0,t,{z:.56,c:[0,1,2,3,6].includes(i)?INK:"#8b8b8b"}))},
  waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2],P=[[.5,Y[1]],[1,Y[0]],[2,Y[0]],[2.5,Y[1]],[2,Y[2]],[1.5,Y[1]],[1,Y[2]]];P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.035}));for(const[w,c]of[[.66,INK],[.56,LITE]])G.po(P.slice(0,5),{s:c,w,open:1,cap:1});P.forEach(([x,y],i)=>G.tx(x,y,"2+4=67−"[i],.5,{m:1,c:i<5?INK:"#8b8b8b"}))}};
 return{keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
