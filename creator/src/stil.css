@@ -12,6 +12,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:
 header{position:relative;padding:4px 20px 0;flex:none}
 .hz{display:flex;align-items:center;justify-content:center;position:relative;min-height:44px}
 .fr{position:absolute;right:0;top:4px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ln);background:var(--panel);color:var(--dim);font-weight:700}
+.fr.li{right:auto;left:0;display:grid;place-items:center}.fr svg{width:18px;height:18px}.mk.still{background:var(--panel);border:1px solid var(--ln);color:var(--tx)}
 .fr::after{content:"";position:absolute;inset:-6px}
 .sw{display:flex;align-items:center;gap:10px}.sw button{font-size:15px;font-weight:500;color:var(--dim);padding:12px 4px}.sw .a{font-weight:700;color:var(--tx)}
 .sw i{position:relative;width:52px;height:17px;border:1.5px solid var(--ln2);background:var(--panel);border-radius:9px;flex:none;cursor:pointer}.sw i::before{content:"";position:absolute;left:8px;right:8px;top:50%;margin-top:-1px;height:2px;background:var(--gold)}.sw i u{position:absolute;left:4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.7px solid var(--gold);background:var(--panel)}.sw i b{position:absolute;right:-1.5px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--gold);transition:right .22s}
