@@ -1,0 +1,34 @@
+// One drawing, two outputs: a page is a list of simple shapes in mm. The screen (canvas) and the PDF draw the same list,
+// so the preview is exactly what is printed. y points down, the origin is the top left corner of the page.
+const TW=(s,z,f)=>{const m=FONT[f||"R"].m;let w=0;for(const c of s)w+=(m[c]||m["?"])[1];return w*z/1000};
+class Zeichnung{
+  constructor(){this.o=[];this.x=0;this.y=0;this.s=1}
+  // draw f with its own origin and scale; at: in the units of the current drawing
+  at(x,y,f,s){const a=[this.x,this.y,this.s];this.x+=x*this.s;this.y+=y*this.s;if(s)this.s*=s;f(this);[this.x,this.y,this.s]=a}
+  p(x,y){return[this.x+x*this.s,this.y+y*this.s]}
+  ln(x1,y1,x2,y2,w,c,d){const a=this.p(x1,y1),b=this.p(x2,y2);this.o.push(["l",a[0],a[1],b[0],b[1],Math.max(.07,(w||.02)*this.s),c||"#111111",d?d.map(v=>v*this.s):0])}
+  re(x,y,w,h,o={}){const a=this.p(x,y);this.o.push(["r",a[0],a[1],w*this.s,h*this.s,o.f||0,o.s||0,Math.max(.07,(o.w||.02)*this.s),(o.r||0)*this.s,o.d?o.d.map(v=>v*this.s):0,o.a])}
+  ci(x,y,r,o={}){const a=this.p(x,y);this.o.push(["c",a[0],a[1],r*this.s,o.f||0,o.s||0,Math.max(.07,(o.w||.02)*this.s),o.d?o.d.map(v=>v*this.s):0,o.a])}
+  po(P,o={}){this.o.push(["p",P.map(q=>this.p(q[0],q[1])),o.f||0,o.s||0,Math.max(.07,(o.w||.02)*this.s),o.open?1:0,o.a,o.cap])}
+  // text, vertically centred on y (cap height of Geist = 0.71); base: y is the baseline; f: font (S and O are Outfit, for headings)
+  tx(x,y,t,z,o={}){const f=o.f||(o.b?"B":o.m?"M":"R"),Z=z*this.s,w=TW(String(t),Z,f)+(o.ls||0)*Z*(String(t).length-1),a=this.p(x,y);this.o.push(["t",a[0]-(o.a==="s"?0:o.a==="e"?w:w/2),a[1]+(o.base?0:Z*.355),String(t),Z,f,o.c||"#111111",(o.ls||0)*Z])}
+  // clip everything f draws to a rectangle
+  clip(x,y,w,h,f){const a=this.p(x,y);this.o.push(["(",a[0],a[1],w*this.s,h*this.s]);f(this);this.o.push([")"])}
+}
+// Lines of a text in a column of width w
+function wrap(t,z,w,f){const L=[];let l="";for(const p of t.split(" ")){const n=l?l+" "+p:p;if(l&&TW(n,z,f)>w){L.push(l);l=p}else l=n}if(l)L.push(l);return L}
+function para(G,x,y,t,z,w,o={}){const L=wrap(t,z,w,o.b?"B":"R");L.forEach((l,i)=>G.tx(x,y+i*z*(o.lh||1.42),l,z,{...o,a:"s",base:1}));return y+L.length*z*(o.lh||1.42)}
+// ---- Screen ----
+const CF={R:"400",M:"500",B:"700",S:"600",O:"700"};
+function malen(ctx,ops,k){ // k: pixels per mm
+  ctx.lineJoin="miter";
+  const path=o=>{const r=Math.min(o[8],o[3]/2,o[4]/2)*k;ctx.beginPath();r?ctx.roundRect(o[1]*k,o[2]*k,o[3]*k,o[4]*k,r):ctx.rect(o[1]*k,o[2]*k,o[3]*k,o[4]*k)};
+  const fs=(f,s,w,d,a)=>{if(a!=null)ctx.globalAlpha=a;if(f){ctx.fillStyle=f;ctx.fill()}if(s){ctx.strokeStyle=s;ctx.lineWidth=Math.max(.35,w*k);ctx.setLineDash(d?d.map(v=>v*k):[]);ctx.stroke();if(d)ctx.setLineDash([])}if(a!=null)ctx.globalAlpha=1};
+  for(const o of ops)switch(o[0]){
+    case"l":ctx.beginPath();ctx.lineCap=o[7]?"butt":"round";ctx.moveTo(o[1]*k,o[2]*k);ctx.lineTo(o[3]*k,o[4]*k);fs(0,o[6],o[5],o[7]);break;
+    case"r":path(o);fs(o[5],o[6],o[7],o[9],o[10]);break;
+    case"c":ctx.beginPath();ctx.arc(o[1]*k,o[2]*k,Math.max(0,o[3]*k),0,7);fs(o[4],o[5],o[6],o[7],o[8]);break;
+    case"p":ctx.beginPath();o[1].forEach((q,i)=>i?ctx.lineTo(q[0]*k,q[1]*k):ctx.moveTo(q[0]*k,q[1]*k));if(!o[5])ctx.closePath();ctx.lineCap=o[7]?"round":"butt";ctx.lineJoin="round";fs(o[2],o[3],o[4],0,o[6]);ctx.lineJoin="miter";break;
+    case"t":ctx.fillStyle=o[6];ctx.font=CF[o[5]]+" "+(o[4]*k).toFixed(3)+"px "+(o[5]==="S"||o[5]==="O"?"OutfitB":"GeistB");ctx.textBaseline="alphabetic";ctx.textAlign="left";if(o[7]){let x=o[1];for(const c of o[3]){ctx.fillText(c,x*k,o[2]*k);x+=TW(c,o[4],o[5])+o[7]}}else ctx.fillText(o[3],o[1]*k,o[2]*k);break;
+    case"(":ctx.save();ctx.beginPath();ctx.rect(o[1]*k,o[2]*k,o[3]*k,o[4]*k);ctx.clip();break;
+    case")":ctx.restore()}}
