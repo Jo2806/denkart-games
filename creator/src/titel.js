@@ -252,10 +252,12 @@ function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,
 const SCHMAL={kacheln:9,slitherlink:6,hanjie:7,stapel:6,kubus:6};
 function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
-  G.at(RAND,RAND,()=>{const lo=(back?32:25)*f,s=(back?14.5:12.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(14+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
+  G.at(RAND,RAND,()=>{const lo=(back?32:25)*f,s=(back?14.5:12.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);G.tx(w-X,h-(back?10:8)*f-.15,RECHTE(),3*f,{a:"e",base:1,c:C.hell?C.c:mixc(C.a,C.t,.75)});const schild=y=>c.band&&bandSchild(G,C,String(c.band),w-X,y,f,w*.45);
     if(back)return rueckText(G,C,P,w,h,f,X,y=>{const h2=Math.min(hb-y,w*.62);if(h2>12)bild(hb-h2,h2-2)});
-    if(m==="raster")return bild(0,hb,T);
-    const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y)})}
+    if(m==="raster"){bild(0,hb,T);return schild(hb*.5)}
+    const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y);schild(y+6*f)})}
+// The number of the volume: a tile on the motif, x,y is its top right corner (at the bottom right the small back page in "Layout" would hide it)
+function bandSchild(G,C,t,x,y,f,max){const z=Math.min(13*f,(max-8*f)/TW(t,1,"O")),b=Math.max(20*f,TW(t,z,"O")+8*f),h=22*f,u=1.3*f,m=x-b/2;y+=h;G.re(x-b-u,y-h-u,b+2*u,h+2*u,{f:C.a,r:5.3*f});G.re(x-b,y-h,b,h,{f:C.c,r:4*f});G.tx(m,y-h+5.6*f,"Band",4.2*f,{m:1,c:C.a});G.tx(m,y-4.2*f-(13*f-z)*.3,t,z,{f:"O",base:1,c:C.a})}
 // The back page: what is in the book
 function rueckText(G,C,P,w,h,f,x,bild){const s=new Map();P.forEach(q=>{if(q.t==="raetsel")s.set(q.s.g,(s.get(q.s.g)||0)+q.s.lay.replace(/[~/]/g,"").length)});const n=[...s.values()].reduce((a,b)=>a+b,0);let y=20*f;G.tx(x,y,n+" Rätsel",13*f,{a:"s",f:"O",base:1,c:C.t});y+=7.5*f;G.tx(x,y,s.size+(s.size===1?" Spiel":" Spiele"),5.4*f,{a:"s",base:1,c:C.c});y+=11*f;
   const zw=s.size>8,z=5*f,sp=zw?(w-2*x-8*f)/2:w-2*x,hz=Math.ceil(s.size/2),y0=y;let i=0;for(const[g,k]of s){const X=x+(zw&&i>=hz?sp+8*f:0);if(zw&&i===hz)y=y0;G.tx(X,y,SPIELE[g].n,z,{a:"s",base:1,c:C.t});G.tx(X+sp,y,String(k),z,{a:"e",m:1,base:1,c:C.c});G.ln(X,y+z*.6,X+sp,y+z*.6,.16,mi(C,.35));y+=z*1.72;i++}bild(y0+(zw?hz:s.size)*z*1.72+2*f)}
