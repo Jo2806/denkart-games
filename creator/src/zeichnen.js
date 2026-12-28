@@ -1,4 +1,4 @@
-// One drawing, two outputs: a page is a list of simple shapes in mm. The screen (canvas) and the PDF draw the same list,
+// One drawing, three outputs: a page is a list of simple shapes in mm. The screen (canvas), the PDF and the print window (SVG) draw the same list,
 // so the preview is exactly what is printed. y points down, the origin is the top left corner of the page.
 const TW=(s,z,f)=>{const m=FONT[f||"R"].m;let w=0;for(const c of s)w+=(m[c]||m["?"])[1];return w*z/1000};
 class Zeichnung{
@@ -32,3 +32,14 @@ function malen(ctx,ops,k){ // k: pixels per mm
     case"t":ctx.fillStyle=o[6];ctx.font=CF[o[5]]+" "+(o[4]*k).toFixed(3)+"px "+(o[5]==="S"||o[5]==="O"?"OutfitB":"GeistB");ctx.textBaseline="alphabetic";ctx.textAlign="left";if(o[7]){let x=o[1];for(const c of o[3]){ctx.fillText(c,x*k,o[2]*k);x+=TW(c,o[4],o[5])+o[7]}}else ctx.fillText(o[3],o[1]*k,o[2]*k);break;
     case"(":ctx.save();ctx.beginPath();ctx.rect(o[1]*k,o[2]*k,o[3]*k,o[4]*k);ctx.clip();break;
     case")":ctx.restore()}}
+// ---- Print window ---- (id: start of the names of the clips, unique in the document)
+function alsSvg(ops,id){let n=0;const e=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),r=v=>+v.toFixed(3),
+  fs=(f,s,w,d,a)=>` fill="${f||"none"}"${s?` stroke="${s}" stroke-width="${r(w)}"${d?` stroke-dasharray="${d.map(r).join(" ")}"`:""}`:' stroke="none"'}${a!=null?` opacity="${a}"`:""}`;
+  return ops.map(o=>{switch(o[0]){
+    case"l":return`<path d="M${r(o[1])} ${r(o[2])}L${r(o[3])} ${r(o[4])}"${fs(0,o[6],o[5],o[7])} stroke-linecap="${o[7]?"butt":"round"}"/>`;
+    case"r":return`<rect x="${r(o[1])}" y="${r(o[2])}" width="${r(o[3])}" height="${r(o[4])}" rx="${r(Math.min(o[8],o[3]/2,o[4]/2))}"${fs(o[5],o[6],o[7],o[9],o[10])} stroke-linejoin="miter"/>`;
+    case"c":return`<circle cx="${r(o[1])}" cy="${r(o[2])}" r="${r(Math.max(0,o[3]))}"${fs(o[4],o[5],o[6],o[7],o[8])}/>`;
+    case"p":return`<path d="M${o[1].map(q=>r(q[0])+" "+r(q[1])).join("L")}${o[5]?"":"Z"}"${fs(o[2],o[3],o[4],0,o[6])} stroke-linecap="${o[7]?"round":"butt"}" stroke-linejoin="round"/>`;
+    case"t":{let x=o[1];const X=o[7]?[...o[3]].map(c=>{const v=r(x);x+=TW(c,o[4],o[5])+o[7];return v}).join(" "):r(x);return`<text x="${X}" y="${r(o[2])}" fill="${o[6]}" stroke="none" xml:space="preserve" style="font:${CF[o[5]]} ${r(o[4])}px ${o[5]==="S"||o[5]==="O"?"OutfitB":"GeistB"};letter-spacing:0">${e(o[3])}</text>`}
+    case"(":n++;return`<clipPath id="${id}-${n}"><rect x="${r(o[1])}" y="${r(o[2])}" width="${r(o[3])}" height="${r(o[4])}"/></clipPath><g clip-path="url(#${id}-${n})">`;
+    case")":return"</g>"}return""}).join("")}
