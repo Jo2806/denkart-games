@@ -786,5 +786,11 @@
  "Kopiert ✓": "Copiado ✓",
  "Kopieren geht hier nicht": "Aquí no se puede copiar",
  "KATZENUDELINSEL##Kachel": "PAPELBURROLIBRO",
- "UND##Kachel": "Y"
+ "UND##Kachel": "Y",
+ "Doppelring": "Doble anillo",
+ "Kombination aus Ringwelt und Zwei Etagen": "Combinación de Mundo circular y Dos pisos",
+ "Dreierring": "Triple anillo",
+ "Kombination aus Ringwelt und Drei Brücken": "Combinación de Mundo circular y Tres puentes",
+ "Schräge Etagen": "Pisos en diagonal",
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinación de Dos pisos, Diagonales y Tres puentes"
 }

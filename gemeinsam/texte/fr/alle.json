@@ -786,5 +786,11 @@
  "Kopiert ✓": "Copié ✓",
  "Kopieren geht hier nicht": "La copie n’est pas possible ici",
  "KATZENUDELINSEL##Kachel": "FRUITAIGLETABLE",
- "UND##Kachel": "ET"
+ "UND##Kachel": "ET",
+ "Doppelring": "Double anneau",
+ "Kombination aus Ringwelt und Zwei Etagen": "Combinaison de Monde sans bord et Deux étages",
+ "Dreierring": "Triple anneau",
+ "Kombination aus Ringwelt und Drei Brücken": "Combinaison de Monde sans bord et Trois ponts",
+ "Schräge Etagen": "Étages en diagonale",
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinaison de Deux étages, Diagonales et Trois ponts"
 }

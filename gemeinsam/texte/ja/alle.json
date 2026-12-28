@@ -775,5 +775,11 @@
  "Kopiert ✓": "コピーしました ✓",
  "Kopieren geht hier nicht": "ここではコピーできません",
  "KATZENUDELINSEL##Kachel": "こうさてんいやりんぐだいびんぐ",
- "UND##Kachel": "AND"
+ "UND##Kachel": "AND",
+ "Doppelring": "ダブルループ",
+ "Kombination aus Ringwelt und Zwei Etagen": "「ループ」と「2階建て」の組み合わせ",
+ "Dreierring": "トリプルループ",
+ "Kombination aus Ringwelt und Drei Brücken": "「ループ」と「3本の橋」の組み合わせ",
+ "Schräge Etagen": "斜めの2階建て",
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "「2階建て」「斜め」「3本の橋」の組み合わせ"
 }
