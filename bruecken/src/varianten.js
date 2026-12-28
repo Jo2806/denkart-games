@@ -28,10 +28,13 @@ const MD={
 // Reihenfolge in Auswahl und Bestenliste: Ähnliches beieinander, von klassisch bis ganz anders. [Überschrift, Spielvarianten]
 const GRP=[[$t("Original"),["classic","daily"]],[$t("Streng"),["baum","netze"]],[$t("Im Wasser"),["felsen","bojen","maut","schiffe"]],[$t("Andere Brücken"),["drei","kreuz","diag"]],[$t("Andere Hinweise"),["frage","nebel"]],[$t("Ganz anders"),["gross","ring","etagen"]]],MDK=GRP.flatMap(g=>g[1]);
 const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
-const MXB=m=>m==="drei"?3:2;
+// Eigenschaften, die mehrere Spielvarianten teilen: ring = über den Rand, drei = bis zu drei Brücken, diag = schräg, fl = zwei Etagen.
+// Die Gruppe „Extrem“ verbindet sie miteinander
+const FT={ring:{ring:1},drei:{drei:1},diag:{diag:1},etagen:{fl:1},ringetagen:{ring:1,fl:1,ex:1},ringdrei:{ring:1,drei:1,ex:1},etagendiag:{fl:1,diag:1,drei:1,ex:1}},ft=m=>FT[m]||{};
+const MXB=m=>ft(m).drei?3:2;
 
 function buildV(p){
-  const w=p.w,h=p.h,I=p.islands,n=I.length,mode=p.mode||"classic",wrap=mode==="ring",col=p.col||[];
+  const w=p.w,h=p.h,I=p.islands,n=I.length,mode=p.mode||"classic",F=ft(mode),wrap=F.ring,col=p.col||[];
   // Felder je Insel: meist eins, große Inseln mehrere, Treppen eins je Etage
   const cells=I.map(q=>[[q[0],q[1]]]);
   for(const [i,bw,bh] of p.big||[]){cells[i]=[];for(let y=0;y<bh;y++)for(let x=0;x<bw;x++)cells[i].push([I[i][0]+x,I[i][1]+y])}
@@ -39,18 +42,19 @@ function buildV(p){
   const pos=new Map();cells.forEach((l,i)=>l.forEach(c=>pos.set(c[1]*w+c[0],i)));
   const rock=new Set([...(p.rocks||[]),...(p.ships||[]),...(p.toll||[])].map(r=>r[1]*w+r[0]));
   if(p.fl)for(let x=0;x<w;x++)rock.add(p.fl*w+x);
-  const dirs=mode==="diag"?[[1,0],[0,1],[1,1],[1,-1]]:[[1,0],[0,1]];
+  const dirs=F.diag?[[1,0],[0,1],[1,1],[1,-1]]:[[1,0],[0,1]];
   const ea=[],eb=[],keys=[],dir=[],len=[],wr=[],sig=[],pa=[],pb=[];
   for(let i=0;i<n;i++)for(const c0 of cells[i])dirs.forEach(([dx,dy],di)=>{let x=c0[0],y=c0[1],L=0,k=[],wd=false;
+    const y0=p.fl&&y>p.fl?p.fl+1:0,fh=p.fl||h; // über den Rand: jede Etage ist für sich ein Ring
     for(let s=0;s<Math.max(w,h);s++){
       let nx=x+dx,ny=y+dy;
       if(dx===1&&dy!==0)k.push("d"+(2*x+1)+","+(2*y+dy));      // Mittelpunkt eines Diagonalschritts
-      if(nx<0||nx>=w||ny<0||ny>=h){if(!wrap)return;nx=(nx+w)%w;ny=(ny+h)%h;wd=true}
+      if(nx<0||nx>=w||ny<y0||ny>=y0+fh){if(!wrap)return;nx=(nx+w)%w;ny=y0+(ny-y0+fh)%fh;wd=true}
       L++;x=nx;y=ny;
       if(rock.has(y*w+x))return;
       const j=pos.get(y*w+x);
       if(j!==undefined){if(j===i)return;if(mode==="netze"&&(col[i]|0)!==(col[j]|0))return;
-        ea.push(i);eb.push(j);keys.push(k);dir.push([dx,dy]);len.push(L);wr.push(wd);pa.push(c0);pb.push([x,y]);sig.push(i+"-"+j+"-"+di+(mode==="gross"||mode==="etagen"?"@"+(di?x:y):"")+(wd?"w":""));return}
+        ea.push(i);eb.push(j);keys.push(k);dir.push([dx,dy]);len.push(L);wr.push(wd);pa.push(c0);pb.push([x,y]);sig.push(i+"-"+j+"-"+di+(mode==="gross"||p.fl?"@"+(di?x:y)+(y0?"u":""):"")+(wd?"w":""));return}
       k.push("p"+x+","+y)}});
   const E=ea.length,xo=Array.from({length:E},()=>[]),own=new Map();
   for(let e=0;e<E;e++)for(const k of keys[e]){if(!own.has(k))own.set(k,[]);own.get(k).push(e)}
@@ -160,15 +164,15 @@ function solveV(p,m,tier){const c=ctxV(p,m),{lo,hi}=initV(m,c);
 // bevorzugt einen Felsen setzen), bis das Rätsel mit den Techniken der Stufe eindeutig lösbar ist.
 const touchesAll=(pts,w,h)=>{let l=0,r=0,t=0,b=0;for(const [x,y] of pts){if(x===0)l=1;if(x===w-1)r=1;if(y===0)t=1;if(y===h-1)b=1}return l&&r&&t&&b};
 // Zwei Etagen (je w×h): zwei Auslegungen; was auf beiden an derselben Stelle liegt, wird eine Treppe
-function layFloors(w,h,cfg){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for(let k=0;k<60;k++){const l=HashiCore.generateLayout(w,h,tg,RND,cfg.dbl,cfg.loops,1.0);if(l.pts.length>=tg*.85&&touchesAll(l.pts,w,h))return l}return null};
+function layFloors(w,h,cfg,mode){const tg=Math.max(4,Math.floor(w*h*.3)),lay=()=>{for(let k=0;k<60;k++){const l=HashiCore.generateLayout(w,h,tg,RND,cfg.dbl,cfg.loops,1.0);if(l.pts.length>=tg*.85&&touchesAll(l.pts,w,h))return l}return null};
   const A=lay(),B=lay();if(!A||!B)return null;
   const at=new Map(A.pts.map((q,i)=>[q[1]*w+q[0],i])),idx=[],isl=A.pts.map(q=>[q[0],q[1],0]),stairs=[];
   B.pts.forEach((q,i)=>{const a=at.get(q[1]*w+q[0]);if(a!==undefined){idx[i]=a;stairs.push(a)}else{idx[i]=isl.length;isl.push([q[0],q[1]+h+1,0])}});
   if(stairs.length<2||stairs.length>Math.max(3,isl.length*.2))return null;
-  const p={w,h:2*h+1,islands:isl,mode:"etagen",fl:h,stairs},m=buildV(p),sv=new Array(m.E).fill(0);
+  const p={w,h:2*h+1,islands:isl,mode,fl:h,stairs},m=buildV(p),sv=new Array(m.E).fill(0);
   const v=new Map(),put=(L,f,ix)=>{for(const [k,n] of L.bridges){const a=ix(Math.floor(k/100000)),b=ix(k%100000);v.set(f+":"+Math.min(a,b)+"-"+Math.max(a,b),n)}};
   put(A,0,i=>i);put(B,1,i=>idx[i]);
-  for(let e=0;e<m.E;e++)sv[e]=v.get((m.pa[e][1]>h?1:0)+":"+Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e]))||0;
+  for(let e=0;e<m.E;e++)sv[e]=m.wr[e]?0:v.get((m.pa[e][1]>h?1:0)+":"+Math.min(m.ea[e],m.eb[e])+"-"+Math.max(m.ea[e],m.eb[e]))||0;
   // Einige Brücken weglassen, die nur einen Rundweg über die Treppen schließen: so hängen die Etagen aneinander
   const dg=i=>m.inc[i].reduce((s,e)=>s+sv[e],0);
   for(const e of shuf([...Array(m.E).keys()])){if(!sv[e]||RND()<.35||dg(m.ea[e])<=sv[e]||dg(m.eb[e])<=sv[e])continue;
@@ -194,6 +198,11 @@ const xOkRe=(m,sv)=>{reToll(m,sv);return xOk(m,sv)};
 // Zwei Etagen: mindestens eine Etage zerfällt ohne die andere, die Treppen werden also wirklich gebraucht
 function floorsNeed(p,m,sv){return[0,1].some(f=>{const on=e=>(m.pa[e][1]>p.fl?1:0)===f,v=Array.from(sv,(x,e)=>on(e)?x:0),c=compsOf(m.n,m,v,-1),s=new Set();
   m.cells.forEach((l,i)=>{if(l.some(q=>(q[1]>p.fl?1:0)===f))s.add(c[i])});return s.size>1})}
+// Extrem: Jede der verbundenen Regeln muss in der Lösung oft genug vorkommen, bei zwei Etagen auf beiden
+function mixOk(p,m,sv){const F=ft(p.mode),n=m.n,c={r:[0,0],d:[0,0]};let t=0;
+  for(let e=0;e<m.E;e++)if(sv[e]){const f=p.fl&&m.pa[e][1]>p.fl?1:0;if(m.wr[e])c.r[f]++;if(m.dir[e][0]&&m.dir[e][1])c.d[f]++;if(sv[e]===3)t++}
+  const ok=(a,q)=>a[0]+a[1]>=Math.max(3,Math.round(n*q))&&(!p.fl||a[0]>0&&a[1]>0);
+  return(!F.ring||ok(c.r,.15))&&(!F.diag||ok(c.d,.25))&&(!F.drei||t>=Math.max(2,Math.round(n*.12)))&&(!p.fl||floorsNeed(p,m,sv))}
 // Schiffe: Wie oft braucht man den Schluss „diese Brücke würde ein Schiff einschließen“? Zum Vergleich zählt ein Schiff nur als
 // Hindernis (wie ein Felsen). n: Schiffe, ohne deren Einkreis-Schluss die Stufe nicht aufgeht · list: welche · all: ganz ohne geht es nicht auf
 function shipNeed(p,tier,few){const rock=on=>Object.assign({},p,{ships:p.ships.filter((_,i)=>!on(i)),rocks:p.ships.filter((_,i)=>on(i))}),un=(q,k)=>{const s=solveV(q,buildV(q),k);return!s.ok||!s.solved};
@@ -243,10 +252,10 @@ function fillShips(p){for(const gap of [2,1])for(;;){if(p.ships.length>=shipWant
   return p}
 function generateV(mode,w,h,level,maxAttempts){
   if(mode==="schiffe"&&HashiCore.LEVELS[level].tier>1)return deepShips(w,h,level);
-  const cfg=HashiCore.LEVELS[level],target=Math.max(4,Math.floor(w*h*.3)),mx=MXB(mode);
+  const cfg=HashiCore.LEVELS[level],target=Math.max(4,Math.floor(w*h*.3)),mx=MXB(mode),F=ft(mode);
   for(let att=0;att<(maxAttempts||400);att++){
     let p,m,sv;
-    if(mode==="etagen"){const q=layFloors(w,h,cfg);if(!q)continue;({p,m,sv}=q)}
+    if(F.fl){const q=layFloors(w,h,cfg,mode);if(!q)continue;({p,m,sv}=q)}
     else{
       const{pts,bridges}=HashiCore.generateLayout(w,h,target,RND,cfg.dbl,mode==="baum"||mode==="netze"?0:mode==="schiffe"?cfg.loops*.5:cfg.loops,1.0);
       if(pts.length<target*.85||!touchesAll(pts,w,h))continue;
@@ -262,7 +271,7 @@ function generateV(mode,w,h,level,maxAttempts){
       for(let e=0;e<m.E;e++)if(!sv[e])for(const k of m.keys[e])if(k[0]==="p"&&!U.has(k))cand.add(k.slice(1));
       p.rocks=shuf([...cand]).slice(0,Math.round(w*h*(level==="schwer"?.015:.04))).map(c=>c.split(",").map(Number)).filter(([x,y])=>!occ.has(y*w+x));
       const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1}
-    if(mode==="drei")for(let e=0;e<m.E;e++)if(sv[e]===2&&RND()<.5)sv[e]=3;
+    if(F.drei)for(let e=0;e<m.E;e++)if(sv[e]===2&&RND()<.5)sv[e]=3;
     if(mode==="netze"){let best=-1,bs=0;
       for(let e=0;e<m.E;e++)if(sv[e]){const c=compsOf(m.n,m,sv,e),k=c.filter(x=>x===c[0]).length,s=Math.min(k,m.n-k);if(s>bs){bs=s;best=e}}
       if(bs<m.n*.3)continue;
@@ -274,6 +283,11 @@ function generateV(mode,w,h,level,maxAttempts){
         const ok=mode==="kreuz"?m.xo[e].some(f=>sv[f])&&m.keys[e].length<7:mode==="diag"?m.dir[e][1]!==0&&m.dir[e][0]!==0&&free:m.wr[e]&&free;
         if(ok){sv[e]=RND()<cfg.dbl?2:1;add++}}
       if(mode==="ring"&&!add)continue}
+    // Extrem: Brücken über den Rand und schräge gleichmäßig auf beide Etagen verteilen
+    if(F.ex){for(const [on,q] of [[F.ring,e=>m.wr[e]],[F.diag,e=>m.dir[e][0]&&m.dir[e][1]]])if(on)for(const f of F.fl?[0,1]:[0]){let add=Math.max(2,Math.round(m.n*(F.diag?.45:.3)/(F.fl?2:1)));
+      for(const e of shuf([...Array(m.E).keys()])){if(!add)break;if(sv[e]||!q(e)||F.fl&&(m.pa[e][1]>p.fl?1:0)!==f)continue;const U=used();
+        if(m.keys[e].every(k=>!U.has(k))){sv[e]=F.drei&&RND()<.3?3:RND()<cfg.dbl?2:1;add--}}}
+      if(!mixOk(p,m,sv))continue}
     if(mode==="gross"){({m,sv}=growBig(p,m,sv,Math.max(2,Math.round(m.n*.22))));if(p.big.length<2)continue;
       const big=new Set(p.big.map(b=>b[0]));let add=Math.round(m.n*.25);
       for(const e of shuf([...Array(m.E).keys()])){if(!add)break;if(sv[e]||!big.has(m.ea[e])&&!big.has(m.eb[e]))continue;const U=used();
@@ -296,7 +310,7 @@ function generateV(mode,w,h,level,maxAttempts){
     const xAdd=c=>{p[XF]=p[XF].concat([c]);const m1=buildV(p);sv=remapSv(m,sv,m1);m=m1;reToll(m,sv)};
     if(XF){for(let k=0;k<xMin;k++){const c=xCand();if(!c.length)break;xAdd(c[0])}if(p[XF].length<xMin)continue}
     // Reparieren, bis eindeutig
-    for(let fix=0,FX=mode==="diag"?5000:300;fix<FX;fix++){
+    for(let fix=0,FX=F.diag?5000:300;fix<FX;fix++){
       const need=new Array(m.n).fill(0);for(let e=0;e<m.E;e++)if(sv[e]){need[m.ea[e]]+=sv[e];need[m.eb[e]]+=sv[e]}
       if(need.some(d=>d===0))break;
       p.islands.forEach((q,i)=>q[2]=need[i]);m.need=need;reToll(m,sv);
@@ -314,7 +328,7 @@ function generateV(mode,w,h,level,maxAttempts){
         if(mode==="felsen"&&!(p.rocks||[]).length)break;
         // Die Bojen, Schiffe oder Mautstellen müssen zum Lösen gebraucht werden
         if(XF){const q=Object.assign({},p,{[XF]:[]}),s=solveV(q,buildV(q),3);if(s.ok&&s.solved)break}
-        if(mode==="etagen"&&!floorsNeed(p,m,sv))break;
+        if(F.fl&&!floorsNeed(p,m,sv)||F.ex&&!mixOk(p,m,sv))break;
         p.sv=Array.from(sv);p.level=level;return mode==="schiffe"?fillShips(p):p}
       const und=[];for(let e=0;e<m.E;e++)if(res.lo[e]!==res.hi[e])und.push(e);
       let done=false;
@@ -354,13 +368,13 @@ function hardV(p,min){const m=buildV(p),c=ctxV(p,m);m.need=p.islands.map(q=>q[2]
 // Kleine Änderungen an der geplanten Lösung ausprobieren und behalten, wenn das Rätsel eindeutig bleibt und nicht
 // leichter wird. Brücken, die die Spielvariante ausmachen (über den Rand, schräg, kreuzend), werden nicht entfernt.
 function climbV(p,cur,until){const m=buildV(p),sv=p.sv.slice(),mx=m.mx,mode=p.mode||"classic",col=p.col||[];
-  const feat=e=>mode==="ring"?m.wr[e]:mode==="diag"?m.dir[e][0]&&m.dir[e][1]:mode==="kreuz"?m.xo[e].some(f=>sv[f]>0):false;
+  const F=ft(mode),feat=e=>F.ex?false:mode==="ring"?m.wr[e]:mode==="diag"?m.dir[e][0]&&m.dir[e][1]:mode==="kreuz"?m.xo[e].some(f=>sv[f]>0):false;
   const okNet=()=>{const c=compsOf(m.n,m,sv,-1),rt=[-1,-1];for(let i=0;i<m.n;i++){const k=col[i]|0;if(rt[k]<0)rt[k]=c[i];else if(rt[k]!==c[i])return false}
     if(mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(sv[e])u++;if(u!==m.n-1)return false}return true};
   while(NOW()<until){const e=Math.floor(RND()*m.E),o=sv[e];if(o&&feat(e))continue;
     const vals=[];for(let v=0;v<=mx;v++)if(v!==o)vals.push(v);const v=vals[Math.floor(RND()*vals.length)];
     if(v>0&&m.cross[e].some(f=>sv[f]>0))continue;
-    sv[e]=v;if(!okNet()||!xOkRe(m,sv)){sv[e]=o;continue}
+    sv[e]=v;if(!okNet()||!xOkRe(m,sv)||F.ex&&!mixOk(p,m,sv)){sv[e]=o;continue}
     recount(p,m,sv);if(p.islands.some(q=>!q[2])){sv[e]=o;recount(p,m,sv);reToll(m,sv);continue}
     const s=hardV(p,cur.score);if(s){cur=s;continue}
     sv[e]=o;recount(p,m,sv);reToll(m,sv)}
@@ -445,4 +459,4 @@ function solvedV(p,m,st,deg){const hid=new Set(p.hid||[]);
   for(let i=0;i<m.n;i++){const k=col[i]|0;if(!roots.has(k))roots.set(k,c[i]);else if(roots.get(k)!==c[i])return false}
   if(p.mode==="baum"){let u=0;for(let e=0;e<m.E;e++)if(st[e])u++;if(u!==m.n-1)return false}
   return xOk(m,st)}
-if(typeof module!=="undefined"&&module.exports)module.exports={seeded,shipNeed,fillShips,GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,fogTry,shipWay,shipBl};
+if(typeof module!=="undefined"&&module.exports)module.exports={seeded,shipNeed,fillShips,GRP,hardV,climbV,pickHard,MD,MDK,buildV,svOf,solveV,generateV,solvedV,exP,compsOf,ctxV,initV,propV,xState,xOk,foggy,fogVis,fogView,fogModel,floorsNeed,mixOk,fogTry,shipWay,shipBl};
