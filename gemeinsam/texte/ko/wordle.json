@@ -143,6 +143,8 @@
  "Plural-Wörter erlauben": "복수형 단어 허용",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "복수형 단어도 시도로 인정됩니다. 정답 단어는 바뀌지 않습니다.",
  "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}번 중 <b>{at}</b>번째 시도",
+ "Du errätst zwei Wörter gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Auf jedem Brett ist in jeder Zeile genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um einen Buchstaben selbst durchzustreichen.": "두 단어를 동시에 맞힙니다. 시도마다 두 판에 모두 적용되고, 맞힌 판은 끝납니다. 그 대신 기회가 한 번 더 있습니다. 판마다 각 줄에서 정확히 타일 하나의 색이 틀립니다. 어느 것인지는 마지막에 알려 줍니다(점선). 그래서 키보드에는 색이 나오지 않습니다. 키를 길게 누르면 글자에 직접 줄을 그을 수 있습니다.",
+ "Das Wort steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Wörter der eingebauten Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Buchstaben bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Buchstaben gesperrt. Ist ein Buchstabe in einem Tipp einmal farbig und einmal grau, darf er nur so oft vorkommen, wie er farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "처음에는 정답이 정해져 있지 않습니다. 시도할 때마다 앱은 내장된 목록에서 되도록 많은 단어가 남도록 색을 고릅니다. 오른쪽 위에 아직 가능한 단어 수가 나옵니다. 입력한 단어만 남으면 이깁니다. 어려운 모드의 규칙이 모두 적용됩니다. 초록색 글자는 그 자리에 두고 황토색 글자는 다시 넣어야 합니다. 거기에 회색 글자는 쓸 수 없습니다. 한 시도에서 같은 글자가 색이 있기도 하고 회색이기도 하면, 색이 있던 만큼만 쓸 수 있습니다. 그렇지 않은 시도는 받아들여지지 않습니다.",
  "3 Minuten, so viele Wörter wie möglich": "3분 동안 되도록 많은 단어",
  "Bestenlisten": "최고 기록",
  "Ein Wort für alle": "모두에게 같은 단어",

@@ -697,5 +697,11 @@
  "Wordle ist da": "新しいゲーム「ことば当て」",
  "Die erste Version: Errate das gesuchte Substantiv.": "最初のバージョンです。隠れた名詞を当てます。",
  "„Was ist neu“ in deiner Sprache": "「更新情報」が自分の言語で",
- "Alle Neuerungen, auch die früheren, stehen jetzt auf Englisch, Spanisch, Französisch, Japanisch und Koreanisch da.": "これまでの分も含め、すべての更新情報を英語、スペイン語、フランス語、日本語、韓国語で読めるようになりました。"
+ "Alle Neuerungen, auch die früheren, stehen jetzt auf Englisch, Spanisch, Französisch, Japanisch und Koreanisch da.": "これまでの分も含め、すべての更新情報を英語、スペイン語、フランス語、日本語、韓国語で読めるようになりました。",
+ "Zwei extreme Spielvarianten für Wordle": "「ことば当て」に2つのエクストリームルール",
+ "„Entdecken“ zeigt jetzt auch Doppelflunker und Hinterhalt.": "「見つける」に「ダブルうそつき」「待ち伏せ」も表示されるようになりました。",
+ "Neue Gruppe „Extrem“: Doppelflunker": "新しいグループ「エクストリーム」：ダブルうそつき",
+ "Zwei Wörter gleichzeitig, und auf jedem Brett ist in jeder Zeile eine Farbe gelogen.": "2つのことばを同時に当てます。どちらの盤面でも、各行に1つうその色があります。",
+ "Hinterhalt": "待ち伏せ",
+ "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "ことばが逃げるのに、ヒントはすべて使わなければなりません。"
 }
