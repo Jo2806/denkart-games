@@ -18,7 +18,7 @@ function layouts(F,g,v,lv){const key=[F.w,F.k,F.i,g,v,lv].join();if(LC.has(key))
   const H=F.h-F.top-F.bot,U=F.u+.4,cp=CAP*F.f,gx=6*F.f,gy=lueckeY(F),Z=[],out=[];
   for(const z of ZK){const f=fuss(F,g,v,z);if(!f||!geht(g,v,z,lv||"mittel")||f[0]>U||f[1]+cp>H)continue;Z.push({z,w:f[0],h:f[1],c:Math.min(4,Math.floor((U+gx)/(f[0]+gx))),r:Math.min(5,Math.floor((H+gy)/(f[1]+cp+gy)))})}
   const add=(rows,x={})=>{const id=(x.st?"~":"")+rows.join("/");if(rows.length>6||rows.join("").length>12)return;if(!out.some(o=>o.id===id)){let area=0,n=0;for(const r of rows)for(const c of r){const q=Z.find(o=>o.z===c);area+=q.w*(q.h+cp);n++}out.push({id,rows,n,fill:area/(U*H),st:!!x.st,mix:new Set(rows.join("")).size>1})}};
-  for(const q of Z)add(Array(q.r).fill(q.z.repeat(q.c)));
+  for(const q of Z)add(Array(Math.min(q.r,Math.floor(12/q.c))).fill(q.z.repeat(q.c))); // at most 12 on a page
   // one big puzzle and a row of smaller ones
   for(let a=Z.length-1;a>0;a--)for(let b=a-1;b>=0;b--){const A=Z[a],D=Z[b],ha=A.h+cp,hb=D.h+cp;for(let na=1;na<=A.r;na++){const nb=Math.min(3,Math.floor((H-na*(ha+gy)+gy)/(hb+gy)));if(nb<1)continue;const ra=Array(na).fill(A.z.repeat(A.c)),rb=D.z.repeat(D.c);add([...ra,...Array(nb).fill(rb)]);if(nb===2)add([rb,...ra,rb])}}
   // one narrow column: left and right in turn
@@ -50,7 +50,9 @@ const WUNSCH={klein:"nk",mittel:"m",gross:"gx"};
 function layoutWahl(F,B,g,v,lv,r,last){let L=layouts(F,g,v,lv);const c=cfgOf(B,g);if(!L.length)return null;
   if(c.z&&c.z.length){const q=L.filter(l=>l.rows.join("").split("").every(z=>c.z.includes(z)));if(q.length)L=q}
   else if(WUNSCH[B.groesse]){// the wished size: pages with nothing else, or the ones that come closest
-    const W=WUNSCH[B.groesse],ab=l=>{const a=l.rows.join("").split("");return a.reduce((s,z)=>s+Math.min(...[...W].map(w=>Math.abs(ZK.indexOf(z)-ZK.indexOf(w)))),0)/a.length},d=Math.min(...L.map(ab));L=L.filter(l=>ab(l)<=d+.01)}
+    const W=WUNSCH[B.groesse],ab=l=>{const a=l.rows.join("").split("");return a.reduce((s,z)=>s+Math.min(...[...W].map(w=>Math.abs(ZK.indexOf(z)-ZK.indexOf(w)))),0)/a.length},d=Math.min(...L.map(ab));A=L;L=L.filter(l=>ab(l)<=d+.01);
+    // too much empty paper: the wished size as the largest one, with a row of smaller ones
+    if(!L.some(l=>l.fill>.52)){const mx=Math.max(...L.flatMap(l=>l.rows.join("").split("").map(z=>ZK.indexOf(z)))),q=A.filter(l=>{const a=l.rows.join("").split("").map(z=>ZK.indexOf(z));return Math.max(...a)===mx&&ab(l)<=1.5}),f=Math.max(...q.map(l=>l.fill));if(f>Math.max(...L.map(l=>l.fill))+.05)L=q.filter(l=>l.fill>f*.85)}}
   for(const m of[.62,.5,.4]){const q=L.filter(l=>l.fill>m);if(q.length>1||m===.4&&q.length){L=q;break}}
   const wt=l=>{let w=l.fill*l.fill;const big=l.rows.join("").split("").reduce((a,z)=>a+ZK.indexOf(z),0)/l.n;w*=lv==="leicht"?1.7-big*.45:lv==="schwer"?.7+big*.35:1.1;if(l.mix)w*=1.15;if(/x/.test(l.id))w*=.45;if(l.id===last)w*=.25;return Math.max(.03,w)};
   const W=L.map(wt),sum=W.reduce((a,b)=>a+b,0);let q=r()*sum;for(let i=0;i<L.length;i++)if((q-=W[i])<0)return L[i].id;return L[0].id}

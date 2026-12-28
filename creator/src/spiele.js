@@ -177,12 +177,14 @@ hanjie:{n:"Nonogramm",c:4.9,li:(v,s)=>v==="mosaik"?0:SPIELE.hanjie.foot(v,s)[0]-
   draw(G,p,sol,v,s){const w=p.w,h=p.h,mo=p.mode==="mosaik",f=mo?[w,h]:SPIELE.hanjie.foot(p.mode,w),ox=f[0]-w,oy=f[1]-h,col=k=>p.k>1?HC[p.pal[k-1]]:sol?"#3a3a3a":INK;G.at(ox,oy,()=>{
       if(!mo){for(let j=0;j<h;j++)if(j%2)G.re(-ox,j,ox,1,{f:"#f1f1f1"});for(let i=0;i<w;i++)if(i%2)G.re(i,-oy,1,oy,{f:"#f1f1f1"})}
       if(sol)p.v.forEach((k,i)=>k&&G.re(i%w,i/w|0,1,1,{f:mo?"#c9c9c9":col(k)}));
+      // printed in black: a dot or a stroke tells the colours apart, like the shapes of the numbers
+      if(sol&&p.k>1)p.v.forEach((k,i)=>{const x=i%w,y=i/w|0,c=HD.has(p.pal[k-1])?WHITE:INK;if(k===2||k===4)G.ci(x+.5,y+.5,.12,{f:c});if(k>2)G.ln(x+.25,y+.75,x+.75,y+.25,.07,c)});
       grid(G,0,0,w,h,{w:.03});for(let i=5;i<w;i+=5)G.ln(i,0,i,h,.07,INK);for(let j=5;j<h;j+=5)G.ln(0,j,w,j,.07,INK);G.re(0,0,w,h,{s:INK,w:.09});
       if(mo){p.mos.forEach((n,i)=>n!=null&&G.tx(i%w+.5,(i/w|0)+.5,String(n),.64,{b:1}));return}
       const cl=p.free?p.cl.map(c=>c.slice().sort((a,b)=>b[0]-a[0])):p.cl;
       cl.forEach((c,k)=>{const L=c.length?c:[[0,1]];if(k<h){let x=-.28;for(let q=L.length-1;q>=0;q--){const t=L[q][0]||(c.length?"?":"0"),wd=String(t).length>1?.92:.62;num(x-wd/2+.1,k+.5,String(t),L[q][1]);x-=wd}}
         else L.slice().reverse().forEach((a,q)=>num(k-h+.5,-.48-q*.84,String(a[0]||(c.length?"?":"0")),a[1]))});
-      function num(x,y,t,k){if(p.k>1){const W=t.length>1?.86:.58;G.re(x-W/2,y-.38,W,.76,{f:HC[p.pal[k-1]],s:HD.has(p.pal[k-1])?0:MID,w:.03,r:k===2?.36:.1});G.tx(x,y,t,.6,{b:1,c:HD.has(p.pal[k-1])?WHITE:INK})}else G.tx(x,y,t,.66,{b:1})}})}},
+      function num(x,y,t,k){if(p.k>1){const W=t.length>1?.86:.58;G.re(x-W/2,y-.38,W,.76,{f:HC[p.pal[k-1]],s:k>2?INK:HD.has(p.pal[k-1])?0:MID,w:k>2?.09:.03,r:k===2||k===4?.38:.04});G.tx(x,y,t,.6,{b:1,c:HD.has(p.pal[k-1])?WHITE:INK})}else G.tx(x,y,t,.66,{b:1})}})}},
 akari:{n:"Lampen",c:7.5,
   sz:v=>v==="waben"?{k:[5,6],m:[7,8],g:[8,11]}:all4([6,6],[8,8],[9,12],[12,16]),foot(v,s){const g=eng("akari").grid({mode:v,size:s});return[g.W,g.H]},
   gen:(v,s,lv,r)=>eng("akari").gen(v,s,lv,r),
@@ -245,8 +247,8 @@ denki:{n:"Schaltkreis",c:9.8,
     p.N.forEach((q,i)=>{if(q.k==="S")return;for(const[s,j,v]of[[-1,q.a,q.ia],[1,q.b,q.ib]]){const a=p.N[j],x1=X(q)+s*.24,y1=Y(q)+.3;let x2=X(a),y2=Y(a)-.36;const on=sol&&p.sv[j];const w=on?.09:.035,c=on?INK:"#777777";
         if(Math.abs(q.x-a.x)>1){const e=q.x<a.x?-1:1,WW=n*k+1.22,b=e<0?.08:WW;G.ln(x1,y1,b,(y1+y2)/2-.05,w,c);G.ln(e<0?WW:.08,(y1+y2)/2-.05,x2,y2,w,c)}else G.ln(x1,y1,x2,y2,w,c);
         if(v){const t=.45;G.ci(x1+(Math.abs(q.x-a.x)>1?-Math.sign(a.x-q.x)*.18:(x2-x1)*t),y1+(y2-y1)*(Math.abs(q.x-a.x)>1?.3:t),.1,{f:INK,s:WHITE,w:.04})}}});
-    p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.15,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.2,{b:1,c:WHITE})}}
-      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?"#c9c9c9":WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)G.tx(x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.29:.24,{b:1});if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
+    p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
+      else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?"#c9c9c9":WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)G.tx(x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,{b:1});if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?INK:WHITE,s:INK,w:.035})}});
     if(p.sum!=null)G.tx(.1,.2,"Schalter an: "+p.sum,.34,{a:"s",b:1})}},
 to:{n:"Zehnerpaare",c:8,
   sz:v=>v==="schraeg"?{k:[4,5],m:[6,7],g:[8,10]}:all4([4,5],[6,7],[8,10],[9,12]),foot:(v,s)=>v==="hex"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="summe"||v==="mal"?.9:0)],
