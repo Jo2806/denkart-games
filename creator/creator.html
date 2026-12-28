@@ -4521,7 +4521,7 @@ function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();cons
   $("#app").inert=true;document.body.append(d);stMalen()}
 // The question opens for a moment when one comes to the printing side (Jo, 2026-12-28), and closes with the next tap
 function blase(auf){const q=$("#st")?.shadowRoot.querySelector(".wf");clearTimeout(blase.t);if(!q)return;if(auf){const h=$("[data-buch]",q.parentNode).getBoundingClientRect(),z=parseFloat(getComputedStyle(q.closest(".r")).zoom)||1;q.style.top=h.bottom/z+13+"px"}q.classList.toggle("auf",auf);if(auf)blase.t=setTimeout(()=>blase(false),5000)}
-function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return;const h=$(".hm",r),druck=modus==="druck",F=favs(),row=$("#g",r);h.classList.toggle("dr",druck);
+function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return;const h=$(".hm",r),druck=modus==="druck",F=favs(),row=$("#g",r);h.classList.toggle("dr",druck);h.style.setProperty("--lt",$(".logo",h).offsetTop+6+"px");
   $$(".wa button",h).forEach((b,i)=>{b.classList.toggle("a",!!i===druck);b.setAttribute("aria-current",!!i===druck)});
   $$(".tile",h).forEach(t=>{const g=t.dataset.g,y=B.spiele.includes(g);t.classList.toggle("ja",y);$("button:not(.fv)",t)?.setAttribute("aria-pressed",druck&&y);$(".fv",t).setAttribute("aria-pressed",F.includes(g))});
   // the groups as in index.html, function group()

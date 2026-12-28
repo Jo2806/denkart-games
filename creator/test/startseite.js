@@ -3,31 +3,34 @@
 // The CSS below is the draft for the real start page. Goes away once the choice is part of index.html.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const CSS=`
-.hm.nw{--kopf:60px;height:100vh;height:100svh;min-height:0;padding:0 20px max(20px,env(safe-area-inset-bottom));overflow:hidden}
-.hm.nw::before,.hm.nw .gw::before,.hm.nw .gw::after{display:none!important}
-.hm.nw>*{flex-shrink:0}
-.hm.nw .logo{margin:calc(env(safe-area-inset-top) + var(--kopf) + 30px) auto 0!important;font-size:clamp(38px,12vw,48px)}
-.hm.nw .l2{width:auto;margin:.12em -.03em 0 .065em;padding:0}.hm.nw .l2 span{font-size:.33em}
-.hm.nw .wa{display:flex;justify-content:center;align-items:center;margin:22px auto 0}
+/* Full version: the live page as it is. The choice stands in the gap between wordmark and tiles and takes no room of its own (margins add up to 0), so nothing else moves (Jo, 2026-12-28) */
+.hm.nw .logo{font-size:clamp(38px,12vw,48px)}.hm.nw .l2{width:auto;height:.465em;align-items:flex-start;margin:.12em -.03em 0 .065em;padding:0}.hm.nw .l2 span{font-size:.33em}.hm.nw .l2 s{top:.18em}
+.hm.nw .wa{display:flex;flex:none;justify-content:center;align-items:center;height:38px;margin:8px auto -46px;z-index:2}
 .hm.nw .wa button{border:0;background:none;font-size:17px;font-weight:500;color:var(--dim);padding:6px 0 8px;position:relative}
 .hm.nw .wa button::before{content:"";position:absolute;inset:-6px -8px}
 .hm.nw .wa .a{color:var(--tx);font-weight:700}.wa .a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--gold)}
 .hm.nw .wa s{width:1px;height:17px;background:var(--ln2);margin:0 16px}
 .hm.nw .wa span{display:grid}.wa span::after{content:attr(data-t);font-weight:700;height:0;visibility:hidden;overflow:hidden}
-.hm.nw.nw .gw{display:block;flex:none!important;margin:28px 0 auto!important;padding:0!important}.dm-on .hm.nw.nw .gw{margin:auto 0!important}
-.hm.nw>.ft{margin-top:0!important}
+@media(max-height:850px){.r:not(.dm-on) .hm.nw .gw{margin-top:8px}}@media(max-height:700px){.r:not(.dm-on) .hm.nw .gw{margin-top:38px}}
+/* Demo: the head with "Vollversion freischalten" at the top, the rest below it */
+.dm-on .hm.nw{--kopf:60px;height:100vh;height:100svh;min-height:0;padding:0 20px;overflow:hidden}
+.dm-on .hm.nw>*{flex-shrink:0}
+.dm-on .hm.nw .logo{margin:calc(env(safe-area-inset-top) + var(--kopf) + 30px) auto 0!important}
+.dm-on .hm.nw .wa{margin:18px auto 0}
+.dm-on .hm.nw.nw .gw{display:block;flex:none!important;margin:auto 0!important;padding:0!important}
+.dm-on .hm.nw>.ft{margin:0 0 20px!important}
 /* The pictures take the height that is left, so the pearls never touch the keys below, whatever the phone keeps free at the top */
-.hm.nw{--u:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.hm.nw .pic svg{max-height:max(64px,calc((var(--u) - 588px)/2))!important}
+.dm-on .hm.nw{--u:calc(100svh - env(safe-area-inset-top))}.dm-on .hm.nw .pic svg{max-height:max(64px,calc((var(--u) - 602px)/2))!important}
 .hm.nw .kopf{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);padding-top:env(safe-area-inset-top);background:#292a2d;border-bottom:1.5px solid var(--gold)}
 .hm.nw .kopf #dmv{position:static;width:100%;max-width:480px;height:var(--kopf);min-height:0;margin:0 auto;padding:0 24px;justify-content:flex-start;gap:14px}
 .hm.nw #dmv *{flex-shrink:0;min-width:auto}.hm.nw #dmv .dmk{width:26px;height:36px}.hm.nw #dmv small{display:flex}
 .hm.nw #dmv>svg:last-child{margin-left:auto;width:19px;height:19px;color:var(--dmg)}
-@media(max-height:700px){.hm.nw{--kopf:50px;padding-bottom:12px}.hm.nw .logo{margin-top:calc(env(safe-area-inset-top) + var(--kopf) + 26px)!important;font-size:clamp(34px,6vh,40px)}.hm.nw .wa{margin-top:8px}.hm.nw .pic svg{max-height:calc((var(--u) - 520px)/2)!important}.hm.nw .tile{padding-bottom:11px}.hm.nw .pic{margin-bottom:9px}.hm.nw .grp{margin-top:4px}}
-@media(max-height:600px){.hm.nw .logo{margin-top:calc(env(safe-area-inset-top) + var(--kopf) + 26px)!important}.hm.nw .pic svg{max-height:calc((var(--u) - 478px)/2)!important}}
+@media(max-height:700px){.hm.nw .logo{font-size:clamp(34px,6vh,40px)}.hm.nw .wa{margin:5px auto -43px}
+.dm-on .hm.nw{--kopf:50px}.dm-on .hm.nw>.ft{margin-bottom:12px!important}.dm-on .hm.nw .wa{margin:8px auto 0}.dm-on .hm.nw .logo{margin-top:calc(env(safe-area-inset-top) + var(--kopf) + 26px)!important}.dm-on .hm.nw .pic svg{max-height:calc((var(--u) - 520px)/2)!important}.dm-on .hm.nw .tile{padding-bottom:11px}.dm-on .hm.nw .pic{margin-bottom:9px}.dm-on .hm.nw .grp{margin-top:4px}}
+@media(max-height:600px){.dm-on .hm.nw .pic svg{max-height:calc((var(--u) - 478px)/2)!important}.r:not(.dm-on) .hm.nw .pic svg{max-height:44px}}
 @media(max-width:340px){.hm.nw .wa button{font-size:15px}.hm.nw .wa s{margin:0 11px}.hm.nw .kopf #dmv{padding:0 16px;gap:10px}.hm.nw #dmv small{font-size:11px}}`;
 // ---- Printing: the same page, only the pictures, the stars and the two keys change
 const DRUCK=`
-.hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kopf) + 30px)}
 .hm.nw .pic{transition:filter .3s,opacity .3s}.dr .pic{filter:invert(1) grayscale(1) contrast(1.12) brightness(1.04)}
 .hm.nw .tile{transition:transform .12s ease-out,opacity .3s,border-color .3s}.dr .tile.day{background:var(--tile)!important;border-color:var(--ln)}.dr .tile.ja{border-color:var(--gold)!important}.dr .tile.nu{opacity:.38}
 .hm.nw .fv,.hm.nw .rib,.hm.nw .hk,.hm.nw .gear,.hm.nw .lb,.hm.nw .alw,.hm.nw .dz{transition:opacity .3s,visibility .3s}
@@ -41,8 +44,8 @@ const DRUCK=`
 .lb p{flex:1;display:flex;align-items:center;gap:12px;margin:0;font-weight:700;font-size:min(15.5px,4vw);white-space:nowrap}.lb p::before,.lb p::after{content:"";flex:1;height:2px;background:var(--gold);opacity:.75}
 .zk{width:58px;height:58px;padding:0;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);display:grid;place-items:center;flex:none}.zk svg{width:25px;height:25px;stroke-width:2.2}.zk.w{background:var(--gold);color:#1b1c1e}.zk:disabled{border-color:var(--ln);background:none;color:var(--ln2)}
 .puls{animation:puls 2.2s ease-in-out infinite}@keyframes puls{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(201,177,122,.45)}45%{transform:scale(1.06)}75%{box-shadow:0 0 0 13px rgba(201,177,122,0)}}
-.hm.nw .dz{position:absolute;right:20px;top:calc(var(--lt) + 6px);width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--panel);color:var(--dim);font-weight:700;font-size:16px;display:grid;place-items:center}.hm.nw .dz.li{right:auto;left:20px}.dz svg{width:18px;height:18px;stroke-width:2}.hm.nw .dz::before{content:"";position:absolute;inset:-6px}
-@media(max-height:700px){.hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kopf) + 24px)}.hm.nw .alw{bottom:100%;height:24px}}
+.hm.nw .dz{position:absolute;right:20px;top:var(--lt,120px);width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--panel);color:var(--dim);font-weight:700;font-size:16px;display:grid;place-items:center}.hm.nw .dz.li{right:auto;left:20px}.dz svg{width:18px;height:18px;stroke-width:2}.hm.nw .dz::before{content:"";position:absolute;inset:-6px}
+@media(max-height:700px){.hm.nw .alw{bottom:100%;height:24px}}
 @media(prefers-reduced-motion:reduce){.hm.nw *{animation:none!important;transition:none!important}}`;
 (async()=>{const b=await chromium.launch(),out={};let css='';
  for(const dm of['0','1']){const c=await b.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,locale:'de-DE'});
