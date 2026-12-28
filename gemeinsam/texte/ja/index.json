@@ -98,9 +98,10 @@
  "Deutsch##Sprache": "ドイツ語",
  "Englisch": "英語",
  "Rätsel spielen": "パズルで遊ぶ",
- "Rätselbuch drucken": "パズル本を印刷",
+ "Rätselbuch drucken": "パズルブックを印刷",
  "Spielen oder drucken": "遊ぶか印刷するか",
- "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "印刷する本に<br>どのパズルを入れますか？",
+ "Welche Rätsel sollen ins Buch?": "どのパズルを本に入れますか？",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "あとは{pfeil}で進めば、6ステップでパズルブックが完成します。",
  "{n} Spiele gewählt": {
   "other": "{n}種類を選択中"
  },

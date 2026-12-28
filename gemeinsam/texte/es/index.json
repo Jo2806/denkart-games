@@ -102,7 +102,8 @@
  "Rätsel spielen": "Jugar",
  "Rätselbuch drucken": "Imprimir un libro",
  "Spielen oder drucken": "Jugar o imprimir",
- "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "¿Qué juegos quieres<br>en tu libro impreso?",
+ "Welche Rätsel sollen ins Buch?": "¿Qué juegos quieres en el libro?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Después, {pfeil} te lleva en 6 pasos a tu libro de pasatiempos.",
  "{n} Spiele gewählt": {
   "one": "{n} juego elegido",
   "other": "{n} juegos elegidos"

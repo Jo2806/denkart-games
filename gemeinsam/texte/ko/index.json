@@ -100,7 +100,8 @@
  "Rätsel spielen": "퍼즐 풀기",
  "Rätselbuch drucken": "퍼즐북 인쇄",
  "Spielen oder drucken": "풀기 또는 인쇄",
- "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "인쇄할 퍼즐북에<br>어떤 퍼즐을 넣을까요?",
+ "Welche Rätsel sollen ins Buch?": "퍼즐북에 어떤 퍼즐을 넣을까요?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "이제 {pfeil} 버튼으로 6단계만 거치면 퍼즐북이 완성됩니다.",
  "{n} Spiele gewählt": {
   "other": "게임 {n}개 선택"
  },

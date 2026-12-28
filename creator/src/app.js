@@ -117,7 +117,7 @@ let modus="druck";
 const spielZeile=()=>{const n=B.spiele.length;return leiste(n?mz(n,"Spiel","Spiele")+" gewählt":"Wähle ein Spiel",{aus:!n,puls:n})};
 function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
   $$(".tile",r).forEach(t=>{const g=t.dataset.g;t.append(el(`<span class="hk">${I.ok}</span>`));t.classList.toggle("nu",!SPIELE[g])});
-  $(".hm",r).append(el('<p class="wf" role="status">Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
+  $(".hm",r).append(el('<p class="wf" role="status"><b>Welche Rätsel sollen ins Buch?</b>Danach führt dich <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7l5 5-5 5"/></svg> in 6&nbsp;Schritten zum fertigen Rätselbuch.</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
   S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck";blase(false);const k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
     if(t.closest("[data-buch]")){if(druck)return;folge();if(!B.seiten.length&&B.spiele.length)neu();schritt=0;modus="druck";merke();zeige(true);return blase(true)}
     if(t.closest("[data-sp]")){modus="spiel";$(".meld")?.remove();return stMalen()}

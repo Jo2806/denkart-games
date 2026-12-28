@@ -102,7 +102,8 @@
  "Rätsel spielen": "Jouer",
  "Rätselbuch drucken": "Imprimer un livre",
  "Spielen oder drucken": "Jouer ou imprimer",
- "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "Quels jeux veux-tu<br>dans ton livre imprimé ?",
+ "Welche Rätsel sollen ins Buch?": "Quels jeux veux-tu dans le livre ?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Ensuite, {pfeil} te mène en 6 étapes à ton livre de jeux.",
  "{n} Spiele gewählt": {
   "one": "{n} jeu choisi",
   "other": "{n} jeux choisis"

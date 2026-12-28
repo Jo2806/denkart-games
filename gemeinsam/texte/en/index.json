@@ -102,7 +102,8 @@
  "Rätsel spielen": "Play puzzles",
  "Rätselbuch drucken": "Print puzzle book",
  "Spielen oder drucken": "Play or print",
- "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "Which puzzles should go<br>into your printed book?",
+ "Welche Rätsel sollen ins Buch?": "Which puzzles should go into the book?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Then {pfeil} takes you to your finished puzzle book in 6 steps.",
  "{n} Spiele gewählt": {
   "one": "{n} game chosen",
   "other": "{n} games chosen"
