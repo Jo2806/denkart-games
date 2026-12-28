@@ -58,7 +58,7 @@ const LEVELS={
   "schwer":{5:[[0,102],[103,103],[203,1e6]],6:[[0,104],[105,204],[304,1e6]],8:[[0,307],[308,411],[1010,1e6]],10:[[0,510],[511,813],[1511,1e6]]},
   "stapel":{4:[[0,204],[205,205],[405,1e6]],5:[[0,207],[208,407],[510,1e6]],6:[[0,309],[310,508],[1010,1e6]],7:[[0,406],[407,611],[1510,1e6]]},
   "geheimlast":{5:[[0,203],[204,306],[407,1e6]],6:[[0,610],[611,1208],[2007,1e6]],8:[[0,1210],[1211,2500],[3012,1e6]],10:[[0,2499],[2500,3999],[4015,1e6]]},
-  "gegenlast":{5:[[0,101],[102,102],[203,1e6]],6:[[0,102],[103,103],[204,1e6]],8:[[0,205],[206,308],[610,1e6]],10:[[0,508],[509,820],[1511,1e6]]},
+  "gegenlast":{5:[[0,101],[102,102],[203,1e6]],6:[[0,102],[103,103],[305,1e6]],8:[[0,205],[206,308],[1010,1e6]],10:[[0,508],[509,820],[2010,1e6]]},
   "turmlast":{4:[[0,203],[204,208],[405,1e6]],5:[[0,207],[208,411],[610,1e6]],6:[[0,407],[408,614],[1212,1e6]],7:[[0,509],[510,1013],[2009,1e6]]},
   "verdeckt":{5:[[0,104],[105,205],[208,1e6]],6:[[0,205],[206,208],[306,1e6]],8:[[0,309],[310,410],[510,1e6]],10:[[0,399],[400,515],[610,1e6]]}};
 const near=(g,w,n,c)=>!!(c%w&&g[c-1]||c%w<w-1&&g[c+1]||c>=w&&g[c-w]||c<n-w&&g[c+w]);
@@ -97,7 +97,7 @@ function harden(p,k,R,tries){const[w,h]=p.size,n=w*h,mx=maxOf(p),gap=p.mode==="a
 // Zwei Farben in Mega stays as it was: it is the hardest already, and each step takes too long there
 // Same seed, same puzzle. If no attempt has the wanted difficulty, the nearest one counts
 function gen(mode,size,lv,seed,limit){const R=rng(seed),b=((LEVELS[mode]||{})[size[0]]||[[0,1e9],[0,1e9],[0,1e9]])[{leicht:0,mittel:1,schwer:2}[lv]];let best=null,bd=1e9;
-  const hard=lv==="schwer"&&!(mode==="farben"&&size[0]>9),mf=size[0]>9?hard||has(mode,"geheim")?5:14:size[0]>7?hard?15:40:250;
+  const hard=lv==="schwer"&&!(mode==="farben"&&size[0]>9),mf=size[0]>9?hard||has(mode,"geheim")?5:14:size[0]>7?hard?mode==="gegenlast"?8:15:40:hard&&mode==="gegenlast"?60:250;
   for(let i=0,f=0;i<(limit||4000)&&f<mf;i++){let p=attempt(mode,size,R);if(!p)continue;f++;if(hard)p=harden(p,b[0],R,60);const x=p.k<b[0]?b[0]-p.k:p.k>b[1]?p.k-b[1]:0;if(x<bd){best=p;bd=x}if(!x)break}
   return best}
 // Cells that follow from the state D of the player with the fewest fillings to compare: [[cell, value]], null = contradiction
