@@ -265,5 +265,13 @@
  "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>Löschen": "<b><span data-ic=\"erase\" data-w=\"25\"></span></b>Effacer",
  "Flotte": "Flotte",
  "Feldgröße": "Taille de la grille",
- "Automatisch": "Automatique"
+ "Automatisch": "Automatique",
+ "8 Schiffe · 21 Felder": "8 bateaux · 21 cases",
+ "Aus: nur das Pause-Symbol": "Non : seulement le symbole de pause",
+ "Ende": "Bout",
+ "Mitte": "Milieu",
+ "Flotte und Feld · 8×8": "Flotte et grille · 8×8",
+ "Klassisch · Mittel · 8×8": "Classique · Moyen · 8×8",
+ "Spiel fortsetzen": "Reprendre la partie",
+ "Uhr anzeigen": "Afficher l’horloge"
 }

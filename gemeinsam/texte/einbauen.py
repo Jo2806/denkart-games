@@ -4,10 +4,11 @@
   einbauen.py                 after changing texte.js or a translation. Then raise the versions and run the build.sh of those that have one
   einbauen.py <page> ...      the same, and puts the block into these pages for the first time (folder of the game, or "index")
   einbauen.py --pruefen       writes nothing; reports texts that can't be translated yet and translations that are missing or left over
+  einbauen.py --neu           writes nothing; prints the texts of "Was ist neu" without a translation, as JSON for each language
   einbauen.py --liste [page]  writes nothing; prints all German texts as JSON, the start of a translation
 
 Translations: <language>/<page>.json for one page and <language>/alle.json for all, {"German text": "translation"};
-a text with one and many: {"{n} Tipps": {"one": "{n} hint", "other": "{n} hints"}}."""
+"Was ist neu" of all pages is in <language>/neu.json. A text with one and many: {"{n} Tipps": {"one": "{n} hint", "other": "{n} hints"}}."""
 import json
 import re
 import sys
@@ -17,7 +18,8 @@ H = Path(__file__).resolve().parent
 R = H.parents[1]
 A, B, C = '// ---- Texts (Jo', '// ---- End of the texts ----\n', '// ---- Names of the games'
 SLOT = re.compile(r'/\*SPRACHEN\*/.*?/\*ENDE\*/', re.S)
-# Parts of a page that are not checked: blocks with a source of their own (checked there) and what always stays German
+NEWS = re.compile(r'/\*NEUES\*/.*?/\*ENDE\*/', re.S)
+# Parts of a page that are not checked: blocks with a source of their own (checked there) and "Was ist neu" with its pictures (see news() and pictures())
 SKIP = [(A, B), (C, '// ---- End of the names ----'), ('// ---- Portrait only (Jo', '// ---- End of portrait only ----'), ('// ---- Themes (Jo', '// ---- End of the themes ----'),
         ('// ---- Messages (Jo', '// ---- End of the messages ----'), ('// ---- Help (Jo', '// ---- End of the help ----'), ('// ---- Pointer to the help (Jo', '// ---- End of the pointer to the help ----'),
         ('// ---- Demo version (Jo', '// ---- End of the demo version ----'), ('// ---- Start screen (Jo', '// ---- End of the start screen ----'), ('// ---- Band of the games (Jo', '// ---- End of the band ----'),
@@ -197,7 +199,7 @@ def blank(s):
     for a, b in SKIP:
         i = s.find(a)
         if i >= 0:
-            j = s.index(b, i)
+            j = end(s, i, b)
             s = s[:i] + '\n' * s.count('\n', i, j) + s[j:]
     return s
 
@@ -241,6 +243,51 @@ def source(name):
     return [d / f'{name}.html', *sorted(d.glob('*.js'))] if d.exists() else [R / name / f'{name}.html']
 
 
+def news(name):
+    """The texts of "Was ist neu" of a page, and mistakes in its form."""
+    s = source(name)[0].read_text()
+    i = s.find('const WHATS_NEW={')
+    if i < 0:
+        return {}, []
+    s = s[i:s.index('\n};', i)]
+    dead = []
+    lit = {a: (e, v) for a, e, v in literals(s, dead)}
+    dead += [(a, e) for a, (e, _) in lit.items()]
+    keys, bad = {}, []
+    for m in re.finditer(r'(?<=[{,])\s*[ht]\s*:\s*', s):
+        if any(a <= m.start() < e for a, e in dead):
+            continue
+        if m.end() not in lit or s[m.end()] != '"' or s[lit[m.end()][0]] not in ',}':
+            bad.append('"Was ist neu" needs h:"…",t:"…" with plain texts: ' + s[m.start():m.start() + 90].strip())
+        elif lit[m.end()][1]:
+            keys[lit[m.end()][1]] = None
+    return keys, bad
+
+
+def end(s, i, b):
+    """Where a part ends that starts at i; a list written on one line ends with it."""
+    j = s.find('\n', i)
+    return j if b == '\n};' and s[i:j].endswith('};') else s.index(b, i)
+
+
+def pictures(s):
+    """The words on the pictures of "Was ist neu". The page translates them with TXT.go(). The words on the tiles of Wordle stay."""
+    out = {}
+    for a, b in SKIP:
+        if not re.match(r'const (?:W(?:N|HATS)_|wIcon)', a) or a not in s:
+            continue
+        t = s[s.index(a):end(s, s.index(a), b)]
+        used = calls(t)[1]
+        for i, _, v in literals(t):
+            if i in used or re.search(r'\bwT\($|[{,][ht]:$', t[:i]) or v in NOT:
+                continue
+            for x in re.split(r'<[^<>]*>', re.sub(r'<[^<>]*$', '', re.sub(r'^[^<>]*">|^>', '', v))):
+                x = ' '.join(x.split())
+                if re.search(r'[A-ZÄÖÜ][a-zäöüß]{2}|[a-zäöüß]{3,} [A-ZÄÖÜa-zäöüß]', x) and not re.search(r'[;{}=]|^[#.]', x):
+                    out[x] = None
+    return out
+
+
 def texts(name):
     """All texts of a page, those of the shared blocks included."""
     keys, bad = {}, []
@@ -251,7 +298,7 @@ def texts(name):
             bad += [f'{q}: with and without one and many' for q, o in k[0].items() if keys[q] != o] + k[2]
         if f.suffix == '.html':
             body = s[s.index('<body'):]
-            for k in Page(SCRIPT.sub('', body)).keys:
+            for k in [*Page(SCRIPT.sub('', body)).keys, *pictures(s)]:
                 keys.setdefault(k, None)
     if name in DATA:
         for k in DATA[name][1].search((R / DATA[name][0]).read_text())[1].split('|'):
@@ -261,6 +308,11 @@ def texts(name):
 
 def languages():
     return sorted(p.name for p in H.iterdir() if p.is_dir() and not p.name.startswith(('_', '.')))
+
+
+def new(lang):
+    f = H / lang / 'neu.json'
+    return json.loads(f.read_text()) if f.exists() else {}
 
 
 def words(lang, name):
@@ -275,8 +327,20 @@ def ready():
     return [n for n in names if A in source(n)[0].read_text()]
 
 
+def block(name):
+    """The place in texte.js for "Was ist neu" of a page; what has no translation shows in German."""
+    ls = languages()
+    cat = [new(l) for l in ls]
+    out = {'': ls} | {x: [c.get(x, '') for c in cat] for x in news(name)[0] if any(c.get(x) for c in cat)}
+    return '/*NEUES*/' + (json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') if len(out) > 1 else '{}') + '/*ENDE*/'
+
+
 def main():
     args = sys.argv[1:]
+    if '--neu' in args:
+        k = {x: '' for n in ready() for x in news(n)[0]}
+        print(json.dumps({l: {x: '' for x in k if not new(l).get(x)} for l in languages()}, ensure_ascii=False, indent=1))
+        return
     if '--liste' in args:
         out = {}
         for n in args[args.index('--liste') + 1:] or ready():
@@ -284,7 +348,7 @@ def main():
         print(json.dumps({k: {'one': v, 'other': k} if v is not None else k for k, v in out.items()}, ensure_ascii=False, indent=1))
         return
     if '--pruefen' in args:
-        bad, seen = [], {}
+        bad, seen, neu, lost = [], {}, {}, {}
         for n in ready():
             for f in source(n) if n not in PARTLY else []:
                 s = f.read_text()
@@ -297,8 +361,17 @@ def main():
             if first and first.start() < page.index('const TXT='):
                 b.append('$t() is used before the block with the texts')
             bad += [f'{n}: {x}' for x in b]
+            k2, b = news(n)
+            bad += [f'{n}: {x}' for x in b]
+            neu.update(k2)
+            slot = NEWS.search(page)
+            if slot and slot[0] != block(n):
+                bad.append(f'{n}: "Was ist neu" in the page is not up to date: run einbauen.py' + (f' and {n}/build.sh' if (R / n / 'build.sh').exists() else ''))
             for lang in languages():
-                w = words(lang, n)
+                w, w2 = words(lang, n), new(lang)
+                for x in k2:
+                    if not w2.get(x):
+                        lost.setdefault((lang, x), []).append(n)
                 bad += [f'{n}, {lang}: missing: {x}' for x in k if x not in w]
                 for x in k:
                     v = w.get(x)
@@ -310,9 +383,10 @@ def main():
                             if miss - {'{n}'} or miss and not isinstance(v, dict):
                                 bad.append(f'{n}, {lang}: placeholders differ: {x}')
             seen[n] = k
+        bad += [f'"Was ist neu", {lang}: missing: {x} ({", ".join(n)})' for (lang, x), n in lost.items()]
         for lang in languages():
             for f in sorted((H / lang).glob('*.json')):
-                all_ = set().union(*seen.values()) if f.stem == 'alle' else seen.get(f.stem, {})
+                all_ = neu if f.stem == 'neu' else set().union(*seen.values()) if f.stem == 'alle' else seen.get(f.stem, {})
                 bad += [f'{lang}/{f.name}: no longer used: {x}' for x in json.loads(f.read_text()) if x not in all_]
         for f in sorted(H.parent.glob('*/*.js')):
             if f.parent != H and str(f.relative_to(H.parent)) not in OPEN:
@@ -320,7 +394,7 @@ def main():
                 bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(x if '<script' not in x else scripts(x))]
         print('\n'.join(bad) or 'ok: ' + ', '.join(f'{n} {len(k)}' for n, k in seen.items()))
         sys.exit(bool(bad))
-    new = (H / 'texte.js').read_text()
+    js = (H / 'texte.js').read_text()
     done = ready()
     for n in args:
         assert n in names, f'no page {n}'
@@ -334,7 +408,7 @@ def main():
             i = s.index(C)
         k = texts(n)[0]
         cat = {l: {x: w[x] for x in k if x in w} for l in languages() for w in [words(l, n)]}
-        blk = SLOT.sub(lambda m: '/*SPRACHEN*/' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '/*ENDE*/', new)
+        blk = SLOT.sub(lambda m: '/*SPRACHEN*/' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '/*ENDE*/', NEWS.sub(lambda m: block(n), js))
         f.write_text(s[:i] + blk + s[i:])
         print(f.relative_to(R))
 
