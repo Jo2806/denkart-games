@@ -31,7 +31,15 @@ const CSS=`
 :not(.dm-on)>.hm.nw.nw .logo{margin-top:var(--lo)!important}
 :not(.dm-on)>.hm.nw.nw .wa{margin-top:clamp(16px,calc(var(--v)*.09 - 40px),40px)}
 :not(.dm-on)>.hm.nw.nw .gw{margin-top:clamp(12px,calc(var(--v)*.07 - 33px),30px)!important}
-@media(max-height:700px){:not(.dm-on)>.hm.nw{padding-bottom:12px}}`;
+@media(max-height:700px){:not(.dm-on)>.hm.nw{padding-bottom:12px}}
+/* Demo (Jo, 15:55): the free room between the head and the keys is shared evenly around wordmark, choice, tiles and pearls; the pictures only shrink when the gaps would get narrow */
+.dm-on>.hm.nw.nw{--v:calc(100svh - env(safe-area-inset-top));padding:calc(env(safe-area-inset-top) + var(--kopf) + 8px) 20px 20px}
+.dm-on>.hm.nw.nw .logo,.dm-on>.hm.nw.nw .wa{margin-top:auto!important}
+.dm-on>.hm.nw.nw .gw{margin:auto 0!important}.dm-on>.hm.nw.nw>.ft{margin-top:8px!important}
+@media(min-height:701px){.dm-on>.hm.nw.nw .wa{position:relative;top:3px}}
+.dm-on>.hm.nw.nw .pic svg{max-height:calc((var(--v) - 608px)/2)!important}
+@media(max-height:700px){.dm-on>.hm.nw.nw{padding-top:calc(env(safe-area-inset-top) + var(--kopf) + 4px);padding-bottom:12px}.dm-on>.hm.nw.nw>.ft{margin-top:4px!important}.dm-on>.hm.nw.nw .pic svg{max-height:calc((var(--v) - 510px)/2)!important}}
+@media(max-height:600px){.dm-on>.hm.nw.nw .pic svg{max-height:calc((var(--v) - 470px)/2)!important}}`;
 // ---- Printing: the same page, only the pictures, the stars and the two keys change
 const DRUCK=`
 .hm.nw{--lt:calc(env(safe-area-inset-top) + var(--kp) + 31px)}
