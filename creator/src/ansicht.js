@@ -1,6 +1,6 @@
 // Full screen view of the pages: swipe to turn, a string of pearls below to jump, two fingers or a double tap to zoom.
 // Opened with gross(page) from the preview, the storyboard, the page editor and the cover.
-const NAME_SEITE={cover:"Umschlag",inhalt:"Inhalt",regeln:"So geht’s",loesung:"Lösungen",notiz:"Notizen",rueck:"Rückseite"};
+const NAME_SEITE={cover:"Titelseite",inhalt:"Inhalt",regeln:"So geht’s",loesung:"Lösungen",notiz:"Notizen",rueck:"Rückseite"};
 const seitenName=p=>p.t==="raetsel"?SPIELE[p.s.g].n+(p.s.v==="classic"?"":", "+VARI[p.s.g].v[p.s.v].n):NAME_SEITE[p.t];
 
 // Which pearls get a number: the first, the last and round steps between them, "platz" pixels apart
