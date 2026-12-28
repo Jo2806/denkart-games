@@ -792,5 +792,12 @@
  "Dreierring": "Triple anillo",
  "Kombination aus Ringwelt und Drei Brücken": "Combinación de Mundo circular y Tres puentes",
  "Schräge Etagen": "Pisos en diagonal",
- "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinación de Dos pisos, Diagonales y Tres puentes"
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinación de Dos pisos, Diagonales y Tres puentes",
+ "Geheimlast": "Carga secreta",
+ "Gegenlast": "Carga inversa",
+ "Turmlast": "Carga en torre",
+ "Kombination aus Geheime Gewichte und Doppelt schwer": "Combinación de Pesos secretos y Doble peso",
+ "Kombination aus Freie Gewichte, Gegengewichte und Doppelt schwer": "Combinación de Pesas libres, Contrapesos y Doble peso",
+ "Kombination aus Stapel und Doppelt schwer": "Combinación de Pilas y Doble peso",
+ "Extrem": "Extremo"
 }
