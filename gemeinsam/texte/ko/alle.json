@@ -777,9 +777,9 @@
  "KATZENUDELINSEL##Kachel": "ㄷㅏㄴㅊㅜㅇㅣㅂㅜㄹㄱㅓㅇㅜㄹ",
  "UND##Kachel": "AND",
  "Doppelring": "이중 고리",
- "Ringwelt auf zwei Etagen": "두 층으로 된 이어진 세계",
+ "Kombination aus Ringwelt und Zwei Etagen": "이어진 세계 + 두 층 조합",
  "Dreierring": "삼중 고리",
- "Ringwelt mit bis zu drei Brücken": "다리를 세 개까지 놓는 이어진 세계",
+ "Kombination aus Ringwelt und Drei Brücken": "이어진 세계 + 세 겹 다리 조합",
  "Schräge Etagen": "대각선 층",
- "Zwei Etagen, schräg und bis zu dreifach": "두 층, 대각선과 세 겹 다리까지"
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "두 층 + 대각선 + 세 겹 다리 조합"
 }
