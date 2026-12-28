@@ -96,7 +96,7 @@ function gross(start){
 function paar(...L){
   const app=$("#app"),vorher=document.activeElement,F=format(B);
   const g=el(`<div class="gross paar" role="dialog" aria-modal="true" aria-label="Titelseite und Rückseite"><button class="gz" aria-label="Schließen">${I.x}</button><div class="pa">${L.map(i=>`<button data-p="${i}" aria-label="${NAME_SEITE[P[i].t]} groß ansehen"><canvas></canvas><b>${NAME_SEITE[P[i].t]}</b></button>`).join("")}</div><p>Antippen zum Vergrößern</p></div>`);
-  const malen2=()=>{const w=Math.min((g.clientWidth-40-16)/2,(g.clientHeight-230)*F.w/F.h);$$("[data-p]",g).forEach(b=>{const c=$("canvas",b);maleSeite(c,+b.dataset.p,w);c.style.width=w+"px"})};
+  const malen2=()=>{const w=Math.min((g.clientWidth-40-16)/2,(g.clientHeight-230)*F.w/F.h);$$("[data-p]",g).forEach(b=>{const c=$("canvas",b);maleSeite(c,+b.dataset.p,w,0,true);c.style.width=w+"px"})};
   const oben=()=>$$(".gross").pop()===g;
   function zu(){removeEventListener("keydown",taste,true);removeEventListener("resize",malen2);g.remove();app.inert=false;vorher&&vorher.isConnected&&vorher.focus({preventScroll:true})}
   function taste(e){if(!oben())return;if(e.key==="Escape"){e.stopPropagation();e.preventDefault();zu()}else if(e.key==="Tab"){e.preventDefault();const Q=$$("button",g),i=Q.indexOf(document.activeElement);Q[(i+(e.shiftKey?-1:1)+Q.length)%Q.length].focus()}}
