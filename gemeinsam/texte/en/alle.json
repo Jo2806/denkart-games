@@ -792,5 +792,12 @@
  "Dreierring": "Triple Ring",
  "Kombination aus Ringwelt und Drei Brücken": "Combination of Wraparound World and Three Bridges",
  "Schräge Etagen": "Diagonal Floors",
- "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combination of Two Floors, Diagonals and Three Bridges"
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combination of Two Floors, Diagonals and Three Bridges",
+ "Geheimlast": "Secret Load",
+ "Gegenlast": "Counter Load",
+ "Turmlast": "Tower Load",
+ "Kombination aus Geheime Gewichte und Doppelt schwer": "Combination of Secret Weights and Double Weight",
+ "Kombination aus Freie Gewichte, Gegengewichte und Doppelt schwer": "Combination of Free Weights, Counterweights and Double Weight",
+ "Kombination aus Stapel und Doppelt schwer": "Combination of Stacks and Double Weight",
+ "Extrem": "Extreme"
 }

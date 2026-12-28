@@ -781,5 +781,12 @@
  "Dreierring": "トリプルループ",
  "Kombination aus Ringwelt und Drei Brücken": "「ループ」と「3本の橋」の組み合わせ",
  "Schräge Etagen": "斜めの2階建て",
- "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "「2階建て」「斜め」「3本の橋」の組み合わせ"
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "「2階建て」「斜め」「3本の橋」の組み合わせ",
+ "Geheimlast": "秘密の荷重",
+ "Gegenlast": "逆の荷重",
+ "Turmlast": "タワー荷重",
+ "Kombination aus Geheime Gewichte und Doppelt schwer": "「秘密のおもり」と「2倍の重さ」の組み合わせ",
+ "Kombination aus Freie Gewichte, Gegengewichte und Doppelt schwer": "「自由なおもり」「逆おもり」「2倍の重さ」の組み合わせ",
+ "Kombination aus Stapel und Doppelt schwer": "「重ね置き」と「2倍の重さ」の組み合わせ",
+ "Extrem": "エクストリーム"
 }

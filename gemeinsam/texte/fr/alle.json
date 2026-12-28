@@ -792,5 +792,12 @@
  "Dreierring": "Triple anneau",
  "Kombination aus Ringwelt und Drei Brücken": "Combinaison de Monde sans bord et Trois ponts",
  "Schräge Etagen": "Étages en diagonale",
- "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinaison de Deux étages, Diagonales et Trois ponts"
+ "Kombination aus Zwei Etagen, Diagonalen und Drei Brücken": "Combinaison de Deux étages, Diagonales et Trois ponts",
+ "Geheimlast": "Charge secrète",
+ "Gegenlast": "Charge inversée",
+ "Turmlast": "Charge en tour",
+ "Kombination aus Geheime Gewichte und Doppelt schwer": "Combinaison de Poids secrets et Poids double",
+ "Kombination aus Freie Gewichte, Gegengewichte und Doppelt schwer": "Combinaison de Poids libres, Contrepoids et Poids double",
+ "Kombination aus Stapel und Doppelt schwer": "Combinaison de Piles et Poids double",
+ "Extrem": "Extrême"
 }
