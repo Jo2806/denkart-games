@@ -245,7 +245,9 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
     for(let k=0;k<n/4;k++){front.push([n-1-2*k,2*k]);back.push([2*k+1,n-2-2*k])}
     // marks for folding: 10 mm, because most printers leave the outer 3 to 6 mm of the paper white
     const mk=([a,b])=>{const parts=[pt(a,0),pt(b,hw)].filter(Boolean),G=new Zeichnung();if(o.linien){G.ln(hw,0,hw,10,.2,"#8b8b8b");G.ln(hw,h-10,hw,h,.2,"#8b8b8b")}parts.push({ops:G.o,x:0,y:0,w,h});return{w,h,parts}};
-    if(druck(B)==="auto")front.forEach((f,k)=>S.push(mk(f),mk(back[k])));else{front.forEach(f=>S.push(mk(f)));back.forEach(f=>S.push(mk(f)))}return S}
+    // printers turn the paper over its long edge unless told otherwise: then the back of a landscape sheet has to stand on its head. By hand the stack is turned over the short edge. um: the other way round
+    const auto=druck(B)==="auto",kehr=s=>auto===!!o.um?s:{...s,parts:s.parts.map(t=>({...t,x:w-t.x-t.w,y:h-t.y-t.h,rot:true}))};
+    if(auto)front.forEach((f,k)=>S.push(mk(f),kehr(mk(back[k]))));else{front.forEach(f=>S.push(mk(f)));back.forEach(f=>S.push(kehr(mk(f))))}return S}
   if(F.half){const[pw,ph]=PAPIER[B.papier],w=ph,h=pw,hw=w/2;for(let i=0;i<n;i+=2){const G=new Zeichnung(),parts=[];for(const k of[0,1])if(i+k<n)parts.push({ops:ops(i+k),x:k*hw+(hw-F.w)/2,y:(h-F.h)/2,w:F.w,h:F.h});if(o.linien)G.ln(hw,0,hw,h,.15,"#8b8b8b",[2,1.6]);parts.push({ops:G.o,x:0,y:0,w,h});S.push({w,h,parts})}return S}
   const blatt=i=>S.push({w:F.w,h:F.h,parts:[{ops:i<n?ops(i):[],x:0,y:0,w:F.w,h:F.h}]});
   // turned over by hand: all fronts, then all backs, with an empty one if the last sheet has none
@@ -261,4 +263,4 @@ const vorwahl=()=>{const a=favs(),f=Object.keys(SPIELE).filter(g=>a.includes(g))
 // Letter where printers have it (the region of the device, not the language of the app), else A4
 const papier0=()=>/[-_](US|CA|MX|CO|CL|VE|CR|GT|PA|DO|SV|NI|HN|PR|PH)\b/i.test(navigator.language||"")?"Letter":"A4",TITEL0=$t("Mein Rätselbuch");
 const neuesBuch=()=>({spiele:vorwahl(),vor:vorwahl().join(),art:"heft",papier:papier0(),gross:false,zwei:false,umfang:16,arten:"einige",stufe:"gemischt",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
-  ton:"bunt",stil:2,stilG:2,cover:{motiv:"teile",farbe:appFarbe(),gew:false,hell:false,titel:TITEL0,unter:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
+  ton:"bunt",stil:2,stilG:2,cover:{motiv:"teile",farbe:appFarbe(),gew:false,hell:false,titel:TITEL0,unter:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false,um:false}});
