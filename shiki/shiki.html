@@ -260,7 +260,7 @@ html.hc #demo .dt.fo{background:#fff;border-color:#000;color:#000}
 .mb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;border-radius:12px;border:1px solid transparent;min-height:0}
 .mb.ok{border-color:var(--gold);background:rgba(201,177,122,.07)}
 .mb .row{flex:none;gap:0}.mb .tiles{gap:3px}
-.mb .t{width:var(--sw);height:var(--sh);font-size:min(calc(var(--sh)*.66),calc(var(--sw)*.5));border-radius:min(6px,calc(var(--s)*.25))}
+.mb .t{width:var(--sw);height:var(--sh);font-size:min(calc(var(--sh)*.66),calc(var(--sw)*.85));border-radius:min(6px,calc(var(--s)*.25))}
 .k.s-x{background:#242528;color:#5c5c60;box-shadow:none;text-decoration:line-through}
 .card .w.ws{font-size:18px;letter-spacing:.08em;line-height:1.5}
 .card .w .no{color:#d0574a}
@@ -1134,6 +1134,7 @@ const TXT=(()=>{const L=/*SPRACHEN*/{"en":{"Der japanische Name dieses Spiels is
 const DKN=(()=>{const CUR="shiki",L={
   sudoku:["Su|doku","Su|doku","Su|doku","Su|doku","Su|doku","ナン|プレ","스도|쿠"],kakuro:["Kaku|ro","Sum|men","Kaku|ro","Kaku|ro","Kaku|ro","クロス|サム","카쿠|로"],
   bruecken:["Ha|shi","Brü|cken","Brid|ges","Puen|tes","Pon|ts","橋|かけ","다리 |놓기"],slitherlink:["Slither|link","Rund|weg","Fen|ces","Va|llas","Clô|tures","フェ|ンス","울타|리"],
+  keiro:["Kei|ro","Rechen|weg","Number |Trail","Ruta de |cálculo","Fil de |calcul","計算の|道","계산 |길"],
   shiki:["Shi|ki","Kal|kule","Math |Guess","Cuenta |oculta","Calcul |caché","数式|当て","등식 |맞히기"],
   wordle:["Word|le","Word|le","Word |Guess","Palabra |oculta","Mot |caché","ことば|当て","단어 |맞히기"],kazu:["Ka|zu","Ziel|zahl","Tar|get","Obje|tivo","Ci|ble","ター|ゲット","목표 |숫자"],
   schiffe:["Bima|ru","Schif|fe","Fle|et","Flo|ta","Flot|te","船|さがし","함|대"],hanjie:["Han|jie","Nono|gramm","Nono|gram","Nono|grama","Nono|gramme","ノノ|グラム","노노|그램"],
