@@ -163,7 +163,9 @@ function sSeiten(M,F){const F0=format(B),leer=frei();let nf=0;
   M.onclick=e=>{const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;if(k==="plus")neueSeite();else if(k==="fuell")fuellen()};
   F.innerHTML=vonFinish?leiste("Weiter zum Finish",{tun:true,l:"Weiter zum Finish"}):leiste(info())}
 // Pages for notes only make a booklet come out even. How many of them could hold puzzles? The last one often can't: its solutions would need another page
-const leere=()=>P.filter(p=>p.t==="notiz").length,frei=()=>{const n=leere(),k=B.seiten.length,l=x=>B.opt.loesung?Math.ceil(x/PROL):0;let m=0;while(m<n&&m+1+l(k+m+1)-l(k)<=n)m++;return B.spiele.length?m:0};
+const leere=()=>P.filter(p=>p.t==="notiz").length,frei=()=>{const n=leere();if(!n||!B.spiele.length||!B.seiten.length)return 0;if(FREI[0]===P)return FREI[1];
+  // how many more pages fit together with their solutions, tried with the page that has the smallest solution
+  const F=format(B),h=s=>loesungBlock(F,s,F.u,lmin(s)).h,s0=B.seiten.reduce((a,b)=>h(b)<h(a)?b:a);let m=0;while(m<n&&aufbau({...B,seiten:[...B.seiten,...Array(m+1).fill(s0)]}).length<=P.length)m++;FREI=[P,m];return m};let FREI=[];
 function fuellen(){const alt0=klon(),da=new Set(B.seiten.map(s=>s.id)),n=P.length,vor=leere(),r=Math.random;for(let k=0;k<24;k++){const alt=B.seiten.slice(),g=B.spiele[k%B.spiele.length],q=plane({...B,spiele:[g],je:{...B.je,[g]:{...(B.je[g]||{}),n:null}},wurf:Math.floor(r()*99999)},1)[0];if(!q)continue;const at=B.seiten.map(s=>s.g).lastIndexOf(g);B.seiten.splice(at<0?B.seiten.length:at+1,0,q);const A=aufbau(B);if(A.length>n||A.filter(p=>p.t==="notiz").length>=vor&&k<12){B.seiten=alt;continue}if(!A.some(p=>p.t==="notiz"))break}
   neu({halten:true});vorher=0;zeige(true);const D=P.filter(p=>p.t==="raetsel"&&!da.has(p.s.id)),L=D.slice(0,4).map(p=>SPIELE[p.s.g].n+" auf Seite "+p.n);
   D.length?rueck(alt0,(D.length===1?"Eine Seite":D.length+" Seiten")+" ergänzt: "+L.join(", ")+(D.length>4?" und "+(D.length-4)+" weitere":"")+"."):meldung("Dafür reicht der Platz nicht, die Lösungen bräuchten noch eine Seite.")}
