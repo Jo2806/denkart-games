@@ -34,6 +34,20 @@ DATA = {'creator': ('creator/src/regeltexte.json', re.compile(r'"texte":\s*"([^"
 NOT = {'Android ', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', ' · © 2026 Denkart Games'}
 
 
+# Only in the Creator: names stored or used as a key, sizes of paper, parts of markup, and the switches of its test version
+NOT_CREATOR = re.compile(r'Mein Rätselbuch|Letter|Demo|Deutsch|English|Leicht|Mittel|Schwer| Denkart Games|" data-von="|\nlet seen=.*|</div><div class="zl"><span>Sprache.*', re.S)
+
+
+def creator(f, s):
+    """The places of a Creator file where a text is no text for the player: the PDF writer, parts for the test version only, and the German names in SPIELE, which give way to DKN."""
+    if f.name in ('texte.js', 'regeln.js', 'pdf.js'):  # texte.js: made of the blocks; the rules of regeln.js come from DATA
+        return []
+    s = re.sub(r'// texte: only in the test version.*?// texte: end', lambda m: '\n' * m[0].count('\n'), s, flags=re.S)
+    if f.name == 'spiele.js':
+        s = re.sub(r'^(\w+:\{n:)"[^"]*"', r'\1""', s, flags=re.M)
+    return [(l, v) for l, v in loose(s) if not NOT_CREATOR.fullmatch(v)]
+
+
 def literals(s, dead=None):
     """All string literals of a script: (position, end, value). Comments and regular expressions are left out (dead takes their places), the code inside `${}` is read too."""
     out, i, n, last = [], 0, len(s), ''
@@ -274,11 +288,9 @@ def main():
         for n in ready():
             for f in source(n) if n not in PARTLY else []:
                 s = f.read_text()
-                if f.name in ('texte.js', 'regeln.js') and n == 'creator':  # made of the blocks; the rules come from DATA
-                    continue
                 if f.suffix == '.html':
                     s = scripts(blank(s))
-                bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(s)]
+                bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in (creator(f, s) if n == 'creator' else loose(s))]
             k, b = texts(n)
             page = (source(n)[0] if n in ('index', 'intro') else R / n / f'{n}.html').read_text()
             first = re.search(r'^(?!//).*\$[tn]\(', page, re.M)

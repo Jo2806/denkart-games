@@ -93,12 +93,16 @@ function sortierbar(root,sel,fertig,o={}){ziehbar(root,sel,{...o,move(x,y,it){co
 // ---- Frame ------------------------------------------------------------------------
 const STEPS=[$t("Spiele"),$t("Format"),$t("Inhalt##Schritt"),$t("Aufbau"),$t("Layout"),$t("Seiten"),$t("Fertig")];
 // The way back to the games: on the start screen the same choice at the same place as on the app's start page, in the steps a small key
-const auswahl='<div class="wa"><button data-spielen><span data-t="Rätsel spielen">Rätsel spielen</span></button><s></s><button class="a" aria-current="true"><span data-t="Rätselbuch drucken">Rätselbuch drucken</span></button></div>',zurueck=()=>`<button class="zs" data-spielen>${I.li}${$t("Rätsel spielen")}</button>`;
+// texte: only in the test version (gemeinsam/texte/einbauen.py leaves this out)
+const auswahl='<div class="wa"><button data-spielen><span data-t="Rätsel spielen">Rätsel spielen</span></button><s></s><button class="a" aria-current="true"><span data-t="Rätselbuch drucken">Rätselbuch drucken</span></button></div>';
+// texte: end
+const zurueck=()=>`<button class="zs" data-spielen>${I.li}${$t("Rätsel spielen")}</button>`;
 function geh(n){if(!n&&!TEST){schritt=1;return zurWahl()}modus="druck";$(".meld")?.remove();const d=n-schritt;schritt=n;merke();zeige();const m=$("main");m.classList.add(d>0?"in":"zu");m.addEventListener("animationend",()=>m.classList.remove("in","zu"),{once:true});m.scrollTop=0;if(n)$("h1",m)?.focus({preventScroll:true})}
 function zurueckZumSpiel(){if(TEST&&$("#st-css")){merke();startseite("spiel")}else{sichern();try{sessionStorage.removeItem("lc-zur")}catch(e){}location.href="../index.html"}}
 // Only in the test version: a copy of the start page (test/startseite.js) that carries both halves of the choice. Playing and printing are
 // the same tiles in the same places (Jo, 2026-12-28); class dr turns pictures to black and white, stars to ticks, the two keys below to the bar
 let modus="druck";
+// texte: only in the test version (gemeinsam/texte/einbauen.py leaves this out)
 const spielZeile=()=>{const n=B.spiele.length;return leiste(n?mz(n,"Spiel","Spiele")+" gewählt":"Wähle ein Spiel",{aus:!n,puls:n})};
 function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
   $$(".tile",r).forEach(t=>{const g=t.dataset.g;t.append(el(`<span class="hk">${I.ok}</span>`));t.classList.toggle("nu",!SPIELE[g])});
@@ -124,6 +128,7 @@ function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return
   if(H){row.classList.add("part");row.classList.toggle("few",n<3);row.classList.toggle("mid",n<5);row.style.setProperty("--c",Math.min(n<5?4:Math.ceil(n/2),6));row.style.minHeight=H+"px"}
   $("#nofv",h).hidden=n>0;$$(".grp button",h).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===gruppe));
   $("[data-wahl]",h).textContent=B.spiele.length?"Alle abwählen":"Überrasch mich";const l=$(".lb",h),neu=spielZeile();if(l._t!==neu){l.innerHTML=neu;l._t=neu}}
+// texte: end
 // Names below the pearls and pictures are longer in some languages: a row gets smaller type until every name fits into its place
 function passen(A){for(const[q,k]of[[".pk","button"],[".tl","b"],[".sb","em"]])for(const R of $$(q,A)){const L=$$(k,R),r=document.createRange();let f=1;for(const e of L){r.selectNodeContents(e);const p=k==="b"?e.parentNode:e,w=r.getBoundingClientRect().width+(k==="em"?0:3);if(w>p.clientWidth)f=Math.min(f,p.clientWidth/w)}if(f<1)for(const e of L)e.style.fontSize=Math.max(10,Math.floor(parseFloat(getComputedStyle(e).fontSize)*f*10)/10)+"px"}}
 function zeige(still){const A=$("#app"),m=$("main"),st=m?m.scrollTop:0,sx=$$(".reihe,.band,.lauf",A).map(e=>e.scrollLeft),n=schritt;
@@ -142,6 +147,7 @@ const aus=x=>x?" aus":"",inert=x=>x?"inert":"";
 const tog=(n,t,s,w,x)=>`<div class="zl${aus(x)}" ${inert(x)}><span>${t}${s?`<small>${s}</small>`:""}</span><button class="tg ${w?"y":""}" role="switch" aria-checked="${!!w}" aria-label="${t}" data-tog="${n}"></button></div>`;
 const fest=t=>t.replace(/ /g,"\u00a0"),info=()=>fest($n(P.length,"{n} Seite","{n} Seiten"))+" · "+fest($n(raetselZahl(),"{n} Rätsel##eins","{n} Rätsel"));
 // ---- 1 Games ------------------------------------------------------------------------
+// texte: only in the test version (gemeinsam/texte/einbauen.py leaves this out)
 function sSpiele(M,F){M.innerHTML=`<h1 class="logo" aria-label="Logitopia"><span aria-hidden="true">L<svg viewBox="37 -548 544 560"><path fill-rule="evenodd" d="M37-268a272 280 0 1 0 544 0a272 280 0 1 0-544 0zM361 -268L441 -189A37 37 0 0 1 388 -136L309 -216L230 -136A37 37 0 0 1 177 -189L257 -268L177 -347A37 37 0 0 1 230 -400L309 -320L388 -400A37 37 0 0 1 441 -347z"/></svg>gi<i>topia</i></span><span class="l2" aria-hidden="true"><s></s><span>Denkart Games</span></span></h1>${auswahl}<p class="leise wf" style="text-align:center;font-size:min(15px,3.65vw);white-space:nowrap;letter-spacing:-.01em">Welche Spiele sollen in dein gedrucktes Rätselbuch?</p>
   <div class="band"></div><nav class="pk grp">${[["alle","Alle"],["logik","Logik"],["zahlen","Zahlen"],["it","IT"]].map(([k,t])=>`<button data-gr="${k}" class="${gruppe===k?"a":""}" aria-pressed="${gruppe===k}"><i></i>${t}</button>`).join("")}</nav><button class="txt alw" data-wahl></button>`;
   const band=$(".band",M),fuss=()=>{F.innerHTML=spielZeile()};
@@ -153,6 +159,7 @@ function sSpiele(M,F){M.innerHTML=`<h1 class="logo" aria-label="Logitopia"><span
   kacheln();alles();fuss()}
 function waehle(g){$(".meld")?.remove();const alt=klon(),i=B.spiele.indexOf(g),hand=B.eigen&&i>=0;i<0?B.spiele.push(g):B.spiele.splice(i,1);wechsel();stMalen();if(hand)rueck(alt,SPIELE[g].n+" und seine Seiten entfernt.")}
 function alleOderKeine(){const alt=klon(),n=B.spiele.length;B.spiele=n?[]:mix(ALLE,Math.random).slice(0,5);wechsel();stMalen();if(n)rueck(alt,"Alle Spiele abgewählt.")}
+// texte: end
 // The set or the order of the games has changed
 function wechsel(nurFolge){if(!B.spiele.length){merke();return}if(B.eigen){const have=new Set(B.seiten.map(s=>s.g)),keep=B.seiten.filter(s=>B.spiele.includes(s.g));if(nurFolge)keep.sort((a,b)=>B.spiele.indexOf(a.g)-B.spiele.indexOf(b.g));const add=B.spiele.filter(g=>!have.has(g));if(add.length){const q={...B,spiele:add,je:B.je};keep.push(...plane(q,add.length*2))}B.seiten=keep}neu()}
 // ---- 2 Format -------------------------------------------------------------------------
