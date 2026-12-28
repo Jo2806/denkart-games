@@ -1,6 +1,7 @@
 """Takes the puzzle generators out of the games, so that the Creator always uses the same ones as the app.
-Writes src/motoren.js. Every game becomes one function in M: M.sudoku() returns its generator (built on first use)."""
-import re,os,json,subprocess
+Writes src/motoren.js. Every game becomes one function in M: M.sudoku() returns its generator (built on first use).
+With names (einbauen_motoren.py keiro) only these games are taken over again, all others stay as they are."""
+import re,os,json,subprocess,sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def page(g): return open(f"{R}/{g}/{g}.html",encoding="utf8").read()
 def core(g):  # the script that holds the solver and generator is the first one after the themes
@@ -17,12 +18,27 @@ def meta(g):  # names, short lines, rules and groups of the variants
     js=re.sub(r",MDK$",";",m.group(0));js=re.sub(r"^const S3=.*$","",js,flags=re.M)
     x=re.search(r"^const MDR=(\{.*?\});?$",s,re.M)
     return "const S3=['klein','mittel','gross'],hexN=s=>3*s*(s-1)+1,WX=x=>x;"+js+f";const X={x.group(1) if x else '{}'};"
-NAMES={"sudoku":"SudokuCore","kakuro":"KakuroCore","kazu":None,"skyline":None,"michi":"MI","kakurasu":"GW","slitherlink":"RW","senro":"SR","akari":"AK","tentai":"TN","kagami":"KG","denki":"SK","to":"TO"}
+ONLY=sys.argv[1:]
+NAMES={"sudoku":"SudokuCore","kakuro":"KakuroCore","kazu":None,"skyline":None,"michi":"MI","kakurasu":"GW","slitherlink":"RW","senro":"SR","akari":"AK","tentai":"TN","kagami":"KG","denki":"SK","to":"TO","keiro":"KE"}
 out=[]
 for g,n in NAMES.items():
+    if ONLY and g not in ONLY:continue
     c=core(g)
     if not n: n=re.search(r"(?:var|const) (\w+)=\(?(?:function|\()",c).group(1)
     out.append(f"{g}:()=>{{{c}\nreturn {n}}}")
+if ONLY:
+    assert set(ONLY)<=set(NAMES),"only for "+", ".join(NAMES)
+    f=f"{R}/creator/src/motoren.js";s=open(f,encoding="utf8").read()
+    for g,x in zip([g for g in NAMES if g in ONLY],out):
+        a=s.find(f"\n{g}:()=>{{")
+        if a<0: s=s.replace("\nbruecken:()=>{",f"\n{x},\nbruecken:()=>{{",1)
+        else:
+            b=re.search(r",\n[a-z]+:\(\)=>\{",s[a+1:]);s=s[:a+1]+x+s[a+1+b.start():]
+    open(f,"w",encoding="utf8").write(s)
+    f=f"{R}/creator/src/varianten.json";V=json.load(open(f,encoding="utf8"))
+    js=TXT+"const o={};\n"+"".join(f"o.{g}=(()=>{{{meta(g)}const v={{}};for(const k in MD)v[k]={{n:MD[k].n,d:MD[k].d||'',r:MD[k].r||X[k]||'',sz:MD[k].sz}};return{{v,g:GRP}}}})();\n" for g in ONLY)+"console.log(JSON.stringify(o))"
+    V.update(json.loads(subprocess.run(["node","-e",js],check=True,capture_output=True,text=True).stdout))
+    open(f,"w",encoding="utf8").write(json.dumps(V,ensure_ascii=False,indent=1));sys.exit()
 # Brücken: classic core and the variants
 b=page("bruecken")
 c=core("bruecken")

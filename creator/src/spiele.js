@@ -263,6 +263,23 @@ denki:{n:"Schaltkreis",c:9.8,
     p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
       else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?fb("#f2b01e",INK):WHITE,s:INK,w:.035})}});
     if(p.sum!=null)G.tx(.1,.2,$t("Schalter an: {n}",{n:p.sum}),.34,{a:"s",b:1})}},
+keiro:{n:"Rechenweg",c:7.8,
+  sz:v=>v==="waben"?all4([4,4],[4,5],[5,6],[6,8]):all4([4,4],[5,5],[6,7],[8,10]),
+  foot:(v,s)=>v==="waben"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="uebrig"?.75:0)],
+  gen:(v,s,lv,r)=>eng("keiro").gen(v,s,lv,r),
+  ziel:$t("Fülle das Feld mit Rechenwegen."),
+  schritte:[[$t("Wege"),$t("Zeichne Wege von Feld zu Feld, nie schräg. Jeder Weg hat 5 bis 9 Felder und ergibt eine richtige Rechnung.")],[$t("Rechnen"),$t("Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.")],[$t("Alles füllen"),$t("Jedes Feld gehört zu genau einem Weg. Manche richtige Rechnung ist ein Köder und gehört nicht zur Lösung.")]],
+  draw(G,p,sol){const g=eng("keiro").view(p),C=g.C,[W,H]=p.size,oy=p.left?.75:0,hid=new Set(p.hid||[]),SG={"-":"−","*":"×","/":"÷"},own=[];
+    if(p.left){const t=$n(p.left,"{n} Ziffer übrig","{n} Ziffern übrig"),z=Math.min(.42,g.W/TW(t,1,"B"));G.tx(0,.3,t,z,{a:"s",b:1})}
+    G.at(0,oy,()=>{if(p.holes)for(const h of p.holes)G.re(h%W,h/W|0,1,1,{f:"#5a5a5a"});
+      if(hid.size)for(const c of hid)G.po(g.hex?hexPts(C[c].x,C[c].y,1/S3):C[c].v,{f:fb(BLL,PALE)});
+      if(g.hex)C.forEach(c=>G.po(hexPts(c.x,c.y,1/S3),{s:"#8b8b8b",w:.025}));else{grid(G,0,0,W,H,{frame:p.mode==="randlos"?0:.05});if(p.mode==="randlos")for(const l of[[0,0,W,0],[W,0,W,H],[0,H,W,H],[0,0,0,H]])G.ln(...l,.05,INK,[.16,.12])}
+      if(sol){p.sol.forEach((L,i)=>L.forEach(c=>own[c]=i));const nb=p.sol.map(()=>new Set());C.forEach((_,c)=>g.nb[c].forEach(d=>{if(own[c]!=null&&own[d]!=null&&own[c]!==own[d]){nb[own[c]].add(own[d]);nb[own[d]].add(own[c])}}));const F=[];p.sol.forEach((_,i)=>{let k=0;while([...nb[i]].some(j=>F[j]===k))k++;F[i]=k});
+        const grau=[WHITE,"#e2e2e2","#c9c9c9","#efefef"],w=g.hex?.62:.74;p.sol.forEach((L,i)=>{const f=BUNT?TINT[F[i]%5]:grau[F[i]%4],T=[[]];L.forEach((c,k)=>{const q=[C[c].x,C[c].y];if(k&&g.wr(L[k-1],c)){const a=C[L[k-1]],u=Math.abs(q[0]-a.x)>1?-Math.sign(q[0]-a.x)*.5:0,v=Math.abs(q[1]-a.y)>1?-Math.sign(q[1]-a.y)*.5:0;T[T.length-1].push([a.x+u,a.y+v]);T.push([[q[0]-u,q[1]-v]])}T[T.length-1].push(q)});
+          const E=[L[0],L[L.length-1]].map(c=>C[c]);for(const[d,c]of[[0,INK],[.07,f]]){for(const e of E)G.ci(e.x,e.y,(w-d)/2,{f:c});for(const P of T)if(P.length>1)G.po(P,{s:c,w:w-d,open:1})}
+          if(!g.wr(L[0],L[1])){const a=C[L[0]],b=C[L[1]],u=b.x-a.x,v=b.y-a.y,x=a.x+u*.54,y=a.y+v*.54;G.po([[x-u*.07-v*.09,y-v*.07+u*.09],[x,y],[x-u*.07+v*.09,y-v*.07-u*.09]],{s:INK,w:.035,open:1})}})}
+      for(const[a,b]of p.wall||[]){const A=C[a],B=C[b],x=(A.x+B.x)/2,y=(A.y+B.y)/2,l=g.hex?.29:.5,u=-(B.y-A.y)*l,v=(B.x-A.x)*l;G.ln(x-u,y-v,x+u,y+v,.14,fb(RO,INK))}
+      C.forEach((c,i)=>{const t=p.ch[i],q=hid.has(i)&&!sol,s=t>="0"&&t<="9";q?G.tx(c.x-(g.hex?.2:.3),c.y-.27,"?",.3,{b:1,c:"#555555"}):G.tx(c.x,c.y,SG[t]||t,g.hex?.48:.54,{b:hid.has(i)?1:0,m:hid.has(i)?0:1,c:s||!BUNT?INK:"#8a6a14"});if(sol&&s&&p.left&&own[i]==null)G.ci(c.x,c.y,.34,{s:"#777777",w:.035,d:[.1,.08]})})})}},
 to:{n:"Zehnerpaare",c:8,
   sz:v=>v==="schraeg"?{k:[4,5],m:[6,7],g:[8,10]}:all4([4,5],[6,7],[8,10],[9,12]),foot:(v,s)=>v==="hex"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="summe"||v==="mal"?.9:0)],
   gen:(v,s,lv,r)=>eng("to").gen(v,s,lv,r),

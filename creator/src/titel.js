@@ -108,6 +108,13 @@ const BILD={
    for(const[c,S]of an)for(const[u,v]of D){const E=S.filter(s=>s!==c&&Math.sign(s%n-c%n)===u&&Math.sign((s/n|0)-(c/n|0))===v);if(E.length){const e=E[E.length-1];G.ln(X(c),Y(c),X(e)+u*qx*.4,Y(e)+v*qy*.4,q*.11,mi(C,C.hell?.5:.72),[1e4])}}
    for(let i=0;i<N;i++){if(B.has(i)){const z=D.filter(([u,v])=>i%n+u>=0&&i%n+u<n&&L.has(i+u+v*n)).length;if(z||r()<.4)G.tx(X(i),Y(i),String(z),q*.52,{f:"O",c:C.hell?"#ffffff":C.c})}
      if(L.has(i)){if(i===fehlt){G.ci(X(i),Y(i),q*.27,{s:C.c,w:q*.05,d:[q*.1,q*.09]});continue}G.ci(X(i),Y(i),q*.36,{f:C.c});const c=auf(C,C.c);G.ci(X(i),Y(i),q*.12,{f:c});for(let t=0;t<8;t++){const u=t*Math.PI/4;G.ln(X(i)+q*.18*Math.cos(u),Y(i)+q*.18*Math.sin(u),X(i)+q*.26*Math.cos(u),Y(i)+q*.26*Math.sin(u),q*.05,c)}}}},
+ // Ways that wind through the field, each one a calculation; the last ones are still open
+ keiro(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6,7]),T=toene(C),V={5:["3+4=7","8−2=6","2×3=6","8÷2=4","9−4=5"],6:["7+5=12","4×6=24","13−5=8","9+8=17"],7:["9+14=23","2+3×2=8","25−7=18"]};let P=[];for(let j=0;j<k;j++)for(let i=0;i<n;i++)P.push([j%2?n-1-i:i,j]);
+   for(let t=0;t<n*k*14;t++){if(r()<.5)P.reverse();const[a,b]=P[P.length-1],[u,v]=aus1(r,[[1,0],[-1,0],[0,1],[0,-1]]),i=P.findIndex(p=>p[0]===a+u&&p[1]===b+v);if(i>=0&&i<P.length-2)P=[...P.slice(0,i+1),...P.slice(i+1).reverse()]}
+   const X=p=>[x+(p[0]+.5)*qx,y+(p[1]+.5)*qy],W=[];let a=0;while(P.length-a>=5){const R=P.length-a,l=aus1(r,[5,6,7].filter(l=>l===R||R-l>=5||R<8&&l<=R));W.push([P.slice(a,a+l),aus1(r,V[l])]);a+=l}
+   for(let j=0;j<k;j++)for(let i=0;i<n;i++)G.re(x+(i+.03)*qx,y+(j+.03)*qy,qx*.94,qy*.94,{f:C.hell?mi(C,.08):C.b,r:q*.12});
+   const offen=Math.max(1,Math.round(W.length*.3));W.forEach(([L,t],i)=>{const zu=i<W.length-offen,f=[C.c,T[1],T[2]][i%3];if(zu)G.po(L.map(X),{s:f,w:q*.72,open:1,cap:1});L.forEach((p,j)=>G.tx(...X(p),t[j],q*.48,{f:"O",c:zu?auf(C,f):mi(C,.75)}))});
+   P.slice(a).forEach(p=>G.tx(...X(p),String(1+Math.floor(r()*9)),q*.48,{f:"O",c:mi(C,.75)}))},
  tentai(G,C,x,y,w,h,r){const n=8,k=Math.max(3,Math.round(h*n/w)),qx=w/n,qy=h/k,q=Math.min(qx,qy),O=new Map(),S=[],T=C.hell?[mi(C,.1),mi(C,.24),mi(C,.45),C.c]:[mi(C,.12),mi(C,.27),mi(C,.5),C.c],key=(a,b)=>a+","+b,frei=(a,b)=>a>=0&&b>=0&&a<n&&b<k&&!O.has(key(a,b));
    const bau=(sx,sy,max)=>{const id=S.length,M=new Set(),sp=(a,b)=>[sx-a,sy-b],ad=(a,b)=>{const[c,d]=sp(a,b);if(!frei(a,b)||!frei(c,d))return false;for(const e of[key(a,b),key(c,d)]){M.add(e);O.set(e,id)}return true};
      const a0=Math.floor(sx/2),b0=Math.floor(sy/2);for(let a=a0;a<=Math.ceil(sx/2);a++)for(let b=b0;b<=Math.ceil(sy/2);b++)if(!frei(a,b))return;for(let a=a0;a<=Math.ceil(sx/2);a++)for(let b=b0;b<=Math.ceil(sy/2);b++)if(!M.has(key(a,b)))ad(a,b);
