@@ -1506,7 +1506,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-28.3";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-28.4";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kakuro-sw.js",{scope:"./kakuro.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -2619,7 +2619,10 @@ function lay(){const p=step();if(!p)return;const x=rw.scrollLeft/p;
 function rest(){const p=step();if(!p)return;let i=Math.round(rw.scrollLeft/p);const m=C*n+i%n;if(m!==i){jump(rw.scrollLeft+(m-i)*p);i=m}lay();
   if(on!==i){const first=on===null;if(!first)A[on].classList.remove("play","in");on=i;A[i].classList.add("play");if(!first)A[i].classList.add("in")}
   if(go===i%n){go=null;setTimeout(()=>open(A[i]),220)}}
-const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}location.href=a.href};
+const open=a=>{if(a.dataset.g!=="menu")try{sessionStorage.setItem("dk-at",a.dataset.g)}catch(e){}leave(a.href)};
+// On the Home Screen iOS turns a swipe from the edge into back and forward. Pages are replaced there, so that nothing is left to swipe to (Jo, 2026-12-28)
+const leave=u=>{if(navigator.standalone)location.replace(u);else location.href=u};
+document.addEventListener("click",e=>{const l=!e.defaultPrevented&&navigator.standalone&&e.target.closest("a[href]");if(l&&!l.target&&!l.hasAttribute("download")&&l.origin===location.origin){e.preventDefault();leave(l.href)}});
 // Every time the start screen appears, "Hauptmenü" (the last of the list, the first with a single favourite) is in the middle again (Jo, 2026-12-25)
 function init(){const p=step();if(p===seen)return;if(!seen&&on!==null){A[on].classList.remove("play","in");on=null}seen=p;if(p){jump((on===null?home:on)*p);rest()}}
 rw.addEventListener("scroll",()=>{lay();clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});

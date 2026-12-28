@@ -850,7 +850,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-28.7';
+const APP_VER='2026-12-28.8';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -881,6 +881,8 @@ $('lkb').onclick=()=>look(true);$('lkx').onclick=()=>look(false);
 $('lkr').addEventListener('scroll',()=>{const r=$('lkr'),f=r.children;if(f.length<2)return;const k=Math.round(r.scrollLeft/(f[1].offsetLeft-f[0].offsetLeft));[...$('lkd').children].forEach((x,i)=>x.classList.toggle('cur',i===k))},{passive:true});
 addEventListener('popstate',e=>{if(lkBack){lkBack=false;e.stopImmediatePropagation()}else if(!$('lk').hidden){e.stopImmediatePropagation();look(false,true)}});
 addEventListener('popstate',()=>{if(!$('prefs').hidden&&!(history.state&&history.state.dlg))show('home')});
+// On the Home Screen iOS turns a swipe from the edge into back and forward. Pages are replaced there, so that nothing is left to swipe to (Jo, 2026-12-28)
+const leave=u=>{if(navigator.standalone)location.replace(u);else location.href=u};
 // Selecting a game. iPhone: Safari has no vibration call; the label over the tile forwards the
 // real tap to a hidden native switch (<input switch>), and toggling it gives the short tick.
 function pick(t){
@@ -891,7 +893,7 @@ function pick(t){
   try{sessionStorage.setItem('dk-tap',Date.now());sessionStorage.setItem('dk-at',g);if(t.classList.contains('day'))sessionStorage.setItem('dk-day',g);else sessionStorage.removeItem('dk-day')}catch(e){} // the game ignores a late second tap; dk-at: come back to the same column
   root.classList.add('busy');t.classList.remove('dn');t.classList.add('sel');pic.classList.add('play');
   // Open the game the moment the animation ends (0.8 to 1.1 s); the timer covers reduced motion and browsers that report no animation
-  const go=()=>{location.href=g+'/'+g+'.html'},an=pic.getAnimations?pic.getAnimations({subtree:true}):[];
+  const go=()=>leave(g+'/'+g+'.html'),an=pic.getAnimations?pic.getAnimations({subtree:true}):[];
   if(an.length)Promise.race([Promise.all(an.map(a=>a.finished)),new Promise(z=>setTimeout(z,1400))]).then(go,go);else setTimeout(go,120);
 }
 // ---- Demo version (Jo, 2026-12-26): from gemeinsam/demo/, put in by einbauen.py. Do not change it here ----
@@ -1044,13 +1046,13 @@ const PR=(()=>{const CAN=['sudoku','kakuro','skyline','michi','kakurasu','brueck
     tick(t){t.classList.remove('dn');const g=t.dataset.g;if(!CAN.includes(g)){say($t('{name} gibt es nur zum Spielen.',{name:DKN.n(g)}));return}say('');if(navigator.vibrate)navigator.vibrate(10);const i=sel.indexOf(g);i<0?sel.push(g):sel.splice(i,1);hand=true;keep();paint()},
     // Back from the Creator, also when the browser shows the frozen page
     again(){let p=null;try{p=sessionStorage.getItem('lc-zur');sessionStorage.removeItem('lc-zur')}catch(e){}if(p&&!me.on)me.show(true);if(!me.on)return;load();paint();let a=null;try{a=sessionStorage.getItem('lc-alt');sessionStorage.removeItem('lc-alt')}catch(e){}
-      if(a)say($t('Alles zurückgesetzt.'),()=>{try{localStorage.removeItem('lc-wahl')}catch(e){}ls.set('lc-buch',a);try{sessionStorage.setItem('lc-zur','1')}catch(e){}location.href='creator/creator.html'})}};
+      if(a)say($t('Alles zurückgesetzt.'),()=>{try{localStorage.removeItem('lc-wahl')}catch(e){}ls.set('lc-buch',a);try{sessionStorage.setItem('lc-zur','1')}catch(e){}leave('creator/creator.html')})}};
   wf.innerHTML='<button class="wx" aria-label="'+$t('Schließen')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button><b>'+$t('Welche Rätsel sollen ins Buch?')+'</b>'+$t('Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.',{pfeil:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7l5 5-5 5"/></svg>'}).replace(/ 6 /,' 6\u00a0');document.querySelectorAll('.wa span').forEach(e=>e.dataset.t=e.textContent);
   document.querySelectorAll('.tc>.tile').forEach(t=>{t.classList.toggle('nu',!CAN.includes(t.dataset.g));if(!CAN.includes(t.dataset.g))t.insertAdjacentHTML('beforeend','<span class="nus" aria-hidden="true"><i>'+$t('Nicht druckbar')+'</i></span>');t.insertAdjacentHTML('beforeend','<span class="hk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg></span>')});
   document.addEventListener('pointerdown',e=>{if(!me.on||!e.target.closest('.gw,.grp'))ask(false)});
   $('was').onclick=()=>me.show(false);$('wad').onclick=()=>me.show(true);
   $('alw').onclick=()=>{say('');if(sel.length)sel=[];else{const a=[...CAN];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}sel=a.slice(0,5)}hand=true;keep();paint()};
-  $('lbw').onclick=()=>{if(!sel.length)return;keep();try{sessionStorage.setItem('lc-zur','1')}catch(e){}location.href='creator/creator.html#format'};
+  $('lbw').onclick=()=>{if(!sel.length)return;keep();try{sessionStorage.setItem('lc-zur','1')}catch(e){}leave('creator/creator.html#format')};
   addEventListener('pageshow',()=>me.again());
   return me})();
 // The app always starts with playing (Jo, 2026-12-28). Only the way back from the Creator opens the printing half: lc-zur, kept for the session
