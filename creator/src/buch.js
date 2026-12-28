@@ -253,5 +253,8 @@ const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.c
 // A fresh book
 // The theme set in the app (gemeinsam/farbwelt/) is the first choice for the cover; the high contrast one has no cover of its own. gew: chosen by hand in "Layout", then it stays; else it follows the app
 const appFarbe=()=>{let t;try{t=localStorage.getItem("dk-thm")}catch(e){}return FARBEN[t]?t:"anthrazit"};
-const neuesBuch=()=>({spiele:["sudoku","bruecken","slitherlink"],art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
+// The games of a fresh book: the favourites of the app (dk-fav) that can be printed, else three well known ones. vor: what was proposed, so a book not touched yet follows the favourites
+const favs=()=>{let f;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){}return Array.isArray(f)?f:[]};
+const vorwahl=()=>{const a=favs(),f=Object.keys(SPIELE).filter(g=>a.includes(g));return f.length?f:["sudoku","bruecken","slitherlink"]};
+const neuesBuch=()=>({spiele:vorwahl(),vor:vorwahl().join(),art:"heft",papier:"A4",gross:false,zwei:false,umfang:16,arten:"einige",stufe:"steigend",groesse:"gemischt",je:{},wurf:1+Math.floor(Math.random()*9999),seiten:[],eigen:false,
   ton:"bunt",stil:2,stilG:2,cover:{motiv:"teile",farbe:appFarbe(),gew:false,hell:false,titel:"Mein Rätselbuch",unter:"",band:"",s:1+Math.floor(Math.random()*999)},opt:{cover:true,rueck:true,inhalt:true,regeln:true,loesung:true,druck:"auto",linien:true,perf:false,loch:false}});
