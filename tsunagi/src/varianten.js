@@ -42,7 +42,7 @@ const comps=p=>{const r=radioOf(p);return p.t.map((_,c)=>c).filter(c=>p.t[c].len
 const sLn=d=>'<path class="qn" d="'+d+'"/>',sBx=(x,y,w,h,r)=>'<rect class="qb" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>',
   S_SRV=sBx(-.29,-.37,.58,.74,.07)+sLn("M-.29-.125H.29M-.29 .125H.29")+[-.245,0,.245].map(y=>sLn("M-.17 "+y+"H.02")+'<circle class="qd" cx=".17" cy="'+y+'" r=".04"/>').join(""),
   S_SCR=sBx(-.32,-.31,.64,.44,.06),S_FT='<path class="qb" d="M-.065 .13L-.09 .27H.09L.065 .13Z"/>'+sLn("M-.18 .28H.18"),S_TCK=sLn("M-.12-.09L-.035-.005L.13-.175");
-const S_SMALL=.88;
+const S_SMALL=.88,S_SRVK=.78; // the server leaves room for its cables to be seen on all sides (Jo, 2026-12-28)
 // net: number of the net or -1, own: net the computer belongs to (Zwei Netze) or undefined
 const comp=(net,own)=>{const k=net<0?"":" l"+net;return'<g transform="scale('+S_SMALL+')"><g class="q'+(own===undefined?k:" l"+own)+'">'+S_FT+'</g><g class="q'+k+'">'+S_SCR+(net>=0&&(own===undefined||own===net)?S_TCK:"")+"</g></g>"};
 // A laughing computer on the solved board (Jo, 2026-12-27). ink: colour of eyes and mouth. The success animation draws the same face
@@ -77,7 +77,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
     const tr=opt.trn&&opt.trn.get(c),an=wait&&p.sv[c]?' class="rt dr" style="--a:'+(-(p.sv[c]>K/2?p.sv[c]-K:p.sv[c])*360/K)+"deg;--w:"+(.35+wait[c]*.13).toFixed(2)+'s"':tr?' class="rt tn" style="--a:'+(-tr*360/K)+'deg"':"";
     cb+=put(c,"<g"+an+">"+h+"</g>");
     const si=p.srv.indexOf(c);
-    if(si>=0)ic+=put(c,'<g class="q l'+si+'">'+S_SRV+"</g>",mini?1.15:1);
+    if(si>=0)ic+=put(c,'<g class="q l'+si+'" transform="scale('+S_SRVK+')">'+S_SRV+"</g>",mini?1.3:1);
     else if(ra.has(c))ic+=put(c,antenna(L[c][0],ra.get(c)),mini?1.2:1);
     else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":opt.glad&&L[c][0]>=0?glee(L[c][0],opt.glad):comp(L[c][0],own.get(c)),mini?1.3:1);
     if(pr.has(c)){ic+=cell(c,"cp",mini?.08:.06,' stroke-width="'+f(mini?.07:.035)+'"');if(!mini)ic+='<text class="cpt" font-size="'+f(.21)+'" x="'+X(g.P[c][0]-.4)+'" y="'+X(g.P[c][1]-.245)+'">'+String.fromCharCode(65+pr.get(c))+"</text>"}

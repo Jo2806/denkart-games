@@ -717,5 +717,7 @@
  "Wabennetz": "곡선 벌집",
  "Sechsecke, auf vielen liegen zwei Kabel.": "육각형 칸이며, 많은 칸에 케이블이 두 개 있습니다.",
  "Doppelnetz": "이중 망",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "서버가 두 대이고 많은 칸에 케이블이 두 개 있습니다. 서로 다른 망일 때도 있습니다."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "서버가 두 대이고 많은 칸에 케이블이 두 개 있습니다. 서로 다른 망일 때도 있습니다.",
+ "Kleinerer Server": "더 작아진 서버",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "서버가 조금 작아졌습니다. 어느 쪽에 케이블이 연결되어 있는지 더 잘 보입니다."
 }
