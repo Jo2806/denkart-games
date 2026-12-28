@@ -1,21 +1,29 @@
 {
  "<b>{ok}</b> von {n} Wegen": "<b>{ok}</b> de {n} rutas",
- "{n} Wege": {"one": "{n} ruta", "other": "{n} rutas"},
- "{n} Köder": {"one": "{n} señuelo", "other": "{n} señuelos"},
- "{n} Ziffern übrig": {"one": "sobra {n} cifra", "other": "sobran {n} cifras"},
+ "{n} Wege": {
+  "one": "{n} ruta",
+  "other": "{n} rutas"
+ },
+ "{n} Köder": {
+  "one": "{n} señuelo",
+  "other": "{n} señuelos"
+ },
+ "{n} Ziffern übrig": {
+  "one": "sobra {n} cifra",
+  "other": "sobran {n} cifras"
+ },
  "Ein Weg hat höchstens {n} Felder": "Una ruta tiene como máximo {n} casillas",
  "In einem Weg liegt höchstens ein Fragezeichen": "En una ruta hay como máximo un signo de interrogación",
  "In einem Weg steht nur ein Gleichheitszeichen": "En una ruta solo hay un signo igual",
- "Durch 0 kann man nicht teilen": "No se puede dividir entre 0",
- "Links kommt {a} heraus, rechts {b}": "A la izquierda sale {a}, a la derecha {b}",
- "{r} ergibt {a}, nicht {b}": "{r} da {a}, no {b}",
  "Diese Rechnung geht nicht auf": "Este cálculo no cuadra",
  "Falscher Weg entfernt": "Ruta incorrecta quitada",
  "Weg ergänzt": "Ruta añadida",
  "Hier beginnt ein Weg mit {n} Feldern": "Aquí empieza una ruta de {n} casillas",
- "{n} Wege sind Köder": {"one": "{n} ruta es un señuelo", "other": "{n} rutas son señuelos"},
+ "{n} Wege sind Köder": {
+  "one": "{n} ruta es un señuelo",
+  "other": "{n} rutas son señuelos"
+ },
  "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todas las rutas encontradas ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
- "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Llena todo el tablero de rutas. Cada ruta es un cálculo correcto.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "Una ruta va de casilla en casilla, a la izquierda, a la derecha, arriba o abajo, y puede girar. Tiene de 5 a {n} casillas y exactamente un signo igual.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "A la izquierda del signo igual está el cálculo, a la derecha el resultado. Se respeta la prioridad: primero se calculan por y entre.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "No todos los cálculos correctos forman parte de la solución. Algunos son <b>señuelos</b>: si los usas, al final sobran casillas que ya no caben en ninguna ruta.",
@@ -49,20 +57,11 @@
  "Größere Zahlen, öfter zwei Rechenzeichen und mehr Köder.": "Números más grandes, más a menudo dos signos y más señuelos.",
  "Wie viele Köder es gibt, steht unter dem Spielfeld.": "Debajo del tablero ves cuántos señuelos hay.",
  "Rechenweg": "Ruta de cálculo",
- "Rechnungen füllen das ganze Feld": "Llenar todo de cálculos",
- "Mal und Geteilt": "Por y entre",
- "Nur Malnehmen und Teilen": "Solo multiplicar y dividir",
  "In diesem Rätsel wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "En este puzle solo se multiplica y se divide. No hay más ni menos.",
- "Beide Seiten": "Ambos lados",
- "Links und rechts steht eine Rechnung": "Un cálculo a la izquierda y otro a la derecha",
  "Auf beiden Seiten vom Gleichheitszeichen steht eine Rechnung, zum Beispiel 3 + 5 = 2 × 4. Eine einzelne Zahl als Ergebnis zählt hier nicht.": "A ambos lados del signo igual hay un cálculo, por ejemplo 3 + 5 = 2 × 4. Aquí no vale un solo número como resultado.",
- "Verdeckt": "Oculto",
- "Hinter jedem ? steckt eine Ziffer": "Detrás de cada ? hay una cifra",
  "Hinter jedem Fragezeichen steckt eine Ziffer. Welche, ergibt sich aus der Rechnung. In einem Weg liegt höchstens ein Fragezeichen. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Detrás de cada signo de interrogación hay una cifra. El cálculo te dice cuál. En una ruta hay como máximo un signo de interrogación. Si entre dos casillas hay un muro rojo, ninguna ruta lo atraviesa.",
  "Zwischen manchen Feldern steht eine rote Mauer. Dort geht kein Weg hindurch.": "Entre algunas casillas hay un muro rojo. Ninguna ruta lo atraviesa.",
  "Dem Spielfeld fehlen Felder. Die Wege müssen um die Löcher herum.": "Al tablero le faltan casillas. Las rutas deben rodear los agujeros.",
- "Übrig": "Sobrantes",
- "Ein paar Ziffern bleiben übrig": "Sobran unas cuantas cifras",
  "Hier bleiben ein paar Ziffern übrig, die zu keiner Rechnung gehören. Wie viele, steht unter dem Spielfeld. Rechenzeichen bleiben nie übrig.": "Aquí sobran unas cuantas cifras que no pertenecen a ningún cálculo. Cuántas son lo ves debajo del tablero. Los signos nunca sobran.",
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Una ruta puede pasar por el borde y vuelve a entrar por el lado opuesto, en la misma fila o columna. Si entre dos casillas hay un muro rojo, ninguna ruta lo atraviesa.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Las casillas son hexágonos. Una ruta sigue por una de las seis casillas de alrededor. Si entre dos casillas hay un muro rojo, ninguna ruta lo atraviesa.",

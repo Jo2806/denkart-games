@@ -1,21 +1,25 @@
 {
  "<b>{ok}</b> von {n} Wegen": "길 {n}개 중 <b>{ok}</b>",
- "{n} Wege": {"other": "길 {n}개"},
- "{n} Köder": {"other": "미끼 {n}개"},
- "{n} Ziffern übrig": {"other": "남는 숫자 {n}개"},
+ "{n} Wege": {
+  "other": "길 {n}개"
+ },
+ "{n} Köder": {
+  "other": "미끼 {n}개"
+ },
+ "{n} Ziffern übrig": {
+  "other": "남는 숫자 {n}개"
+ },
  "Ein Weg hat höchstens {n} Felder": "길 하나는 최대 {n}칸입니다",
  "In einem Weg liegt höchstens ein Fragezeichen": "길 하나에는 물음표가 하나까지만 들어갑니다",
  "In einem Weg steht nur ein Gleichheitszeichen": "길 하나에는 등호가 하나만 들어갑니다",
- "Durch 0 kann man nicht teilen": "0으로 나눌 수 없습니다",
- "Links kommt {a} heraus, rechts {b}": "왼쪽은 {a}, 오른쪽은 {b}입니다",
- "{r} ergibt {a}, nicht {b}": "{r} = {a}, {b} 아님",
  "Diese Rechnung geht nicht auf": "이 계산은 맞지 않습니다",
  "Falscher Weg entfernt": "틀린 길을 없앴습니다",
  "Weg ergänzt": "길을 추가했습니다",
  "Hier beginnt ein Weg mit {n} Feldern": "여기서 {n}칸짜리 길이 시작됩니다",
- "{n} Wege sind Köder": {"other": "길 {n}개가 미끼입니다"},
+ "{n} Wege sind Köder": {
+  "other": "길 {n}개가 미끼입니다"
+ },
  "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 길을 찾았습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
- "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "판 전체를 길로 채우세요. 모든 길은 올바른 계산이 됩니다.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "길은 왼쪽, 오른쪽, 위, 아래 칸으로 이어지고 꺾일 수 있습니다. 길이는 5~{n}칸이고 등호는 정확히 하나입니다.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "등호 왼쪽은 계산, 오른쪽은 결과입니다. 곱하기와 나누기를 먼저 계산합니다.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "올바른 계산이라고 모두 정답에 들어가지는 않습니다. 일부는 <b>미끼</b>입니다. 미끼를 놓으면 마지막에 어떤 길에도 들어가지 않는 칸이 남습니다.",
@@ -49,20 +53,11 @@
  "Größere Zahlen, öfter zwei Rechenzeichen und mehr Köder.": "수가 더 크고, 계산 기호가 두 개인 길과 미끼가 더 많습니다.",
  "Wie viele Köder es gibt, steht unter dem Spielfeld.": "미끼의 수는 판 아래에 나옵니다.",
  "Rechenweg": "계산 길",
- "Rechnungen füllen das ganze Feld": "계산으로 판 전체를 채우기",
- "Mal und Geteilt": "곱하기와 나누기",
- "Nur Malnehmen und Teilen": "곱하기와 나누기만",
  "In diesem Rätsel wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "이 퍼즐에는 곱하기와 나누기만 나옵니다. 더하기와 빼기는 없습니다.",
- "Beide Seiten": "양쪽 계산",
- "Links und rechts steht eine Rechnung": "왼쪽에도 오른쪽에도 계산",
  "Auf beiden Seiten vom Gleichheitszeichen steht eine Rechnung, zum Beispiel 3 + 5 = 2 × 4. Eine einzelne Zahl als Ergebnis zählt hier nicht.": "등호 양쪽에 계산이 있습니다. 예: 3 + 5 = 2 × 4. 여기서는 결과가 수 하나뿐인 계산은 인정되지 않습니다.",
- "Verdeckt": "가려진 숫자",
- "Hinter jedem ? steckt eine Ziffer": "? 뒤마다 숫자가 하나씩",
  "Hinter jedem Fragezeichen steckt eine Ziffer. Welche, ergibt sich aus der Rechnung. In einem Weg liegt höchstens ein Fragezeichen. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "물음표마다 숫자가 하나씩 숨어 있고, 계산으로 알아낼 수 있습니다. 길 하나에는 물음표가 하나까지만 들어갑니다. 두 칸 사이에 빨간 벽이 있으면 길이 지나갈 수 없습니다.",
  "Zwischen manchen Feldern steht eine rote Mauer. Dort geht kein Weg hindurch.": "어떤 칸 사이에는 빨간 벽이 있습니다. 길은 그곳을 지나갈 수 없습니다.",
  "Dem Spielfeld fehlen Felder. Die Wege müssen um die Löcher herum.": "판에 칸이 없는 곳이 있습니다. 길은 구멍을 돌아서 가야 합니다.",
- "Übrig": "남는 숫자",
- "Ein paar Ziffern bleiben übrig": "숫자 몇 개가 남음",
  "Hier bleiben ein paar Ziffern übrig, die zu keiner Rechnung gehören. Wie viele, steht unter dem Spielfeld. Rechenzeichen bleiben nie übrig.": "어떤 계산에도 들어가지 않는 숫자가 몇 개 남습니다. 몇 개인지는 판 아래에 나옵니다. 계산 기호는 절대 남지 않습니다.",
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "길은 가장자리를 넘어갈 수 있고, 같은 가로줄이나 세로줄의 반대편으로 다시 들어옵니다. 두 칸 사이에 빨간 벽이 있으면 길이 지나갈 수 없습니다.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "칸은 육각형입니다. 길은 주변 여섯 칸 중 하나로 이어집니다. 두 칸 사이에 빨간 벽이 있으면 길이 지나갈 수 없습니다.",

@@ -60,8 +60,8 @@ function one(t,lt,h,n){h=h.toLowerCase();const k=(n&&(FIX.test(n)||/^--(fb|nb|mk
 function sheet(s,t,lt){return s.replace(/var\(--bg\) url\("data:[^"]*"\)/g,"var(--bg)").replace(CX,(m,n,h,x,f,r,g,b,at,all)=>{
   if(n){const o=one(t,lt,h,n);SRC.add(h.toLowerCase());OUT.add(o);return n+":"+o}
   if(x){if(/^#[a-f]+$/i.test(x)&&/^[^;}]*\{/.test(all.slice(at,at+400)))return m;const o=one(t,lt,x);SRC.add(x.toLowerCase());OUT.add(o);return o}
-  // The ochre of Wordle, see-through: a tint of the accent in the other games
-  let h0=hex([+r,+g,+b]);if(h0==="#c9a133"&&PG!=="wordle")h0="#b38a2c";const o=one(t,lt,h0);return o===h0?m:f+num(o)})}
+  // The ochre of Wordle and Shiki, see-through: a tint of the accent in the other games
+  let h0=hex([+r,+g,+b]);if(h0==="#c9a133"&&PG!=="wordle"&&PG!=="shiki")h0="#b38a2c";const o=one(t,lt,h0);return o===h0?m:f+num(o)})}
 // Kontrast in Dunkel: the rules of hc turned round. Black on yellow stays black, dark colors become light ones, pale tints dark ones
 const KV=new Set("s-mx smt oct not-x mt gs-mx bl-mx bl-1 bl-1x bl-2 bl-2x bl-3 bl-3x dmx wt gt sx-1t sx-2t".split(" ").map(x=>"--"+x));
 const HM={"#000":"#fff","#000000":"#ffffff","#fff":"#000","#ffffff":"#000000","#fff4c2":"#3a3000","#a4493d":"#ff8a7a","#b3402f":"#ff8a7a","#0b3d91":"#8fc3ff","#d6e6ff":"#10294a","#bdd5fa":"#1b3f70","#e6e6e6":"#1c1c1c","#d6d6d6":"#000","#2b2b2b":"#dedede","#555":"#bbb","#767676":"#8a8a8a","#8a8a8a":"#8a8a8a","#9a9a9a":"#777","#c4c4c4":"#4a4a4a","#e4e4e4":"#1c1c1c","#dcdcdc":"#2a2a2a","#6e0f08":"#ff8a7a"};

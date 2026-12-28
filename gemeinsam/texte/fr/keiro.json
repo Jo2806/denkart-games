@@ -1,21 +1,29 @@
 {
  "<b>{ok}</b> von {n} Wegen": "<b>{ok}</b> fils sur {n}",
- "{n} Wege": {"one": "{n} fil", "other": "{n} fils"},
- "{n} Köder": {"one": "{n} leurre", "other": "{n} leurres"},
- "{n} Ziffern übrig": {"one": "{n} chiffre en trop", "other": "{n} chiffres en trop"},
+ "{n} Wege": {
+  "one": "{n} fil",
+  "other": "{n} fils"
+ },
+ "{n} Köder": {
+  "one": "{n} leurre",
+  "other": "{n} leurres"
+ },
+ "{n} Ziffern übrig": {
+  "one": "{n} chiffre en trop",
+  "other": "{n} chiffres en trop"
+ },
  "Ein Weg hat höchstens {n} Felder": "Un fil a au plus {n} cases",
  "In einem Weg liegt höchstens ein Fragezeichen": "Un fil contient au plus un point d’interrogation",
  "In einem Weg steht nur ein Gleichheitszeichen": "Un fil ne contient qu’un seul signe égal",
- "Durch 0 kann man nicht teilen": "On ne peut pas diviser par 0",
- "Links kommt {a} heraus, rechts {b}": "À gauche on obtient {a}, à droite {b}",
- "{r} ergibt {a}, nicht {b}": "{r} donne {a}, pas {b}",
  "Diese Rechnung geht nicht auf": "Ce calcul ne tombe pas juste",
  "Falscher Weg entfernt": "Fil faux retiré",
  "Weg ergänzt": "Fil ajouté",
  "Hier beginnt ein Weg mit {n} Feldern": "Ici commence un fil de {n} cases",
- "{n} Wege sind Köder": {"one": "{n} fil est un leurre", "other": "{n} fils sont des leurres"},
+ "{n} Wege sind Köder": {
+  "one": "{n} fil est un leurre",
+  "other": "{n} fils sont des leurres"
+ },
  "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Tous les fils trouvés ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
- "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Remplis toute la grille de fils. Chaque fil est un calcul juste.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "Un fil va de case en case, à gauche, à droite, en haut ou en bas, et peut tourner. Il a de 5 à {n} cases et exactement un signe égal.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "À gauche du signe égal se trouve le calcul, à droite le résultat. Les priorités s’appliquent : fois et divisé par se calculent d’abord.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "Tous les calculs justes ne font pas partie de la solution. Certains sont des <b>leurres</b> : si tu les poses, il reste à la fin des cases qui n’entrent dans aucun fil.",
@@ -49,20 +57,11 @@
  "Größere Zahlen, öfter zwei Rechenzeichen und mehr Köder.": "Des nombres plus grands, plus souvent deux signes et plus de leurres.",
  "Wie viele Köder es gibt, steht unter dem Spielfeld.": "Le nombre de leurres est indiqué sous la grille.",
  "Rechenweg": "Fil de calcul",
- "Rechnungen füllen das ganze Feld": "Tout remplir de calculs",
- "Mal und Geteilt": "Fois et divisé",
- "Nur Malnehmen und Teilen": "Seulement multiplier et diviser",
  "In diesem Rätsel wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "Dans cette énigme, on ne fait que multiplier et diviser. Il n’y a ni plus ni moins.",
- "Beide Seiten": "Des deux côtés",
- "Links und rechts steht eine Rechnung": "Un calcul à gauche et un à droite",
  "Auf beiden Seiten vom Gleichheitszeichen steht eine Rechnung, zum Beispiel 3 + 5 = 2 × 4. Eine einzelne Zahl als Ergebnis zählt hier nicht.": "Il y a un calcul des deux côtés du signe égal, par exemple 3 + 5 = 2 × 4. Un seul nombre comme résultat ne compte pas ici.",
- "Verdeckt": "Caché",
- "Hinter jedem ? steckt eine Ziffer": "Un chiffre se cache derrière chaque ?",
  "Hinter jedem Fragezeichen steckt eine Ziffer. Welche, ergibt sich aus der Rechnung. In einem Weg liegt höchstens ein Fragezeichen. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Un chiffre se cache derrière chaque point d’interrogation. Le calcul te dit lequel. Un fil contient au plus un point d’interrogation. Si un mur rouge se dresse entre deux cases, aucun fil ne le traverse.",
  "Zwischen manchen Feldern steht eine rote Mauer. Dort geht kein Weg hindurch.": "Entre certaines cases se dresse un mur rouge. Aucun fil ne le traverse.",
  "Dem Spielfeld fehlen Felder. Die Wege müssen um die Löcher herum.": "Il manque des cases à la grille. Les fils doivent contourner les trous.",
- "Übrig": "En trop",
- "Ein paar Ziffern bleiben übrig": "Quelques chiffres restent en trop",
  "Hier bleiben ein paar Ziffern übrig, die zu keiner Rechnung gehören. Wie viele, steht unter dem Spielfeld. Rechenzeichen bleiben nie übrig.": "Ici, quelques chiffres restent en trop et n’appartiennent à aucun calcul. Leur nombre est indiqué sous la grille. Les signes ne restent jamais en trop.",
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Un fil peut passer par le bord et rentre du côté opposé, dans la même ligne ou colonne. Si un mur rouge se dresse entre deux cases, aucun fil ne le traverse.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Les cases sont des hexagones. Un fil continue dans l’une des six cases autour. Si un mur rouge se dresse entre deux cases, aucun fil ne le traverse.",

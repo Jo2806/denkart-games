@@ -1,21 +1,25 @@
 {
  "<b>{ok}</b> von {n} Wegen": "道{n}本中<b>{ok}</b>",
- "{n} Wege": {"other": "道{n}本"},
- "{n} Köder": {"other": "おとり{n}個"},
- "{n} Ziffern übrig": {"other": "余る数字{n}個"},
+ "{n} Wege": {
+  "other": "道{n}本"
+ },
+ "{n} Köder": {
+  "other": "おとり{n}個"
+ },
+ "{n} Ziffern übrig": {
+  "other": "余る数字{n}個"
+ },
  "Ein Weg hat höchstens {n} Felder": "1本の道は最大{n}マスです",
  "In einem Weg liegt höchstens ein Fragezeichen": "1本の道に入る「?」は1つまでです",
  "In einem Weg steht nur ein Gleichheitszeichen": "1本の道に入る等号は1つだけです",
- "Durch 0 kann man nicht teilen": "0で割ることはできません",
- "Links kommt {a} heraus, rechts {b}": "左は{a}、右は{b}になります",
- "{r} ergibt {a}, nicht {b}": "{r}は{a}です。{b}ではありません",
  "Diese Rechnung geht nicht auf": "この計算は成り立ちません",
  "Falscher Weg entfernt": "間違った道を取り除きました",
  "Weg ergänzt": "道を追加しました",
  "Hier beginnt ein Weg mit {n} Feldern": "ここから{n}マスの道が始まります",
- "{n} Wege sind Köder": {"other": "おとりの道が{n}本あります"},
+ "{n} Wege sind Köder": {
+  "other": "おとりの道が{n}本あります"
+ },
  "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべての道が見つかりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
- "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "盤面全体を道で埋めます。どの道も正しい計算になります。",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "道は上下左右のとなりのマスへ進み、曲がることもできます。長さは5〜{n}マスで、等号はちょうど1つです。",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "等号の左が計算、右が答えです。かけ算と割り算を先に計算します。",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "正しい計算がすべて答えに入るわけではありません。中には<b>おとり</b>があり、使うと最後にどの道にも入らないマスが残ります。",
@@ -49,20 +53,11 @@
  "Größere Zahlen, öfter zwei Rechenzeichen und mehr Köder.": "数が大きくなり、計算記号が2つの道やおとりも増えます。",
  "Wie viele Köder es gibt, steht unter dem Spielfeld.": "おとりの数は盤面の下に表示されます。",
  "Rechenweg": "計算の道",
- "Rechnungen füllen das ganze Feld": "計算で盤面全体を埋める",
- "Mal und Geteilt": "かけ算と割り算",
- "Nur Malnehmen und Teilen": "かけ算と割り算だけ",
  "In diesem Rätsel wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "このパズルはかけ算と割り算だけです。足し算と引き算は出てきません。",
- "Beide Seiten": "両側",
- "Links und rechts steht eine Rechnung": "左にも右にも計算がある",
  "Auf beiden Seiten vom Gleichheitszeichen steht eine Rechnung, zum Beispiel 3 + 5 = 2 × 4. Eine einzelne Zahl als Ergebnis zählt hier nicht.": "等号の両側に計算があります。例：3 + 5 = 2 × 4。答えが1つの数だけのものは、ここでは使えません。",
- "Verdeckt": "隠れた数字",
- "Hinter jedem ? steckt eine Ziffer": "どの「?」にも数字が隠れている",
  "Hinter jedem Fragezeichen steckt eine Ziffer. Welche, ergibt sich aus der Rechnung. In einem Weg liegt höchstens ein Fragezeichen. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "どの「?」にも数字が1つ隠れていて、計算からわかります。1本の道に入る「?」は1つまでです。マスの間に赤い壁があるところは、道が通れません。",
  "Zwischen manchen Feldern steht eine rote Mauer. Dort geht kein Weg hindurch.": "マスの間に赤い壁があることがあります。そこは道が通れません。",
  "Dem Spielfeld fehlen Felder. Die Wege müssen um die Löcher herum.": "盤面にマスのない場所があります。道は穴をよけて進みます。",
- "Übrig": "余り",
- "Ein paar Ziffern bleiben übrig": "数字がいくつか余る",
  "Hier bleiben ein paar Ziffern übrig, die zu keiner Rechnung gehören. Wie viele, steht unter dem Spielfeld. Rechenzeichen bleiben nie übrig.": "どの計算にも入らない数字がいくつか余ります。その数は盤面の下に表示されます。計算記号が余ることはありません。",
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "道は端を越えることができ、同じ行か列の反対側から戻ってきます。マスの間に赤い壁があるところは、道が通れません。",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "マスは六角形です。道はまわりの6マスのどれかへ進みます。マスの間に赤い壁があるところは、道が通れません。",
