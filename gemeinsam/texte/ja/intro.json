@@ -23,7 +23,6 @@
  "Gratis und Vollversion": "無料版とフルバージョン",
  "Fang gleich an": "すぐに始めよう",
  "Gra<i>tis</i>": "無<i>料</i>",
- "Alle {n} Spiele in Klein": "全{n}ゲームをサイズ「小」で",
  "Jeden Tag ein Tagesrätsel": "デイリーパズルを毎日1問",
  "Vollversion ansehen": "フルバージョンを見る",
  "Weiter abspielen": "再生を続ける",
@@ -32,5 +31,10 @@
  "Eine Szene zurück": "前の場面へ",
  "Eine Szene weiter": "次の場面へ",
  "Su|doku": "ナン|プレ",
- "Brü|cken": "橋|かけ"
+ "Brü|cken": "橋|かけ",
+ "Und das Allerbeste …": "そして、いちばんの楽しみ",
+ "Druck dir deine eigenen Rätselbücher!": "自分だけのパズルブックを印刷しよう",
+ "Deine <i>Rätselbücher</i>": "あなたの<i>パズルブック</i>",
+ "Such dir Spiele aus, gestalte Titelseiten und drucke sie als Heft oder Buch.": "ゲームを選んで表紙をデザイン。冊子や本として印刷できます。",
+ "Alle {n} Spiele in Klein spielen": "全{n}ゲームを「小」で遊べる"
 }

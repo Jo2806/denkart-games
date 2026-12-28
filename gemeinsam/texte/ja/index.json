@@ -96,5 +96,31 @@
   "other": "ルール{n}種"
  },
  "Deutsch##Sprache": "ドイツ語",
- "Englisch": "英語"
+ "Englisch": "英語",
+ "Rätsel spielen": "パズルで遊ぶ",
+ "Rätselbuch drucken": "パズルブックを印刷",
+ "Spielen oder drucken": "遊ぶか印刷するか",
+ "Welche Rätsel sollen ins Buch?": "どのパズルを本に入れますか？",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "あとは{pfeil}で進めば、6ステップでパズルブックが完成します。",
+ "{n} Spiele gewählt": {
+  "other": "{n}種類を選択中"
+ },
+ "Wähle ein Spiel": "ゲームを選んでください",
+ "Alle abwählen": "すべて解除",
+ "Überrasch mich": "おまかせ",
+ "{name} gibt es nur zum Spielen.": "{name}は遊ぶ専用です。",
+ "Alles zurückgesetzt.": "すべてリセットしました。",
+ "Weiter": "次へ",
+ "Zurück": "元に戻す",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "自分だけの<i>パズルブック</i>を印刷",
+ "Aus {n} Spielen, als Heft oder Buch": "{n}種のゲームから、冊子や本に",
+ "Das Allerbeste …": "いちばんの楽しみ",
+ "Stell dir aus {n} Spielen dein eigenes Heft oder Buch auf Papier zusammen.": "{n}種のゲームから、紙で遊べる自分だけの冊子や本を作れます。",
+ "Aussuchen": "選ぶ",
+ "Deine Spiele, wie groß und wie schwer sie sind.": "ゲームとサイズ、難しさを決めます。",
+ "Gestalten": "デザインする",
+ "Motiv, Farbe und Titel für deine Titelseite.": "表紙の絵柄、色、タイトルを選びます。",
+ "Mit Anleitungen und allen Lösungen.": "遊び方とすべての解答つき。",
+ "Drucken": "印刷",
+ "Nicht druckbar": "印刷不可"
 }

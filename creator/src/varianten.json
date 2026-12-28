@@ -1,0 +1,1563 @@
+{
+ "sudoku": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Zeile, Spalte und Box",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": ""
+   },
+   "diag": {
+    "n": "Diagonal",
+    "d": "Auch beide Diagonalen ohne doppelte Ziffer",
+    "r": ""
+   },
+   "windoku": {
+    "n": "Windoku",
+    "d": "Vier Zusatzblöcke ohne doppelte Ziffer",
+    "r": "",
+    "sz": [
+     "mittel"
+    ]
+   },
+   "jigsaw": {
+    "n": "Jigsaw",
+    "d": "Unregelmäßige Bereiche statt Boxen",
+    "r": "",
+    "sz": [
+     "klein",
+     "mittel"
+    ]
+   },
+   "killer": {
+    "n": "Killer",
+    "d": "Käfige mit Summen, kaum Vorgaben",
+    "r": "",
+    "sz": [
+     "klein",
+     "mittel"
+    ]
+   },
+   "king": {
+    "n": "König",
+    "d": "Gleiche Ziffern berühren sich auch schräg nie",
+    "r": ""
+   },
+   "knight": {
+    "n": "Springer",
+    "d": "Gleiche Ziffern nie einen Springerzug entfernt",
+    "r": ""
+   },
+   "abst": {
+    "n": "Abstand",
+    "d": "Nachbarn sind nie aufeinanderfolgende Ziffern",
+    "r": ""
+   },
+   "par": {
+    "n": "Gerade und Ungerade",
+    "d": "Kasten heißt gerade, Kreis heißt ungerade",
+    "r": ""
+   },
+   "gt": {
+    "n": "Größer und Kleiner",
+    "d": "Pfeile zeigen auf die kleinere Ziffer",
+    "r": "",
+    "sz": [
+     "klein",
+     "mittel"
+    ]
+   },
+   "dots": {
+    "n": "Punkte und Ringe",
+    "d": "Punkt: aufeinanderfolgend. Ring: doppelt so groß",
+    "r": ""
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Mehr Bereiche",
+    [
+     "diag",
+     "windoku"
+    ]
+   ],
+   [
+    "Strengere Nachbarn",
+    [
+     "king",
+     "knight",
+     "abst"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "par",
+     "gt",
+     "dots"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "jigsaw",
+     "killer"
+    ]
+   ]
+  ]
+ },
+ "kakuro": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Jede Reihe ergibt ihre Summe",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": ""
+   },
+   "diag": {
+    "n": "Diagonal",
+    "d": "Gleiche Ziffern berühren sich auch schräg nie",
+    "r": ""
+   },
+   "abst": {
+    "n": "Abstand",
+    "d": "Nachbarn liegen mindestens 2 auseinander",
+    "r": ""
+   },
+   "par": {
+    "n": "Gerade und Ungerade",
+    "d": "Kasten heißt gerade, Kreis heißt ungerade",
+    "r": ""
+   },
+   "gt": {
+    "n": "Größer und Kleiner",
+    "d": "Pfeile zeigen auf die kleinere Ziffer",
+    "r": ""
+   },
+   "hid": {
+    "n": "Verdeckte Summen",
+    "d": "Manche Summen sind geheim",
+    "r": ""
+   },
+   "pm": {
+    "n": "Plus und Mal",
+    "d": "Waagerecht plus, senkrecht mal",
+    "r": ""
+   },
+   "mal": {
+    "n": "Malnehmen",
+    "d": "Jede Reihe ergibt ihr Produkt",
+    "r": "",
+    "sz": [
+     "klein",
+     "mittel",
+     "gross"
+    ]
+   },
+   "hex": {
+    "n": "Sechsecke",
+    "d": "Summen in drei Richtungen",
+    "r": "",
+    "sz": [
+     "klein",
+     "mittel",
+     "gross"
+    ]
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Strengere Nachbarn",
+    [
+     "diag",
+     "abst"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "par",
+     "gt",
+     "hid"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "pm",
+     "mal",
+     "hex"
+    ]
+   ]
+  ]
+ },
+ "kazu": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Rechne dich zum Ziel",
+    "r": "Du darfst alle vier Rechenzeichen benutzen, und es dürfen Zahlen übrig bleiben."
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Ziel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "alle": {
+    "n": "Alle Zahlen",
+    "d": "Keine Zahl darf übrig bleiben",
+    "r": "Du musst jede Zahl benutzen. Erst wenn oben nur noch das Ziel liegt, ist das Rätsel gelöst. In Groß und Mega verteilst du alle Zahlen auf die Ziele."
+   },
+   "kurz": {
+    "n": "Kurzer Weg",
+    "d": "Nur so viele Schritte wie nötig",
+    "r": "Du hast nur so viele Rechenzeilen, wie der kürzeste Weg braucht. Umwege gehen nicht."
+   },
+   "sperr": {
+    "n": "Gesperrtes Zeichen",
+    "d": "Ein Rechenzeichen fehlt",
+    "r": "Das durchgestrichene Rechenzeichen darfst du nicht benutzen."
+   },
+   "einmal": {
+    "n": "Jedes nur einmal",
+    "d": "Jedes Rechenzeichen einmal je Ziel",
+    "r": "Jedes Rechenzeichen darfst du für ein Ziel nur einmal benutzen. In Groß also zweimal, in Mega dreimal. Verbrauchte Zeichen werden blass."
+   },
+   "zeit": {
+    "n": "Zeitrennen",
+    "d": "So viele Ziele wie möglich in 5 Minuten",
+    "r": "Die Uhr läuft von 5 Minuten rückwärts. Nach jedem Ziel kommt sofort das nächste. „Weiter“ überspringt ein Ziel und kostet 15 Sekunden, ein Tipp 30 Sekunden.",
+    "sz": [
+     "klein",
+     "mittel"
+    ]
+   },
+   "kette": {
+    "n": "Zielkette",
+    "d": "Jedes Ziel wird zur Zahl für das nächste",
+    "r": "Du erreichst die Ziele der Reihe nach. Jedes erreichte Ziel bleibt als Zahl liegen, damit rechnest du zum nächsten weiter."
+   },
+   "gleich": {
+    "n": "Gleiche Zahlen",
+    "d": "Alle Zahlen sind gleich",
+    "r": "Alle Zahlen sind gleich. Trotzdem lässt sich das Ziel daraus rechnen."
+   },
+   "zeichen": {
+    "n": "Zeichen setzen",
+    "d": "Nur die Rechenzeichen fehlen",
+    "r": "Die Zahlen stehen fest. Setze zwischen sie die richtigen Rechenzeichen. Es gilt Punkt vor Strich: Mal und Geteilt werden zuerst gerechnet."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Strenger rechnen",
+    [
+     "alle",
+     "kurz"
+    ]
+   ],
+   [
+    "Andere Rechenzeichen",
+    [
+     "sperr",
+     "einmal"
+    ]
+   ],
+   [
+    "Mehr und schneller",
+    [
+     "zeit",
+     "kette"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "gleich",
+     "zeichen"
+    ]
+   ]
+  ]
+ },
+ "skyline": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Der Rand zählt, wie viele Häuser du siehst",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag eine neue Stadt, für alle gleich",
+    "r": "Jeden Tag eine neue Stadt in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "stock": {
+    "n": "Stockwerke",
+    "d": "Der Rand zählt die Stockwerke, die du siehst",
+    "r": "Die Zahl am Rand zählt nicht die Häuser, sondern alle Stockwerke der sichtbaren Häuser zusammen. Siehst du ein Haus mit 2 und eines mit 5 Stockwerken, steht dort eine 7."
+   },
+   "sonne": {
+    "n": "Morgensonne",
+    "d": "Die Sonne zeigt, welche Häuser im Licht stehen",
+    "r": "Die Sonne scheint von links in jede Zeile. Ein Haus mit Sonne ist höher als alle Häuser links von ihm. Ein Haus mit Mond steht im Schatten eines höheren. Zahlen am Rand gibt es nur oben und unten."
+   },
+   "luege": {
+    "n": "Flunker",
+    "d": "In jeder Straße stimmt nur eine der zwei Zahlen",
+    "r": "Von den zwei Zahlen an den Enden jeder Straße stimmt genau eine, die andere ist falsch. Welche flunkert, musst du herausfinden.",
+    "sz": [
+     "klein",
+     "mittel",
+     "gross"
+    ]
+   },
+   "park": {
+    "n": "Parks",
+    "d": "In jeder Straße bleibt ein Feld ohne Haus",
+    "r": "In jeder Zeile und jeder Spalte liegt genau ein Park. Über ihn schaust du hinweg, er zählt nicht mit. Deshalb ist das höchste Haus ein Stockwerk niedriger. Den Park setzt du mit der Taste mit dem Baum."
+   },
+   "platz": {
+    "n": "Marktplatz",
+    "d": "Die Zahlen stehen mitten in der Stadt",
+    "r": "In jeder Zeile und jeder Spalte liegt ein Marktplatz. Seine Zahlen sagen, wie viele Häuser du von dort nach links, rechts, oben und unten siehst. Am Rand stehen keine Zahlen."
+   },
+   "diag": {
+    "n": "Diagonal",
+    "d": "Auch die zwei schrägen Straßen zählen",
+    "r": "Auch in den zwei schrägen Straßen von Ecke zu Ecke kommt jede Höhe nur einmal vor. Die Zahlen an den Ecken zählen die Häuser, die du dort siehst."
+   },
+   "hex": {
+    "n": "Sechsecke",
+    "d": "Straßen in drei Richtungen",
+    "r": "Die Straßen laufen in drei Richtungen. In jeder kommt jede Höhe höchstens einmal vor, in kurzen Straßen fehlen einige Höhen.",
+    "sz": [
+     "klein",
+     "mittel",
+     "gross"
+    ]
+   },
+   "frei": {
+    "n": "Freie Höhen",
+    "d": "Gleich hohe Häuser sind erlaubt, nur nicht nebeneinander",
+    "r": "Eine Höhe darf in einer Straße öfter vorkommen, aber nie direkt nebeneinander oder untereinander. Ein gleich hohes Haus dahinter siehst du nicht. Links und oben stehen die sichtbaren Häuser. Im Kasten rechts und unten stehen alle Stockwerke der Straße zusammen.",
+    "sz": [
+     "klein",
+     "mittel",
+     "gross"
+    ]
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "stock",
+     "sonne",
+     "luege"
+    ]
+   ],
+   [
+    "Anderer Stadtplan",
+    [
+     "park",
+     "platz",
+     "diag"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "hex",
+     "frei"
+    ]
+   ]
+  ]
+ },
+ "michi": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Aufeinanderfolgende Zahlen liegen nebeneinander",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Die Spielvariante wechselt täglich. Gewertet wird die erste Lösung."
+   },
+   "schraeg": {
+    "n": "Schräg",
+    "d": "Der Weg darf auch diagonal laufen",
+    "r": "Die nächste Zahl liegt daneben, darüber, darunter oder schräg davon. Jedes Feld hat also bis zu acht Nachbarn."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke mit sechs Nachbarn",
+    "r": "Die Felder sind Sechsecke. Die nächste Zahl liegt in einem der sechs Felder ringsum."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Über den Rand geht es gegenüber weiter",
+    "r": "Der Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte."
+   },
+   "mauern": {
+    "n": "Mauern",
+    "d": "Durch rote Mauern führt kein Weg",
+    "r": "Zwischen manchen Feldern steht eine rote Mauer. Dort geht der Weg nie hindurch."
+   },
+   "luecken": {
+    "n": "Lücken",
+    "d": "Das Spielfeld hat Löcher",
+    "r": "Dem Spielfeld fehlen Felder. Der Weg muss um die Löcher herum."
+   },
+   "ring": {
+    "n": "Ring",
+    "d": "Die letzte Zahl liegt wieder neben der 1",
+    "r": "Der Weg ist geschlossen: Die größte Zahl liegt wieder neben der 1."
+   },
+   "zwei": {
+    "n": "Zwei Wege",
+    "d": "Zwei Wege teilen sich das Feld",
+    "r": "Zwei Wege füllen das Spielfeld gemeinsam, der eine in Weiß und Gold, der andere in Violett. Jeder zählt für sich ab 1, Anfang und Ende sind eingekreist."
+   },
+   "springer": {
+    "n": "Springer",
+    "d": "Jeder Schritt ist ein Sprung wie im Schach",
+    "r": "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite."
+   },
+   "wegweiser": {
+    "n": "Wegweiser",
+    "d": "Der Pfeil zeigt zur nächsten Zahl, egal wie weit",
+    "r": "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Nachbarn",
+    [
+     "schraeg",
+     "waben",
+     "randlos"
+    ]
+   ],
+   [
+    "Hindernisse",
+    [
+     "mauern",
+     "luecken"
+    ]
+   ],
+   [
+    "Anderer Weg",
+    [
+     "ring",
+     "zwei"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "springer",
+     "wegweiser"
+    ]
+   ]
+  ]
+ },
+ "kakurasu": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Gewichte setzen, bis alle Summen stimmen",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "eigen": {
+    "n": "Freie Gewichte",
+    "d": "Am Rand stehen Gewichte von 1 bis 12",
+    "r": "Am Rand stehen nicht die Zahlen der Reihe nach, sondern beliebige Gewichte von 1 bis 12. Auf jeder Seite kommt jedes Gewicht höchstens einmal vor."
+   },
+   "gegen": {
+    "n": "Gegengewichte",
+    "d": "Manche Gewichte ziehen etwas ab",
+    "r": "Die blauen Ballons am Rand haben ein Minus. Ein Gewicht in ihrer Zeile oder Spalte zieht so viel ab, wie auf dem Ballon steht. Summen können deshalb auch 0 oder kleiner sein. Ein gestrichelter Ring heißt: Im Moment zählt es zu viel, aber das lässt sich noch ausgleichen."
+   },
+   "verdeckt": {
+    "n": "Verdeckte Summen",
+    "d": "Einige Summen am Rand fehlen",
+    "r": "Ringe mit Fragezeichen verraten ihre Summe nicht. Die übrigen Summen reichen für genau eine Lösung."
+   },
+   "geheim": {
+    "n": "Geheime Gewichte",
+    "d": "Gemischt, und einige musst du herausfinden",
+    "r": "Am Rand stehen die Zahlen ab 1 in gemischter Reihenfolge, jede einmal. Einige fehlen. Tippe auf ein Fragezeichen, um deine Zahl einzutragen. Der Ring zählt nur Gewichte, deren Zahl schon dasteht."
+   },
+   "schwer": {
+    "n": "Doppelt schwer",
+    "d": "Felder mit ×2 zählen doppelt",
+    "r": "Auf einem Platz mit ×2 zählt ein Gewicht doppelt, in der Zeile und in der Spalte."
+   },
+   "abstand": {
+    "n": "Abstand",
+    "d": "Gewichte berühren sich nicht an der Seite",
+    "r": "Zwei Gewichte liegen nie direkt nebeneinander oder übereinander. Schräg dürfen sie sich berühren."
+   },
+   "stapel": {
+    "n": "Stapel",
+    "d": "Bis zu zwei Gewichte auf einem Feld",
+    "r": "Auf jedem Platz liegen kein, ein oder zwei Gewichte. Zwei Gewichte zählen doppelt. Tippe noch einmal auf ein Gewicht, um ein zweites daraufzulegen."
+   },
+   "farben": {
+    "n": "Zwei Farben",
+    "d": "{g} und Violett haben eigene Summen",
+    "r": "Es gibt zwei Sorten von Gewichten. {g} und Violett werden getrennt gezählt: Außen steht die Summe für Violett, innen die für {g}."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Gewichte",
+    [
+     "eigen",
+     "gegen"
+    ]
+   ],
+   [
+    "Fehlende Angaben",
+    [
+     "verdeckt",
+     "geheim"
+    ]
+   ],
+   [
+    "Neue Regeln",
+    [
+     "schwer",
+     "abstand"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "stapel",
+     "farben"
+    ]
+   ]
+  ]
+ },
+ "slitherlink": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Eine Linie, Zahlen zählen die Seiten",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "station": {
+    "n": "Stationen",
+    "d": "Der Weg führt durch jeden Ring",
+    "r": "Auf manchen Punkten liegt ein Ring. Der Weg muss durch jeden Ring führen. Ein erreichter Ring wird gold."
+   },
+   "bau": {
+    "n": "Baustellen",
+    "d": "Gesperrte Strecken sind tabu",
+    "r": "Rot-weiße Strecken sind gesperrt. Dort darf der Weg nicht verlaufen."
+   },
+   "tiere": {
+    "n": "Schafe und Wölfe",
+    "d": "Schafe sind innen, Wölfe außen",
+    "r": "Der Weg ist ein Zaun: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb."
+   },
+   "perlen": {
+    "n": "Perlen",
+    "d": "Gefüllt heißt geradeaus, offen heißt abbiegen",
+    "r": "Der Weg führt durch jede Perle. An einer gefüllten Perle läuft er geradeaus weiter, an einer offenen biegt er ab."
+   },
+   "gross": {
+    "n": "Große Felder",
+    "d": "Manche Felder sind doppelt so groß",
+    "r": "Manche Felder sind zwei Quadrate groß. Ihre Zahl zählt alle sechs Seiten, und durch das Feld hindurch führt kein Weg."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke statt Quadrate",
+    "r": "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken."
+   },
+   "fliesen": {
+    "n": "Fliesen",
+    "d": "Achtecke und kleine Quadrate",
+    "r": "Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier."
+   },
+   "two": {
+    "n": "Zwei Wege",
+    "d": "Zwei getrennte Rundwege, die sich nie berühren",
+    "r": "Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Auf dem Weg",
+    [
+     "station",
+     "bau"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "tiere",
+     "perlen"
+    ]
+   ],
+   [
+    "Anderes Spielfeld",
+    [
+     "gross",
+     "waben",
+     "fliesen"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "two"
+    ]
+   ]
+  ]
+ },
+ "senro": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Ein Gleis von A nach B, Zahlen am Rand",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "bahnhof": {
+    "n": "Bahnhöfe",
+    "d": "Der Zug hält der Reihe nach bei 1, 2, 3",
+    "r": "Der Zug fährt von A nach B und hält unterwegs an jedem Bahnhof, in der Reihenfolge der Nummern."
+   },
+   "fahrplan": {
+    "n": "Fahrplan",
+    "d": "Jeder Bahnhof zählt die Felder ab A",
+    "r": "Die Zahl an einem Bahnhof sagt, nach wie vielen Feldern der Zug dort ankommt. Das Feld neben A ist das erste. Gedrückt halten zeigt dir, wie lang ein Stück schon ist."
+   },
+   "tunnel": {
+    "n": "Tunnel",
+    "d": "Das Gleis verschwindet und taucht woanders auf",
+    "r": "Das Gleis fährt in einen Tunnel hinein und kommt aus dem anderen wieder heraus. In großen Rätseln gibt es zwei Tunnel, gleiche Zahlen gehören zusammen. In jeden Eingang führt genau ein Gleis."
+   },
+   "kreuz": {
+    "n": "Kreuzung",
+    "d": "Über Brücken kreuzt das Gleis sich selbst",
+    "r": "An den Brücken kreuzt das Gleis sich selbst: einmal darunter hindurch, einmal darüber, immer geradeaus. Für die Zahlen am Rand zählt eine Brücke als ein Feld."
+   },
+   "weiche": {
+    "n": "Weiche",
+    "d": "Ein Gleis teilt sich, zwei Ziele",
+    "r": "Auf dem gestrichelten Feld liegt eine Weiche: Dort treffen sich drei Gleise. So sind A, B und C miteinander verbunden."
+   },
+   "zwei": {
+    "n": "Zwei Linien",
+    "d": "Zwei Gleise teilen sich das Feld",
+    "r": "Ein Gleis führt von A nach B, ein zweites von C nach D. Sie berühren sich nicht im selben Feld, die Zahlen am Rand zählen beide zusammen."
+   },
+   "kurven": {
+    "n": "Kurven",
+    "d": "Die Zahlen zählen nur die Kurven",
+    "r": "Die Zahlen am Rand zählen hier nur die Kurven in ihrer Zeile oder Spalte. Gerade Stücke und die Felder A und B zählen nicht mit."
+   },
+   "luecken": {
+    "n": "Lücken",
+    "d": "Manche Zahlen am Rand fehlen",
+    "r": "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Mit Halt",
+    [
+     "bahnhof",
+     "fahrplan"
+    ]
+   ],
+   [
+    "Durchs Gelände",
+    [
+     "tunnel",
+     "kreuz"
+    ]
+   ],
+   [
+    "Mehr Ziele",
+    [
+     "weiche",
+     "zwei"
+    ]
+   ],
+   [
+    "Andere Zahlen",
+    [
+     "kurven",
+     "luecken"
+    ]
+   ]
+  ]
+ },
+ "akari": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Lampen aufstellen, bis jedes Feld hell ist",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "rundum": {
+    "n": "Rundum",
+    "d": "Zahlen zählen auch schräge Nachbarn",
+    "r": "Eine Zahl zählt die Lampen auf allen acht Feldern um sie herum, auch auf den schrägen."
+   },
+   "weit": {
+    "n": "Weitblick",
+    "d": "Zahlen zählen alle Lampen in Sichtweite",
+    "r": "Eine Zahl zählt alle Lampen, die man von ihr aus sieht: nach oben, unten, links und rechts, bis zur nächsten Mauer."
+   },
+   "dunkel": {
+    "n": "Dunkelkammer",
+    "d": "Felder mit Mond müssen dunkel bleiben",
+    "r": "Auf ein Feld mit Mond darf kein Licht fallen, und dort steht auch keine Lampe. Alle anderen Felder müssen hell sein."
+   },
+   "doppel": {
+    "n": "Doppellicht",
+    "d": "Felder mit Ring brauchen genau zwei Lampen",
+    "r": "Ein Feld mit Ring muss von genau zwei Lampen beleuchtet werden. Auf dem Ring selbst steht keine Lampe."
+   },
+   "zwei": {
+    "n": "Zwei Farben",
+    "d": "Rauten zeigen, welches Licht dort ankommt",
+    "r": "Es gibt zwei Lampen, du wählst sie über den Tasten. Auf eine {g} Raute darf nur Licht dieser Farbe fallen, auf eine violette nur violettes. Steht dort selbst eine Lampe, hat auch sie diese Farbe. Zahlen zählen beide Farben, und auch verschiedene Lampen dürfen sich nicht anleuchten."
+   },
+   "kurz": {
+    "n": "Kurzes Licht",
+    "d": "Jede Lampe leuchtet nur zwei Felder weit",
+    "r": "Das Licht einer Lampe reicht in jede Richtung nur zwei Felder weit. Lampen, die weiter auseinander stehen, stören sich nicht."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Licht läuft in sechs Richtungen",
+    "r": "Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Licht läuft über den Rand weiter",
+    "r": "Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Zahlen",
+    [
+     "rundum",
+     "weit"
+    ]
+   ],
+   [
+    "Besondere Felder",
+    [
+     "dunkel",
+     "doppel"
+    ]
+   ],
+   [
+    "Andere Lampen",
+    [
+     "zwei",
+     "kurz"
+    ]
+   ],
+   [
+    "Anderes Spielfeld",
+    [
+     "waben",
+     "randlos"
+    ]
+   ]
+  ]
+ },
+ "tentai": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Jede Galaxie sieht auf dem Kopf genauso aus",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "loch": {
+    "n": "Schwarze Löcher",
+    "d": "Diese Felder gehören zu keiner Galaxie",
+    "r": "Ein schwarzes Loch gehört zu keiner Galaxie. Liegt gegenüber von einem Feld ein schwarzes Loch, kann auch dieses Feld nicht dazugehören."
+   },
+   "planet": {
+    "n": "Planeten",
+    "d": "Jede Galaxie hat genau einen Planeten",
+    "r": "In jeder Galaxie liegt genau ein Planet. Zwei Planeten gehören also nie zum selben Stern."
+   },
+   "gurt": {
+    "n": "Asteroiden",
+    "d": "An einem Gürtel endet immer eine Galaxie",
+    "r": "Ein Asteroidengürtel ist immer eine Grenze: Die beiden Felder links und rechts davon (oder darüber und darunter) gehören zu verschiedenen Galaxien."
+   },
+   "groesse": {
+    "n": "Gezählt",
+    "d": "Die Zahl im Stern sagt, wie viele Felder",
+    "r": "Steht in einem Stern eine Zahl, besteht seine Galaxie aus genau so vielen Feldern. Sterne ohne Zahl verraten nichts."
+   },
+   "farbe": {
+    "n": "Sternfarben",
+    "d": "Gleiche Farben berühren sich nie",
+    "r": "Zwei Galaxien mit derselben Farbe dürfen nirgends nebeneinander liegen. Nur an einer Ecke dürfen sie sich treffen."
+   },
+   "paar": {
+    "n": "Verbunden",
+    "d": "Verbundene Felder gehören zusammen",
+    "r": "Zwei verbundene Felder gehören immer zur selben Galaxie. Zu welcher, musst du herausfinden."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechseckige Felder",
+    "r": "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt."
+   },
+   "achse": {
+    "n": "Spiegelbild",
+    "d": "Gespiegelt an der Linie statt gedreht",
+    "r": "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Im Weltall",
+    [
+     "loch",
+     "planet",
+     "gurt"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "groesse",
+     "farbe",
+     "paar"
+    ]
+   ],
+   [
+    "Andere Formen",
+    [
+     "waben",
+     "achse"
+    ]
+   ]
+  ]
+ },
+ "kagami": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Spiegel drehen, bis das Licht alle Brillanten trifft",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "zwei": {
+    "n": "Zwei Strahlen",
+    "d": "Gold und Violett, jeder hat eigene Brillanten",
+    "r": "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite."
+   },
+   "teiler": {
+    "n": "Strahlteiler",
+    "d": "Halbe Spiegel teilen das Licht in zwei Strahlen",
+    "r": "Ein halber Spiegel mit gestrichelter Linie lässt das Licht geradeaus durch und lenkt es zugleich ab. So entstehen zwei Strahlen. Jeder Strahl muss am Ende in einem Ziel ankommen, und jedes Ziel braucht Licht."
+   },
+   "schatten": {
+    "n": "Schatten",
+    "d": "Eiskristalle darf das Licht nicht berühren",
+    "r": "Die blauen Eiskristalle müssen dunkel bleiben. Läuft das Licht über einen hinweg, wird er rot."
+   },
+   "reihe": {
+    "n": "Der Reihe nach",
+    "d": "Das Licht trifft die Brillanten in der Folge 1, 2, 3",
+    "r": "Die Brillanten tragen Zahlen. Von der Lampe aus muss das Licht zuerst die 1 treffen, dann die 2 und so weiter. Es leuchten nur Brillanten, die an der Reihe waren."
+   },
+   "rand": {
+    "n": "Randzahlen",
+    "d": "So viele Spiegel der Reihe trifft das Licht",
+    "r": "Eine Zahl am Rand sagt, wie viele Spiegel dieser Zeile oder Spalte das Licht am Ende trifft. Ein Spiegel zählt einmal, auch wenn das Licht beide Seiten trifft. Stimmt die Zahl gerade, wird sie blass."
+   },
+   "dunkel": {
+    "n": "Dunkelkammer",
+    "d": "Erst planen, dann dreimal Licht zur Probe",
+    "r": "Du siehst das Licht nicht. Verfolge seinen Weg im Kopf und stelle alle Spiegel ein. Die Taste „Licht“ schaltet die Lampe ein, bis du wieder etwas drehst. Dreimal ist das frei, danach kostet jede Probe 30 Sekunden. Gelöst ist das Rätsel, wenn beim Einschalten alles stimmt."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Licht läuft über den Rand auf die andere Seite",
+    "r": "Das Spielfeld hat keinen Rand: Was rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Lampe und Ziel stehen auf dem Spielfeld. Das Licht muss von der offenen Seite ins Ziel laufen."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke, jeder Spiegel hat drei Stellungen",
+    "r": "Das Spielfeld besteht aus Sechsecken, und das Licht läuft in sechs Richtungen. Ein Spiegel hat drei Stellungen. Liegt er genau in der Richtung des Lichts, läuft es geradeaus weiter."
+   },
+   "setzen": {
+    "n": "Spiegelvorrat",
+    "d": "Wenige Spiegel, du suchst die Plätze",
+    "r": "Du setzt die Spiegel selbst, auf ein beliebiges leeres Feld. Oben steht, wie viele du noch hast. Festgeschraubte Spiegel stehen schon richtig. Auf einen Brillanten passt kein Spiegel."
+   },
+   "raeume": {
+    "n": "Spiegelräume",
+    "d": "Ein Spiegel je Raum, gleiche Buchstaben verbinden",
+    "r": "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Mehr Licht",
+    [
+     "zwei",
+     "teiler"
+    ]
+   ],
+   [
+    "Strengere Regeln",
+    [
+     "schatten",
+     "reihe"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "rand",
+     "dunkel"
+    ]
+   ],
+   [
+    "Anderes Spielfeld",
+    [
+     "randlos",
+     "waben"
+    ]
+   ],
+   [
+    "Selbst setzen",
+    [
+     "setzen",
+     "raeume"
+    ]
+   ]
+  ]
+ },
+ "denki": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Schalter richtig stellen, UND und ODER",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neuer Plan",
+    "r": "Jeden Tag ein neuer Plan in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "nicht": {
+    "n": "Umkehrer",
+    "d": "Ein Punkt in der Leitung dreht den Strom um",
+    "r": "Ein violetter Punkt in der Leitung dreht den Strom um: Kommt von unten Strom, geht oben keiner weiter. Kommt keiner, fließt oben Strom."
+   },
+   "xor": {
+    "n": "Nur eins",
+    "d": "Neuer Baustein: Genau eine Leitung führt Strom",
+    "r": "Ein neuer Baustein kommt dazu: NUR 1 gibt Strom weiter, wenn genau eine der beiden Leitungen Strom führt. Bei keiner oder bei beiden bleibt er aus."
+   },
+   "mix": {
+    "n": "Bunte Mischung",
+    "d": "Alle Bausteine und Umkehrer zusammen",
+    "r": "UND, ODER und NUR 1 kommen zusammen vor. NUR 1 braucht genau eine Leitung mit Strom, ein violetter Punkt in der Leitung dreht den Strom um."
+   },
+   "zaehl": {
+    "n": "Stromzähler",
+    "d": "Es ist bekannt, wie viele Schalter an sind",
+    "r": "Oben rechts steht, wie viele Schalter am Ende an sind. Ohne diese Zahl ist der Plan nicht eindeutig."
+   },
+   "paar": {
+    "n": "Doppelschalter",
+    "d": "Schalter mit gleichem Buchstaben stehen gleich",
+    "r": "Schalter mit dem gleichen Buchstaben gehören zusammen. Stellst du den einen, stellt sich der andere mit."
+   },
+   "ring": {
+    "n": "Ringleitung",
+    "d": "Der linke und der rechte Rand sind verbunden",
+    "r": "Eine Leitung, die links aus dem Plan läuft, kommt in derselben Höhe rechts wieder herein. Der Plan hat also keinen Rand."
+   },
+   "offen": {
+    "n": "Offene Bausteine",
+    "d": "Du setzt auch UND und ODER selbst ein",
+    "r": "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung."
+   },
+   "fehler": {
+    "n": "Fehlersuche",
+    "d": "Genau ein Baustein arbeitet verkehrt herum",
+    "r": "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Bausteine",
+    [
+     "nicht",
+     "xor",
+     "mix"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "zaehl",
+     "paar"
+    ]
+   ],
+   [
+    "Anderes Spielfeld",
+    [
+     "ring"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "offen",
+     "fehler"
+    ]
+   ]
+  ]
+ },
+ "to": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Räume das Feld leer, immer zwei Zahlen mit Summe 10",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "summe": {
+    "n": "Andere Summe",
+    "d": "Jedes Rätsel hat seine eigene Summe, 12 bis 16",
+    "r": "Zwei Zahlen passen zusammen, wenn sie die Summe ergeben, die über dem Feld steht. Sie liegt zwischen 12 und 16."
+   },
+   "mal": {
+    "n": "Malpaare",
+    "d": "Zwei Zahlen passen, wenn ihr Produkt stimmt",
+    "r": "Zwei Zahlen passen zusammen, wenn sie malgenommen die Zahl ergeben, die über dem Feld steht: 24, 48 oder 60."
+   },
+   "mauer": {
+    "n": "Mauern",
+    "d": "Durch eine Mauer sieht keine Zahl hindurch",
+    "r": "Mauern bleiben bis zum Schluss stehen. Durch sie sieht keine Zahl hindurch."
+   },
+   "schraeg": {
+    "n": "Schräg",
+    "d": "Freie Sicht gilt auch schräg",
+    "r": "Zwei Zahlen sehen sich auch schräg. Das gibt es bis Größe Groß."
+   },
+   "hex": {
+    "n": "Sechsecke",
+    "d": "Freie Sicht in drei Richtungen",
+    "r": "Das Feld besteht aus Sechsecken. Zahlen sehen sich waagerecht und in den beiden schrägen Richtungen."
+   },
+   "rund": {
+    "n": "Rundherum",
+    "d": "Die Sicht geht am Rand gegenüber weiter",
+    "r": "Das Feld hat keinen Rand: Wer rechts hinausschaut, schaut links wieder herein, und oben und unten genauso."
+   },
+   "schluss": {
+    "n": "Schlussstein",
+    "d": "Die Zahl im Ring darf erst als letzte gehen",
+    "r": "Eine Zahl trägt einen Ring. Sie darf erst mit dem allerletzten Paar verschwinden und versperrt bis dahin die Sicht."
+   },
+   "einzel": {
+    "n": "Einzelgänger",
+    "d": "Eine Zahl bleibt am Ende übrig. Welche?",
+    "r": "Eine Zahl hat keinen Partner und bleibt am Ende allein übrig. Tipp: Zähle nach, von welcher Zahl es eine zu viel gibt."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Rechnung",
+    [
+     "summe",
+     "mal"
+    ]
+   ],
+   [
+    "Andere Sicht",
+    [
+     "mauer",
+     "schraeg"
+    ]
+   ],
+   [
+    "Anderes Feld",
+    [
+     "hex",
+     "rund"
+    ]
+   ],
+   [
+    "Anderes Ende",
+    [
+     "schluss",
+     "einzel"
+    ]
+   ]
+  ]
+ },
+ "bruecken": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Waagerecht, senkrecht, höchstens doppelt",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "felsen": {
+    "n": "Felsen",
+    "d": "Felsen im Wasser sperren den Weg",
+    "r": "Im Wasser liegen Felsen. Über einen Felsen führt keine Brücke, eine Insel dahinter musst du auf einem anderen Weg erreichen."
+   },
+   "drei": {
+    "n": "Drei Brücken",
+    "d": "Bis zu drei Brücken zwischen zwei Inseln",
+    "r": "Zwischen zwei Inseln dürfen bis zu drei Brücken liegen. Jedes Wischen legt eine Brücke mehr, nach der dritten wird die Verbindung wieder entfernt."
+   },
+   "frage": {
+    "n": "Fragezeichen",
+    "d": "Manche Inseln verraten ihre Zahl nicht",
+    "r": "Eine Insel mit „?“ verrät ihre Zahl nicht. Sie braucht mindestens eine Brücke, wie viele genau, ergibt sich aus den anderen Inseln."
+   },
+   "baum": {
+    "n": "Ohne Kreis",
+    "d": "Kein Rundweg, jede Insel auf genau einem Weg",
+    "r": "Die Brücken dürfen keinen Rundweg bilden: Von jeder Insel führt genau ein Weg zu jeder anderen. Eine doppelte Brücke zählt dabei nicht als Rundweg."
+   },
+   "kreuz": {
+    "n": "Kreuzungen",
+    "d": "Brücken dürfen übereinander führen",
+    "r": "Brücken dürfen übereinander führen und sich kreuzen. Alle anderen Regeln bleiben gleich."
+   },
+   "netze": {
+    "n": "Zwei Netze",
+    "d": "Gold und Violett bilden je ein eigenes Netz",
+    "r": "Goldene und violette Inseln bilden je ein eigenes Netz. Brücken verbinden nur Inseln gleicher Farbe und dürfen sich auch zwischen den Netzen nicht kreuzen."
+   },
+   "diag": {
+    "n": "Diagonalen",
+    "d": "Brücken auch schräg im 45°-Winkel",
+    "r": "Brücken laufen auch schräg im 45°-Winkel. Du wischst dafür in acht Richtungen. Auch schräge Brücken dürfen sich nicht kreuzen."
+   },
+   "ring": {
+    "n": "Ringwelt",
+    "d": "Brücken führen über den Rand hinaus",
+    "r": "Das Brett ist an den Rändern verbunden: Eine Brücke darf am Rand hinaus und auf der gegenüberliegenden Seite wieder herein. Solche Brücken siehst du im Streifen um das Brett."
+   },
+   "bojen": {
+    "n": "Bojen",
+    "d": "Über jede Boje muss eine Brücke führen",
+    "r": "Im Wasser schwimmen Bojen. Über jede Boje muss am Ende eine Brücke führen, einfach oder doppelt. Eine überbrückte Boje wechselt die Farbe."
+   },
+   "schiffe": {
+    "n": "Schiffe",
+    "d": "Jedes Schiff braucht freie Fahrt zum Rand",
+    "r": "Jedes Schiff muss den Rand des Bretts erreichen können. Es fährt waagerecht und senkrecht über freies Wasser, nicht schräg. Inseln und Brücken versperren ihm den Weg, und über das Schiff selbst führt keine Brücke. Ein eingeschlossenes Schiff wird rot."
+   },
+   "maut": {
+    "n": "Maut",
+    "d": "Rauten zählen die Brücken ringsum",
+    "r": "Die Zahl in einer Raute sagt, auf wie vielen der vier Felder direkt daneben (oben, unten, links, rechts) eine Brücke liegt. Eine doppelte Brücke zählt dabei einfach, Inseln zählen nicht. Über die Raute selbst führt keine Brücke."
+   },
+   "gross": {
+    "n": "Große Inseln",
+    "d": "Lange Inseln mit mehr Anlegestellen",
+    "r": "Manche Inseln sind zwei oder drei Felder lang. An jedem ihrer Felder können Brücken anlegen, auch mehrere nebeneinander zur selben Nachbarinsel. Die Zahl zählt alle Brücken der ganzen Insel."
+   },
+   "etagen": {
+    "n": "Zwei Etagen",
+    "d": "Zwei Bretter, durch Treppen verbunden",
+    "r": "Zwei Bretter liegen übereinander. Eckige Inseln sind Treppen: Sie stehen auf beiden Etagen an derselben Stelle und haben auf jeder mindestens eine Brücke. Ihre Zahl zählt die Brücken beider Etagen zusammen. Über die Treppen müssen alle Inseln ein einziges Netz bilden."
+   },
+   "nebel": {
+    "n": "Nebel",
+    "d": "Fertige Inseln lichten den Nebel",
+    "r": "Anfangs siehst du nur einen Teil des Bretts. Von den nächsten Inseln im Nebel erkennst du den Umriss, aber keine Zahl. Bis dorthin kannst du schon bauen. Hat eine Insel genau die richtigen Brücken, lichtet sich der Nebel um sie herum und bei den verbundenen Inseln. Bleibt er liegen, stimmt dort noch etwas nicht. Raten musst du nie."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Streng",
+    [
+     "baum",
+     "netze"
+    ]
+   ],
+   [
+    "Im Wasser",
+    [
+     "felsen",
+     "bojen",
+     "maut",
+     "schiffe"
+    ]
+   ],
+   [
+    "Andere Brücken",
+    [
+     "drei",
+     "kreuz",
+     "diag"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "frage",
+     "nebel"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "gross",
+     "ring",
+     "etagen"
+    ]
+   ]
+  ]
+ },
+ "schiffe": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Gerade Schiffe, Zahlen am Rand",
+    "r": ""
+   },
+   "riff": {
+    "n": "Riffe",
+    "d": "Felsen blockieren Felder",
+    "r": ""
+   },
+   "tetris": {
+    "n": "Tetris-Schiffe",
+    "d": "Schiffe dürfen abknicken",
+    "r": ""
+   },
+   "hidden": {
+    "n": "Verdeckte Zahlen",
+    "d": "Manche Zahlen am Rand fehlen",
+    "r": ""
+   },
+   "sonar": {
+    "n": "Sonar",
+    "d": "Zahlen zählen die Schiffsfelder ringsum",
+    "r": ""
+   },
+   "ring": {
+    "n": "Ringwelt",
+    "d": "Die Ränder hängen zusammen",
+    "r": ""
+   },
+   "flow": {
+    "n": "Strömung",
+    "d": "Pfeile zeigen zum nächsten Schiff",
+    "r": ""
+   },
+   "colors": {
+    "n": "Farbflotten",
+    "d": "Zwei Flotten in zwei Farben",
+    "r": ""
+   },
+   "secret": {
+    "n": "Unbekannte Flotte",
+    "d": "Welche Schiffe es gibt, ist geheim",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": ""
+   },
+   "duel": {
+    "n": "Duell",
+    "d": "Gegen den Computer",
+    "r": ""
+   },
+   "duel3": {
+    "n": "Duell 3 Schüsse",
+    "d": "Drei Schüsse, Antwort nur als Summe",
+    "r": ""
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Anderes Spielfeld",
+    [
+     "riff",
+     "ring"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "hidden",
+     "sonar",
+     "flow"
+    ]
+   ],
+   [
+    "Andere Schiffe",
+    [
+     "tetris",
+     "colors",
+     "secret"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "duel"
+    ]
+   ]
+  ]
+ },
+ "hanjie": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Zahlen am Rand verraten das Bild",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Bild",
+    "r": "Jeden Tag ein neues Bild in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "zwei": {
+    "n": "Zwei Farben",
+    "d": "Jede Zahl hat ihre Farbe",
+    "r": "Jede Zahl steht in der Farbe ihres Blocks. Zwischen zwei Blöcken gleicher Farbe liegt mindestens ein leeres Feld. Blöcke verschiedener Farben dürfen direkt aneinanderstoßen. Die Farbe wählst du unter dem Spielfeld."
+   },
+   "bunt": {
+    "n": "Bunt",
+    "d": "Ein Bild aus drei oder vier Farben",
+    "r": "Wie Zwei Farben, nur mit drei oder vier Farben. Blöcke gleicher Farbe sind durch mindestens ein leeres Feld getrennt, Blöcke verschiedener Farben dürfen sich berühren. Die Farbe wählst du unter dem Spielfeld."
+   },
+   "frei": {
+    "n": "Ungeordnet",
+    "d": "Die Reihenfolge der Zahlen ist geheim",
+    "r": "Die Zahlen sagen, welche Blöcke in der Reihe liegen, aber nicht, in welcher Reihenfolge. Sie sind nur der Größe nach sortiert."
+   },
+   "luecke": {
+    "n": "Lücken",
+    "d": "Manche Zahlen sind ein Fragezeichen",
+    "r": "Ein Fragezeichen steht für einen Block, dessen Länge du nicht kennst. Er ist mindestens ein Feld lang."
+   },
+   "nebel": {
+    "n": "Nebel",
+    "d": "Fertige Reihen decken neue Zahlen auf",
+    "r": "Manche Zahlen liegen im Nebel. Sobald eine Reihe fertig ist, erscheinen die Zahlen der beiden Reihen daneben. Das gilt auch für Spalten."
+   },
+   "mosaik": {
+    "n": "Mosaik",
+    "d": "Zahlen im Bild zählen ihre Nachbarn",
+    "r": "Am Rand steht nichts, die Zahlen stehen im Bild. Jede sagt, wie viele Felder im Quadrat aus drei mal drei Feldern um sie herum ausgemalt sind. Das eigene Feld zählt mit."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke mit Zahlen in drei Richtungen",
+    "r": "Das Bild besteht aus Sechsecken. Die Zahlen gelten für die Reihe, auf die sie zeigen: waagerecht und in zwei schrägen Richtungen."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Mit Farbe",
+    [
+     "zwei",
+     "bunt"
+    ]
+   ],
+   [
+    "Andere Hinweise",
+    [
+     "frei",
+     "luecke",
+     "nebel"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "mosaik",
+     "waben"
+    ]
+   ]
+  ]
+ }
+}

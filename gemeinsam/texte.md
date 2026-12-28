@@ -41,6 +41,7 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 
 - Prepared (2026-12-27): all 22 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
 - English (2026-12-27): and Spanish, French (same day): `en/`, `es/`, `fr/`, every page. Names of the games: one entry for each language in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language. Spanish and French words for colors agree with their noun (`ES`, `FR` there).
+- Creator (2026-12-28): all six languages, `<language>/creator.json`. It is no game: `einbauen.py creator` writes `creator/src/texte.js`, `creator/bauen.py` runs it. More in `creator/README.md`.
 - Still German in every language: the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".
 - Wordle in English: `WL` = language of the words. Answers (`WORDS`), keyboard (`KEYS`), examples (`DEMO`, `helpData()`) in `wordle.html`; `words-en.js` holds the 86,000 words that count as a guess, loaded only in English, source and licence in `words-en-LICENSE.txt`. Any word is allowed, also plurals. Word of the day, its series and the saved round are kept per language.
 - Wordle in Spanish and French: the same, with `words-es.js` (366,000 words) and `words-fr.js` (182,000). No accents; Ñ is a letter of its own, Œ is OE.

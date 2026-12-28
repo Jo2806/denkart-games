@@ -98,5 +98,32 @@
   "other": "{n} variantes"
  },
  "Deutsch##Sprache": "Allemand",
- "Englisch": "Anglais"
+ "Englisch": "Anglais",
+ "Rätsel spielen": "Jouer",
+ "Rätselbuch drucken": "Imprimer un livre",
+ "Spielen oder drucken": "Jouer ou imprimer",
+ "Welche Rätsel sollen ins Buch?": "Quels jeux veux-tu dans le livre ?",
+ "Danach führt dich {pfeil} in 6 Schritten zum fertigen Rätselbuch.": "Ensuite, {pfeil} te mène en 6 étapes à ton livre de jeux.",
+ "{n} Spiele gewählt": {
+  "one": "{n} jeu choisi",
+  "other": "{n} jeux choisis"
+ },
+ "Wähle ein Spiel": "Choisis un jeu",
+ "Alle abwählen": "Tout décocher",
+ "Überrasch mich": "Surprends-moi",
+ "{name} gibt es nur zum Spielen.": "{name} est uniquement pour jouer.",
+ "Alles zurückgesetzt.": "Tout a été réinitialisé.",
+ "Weiter": "Suivant",
+ "Zurück": "Annuler",
+ "Druck dir deine eigenen <i>Rätselbücher</i>": "Imprime tes propres <i>livres de jeux</i>",
+ "Aus {n} Spielen, als Heft oder Buch": "Avec {n} jeux, en livret ou en livre",
+ "Das Allerbeste …": "Le meilleur …",
+ "Stell dir aus {n} Spielen dein eigenes Heft oder Buch auf Papier zusammen.": "Compose ton propre livret ou livre sur papier avec {n} jeux.",
+ "Aussuchen": "Choisir",
+ "Deine Spiele, wie groß und wie schwer sie sind.": "Tes jeux, leur taille et leur difficulté.",
+ "Gestalten": "Créer",
+ "Motiv, Farbe und Titel für deine Titelseite.": "Motif, couleur et titre pour ta couverture.",
+ "Mit Anleitungen und allen Lösungen.": "Avec les règles et toutes les solutions.",
+ "Drucken": "Imprimer",
+ "Nicht druckbar": "Non imprimable"
 }

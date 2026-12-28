@@ -28,7 +28,7 @@ for m in re.finditer(r'class="tc" data-k="(\w+)"|<div class="tile" data-g="\w+">
 assert len(pics) == num[0] == len(kd), (len(pics), num, len(kd))
 js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 page = (R / 'gemeinsam/intro/intro.html').read_text()
-for a, b in [('/*DATA*/', js(pics)), ('/*NUM*/', js(num)), ('/*VAR*/', js([[kd[g], f'arten-{g}.webp?v={pv}'] for g in STRIPS]))]:
+for a, b in [('/*DATA*/', js(pics)), ('/*NUM*/', js(num)), ('/*VAR*/', js([[kd[g], f'arten-{g}.webp?v={pv}'] for g in STRIPS])), ('/*PV*/', pv)]:
     assert page.count(a) == 1, a
     page = page.replace(a, b)
 mark = hashlib.sha256(page.encode()).hexdigest()[:8]
