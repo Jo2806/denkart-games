@@ -97,9 +97,9 @@ const spielZeile=()=>{const n=B.spiele.length;return leiste(n?mz(n,"Spiel","Spie
 function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
   $$(".tile",r).forEach(t=>{const g=t.dataset.g;t.append(el(`<span class="hk">${I.ok}</span>`));t.classList.toggle("nu",!SPIELE[g])});
   $(".hm",r).append(el(`<button class="dz li" data-neuanf aria-label="Neu anfangen">${I.neu}</button>`),el('<button class="dz" data-hilfe aria-label="Anleitung">?</button>'));
-  $(".wa",r).append(el('<p class="wf">Welche Spiele sollen in dein gedrucktes Rätselbuch?</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
-  S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck",k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
-    if(t.closest("[data-buch]")){if(druck)return;folge();if(!B.seiten.length&&B.spiele.length)neu();schritt=0;modus="druck";merke();return zeige(true)}
+  $(".hm",r).append(el('<p class="wf" role="status">Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
+  S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck";blase(false);const k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
+    if(t.closest("[data-buch]")){if(druck)return;folge();if(!B.seiten.length&&B.spiele.length)neu();schritt=0;modus="druck";merke();zeige(true);return blase(true)}
     if(t.closest("[data-sp]")){modus="spiel";$(".meld")?.remove();return stMalen()}
     if(w){gruppe=w.dataset.k;stMalen();const g=$("#g",r);g.scrollLeft=0;g.classList.remove("neu");void g.offsetWidth;return g.classList.add("neu")}
     if(z)return geh(+z.dataset.geh);if(t.closest("[data-hilfe]"))return anleitung();if(t.closest("[data-neuanf]"))return neuAnfangen();if(t.closest("[data-wahl]"))return alleOderKeine();
@@ -109,6 +109,8 @@ function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();cons
     if(t.closest("#gear"))return meldung("Die Einstellungen gibt es nur in der App.",demo()?"Vollversion zeigen":"Demo zeigen",()=>{demoSetzen(!demo());startseite()});
     if(k||t.closest(".ft button"))meldung("In dieser Testversion geht es nur zum Rätselbuch.")});
   $("#app").inert=true;document.body.append(d);stMalen()}
+// The question opens for a moment when one comes to the printing side (Jo, 2026-12-28), and closes with the next tap
+function blase(auf){const q=$("#st")?.shadowRoot.querySelector(".wf");clearTimeout(blase.t);if(!q)return;if(auf){const h=$("[data-buch]",q.parentNode).getBoundingClientRect(),z=parseFloat(getComputedStyle(q.closest(".r")).zoom)||1;q.style.top=h.bottom/z+13+"px"}q.classList.toggle("auf",auf);if(auf)blase.t=setTimeout(()=>blase(false),5000)}
 function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return;const h=$(".hm",r),druck=modus==="druck",F=favs(),row=$("#g",r);h.classList.toggle("dr",druck);
   $$(".wa button",h).forEach((b,i)=>{b.classList.toggle("a",!!i===druck);b.setAttribute("aria-current",!!i===druck)});
   $$(".tile",h).forEach(t=>{const g=t.dataset.g,y=B.spiele.includes(g);t.classList.toggle("ja",y);$("button:not(.fv)",t)?.setAttribute("aria-pressed",druck&&y);$(".fv",t).setAttribute("aria-pressed",F.includes(g))});
@@ -401,6 +403,6 @@ function anleitung(){const S=blatt("Anleitung",{hoch:true}),A=el('<div class="an
   K.forEach(([t,x,f],i)=>{const s=el(`<section><div class="bi"></div><h2>${t}</h2><p>${x}</p></section>`);f($(".bi",s));A.append(s);T.append(el(`<i class="${i?"":"y"}"></i>`))});const W=el('<div style="padding:0 20px"><button class="mk" style="width:100%">Weiter</button></div>'),w=$("button",W),at=()=>Math.round(A.scrollLeft/A.clientWidth);A.onscroll=()=>{const i=at();[...T.children].forEach((e,k)=>e.classList.toggle("y",k===i));w.textContent=i===K.length-1?"Los geht’s":"Weiter"};const go=d=>A.scrollTo({left:(at()+d)*A.clientWidth,behavior:"smooth"});w.onclick=()=>at()===K.length-1?S.zu():go(1);A.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(d)}};S.b.append(A,T,W)}
 // ---- Start ---------------------------------------------------------------------------------------
 (async()=>{for(const[k,w]of Object.entries(CF)){const b=Uint8Array.from(atob(FONT[k].d),c=>c.charCodeAt(0));for(const n of k==="S"||k==="O"?["OutfitB"]:["GeistB","Geist"])try{const f=new FontFace(n,b.buffer.slice(0),{weight:w});await f.load();document.fonts.add(f)}catch(e){}}
-  if(B.seiten.length)P=aufbau(B);else neu();zeige();
+  if(B.seiten.length)P=aufbau(B);else neu();zeige();if(!schritt)setTimeout(()=>blase(true),350);
   let bw=innerWidth;addEventListener("resize",()=>{if(innerWidth===bw)return;bw=innerWidth;clearTimeout(zeige.t);zeige.t=setTimeout(()=>{if(!$(".tuch"))zeige(true)},200)});
   try{if(!localStorage.getItem("lc-buch-hilfe")){localStorage.setItem("lc-buch-hilfe","1")}}catch(e){}})();
