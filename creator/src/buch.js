@@ -63,29 +63,28 @@ function plane(B,n){const F=format(B),r=rngOf(B.wurf*7919+13),N=verteile(B,n),ou
   return out}
 function HASH(s){let h=7;for(const c of s)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h>>>1}
 // ---- Rules pages ------------------------------------------------------------
-// Everything on these pages is laid out in units of F.f mm, so that it grows with the paper. A block is {h,f(G,y)}; keep: stays with the blocks up to "bis".
+// Everything on these pages is laid out in units of F.f mm, so that it grows with the paper. A block is {h,f(G)}: its height and how it is drawn.
 const LG="#f1f1f1",WU=F=>F.u/F.f;
 // Text in lines, y is the baseline of the first line
 const zeilen=(G,x,y,L,z,o={})=>L.forEach((l,i)=>G.tx(x,y+i*z*(o.lh||1.4),l,z,{base:1,a:"s",...o}));
 const pille=(G,x,y,t,z)=>{const w=TW(t,z,"S")+z*1.9;G.re(x,y,w,z*1.87,{f:INK,r:z*.94});G.tx(x+w/2,y+z*.94,t,z,{f:"S",c:WHITE})};
 // The part of a game: name, solved example, the rules in steps. eng: closer together, for two games on a page
-function spielKopf(g,W,eng){const D=SPIELE[g],ft=D.foot("classic",D.sz("classic").k),pw=eng?35:Math.min(48,W*.37),k=Math.min(pw/ft[0],(eng?38:56)/ft[1]),ph=ft[1]*k,x=pw+7,tw=W-x-9.2,zt=3.15,S=D.schritte.map(([n,t])=>({n,L:wrap(t,zt,tw)})),T=D.tipp?wrap(D.tipp,2.7,tw):[],sh=S.map(s=>5.9+s.L.length*zt*1.4),sum=sh.reduce((a,b)=>a+b,0),th=T.length?3+T.length*2.7*1.4:0;
-  const gap=S.length>1?Math.max(eng?1:1.8,Math.min(6,(ph-sum-th)/(S.length-1))):0,top=eng?11:13,h=top+(eng?1:3)+Math.max(ph,sum+gap*(S.length-1)+th);
+function spielKopf(g,W,eng){const D=SPIELE[g],ft=D.foot("classic",D.sz("classic").k),pw=eng?35:Math.min(48,W*.37),k=Math.min(pw/ft[0],(eng?38:56)/ft[1]),ph=ft[1]*k,x=pw+7,tw=W-x-9.2,zt=eng?3:3.15,st=eng?5.3:5.9,S=D.schritte.map(([n,t])=>({n,L:wrap(t,zt,tw)})),T=D.tipp?wrap(D.tipp,2.7,tw):[],sh=S.map(s=>st+s.L.length*zt*1.4),sum=sh.reduce((a,b)=>a+b,0),th=T.length?3+T.length*2.7*1.4:0;
+  const gap=S.length>1?Math.max(eng?1:1.8,Math.min(6,(ph-sum-th)/(S.length-1))):0,top=eng?10.4:13,h=top+(eng?1:3)+Math.max(ph,sum+gap*(S.length-1)+th);
   return{h,f(G){G.tx(0,7.4,D.n,9.4,{f:"O",a:"s",base:1});const nw=TW(D.n,9.4,"O")+4,zz=Math.min(3.9,3.9*(W-nw)/TW(D.ziel,3.9));G.tx(nw,7.4,D.ziel,zz,{a:"s",base:1,c:"#666666"});G.at(0,top,()=>bildVon(G,g,"classic",0,0,pw,ph,1));
-    let y=top;S.forEach((s,i)=>{G.ci(x+3,y+3,3,{f:INK});G.tx(x+3,y+3,String(i+1),3.6,{f:"O",c:WHITE});G.tx(x+9.2,y+4.4,s.n,4.2,{f:"S",a:"s",base:1});zeilen(G,x+9.2,y+9.1,s.L,zt);y+=sh[i]+gap});
+    let y=top;S.forEach((s,i)=>{G.ci(x+3,y+3,3,{f:INK});G.tx(x+3,y+3,String(i+1),3.6,{f:"O",c:WHITE});G.tx(x+9.2,y+4.4,s.n,4.2,{f:"S",a:"s",base:1});zeilen(G,x+9.2,y+st+3.2,s.L,zt);y+=sh[i]+gap});
     if(T.length)zeilen(G,x+9.2,y-gap+5.2,T,2.7,{c:"#555555"})}}}
 // Cards of the variants, two in a row; a long rule gets the whole width
-function karten(g,vs,W,eng){const zn=4,zr=2.95,m=eng?18.5:22,gx=4,cw=(W-gx)/2,mk=(v,w)=>{const V=VARI[g].v[v],tw=w-m-10.5;return{v,w,N:wrap(V.n,zn,tw,"S"),L:wrap(V.r,zr,tw)}},hoehe=k=>Math.max(m+6,k.N.length*4.7+k.L.length*zr*1.4+7),R=[];let half=[];
-  const flush=()=>{for(let i=0;i<half.length;i+=2)R.push(half.slice(i,i+2));half=[]};
+function karten(g,vs,W,eng){const zn=4,zr=2.95,m=eng?17:22,gx=4,cw=(W-gx)/2,mk=(v,w)=>{const V=VARI[g].v[v],tw=w-m-10.5;return{v,w,N:wrap(V.n,zn,tw,"S"),L:wrap(V.r,zr,tw)}},hoehe=k=>Math.max(m+6,k.N.length*4.7+k.L.length*zr*1.4+7),R=[];
   // long rules come last, so that no card stands alone in between
-  const K=vs.map(v=>mk(v,cw)),kurz=K.filter(k=>k.L.length<=6),lang=K.filter(k=>k.L.length>6);if(kurz.length%2&&lang.length){lang.unshift(kurz.pop())}
-  half=kurz;flush();if(kurz.length%2)R[R.length-1]=[mk(kurz[kurz.length-1].v,W)];for(const k of lang)R.push([mk(k.v,W)]);
+  const K=vs.map(v=>mk(v,cw)),kurz=K.filter(k=>k.L.length<=6),lang=K.filter(k=>k.L.length>6);if(kurz.length%2)lang.unshift(kurz.pop());
+  for(let i=0;i<kurz.length;i+=2)R.push(kurz.slice(i,i+2));for(const k of lang)R.push([mk(k.v,W)]);
   return R.map(r=>{const h=Math.max(...r.map(hoehe));return{h:h+3,f(G){r.forEach((k,i)=>{const x=i*(cw+gx),t=k.N.length*4.7+k.L.length*zr*1.4,y=(h-t)/2+3.4;G.re(x,0,k.w,h,{f:LG,r:2.5});G.re(x+3,(h-m)/2,m,m,{f:WHITE,r:1.5});motiv3(G,g,k.v,x+5,(h-m)/2+2,m-4);k.N.forEach((l,j)=>G.tx(x+m+6.5,y+j*4.7,l,zn,{f:"S",a:"s",base:1}));zeilen(G,x+m+6.5,y+k.N.length*4.7+.1,k.L,zr)})}}})}
-function regelFluss(B,F){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+2,used=new Map();for(const s of B.seiten){if(!used.has(s.g))used.set(s.g,[]);const a=used.get(s.g);if(!a.includes(s.v))a.push(s.v)}
-  const spiel=(g,eng)=>{const V=vars(g).filter(v=>v!=="classic"&&used.get(g).includes(v)),E=[spielKopf(g,W,eng)];if(V.length)E.push({h:eng?10.5:14,f:G=>pille(G,0,eng?2:4.6,V.length>1?"Spielvarianten":"Spielvariante",3.1)},...karten(g,V,W,eng));E.g=g;E.sum=E.reduce((a,e)=>a+e.h,0)-3;return E};
+function regelFluss(B,F){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+1,used=new Map();for(const s of B.seiten){if(!used.has(s.g))used.set(s.g,[]);const a=used.get(s.g);if(!a.includes(s.v))a.push(s.v)}
+  const spiel=(g,eng)=>{const V=vars(g).filter(v=>v!=="classic"&&used.get(g).includes(v)),E=[spielKopf(g,W,eng)];if(V.length)E.push({h:eng?8.8:14,f:G=>pille(G,0,eng?1:4.6,V.length>1?"Spielvarianten":"Spielvariante",3.1)},...karten(g,V,W,eng));E.g=g;E.sum=E.reduce((a,e)=>a+e.h,0)-3;return E};
   const weiter=g=>({h:10,f(G){const n=SPIELE[g].n;G.tx(0,5,n,5.4,{f:"O",a:"s",base:1});G.tx(TW(n,5.4,"O")+2.6,5,"weitere Spielvarianten",3.6,{a:"s",base:1,c:"#666666"})}});
   // A game starts on a new page when it fits there as a whole but not here
-  const legen=T=>{const out=[];let page=[],y=0;const neu=()=>{out.push(page);page=[];y=0};for(const E of T){if(y)y+=8;const n=E.sum<=H?E.sum:E.slice(0,3).reduce((a,e)=>a+e.h,0);if(page.length&&y+n>H)neu();E.forEach((e,i)=>{if(i&&y+e.h-3>H){neu();const w=weiter(E.g);page.push({y,e:w});y+=w.h}page.push({y,e});y+=e.h})}if(page.length)out.push(page);return out};
+  const legen=T=>{const out=[];let page=[],y=0;const neu=()=>{out.push(page);page=[];y=0};for(const E of T){if(y)y+=5.5;const n=E.sum<=H?E.sum:E.slice(0,3).reduce((a,e)=>a+e.h,0);if(page.length&&y+n>H)neu();E.forEach((e,i)=>{if(i&&y+e.h-3>H){neu();const w=weiter(E.g);page.push({y,e:w});y+=w.h}page.push({y,e});y+=e.h})}if(page.length)out.push(page);return out};
   const G=[...used.keys()],weit=G.map(g=>spiel(g)),eng=G.map(g=>spiel(g,1)),A=[weit,weit.map((E,i)=>E.sum>H&&eng[i].sum<=H?eng[i]:E),eng].map(legen);return A.reduce((a,b)=>b.length<a.length?b:a)}
 // ---- Contents page -----------------------------------------------------------
 function inhaltListe(B,P){const R=[];let last=null;P.forEach((p,i)=>{if(p.t==="regeln"&&!R.some(r=>r.k==="regeln"))R.push({k:"regeln",n:"So geht’s",s:i+1});if(p.t==="raetsel"){const S=p.s;if(!last||last.g!==S.g){last={k:"spiel",g:S.g,n:SPIELE[S.g].n,s:i+1,v:[]};R.push(last)}const v=last.v[last.v.length-1];if(!v||v.v!==S.v)last.v.push({v:S.v,n:VARI[S.g].v[S.v].n,d:S.v==="classic"?"Die Grundregeln":VARI[S.g].v[S.v].d,s:i+1})}if(p.t==="loesung"&&!R.some(r=>r.k==="loesung"))R.push({k:"loesung",n:"Lösungen",s:i+1})});return R}
@@ -94,28 +93,25 @@ const seitenPille=(G,r,y,t,z)=>{const w=TW(t,z,"O")+z*1.75;G.re(r-w,y,w,z*1.75,{
 function inhaltGross(r,W,pw,ohne){const x=pw+13,zd=2.75,n=r.v.length,viele=ohne||n>6,tw=W-x-6,L=viele?[]:r.v.map(q=>TW(q.d,zd)>tw?wrap(q.d,zd,tw).slice(0,2):[q.d]),st=viele?5.1:Math.max(8.6,Math.min(10.2,(pw-10)/n)),hs=viele?r.v.map(()=>st):L.map(l=>st+(l.length-1)*3.7),h=Math.max(pw+8,16.5+hs.reduce((a,b)=>a+b,0));
   return{h:h+4,f(G){G.re(0,0,W,h,{f:LG,r:3});G.re(4,4,pw,pw,{f:WHITE,r:2});bildVon(G,r.g,"classic",6.5,6.5,pw-5,pw-5,1);G.tx(x,10.6,r.n,6.6,{f:"O",a:"s",base:1});seitenPille(G,W-4,4.6,String(r.s),4);let y=19;r.v.forEach((q,i)=>{G.tx(x,y,q.n,3.6,{f:"S",a:"s",base:1});G.tx(W-7.5,y,String(q.s),3.6,{f:"S",a:"e",base:1});if(!viele)zeilen(G,x,y+3.9,L[i],zd,{c:"#666666"});y+=hs[i]})}}}
 // A card over the whole width with a small puzzle, the variants in two columns
-function inhaltMittel(r,W,pw){const x=pw+9,z=3.1,n=Math.ceil(r.v.length/2),h=Math.max(pw+4,12.5+n*4.9),sw=(W-x-7.5-7)/2;
-  return{h:h+3,f(G){G.re(0,0,W,h,{f:LG,r:2.5});G.re(2,(h-pw)/2,pw,pw,{f:WHITE,r:1.5});bildVon(G,r.g,"classic",3.2,(h-pw)/2+1.2,pw-2.4,pw-2.4,1);G.tx(x,7.6,r.n,5.2,{f:"O",a:"s",base:1});seitenPille(G,W-3,3,String(r.s),3.5);r.v.forEach((q,i)=>{const X=x+(i/n|0)*(sw+7),Y=13.4+(i%n)*4.9;G.tx(X,Y,q.n,z,{a:"s",base:1,c:"#333333"});G.tx(X+sw,Y,String(q.s),z,{a:"e",base:1,c:"#333333"})})}}}
-// A small card, two next to each other
-function inhaltKlein(r,cw){const b=18,x=b+5,z=2.55,L=[];let l="";const tw=cw-x-3;if(!(r.v.length===1&&r.v[0].v==="classic"))for(const q of r.v){const t=q.n+" "+q.s,n=l?l+"  ·  "+t:t;if(l&&TW(n,z)>tw){L.push(l);l=t}else l=n}if(l)L.push(l);const h=Math.max(b+4,10.6+L.length*3.7);
-  return{h,f(G,h){G.re(0,0,cw,h,{f:LG,r:2});G.at(2,(h-b)/2,()=>bildVon(G,r.g,"classic",0,0,b,b,1));G.tx(x,6,r.n,4.1,{f:"O",a:"s",base:1});G.tx(cw-3,6,String(r.s),4.1,{f:"O",a:"e",base:1});zeilen(G,x,10.4,L,z,{c:"#444444",lh:1.45})}}}
+function inhaltMittel(r,W,pw){const x=pw+9,z=3.1,n=r.v.length>1?Math.ceil(r.v.length/2):0,h=Math.max(pw+4,12.5+n*4.9),sw=(W-x-7.5-7)/2;
+  return{h:h+3,f(G){G.re(0,0,W,h,{f:LG,r:2.5});G.re(2,(h-pw)/2,pw,pw,{f:WHITE,r:1.5});bildVon(G,r.g,"classic",3.2,(h-pw)/2+1.2,pw-2.4,pw-2.4,1);G.tx(x,7.6,r.n,5.2,{f:"O",a:"s",base:1});seitenPille(G,W-3,3,String(r.s),3.5);if(n)r.v.forEach((q,i)=>{const X=x+(i/n|0)*(sw+7),Y=13.4+(i%n)*4.9;G.tx(X,Y,q.n,z,{a:"s",base:1,c:"#333333"});G.tx(X+sw,Y,String(q.s),z,{a:"e",base:1,c:"#333333"})})}}}
 // A line for the rules and the solutions
 const inhaltZeile=(R,W)=>({h:8,f(G){const cw=(W-4)/2;R.forEach((r,i)=>{const w=R.length>1?cw:W,x=i*(cw+4);G.re(x,0,w,8,{f:LG,r:2});G.tx(x+4,5.45,r.n,3.8,{f:"S",a:"s",base:1});G.tx(x+w-4,5.45,String(r.s),3.8,{f:"O",a:"e",base:1})})}});
 function inhaltFluss(B,F,P){const W=WU(F),H=(F.h-F.top-F.bot)/F.f+1.5,R=inhaltListe(B,P),S=R.filter(r=>r.k==="spiel"),X=R.filter(r=>r.k!=="spiel"),Z=X.length?inhaltZeile(X,W):null,zh=Z?12:0;
   const legen=E=>{const out=[];let page=[],y=0;if(Z){page.push({y:0,e:Z});y=zh}for(const e of E){if(y+e.h-4>H&&page.length){out.push(page);page=[];y=0}page.push({y,e});y+=e.h}out.push(page);return out};
-  // large cards on one page, if need be with a smaller puzzle; a thicker book has two pages for them; then flat cards, and small ones for many games
+  // Always one column (Jo): large cards on one page, if need be with a smaller puzzle; a thicker book has two pages for them
   const gross=(n,ohne)=>{for(const pw of[46,40,34]){const A=legen(S.map(r=>inhaltGross(r,W,pw,ohne)));if(A.length<=n)return A}},ein=gross(1)||gross(1,1);if(ein)return ein;
   if(B.umfang>=20&&S.length<=(F.w<160?6:8)){const A=gross(2)||gross(2,1);if(A)return A}
-  for(const pw of[26,20]){const A=legen(S.map(r=>inhaltMittel(r,W,pw)));if(A.length===1)return A}
-  const cw=(W-5)/2,K=S.map(r=>inhaltKlein(r,cw)),n=Math.ceil(K.length/2),E=[];for(let i=0;i<n;i++){const a=K[i],b=K[i+n],h=Math.max(a.h,b?b.h:0);E.push({h:h+2,f(G){a.f(G,h);if(b)G.at(cw+5,0,()=>b.f(G,h))}})}
-  return legen(E)}
-// ---- Order of all pages. Pads a booklet to a multiple of 4 ---------------------
+  // many games: flat cards on as few pages as possible, with the largest puzzle that allows this
+  return[30,28,26,24,22,20].map(pw=>legen(S.map(r=>inhaltMittel(r,W,pw)))).reduce((a,b)=>b.length<a.length?b:a)}
+// ---- Order of all pages. Pads a booklet to a multiple of 4, a book to an even number ---------------------
 const PROL=4;
 function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
   const toc=o.inhalt?1:0;let nt=toc;const make=nt=>{const P=[];if(o.cover)P.push({t:"cover"});for(let i=0;i<nt;i++)P.push({t:"inhalt",i});if(o.regeln&&B.seiten.length)regelFluss(B,F).forEach((r,i)=>P.push({t:"regeln",r,i}));
       let nr=1;const L=[];for(const s of B.seiten){const p={t:"raetsel",s,nr};nr+=s.lay.replace(/[~/]/g,"").length;P.push(p);L.push(p)}
       if(o.loesung)for(let i=0;i<L.length;i+=PROL){const q={t:"loesung",it:L.slice(i,i+PROL)};P.push(q);const n=P.length;q.it.forEach(p=>p.ls=n)}
-      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});if(end)P.push({t:"rueck"});return P};
+      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});else if(B.art==="buch"&&end&&o.duplex&&P.length%2===0)P.push({t:"notiz"}); // printed on both sides, the back cover must lie outside
+      if(end)P.push({t:"rueck"});return P};
   let A=make(nt);if(toc){for(let k=0;k<3;k++){const n=inhaltFluss(B,F,A).length;if(n===nt)break;nt=n;A=make(nt)}}
   let i=0;A.forEach((p,k)=>{p.n=k+1;if(p.t==="raetsel")p.idx=i++});return A}
 // As many puzzle pages as fit into the wanted number of pages
