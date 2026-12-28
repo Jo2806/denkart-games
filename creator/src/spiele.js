@@ -19,6 +19,8 @@ const rngOf=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul
 const S3=Math.sqrt(3);
 // Grid with thin inner lines and a strong frame
 function grid(G,x,y,w,h,o={}){for(let i=1;i<w;i++)G.ln(x+i,y,x+i,y+h,o.w||.022,o.c||MID);for(let j=1;j<h;j++)G.ln(x,y+j,x+w,y+j,o.w||.022,o.c||MID);if(o.frame!==0)G.re(x,y,w,h,{s:INK,w:o.frame||.05})}
+// Rundweg: length of a side in cells. A honeycomb is 9 mm wide, next to squares of 7.4 mm (Jo, 2026-12-28)
+const slK=m=>m==="waben"?.7:m==="fliesen"?.85:1;
 const hexPts=(x,y,r)=>[0,1,2,3,4,5].map(k=>[x+r*Math.sin(k*Math.PI/3),y-r*Math.cos(k*Math.PI/3)]);
 const star=(x,y,r)=>Array.from({length:10},(_,k)=>{const q=k%2?r*.45:r,a=k*Math.PI/5;return[x+q*Math.sin(a),y-q*Math.cos(a)]});
 const moon=(G,x,y,r,c)=>{const P=[];for(let k=0;k<=16;k++){const a=-.9+k*(2*Math.PI-1.4)/16+.6;P.push([x+r*Math.cos(a),y+r*Math.sin(a)])}for(let k=0;k<=12;k++){const a=(-.3+2*Math.PI-.5)-k*(2*Math.PI-1.7)/12;P.push([x+r*.42+r*.78*Math.cos(a),y-r*.12+r*.78*Math.sin(a)])}G.po(P,{f:c})};
@@ -128,12 +130,12 @@ bruecken:{n:"Brücken",c:7.2347,
       p.islands.forEach((a,i)=>{const cs=p.cells[i],[x,y]=cs[0],[u,w]=cs[cs.length-1],n=p.hid&&p.hid.includes(i)?"?":String(a[2]),f=p.col?p.col[i]?fb(VIL,"#d2d2d2"):fb(GOL,WHITE):WHITE;
         cs.length>1?G.re(x-.43,y-.43,u-x+.86,w-y+.86,{f,s:INK,w:.038,r:.43}):G.ci(x,y,.43,{f,s:INK,w:.038});G.tx((x+u)/2,(y+w)/2,n,n.length>1&&cs.length<2?.54:.64,{})})})}},
 slitherlink:{n:"Rundweg",c:7.4,
-  sz:v=>v==="waben"?{k:[4,5],m:[5,6],g:[6,9]}:v==="fliesen"?{k:[3,4],m:[4,4],g:[4,6]}:v==="two"?{k:[6,6],m:[8,8],g:[10,12]}:all4([6,6],[8,8],[10,12],[14,18]),
-  foot(v,s){const g=eng("slitherlink").board({mode:v,size:s,big:[],an:[]}),k=v==="waben"?1.3:v==="fliesen"?1.15:1;return[g.W*k+.2,g.H*k+.2]},
+  sz:v=>v==="waben"?{k:[5,6],m:[7,8],g:[8,11]}:v==="fliesen"?{k:[3,4],m:[4,4],g:[4,6]}:v==="two"?{k:[6,6],m:[8,8],g:[10,12]}:all4([6,6],[8,8],[10,12],[14,18]),
+  foot(v,s){const g=eng("slitherlink").board({mode:v,size:s,big:[],an:[]}),k=slK(v);return[g.W*k+.2,g.H*k+.2]},
   gen:(v,s,lv,r)=>eng("slitherlink").generate(v,s,lv,r,s[0]*s[1]>150?5000:3000),
   ziel:$t("Ein Weg, der wieder am Anfang ankommt."),
   schritte:[[$t("Ein Weg"),$t("Zeichne einen einzigen geschlossenen Weg von Punkt zu Punkt.")],[$t("Keine Kreuzung"),$t("Er kreuzt und verzweigt sich nirgends.")],[$t("Zahlen"),$t("Eine Zahl sagt, an wie vielen Seiten ihres Feldes der Weg entlangläuft. Bei Feldern ohne Zahl ist das offen.")]],
-  draw(G,p,sol){const g=eng("slitherlink").board(p),k=p.mode==="waben"?1.3:p.mode==="fliesen"?1.15:1,X=v=>v*k+.1,V=g.V.map(([x,y])=>[X(x),X(y)]);
+  draw(G,p,sol){const g=eng("slitherlink").board(p),k=slK(p.mode),X=v=>v*k+.1,V=g.V.map(([x,y])=>[X(x),X(y)]);
     const ln=(e,w,c,d)=>{const[a,b]=g.E[e];G.ln(V[a][0],V[a][1],V[b][0],V[b][1],w,c,d)};
     g.E.forEach((_,e)=>ln(e,.02,"#d0d0d0"));
     for(const e of p.off||[]){ln(e,.09,fb(RO,INK),[.1,.09]);}
