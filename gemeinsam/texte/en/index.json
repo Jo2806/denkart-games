@@ -117,5 +117,12 @@
  "Zurück": "Undo",
  "Druck dir deine eigenen <i>Rätselbücher</i>": "Print your own <i>puzzle books</i>",
  "Aus {n} Spielen, als Heft oder Buch": "From {n} games, as a booklet or book",
- "Und das Allerbeste …": "And the best part …"
+ "Und das Allerbeste …": "And the best part …",
+ "Stell dir aus {n} Spielen dein eigenes Heft oder Buch auf Papier zusammen.": "Put together your own booklet or book on paper from {n} games.",
+ "Aussuchen": "Choose",
+ "Deine Spiele, wie groß und wie schwer sie sind.": "Your games, their size and how hard they are.",
+ "Gestalten": "Design",
+ "Motiv, Farbe und Titel für deine Titelseite.": "A picture, a color and a title for your front cover.",
+ "Mit Anleitungen und allen Lösungen.": "With instructions and all solutions.",
+ "Drucken": "Print"
 }
