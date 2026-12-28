@@ -1880,6 +1880,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
+  "2026-12-28.1":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.33":[{h:"Kleine Anpassungen am Layout"}],
   "2026-12-27.32":[{h:"Neuer Name: Logitopia",t:"Logicosmos heißt jetzt Logitopia. Deine Bestzeiten, Statistiken und Einstellungen bleiben, wie sie sind."}],
   "2026-12-27.26":[{h:"Kleine Anpassungen am Layout"}],
@@ -2075,12 +2076,13 @@ const box=$("dkbd"),rw=box.firstElementChild;
 {let f=null;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){}if(Array.isArray(f))GM.splice(0,GM.length,...GM.filter(g=>f.includes(g[0])))}
 let ord=[];try{ord=JSON.parse(localStorage.getItem("dk-ord"))||[]}catch(e){}
 if(Array.isArray(ord)&&ord.length){const at=g=>{const i=ord.indexOf(g[0]);return i<0?99:i};GM.sort((a,b)=>at(a)-at(b))}
-// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24)
+// Between the last and the first game: the start page, with the four tiles of the app icon (Jo, 2026-12-24); the first one the o with the cross, cut out (Jo, 2026-12-28)
+const O='<g class="pop" style="--i:0"><path fill="var(--tx)" fill-rule="evenodd" d="M41 38.5a17.5 17.5 0 1 0 35 0a17.5 17.5 0 1 0-35 0zM58.50 34.26L64.08 28.68A3 3 0 0 1 68.32 32.92L62.74 38.50L68.32 44.08A3 3 0 0 1 64.08 48.32L58.50 42.74L52.92 48.32A3 3 0 0 1 48.68 44.08L54.26 38.50L48.68 32.92A3 3 0 0 1 52.92 28.68z"/></g>';
 const tile=(x,y,c,i)=>'<g class="pop" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="35" height="35" rx="9" fill="var(--'+c+')"/></g>';
 // A single favourite (Jo, 2026-12-25): in its own game only "Hauptmenü"; in the others it lies to the right of "Hauptmenü", nothing repeats
 if(GM.length===1&&GM[0][0]===CUR)GM.pop();
 const two=GM.length===1;
-GM[two?"unshift":"push"](["menu",$t("Haupt<i>menü</i>"),'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+tile(41,21,"tx",0)+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
+GM[two?"unshift":"push"](["menu",$t("Haupt<i>menü</i>"),'<svg viewBox="0 0 160 120" width="100%" aria-hidden="true">'+O+tile(84,21,"dk-g",1)+tile(41,64,"dim",3)+tile(84,64,"tx",2)+"</svg>"]);
 const url=id=>id==="menu"?"../":"../"+id+"/"+id+".html";
 // The list stands there several times, so the band never ends; after every swipe it jumps back to the middle copy (number C) unseen.
 // With few favourites it takes more copies: at least 10 pearls on each side. "Hauptmenü" alone or with a single favourite stands there once
