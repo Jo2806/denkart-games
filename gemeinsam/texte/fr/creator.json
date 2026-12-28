@@ -21,7 +21,6 @@
  "Aufbau": "Parties",
  "Layout": "Style",
  "Seiten": "Pages",
- "Rätsel spielen": "Jouer",
  "Neu anfangen": "Recommencer",
  "Schritte": "Étapes",
  "Weiter": "Suivant",
@@ -575,5 +574,8 @@
  "ohne Plus": "sans +",
  "ohne Minus": "sans −",
  "ohne Mal": "sans ×",
- "höchstens {n} Schritte": "{n} étapes maximum"
+ "höchstens {n} Schritte": "{n} étapes maximum",
+ "Schließen": "Fermer",
+ "Zur Startseite": "Vers l’accueil",
+ "Rätselbuch erstellen": "Créer un livre de jeux"
 }

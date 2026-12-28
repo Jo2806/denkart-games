@@ -21,7 +21,6 @@
  "Aufbau": "構成",
  "Layout": "デザイン",
  "Seiten": "ページ",
- "Rätsel spielen": "パズルで遊ぶ",
  "Neu anfangen": "最初からやり直す",
  "Schritte": "手順",
  "Weiter": "次へ",
@@ -560,5 +559,8 @@
  "ohne Plus": "＋なし",
  "ohne Minus": "−なし",
  "ohne Mal": "×なし",
- "höchstens {n} Schritte": "計算は{n}回まで"
+ "höchstens {n} Schritte": "計算は{n}回まで",
+ "Schließen": "閉じる",
+ "Zur Startseite": "スタート画面へ",
+ "Rätselbuch erstellen": "パズルブックを作る"
 }

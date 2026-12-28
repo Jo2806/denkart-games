@@ -21,7 +21,6 @@
  "Aufbau": "구성",
  "Layout": "디자인",
  "Seiten": "페이지",
- "Rätsel spielen": "퍼즐 풀기",
  "Neu anfangen": "처음부터 다시",
  "Schritte": "단계",
  "Weiter": "다음",
@@ -560,5 +559,8 @@
  "ohne Plus": "+ 없이",
  "ohne Minus": "− 없이",
  "ohne Mal": "× 없이",
- "höchstens {n} Schritte": "최대 {n}단계"
+ "höchstens {n} Schritte": "최대 {n}단계",
+ "Schließen": "닫기",
+ "Zur Startseite": "시작 화면으로",
+ "Rätselbuch erstellen": "퍼즐북 만들기"
 }

@@ -21,7 +21,6 @@
  "Aufbau": "Partes",
  "Layout": "Diseño",
  "Seiten": "Páginas",
- "Rätsel spielen": "Jugar",
  "Neu anfangen": "Empezar de nuevo",
  "Schritte": "Pasos",
  "Weiter": "Siguiente",
@@ -575,5 +574,8 @@
  "ohne Plus": "sin +",
  "ohne Minus": "sin −",
  "ohne Mal": "sin ×",
- "höchstens {n} Schritte": "máximo {n} pasos"
+ "höchstens {n} Schritte": "máximo {n} pasos",
+ "Schließen": "Cerrar",
+ "Zur Startseite": "Volver al inicio",
+ "Rätselbuch erstellen": "Libro de pasatiempos"
 }

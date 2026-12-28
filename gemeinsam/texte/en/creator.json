@@ -21,7 +21,6 @@
  "Aufbau": "Parts",
  "Layout": "Layout",
  "Seiten": "Pages",
- "Rätsel spielen": "Play puzzles",
  "Neu anfangen": "Start over",
  "Schritte": "Steps",
  "Weiter": "Next",
@@ -575,5 +574,8 @@
  "ohne Plus": "no +",
  "ohne Minus": "no −",
  "ohne Mal": "no ×",
- "höchstens {n} Schritte": "at most {n} steps"
+ "höchstens {n} Schritte": "at most {n} steps",
+ "Schließen": "Close",
+ "Zur Startseite": "Back to start",
+ "Rätselbuch erstellen": "Create a puzzle book"
 }
