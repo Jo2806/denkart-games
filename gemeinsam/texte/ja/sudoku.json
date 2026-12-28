@@ -52,5 +52,10 @@
  "In ein Feld passt nur eine Ziffer, oder eine Ziffer passt nur in ein Feld.": "1つのマスに入る数字が1つだけか、1つの数字が入るマスが1つだけです。",
  "Dazu kommen Paare und Zeilen, die eine Box einschränken.": "さらに、ペアと、ブロックを絞り込む行や列を使います。",
  "Dazu kommen Drillinge und die Muster X-Wing, Swordfish und XY-Wing.": "さらに、3つ組と、X-Wing、Swordfish、XY-Wingの形を使います。",
- "{farbe}: Vorgaben": "{farbe}：はじめからある数字"
+ "{farbe}: Vorgaben": "{farbe}：はじめからある数字",
+ "Uhr aus: nur Pause-Symbol": "時計オフ：一時停止のマークだけ",
+ "Versionsverlauf": "更新履歴",
+ "Ziffer lange drücken": "数字を長押し",
+ "auch ohne Internet": "インターネットなしでも",
+ "Uhr anzeigen": "時計を表示"
 }

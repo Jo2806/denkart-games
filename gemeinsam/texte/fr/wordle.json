@@ -152,5 +152,13 @@
  "Plural-Wörter erlauben": "Autoriser les mots au pluriel",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "Des mots comme « MAISONS » comptent aussi comme essai. Les solutions ne changent pas.",
  "Versuch <b>{at}</b> von {n}##Zeitrennen": "<b>{at}</b> / {n}",
- "{n} gelöst": "{n} trouvés"
+ "{n} gelöst": "{n} trouvés",
+ "3 Minuten, so viele Wörter wie möglich": "3 minutes, le plus de mots possible",
+ "Bestenlisten": "Records",
+ "Ein Wort für alle": "Un mot pour tous",
+ "Hinweise müssen verwendet werden": "Il faut utiliser les indices",
+ "Spiel fortsetzen": "Reprendre la partie",
+ "Strenger Modus · 5 Buchstaben": "Mode strict · 5 lettres",
+ "noch 14 Wörter": "encore 14 mots",
+ "noch 3 Wörter": "encore 3 mots"
 }

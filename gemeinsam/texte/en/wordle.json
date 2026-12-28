@@ -151,5 +151,13 @@
  "Wordle": "Word Guess",
  "Plural-Wörter erlauben": "Allow plural words",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "Words like “HOUSES” count as a guess too. This doesn’t change the answers.",
- "Versuch <b>{at}</b> von {n}##Zeitrennen": "<b>{at}</b> / {n}"
+ "Versuch <b>{at}</b> von {n}##Zeitrennen": "<b>{at}</b> / {n}",
+ "3 Minuten, so viele Wörter wie möglich": "3 minutes, as many words as possible",
+ "Bestenlisten": "High scores",
+ "Ein Wort für alle": "One word for everyone",
+ "Hinweise müssen verwendet werden": "Hints must be used",
+ "Spiel fortsetzen": "Continue game",
+ "Strenger Modus · 5 Buchstaben": "Hard Mode · 5 letters",
+ "noch 14 Wörter": "14 words left",
+ "noch 3 Wörter": "3 words left"
 }

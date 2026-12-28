@@ -52,5 +52,10 @@
  "In ein Feld passt nur eine Ziffer, oder eine Ziffer passt nur in ein Feld.": "한 칸에 숫자 하나만 들어가거나, 한 숫자가 한 칸에만 들어갑니다.",
  "Dazu kommen Paare und Zeilen, die eine Box einschränken.": "거기에 짝과, 박스를 좁혀 주는 줄이 더해집니다.",
  "Dazu kommen Drillinge und die Muster X-Wing, Swordfish und XY-Wing.": "거기에 세 쌍과 X-Wing, Swordfish, XY-Wing 패턴이 더해집니다.",
- "{farbe}: Vorgaben": "{farbe}: 주어진 숫자"
+ "{farbe}: Vorgaben": "{farbe}: 주어진 숫자",
+ "Uhr aus: nur Pause-Symbol": "시계 끔: 일시정지 기호만",
+ "Versionsverlauf": "버전 기록",
+ "Ziffer lange drücken": "숫자를 길게 누르기",
+ "auch ohne Internet": "인터넷 없이도",
+ "Uhr anzeigen": "시계 표시"
 }

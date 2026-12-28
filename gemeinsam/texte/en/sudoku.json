@@ -52,5 +52,10 @@
  "In ein Feld passt nur eine Ziffer, oder eine Ziffer passt nur in ein Feld.": "Only one digit fits in a cell, or a digit fits in only one cell.",
  "Dazu kommen Paare und Zeilen, die eine Box einschränken.": "Pairs come in too, and rows that restrict a box.",
  "Dazu kommen Drillinge und die Muster X-Wing, Swordfish und XY-Wing.": "Triples come in too, and the patterns X-Wing, Swordfish and XY-Wing.",
- "{farbe}: Vorgaben": "{farbe}: givens"
+ "{farbe}: Vorgaben": "{farbe}: givens",
+ "Uhr aus: nur Pause-Symbol": "Clock off: only a pause symbol",
+ "Versionsverlauf": "Version history",
+ "Ziffer lange drücken": "Press and hold a digit",
+ "auch ohne Internet": "even without internet",
+ "Uhr anzeigen": "Show clock"
 }

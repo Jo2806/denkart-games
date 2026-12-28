@@ -142,5 +142,13 @@
  "Wordle": "단어 맞히기",
  "Plural-Wörter erlauben": "복수형 단어 허용",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "복수형 단어도 시도로 인정됩니다. 정답 단어는 바뀌지 않습니다.",
- "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}번 중 <b>{at}</b>번째 시도"
+ "Versuch <b>{at}</b> von {n}##Zeitrennen": "{n}번 중 <b>{at}</b>번째 시도",
+ "3 Minuten, so viele Wörter wie möglich": "3분 동안 되도록 많은 단어",
+ "Bestenlisten": "최고 기록",
+ "Ein Wort für alle": "모두에게 같은 단어",
+ "Hinweise müssen verwendet werden": "단서를 꼭 써야 함",
+ "Spiel fortsetzen": "게임 이어 하기",
+ "Strenger Modus · 5 Buchstaben": "어려운 모드 · 5글자",
+ "noch 14 Wörter": "남은 단어 14개",
+ "noch 3 Wörter": "남은 단어 3개"
 }

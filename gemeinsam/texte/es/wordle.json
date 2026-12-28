@@ -152,5 +152,13 @@
  "Plural-Wörter erlauben": "Permitir palabras en plural",
  "Auch Wörter wie „HAEUSER“ zählen als Tipp. Die Lösungswörter ändern sich dadurch nicht.": "También valen como intento palabras como «CASAS». Las soluciones no cambian.",
  "Versuch <b>{at}</b> von {n}##Zeitrennen": "<b>{at}</b> / {n}",
- "{n} gelöst": "{n} resueltas"
+ "{n} gelöst": "{n} resueltas",
+ "3 Minuten, so viele Wörter wie möglich": "3 minutos, tantas palabras como puedas",
+ "Bestenlisten": "Récords",
+ "Ein Wort für alle": "Una palabra para todos",
+ "Hinweise müssen verwendet werden": "Hay que usar las pistas",
+ "Spiel fortsetzen": "Seguir la partida",
+ "Strenger Modus · 5 Buchstaben": "Modo estricto · 5 letras",
+ "noch 14 Wörter": "quedan 14 palabras",
+ "noch 3 Wörter": "quedan 3 palabras"
 }

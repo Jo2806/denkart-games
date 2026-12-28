@@ -6,3 +6,4 @@
 - Follow "Rules for a game" in `README.md` and the guides in `gemeinsam/`.
 - Raise the `APP_VER` of the page you change.
 - Ask Jo before merging to `main`.
+- A new entry in "Was ist neu" gets its translations in the same pull request (`gemeinsam/texte.md`, `neu.json`); `python3 gemeinsam/texte/einbauen.py --pruefen` must report nothing before the merge.
