@@ -82,13 +82,14 @@ function inhaltListe(B,P){const R=[];let last=null;P.forEach((p,i)=>{if(p.t==="r
 function inhaltFluss(B,F,P){const z=3*F.f,E=[];for(const r of inhaltListe(B,P)){const t=(r.v||[]).map(v=>v.n+" "+v.s),L=[];let l="",w=F.u-14*F.f;for(const q of t){const n=l?l+"   "+q:q;if(l&&TW(n,z)>w){L.push(l);l=q}else l=n}if(l&&r.v&&!(r.v.length===1&&r.v[0].v==="classic"))L.push(l);E.push({r,L,h:(6.6+(L.length?.4:0))*F.f+L.length*z*1.45+1.6*F.f})}
   const H=F.h-F.top-F.bot-2,out=[],T=E.reduce((a,e)=>a+e.h,0);if(T>H&&T<H*1.25)E.forEach(e=>e.h*=H/T*.999); // a few lines too many: closer together instead of a second page
   let page=[],y=0;for(const e of E){if(y+e.h>H&&page.length){out.push(page);page=[];y=0}page.push({y,e});y+=e.h}if(page.length)out.push(page);return out.length?out:[[]]}
-// ---- Order of all pages. Pads a booklet to a multiple of 4 ---------------------
+// ---- Order of all pages. Pads a booklet to a multiple of 4, a book to an even number ---------------------
 const PROL=4;
 function aufbau(B){const F=format(B),o=B.opt,P=[];if(o.cover)P.push({t:"cover"});
   const toc=o.inhalt?1:0;let nt=toc;const make=nt=>{const P=[];if(o.cover)P.push({t:"cover"});for(let i=0;i<nt;i++)P.push({t:"inhalt",i});if(o.regeln&&B.seiten.length)regelFluss(B,F).forEach((r,i)=>P.push({t:"regeln",r,i}));
       let nr=1;const L=[];for(const s of B.seiten){const p={t:"raetsel",s,nr};nr+=s.lay.replace(/[~/]/g,"").length;P.push(p);L.push(p)}
       if(o.loesung)for(let i=0;i<L.length;i+=PROL){const q={t:"loesung",it:L.slice(i,i+PROL)};P.push(q);const n=P.length;q.it.forEach(p=>p.ls=n)}
-      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});if(end)P.push({t:"rueck"});return P};
+      const end=o.rueck&&o.cover?1:0;if(B.art==="heft")while((P.length+end)%4)P.push({t:"notiz"});else if(B.art==="buch"&&end&&o.duplex&&P.length%2===0)P.push({t:"notiz"}); // printed on both sides, the back cover must lie outside
+      if(end)P.push({t:"rueck"});return P};
   let A=make(nt);if(toc){for(let k=0;k<3;k++){const n=inhaltFluss(B,F,A).length;if(n===nt)break;nt=n;A=make(nt)}}
   let i=0;A.forEach((p,k)=>{p.n=k+1;if(p.t==="raetsel")p.idx=i++});return A}
 // As many puzzle pages as fit into the wanted number of pages
