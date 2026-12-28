@@ -98,5 +98,20 @@
   "other": "{n} variantes"
  },
  "Deutsch##Sprache": "Allemand",
- "Englisch": "Anglais"
+ "Englisch": "Anglais",
+ "Rätsel spielen": "Jouer",
+ "Rätselbuch drucken": "Imprimer un livre",
+ "Spielen oder drucken": "Jouer ou imprimer",
+ "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "Quels jeux veux-tu<br>dans ton livre imprimé ?",
+ "{n} Spiele gewählt": {
+  "one": "{n} jeu choisi",
+  "other": "{n} jeux choisis"
+ },
+ "Wähle ein Spiel": "Choisis un jeu",
+ "Alle abwählen": "Tout décocher",
+ "Überrasch mich": "Surprends-moi",
+ "{name} gibt es nur zum Spielen.": "{name} est uniquement pour jouer.",
+ "Alles zurückgesetzt.": "Tout a été réinitialisé.",
+ "Weiter": "Suivant",
+ "Zurück": "Annuler"
 }

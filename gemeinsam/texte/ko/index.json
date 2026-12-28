@@ -96,5 +96,19 @@
   "other": "변형 {n}개"
  },
  "Deutsch##Sprache": "독일어",
- "Englisch": "영어"
+ "Englisch": "영어",
+ "Rätsel spielen": "퍼즐 풀기",
+ "Rätselbuch drucken": "퍼즐북 인쇄",
+ "Spielen oder drucken": "풀기 또는 인쇄",
+ "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "인쇄할 퍼즐북에<br>어떤 퍼즐을 넣을까요?",
+ "{n} Spiele gewählt": {
+  "other": "게임 {n}개 선택"
+ },
+ "Wähle ein Spiel": "게임을 선택하세요",
+ "Alle abwählen": "모두 해제",
+ "Überrasch mich": "알아서 골라 줘",
+ "{name} gibt es nur zum Spielen.": "{name}: 화면에서만 풀 수 있어요.",
+ "Alles zurückgesetzt.": "모두 초기화했습니다.",
+ "Weiter": "다음",
+ "Zurück": "되돌리기"
 }
