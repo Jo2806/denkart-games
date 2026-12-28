@@ -719,5 +719,7 @@
  "Doppelnetz": "Double réseau",
  "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Deux serveurs, et beaucoup de cases portent deux câbles, parfois un de chaque réseau.",
  "Kleinerer Server": "Serveur plus petit",
- "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "Le serveur est un peu plus petit. Tu vois ainsi mieux, de chaque côté, quels câbles s’y raccordent."
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "Le serveur est un peu plus petit. Tu vois ainsi mieux, de chaque côté, quels câbles s’y raccordent.",
+ "Kleinere Computer": "Ordinateurs plus petits",
+ "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "Les ordinateurs sont eux aussi un peu plus petits. Tu vois ainsi mieux leurs raccordements."
 }

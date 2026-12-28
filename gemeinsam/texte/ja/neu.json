@@ -719,5 +719,7 @@
  "Doppelnetz": "ダブルネット",
  "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "サーバーが2台あり、多くのマスにケーブルが2本あります。それぞれ別のネットワークのこともあります。",
  "Kleinerer Server": "サーバーを小さく",
- "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "サーバーを少し小さくしました。どの側にケーブルがつながっているか、見やすくなりました。"
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "サーバーを少し小さくしました。どの側にケーブルがつながっているか、見やすくなりました。",
+ "Kleinere Computer": "コンピューターを小さく",
+ "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "コンピューターも少し小さくしました。ケーブルのつながりが見やすくなりました。"
 }
