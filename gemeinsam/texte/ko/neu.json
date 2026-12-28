@@ -707,5 +707,13 @@
  "Neue Gruppe „Extrem“: Doppelflunker": "새 그룹 ‘익스트림’: 이중 거짓말",
  "Zwei Wörter gleichzeitig, und auf jedem Brett ist in jeder Zeile eine Farbe gelogen.": "두 단어를 동시에 맞히며, 판마다 각 줄의 색 하나는 거짓입니다.",
  "Hinterhalt": "매복",
- "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "단어가 계속 피해 가는데도 모든 단서를 써야 합니다."
+ "Das Wort weicht dir aus, und du musst trotzdem jeden Hinweis verwenden.": "단어가 계속 피해 가는데도 모든 단서를 써야 합니다.",
+ "Drei extreme Spielvarianten für Netzwerk": "‘네트워크’에 익스트림 변형 세 가지",
+ "„Entdecken“ zeigt jetzt auch Fernfunk, Wabennetz und Doppelnetz.": "‘둘러보기’에 이제 장거리 무선, 곡선 벌집, 이중 망도 나옵니다.",
+ "Neue Gruppe „Extrem“: Fernfunk": "새 그룹 ‘익스트림’: 장거리 무선",
+ "Kabel laufen über den Rand auf die andere Seite, und Antennen verbinden weit entfernte Felder.": "케이블이 가장자리를 넘어 반대쪽으로 이어지고, 안테나가 멀리 떨어진 칸을 연결합니다.",
+ "Wabennetz": "곡선 벌집",
+ "Sechsecke, auf vielen liegen zwei Kabel.": "육각형 칸이며, 많은 칸에 케이블이 두 개 있습니다.",
+ "Doppelnetz": "이중 망",
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "서버가 두 대이고 많은 칸에 케이블이 두 개 있습니다. 서로 다른 망일 때도 있습니다."
 }
