@@ -117,8 +117,8 @@ let modus="druck";
 const spielZeile=()=>{const n=B.spiele.length;return leiste(n?mz(n,"Spiel","Spiele")+" gewählt":"Wähle ein Spiel",{aus:!n,puls:n})};
 function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();const d=el('<div id="st"></div>'),S=d.attachShadow({mode:"open"}),r=el(`<div class="r ${demo()?"dm-on":""}"></div>`);S.append($("#st-css").content.cloneNode(true),r);r.append($(demo()?"#st-demo":"#st-voll").content.cloneNode(true));
   $$(".tile",r).forEach(t=>{const g=t.dataset.g;t.append(el(`<span class="hk">${I.ok}</span>`));t.classList.toggle("nu",!SPIELE[g])});
-  $(".hm",r).append(el('<p class="wf" role="status"><b>Welche Rätsel sollen ins Buch?</b>Danach führt dich <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7l5 5-5 5"/></svg> in 6&nbsp;Schritten zum fertigen Rätselbuch.</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
-  S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck";blase(false);const k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
+  $(".hm",r).append(el('<p class="wf" role="status"><button class="wx" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button><b>Welche Rätsel sollen ins Buch?</b>Danach führt dich <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7l5 5-5 5"/></svg> in 6&nbsp;Schritten zum fertigen Rätselbuch.</p>'));$(".ft",r).append(el('<button class="alw" data-wahl></button>'),el('<div class="lb"></div>'));
+  S.addEventListener("click",e=>{const t=e.target,druck=modus==="druck";if(!druck||!t.closest(".gw,.grp"))blase(false);const k=t.closest(".tile"),w=t.closest(".grp button"),z=t.closest("[data-geh]");
     if(t.closest("[data-buch]")){if(druck)return blase(true);folge();if(!B.seiten.length&&B.spiele.length)neu();schritt=0;modus="druck";merke();zeige(true);return blase(true)}
     if(t.closest("[data-sp]")){modus="spiel";$(".meld")?.remove();return stMalen()}
     if(w){gruppe=w.dataset.k;stMalen();const g=$("#g",r);g.scrollLeft=0;g.classList.remove("neu");void g.offsetWidth;return g.classList.add("neu")}
@@ -129,7 +129,7 @@ function startseite(m){if(m)modus=m;$("#st")?.remove();$(".meld")?.remove();cons
     if(t.closest("#gear"))return meldung("Die Einstellungen gibt es nur in der App.",demo()?"Vollversion zeigen":"Demo zeigen",()=>{demoSetzen(!demo());startseite()});
     if(k||t.closest(".ft button"))meldung("In dieser Testversion geht es nur zum Rätselbuch.")});
   $("#app").inert=true;document.body.append(d);stMalen()}
-// The question opens for a moment when one comes to the printing side (Jo, 2026-12-28), and closes with the next tap
+// The question opens for a moment when one comes to the printing side (Jo, 2026-12-28), and closes with a tap outside the tiles and the pearls
 function blase(auf){const q=$("#st")?.shadowRoot.querySelector(".wf");clearTimeout(blase.t);if(!q)return;if(auf){const h=$("[data-buch]",q.parentNode).getBoundingClientRect(),z=parseFloat(getComputedStyle(q.closest(".r")).zoom)||1;q.style.top=h.bottom/z+13+"px";const b=q.offsetWidth,W=q.parentNode.clientWidth;q.style.setProperty("--sp",Math.max(30,Math.min(b-30,(h.left+h.width/2-q.parentNode.getBoundingClientRect().left)/z-(W-b)/2))+"px")}q.classList.toggle("auf",auf);if(auf)blase.t=setTimeout(()=>blase(false),7000)}
 function stMalen(){const r=$("#st")?.shadowRoot.querySelector(".r");if(!r)return;const h=$(".hm",r),druck=modus==="druck",F=favs(),row=$("#g",r);h.classList.toggle("dr",druck);
   $$(".wa button",h).forEach((b,i)=>{b.classList.toggle("a",!!i===druck);b.setAttribute("aria-current",!!i===druck)});
