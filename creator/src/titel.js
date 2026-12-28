@@ -72,14 +72,14 @@ const BILD={
    const X=a=>x+(a+.5)*qx,Y=b=>y+(b+.5)*qy,z=new Map(),off=new Set(),of=Math.max(1,Math.round(L.length*.22));for(let j=0;j<k;j++)for(let i=0;i<n;i++)G.ci(X(i),Y(j),q*.025,{f:mi(C,.45)});
    L.forEach(([a,b,c,d,v],i)=>{const zu=i>=L.length-of,g=b===d;if(zu)off.add(key(a,b)).add(key(c,d));(v>1?[-.13*q,.13*q]:[0]).forEach((o,m)=>G.ln(X(a)+(g?0:o),Y(b)+(g?o:0),X(c)+(g?0:o),Y(d)+(g?o:0),q*(zu&&!m?.04:.09),zu&&!m?mi(C,.75):mi(C,.62),zu&&!m?[q*.1,q*.09]:0));for(const p of[key(a,b),key(c,d)])z.set(p,(z.get(p)||0)+v)});
    I.forEach(([a,b])=>{const id=key(a,b),o=off.has(id),f=o?C.a:(z.get(id)||1)>3?C.t:C.c;G.ci(X(a),Y(b),q*.4,{f,s:o?C.c:0,w:q*.07});G.tx(X(a),Y(b),String(z.get(id)||1),q*.46,{f:"O",c:o?C.c:auf(C,f)})})},
- slitherlink(G,C,x,y,w,h,r,o){const n=o.n||10,q=Math.min(w/n,h/3),k=Math.floor(h/q+.01),ox=x+(w-n*q)/2,oy=y+(h-k*q)/2,S=new Set(),id=(a,b)=>b*n+a,inn=(a,b)=>a>=0&&b>=0&&a<n&&b<k,B0=o.block||[n>>1,k>>1,1,1];
+ slitherlink(G,C,x,y,w,h,r,o){const n=9,q=Math.min(w/n,h/3),k=Math.floor(h/q+.01),ox=x+(w-n*q)/2,oy=y+(h-k*q)/2,S=new Set(),id=(a,b)=>b*n+a,inn=(a,b)=>a>=0&&b>=0&&a<n&&b<k,B0=[n>>1,k>>1,1,1];
    for(let b=0;b<B0[3];b++)for(let a=0;a<B0[2];a++)S.add(id(B0[0]+a,B0[1]+b));const st=S.size,ok=(a,b)=>{const v=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]].map(([c,d])=>inn(a+c,b+d)&&S.has(id(a+c,b+d))?1:0);let ch=0;for(let i=0;i<8;i++)if(v[i]!==v[(i+1)%8])ch++;return ch===2&&v[0]+v[2]+v[4]+v[6]===1};
    for(let t=0;t<n*k*60&&S.size<st+(n*k-st)*.58;t++){const a=Math.floor(r()*n),b=Math.floor(r()*k);if(!S.has(id(a,b))&&ok(a,b))S.add(id(a,b))}
    const E=new Map(),M=n+1,ad=(a,b)=>{for(const[u,v]of[[a,b],[b,a]])E.set(u,(E.get(u)||[]).concat([v]))};for(const s of S){const a=s%n,b=s/n|0,H=(c,d)=>inn(c,d)&&S.has(id(c,d)),p=b*M+a;if(!H(a,b-1))ad(p,p+1);if(!H(a,b+1))ad(p+M,p+M+1);if(!H(a-1,b))ad(p,p+M);if(!H(a+1,b))ad(p+1,p+M+1)}
    const s=[...E.keys()][0];let p=-1,c=s;const P=[];do{P.push([ox+c%M*q,oy+(c/M|0)*q]);const v=E.get(c).find(v=>v!==p);p=c;c=v}while(c!==s&&P.length<9999);
    for(let b=0;b<=k;b++)for(let a=0;a<=n;a++)G.ci(ox+a*q,oy+b*q,q*.045,{f:mi(C,.45)});const K=P.filter((v,i)=>{const u=P[(i+P.length-1)%P.length],z=P[(i+1)%P.length];return Math.abs(u[0]-z[0])>.01&&Math.abs(u[1]-z[1])>.01}),R=rund(K,.3*q,1);G.po(R,{f:C.b});G.po(R,{s:C.c,w:q*.17});
    // the numbers: how many sides of a cell belong to the loop
-   for(let b=0;b<k;b++)for(let a=0;a<n;a++){if(o.block&&a>=B0[0]&&a<B0[0]+B0[2]&&b>=B0[1]&&b<B0[1]+B0[3]||r()<.45)continue;const H=(c,d)=>inn(c,d)&&S.has(id(c,d)),z=[[1,0],[-1,0],[0,1],[0,-1]].filter(([u,v])=>H(a+u,b+v)!==H(a,b)).length;G.tx(ox+(a+.5)*q,oy+(b+.5)*q,String(z),q*.5,{f:"O",c:z>2?C.t:mi(C,.72)})}},
+   for(let b=0;b<k;b++)for(let a=0;a<n;a++){if(r()<.45)continue;const H=(c,d)=>inn(c,d)&&S.has(id(c,d)),z=[[1,0],[-1,0],[0,1],[0,-1]].filter(([u,v])=>H(a+u,b+v)!==H(a,b)).length;G.tx(ox+(a+.5)*q,oy+(b+.5)*q,String(z),q*.5,{f:"O",c:z>2?C.t:mi(C,.72)})}},
  // The track from A to B, piece by piece in the cells, with the counts at the edge
  senro(G,C,x,y,w,h,r){const n=5,q=w/(n+.45),k=Math.max(2,Math.floor(h/q+.12)),ox=x-q*.45,oy=y+(h-k*q)/2;let W=[];
    for(let v=0;v<400;v++){let p=[0,Math.floor(r()*k)],P=[p],S=new Set([p+""]);while(p[0]<n-1||r()<.6){const N=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[p[0]+d[0],p[1]+d[1]]).filter(e=>e[0]>=0&&e[1]>=0&&e[0]<n&&e[1]<k&&!S.has(e+""));if(!N.length)break;p=aus1(r,N);P.push(p);S.add(p+"")}if(p[0]===n-1&&p[1]!==P[0][1]&&P.length>W.length&&P.length<=n*k*.8)W=P}
@@ -225,14 +225,12 @@ function brett(G,C,[g,v],x,y,w,h,f,sol){const D=SPIELE[g],b=BEISPIEL[g][v],sz=D.
 function karte(G,C,g,x,y,w,h,k,sol,rand){const f=karteFarbe(C,k),z=Math.min(4.6,w*.1),d=Math.min(w,h)*.09,vo=C.hell&&k===3?"#ffffff":auf(C,f);G.re(x,y,w,h,{f,s:C.hell?C.c:rand?C.a:0,w:rand?.6:.45,r:Math.min(3.2,w*.07)});brett(G,C,g,x+d,y+d,w-2*d,h-2*d-z*1.7,f,sol);const t=SPIELE[g[0]].n,q=Math.min(z,(w-d)/TW(t,1,"M"));G.tx(x+w/2,y+h-d*.8-z*.1,t,q,{m:1,base:1,c:f===C.b||f===C.a?C.c:vo})}
 // ---- the pages ----
 // Motifs that keep a margin left and right, and motifs with the title below the picture
-const SCHMAL={kacheln:9,slitherlink:0,hanjie:7,stapel:6,kubus:6},UNTEN={hanjie:1,to:1,tentai:1,denki:1,wand:1};
+const SCHMAL={kacheln:9,slitherlink:6,hanjie:7,stapel:6,kubus:6};
 function umschlag(G,B,P,W,H,back){const C=tonVon(B),m=motivVon(B),c=B.cover,w=W-2*RAND,h=H-2*RAND,r=rngOf(c.s*13+(back?82:5)),L=B.spiele,T={titel:c.titel||"Rätselbuch",unter:c.unter},X=10,f=Math.min(w,h*.72)/136;
   G.re(0,0,W,H,{f:"#ffffff"});if(!C.hell)G.re(RAND,RAND,w,h,{f:C.a});
   G.at(RAND,RAND,()=>{const lo=(back?31:22)*f,s=(back?13:10.5)*f,hb=h-lo,b=(SCHMAL[m]||0),z=25*f,bild=(y,h2,o={})=>G.clip(0,y,w,h2,()=>BILD[m](G,C,b,y,w-2*b,h2,r,{L,back,...o}));logo(G,C,X,h-(back?10:8)*f,s);if(!back)[c.band&&"Band "+c.band,c.name].filter(Boolean).forEach((t,i)=>G.tx(w-X,h-(8.15+i*5.2)*f,t,Math.min(4*f,w*.42/TW(t,1,"M")),{a:"e",m:1,base:1,c:C.t}));
     if(back)return rueckText(G,C,P,w,h,f,X,y=>{const h2=Math.min(hb-y,w*.62);if(h2>12)bild(hb-h2,h2-2)});
     if(m==="raster")return bild(0,hb,T);
-    if(m==="slitherlink"){const n=10,q=w/(n+1),S=satz(T.titel,q*8-8*f,23*f,3),k=Math.floor((hb-5*f)/q),z=Math.min(k-1,Math.ceil((S.L.length*S.z*1.02+(T.unter?6.4*f*(wrap(T.unter,6.2*f,q*8-9*f).length>1?3.4:2.1):2)+9*f)/q));G.at(q/2,q*.6,()=>BILD.slitherlink(G,C,0,0,n*q,k*q,r,{n,block:[1,1,8,z]}));return titelBlock(G,C,T,q*1.5+4.5*f,q*1.6+6*f,q*8-9*f,23*f,3)}
-    if(UNTEN[m]){const n=titelBlock(new Zeichnung(),C,T,X,0,w-2*X,z,3),y=hb-n-2*f;bild(b?6:0,y-7*f-(b?6:0));return titelBlock(G,C,T,X,y,w-2*X,z,3)}
     const y=titelBlock(G,C,T,X,11*f,w-2*X,z,3)+7*f;bild(y,hb-y)})}
 // The back page: what is in the book
 function rueckText(G,C,P,w,h,f,x,bild){const s=new Map();P.forEach(q=>{if(q.t==="raetsel")s.set(q.s.g,(s.get(q.s.g)||0)+q.s.lay.replace(/[~/]/g,"").length)});const n=[...s.values()].reduce((a,b)=>a+b,0);let y=20*f;G.tx(x,y,n+" Rätsel",13*f,{a:"s",f:"O",base:1,c:C.t});y+=7.5*f;G.tx(x,y,s.size+(s.size===1?" Spiel":" Spiele"),5.4*f,{a:"s",base:1,c:C.c});y+=11*f;
