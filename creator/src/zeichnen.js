@@ -12,6 +12,8 @@ class Zeichnung{
   po(P,o={}){this.o.push(["p",P.map(q=>this.p(q[0],q[1])),o.f||0,o.s||0,Math.max(.07,(o.w||.02)*this.s),o.open?1:0,o.a,o.cap])}
   // text, vertically centred on y (cap height of Geist = 0.71); base: y is the baseline; f: font (S and O are Outfit, for headings)
   tx(x,y,t,z,o={}){const f=o.f||(o.b?"B":o.m?"M":"R"),Z=z*this.s,w=TW(String(t),Z,f)+(o.ls||0)*Z*(String(t).length-1),a=this.p(x,y);this.o.push(["t",a[0]-(o.a==="s"?0:o.a==="e"?w:w/2),a[1]+(o.base?0:Z*.355),String(t),Z,f,o.c||"#111111",(o.ls||0)*Z])}
+  // f drawn turned, slanted or squeezed: the point u,v of f lies at x+a*u+c*v, y+b*u+d*v
+  mat([a,b,c,d],x,y,f){const q=this.p(x,y),k=this.s,o=[this.x,this.y,this.s];this.o.push(["[",a*k,b*k,c*k,d*k,q[0],q[1]]);this.x=this.y=0;this.s=1;f(this);[this.x,this.y,this.s]=o;this.o.push(["]"])}
   // clip everything f draws to a rectangle
   clip(x,y,w,h,f){const a=this.p(x,y);this.o.push(["(",a[0],a[1],w*this.s,h*this.s]);f(this);this.o.push([")"])}
 }
@@ -31,4 +33,5 @@ function malen(ctx,ops,k){ // k: pixels per mm
     case"p":ctx.beginPath();o[1].forEach((q,i)=>i?ctx.lineTo(q[0]*k,q[1]*k):ctx.moveTo(q[0]*k,q[1]*k));if(!o[5])ctx.closePath();ctx.lineCap=o[7]?"round":"butt";ctx.lineJoin="round";fs(o[2],o[3],o[4],0,o[6]);ctx.lineJoin="miter";break;
     case"t":ctx.fillStyle=o[6];ctx.font=CF[o[5]]+" "+(o[4]*k).toFixed(3)+"px "+(o[5]==="S"||o[5]==="O"?"OutfitB":"GeistB");ctx.textBaseline="alphabetic";ctx.textAlign="left";if(o[7]){let x=o[1];for(const c of o[3]){ctx.fillText(c,x*k,o[2]*k);x+=TW(c,o[4],o[5])+o[7]}}else ctx.fillText(o[3],o[1]*k,o[2]*k);break;
     case"(":ctx.save();ctx.beginPath();ctx.rect(o[1]*k,o[2]*k,o[3]*k,o[4]*k);ctx.clip();break;
-    case")":ctx.restore()}}
+    case"[":ctx.save();ctx.transform(o[1],o[2],o[3],o[4],o[5]*k,o[6]*k);break;
+    case"]":case")":ctx.restore()}}

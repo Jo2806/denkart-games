@@ -28,7 +28,8 @@ async function pdfAus(sheets,title,onStep){
           case"p":end(o[1].map((q,i)=>X(q[0])+" "+Y(q[1])+(i?" l":" m")).join(" ")+(o[5]?"":" h"),o[2],o[3],o[4],0,o[6],o[7]);break;
           case"t":{fi(o[6]);const m=FONT[o[5]].m,h=[...o[3]].map(c=>hex((m[c]||m["?"])[0])).join("");out.push(`BT /${o[5]} ${f(o[4]*K)} Tf ${o[7]?f(o[7]*K)+" Tc ":""}${X(o[1])} ${Y(o[2])} Td <${h}> Tj${o[7]?" 0 Tc":""} ET`);break}
           case"(":out.push("q",`${X(o[1])} ${Y(o[2]+o[4])} ${X(o[3])} ${X(o[4])} re W n`);break;
-          case")":out.push("Q");sc=fc=lw=da=cap=""}};
+          case"[":{const[,a,b,c,d,e,g]=o,n=v=>v.toFixed(5);out.push("q",`${n(a)} ${n(-b)} ${n(-c)} ${n(d)} ${f((c*H+e)*K)} ${f((H-d*H-g)*K)} cm`);break}
+          case"]":case")":out.push("Q");sc=fc=lw=da=cap=""}};
     // y of a part: from the top of the sheet
     for(const P of S.parts){out.push("q",`${P.rot?-1:1} 0 0 ${P.rot?-1:1} ${f((P.x+(P.rot?P.w:0))*K)} ${f((S.h-P.y-(P.rot?0:P.h))*K)} cm`);part(P);out.push("Q")}
     const n=objs.length+1;kids.push(n+1+" 0 R");put(str(bin(out.join("\n"))));put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${f(S.w*K)} ${f(S.h*K)}]/Resources ${RES}/Contents ${n} 0 R>>`);
