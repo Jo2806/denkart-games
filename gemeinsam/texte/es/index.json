@@ -98,5 +98,20 @@
   "other": "{n} variantes"
  },
  "Deutsch##Sprache": "Alemán",
- "Englisch": "Inglés"
+ "Englisch": "Inglés",
+ "Rätsel spielen": "Jugar",
+ "Rätselbuch drucken": "Imprimir un libro",
+ "Spielen oder drucken": "Jugar o imprimir",
+ "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "¿Qué juegos quieres<br>en tu libro impreso?",
+ "{n} Spiele gewählt": {
+  "one": "{n} juego elegido",
+  "other": "{n} juegos elegidos"
+ },
+ "Wähle ein Spiel": "Elige un juego",
+ "Alle abwählen": "Quitar todos",
+ "Überrasch mich": "Sorpréndeme",
+ "{name} gibt es nur zum Spielen.": "{name} solo es para jugar.",
+ "Alles zurückgesetzt.": "Todo se ha restablecido.",
+ "Weiter": "Siguiente",
+ "Zurück": "Deshacer"
 }

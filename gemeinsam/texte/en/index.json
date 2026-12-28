@@ -98,5 +98,20 @@
   "other": "{n} variants"
  },
  "Deutsch##Sprache": "German",
- "Englisch": "English"
+ "Englisch": "English",
+ "Rätsel spielen": "Play puzzles",
+ "Rätselbuch drucken": "Print puzzle book",
+ "Spielen oder drucken": "Play or print",
+ "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "Which puzzles should go<br>into your printed book?",
+ "{n} Spiele gewählt": {
+  "one": "{n} game chosen",
+  "other": "{n} games chosen"
+ },
+ "Wähle ein Spiel": "Choose a game",
+ "Alle abwählen": "Deselect all",
+ "Überrasch mich": "Surprise me",
+ "{name} gibt es nur zum Spielen.": "{name} is for playing only.",
+ "Alles zurückgesetzt.": "Everything has been reset.",
+ "Weiter": "Next",
+ "Zurück": "Undo"
 }

@@ -96,5 +96,19 @@
   "other": "ルール{n}種"
  },
  "Deutsch##Sprache": "ドイツ語",
- "Englisch": "英語"
+ "Englisch": "英語",
+ "Rätsel spielen": "パズルで遊ぶ",
+ "Rätselbuch drucken": "パズル本を印刷",
+ "Spielen oder drucken": "遊ぶか印刷するか",
+ "Welche Spiele sollen in<br>dein gedrucktes Rätselbuch?": "印刷する本に<br>どのパズルを入れますか？",
+ "{n} Spiele gewählt": {
+  "other": "{n}種類を選択中"
+ },
+ "Wähle ein Spiel": "ゲームを選んでください",
+ "Alle abwählen": "すべて解除",
+ "Überrasch mich": "おまかせ",
+ "{name} gibt es nur zum Spielen.": "{name}は遊ぶ専用です。",
+ "Alles zurückgesetzt.": "すべてリセットしました。",
+ "Weiter": "次へ",
+ "Zurück": "元に戻す"
 }

@@ -250,7 +250,7 @@ def words(lang, name):
     return get('alle') | get(name)
 
 
-names = ['index', 'intro'] + sorted(p.name for p in R.iterdir() if (p / f'{p.name}.html').exists())
+names = ['index', 'intro'] + sorted(p.name for p in R.iterdir() if (p / f'{p.name}.html').exists() and p.name != 'creator')
 
 
 def ready():

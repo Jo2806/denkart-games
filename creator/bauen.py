@@ -8,6 +8,8 @@ def page(test):
     if test:h=h.replace('<!--META-->','<meta name="claude:search" content="Baukasten für eigene Logikrätsel-Bücher. Man wählt aus 16 Spielen, bestimmt Papier, Spielvarianten und Schwierigkeit, verschiebt Seiten, gestaltet die Titelseite und speichert das fertige Heft als PDF. Dunkle Oberfläche mit Gold, für das Handy gemacht.">')
     st=D/'test/startseite.html'
     if test and st.exists():out=st.read_text()+out
+    # In the installed app iOS blurs the top of a page that reaches behind the clock, so the page begins below it, like the start page
+    if not test:h=h.replace(',viewport-fit=cover','')
     return h.replace('<!--META-->\n','').replace('<!--SCRIPTS-->\n',out)
 (D/'creator.html').write_text(page(0))
 if '--test' in sys.argv:
