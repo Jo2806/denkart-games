@@ -5,7 +5,7 @@
 const RAND=6,ALLG={raster:"Titel im Rätsel",kopf:"Denkkopf",labyrinth:"Labyrinth",raeder:"Räderwerk",dreieck:"Unmögliches Dreieck",platine:"Platine",rosette:"Rosette",teile:"Puzzleteile",wuerfel:"Würfel",stift:"Bleistift"},
   KOMBI={kacheln:"Kacheln",faecher:"Fächer",stapel:"Stapel",kubus:"Spielwürfel",wand:"Bilderwand"},ALT={linien:"slitherlink",inseln:"bruecken",stadt:"skyline",schlicht:"kopf",zeichen:"kopf",mosaik:"rosette",kosmos:"raeder",wellen:"dreieck",boegen:"platine"};
 // The motifs for a book, in the order of the choice: [key, name, group]
-const motive=B=>[...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"]),...Object.entries(ALLG).map(e=>[...e,"allg"])];
+const motive=B=>[...Object.entries(ALLG).map(e=>[...e,"allg"]),...Object.entries(KOMBI).map(e=>[...e,"kombi"]),...B.spiele.map(g=>[g,SPIELE[g].n,"spiel"])];
 // The motif in use. The motif of a game that is no longer in the book gives way to the tiles
 const motivVon=B=>{const m=ALT[B.cover.motiv]||B.cover.motiv;return KOMBI[m]||ALLG[m]||B.spiele.includes(m)?m:"kacheln"};
 // Tones: a paper, b soft area, c accent, t text
