@@ -10,7 +10,6 @@
  "{sb} Schiffe sind eingeschlossen": "{sb} ships are enclosed",
  "Falsche Brücke korrigiert": "Wrong bridge corrected",
  "Brücke ergänzt": "Bridge added",
- "Alle Inseln verbunden ({x}{g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "All islands connected ({x}{g} {mass}, level {stufe}) in <b>{t}</b>{tip}.",
  "Eine Brücke führt gerade zur nächsten Insel, waagerecht oder senkrecht. Sie kreuzt keine andere Brücke und läuft nicht über eine Insel hinweg.": "A bridge leads straight to the next island, horizontally or vertically. It doesn’t cross another bridge and doesn’t pass over an island.",
  "Zwischen zwei Inseln liegt keine, eine oder eine doppelte Brücke.": "Between two islands there is no bridge, one bridge or a double bridge.",
  "<b>Geschafft:</b> Alle Zahlen stimmen, und du kommst über die Brücken von jeder Insel zu jeder anderen.": "<b>Done:</b> All numbers are right, and the bridges take you from every island to every other.",

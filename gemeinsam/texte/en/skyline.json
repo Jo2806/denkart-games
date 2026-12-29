@@ -66,8 +66,6 @@
  "Widerspruch: eine Zahl am Marktplatz stimmt nicht": "Contradiction: a number at the market square is wrong",
  "Widerspruch: eine Zahl am Rand stimmt nicht": "Contradiction: a number at the edge is wrong",
  "Häuser": "Buildings",
- "{wo} Tippe auf die Stadt, um die Zahlen zu sehen.": "{wo} Tap the city to see the numbers.",
- "Die Stadt steht ({wo}, Stufe {stufe}), gelöst in <b>{t}</b>{tip}.": "The city is finished ({wo}, level {stufe}), solved in <b>{t}</b>{tip}.",
  "Straßen des Feldes hervorheben": "Highlight the cell’s streets",
  "Gleiche Höhen hervorheben": "Highlight equal heights",
  "Langes Drücken hebt Höhe hervor": "Long press highlights a height",
@@ -108,5 +106,6 @@
  "Du betrachtest beide Enden einer Straße zusammen und vergleichst Straßen miteinander.": "You look at both ends of a street together and compare streets with each other.",
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "Your city of {d}<br>Tap to close",
  "Antippen zeigt die fertige Stadt": "Tap to see the finished city",
- "Zahl antippen: Blick in die Straße": "Tap a number: look into the street"
+ "Zahl antippen: Blick in die Straße": "Tap a number: look into the street",
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "Tap the city to see the numbers."
 }

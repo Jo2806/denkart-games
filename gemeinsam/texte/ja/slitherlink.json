@@ -5,8 +5,6 @@
  "Stücke": "本",
  "Diese Strecke ist gesperrt": "この辺は通行止めです",
  "Wegstück ergänzt": "線を追加しました",
- "Beide Rundwege geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "2つの輪が閉じました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
- "Rundweg geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "輪が閉じました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Zeichne einen einzigen geschlossenen Rundweg von Punkt zu Punkt, bis alle Zahlen stimmen.": "数字がすべて合うように、点と点を結んで1つの閉じた輪を描きます。",
  "Der Weg läuft auf den Linien zwischen den Feldern. Er kreuzt sich nicht, verzweigt sich nicht und hat kein loses Ende.": "線はマスとマスの間を通ります。交差も枝分かれもせず、途切れた端もありません。",
  "Die Zahl in einem Feld sagt, wie viele seiner Seiten zum Weg gehören. Ein Feld ohne Zahl verrät nichts.": "マスの数字は、そのマスの辺のうち線になる辺の数です。数字のないマスは何も教えてくれません。",

@@ -19,7 +19,6 @@
  "Widerspruch: ein Produkt stimmt nicht": "Contradicción: un producto no es correcto",
  "Widerspruch: eine Summe stimmt nicht": "Contradicción: una suma no es correcta",
  "Widerspruch: eine Kombination steht zweimal im Rätsel": "Contradicción: una combinación aparece dos veces en el puzle",
- "{x} gelöst ({g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} resuelto ({g} {mass}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Mögliche Kombinationen zeigen": "Mostrar combinaciones posibles",
  "Zeile und Spalte hervorheben": "Resaltar fila y columna",
  "Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.": "Además, las cifras iguales tampoco pueden tocarse en diagonal.",

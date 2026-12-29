@@ -20,7 +20,6 @@
  "Hier liegt auf jeden Fall ein Gleis. Wähle eine Form": "Il y a forcément une voie ici. Choisis une forme",
  "Diese Form würde aus dem Feld führen": "Cette forme sortirait de la grille",
  "Gleis ergänzt": "Voie ajoutée",
- "Freie Fahrt! Die Strecke steht ({wo}, Stufe {stufe}), gebaut in <b>{t}</b>{tip}.": "Voie libre ! La ligne est prête ({wo}, niveau {stufe}), construite en <b>{t}</b>{tip}.",
  "In jedes Feld passt ein Stück Gleis: gerade oder als Kurve. Felder, die das Gleis nicht braucht, bleiben leer.": "Chaque case peut contenir un morceau de voie, droit ou en virage. Les cases dont la voie n’a pas besoin restent vides.",
  "Die Zahl am Rand sagt, auf wie vielen Feldern ihrer Zeile oder Spalte Gleis liegt. A und B zählen mit.": "Le nombre au bord dit combien de cases de sa ligne ou colonne contiennent une voie. A et B comptent aussi.",
  "Das Gleis kreuzt und verzweigt sich nicht. Einige Stücke liegen schon da.": "La voie ne se croise pas et ne se divise pas. Quelques morceaux sont déjà en place.",

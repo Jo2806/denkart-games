@@ -35,19 +35,11 @@
  "Antippen zeigt die gelösten Wörter": "Touche pour voir les mots trouvés",
  "Antippen zeigt alle Wörter": "Touche pour voir tous les mots",
  "Wort des Tages {d} ({n} Buchstaben)": "Mot du jour {d} ({n} lettres)",
- "{n} Wörter gelöst": {
-  "one": "{n} mot trouvé",
-  "other": "{n} mots trouvés"
- },
  "Kein Wort gelöst": "Aucun mot trouvé",
  "Das letzte Wort war {secret}": "Le dernier mot était {secret}",
  "{n} Wörter": {
   "one": "{n} mot",
   "other": "{n} mots"
- },
- "Alle {k} Wörter in {n} Versuchen": {
-  "one": "Les {k} mots en {n} essai",
-  "other": "Les {k} mots en {n} essais"
  },
  "Die gesuchten Wörter waren": "Les mots recherchés étaient",
  "Das gesuchte Wort war": "Le mot recherché était",

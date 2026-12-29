@@ -4,6 +4,8 @@
 
 > **Schon umgesetzt?** Projekte, die diese Anleitung bereits umgesetzt haben, prüfen den Abschnitt „Änderungen an dieser Anleitung“ ganz unten und ziehen neue Einträge nach.
 
+> **Seit 29.12.2026:** Das Ergebnisfenster und der Knopf oben links (Pfeil und Häuschen) kommen aus `gemeinsam/dialoge/`, siehe README, „Dialogs“. Für beides gilt der Code unten nicht mehr, für die Leiste und die Knöpfe unter dem Spielfeld gilt er weiter.
+
 **Problem:** Wer das Fenster „Geschafft!“ mit dem ✕ schließt, sieht nur noch das fertige Spielfeld. Der kleine Zurück-Pfeil oben links ist als Weg zur Startseite nicht zu erkennen.
 
 **Lösung, in allen Spielen gleich:**
@@ -107,4 +109,5 @@ Dann:
 ## Änderungen an dieser Anleitung
 Neueste oben, Zeiten in deutscher Zeit.
 
+- **29.12.2026:** Ergebnisfenster und Knopf oben links kommen aus `gemeinsam/dialoge/`.
 - **22.12.2026, 06:55:** Anleitung angelegt (Stand Wordle v2026-12-22.2).

@@ -10,7 +10,6 @@
  "{sb} Schiffe sind eingeschlossen": "{sb} barcos están encerrados",
  "Falsche Brücke korrigiert": "Puente incorrecto corregido",
  "Brücke ergänzt": "Puente añadido",
- "Alle Inseln verbunden ({x}{g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todas las islas unidas ({x}{g} {mass}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Eine Brücke führt gerade zur nächsten Insel, waagerecht oder senkrecht. Sie kreuzt keine andere Brücke und läuft nicht über eine Insel hinweg.": "Un puente va recto hasta la isla siguiente, en horizontal o en vertical. No cruza ningún otro puente ni pasa por encima de una isla.",
  "Zwischen zwei Inseln liegt keine, eine oder eine doppelte Brücke.": "Entre dos islas puede haber ningún puente, uno o uno doble.",
  "<b>Geschafft:</b> Alle Zahlen stimmen, und du kommst über die Brücken von jeder Insel zu jeder anderen.": "<b>Conseguido:</b> todos los números se cumplen y por los puentes puedes llegar de cada isla a cualquier otra.",

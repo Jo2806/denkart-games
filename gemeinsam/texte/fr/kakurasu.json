@@ -17,7 +17,6 @@
  "Diese Summe ist verdeckt": "Cette somme est cachée",
  "Gewicht gesetzt": "Poids posé",
  "Hier bleibt es leer": "Ici, cela reste vide",
- "Alle Summen stimmen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Toutes les sommes sont justes ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Fehlenden Rest im Ring anzeigen": "Afficher le reste dans l’anneau",
  "Die Zahlen oben und links sagen, wie viel ein Gewicht zählt: für die Summe seiner Zeile die Zahl über seiner Spalte, für die Summe seiner Spalte die Zahl vor seiner Zeile.": "Les nombres en haut et à gauche disent combien compte un poids : pour la somme de sa ligne, le nombre au-dessus de sa colonne ; pour la somme de sa colonne, le nombre devant sa ligne.",
  "Jedes Gewicht zählt also zweimal, einmal nach rechts und einmal nach unten. Rechts und unten stehen die Summen, die herauskommen müssen.": "Chaque poids compte donc deux fois : une fois vers la droite, une fois vers le bas. À droite et en bas se trouvent les sommes à obtenir.",

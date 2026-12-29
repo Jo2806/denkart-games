@@ -4,7 +4,6 @@
  "<b>{k}</b> von {n} Zahlen": "숫자 {n}개 중 <b>{k}</b>",
  "<b>{k}</b> von {n} Reihen": "{n}줄 중 <b>{k}</b>",
  "Feld ausgemalt": "칸을 칠했습니다",
- "Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "해결({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Jede Zahl steht für einen Block: so viele Felder direkt nebeneinander sind ausgemalt. Links gelten die Zahlen für die Zeile, oben für die Spalte.": "숫자마다 한 덩어리를 뜻합니다. 그 수만큼 칸이 나란히 칠해집니다. 왼쪽 숫자는 가로줄, 위쪽 숫자는 세로줄의 것입니다.",
  "Stehen mehrere Zahlen an einer Reihe, liegen die Blöcke in dieser Reihenfolge, mit mindestens einem leeren Feld dazwischen. 1 1 heißt also: ein Feld, eine Lücke, noch ein Feld.": "한 줄에 숫자가 여러 개면 덩어리가 그 순서로 놓이고 사이에 빈칸이 적어도 하나 있습니다. 1 1은 한 칸, 빈틈, 또 한 칸이라는 뜻입니다.",
  "<b>Geschafft:</b> Alle Zahlen stimmen. Dann erscheint das fertige Bild.": "<b>완성:</b> 숫자가 모두 맞으면 완성된 그림이 나타납니다.",

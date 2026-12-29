@@ -10,7 +10,6 @@
  "{sb} Schiffe sind eingeschlossen": "{sb} bateaux sont enfermés",
  "Falsche Brücke korrigiert": "Pont faux corrigé",
  "Brücke ergänzt": "Pont ajouté",
- "Alle Inseln verbunden ({x}{g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Toutes les îles sont reliées ({x}{g} {mass}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Eine Brücke führt gerade zur nächsten Insel, waagerecht oder senkrecht. Sie kreuzt keine andere Brücke und läuft nicht über eine Insel hinweg.": "Un pont mène tout droit à l’île suivante, à l’horizontale ou à la verticale. Il ne croise aucun autre pont et ne passe pas par-dessus une île.",
  "Zwischen zwei Inseln liegt keine, eine oder eine doppelte Brücke.": "Entre deux îles, il y a zéro, un ou un double pont.",
  "<b>Geschafft:</b> Alle Zahlen stimmen, und du kommst über die Brücken von jeder Insel zu jeder anderen.": "<b>Réussi :</b> tous les nombres sont justes, et les ponts te mènent de chaque île à toutes les autres.",

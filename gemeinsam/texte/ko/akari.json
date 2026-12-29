@@ -5,7 +5,6 @@
  "Auf einem Ring steht keine Lampe": "고리 위에는 램프가 없습니다",
  "Hier ist es schon hell, ein Kreuz ist nicht nötig": "여기는 이미 밝아서 가위표가 필요 없습니다",
  "Lampe gesetzt": "램프를 놓았습니다",
- "Alles ist hell ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모두 밝아졌습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.": "램프는 위, 아래, 왼쪽, 오른쪽을 비추며 빛은 벽이나 가장자리에서 멈춥니다.",
  "Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.": "벽의 숫자는 위, 아래, 왼쪽, 오른쪽으로 바로 옆에 있는 램프의 수입니다. 숫자 없는 벽은 아무것도 알려 주지 않습니다.",
  "<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich.": "<b>완성:</b> 모두 밝고 숫자가 전부 맞으며 서로 보이는 램프가 없습니다.",

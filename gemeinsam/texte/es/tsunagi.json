@@ -2,8 +2,6 @@
  "<b>{ok}</b> von {n} Computern": "<b>{ok}</b> de {n} ordenadores",
  "Dieses Feld ist festgeschraubt": "Esta casilla está atornillada",
  "Feld richtig gedreht und gesperrt": "Casilla bien girada y bloqueada",
- "Beide Netze stehen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Las dos redes están listas ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
- "Das Netz steht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "La red está lista ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Drehe die verdrehten Kabelstücke, bis jeder Computer mit dem Server verbunden ist.": "Gira los trozos de cable hasta que cada ordenador esté conectado al servidor.",
  "Auf jedem Feld liegt ein Stück Kabel. Du kannst es nur drehen, nicht verschieben.": "En cada casilla hay un trozo de cable. Solo puedes girarlo, no moverlo.",
  "Jedes Kabelende muss auf ein anderes treffen. Keines endet im Leeren oder am Rand, und die Kabel bilden keinen Kreis.": "Cada extremo de cable debe encontrarse con otro. Ninguno termina en el vacío ni en el borde, y los cables no forman círculos.",

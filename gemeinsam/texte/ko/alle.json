@@ -482,13 +482,10 @@
  "mit {n} Tipps": {
   "other": "(힌트 {n}개)"
  },
- "Geschafft!": "해냈습니다!",
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.": "{d} 오늘의 퍼즐({v}) 해결, 시간 <b>{t}</b>{tip}.",
  "Serie: {n} Tage in Folge.": {
   "other": "{n}일 연속."
  },
  "Gewertet wird nur die erste Lösung des Tages.": "그날의 첫 번째 해결만 기록됩니다.",
- "Neuer Highscore": "새 최고 기록",
  "Platz {n}": "{n}위",
  "Neues Rätsel": "새 퍼즐",
  "Zur Startseite": "시작 화면으로",
@@ -595,10 +592,7 @@
  "Hilfe": "도움말",
  "Statistik dieser Spielvariante": "이 변형의 통계",
  "Spiel verlassen?": "게임을 나갈까요?",
- "Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.": "일시정지하면 나중에 이어 할 수 있습니다. 끝내면 진행 상황이 사라집니다.",
- "Spiel beenden": "게임 끝내기",
  "Zurück zum Spiel": "게임으로 돌아가기",
- "Spiel abbrechen": "게임 그만두기",
  "Pause": "일시정지",
  "Was ein Tipp einträgt": "힌트가 채워 주는 것",
  "Tipp": "힌트",
@@ -624,7 +618,6 @@
  "Mit den roten Befehlen geht es nicht mehr auf": "빨간 명령들이 있으면 풀 수 없습니다",
  "Bisher stimmt alles, es geht noch auf": "지금까지 맞습니다. 아직 풀 수 있습니다",
  "Du hast noch keinen Zug gemacht": "아직 한 수도 두지 않았습니다",
- "Rätsel gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "퍼즐 해결({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "nimmt die letzte Änderung zurück.": "마지막 변경을 되돌립니다.",
  "Andere Vorgaben": "다른 조건",
  "Rechnen": "계산",
@@ -636,7 +629,6 @@
  "hoch": "위",
  "runter": "아래",
  "Start": "시작",
- "Platz {rank}": "{rank}위",
  "Sehen, was schon zusammenhängt": "이미 이어진 부분 보기",
  "Du kommst mit Abzählen ans Ziel.": "세어 보기만 해도 풀 수 있습니다.",
  "Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.": "여러 번 막히며, 그때마다 한 수 앞을 내다봐야 합니다.",
@@ -849,16 +841,12 @@
  "Leider verloren": "아쉽게 졌습니다",
  "Alle {n} Muster gefunden": "무늬 {n}개를 모두 찾음",
  "Letzte Chance genutzt": "마지막 기회를 잡았습니다",
- "Gelöst in {n} Versuchen": {
-  "other": "시도 {n}번에 맞힘"
- },
  "Serie: {n} Tage": {
   "other": "{n}일 연속"
  },
  "Gestrichelt: die gelogene Kachel jeder Zeile": "점선: 줄마다 거짓 색의 타일",
  "Ergebnis teilen": "결과 공유",
  "Neue Runde": "새 게임",
- "Spielbrett ansehen": "판 보기",
  "▲ Ergebnis": "▲ 결과",
  "Ocker": "황토색",
  "Farben lesen": "색 읽기",
@@ -906,5 +894,18 @@
  "Verdeckt": "가려진 숫자",
  "Hinter jedem ? steckt eine Ziffer": "? 뒤마다 숫자가 하나씩",
  "Übrig": "남는 숫자",
- "Ein paar Ziffern bleiben übrig": "숫자 몇 개가 남음"
+ "Ein paar Ziffern bleiben übrig": "숫자 몇 개가 남음",
+ "<b>{n} %</b> gelöst": "<b>{n}%</b> 해결",
+ "Wieder {was}": "다시 {was}",
+ "{n} Zeichen": "{n}글자",
+ "Rätsel gelöst!": "퍼즐 해결!",
+ "Ohne die Lösung zu verraten": "정답은 공개되지 않아요",
+ "Anderes Spiel wählen": "다른 게임 고르기",
+ "Pausieren": "일시정지",
+ "Später weiterspielen": "나중에 이어 하기",
+ "Beenden": "끝내기",
+ "Zur Startseite, ohne Speichern": "저장하지 않고 시작 화면으로",
+ "Die Uhr läuft dann weiter": "시계가 다시 갑니다",
+ "Bestenliste {name}##Größe": "최고 기록 {name}",
+ "Neu##Eintrag": "신규"
 }

@@ -485,14 +485,11 @@
   "one": "con {n} pista",
   "other": "con {n} pistas"
  },
- "Geschafft!": "¡Conseguido!",
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.": "Puzle del día del {d} ({v}) resuelto en <b>{t}</b>{tip}.",
  "Serie: {n} Tage in Folge.": {
   "one": "Racha: {n} día.",
   "other": "Racha: {n} días seguidos."
  },
  "Gewertet wird nur die erste Lösung des Tages.": "Solo cuenta la primera solución del día.",
- "Neuer Highscore": "Nuevo récord",
  "Platz {n}": "Puesto {n}",
  "Neues Rätsel": "Nuevo puzle",
  "Zur Startseite": "Volver al inicio",
@@ -600,10 +597,7 @@
  "Hilfe": "Ayuda",
  "Statistik dieser Spielvariante": "Estadísticas de esta variante",
  "Spiel verlassen?": "¿Salir de la partida?",
- "Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.": "Si haces una pausa, podrás seguir más tarde. Si terminas, se pierde la partida.",
- "Spiel beenden": "Terminar la partida",
  "Zurück zum Spiel": "Volver a la partida",
- "Spiel abbrechen": "Abandonar la partida",
  "Pause": "Pausa",
  "Was ein Tipp einträgt": "Qué pone un toque",
  "Tipp": "Pista",
@@ -632,7 +626,6 @@
  "Mit den roten Befehlen geht es nicht mehr auf": "Con los comandos rojos ya no hay solución",
  "Bisher stimmt alles, es geht noch auf": "De momento todo es correcto, todavía hay solución",
  "Du hast noch keinen Zug gemacht": "Todavía no has hecho ninguna jugada",
- "Rätsel gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Puzle resuelto ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "nimmt die letzte Änderung zurück.": "anula el último cambio.",
  "Andere Vorgaben": "Otros datos",
  "Rechnen": "Cálculo",
@@ -644,7 +637,6 @@
  "hoch": "arriba",
  "runter": "abajo",
  "Start": "Inicio",
- "Platz {rank}": "Puesto {rank}",
  "Sehen, was schon zusammenhängt": "Ver lo que ya está unido",
  "Du kommst mit Abzählen ans Ziel.": "Llegas a la solución contando.",
  "Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.": "Te atascas varias veces y tienes que pensar un paso por adelantado.",
@@ -864,10 +856,6 @@
  "Leider verloren": "Has perdido",
  "Alle {n} Muster gefunden": "Los {n} patrones encontrados",
  "Letzte Chance genutzt": "Última oportunidad aprovechada",
- "Gelöst in {n} Versuchen": {
-  "one": "Resuelto en {n} intento",
-  "other": "Resuelto en {n} intentos"
- },
  "Serie: {n} Tage": {
   "one": "Racha: {n} día",
   "other": "Racha: {n} días"
@@ -875,7 +863,6 @@
  "Gestrichelt: die gelogene Kachel jeder Zeile": "Línea discontinua: la ficha falsa de cada fila",
  "Ergebnis teilen": "Compartir el resultado",
  "Neue Runde": "Nueva ronda",
- "Spielbrett ansehen": "Ver el tablero",
  "▲ Ergebnis": "▲ Resultado",
  "Ocker": "Ocre",
  "Farben lesen": "Leer los colores",
@@ -923,5 +910,18 @@
  "Verdeckt": "Oculto",
  "Hinter jedem ? steckt eine Ziffer": "Detrás de cada ? hay una cifra",
  "Übrig": "Sobrantes",
- "Ein paar Ziffern bleiben übrig": "Sobran unas cuantas cifras"
+ "Ein paar Ziffern bleiben übrig": "Sobran unas cuantas cifras",
+ "<b>{n} %</b> gelöst": "<b>{n} %</b> resuelto",
+ "Wieder {was}": "Otra vez {was}",
+ "{n} Zeichen": "{n} caracteres",
+ "Rätsel gelöst!": "¡Puzle resuelto!",
+ "Ohne die Lösung zu verraten": "Sin revelar la solución",
+ "Anderes Spiel wählen": "Elegir otro juego",
+ "Pausieren": "Pausar",
+ "Später weiterspielen": "Seguir más tarde",
+ "Beenden": "Terminar",
+ "Zur Startseite, ohne Speichern": "Volver al inicio, sin guardar",
+ "Die Uhr läuft dann weiter": "El reloj sigue entonces",
+ "Bestenliste {name}##Größe": "Récords: {name}",
+ "Neu##Eintrag": "Nuevo"
 }

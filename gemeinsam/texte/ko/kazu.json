@@ -56,17 +56,10 @@
  "Ab Zeile {n} geht es nicht mehr auf": "{n}번째 줄부터는 풀 수 없습니다",
  "Spätestens ab Zeile {n} geht es nicht mehr auf": "늦어도 {n}번째 줄부터는 풀 수 없습니다",
  "Ich prüfe …": "확인하는 중…",
- "Du hast <b>{n} Ziele</b> geschafft ({g}, Stufe {stufe}){tip}.": {
-  "other": "<b>목표 {n}개</b>를 달성했습니다({g}, 난이도 {stufe}){tip}."
- },
- "Diesmal kein Ziel geschafft ({g}, Stufe {stufe}){tip}.": "이번에는 목표를 달성하지 못했습니다({g}, 난이도 {stufe}){tip}.",
  "{n} Ziele": {
   "other": "목표 {n}개"
  },
  "Neues Rennen": "새 도전",
- "Alle Ziele erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 목표 달성({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
- "Ziel {ziel} erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "목표 {ziel} 달성({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
- "{g} mit {zahlen}": "{g}, {zahlen}",
  "Mit dem Ergebnis gleich weiterrechnen": "결과로 바로 이어서 계산",
  "Du nimmst zwei Zahlen und wählst plus, minus, mal oder geteilt. Aus beiden wird eine neue Zahl, mit der du weiterrechnest.": "숫자 두 개를 골라 더하기, 빼기, 곱하기, 나누기 중 하나를 고릅니다. 둘이 새 숫자가 되고 그것으로 계속 계산합니다.",
  "Jede Zahl zählt nur einmal, auch jedes Zwischenergebnis. Zahlen dürfen übrig bleiben.": "숫자마다, 중간 결과도 한 번씩만 쓸 수 있습니다. 숫자가 남아도 됩니다.",

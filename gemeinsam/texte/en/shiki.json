@@ -26,7 +26,6 @@
  "Du suchst zwei Gleichungen gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Auf jedem Brett ist in jeder Zeile genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um ein Zeichen selbst durchzustreichen.": "You look for two equations at once. Every guess counts for both boards, and a solved board is finished. In return you have one extra guess. On each board, exactly one tile in every row has the wrong color. The app only reveals which one at the end (dashed). That is why the keyboard stays uncolored. Press and hold a key to cross out a character yourself.",
  "Die Gleichung steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Gleichungen ihrer Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Zeichen bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Zeichen gesperrt. Ist ein Zeichen in einem Tipp einmal farbig und einmal grau, darf es nur so oft vorkommen, wie es farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "The equation isn’t fixed at the beginning. After every guess the app chooses the colors so that as many equations of its list as possible remain. The top right shows how many are still possible. You win when only your guess fits. Everything from Hard Mode applies: green characters stay in place, amber ones must appear again. In addition, gray characters are blocked. If a character is colored once and gray once in a guess, it may only appear as often as it was colored. A guess that doesn’t do this is not accepted.",
  "Andere Gleichungen": "Different equations",
- "{n} Zeichen": "{n} characters",
  "geteilt durch": "divided by",
  "gleich": "equals",
  "hoch zwei": "squared",
@@ -47,19 +46,11 @@
  "Antippen zeigt die gelösten Gleichungen": "Tap to see the solved equations",
  "Antippen zeigt alle Gleichungen": "Tap to see all equations",
  "Gleichung des Tages {d} ({n} Zeichen)": "Equation of the Day {d} ({n} characters)",
- "{n} Gleichungen gelöst": {
-  "one": "{n} equation solved",
-  "other": "{n} equations solved"
- },
  "Keine Gleichung gelöst": "No equation solved",
  "Die letzte Gleichung war {secret}": "The last equation was {secret}",
  "{n} Gleichungen": {
   "one": "{n} equation",
   "other": "{n} equations"
- },
- "Alle {k} Gleichungen in {n} Versuchen": {
-  "one": "All {k} equations in {n} guess",
-  "other": "All {k} equations in {n} guesses"
  },
  "Die gesuchten Gleichungen waren": "The equations were",
  "Die gesuchte Gleichung war": "The equation was",

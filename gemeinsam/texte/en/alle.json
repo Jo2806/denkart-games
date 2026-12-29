@@ -485,14 +485,11 @@
   "one": "with {n} hint",
   "other": "with {n} hints"
  },
- "Geschafft!": "Well done!",
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.": "Daily puzzle of {d} ({v}) solved in <b>{t}</b>{tip}.",
  "Serie: {n} Tage in Folge.": {
   "one": "Streak: {n} day.",
   "other": "Streak: {n} days in a row."
  },
  "Gewertet wird nur die erste Lösung des Tages.": "Only the first solution of the day counts.",
- "Neuer Highscore": "New high score",
  "Platz {n}": "Rank {n}",
  "Neues Rätsel": "New puzzle",
  "Zur Startseite": "Back to start",
@@ -600,10 +597,7 @@
  "Hilfe": "Help",
  "Statistik dieser Spielvariante": "Statistics for this variant",
  "Spiel verlassen?": "Leave the game?",
- "Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.": "If you pause, you can continue later. If you end the game, your progress is lost.",
- "Spiel beenden": "End game",
  "Zurück zum Spiel": "Back to the game",
- "Spiel abbrechen": "Quit game",
  "Pause": "Paused",
  "Was ein Tipp einträgt": "What a hint fills in",
  "Tipp": "Hint",
@@ -632,7 +626,6 @@
  "Mit den roten Befehlen geht es nicht mehr auf": "It can’t be solved with the red commands",
  "Bisher stimmt alles, es geht noch auf": "All correct so far, it can still be solved",
  "Du hast noch keinen Zug gemacht": "You haven’t made a move yet",
- "Rätsel gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Puzzle solved ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "nimmt die letzte Änderung zurück.": "takes back the last change.",
  "Andere Vorgaben": "Different givens",
  "Rechnen": "Calculation",
@@ -644,7 +637,6 @@
  "hoch": "up",
  "runter": "down",
  "Start": "Start",
- "Platz {rank}": "Rank {rank}",
  "Sehen, was schon zusammenhängt": "See what is already connected",
  "Du kommst mit Abzählen ans Ziel.": "You can get there by counting.",
  "Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.": "You will get stuck several times and have to think one step ahead each time.",
@@ -864,10 +856,6 @@
  "Leider verloren": "Sorry, you lost",
  "Alle {n} Muster gefunden": "All {n} patterns found",
  "Letzte Chance genutzt": "Last chance taken",
- "Gelöst in {n} Versuchen": {
-  "one": "Solved in {n} guess",
-  "other": "Solved in {n} guesses"
- },
  "Serie: {n} Tage": {
   "one": "Streak: {n} day",
   "other": "Streak: {n} days"
@@ -875,7 +863,6 @@
  "Gestrichelt: die gelogene Kachel jeder Zeile": "Dashed: the false tile in each row",
  "Ergebnis teilen": "Share result",
  "Neue Runde": "New round",
- "Spielbrett ansehen": "View board",
  "▲ Ergebnis": "▲ Result",
  "Ocker": "Amber",
  "Farben lesen": "Read the colors",
@@ -923,5 +910,18 @@
  "Verdeckt": "Hidden",
  "Hinter jedem ? steckt eine Ziffer": "There is a digit behind every ?",
  "Übrig": "Left Over",
- "Ein paar Ziffern bleiben übrig": "A few digits are left over"
+ "Ein paar Ziffern bleiben übrig": "A few digits are left over",
+ "<b>{n} %</b> gelöst": "<b>{n}%</b> solved",
+ "Wieder {was}": "{was} again",
+ "{n} Zeichen": "{n} characters",
+ "Rätsel gelöst!": "Puzzle solved!",
+ "Ohne die Lösung zu verraten": "Without giving away the answer",
+ "Anderes Spiel wählen": "Choose another game",
+ "Pausieren": "Pause",
+ "Später weiterspielen": "Continue later",
+ "Beenden": "End game",
+ "Zur Startseite, ohne Speichern": "Back to start, without saving",
+ "Die Uhr läuft dann weiter": "The clock then keeps running",
+ "Bestenliste {name}##Größe": "High scores: {name}",
+ "Neu##Eintrag": "New"
 }

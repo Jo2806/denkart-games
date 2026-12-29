@@ -12,21 +12,6 @@
   "one": "{n} pareja anotada no va junta",
   "other": "{n} parejas anotadas no van juntas"
  },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Puzle del día del {d} ({v}) resuelto en <b>{t}</b> con {n} pista.",
-  "other": "Puzle del día del {d} ({v}) resuelto en <b>{t}</b> con {n} pistas."
- },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.": "Puzle del día del {d} ({v}) resuelto en <b>{t}</b>.",
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Solo queda el solitario ({wo}, nivel {stufe}) en <b>{t}</b> con {n} pista.",
-  "other": "Solo queda el solitario ({wo}, nivel {stufe}) en <b>{t}</b> con {n} pistas."
- },
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.": "Solo queda el solitario ({wo}, nivel {stufe}) en <b>{t}</b>.",
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "El tablero está vacío ({wo}, nivel {stufe}) en <b>{t}</b> con {n} pista.",
-  "other": "El tablero está vacío ({wo}, nivel {stufe}) en <b>{t}</b> con {n} pistas."
- },
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.": "El tablero está vacío ({wo}, nivel {stufe}) en <b>{t}</b>.",
  "Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.": "Dos números se ven cuando están en la misma fila o columna y entre ellos solo hay casillas vacías.",
  "Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.": "Cada pareja que desaparece deja el paso libre a otras. Por eso importa el orden.",
  "<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.": "<b>Conseguido:</b> no queda ningún número. Si quedan algunos, vuelve unos pasos atrás con Deshacer.",

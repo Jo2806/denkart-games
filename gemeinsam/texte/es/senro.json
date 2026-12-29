@@ -20,7 +20,6 @@
  "Hier liegt auf jeden Fall ein Gleis. Wähle eine Form": "Aquí seguro que hay vía. Elige una forma",
  "Diese Form würde aus dem Feld führen": "Esta forma saldría del tablero",
  "Gleis ergänzt": "Vía añadida",
- "Freie Fahrt! Die Strecke steht ({wo}, Stufe {stufe}), gebaut in <b>{t}</b>{tip}.": "¡Vía libre! La línea está lista ({wo}, nivel {stufe}), construida en <b>{t}</b>{tip}.",
  "In jedes Feld passt ein Stück Gleis: gerade oder als Kurve. Felder, die das Gleis nicht braucht, bleiben leer.": "En cada casilla cabe un trozo de vía, recto o en curva. Las casillas que la vía no necesita quedan vacías.",
  "Die Zahl am Rand sagt, auf wie vielen Feldern ihrer Zeile oder Spalte Gleis liegt. A und B zählen mit.": "El número del borde dice en cuántas casillas de su fila o columna hay vía. A y B también cuentan.",
  "Das Gleis kreuzt und verzweigt sich nicht. Einige Stücke liegen schon da.": "La vía no se cruza ni se divide. Algunas piezas ya están puestas.",

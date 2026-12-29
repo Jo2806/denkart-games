@@ -1,0 +1,36 @@
+/* ---- Dialogs (Jo, 2026-12-29): "Spiel verlassen?", "Pause" and the result of a game, from gemeinsam/dialoge/, put in by einbauen.py. Do not change it here ---- */
+#pz{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center}#pz[hidden],#pz #pzh[hidden],#pz #pzh:not([hidden])~.dlg,#pz.wait>.dlg.dlg{display:none}
+:is(#pz,#mo,#modal) .dlg{--dl-k:var(--gs-key,#34353a);--dl-r:#8a4a4a;--dl-rt:#e39a94;position:relative;box-sizing:border-box;flex:none;display:flex;flex-direction:column;width:min(350px,calc(100% - 16px));max-width:350px;max-height:100%;margin:auto;padding:0 16px 16px;border:1px solid var(--gs-lq);border-radius:28px;overflow:hidden;background:var(--gs-bar);color:var(--gs-tx);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);font-family:Geist,system-ui,sans-serif}
+#pz .dlg{max-height:none}#modal:has(.dlg){align-items:center;padding:calc(var(--st) + 8px) 8px calc(var(--bp) + var(--gapb,0px) + 12px)}
+html.lt :is(#pz,#mo,#modal) .dlg{--dl-r:#b3402f;--dl-rt:#a83526;--dl-k:#f0f1f4;box-shadow:0 14px 40px rgba(20,22,30,.25)}html.hc :is(#pz,#mo,#modal) .dlg{--dl-r:#b3322a;--dl-rt:#a3231b;--dl-k:#fff;border:2px solid #000}
+.dlg *{box-sizing:border-box}.dlg svg{display:block;flex:none}.dlg button{margin:0;border:0;font-family:inherit;color:inherit;cursor:pointer}.dlg button:focus-visible{outline:2px solid var(--gs-ln);outline-offset:-3px}
+/* Picture at the top */
+.dlg .dlh{flex:none;margin:0 -16px 10px;overflow:hidden}.dlg .dlh>svg{width:100%;height:auto}.dlg .dlh .mzt{display:block;width:104px;height:104px;margin:0}
+.dlg .dlh.pic{position:relative}.dlg .dlh.pic .mzt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px}
+.dlg .dlx{position:absolute;z-index:3;right:6px;top:6px;width:44px;height:44px;padding:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--gs-md)}.dlg .dlx svg{width:34px;height:34px;padding:7px;border-radius:50%;background:color-mix(in srgb,var(--gs-bar) 70%,transparent)}html.hc .dlg .dlx svg{border:2px solid #000;padding:5px;color:#000}
+.dlg h3{flex:none;margin:0;font-size:22px;font-weight:650;line-height:1.2;letter-spacing:-.01em;color:var(--gs-tx);text-wrap:balance}
+.dlg p{flex:none;margin:4px 0 0;font-size:14.5px;line-height:1.35;color:var(--gs-md);text-wrap:balance}.dlg p b,.dlg p b[style]{font-weight:700;color:var(--gs-g)!important}.dlg p.s{font-size:13.5px;color:var(--gs-dim)}
+.dlg small{display:block;margin-top:2px;font:500 12.5px/1.3 Geist,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--gs-dim)}
+/* The choices: one list with hair lines */
+.dlg .dll{flex:none;margin-top:14px;border-radius:20px;overflow:hidden;background:var(--dl-k);box-shadow:inset 0 0 0 1px var(--gs-lq)}
+.dlg .dll button{position:relative;display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:60px;padding:6px 34px 6px 10px;border-radius:0;background:none;box-shadow:none;text-align:left;font-size:16.5px;line-height:1.25}.dlg .dll button+button{border-top:1px solid var(--gs-lq)}.dlg .dll button[hidden]{display:none}
+.dlg .dll button::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:2.2px 2.2px 0 0;border-radius:1.5px;transform:rotate(45deg);opacity:.55}.dlg .dll button:active{background:color-mix(in srgb,var(--gs-m) 20%,transparent)}
+.dlg .dll i{flex:none}.dlg .dll span{flex:1;min-width:0}.dlg .dll b{display:block;font-weight:600}.dlg .dll #pzx b,.dlg .dll #pzhx b{color:var(--dl-rt)}
+html.hc .dlg :is(.dll,.dlb){box-shadow:inset 0 0 0 2px #000}html.hc .dlg .dll button+button{border-top:2px solid #000}html.hc .dlg :is(small,p){color:#000}
+/* Result: own time, high scores, two choices */
+.dlg .dlt{flex:none;margin-top:4px;font-size:42px;font-weight:700;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gs-g);overflow-wrap:anywhere}.dlg .dlt.w{letter-spacing:.02em;padding:2px 0}.dlg .dlt .no{color:var(--dl-rt)}
+.dlg .dlb{flex:0 1 auto;min-height:118px;display:flex;flex-direction:column;margin-top:12px;border-radius:20px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--gs-lq);text-align:left}
+.dlg .dlb>div:first-child{flex:none;padding:9px 14px 8px;background:color-mix(in srgb,var(--gs-m) 13%,transparent)}.dlg .dlb>div:first-child>b{display:block;font-size:18px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--gs-g)}.dlg .dlb small{margin-top:1px}
+.dlg .dls{position:relative;flex:0 1 auto;min-height:0;max-height:158px;overflow-y:auto;overscroll-behavior:contain;padding:4px 5px;scrollbar-width:none}.dlg .dls::-webkit-scrollbar{display:none}
+.dlg .dls.dn{-webkit-mask:linear-gradient(#000 78%,#0003);mask:linear-gradient(#000 78%,#0003)}.dlg .dls.up{-webkit-mask:linear-gradient(#0003,#000 22%);mask:linear-gradient(#0003,#000 22%)}.dlg .dls.up.dn{-webkit-mask:linear-gradient(#0003,#000 22% 78%,#0003);mask:linear-gradient(#0003,#000 22% 78%,#0003)}
+.dlg .dlr{display:flex;align-items:center;gap:9px;width:100%;height:31px;padding:0 9px;border-radius:10px;background:none;text-align:left;font-size:14.5px;color:var(--gs-tx);white-space:nowrap}.dlg .dlr i{flex:none;width:26px;display:flex;justify-content:center;font-style:normal;font-weight:600;font-size:13px;color:var(--gs-dim)}
+.dlg .dlr b{flex:0 1 auto;min-width:62px;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-variant-numeric:tabular-nums}.dlg .dlr b span{color:inherit!important;opacity:.7}.dlg .dlr u{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font-size:12.5px;color:var(--gs-dim)}.dlg .dlr em{flex:none;font-style:normal;font-size:12px;color:var(--gs-dim);font-variant-numeric:tabular-nums}
+.dlg .dlr.hl{background:var(--gs-m);color:var(--gs-mx)}.dlg .dlr.hl :is(i,u,em){color:inherit}.dlg .dlr.hl :is(b,em){font-weight:700}.dlg .dlr.hl svg{filter:drop-shadow(0 0 .6px var(--gs-mx)) drop-shadow(0 0 .6px var(--gs-mx))}html.hc .dlg .dlr:not(.hl) :is(i,u,em){color:#000}
+.dlg .dl0{padding:16px 10px;text-align:center;font-size:13.5px;color:var(--gs-dim)}
+.dlg.res .dll{margin-top:12px}.dlg.res .dll button{min-height:54px}
+@media(max-height:700px){.dlg.res .dlt{font-size:36px}.dlg.res .dlt.w{font-size:inherit}.dlg.res .dll button{min-height:48px;padding-block:3px}.dlg.res .dll small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dlg.res .dlh{margin-bottom:6px}.dlg.res .dlh>svg{margin-block:-8px -6px}.dlg.res .dlh.pic>svg{margin-block:0}.dlg.res .dls{max-height:127px}}
+@media(max-height:600px){.dlg .dlh>svg{margin-top:-10px;margin-bottom:-8px}.dlg .dll{margin-top:10px}.dlg .dll button{min-height:52px}}
+/* The button at the top left: an arrow and the house, so that players see how to leave a game they don't want to finish (Jo, 2026-12-29) */
+.gs-bar .gs-hm{width:62px;gap:5px;border-radius:22px}.gs-bar .gs-hm::before{content:"";flex:none;width:9px;height:9px;margin:0 -1px 0 4px;border:solid currentColor;border-width:0 0 3px 3px;border-radius:1.5px;transform:rotate(45deg)}
+@media(max-height:700px){.gs-bar .gs-hm{width:54px}}@media(max-width:350px){.gs-bar .gs-hm{width:50px;gap:2px}}
+/* ---- End of the dialogs ---- */

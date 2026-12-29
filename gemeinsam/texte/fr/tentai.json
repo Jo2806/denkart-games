@@ -8,7 +8,6 @@
  "Ziehe von einem Stern aus": "Glisse à partir d’une étoile",
  "Falsches Feld entfernt": "Case fausse retirée",
  "Feld ergänzt": "Case ajoutée",
- "Alle Galaxien gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Toutes les galaxies trouvées ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Von jedem Stern aus nimmst du Feld für Feld dazu. So wächst seine Galaxie, bis sie an die anderen stößt.": "À partir de chaque étoile, tu ajoutes les cases une à une. Sa galaxie grandit ainsi jusqu’à toucher les autres.",
  "Eine Galaxie hängt immer zusammen. Auf den Kopf gestellt sieht sie genauso aus: Zu jedem Feld gehört auch das Feld genau gegenüber vom Stern.": "Une galaxie est toujours d’un seul tenant. Retournée tête en bas, elle reste identique : à chaque case correspond aussi la case exactement opposée par rapport à l’étoile.",
  "<b>Geschafft:</b> Jedes Feld gehört zu einer Galaxie, keines bleibt übrig.": "<b>Réussi :</b> chaque case appartient à une galaxie, aucune ne reste.",

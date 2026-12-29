@@ -2,8 +2,6 @@
  "<b>{ok}</b> von {n} Computern": "<b>{ok}</b> of {n} computers",
  "Dieses Feld ist festgeschraubt": "This cell is screwed down",
  "Feld richtig gedreht und gesperrt": "Cell turned correctly and locked",
- "Beide Netze stehen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Both networks are complete ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
- "Das Netz steht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "The network is complete ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Drehe die verdrehten Kabelstücke, bis jeder Computer mit dem Server verbunden ist.": "Turn the twisted pieces of cable until every computer is connected to the server.",
  "Auf jedem Feld liegt ein Stück Kabel. Du kannst es nur drehen, nicht verschieben.": "There is a piece of cable in every cell. You can only turn it, not move it.",
  "Jedes Kabelende muss auf ein anderes treffen. Keines endet im Leeren oder am Rand, und die Kabel bilden keinen Kreis.": "Every cable end must meet another. None ends in nothing or at the edge, and the cables don’t form a loop.",

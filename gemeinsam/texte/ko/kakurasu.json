@@ -17,7 +17,6 @@
  "Diese Summe ist verdeckt": "이 합계는 가려져 있습니다",
  "Gewicht gesetzt": "추를 놓았습니다",
  "Hier bleibt es leer": "여기는 비어 있습니다",
- "Alle Summen stimmen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 합계가 맞습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Fehlenden Rest im Ring anzeigen": "남은 값을 고리에 표시",
  "Die Zahlen oben und links sagen, wie viel ein Gewicht zählt: für die Summe seiner Zeile die Zahl über seiner Spalte, für die Summe seiner Spalte die Zahl vor seiner Zeile.": "위와 왼쪽의 숫자는 추 하나가 얼마로 세어지는지 알려 줍니다. 가로줄 합계에는 세로줄 위의 숫자, 세로줄 합계에는 가로줄 앞의 숫자를 씁니다.",
  "Jedes Gewicht zählt also zweimal, einmal nach rechts und einmal nach unten. Rechts und unten stehen die Summen, die herauskommen müssen.": "그래서 추마다 두 번, 오른쪽으로 한 번 아래로 한 번 셉니다. 오른쪽과 아래에는 나와야 할 합계가 있습니다.",

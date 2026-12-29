@@ -2,8 +2,6 @@
  "<b>{ok}</b> von {n} Computern": "<b>{ok}</b> ordinateurs sur {n}",
  "Dieses Feld ist festgeschraubt": "Cette case est vissée",
  "Feld richtig gedreht und gesperrt": "Case bien tournée et verrouillée",
- "Beide Netze stehen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Les deux réseaux sont prêts ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
- "Das Netz steht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Le réseau est prêt ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Drehe die verdrehten Kabelstücke, bis jeder Computer mit dem Server verbunden ist.": "Tourne les morceaux de câble jusqu’à ce que chaque ordinateur soit relié au serveur.",
  "Auf jedem Feld liegt ein Stück Kabel. Du kannst es nur drehen, nicht verschieben.": "Sur chaque case se trouve un morceau de câble. Tu peux seulement le tourner, pas le déplacer.",
  "Jedes Kabelende muss auf ein anderes treffen. Keines endet im Leeren oder am Rand, und die Kabel bilden keinen Kreis.": "Chaque bout de câble doit en rencontrer un autre. Aucun ne finit dans le vide ou au bord, et les câbles ne forment pas de boucle.",

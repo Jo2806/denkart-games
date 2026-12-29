@@ -11,18 +11,6 @@
  "{n} vorgemerkte Paare gehören nicht zusammen": {
   "other": "표시해 둔 짝 {n}개가 서로 맞지 않습니다"
  },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.": {
-  "other": "{d} 오늘의 퍼즐({v}) 해결, 시간 <b>{t}</b> (힌트 {n}개)."
- },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.": "{d} 오늘의 퍼즐({v}) 해결, 시간 <b>{t}</b>.",
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "other": "외톨이만 남았습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b> (힌트 {n}개)."
- },
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.": "외톨이만 남았습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>.",
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "other": "판을 비웠습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b> (힌트 {n}개)."
- },
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.": "판을 비웠습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>.",
  "Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.": "같은 가로줄이나 세로줄에 있고 사이에 빈칸만 있으면 두 숫자는 서로 보입니다.",
  "Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.": "짝이 사라질 때마다 다른 숫자의 길이 열립니다. 그래서 순서가 중요합니다.",
  "<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.": "<b>완성:</b> 남은 숫자가 없습니다. 남는 것이 있으면 ‘되돌리기’로 몇 단계 돌아가세요.",

@@ -35,16 +35,10 @@
  "Antippen zeigt die gelösten Wörter": "タップすると当てたことばを表示",
  "Antippen zeigt alle Wörter": "タップするとすべてのことばを表示",
  "Wort des Tages {d} ({n} Buchstaben)": "今日のことば {d}（{n}文字）",
- "{n} Wörter gelöst": {
-  "other": "{n}語正解"
- },
  "Kein Wort gelöst": "正解なし",
  "Das letzte Wort war {secret}": "最後のことば：{secret}",
  "{n} Wörter": {
   "other": "{n}語"
- },
- "Alle {k} Wörter in {n} Versuchen": {
-  "other": "{k}語すべてを{n}回で正解"
  },
  "Die gesuchten Wörter waren": "答えは次のとおりでした",
  "Das gesuchte Wort war": "答えは次のとおりでした",

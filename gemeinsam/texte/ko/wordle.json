@@ -35,16 +35,10 @@
  "Antippen zeigt die gelösten Wörter": "탭하면 맞힌 단어가 보입니다",
  "Antippen zeigt alle Wörter": "탭하면 모든 단어가 보입니다",
  "Wort des Tages {d} ({n} Buchstaben)": "오늘의 단어 {d} ({n}글자)",
- "{n} Wörter gelöst": {
-  "other": "단어 {n}개 맞힘"
- },
  "Kein Wort gelöst": "맞힌 단어 없음",
  "Das letzte Wort war {secret}": "마지막 단어: {secret}",
  "{n} Wörter": {
   "other": "단어 {n}개"
- },
- "Alle {k} Wörter in {n} Versuchen": {
-  "other": "단어 {k}개를 시도 {n}번에 모두 맞힘"
  },
  "Die gesuchten Wörter waren": "정답 단어들은",
  "Das gesuchte Wort war": "정답 단어는",

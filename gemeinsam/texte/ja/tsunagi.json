@@ -2,8 +2,6 @@
  "<b>{ok}</b> von {n} Computern": "コンピューター{n}台中<b>{ok}</b>",
  "Dieses Feld ist festgeschraubt": "このマスは固定されています",
  "Feld richtig gedreht und gesperrt": "マスを正しく回してロックしました",
- "Beide Netze stehen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "2つのネットワークがつながりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
- "Das Netz steht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "ネットワークがつながりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Drehe die verdrehten Kabelstücke, bis jeder Computer mit dem Server verbunden ist.": "すべてのコンピューターがサーバーにつながるように、ばらばらに回ったケーブルを回します。",
  "Auf jedem Feld liegt ein Stück Kabel. Du kannst es nur drehen, nicht verschieben.": "どのマスにもケーブルが1つあります。回すだけで、動かすことはできません。",
  "Jedes Kabelende muss auf ein anderes treffen. Keines endet im Leeren oder am Rand, und die Kabel bilden keinen Kreis.": "ケーブルの端は、必ず別の端とつながります。途中や盤面の端で切れることはなく、輪にもなりません。",

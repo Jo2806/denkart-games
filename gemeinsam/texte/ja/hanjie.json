@@ -4,7 +4,6 @@
  "<b>{k}</b> von {n} Zahlen": "数字{n}個中<b>{k}</b>",
  "<b>{k}</b> von {n} Reihen": "{n}列中<b>{k}</b>",
  "Feld ausgemalt": "マスを塗りました",
- "Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "クリア（{wo}、{stufe}）、時間 <b>{t}</b>{tip}。",
  "Jede Zahl steht für einen Block: so viele Felder direkt nebeneinander sind ausgemalt. Links gelten die Zahlen für die Zeile, oben für die Spalte.": "どの数字もかたまりを表し、その数だけマスが続けて塗られます。左の数字は行、上の数字は列のものです。",
  "Stehen mehrere Zahlen an einer Reihe, liegen die Blöcke in dieser Reihenfolge, mit mindestens einem leeren Feld dazwischen. 1 1 heißt also: ein Feld, eine Lücke, noch ein Feld.": "1列に数字がいくつもあるときは、かたまりはその順に並び、間に少なくとも1マスの空きがあります。1 1なら、1マス、空き、また1マスです。",
  "<b>Geschafft:</b> Alle Zahlen stimmen. Dann erscheint das fertige Bild.": "<b>クリア：</b>数字がすべて合うと、絵が完成します。",

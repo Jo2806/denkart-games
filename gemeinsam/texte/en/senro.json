@@ -20,7 +20,6 @@
  "Hier liegt auf jeden Fall ein Gleis. Wähle eine Form": "There is definitely track here. Choose a shape",
  "Diese Form würde aus dem Feld führen": "This shape would lead off the board",
  "Gleis ergänzt": "Track added",
- "Freie Fahrt! Die Strecke steht ({wo}, Stufe {stufe}), gebaut in <b>{t}</b>{tip}.": "All clear! The line is complete ({wo}, level {stufe}), built in <b>{t}</b>{tip}.",
  "In jedes Feld passt ein Stück Gleis: gerade oder als Kurve. Felder, die das Gleis nicht braucht, bleiben leer.": "One piece of track fits in each cell: straight or curved. Cells the track doesn’t need stay empty.",
  "Die Zahl am Rand sagt, auf wie vielen Feldern ihrer Zeile oder Spalte Gleis liegt. A und B zählen mit.": "The number at the edge says how many cells of its row or column hold track. A and B count too.",
  "Das Gleis kreuzt und verzweigt sich nicht. Einige Stücke liegen schon da.": "The track doesn’t cross itself or branch. Some pieces are already there.",

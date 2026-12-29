@@ -8,7 +8,6 @@
  "Ziehe von einem Stern aus": "별에서부터 끄세요",
  "Falsches Feld entfernt": "틀린 칸을 없앴습니다",
  "Feld ergänzt": "칸을 추가했습니다",
- "Alle Galaxien gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 은하를 찾았습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Von jedem Stern aus nimmst du Feld für Feld dazu. So wächst seine Galaxie, bis sie an die anderen stößt.": "별마다 칸을 하나씩 더해 갑니다. 은하는 다른 은하와 맞닿을 때까지 커집니다.",
  "Eine Galaxie hängt immer zusammen. Auf den Kopf gestellt sieht sie genauso aus: Zu jedem Feld gehört auch das Feld genau gegenüber vom Stern.": "은하는 항상 이어져 있습니다. 거꾸로 뒤집어도 똑같이 보입니다. 칸마다 별을 사이에 둔 맞은편 칸도 함께 속합니다.",
  "<b>Geschafft:</b> Jedes Feld gehört zu einer Galaxie, keines bleibt übrig.": "<b>완성:</b> 모든 칸이 은하에 속하고 남는 칸이 없습니다.",

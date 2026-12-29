@@ -6,7 +6,6 @@
  "Weiche gestellt": "スイッチを設定しました",
  "Noch eine Weiche ist falsch": "あと1つのスイッチが間違っています",
  "Noch {n} Weichen sind falsch": "あと{n}個のスイッチが間違っています",
- "Alle Pakete sind da ({x}{g}, {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべてのパケットが届きました（{x}{g}、{mass}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Die Pakete starten oben und laufen auf ihren Linien nach unten. Die Computer stehen unten.": "パケットは上から出て、線に沿って下へ進みます。コンピューターは下にあります。",
  "Jede Karte ist eine Weiche zwischen zwei Linien. Steht sie gerade, bleiben beide Pakete auf ihrer Linie. Ist sie gekreuzt, tauschen sie die Linie.": "カードはどれも、2本の線の間のスイッチです。直進なら、パケットは自分の線のまま進みます。交差なら、線を入れ替えます。",
  "<b>Geschafft:</b> Jedes Paket ist am richtigen Computer, und jeder Buchstabe auf den Linien stimmt.": "<b>クリア：</b>どのパケットも正しいコンピューターに届き、線の上の文字もすべて合えば完成です。",

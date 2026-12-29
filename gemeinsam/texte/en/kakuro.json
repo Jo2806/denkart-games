@@ -19,7 +19,6 @@
  "Widerspruch: ein Produkt stimmt nicht": "Contradiction: a product is wrong",
  "Widerspruch: eine Summe stimmt nicht": "Contradiction: a sum is wrong",
  "Widerspruch: eine Kombination steht zweimal im Rätsel": "Contradiction: a combination appears twice in the puzzle",
- "{x} gelöst ({g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} solved ({g} {mass}, level {stufe}) in <b>{t}</b>{tip}.",
  "Mögliche Kombinationen zeigen": "Show possible combinations",
  "Zeile und Spalte hervorheben": "Highlight row and column",
  "Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.": "In addition, equal digits may not touch diagonally either.",

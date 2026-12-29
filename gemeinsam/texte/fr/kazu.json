@@ -58,19 +58,11 @@
  "Ab Zeile {n} geht es nicht mehr auf": "À partir de la ligne {n}, ce n’est plus possible",
  "Spätestens ab Zeile {n} geht es nicht mehr auf": "Au plus tard à partir de la ligne {n}, ce n’est plus possible",
  "Ich prüfe …": "Vérification …",
- "Du hast <b>{n} Ziele</b> geschafft ({g}, Stufe {stufe}){tip}.": {
-  "one": "Tu as atteint <b>{n} cible</b> ({g}, niveau {stufe}){tip}.",
-  "other": "Tu as atteint <b>{n} cibles</b> ({g}, niveau {stufe}){tip}."
- },
- "Diesmal kein Ziel geschafft ({g}, Stufe {stufe}){tip}.": "Aucune cible cette fois ({g}, niveau {stufe}){tip}.",
  "{n} Ziele": {
   "one": "{n} cible",
   "other": "{n} cibles"
  },
  "Neues Rennen": "Nouvelle course",
- "Alle Ziele erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Toutes les cibles atteintes ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
- "Ziel {ziel} erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Cible {ziel} atteinte ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
- "{g} mit {zahlen}": "{g} avec {zahlen}",
  "Mit dem Ergebnis gleich weiterrechnen": "Continuer directement avec le résultat",
  "Du nimmst zwei Zahlen und wählst plus, minus, mal oder geteilt. Aus beiden wird eine neue Zahl, mit der du weiterrechnest.": "Tu prends deux nombres et choisis plus, moins, fois ou divisé par. Les deux donnent un nouveau nombre avec lequel tu continues.",
  "Jede Zahl zählt nur einmal, auch jedes Zwischenergebnis. Zahlen dürfen übrig bleiben.": "Chaque nombre ne sert qu’une fois, chaque résultat intermédiaire aussi. Il peut rester des nombres.",

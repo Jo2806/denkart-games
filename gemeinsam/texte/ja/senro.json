@@ -20,7 +20,6 @@
  "Hier liegt auf jeden Fall ein Gleis. Wähle eine Form": "ここには必ず線路があります。形を選んでください",
  "Diese Form würde aus dem Feld führen": "この形では盤面の外に出てしまいます",
  "Gleis ergänzt": "線路を追加しました",
- "Freie Fahrt! Die Strecke steht ({wo}, Stufe {stufe}), gebaut in <b>{t}</b>{tip}.": "出発進行！線路が完成しました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "In jedes Feld passt ein Stück Gleis: gerade oder als Kurve. Felder, die das Gleis nicht braucht, bleiben leer.": "どのマスにも、直線かカーブの線路が1つ入ります。線路が通らないマスは空のままです。",
  "Die Zahl am Rand sagt, auf wie vielen Feldern ihrer Zeile oder Spalte Gleis liegt. A und B zählen mit.": "端の数字は、その行や列で線路のあるマスの数です。AとBも数えます。",
  "Das Gleis kreuzt und verzweigt sich nicht. Einige Stücke liegen schon da.": "線路は交差も分岐もしません。いくつかの部分ははじめからあります。",

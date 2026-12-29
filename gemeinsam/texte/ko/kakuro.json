@@ -19,7 +19,6 @@
  "Widerspruch: ein Produkt stimmt nicht": "모순: 곱이 맞지 않습니다",
  "Widerspruch: eine Summe stimmt nicht": "모순: 합계가 맞지 않습니다",
  "Widerspruch: eine Kombination steht zweimal im Rätsel": "모순: 같은 조합이 퍼즐에 두 번 있습니다",
- "{x} gelöst ({g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} 해결({g} {mass}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Mögliche Kombinationen zeigen": "가능한 조합 표시",
  "Zeile und Spalte hervorheben": "가로줄과 세로줄 강조",
  "Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.": "또한 같은 숫자는 대각선으로도 닿으면 안 됩니다.",

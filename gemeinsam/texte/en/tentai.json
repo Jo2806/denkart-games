@@ -8,7 +8,6 @@
  "Ziehe von einem Stern aus": "Drag from a star",
  "Falsches Feld entfernt": "Wrong cell removed",
  "Feld ergänzt": "Cell added",
- "Alle Galaxien gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "All galaxies found ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Von jedem Stern aus nimmst du Feld für Feld dazu. So wächst seine Galaxie, bis sie an die anderen stößt.": "From every star you add cell after cell. Its galaxy grows until it meets the others.",
  "Eine Galaxie hängt immer zusammen. Auf den Kopf gestellt sieht sie genauso aus: Zu jedem Feld gehört auch das Feld genau gegenüber vom Stern.": "A galaxy is always in one piece. It looks the same upside down: for every cell, the cell exactly opposite the star belongs to it too.",
  "<b>Geschafft:</b> Jedes Feld gehört zu einer Galaxie, keines bleibt übrig.": "<b>Done:</b> Every cell belongs to a galaxy, none is left over.",

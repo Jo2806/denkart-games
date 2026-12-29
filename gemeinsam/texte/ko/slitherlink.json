@@ -5,8 +5,6 @@
  "Stücke": "조각",
  "Diese Strecke ist gesperrt": "이 구간은 막혀 있습니다",
  "Wegstück ergänzt": "길 조각을 추가했습니다",
- "Beide Rundwege geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "두 고리가 닫혔습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
- "Rundweg geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "고리가 닫혔습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Zeichne einen einzigen geschlossenen Rundweg von Punkt zu Punkt, bis alle Zahlen stimmen.": "숫자가 모두 맞도록 점과 점을 이어 하나의 닫힌 고리를 그리세요.",
  "Der Weg läuft auf den Linien zwischen den Feldern. Er kreuzt sich nicht, verzweigt sich nicht und hat kein loses Ende.": "길은 칸 사이의 선을 따라갑니다. 교차하지 않고, 갈라지지 않고, 끊어진 끝이 없습니다.",
  "Die Zahl in einem Feld sagt, wie viele seiner Seiten zum Weg gehören. Ein Feld ohne Zahl verrät nichts.": "칸 속 숫자는 그 칸의 변 중 몇 개가 길인지 알려 줍니다. 숫자 없는 칸은 아무것도 알려 주지 않습니다.",

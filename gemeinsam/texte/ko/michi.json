@@ -14,7 +14,6 @@
  "<b>{n}</b> Zahlen": {
   "other": "숫자 <b>{n}</b>개"
  },
- "{x} gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} 해결({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Punkte zeigen mögliche Felder": "가능한 칸을 점으로 표시",
  "Linie verbindet die Zahlen": "숫자를 선으로 잇기",
  "Unterbrochenen Weg rot markieren": "끊어진 길 빨갛게 표시",

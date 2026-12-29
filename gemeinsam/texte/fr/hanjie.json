@@ -4,7 +4,6 @@
  "<b>{k}</b> von {n} Zahlen": "<b>{k}</b> nombres sur {n}",
  "<b>{k}</b> von {n} Reihen": "<b>{k}</b> rangées sur {n}",
  "Feld ausgemalt": "Case coloriée",
- "Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Résolue ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Jede Zahl steht für einen Block: so viele Felder direkt nebeneinander sind ausgemalt. Links gelten die Zahlen für die Zeile, oben für die Spalte.": "Chaque nombre représente un bloc : autant de cases côte à côte sont coloriées. À gauche, les nombres valent pour la ligne, en haut pour la colonne.",
  "Stehen mehrere Zahlen an einer Reihe, liegen die Blöcke in dieser Reihenfolge, mit mindestens einem leeren Feld dazwischen. 1 1 heißt also: ein Feld, eine Lücke, noch ein Feld.": "S’il y a plusieurs nombres pour une rangée, les blocs se suivent dans cet ordre, avec au moins une case vide entre eux. 1 1 veut donc dire : une case, un trou, encore une case.",
  "<b>Geschafft:</b> Alle Zahlen stimmen. Dann erscheint das fertige Bild.": "<b>Réussi :</b> tous les nombres sont justes. L’image terminée apparaît alors.",

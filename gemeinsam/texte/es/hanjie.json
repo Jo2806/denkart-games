@@ -4,7 +4,6 @@
  "<b>{k}</b> von {n} Zahlen": "<b>{k}</b> de {n} números",
  "<b>{k}</b> von {n} Reihen": "<b>{k}</b> de {n} líneas",
  "Feld ausgemalt": "Casilla pintada",
- "Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Resuelto ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Jede Zahl steht für einen Block: so viele Felder direkt nebeneinander sind ausgemalt. Links gelten die Zahlen für die Zeile, oben für die Spalte.": "Cada número representa un bloque: tantas casillas seguidas están pintadas. A la izquierda, los números valen para la fila; arriba, para la columna.",
  "Stehen mehrere Zahlen an einer Reihe, liegen die Blöcke in dieser Reihenfolge, mit mindestens einem leeren Feld dazwischen. 1 1 heißt also: ein Feld, eine Lücke, noch ein Feld.": "Si una línea tiene varios números, los bloques van en ese orden, con al menos una casilla vacía entre ellos. 1 1 significa, pues: una casilla, un hueco, otra casilla.",
  "<b>Geschafft:</b> Alle Zahlen stimmen. Dann erscheint das fertige Bild.": "<b>Conseguido:</b> todos los números se cumplen. Entonces aparece la imagen terminada.",

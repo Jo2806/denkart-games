@@ -5,7 +5,6 @@
  "Auf einem Ring steht keine Lampe": "輪の上にはランプを置けません",
  "Hier ist es schon hell, ein Kreuz ist nicht nötig": "ここはもう明るいので、バツ印は不要です",
  "Lampe gesetzt": "ランプを置きました",
- "Alles ist hell ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべて明るくなりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.": "ランプの光は上下左右に進み、壁か端で止まります。",
  "Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.": "壁の数字は、上下左右ですぐ隣にあるランプの数です。数字のない壁は何も教えてくれません。",
  "<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich.": "<b>クリア：</b>すべて明るく、数字も全部合い、ランプどうしが見えなければ完成です。",

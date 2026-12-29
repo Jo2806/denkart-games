@@ -15,7 +15,6 @@
   "one": "<b>{n}</b> nombre",
   "other": "<b>{n}</b> nombres"
  },
- "{x} gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} résolu ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Punkte zeigen mögliche Felder": "Des points montrent les cases possibles",
  "Linie verbindet die Zahlen": "Une ligne relie les nombres",
  "Unterbrochenen Weg rot markieren": "Marquer en rouge un chemin coupé",

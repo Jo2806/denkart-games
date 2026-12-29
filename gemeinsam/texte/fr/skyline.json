@@ -66,8 +66,6 @@
  "Widerspruch: eine Zahl am Marktplatz stimmt nicht": "Contradiction : un nombre de la place est faux",
  "Widerspruch: eine Zahl am Rand stimmt nicht": "Contradiction : un nombre au bord est faux",
  "Häuser": "Immeubles",
- "{wo} Tippe auf die Stadt, um die Zahlen zu sehen.": "{wo} Touche la ville pour voir les nombres.",
- "Die Stadt steht ({wo}, Stufe {stufe}), gelöst in <b>{t}</b>{tip}.": "La ville est prête ({wo}, niveau {stufe}), résolue en <b>{t}</b>{tip}.",
  "Straßen des Feldes hervorheben": "Surligner les rues de la case",
  "Gleiche Höhen hervorheben": "Surligner les hauteurs identiques",
  "Langes Drücken hebt Höhe hervor": "L’appui long surligne la hauteur",
@@ -108,5 +106,6 @@
  "Du betrachtest beide Enden einer Straße zusammen und vergleichst Straßen miteinander.": "Tu considères ensemble les deux extrémités d’une rue et compares les rues entre elles.",
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "Ta ville du {d}<br>Touche pour fermer",
  "Antippen zeigt die fertige Stadt": "Touche pour voir la ville terminée",
- "Zahl antippen: Blick in die Straße": "Toucher un nombre : regarder dans la rue"
+ "Zahl antippen: Blick in die Straße": "Toucher un nombre : regarder dans la rue",
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "Touche la ville pour voir les nombres."
 }

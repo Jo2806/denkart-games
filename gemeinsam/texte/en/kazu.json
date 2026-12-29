@@ -58,19 +58,11 @@
  "Ab Zeile {n} geht es nicht mehr auf": "From line {n} on it can’t be solved",
  "Spätestens ab Zeile {n} geht es nicht mehr auf": "From line {n} on at the latest it can’t be solved",
  "Ich prüfe …": "Checking …",
- "Du hast <b>{n} Ziele</b> geschafft ({g}, Stufe {stufe}){tip}.": {
-  "one": "You reached <b>{n} target</b> ({g}, level {stufe}){tip}.",
-  "other": "You reached <b>{n} targets</b> ({g}, level {stufe}){tip}."
- },
- "Diesmal kein Ziel geschafft ({g}, Stufe {stufe}){tip}.": "No target reached this time ({g}, level {stufe}){tip}.",
  "{n} Ziele": {
   "one": "{n} target",
   "other": "{n} targets"
  },
  "Neues Rennen": "New race",
- "Alle Ziele erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "All targets reached ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
- "Ziel {ziel} erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Target {ziel} reached ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
- "{g} mit {zahlen}": "{g} with {zahlen}",
  "Mit dem Ergebnis gleich weiterrechnen": "Go on calculating with the result right away",
  "Du nimmst zwei Zahlen und wählst plus, minus, mal oder geteilt. Aus beiden wird eine neue Zahl, mit der du weiterrechnest.": "You take two numbers and choose plus, minus, times or divided by. They become a new number that you go on calculating with.",
  "Jede Zahl zählt nur einmal, auch jedes Zwischenergebnis. Zahlen dürfen übrig bleiben.": "Every number counts only once, every intermediate result too. Numbers may be left over.",
