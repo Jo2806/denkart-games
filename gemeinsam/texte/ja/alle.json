@@ -1065,8 +1065,6 @@
  "Oben auf der Startseite": "スタート画面の上",
  "Unten auf der Startseite": "スタート画面の下",
  "Startknopf": "再生ボタン",
- "Bei „Jetzt spielen“": "「プレイできる」の中",
- "Bei „Jetzt spielen“, sobald es losgeht": "始まると「プレイできる」に表示",
  "Wähle auf der Startseite „Challenge“.": "スタート画面で「チャレンジ」を選びます。",
  "Öffne unten den Kalender „Meine Challenges“.": "下のカレンダー「マイチャレンジ」を開きます。",
  "Verstanden": "わかりました",
@@ -1117,9 +1115,7 @@
  "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "「海流」と「ソナー」と「隠れた数字」の組み合わせ",
  "Erinnerung vor dem Start": "開始前のお知らせ",
  "Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "表示、言語、時計、ズームの設定は、チャレンジを含むすべてのゲームに共通です。",
- "Jetzt spielen": "プレイできる",
  "Kommt noch": "これから",
- "Schon gespielt": "プレイ済み",
  "Gestern": "昨日",
  "beendet": "終了",
  "bis {zeit}": "{zeit}まで",
@@ -1191,5 +1187,17 @@
  "Annehmen und einsteigen": "参加して、途中から始める",
  "Alle starten zusammen in": "全員いっしょに開始するまで",
  "Einladen": "招待する",
- "Erinnern in": "お知らせ"
+ "Erinnern in": "お知らせ",
+ "Einladung von {name}": "{name}さんからの招待",
+ "{zeit} für {spiel}": "{spiel}：{zeit}",
+ "{spiel} beginnt um {zeit}": "{spiel}は{zeit}開始",
+ "Offen": "受付中",
+ "Gespielt": "プレイ済み",
+ "Wartet auf dich": "プレイできる",
+ "Bei „Wartet auf dich“": "「プレイできる」の中",
+ "Bei „Wartet auf dich“, sobald es losgeht": "始まると「プレイできる」に表示",
+ "Du hast noch keine Challenge gespielt.": "まだチャレンジをプレイしていません。",
+ "Challenges warten": {
+  "other": "待っているチャレンジ"
+ }
 }

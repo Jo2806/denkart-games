@@ -1085,8 +1085,6 @@
  "Oben auf der Startseite": "At the top of the start page",
  "Unten auf der Startseite": "At the bottom of the start page",
  "Startknopf": "Play button",
- "Bei „Jetzt spielen“": "Under “Play now”",
- "Bei „Jetzt spielen“, sobald es losgeht": "Under “Play now”, once it begins",
  "Wähle auf der Startseite „Challenge“.": "On the start page, choose “Challenge”.",
  "Öffne unten den Kalender „Meine Challenges“.": "At the bottom, open the calendar “My challenges”.",
  "Verstanden": "Got it",
@@ -1138,9 +1136,7 @@
  "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "Combination of Current, Sonar and Hidden Numbers",
  "Erinnerung vor dem Start": "Reminder before the start",
  "Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "Appearance, language, clock and zoom apply to all games, also in a challenge.",
- "Jetzt spielen": "Play now",
  "Kommt noch": "Coming up",
- "Schon gespielt": "Already played",
  "Gestern": "Yesterday",
  "beendet": "ended",
  "bis {zeit}": "until {zeit}",
@@ -1215,5 +1211,18 @@
  "Annehmen und einsteigen": "Accept and join in",
  "Alle starten zusammen in": "Everyone starts together in",
  "Einladen": "Invite",
- "Erinnern in": "Remind me in"
+ "Erinnern in": "Remind me in",
+ "Einladung von {name}": "Invitation from {name}",
+ "{zeit} für {spiel}": "{zeit} for {spiel}",
+ "{spiel} beginnt um {zeit}": "{spiel} starts at {zeit}",
+ "Offen": "Open",
+ "Gespielt": "Played",
+ "Wartet auf dich": "Waiting for you",
+ "Bei „Wartet auf dich“": "Under “Waiting for you”",
+ "Bei „Wartet auf dich“, sobald es losgeht": "Under “Waiting for you”, once it begins",
+ "Du hast noch keine Challenge gespielt.": "You haven’t played a challenge yet.",
+ "Challenges warten": {
+  "one": "Challenge waiting",
+  "other": "Challenges waiting"
+ }
 }

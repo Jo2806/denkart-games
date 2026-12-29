@@ -1085,8 +1085,6 @@
  "Oben auf der Startseite": "En haut de la page d’accueil",
  "Unten auf der Startseite": "En bas de la page d’accueil",
  "Startknopf": "Bouton de départ",
- "Bei „Jetzt spielen“": "Sous « À jouer »",
- "Bei „Jetzt spielen“, sobald es losgeht": "Sous « À jouer », dès que ça commence",
  "Wähle auf der Startseite „Challenge“.": "Sur la page d’accueil, choisis « Défi ».",
  "Öffne unten den Kalender „Meine Challenges“.": "En bas, ouvre le calendrier « Mes défis ».",
  "Verstanden": "Compris",
@@ -1138,9 +1136,7 @@
  "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "Combinaison de Courant, Sonar et Nombres cachés",
  "Erinnerung vor dem Start": "Rappel avant le début",
  "Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "L’apparence, la langue, l’horloge et le zoom valent pour tous les jeux, aussi dans un défi.",
- "Jetzt spielen": "À jouer",
  "Kommt noch": "À venir",
- "Schon gespielt": "Déjà joués",
  "Gestern": "Hier",
  "beendet": "terminé",
  "bis {zeit}": "fin {zeit}",
@@ -1215,5 +1211,18 @@
  "Annehmen und einsteigen": "Accepter et rejoindre",
  "Alle starten zusammen in": "Tout le monde commence dans",
  "Einladen": "Inviter",
- "Erinnern in": "Me le rappeler dans"
+ "Erinnern in": "Me le rappeler dans",
+ "Einladung von {name}": "Invitation de {name}",
+ "{zeit} für {spiel}": "{zeit} pour {spiel}",
+ "{spiel} beginnt um {zeit}": "{spiel} commence à {zeit}",
+ "Offen": "À jouer",
+ "Gespielt": "Joués",
+ "Wartet auf dich": "À toi de jouer",
+ "Bei „Wartet auf dich“": "Sous « À toi de jouer »",
+ "Bei „Wartet auf dich“, sobald es losgeht": "Sous « À toi de jouer », dès que ça commence",
+ "Du hast noch keine Challenge gespielt.": "Tu n’as encore joué aucun défi.",
+ "Challenges warten": {
+  "one": "Défi en attente",
+  "other": "Défis en attente"
+ }
 }

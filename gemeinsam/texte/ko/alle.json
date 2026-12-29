@@ -1065,8 +1065,6 @@
  "Oben auf der Startseite": "시작 화면 위쪽",
  "Unten auf der Startseite": "시작 화면 아래쪽",
  "Startknopf": "시작 버튼",
- "Bei „Jetzt spielen“": "‘지금 플레이’에 있음",
- "Bei „Jetzt spielen“, sobald es losgeht": "시작되면 ‘지금 플레이’에 표시",
  "Wähle auf der Startseite „Challenge“.": "시작 화면에서 ‘챌린지’를 고르세요.",
  "Öffne unten den Kalender „Meine Challenges“.": "아래의 달력 ‘내 챌린지’를 여세요.",
  "Verstanden": "알겠습니다",
@@ -1117,9 +1115,7 @@
  "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "해류 + 소나 + 가려진 숫자 조합",
  "Erinnerung vor dem Start": "시작 전 알림",
  "Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "화면, 언어, 시계, 확대 설정은 챌린지를 포함한 모든 게임에 적용됩니다.",
- "Jetzt spielen": "지금 플레이",
  "Kommt noch": "예정",
- "Schon gespielt": "플레이 완료",
  "Gestern": "어제",
  "beendet": "종료",
  "bis {zeit}": "{zeit}까지",
@@ -1191,5 +1187,17 @@
  "Annehmen und einsteigen": "수락하고 바로 참여",
  "Alle starten zusammen in": "모두 함께 시작하기까지",
  "Einladen": "초대",
- "Erinnern in": "알림"
+ "Erinnern in": "알림",
+ "Einladung von {name}": "{name}님의 초대",
+ "{zeit} für {spiel}": "{spiel}: {zeit}",
+ "{spiel} beginnt um {zeit}": "{spiel} {zeit} 시작",
+ "Offen": "진행 중",
+ "Gespielt": "플레이 완료",
+ "Wartet auf dich": "지금 플레이",
+ "Bei „Wartet auf dich“": "‘지금 플레이’에 있음",
+ "Bei „Wartet auf dich“, sobald es losgeht": "시작되면 ‘지금 플레이’에 표시",
+ "Du hast noch keine Challenge gespielt.": "아직 플레이한 챌린지가 없습니다.",
+ "Challenges warten": {
+  "other": "대기 중인 챌린지"
+ }
 }
