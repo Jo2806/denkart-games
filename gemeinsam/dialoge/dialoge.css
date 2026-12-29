@@ -6,6 +6,10 @@ html.lt :is(#pz,#mo,#modal) .dlg{--dl-r:#b3402f;--dl-rt:#a83526;--dl-k:#f0f1f4;b
 .dlg *{box-sizing:border-box}.dlg svg{display:block;flex:none}.dlg button{margin:0;border:0;font-family:inherit;color:inherit;cursor:pointer}.dlg button:focus-visible{outline:2px solid var(--gs-ln);outline-offset:-3px}
 /* Picture at the top */
 .dlg .dlh{flex:none;margin:0 -16px 10px;overflow:hidden}.dlg .dlh>svg{width:100%;height:auto}.dlg .dlh .mzt{display:block;width:104px;height:104px;margin:0}
+/* The fireworks above the result go on as long as the window is open: four bursts, a quarter of the time apart, so it is never empty */
+.dfw{animation:dfw 8s linear infinite}.dfw.f0{animation-delay:-2.4s}.dfw.f1{animation-delay:-4.4s}.dfw.f2{animation-delay:-.4s}.dfw.f3{animation-delay:-6.4s}
+@keyframes dfw{0%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.15,.7,.3,1)}14%{opacity:1}45%{opacity:1;transform:scale(1)}70%{opacity:.75;transform:translateY(2px) scale(1.04)}96%,100%{opacity:0;transform:translateY(6px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.dfw{animation:none}}
 .dlg .dlh.pic{position:relative}.dlg .dlh.pic .mzt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px}
 .dlg .dlx{position:absolute;z-index:3;right:6px;top:6px;width:44px;height:44px;padding:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--gs-md)}.dlg .dlx svg{width:34px;height:34px;padding:7px;border-radius:50%;background:color-mix(in srgb,var(--gs-bar) 70%,transparent)}html.hc .dlg .dlx svg{border:2px solid #000;padding:5px;color:#000}
 .dlg h3{flex:none;margin:0;font-size:22px;font-weight:650;line-height:1.2;letter-spacing:-.01em;color:var(--gs-tx);text-wrap:balance}
@@ -25,7 +29,8 @@ html.hc .dlg :is(.dll,.dlb){box-shadow:inset 0 0 0 2px #000}html.hc .dlg .dll bu
 .dlg .dls.dn{-webkit-mask:linear-gradient(#000 78%,#0003);mask:linear-gradient(#000 78%,#0003)}.dlg .dls.up{-webkit-mask:linear-gradient(#0003,#000 22%);mask:linear-gradient(#0003,#000 22%)}.dlg .dls.up.dn{-webkit-mask:linear-gradient(#0003,#000 22% 78%,#0003);mask:linear-gradient(#0003,#000 22% 78%,#0003)}
 .dlg .dlr{display:flex;align-items:center;gap:9px;width:100%;height:31px;padding:0 9px;border-radius:10px;background:none;text-align:left;font-size:14.5px;color:var(--gs-tx);white-space:nowrap}.dlg .dlr i{flex:none;width:26px;display:flex;justify-content:center;font-style:normal;font-weight:600;font-size:13px;color:var(--gs-dim)}
 .dlg .dlr b{flex:0 1 auto;min-width:62px;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-variant-numeric:tabular-nums}.dlg .dlr b span{color:inherit!important;opacity:.7}.dlg .dlr u{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font-size:12.5px;color:var(--gs-dim)}.dlg .dlr em{flex:none;font-style:normal;font-size:12px;color:var(--gs-dim);font-variant-numeric:tabular-nums}
-.dlg .dlr.hl{background:var(--gs-m);color:var(--gs-mx)}.dlg .dlr.hl :is(i,u,em){color:inherit}.dlg .dlr.hl :is(b,em){font-weight:700}.dlg .dlr.hl svg{filter:drop-shadow(0 0 .6px var(--gs-mx)) drop-shadow(0 0 .6px var(--gs-mx))}html.hc .dlg .dlr:not(.hl) :is(i,u,em){color:#000}
+/* The cup of the new entry stands on a dark tile: silver, gold and bronze are lost on the gold of the row (Jo, 2026-12-29) */
+.dlg .dlr.hl{background:var(--gs-m);color:var(--gs-mx)}.dlg .dlr.hl :is(i,u,em){color:inherit}.dlg .dlr.hl :is(b,em){font-weight:700}.dlg .dlr.hl i:has(svg){height:27px;align-items:center;margin-left:-5px;width:31px;border-radius:8px;background:#1b1c1e}html.hc .dlg .dlr:not(.hl) :is(i,u,em){color:#000}
 .dlg .dl0{padding:16px 10px;text-align:center;font-size:13.5px;color:var(--gs-dim)}
 .dlg.res .dll{margin-top:12px}.dlg.res .dll button{min-height:54px}
 @media(max-height:700px){.dlg.res .dlt{font-size:36px}.dlg.res .dlt.w{font-size:inherit}.dlg.res .dll button{min-height:48px;padding-block:3px}.dlg.res .dll small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dlg.res .dlh{margin-bottom:6px}.dlg.res .dlh>svg{margin-block:-8px -6px}.dlg.res .dlh.pic>svg{margin-block:0}.dlg.res .dls{max-height:127px}}
