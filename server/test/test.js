@@ -63,6 +63,13 @@ try {
   ok("closed: who is not ready stays open", () => { assert.equal(o.b.state, "over"); assert.equal(o.b.players.find(p => p.name === "Lea").st, "open"); });
   await sleep(a.b.start + 9000 - Date.now() + 1500); const g = await get(C);
   ok("everything is deleted afterwards", () => assert.equal(g.s, 404));
+  // The smallest thing that looks like a JPEG of w x h
+  const jp = (w, h) => Buffer.from([255, 216, 255, 224, 0, 4, 0, 0, 255, 192, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 17, 0, 255, 217, 0, 0, 0, 0, 0, 0]).toString("base64");
+  // From another address, because the checks above may have used up the invitations of this minute
+  const other = b => get("/v1/new", { method: "POST", headers: { "cf-connecting-ip": "192.0.2.7" }, body: JSON.stringify(b) });
+  const p1 = await other(NEW({ pic: jp(1200, 630) })), p2 = await other(NEW({ pic: jp(600, 630) })), im = async c => { const q = await fetch(U + "/c/" + c + ".jpg"); return [q.status, q.headers.get("content-type"), (await q.arrayBuffer()).byteLength]; };
+  const i1 = await im(p1.b.code), i2 = await im(p2.b.code), g1 = await (await fetch(U + "/c/" + p1.b.code)).text(), g2 = await (await fetch(U + "/c/" + p2.b.code)).text();
+  ok("picture for the preview: only a JPEG of the right size", () => { assert.equal(p1.s, 200); assert.deepEqual(i1, [200, "image/jpeg", 29]); assert.equal(i2[0], 404); assert.equal(p2.s, 200); assert.ok(g1.includes(`og:image" content="${U}/c/${p1.b.code}.jpg`)); assert.ok(!g2.includes("og:image")); });
   const busy = []; for (let i = 0; i < 12; i++) busy.push((await post("/v1/new", NEW({ start: Date.now() + 5e5 }))).s);
   ok("no flood of invitations", () => assert.ok(busy.includes(429)));
   console.log(n + " checks passed");

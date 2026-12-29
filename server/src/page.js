@@ -29,13 +29,15 @@ export function page(req, c, app) {
   const l = (bot || !h) && c && T[c.lang] ? c.lang : lang(h), t = T[l];
   const bad = !c ? t[8] : c.state === "off" ? t[9] : c.state === "over" ? t[10] : "", title = c ? t[0].replace("{n}", () => c.host) : t[8];
   const x = c && words(c, l), what = c ? [x.name, x.mode, x.size, x.level].filter(Boolean).join(" · ") : "";
+  // With the picture the preview says little: who invites, game and period stand in the picture and in the message
+  const pv = !!(c && c.pic && !bad);
   const and = /Android.*Chrome\//.test(ua) && !/SamsungBrowser|EdgA|OPR|; wv\)/.test(ua);
   const n = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(12))));
   const M = c && GAMES[c.game] ? Object.keys(GAMES[c.game].m) : [], at = M.indexOf(c && c.mode);
   const pic = d => { const i = (at + d + M.length) % M.length; return `.p${d + 1}{background-image:url("${app}ueber/arten-${c.game}.webp");background-position:${i / (M.length - 1) * 100}% 0}`; };
   const fan = !bad && at >= 0, u = x ? x.w : () => "";
   const html = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b1c1e"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(what || t[2])}"><meta property="og:site_name" content="Logitopia">
+<title>${esc(title)}</title><meta property="og:title" content="${esc(pv ? t[1] : title)}"><meta property="og:description" content="${esc(pv ? c.until ? t[11].split(/(?<=[.。]) ?/)[0] : t[2] : what || t[2])}"><meta property="og:site_name" content="Logitopia"><meta property="og:type" content="website">${pv ? `<meta property="og:image" content="${new URL(req.url).origin}/c/${c.code}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""}
 <style nonce="${n}">*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 14px 28px;background:#1b1c1e;color:#ece8df;font:16px/1.4 Geist,Inter,system-ui,sans-serif;text-align:center;-webkit-text-size-adjust:100%}main{width:100%;max-width:380px}svg{display:block;flex:none}i{font-style:normal}
 .l{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.04em}.l svg{display:inline-block;height:.56em;width:.545em;margin:0 .03em;vertical-align:-.012em;fill:currentColor}.l i,.g i{color:#c9b17a}
 .b{margin-top:16px;padding:18px 18px 20px;border:1px solid #46474c;border-radius:28px;background:#2d2e31;overflow:hidden}

@@ -934,7 +934,7 @@
  "Datum": "日付",
  "Uhrzeit": "時刻",
  "Einladung teilen": "招待を共有",
- "{name} lädt dich zur Challenge ein: {spiel}, {tag}, {zeit}": "{name}さんからチャレンジへの招待：{spiel}、{tag} {zeit}",
+ "{name} lädt dich zur Challenge ein": "{name}さんからチャレンジへの招待",
  "Einladung zur Challenge": "チャレンジへの招待",
  "Einladung kopiert": "招待をコピーしました",
  "Deine Challenge steht!": "チャレンジができました！",
@@ -1053,7 +1053,7 @@
  "Zeit seit deinem Start": "始めてからの時間",
  "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "開始時に通知が届きます。アプリを閉じていても届きます。",
  "noch {zeit}": "残り{zeit}",
- "{name} lädt dich zur Challenge ein: {spiel}. Du kannst sie spielen, wann du willst: {von} bis {bis}": "{name}さんからチャレンジへの招待：{spiel}。好きな時に遊べます：{von}～{bis}",
+ "Zur Annahme der Einladung folgenden Link klicken:": "招待を受けるには次のリンクをタップ：",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel}・{zeit}までいつでも遊べます。",
  "Öffne unten den Kalender „Challenges“.": "下のカレンダー「チャレンジ」を開きます。",
  "Verstanden": "わかりました",
@@ -1080,5 +1080,6 @@
  "Kopiert": "コピーしました",
  "App installieren": "アプリをインストール",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "この名前は使えません。別の名前を選んでください。",
- "{a} von {b} fertig": "{b}人中{a}人が完了"
+ "{a} von {b} fertig": "{b}人中{a}人が完了",
+ "{zeit} Uhr": "{zeit}"
 }

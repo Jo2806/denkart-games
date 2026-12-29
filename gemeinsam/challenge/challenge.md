@@ -22,3 +22,7 @@ Several players solve the same puzzle at the same time and see each other's time
 ## Only in the installed app (Jo, 2026-12-29)
 
 Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only in the installed app; everywhere else the Challenge half and an invitation open `need()`: code, way into the app, installing. The page behind the link (`server/src/page.js`) leads into the app by the code, because an iPhone never opens a link in an app on the home screen, nor does Firefox on Android; only Chrome on Android gets a button. "Einladung einfügen" in the calendar takes the code out of the clipboard and opens the invitation at once. `einbauen.py` also writes `server/src/spiele.js`, the names of the games and variants for that page: run it after changing `MODES`, a name or a text used there.
+
+## Picture above the link
+
+The app of the inviting player draws a JPEG of 1200 x 630 (`card()` in `challenge.js`: logo, picture of the variant, game, variant, size, level, period; with the name in a speech bubble; Jo's choice, 2026-12-29) and hands it over as `pic`. The server serves it at `/c/CODE.jpg` and names it in the page (`og:image`), so WhatsApp and others show it. Without a picture (old app, no strip loaded) the preview has only words.

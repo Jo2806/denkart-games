@@ -950,7 +950,7 @@
  "Datum": "Date",
  "Uhrzeit": "Heure",
  "Einladung teilen": "Partager l’invitation",
- "{name} lädt dich zur Challenge ein: {spiel}, {tag}, {zeit}": "{name} t’invite à un défi : {spiel}, {tag}, {zeit}",
+ "{name} lädt dich zur Challenge ein": "{name} t’invite à un défi",
  "Einladung zur Challenge": "Invitation à un défi",
  "Einladung kopiert": "Invitation copiée",
  "Deine Challenge steht!": "Ton défi est prêt !",
@@ -1074,7 +1074,7 @@
  "Zeit seit deinem Start": "Temps depuis ton départ",
  "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "Au départ, tu reçois une notification, même si l’appli est fermée.",
  "noch {zeit}": "encore {zeit}",
- "{name} lädt dich zur Challenge ein: {spiel}. Du kannst sie spielen, wann du willst: {von} bis {bis}": "{name} t’invite à un défi : {spiel}. Joue quand tu veux : {von} – {bis}",
+ "Zur Annahme der Einladung folgenden Link klicken:": "Pour accepter l’invitation, touche ce lien :",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel} · Joue quand tu veux jusqu’à {zeit}.",
  "Öffne unten den Kalender „Challenges“.": "En bas, ouvre le calendrier « Défis ».",
  "Verstanden": "Compris",
@@ -1102,5 +1102,6 @@
  "Kopiert": "Copié",
  "App installieren": "Installer l’app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Ce nom n’est pas autorisé. Choisis-en un autre.",
- "{a} von {b} fertig": "{a} sur {b} ont fini"
+ "{a} von {b} fertig": "{a} sur {b} ont fini",
+ "{zeit} Uhr": "{zeit}"
 }
