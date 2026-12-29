@@ -751,5 +751,7 @@
  "Oben auf der Startseite: Spielen, Challenge, Drucken": "スタート画面の上部：遊ぶ・チャレンジ・印刷",
  "Tippe auf „Challenge“, wähle ein Spiel und verschicke die Einladung. Unten im Kalender „Challenges“ findest du alle deine Challenges.": "「チャレンジ」をタップし、ゲームを選んで招待を送ります。下のカレンダー「チャレンジ」に、すべてのチャレンジがあります。",
  "Dieses Spiel als Challenge": "このゲームでチャレンジ",
- "Lade andere zu einem Rätsel ein. Alle lösen dasselbe, und danach seht ihr das Ranking. Wähle dazu auf der Startseite „Challenge“.": "ほかの人をパズルに招待しましょう。全員が同じパズルを解き、そのあと順位が表示されます。スタート画面で「チャレンジ」を選んでください。"
+ "Lade andere zu einem Rätsel ein. Alle lösen dasselbe, und danach seht ihr das Ranking. Wähle dazu auf der Startseite „Challenge“.": "ほかの人をパズルに招待しましょう。全員が同じパズルを解き、そのあと順位が表示されます。スタート画面で「チャレンジ」を選んでください。",
+ "Bilder in „Entdecken“ laden zuverlässiger": "「見つける」の画像が読み込まれやすくなりました",
+ "Bricht das Laden der Bilder zu den Spielvarianten ab, versucht es die App von selbst noch einmal.": "ルールの画像の読み込みが途中で止まっても、アプリが自動でもう一度読み込みます。"
 }
