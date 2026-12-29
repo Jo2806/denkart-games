@@ -726,7 +726,6 @@
  "Langes Drücken hebt Ziffer hervor": "L’appui long surligne le chiffre",
  "Fehler sofort rot markieren": "Marquer aussitôt les erreurs en rouge",
  "Erledigte Notizen blass zeigen": "Estomper les notes déjà réglées",
- "Darstellung und Uhr stellst du auf der Startseite von Logitopia ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.": "L’apparence et l’horloge se règlent sur la page d’accueil de Logitopia. Pendant la partie, touche l’horloge ou le symbole de pause en haut à droite pour faire une pause ou quitter la partie.",
  "weiß": "blanc",
  "schwarz": "noir",
  "Tippe auf ein Feld und dann unten auf die Ziffer.": "Touche une case, puis le chiffre en bas.",
@@ -1113,5 +1112,15 @@
  "App installieren": "Installer l’app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Ce nom n’est pas autorisé. Choisis-en un autre.",
  "{a} von {b} fertig": "{a} sur {b} ont fini",
- "{zeit} Uhr": "{zeit}"
+ "{zeit} Uhr": "{zeit}",
+ "Anthrazit": "Anthracite",
+ "Titan": "Titane",
+ "Saphir": "Saphir",
+ "Smaragd": "Émeraude",
+ "Amethyst": "Améthyste",
+ "Petrol": "Pétrole",
+ "Espresso": "Expresso",
+ "Kontrast": "Contraste",
+ "Dunkel": "Sombre",
+ "Hell": "Clair"
 }

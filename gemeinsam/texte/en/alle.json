@@ -726,7 +726,6 @@
  "Langes Drücken hebt Ziffer hervor": "Long press highlights a digit",
  "Fehler sofort rot markieren": "Mark mistakes in red right away",
  "Erledigte Notizen blass zeigen": "Fade completed notes",
- "Darstellung und Uhr stellst du auf der Startseite von Logitopia ein. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.": "You set the appearance and the clock on the start page of Logitopia. During a game, tap the clock or the pause symbol at the top right to take a break or quit the game.",
  "weiß": "white",
  "schwarz": "black",
  "Tippe auf ein Feld und dann unten auf die Ziffer.": "Tap a cell and then the digit below.",
@@ -1113,5 +1112,15 @@
  "App installieren": "Install app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "This name isn’t allowed. Please choose another one.",
  "{a} von {b} fertig": "{a} of {b} finished",
- "{zeit} Uhr": "{zeit}"
+ "{zeit} Uhr": "{zeit}",
+ "Anthrazit": "Anthracite",
+ "Titan": "Titanium",
+ "Saphir": "Sapphire",
+ "Smaragd": "Emerald",
+ "Amethyst": "Amethyst",
+ "Petrol": "Teal",
+ "Espresso": "Espresso",
+ "Kontrast": "Contrast",
+ "Dunkel": "Dark",
+ "Hell": "Light"
 }
