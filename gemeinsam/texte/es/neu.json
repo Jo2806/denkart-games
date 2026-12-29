@@ -1,4 +1,14 @@
 {
+ "Neues Spiel: Rechenweg": "Juego nuevo: Ruta de cálculo",
+ "Fülle das ganze Spielfeld mit Wegen, die richtige Rechnungen ergeben. 10 Spielvarianten, in der Gruppe Zahlen.": "Llena todo el tablero con caminos que formen cálculos correctos. 10 variantes, en el grupo Números.",
+ "Neue Spiele: Kalkule und Rechenweg": "Juegos nuevos: Cuenta oculta y Ruta de cálculo",
+ "Sie liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm.": "Ahora también están en el collar de perlas, abajo en la pantalla de inicio.",
+ "Neues Spiel: Kalkule": "Juego nuevo: Cuenta oculta",
+ "Neues Spiel": "Juego nuevo",
+ "Finde die versteckte Gleichung. 19 Spielvarianten, 5 bis 10 Zeichen.": "Encuentra la ecuación oculta. 19 variantes, de 5 a 10 caracteres.",
+ "Finde die versteckte Gleichung: Es spielt sich wie Wordle, nur mit Ziffern und Rechenzeichen. 19 Spielvarianten, in der Gruppe Zahlen.": "Encuentra la ecuación oculta: se juega como el juego de palabras, pero con cifras y signos. 19 variantes, en el grupo Números.",
+ "Das Spiel „Rechenweg“ ist da": "Ha llegado el juego Ruta de cálculo",
+ "Ziehe Wege aus richtigen Rechnungen, bis das ganze Feld gefüllt ist. Zehn Spielvarianten, vier Größen, drei Stufen.": "Traza rutas de cálculos correctos hasta llenar todo el tablero. Diez variantes, cuatro tamaños, tres niveles.",
  "Neue Bilder in „Entdecken“": "Nuevas imágenes en «Descubrir»",
  "„Intro ansehen“ und „Was ist neu“ zeigen jetzt Bilder aus den Spielen.": "«Ver la intro» y «Novedades» muestran ahora imágenes de los juegos.",
  "Eigene Rätselbücher drucken": "Imprime tus propios libros de pasatiempos",
@@ -717,5 +727,9 @@
  "Wabennetz": "Panal curvo",
  "Sechsecke, auf vielen liegen zwei Kabel.": "Hexágonos, muchos de ellos con dos cables.",
  "Doppelnetz": "Red doble",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Dos servidores y muchas casillas con dos cables, a veces uno de cada red."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Dos servidores y muchas casillas con dos cables, a veces uno de cada red.",
+ "Kleinerer Server": "Servidor más pequeño",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "El servidor es un poco más pequeño. Así ves mejor por todos los lados qué cables se conectan a él.",
+ "Kleinere Computer": "Ordenadores más pequeños",
+ "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "Los ordenadores también son un poco más pequeños. Así ves mejor sus conexiones."
 }

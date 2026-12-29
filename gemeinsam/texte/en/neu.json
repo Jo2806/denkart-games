@@ -1,4 +1,14 @@
 {
+ "Neues Spiel: Rechenweg": "New game: Number Trail",
+ "Fülle das ganze Spielfeld mit Wegen, die richtige Rechnungen ergeben. 10 Spielvarianten, in der Gruppe Zahlen.": "Fill the whole board with trails that make true equations. 10 variants, in the Numbers group.",
+ "Neue Spiele: Kalkule und Rechenweg": "New games: Math Guess and Number Trail",
+ "Sie liegen jetzt auch in der Perlenkette unten auf dem Startbildschirm.": "They are now also in the string of pearls at the bottom of the start screen.",
+ "Neues Spiel: Kalkule": "New game: Math Guess",
+ "Neues Spiel": "New game",
+ "Finde die versteckte Gleichung. 19 Spielvarianten, 5 bis 10 Zeichen.": "Find the hidden equation. 19 variants, 5 to 10 characters.",
+ "Finde die versteckte Gleichung: Es spielt sich wie Wordle, nur mit Ziffern und Rechenzeichen. 19 Spielvarianten, in der Gruppe Zahlen.": "Find the hidden equation: it plays like the word game, only with digits and operators. 19 variants, in the Numbers group.",
+ "Das Spiel „Rechenweg“ ist da": "The game Number Trail is here",
+ "Ziehe Wege aus richtigen Rechnungen, bis das ganze Feld gefüllt ist. Zehn Spielvarianten, vier Größen, drei Stufen.": "Draw trails of correct calculations until the whole board is full. Ten variants, four sizes, three levels.",
  "Neue Bilder in „Entdecken“": "New pictures in “Discover”",
  "„Intro ansehen“ und „Was ist neu“ zeigen jetzt Bilder aus den Spielen.": "“Watch intro” and “What’s new” now show pictures from the games.",
  "Eigene Rätselbücher drucken": "Print your own puzzle books",
@@ -717,5 +727,9 @@
  "Wabennetz": "Curved Combs",
  "Sechsecke, auf vielen liegen zwei Kabel.": "Hexagons, many of them with two cables.",
  "Doppelnetz": "Double Network",
- "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Two servers, and many cells hold two cables, sometimes one from each network."
+ "Zwei Server, und auf vielen Feldern liegen zwei Kabel, manchmal eins von jedem Netz.": "Two servers, and many cells hold two cables, sometimes one from each network.",
+ "Kleinerer Server": "Smaller server",
+ "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "The server is a little smaller, so you can see more clearly on every side which cables connect to it.",
+ "Kleinere Computer": "Smaller computers",
+ "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "The computers are a little smaller too, so you can see their connections more clearly."
 }

@@ -199,12 +199,23 @@ const kazu={
  kette(G){stein(G,.55,.5,8,{f:INK,c:WHITE});G.tx(1.75,.5,$t("1. Ziel"),.36,{});pfeil(G,.55,1.35,0,1,INK,.3);stein(G,.55,2.3,8);G.tx(1.2,2.3,"+ 5 = 13",.42,{a:"s"})},
  gleich(G){[4,4,4,4].forEach((n,i)=>stein(G,.75+(i%2)*1.5,.75+(i/2|0)*1.5,n,{w:.8}))},
  zeichen(G){G.tx(.25,1.5,"3",.6,{b:1});G.re(.6,1.12,.7,.76,{s:INK,w:.055,r:.12});G.tx(.95,1.5,"·",.7,{b:1});G.tx(1.6,1.5,"4",.6,{b:1});G.tx(1.95,1.5,"= 12",.46,{b:1,a:"s"})}};
-return{sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
+// ---- Rechenweg: T holds the nine cells, W the ways (lists of cells), drawn as light bands
+const wegBand=(G,P,f)=>{for(const[w,c]of[[.78,INK],[.68,f||LITE]])G.po(P,{s:c,w,open:1,cap:1})},rw=(G,T,W,f)=>{gr(G);for(const L of W)wegBand(G,L.map(c=>[c%3+.5,(c/3|0)+.5]));f&&f();const on=new Set(W.flat());[...T].forEach((t,i)=>t!==" "&&dg(G,i%3,i/3|0,t,{z:.56,c:on.has(i)?INK:"#8b8b8b"}))},mau=(G,...L)=>L.forEach(l=>G.ln(...l,.17,fb(RO,INK)));
+const keiro={
+ mal(G){rw(G,"3×274=÷16",[[0,1,2,5,8]])},
+ beide(G){rw(G,"1+3×2=285",[[0,1,2,5,4,3,6]])},
+ verdeckt(G){rw(G,"5+?47=−18",[[0,1,2,5,8]])},
+ mauern(G){rw(G,"4+172=−35",[[0,1,2,5,8]],()=>mau(G,[0,1,2,1],[2,1,2,2]))},
+ luecken(G){rw(G,"2+37 =−45",[[0,1,2,5,8]],()=>G.re(1,1,1,1,{f:DARK}))},
+ uebrig(G){rw(G,"6−2+7=314",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
+ randlos(G){for(let i=1;i<3;i++){G.ln(i,0,i,3,.03,MID);G.ln(0,i,3,i,.03,MID)}for(const l of[[0,0,3,0],[3,0,3,3],[0,3,3,3],[0,0,0,3]])G.ln(...l,.06,INK,[.16,.12]);for(const[w,c]of[[.78,INK],[.68,LITE]]){for(const P of[[[1.5,.5],[3,.5]],[[0,.5],[.5,.5],[.5,2.5]]])G.po(P,{s:c,w,open:1});G.ci(1.5,.5,w/2,{f:c});G.ci(.5,2.5,w/2,{f:c})}[..."12+=7−348"].forEach((t,i)=>dg(G,i%3,i/3|0,t,{z:.56,c:[0,1,2,3,6].includes(i)?INK:"#8b8b8b"}))},
+ waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2],P=[[.5,Y[1]],[1,Y[0]],[2,Y[0]],[2.5,Y[1]],[2,Y[2]],[1.5,Y[1]],[1,Y[2]]];P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.035}));for(const[w,c]of[[.66,INK],[.56,LITE]])G.po(P.slice(0,5),{s:c,w,open:1,cap:1});P.forEach(([x,y],i)=>G.tx(x,y,"2+4=67−"[i],.5,{m:1,c:i<5?INK:"#8b8b8b"}))}};
+return{keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
 // In colour the greys of a picture become the colours that the puzzle itself has. "*": the whole game
 const MF={sudoku:{"*":{"#c9c9c9":GOL,"#e0e0e0":GOL,"#e6e6e6":GOL}},skyline:{sonne:{"#777777":VI},platz:{"#e0e0e0":GOL},diag:{"#e0e0e0":GOL}},michi:{"*":{"#c4c4c4":"#f2c45a"},wegweiser:{"#4a4a4a":BL}},
   kakurasu:{schwer:{"#e0e0e0":GOL},abstand:{"#e0e0e0":GOL}},bruecken:{bojen:{"#8b8b8b":RO},maut:{"#dcdcdc":"#f8d67c"},schiffe:{"#4a4a4a":BL}},slitherlink:{bau:{"#777777":RO},gross:{"#e0e0e0":GOL}},schiffe:{flow:{"#4a4a4a":BL}},
   hanjie:{mosaik:{"#bdbdbd":"#f6d88a"}},akari:{"*":{"#e4e4e4":GOL,"#ededed":GOL,"#c9c9c9":GOL,"#bdbdbd":"#f0bf4c"},dunkel:{"#e4e4e4":GOL,"#9a9a9a":VI}},tentai:{"*":{"#dedede":GOL,"#d6d6d6":GOL,"#f4f4f4":BLL},paar:{"#dedede":GOL,"#777777":BL},gurt:{"#dedede":GOL,"#f4f4f4":BLL,"#4a4a4a":"#80573a"}},
-  to:{"*":{"#c9c9c9":"#f6d88a"}},kazu:{"*":{"#e0e0e0":GOL}}};
+  to:{"*":{"#c9c9c9":"#f6d88a"}},kazu:{"*":{"#e0e0e0":GOL}},keiro:{"*":{"#e0e0e0":GOL}}};
 const motiv3=(G,g,v,x,y,w)=>{const f=MOT[g][v];if(!f)return bildVon(G,g,v,x,y,w,w,0);const n=G.o.length,t=BUNT&&MF[g]&&(MF[g][v]||MF[g]["*"]);G.at(x,y,()=>f(G),w/3);if(t)for(const o of G.o.slice(n))o.forEach((c,i)=>{if(t[c])o[i]=t[c]})};
 // The example puzzle of a variant, in the middle of a room w x h
 const bildVon=(G,g,v,x,y,w,h,sol)=>{const b=BEISPIEL[g][v],D=SPIELE[g],s=D.sz(v)[b[0]],f=D.foot(v,s),k=Math.min(w/f[0],h/f[1]);G.at(x+(w-f[0]*k)/2,y+(h-f[1]*k)/2,()=>D.draw(G,b[1],sol,v,s),k)};

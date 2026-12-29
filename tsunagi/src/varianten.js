@@ -42,11 +42,11 @@ const comps=p=>{const r=radioOf(p);return p.t.map((_,c)=>c).filter(c=>p.t[c].len
 const sLn=d=>'<path class="qn" d="'+d+'"/>',sBx=(x,y,w,h,r)=>'<rect class="qb" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>',
   S_SRV=sBx(-.29,-.37,.58,.74,.07)+sLn("M-.29-.125H.29M-.29 .125H.29")+[-.245,0,.245].map(y=>sLn("M-.17 "+y+"H.02")+'<circle class="qd" cx=".17" cy="'+y+'" r=".04"/>').join(""),
   S_SCR=sBx(-.32,-.31,.64,.44,.06),S_FT='<path class="qb" d="M-.065 .13L-.09 .27H.09L.065 .13Z"/>'+sLn("M-.18 .28H.18"),S_TCK=sLn("M-.12-.09L-.035-.005L.13-.175");
-const S_SMALL=.88;
+const S_SMALL=.77,S_SRVK=.78,S_GLAD=.88; // computers and server leave room for their cables to be seen (Jo, 2026-12-28); a laughing computer stays larger
 // net: number of the net or -1, own: net the computer belongs to (Zwei Netze) or undefined
 const comp=(net,own)=>{const k=net<0?"":" l"+net;return'<g transform="scale('+S_SMALL+')"><g class="q'+(own===undefined?k:" l"+own)+'">'+S_FT+'</g><g class="q'+k+'">'+S_SCR+(net>=0&&(own===undefined||own===net)?S_TCK:"")+"</g></g>"};
 // A laughing computer on the solved board (Jo, 2026-12-27). ink: colour of eyes and mouth. The success animation draws the same face
-const glee=(net,ink)=>'<g transform="scale('+S_SMALL+')"><g class="q l'+net+'">'+S_FT+'</g></g><g class="q l'+net+'"><rect x="-.32" y="-.31" width=".64" height=".44" rx=".06" style="fill:currentColor;stroke:none"/>'+[-1,1].map(s=>'<ellipse cx="'+s*.109+'" cy="-.152" rx=".035" ry=".045" style="fill:'+ink+';stroke:none"/>').join("")+'<path d="M.0905 .0005A.128 .128 0 0 1-.0905 .0005" style="fill:none;stroke:'+ink+';stroke-width:.045;stroke-linecap:round"/></g>';
+const glee=(net,ink)=>'<g transform="scale('+S_GLAD+')"><g class="q l'+net+'">'+S_FT+'</g></g><g class="q l'+net+'"><rect x="-.32" y="-.31" width=".64" height=".44" rx=".06" style="fill:currentColor;stroke:none"/>'+[-1,1].map(s=>'<ellipse cx="'+s*.109+'" cy="-.152" rx=".035" ry=".045" style="fill:'+ink+';stroke:none"/>').join("")+'<path d="M.0905 .0005A.128 .128 0 0 1-.0905 .0005" style="fill:none;stroke:'+ink+';stroke-width:.045;stroke-linecap:round"/></g>';
 const antenna=(net,n)=>'<g class="q'+(net<0?"":" l"+net)+'"><circle class="qb" r=".2"/>'+sLn("M-.28-.16A.32 .32 0 0 0-.28 .16M.28-.16A.32 .32 0 0 1 .28 .16")+'<text class="qt" y=".097">'+n+"</text></g>";
 const padOf=p=>has(p.mode,"randlos")?.32:.06,padMini=p=>has(p.mode,"randlos")?.2:.3;
 let clipN=0;
@@ -77,9 +77,9 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,K=g.K,
     const tr=opt.trn&&opt.trn.get(c),an=wait&&p.sv[c]?' class="rt dr" style="--a:'+(-(p.sv[c]>K/2?p.sv[c]-K:p.sv[c])*360/K)+"deg;--w:"+(.35+wait[c]*.13).toFixed(2)+'s"':tr?' class="rt tn" style="--a:'+(-tr*360/K)+'deg"':"";
     cb+=put(c,"<g"+an+">"+h+"</g>");
     const si=p.srv.indexOf(c);
-    if(si>=0)ic+=put(c,'<g class="q l'+si+'">'+S_SRV+"</g>",mini?1.15:1);
+    if(si>=0)ic+=put(c,'<g class="q l'+si+'" transform="scale('+S_SRVK+')">'+S_SRV+"</g>",mini?1.3:1);
     else if(ra.has(c))ic+=put(c,antenna(L[c][0],ra.get(c)),mini?1.2:1);
-    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":opt.glad&&L[c][0]>=0?glee(L[c][0],opt.glad):comp(L[c][0],own.get(c)),mini?1.3:1);
+    else if(end)ic+=put(c,opt.anim?'<g class="dc" style="--w:'+(.35+wait[c]*.13).toFixed(2)+'s">'+comp(L[c][0],own.get(c))+"</g>":opt.glad&&L[c][0]>=0?glee(L[c][0],opt.glad):comp(L[c][0],own.get(c)),mini?1.45:1);
     if(pr.has(c)){ic+=cell(c,"cp",mini?.08:.06,' stroke-width="'+f(mini?.07:.035)+'"');if(!mini)ic+='<text class="cpt" font-size="'+f(.21)+'" x="'+X(g.P[c][0]-.4)+'" y="'+X(g.P[c][1]-.245)+'">'+String.fromCharCode(65+pr.get(c))+"</text>"}
     if(!show&&fx.has(c))for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])ic+='<circle class="scw" cx="'+X(g.P[c][0]+a*.38)+'" cy="'+X(g.P[c][1]+b*.38)+'" r="'+f(.035)+'"/>';
     else if(!show&&st[c]&LK)ic+='<g transform="translate('+X(g.P[c][0]+(g.hex?.22:.37))+" "+X(g.P[c][1]-(g.hex?.4:.36))+") scale("+u.toFixed(2)+')"><rect class="lok" x="-.07" y="-.02" width=".14" height=".11" rx=".025"/><path class="loh" d="M-.042-.02V-.05A.042 .042 0 0 1 .042-.05V-.02"/></g>'}

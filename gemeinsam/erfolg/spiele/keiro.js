@@ -1,0 +1,3 @@
+// Rechenweg: "Durchgerechnet". A light runs along every way from its first cell to the result, one after another
+const make=()=>{const f=map(E.B.querySelector("svg")),L=st.map(w=>({w,p:poly(w.map(c=>f(G.C[c].x*CS,G.C[c].y*CS)),CS*1.6)})).sort((a,b)=>a.w[0]-b.w[0]),D=Math.min(320,1700/L.length),T=850;
+  return{d:D*L.length+T+900,f(t){L.forEach(({p},i)=>{const u=(t-i*D)/T;if(u<=0)return;const a=1-cl((u-1)/1.05);line(p.cut(0,io(u)*p.n),CS*.62,.3*a,K.g,p.gap);if(u<1.15)comet(p,io(u)*p.n,CS*1.1,CS*.14,cl((1.15-u)/.15));const e=p.P[p.P.length-1];if(u>1)ring(e[0],e[1],mix(CS*.3,CS*.75,out(u-1)),2.2,1-cl(u-1),K.h)})}}};

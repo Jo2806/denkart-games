@@ -1559,5 +1559,91 @@
     ]
    ]
   ]
+ },
+ "keiro": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Rechnungen füllen das ganze Feld",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "mal": {
+    "n": "Mal und Geteilt",
+    "d": "Nur Malnehmen und Teilen",
+    "r": "In diesem Rätsel wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor."
+   },
+   "beide": {
+    "n": "Beide Seiten",
+    "d": "Links und rechts steht eine Rechnung",
+    "r": "Auf beiden Seiten vom Gleichheitszeichen steht eine Rechnung, zum Beispiel 3 + 5 = 2 × 4. Eine einzelne Zahl als Ergebnis zählt hier nicht."
+   },
+   "verdeckt": {
+    "n": "Verdeckt",
+    "d": "Hinter jedem ? steckt eine Ziffer",
+    "r": "Hinter jedem Fragezeichen steckt eine Ziffer. Welche, ergibt sich aus der Rechnung. In einem Weg liegt höchstens ein Fragezeichen. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch."
+   },
+   "mauern": {
+    "n": "Mauern",
+    "d": "Durch rote Mauern führt kein Weg",
+    "r": "Zwischen manchen Feldern steht eine rote Mauer. Dort geht kein Weg hindurch."
+   },
+   "luecken": {
+    "n": "Lücken",
+    "d": "Das Spielfeld hat Löcher",
+    "r": "Dem Spielfeld fehlen Felder. Die Wege müssen um die Löcher herum."
+   },
+   "uebrig": {
+    "n": "Übrig",
+    "d": "Ein paar Ziffern bleiben übrig",
+    "r": "Hier bleiben ein paar Ziffern übrig, die zu keiner Rechnung gehören. Wie viele, steht unter dem Spielfeld. Rechenzeichen bleiben nie übrig."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Über den Rand geht es gegenüber weiter",
+    "r": "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke mit sechs Nachbarn",
+    "r": "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Rechnungen",
+    [
+     "mal",
+     "beide",
+     "verdeckt"
+    ]
+   ],
+   [
+    "Hindernisse",
+    [
+     "mauern",
+     "luecken",
+     "uebrig"
+    ]
+   ],
+   [
+    "Andere Nachbarn",
+    [
+     "randlos",
+     "waben"
+    ]
+   ]
+  ]
  }
 }

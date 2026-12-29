@@ -567,5 +567,18 @@
  "PDF öffnen": "PDF 열기",
  "Zurück zum Hauptmenü": "메인 메뉴로 돌아가기",
  "Rückseiten umdrehen": "뒷면 방향 바꾸기",
- "falls sie auf dem Kopf stehen": "위아래가 거꾸로 나올 때"
+ "falls sie auf dem Kopf stehen": "위아래가 거꾸로 나올 때",
+ "Fülle das Feld mit Rechenwegen.": "판을 계산 길로 채우세요.",
+ "Wege": "길",
+ "Zeichne Wege von Feld zu Feld, nie schräg. Jeder Weg hat 5 bis 9 Felder und ergibt eine richtige Rechnung.": "칸에서 칸으로 길을 그리되 대각선으로는 갈 수 없습니다. 모든 길은 5~9칸이고 올바른 계산이 됩니다.",
+ "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "등호 왼쪽은 계산, 오른쪽은 결과입니다. 곱하기와 나누기를 먼저 계산합니다.",
+ "Alles füllen": "모두 채우기",
+ "Jedes Feld gehört zu genau einem Weg. Manche richtige Rechnung ist ein Köder und gehört nicht zur Lösung.": "모든 칸은 정확히 길 하나에 속합니다. 올바른 계산 중에는 정답이 아닌 미끼도 있습니다.",
+ "{n} Ziffern übrig": {"other": "남는 숫자 {n}개"},
+ "Hier wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "곱하기와 나누기만 나옵니다. 더하기와 빼기는 없습니다.",
+ "In jedem Feld mit Fragezeichen fehlt eine Ziffer. Trage sie ein. In einem Weg liegt höchstens ein Fragezeichen. Durch eine dicke Linie geht kein Weg hindurch.": "물음표가 있는 칸에는 숫자가 빠져 있습니다. 직접 써 넣으세요. 길 하나에는 물음표가 하나까지만 들어갑니다. 길은 굵은 선을 지나갈 수 없습니다.",
+ "Durch eine dicke Linie geht kein Weg hindurch.": "길은 굵은 선을 지나갈 수 없습니다.",
+ "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "어떤 계산에도 들어가지 않는 숫자가 몇 개 남습니다. 몇 개인지는 판 위에 나옵니다. 계산 기호는 절대 남지 않습니다.",
+ "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "판에는 가장자리가 없습니다. 길은 오른쪽으로 나가 왼쪽으로 다시 들어올 수 있고 위아래도 마찬가지입니다. 길은 굵은 선을 지나갈 수 없습니다.",
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "칸은 육각형입니다. 길은 주변 여섯 칸 중 하나로 이어집니다. 길은 굵은 선을 지나갈 수 없습니다."
 }

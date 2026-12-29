@@ -582,5 +582,18 @@
  "PDF öffnen": "Abrir PDF",
  "Zurück zum Hauptmenü": "Volver al menú principal",
  "Rückseiten umdrehen": "Girar los reversos",
- "falls sie auf dem Kopf stehen": "si salen cabeza abajo"
+ "falls sie auf dem Kopf stehen": "si salen cabeza abajo",
+ "Fülle das Feld mit Rechenwegen.": "Llena el tablero de rutas.",
+ "Wege": "Rutas",
+ "Zeichne Wege von Feld zu Feld, nie schräg. Jeder Weg hat 5 bis 9 Felder und ergibt eine richtige Rechnung.": "Dibuja rutas de casilla en casilla, nunca en diagonal. Cada ruta tiene de 5 a 9 casillas y es un cálculo correcto.",
+ "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "A la izquierda del signo igual está el cálculo, a la derecha el resultado. Se respeta la prioridad: primero se calculan por y entre.",
+ "Alles füllen": "Llenar todo",
+ "Jedes Feld gehört zu genau einem Weg. Manche richtige Rechnung ist ein Köder und gehört nicht zur Lösung.": "Cada casilla pertenece a una sola ruta. Algunos cálculos correctos son señuelos y no forman parte de la solución.",
+ "{n} Ziffern übrig": {"one": "sobra {n} cifra", "other": "sobran {n} cifras"},
+ "Hier wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "Aquí solo se multiplica y se divide. No hay más ni menos.",
+ "In jedem Feld mit Fragezeichen fehlt eine Ziffer. Trage sie ein. In einem Weg liegt höchstens ein Fragezeichen. Durch eine dicke Linie geht kein Weg hindurch.": "En cada casilla con signo de interrogación falta una cifra. Escríbela. En una ruta hay como máximo un signo de interrogación. Ninguna ruta atraviesa una línea gruesa.",
+ "Durch eine dicke Linie geht kein Weg hindurch.": "Ninguna ruta atraviesa una línea gruesa.",
+ "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "Sobran unas cuantas cifras que no pertenecen a ningún cálculo. Cuántas son lo pone encima del tablero. Los signos nunca sobran.",
+ "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "El tablero no tiene bordes: una ruta puede salir por la derecha y volver a entrar por la izquierda, y lo mismo arriba y abajo. Ninguna ruta atraviesa una línea gruesa.",
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "Las casillas son hexágonos. Una ruta sigue por una de las seis casillas de alrededor. Ninguna ruta atraviesa una línea gruesa."
 }
