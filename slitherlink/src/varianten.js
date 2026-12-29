@@ -31,6 +31,9 @@ function exP(m){if(m==="daily")m=dType(dKey());if(!EXP[m])for(let k=0;k<20&&!EXP
 const padOf=p=>has(p.mode,"waben")||has(p.mode,"fliesen")?.21:.16;
 const S_SHEEP='<path class="shp" d="M-.2 .08C-.32 .06-.33-.1-.22-.12C-.22-.25-.06-.29 0-.2C.1-.28 .24-.2 .2-.08C.3 0 .24 .13 .12 .12V.25H.05V.13H-.09V.25H-.16V.1Z"/><ellipse class="shf" cx=".21" cy="-.04" rx=".085" ry=".11"/><ellipse class="shp" cx=".22" cy="-.04" rx=".06" ry=".085"/>',
   S_WOLF='<path class="wlf" d="M-.26-.3L-.1-.17H.1L.26-.3L.27-.02L.13 .13L.05 .29H-.05L-.13 .13L-.27-.02Z"/><path class="shf" d="M-.16-.03L-.05 .03L-.13 .05ZM.16-.03L.05 .03L.13 .05ZM-.045 .2H.045L0 .25Z"/>';
+// Solved (Jo, 2026-12-29): the sheep are happy, the wolves annoyed. Both faces are in the solved board, #brd.mood shows the new ones
+const S_GLAD='<path class="shp" d="M-.2 .08C-.32 .06-.33-.1-.22-.12C-.22-.25-.06-.29 0-.2C.1-.28 .24-.2 .2-.08C.3 0 .24 .13 .12 .12V.25H.05V.13H-.09V.25H-.16V.1Z"/><ellipse class="shf" cx=".14" cy="-.05" rx=".175" ry=".17"/><path class="shp" d="M0-.12Q-.09-.14-.08-.06Q-.03-.03 .02-.06ZM.28-.12Q.37-.14 .36-.06Q.31-.03 .26-.06Z"/><ellipse class="shp" cx=".14" cy="-.05" rx=".145" ry=".14"/><path class="shm" d="M.045-.06q.035-.06 .07 0M.165-.06q.035-.06 .07 0M.075 .005q.065 .07 .13 0"/>',
+  S_MAD='<path class="wlf" d="M-.26-.3L-.1-.17H.1L.26-.3L.27-.02L.13 .15L.09 .29H-.09L-.13 .15L-.27-.02Z"/><path class="shf" d="M-.2-.1L-.03 .015L-.06 .055L-.17 .02ZM.2-.1L.03 .015L.06 .055L.17 .02ZM-.04 .085H.04L0 .125Z"/><path class="shf" d="M-.1 .16H.1L.075 .25H-.075Z"/><path class="wlf" d="M-.085 .16L-.055 .205L-.025 .16ZM-.03 .16L0 .205L.03 .16ZM.025 .16L.055 .205L.085 .16Z"/>';
 // Piece of the way per edge: {id: name of the piece, closed: pieces that are closed ways}
 function pieces(g,st){const q=g.V.map((_,i)=>i),f=x=>{while(q[x]!==x)x=q[x]=q[q[x]];return x},cl=[];
   st.forEach((v,e)=>{if(v===1){const a=f(g.E[e][0]),b=f(g.E[e][1]);if(a===b)cl.push(e);else q[a]=b}});
@@ -55,7 +58,7 @@ function boardSVG(p,g,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=min
   if(!mini)g.V.forEach((_,v)=>{s+=dot(v,"rd",.055)});
   off.forEach(e=>{const a=g.V[g.E[e][0]],b=g.V[g.E[e][1]],q=(k,t)=>X(a[k]+(b[k]-a[k])*t),l=(c,d)=>'<line class="'+c+'" stroke-width="'+f(.13)+'" x1="'+q(0,.2)+'" y1="'+q(1,.2)+'" x2="'+q(0,.8)+'" y2="'+q(1,.8)+'"'+(d?' stroke-dasharray="'+f(.12)+'"':"")+"/>";s+=l("rb1")+l("rb2",1)});
   const an=new Map(p.an||[]);
-  g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(a==="s"?S_SHEEP:S_WOLF)+"</g>";
+  g.C.forEach((c,i)=>{const a=an.get(i);if(a)s+='<g'+(opt.mood?' class="an '+a+'"':"")+' transform="translate('+X(c.x)+" "+X(c.y)+") scale("+f(mini?1.15:.98)+')">'+(opt.mood?'<g class="an0">'+(a==="s"?S_SHEEP:S_WOLF)+'</g><g class="an1" transform="scale(1.15)">'+(a==="s"?S_GLAD:S_MAD)+"</g>":a==="s"?S_SHEEP:S_WOLF)+"</g>";
     const n=p.cl[i];if(n==null||mini)return;const k=RW.sides(g,st,i),fs=u*(has(p.mode,"fliesen")?(c.e.length>4?.7:.45):has(p.mode,"waben")?.7:.5);
     s+='<text class="rn'+(k===n?" ok":k>n?" ov":"")+'" x="'+X(c.x)+'" y="'+(X(c.y)*1+fs*.355).toFixed(1)+'" font-size="'+fs.toFixed(1)+'">'+n+"</text>"});
   // The way. On the start screen every closed way is one single path, so the line grows evenly from one end;
