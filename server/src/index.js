@@ -1,0 +1,154 @@
+// Server of the Challenge mode: one Durable Object per challenge, found by its code. What the app may rely on stands in README.md
+import { DurableObject } from "cloudflare:workers";
+import { page } from "./page.js";
+
+const ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0 O 1 I L
+const MIN = 60e3, DAY = 864e5, MAXP = 50, MAXB = 200e3;
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" };
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS } });
+const rnd = (n, abc) => [...crypto.getRandomValues(new Uint32Array(n))].map(x => abc[x % abc.length]).join("");
+const text = (s, n) => typeof s === "string" ? [...s.replace(/[\p{C}\s]+/gu, " ").trim()].slice(0, n).join("").trim() : "";
+const key = s => typeof s === "string" && /^[a-z0-9_-]{1,24}$/i.test(s) ? s : "";
+const err = (e, s = 400) => ({ s, b: { error: e } });
+
+export class Challenge extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.q = (s, ...a) => ctx.storage.sql.exec(s, ...a).toArray();
+  }
+  // Only an invitation makes the tables: asking for a wrong code stores nothing, and after deleting nothing is left.
+  // Later columns only as new tables or with ALTER, running challenges must go on
+  init() {
+    this.q("CREATE TABLE IF NOT EXISTS c(k TEXT PRIMARY KEY, v TEXT)");
+    this.q("CREATE TABLE IF NOT EXISTS p(id INTEGER PRIMARY KEY, name TEXT, tok TEXT, st TEXT, t INTEGER, at INTEGER)");
+  }
+  get c() {
+    if (!this.q("SELECT name FROM sqlite_master WHERE name='c'").length) return null;
+    const r = this.q("SELECT v FROM c WHERE k='c'"); return r.length ? JSON.parse(r[0].v) : null;
+  }
+  put(c) { this.q("INSERT OR REPLACE INTO c VALUES('c',?)", JSON.stringify(c)); }
+  lim() { const e = this.env; return { open: +e.OPEN || 15e3, close: +e.CLOSE || 3 * 60 * MIN, keep: +e.KEEP || 30 * DAY }; }
+  who(tok) { return typeof tok === "string" && tok.length > 9 ? this.q("SELECT * FROM p WHERE tok=?", tok)[0] : null; }
+
+  // st of a player: in, done, lost (finished without the solution, Wordle), up (gave up), out (declined after accepting)
+  view(c, me) {
+    const now = Date.now(), L = this.lim(), end = c.start + L.close;
+    const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
+    const over = now >= end || now >= c.start && all.every(p => p.st !== "in");
+    const rk = { done: 0, lost: 1, in: 2, up: 3 };
+    const list = all.map(p => ({ id: p.id, name: p.name, st: p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), _: rk[p.st] }))
+      .sort((a, b) => a._ - b._ || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
+    let n = 0, last = -1;
+    list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
+    return { v: 1, code: c.code, now, start: c.start, end, puzzleAt: c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, label: c.label, count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+  }
+  add(name, now) {
+    const has = new Set(this.q("SELECT name FROM p").map(p => p.name.toLowerCase()));
+    let n = name; for (let i = 2; has.has(n.toLowerCase()); i++) n = name + " " + i;
+    const tok = rnd(24, ABC + "abcdefghjkmnpqrstuvwxyz");
+    this.q("INSERT INTO p(name,tok,st,at) VALUES(?,?,'in',?)", n, tok, now);
+    return this.who(tok);
+  }
+
+  async create(c) {
+    if (this.c) return null; // the code is taken
+    this.init();
+    const { puzzle, ...r } = c; this.put(r);
+    this.q("INSERT INTO c VALUES('z',?)", JSON.stringify(puzzle));
+    const me = this.add(c.host, Date.now());
+    await this.ctx.storage.setAlarm(c.start + this.lim().keep);
+    return { s: 200, b: { ...this.view(r, me), token: me.tok } };
+  }
+  async alarm() { await this.ctx.storage.deleteAll(); }
+
+  async act(what, b) {
+    const c = this.c; if (!c) return err("unknown", 404);
+    const now = Date.now(), L = this.lim(), end = c.start + L.close, me = this.who(b.token);
+    const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
+    if (what === "get") return ok();
+    if (what === "join") {
+      if (me && me.st !== "out") return ok({ token: me.tok });
+      if (c.off) return err("off", 409);
+      if (now >= end) return err("over", 409);
+      const name = text(b.name, 20); if (!name) return err("name");
+      if (this.q("SELECT COUNT(*) n FROM p WHERE st<>'out'")[0].n >= MAXP) return err("full", 409);
+      if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); return ok({ token: me.tok }); }
+      const p = this.add(name, now); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
+    }
+    if (!me) return err("token", 403);
+    if (what === "puzzle") {
+      if (c.off) return err("off", 409);
+      if (me.st === "out") return err("out", 409);
+      if (now < c.start - L.open) return { s: 425, b: { error: "early", now, puzzleAt: c.start - L.open } };
+      return ok({ puzzle: JSON.parse(this.q("SELECT v FROM c WHERE k='z'")[0].v) });
+    }
+    if (what === "cancel") { // only the host, only before the start
+      if (me.id !== 1) return err("host", 403);
+      if (now >= c.start) return err("started", 409);
+      c.off = 1; this.put(c); return ok();
+    }
+    if (what === "leave") { if (now >= c.start) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); return ok(); }
+    if (what === "giveup" || what === "done") {
+      if (c.off) return err("off", 409);
+      if (now < c.start) return err("early", 409);
+      if (me.st === "in" && now < end + MIN) { // the first answer counts, sending it again changes nothing
+        if (what === "giveup") this.q("UPDATE p SET st='up' WHERE id=?", me.id);
+        else {
+          // The time of the phone counts, as long as it fits: never longer than since the start, at most 5 minutes shorter (a phone without network)
+          const el = now - c.start, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t : el, 0)));
+          this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
+        }
+      }
+      return ok();
+    }
+    return err("unknown", 404);
+  }
+}
+
+async function create(req, env, url) {
+  if (env.NEW && !(await env.NEW.limit({ key: req.headers.get("cf-connecting-ip") || "" })).success) return json({ error: "busy" }, 429);
+  const b = await body(req); if (b.error) return json(b, b.error === "large" ? 413 : 400);
+  const now = Date.now(), host = text(b.name, 20), start = Math.round(+b.start);
+  if (!host) return json({ error: "name" }, 400);
+  if (!(start > now && start < now + 90 * DAY)) return json({ error: "start", now }, 400);
+  const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
+  if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
+  const l = b.label || {};
+  Object.assign(c, { host, start, puzzle: b.puzzle, fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  for (let i = 0; i < 6; i++) {
+    c.code = rnd(6, ABC);
+    const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);
+    if (r) return json({ ...r.b, link: url.origin + "/c/" + c.code });
+  }
+  return json({ error: "busy" }, 503);
+}
+async function body(req) {
+  const s = await req.text(); if (s.length > MAXB) return { error: "large" };
+  try { const o = JSON.parse(s || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : { error: "json" }; } catch { return { error: "json" }; }
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url), p = url.pathname.split("/").filter(Boolean);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    try {
+      if (p[0] === "c" && p.length === 2 && req.method === "GET") {
+        const code = p[1].toUpperCase(), r = /^[2-9A-Z]{6}$/.test(code) ? await env.CH.get(env.CH.idFromName(code)).act("get", {}) : { s: 404 };
+        return page(req, r.s === 200 ? r.b : null, env.APP);
+      }
+      if (p[0] === "v1") {
+        if (p[1] === "time") return json({ now: Date.now() });
+        if (p[1] === "new" && req.method === "POST") return await create(req, env, url);
+        const code = (p[2] || "").toUpperCase();
+        if (p[1] === "c" && /^[2-9A-Z]{6}$/.test(code) && p.length < 5) {
+          if (!p[3] && req.method !== "GET" || p[3] && req.method !== "POST") return json({ error: "method" }, 405);
+          const b = p[3] ? await body(req) : {}; if (b.error) return json(b, 400);
+          const r = await env.CH.get(env.CH.idFromName(code)).act(p[3] || "get", b);
+          return json(r.b, r.s);
+        }
+      }
+      return json({ error: "unknown" }, 404);
+    } catch (e) { return json({ error: "server" }, 500); }
+  }
+};
