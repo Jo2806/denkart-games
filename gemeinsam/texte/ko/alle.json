@@ -951,7 +951,7 @@
  "Ablehnen": "거절",
  "Annehmen": "수락",
  "Code eingeben": "코드 입력",
- "Du findest ihn auf der Seite, die sich über den Link öffnet.": "링크로 열리는 페이지에 있습니다.",
+ "Du findest ihn auf der Seite, die sich über den Einladungslink öffnet.": "초대 링크를 열면 나오는 페이지에 있어요.",
  "Code": "코드",
  "Einfügen": "붙여넣기",
  "Der Code hat sechs Zeichen.": "코드는 6자리입니다.",
@@ -970,7 +970,9 @@
  "Diesen Namen sehen die anderen Teilnehmer.": "다른 참가자에게 보이는 이름입니다.",
  "Hinweis in der App": "앱 알림",
  "So lange vor dem Start erinnert dich die geöffnete App.": "앱이 열려 있으면 시작 전 이 시간에 알려 줍니다.",
- "nicht teilgenommen": "불참",
+ "Abgesagt": "취소됨",
+ "von dir abgesagt": "내가 취소",
+ "Du hast abgesagt": "참가를 취소했어요",
  "abgesagt": "취소됨",
  "Challenge abgesagt": "챌린지 취소",
  "Challenge absagen?": "챌린지를 취소할까요?",
@@ -1110,5 +1112,7 @@
  "Nebelflotten": "안개 함대",
  "Tiefsee": "심해",
  "Kombination aus Farbflotten und Verdeckte Zahlen": "색깔 함대 + 가려진 숫자 조합",
- "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "해류 + 소나 + 가려진 숫자 조합"
+ "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "해류 + 소나 + 가려진 숫자 조합",
+ "Erinnerung vor dem Start": "시작 전 알림",
+ "Darstellung, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "화면, 시계, 확대 설정은 챌린지를 포함한 모든 게임에 적용됩니다."
 }

@@ -967,7 +967,7 @@
  "Ablehnen": "Rechazar",
  "Annehmen": "Aceptar",
  "Code eingeben": "Introducir código",
- "Du findest ihn auf der Seite, die sich über den Link öffnet.": "Lo encontrarás en la página que abre el enlace.",
+ "Du findest ihn auf der Seite, die sich über den Einladungslink öffnet.": "Lo encontrarás en la página que se abre con el enlace de invitación.",
  "Code": "Código",
  "Einfügen": "Pegar",
  "Der Code hat sechs Zeichen.": "El código tiene seis caracteres.",
@@ -986,7 +986,9 @@
  "Diesen Namen sehen die anderen Teilnehmer.": "Los demás participantes ven este nombre.",
  "Hinweis in der App": "Aviso en la app",
  "So lange vor dem Start erinnert dich die geöffnete App.": "La app abierta te avisa con esta antelación.",
- "nicht teilgenommen": "sin participar",
+ "Abgesagt": "Cancelados",
+ "von dir abgesagt": "cancelado por ti",
+ "Du hast abgesagt": "Has cancelado",
  "abgesagt": "cancelado",
  "Challenge abgesagt": "Reto cancelado",
  "Challenge absagen?": "¿Cancelar el reto?",
@@ -1132,5 +1134,7 @@
  "Nebelflotten": "Flotas en la niebla",
  "Tiefsee": "Mar profundo",
  "Kombination aus Farbflotten und Verdeckte Zahlen": "Combinación de Flotas de colores y Números ocultos",
- "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "Combinación de Corriente, Sónar y Números ocultos"
+ "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "Combinación de Corriente, Sónar y Números ocultos",
+ "Erinnerung vor dem Start": "Aviso antes del inicio",
+ "Darstellung, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "El aspecto, el reloj y el zoom valen para todos los juegos, también en un reto."
 }
