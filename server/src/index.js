@@ -59,7 +59,7 @@ export class Challenge extends DurableObject {
     let n = 0, last = -1;
     list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
   }
   add(name, now) {
     const has = new Set(this.q("SELECT name FROM p").map(p => p.name.toLowerCase()));
@@ -166,7 +166,8 @@ export class Challenge extends DurableObject {
         if (what === "giveup") this.q("UPDATE p SET st='up' WHERE id=?", me.id);
         else {
           // The time of the phone counts, as long as it fits: never longer than since the start, at most 5 minutes shorter (a phone without network)
-          const el = now - from, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t : el, 0)));
+          // pen: extra time for tips, part of t. It comes on top, no clock can show it
+          const pen = Number.isFinite(b.pen) ? Math.min(DAY, Math.max(0, b.pen)) : 0, el = now - from, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t - pen : el, 0)) + pen);
           this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
         }
       }
@@ -189,7 +190,7 @@ async function create(req, env, url) {
   const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
   if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
   const l = b.label || {};
-  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, ...(b.tips ? { tips: 1 } : {}), ...(b.nock ? { nock: 1 } : {}), lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);

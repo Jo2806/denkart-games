@@ -36,6 +36,11 @@ try {
   const r = await post(C + "/done", { token: b2.b.token, t: 99999999 });
   ok("ranking: solved, not solved, playing, gave up; first result counts; no time longer than since the start", () => {
     assert.deepEqual(names(r.b), ["1 Anna done", "2 Ben done", "3 anna 2 done", "- Emma lost", "- Lea in", "- David up"]); assert.equal(r.b.players[0].t, 700); assert.ok(r.b.players[2].t < 5000); assert.equal(r.b.state, "run"); });
+  // rules and the extra time for tips
+  const ru = await get("/v1/new", { method: "POST", headers: { "cf-connecting-ip": "192.0.2.9" }, body: JSON.stringify(NEW({ name: "Ina", start: Date.now() - 1000, until: Date.now() + 60000, tips: 1, nock: 1, fmt: 2 })) }), RU = "/v1/c/" + ru.b.code;
+  await post(RU + "/puzzle", { token: ru.b.token }); await sleep(3500);
+  const pe = await post(RU + "/done", { token: ru.b.token, t: 61000, pen: 60000 });
+  ok("rules of the host, the time for tips comes on top", () => { assert.equal(ru.b.tips, 1); assert.equal(ru.b.nock, 1); assert.equal(ru.b.fmt, 2); assert.ok(!("tips" in a.b) && !("nock" in a.b)); assert.ok(pe.b.players[0].t >= 60000 && pe.b.players[0].t <= 61000, String(pe.b.players[0].t)); });
   // others meanwhile
   const x = await post("/v1/new", NEW({ name: "Ina", start: Date.now() + 60000 })), X = "/v1/c/" + x.b.code, y = await post(X + "/join", { name: "Uwe" });
   const no = await post(X + "/cancel", { token: y.b.token }), off = await post(X + "/cancel", { token: x.b.token }), jo = await post(X + "/join", { name: "Kai" });
