@@ -1912,6 +1912,8 @@ const DLG=(()=>{const CUR="meirei",$=i=>document.getElementById(i),G="var(--gs-m
   const mode=()=>typeof gMd==="string"?gMd:"",daily=()=>CUR==="schiffe"?!!gameDaily:CUR==="wordle"||CUR==="shiki"?gMd==="tag":!!(P&&P.day);
   // Percent only where the line shows how much is solved; tries, commands, numbers used or the time say what they count
   const how=()=>{const c=$("gsc"),p=part();return/^(wordle|shiki|bitto|meirei|kazu)$/.test(CUR)||CUR==="schiffe"&&DU||!c.querySelector("b")?c.innerHTML:$t("<b>{n} %</b> gelöst",{n:Math.round(p*100)})};
+  // A message of the last move must not lie on a window
+  const hush=()=>{const t=$("toast");if(t)t.classList.remove("on")};
   function draw(){const z=$("pz");if(z.hidden)return;z.classList.remove("wait");const p=part(),c=$("tm")||$("clock"),t=c.querySelector("span"),w=how(),h=$t("Wieder {was}",{was:head()}),d=daily();
     $("pzhi").innerHTML=ring(p);$("pzpi").innerHTML=clock(t?t.textContent:"",p);$("pzhd").innerHTML=$("pzpd").innerHTML=w;
     for(const b of[$("pzw"),$("pzhw")]){b.hidden=d;b.querySelector("small").textContent=h}
@@ -1927,7 +1929,7 @@ const DLG=(()=>{const CUR="meirei",$=i=>document.getElementById(i),G="var(--gs-m
   let nt=0;function anew(){const z=$("pz");if(!pzAt||z.classList.contains("wait")||Date.now()-pzqT<400)return;$("pzh").hidden=true;z.classList.add("wait");again();clearInterval(nt);
     nt=setInterval(()=>{if(!z.hidden&&z.classList.contains("wait")){if(CUR!=="wordle"&&CUR!=="shiki"&&typeof busy!=="undefined"&&busy)return;draw()}clearInterval(nt)},400)}
   $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
-  new MutationObserver(draw).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
+  new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
   const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";
   function list(m,z,r){const a=HL.list(m,z),n=(BL.Z.find(x=>x[0]===z)||[0,z])[1],one=HL.one&&HL.one(m);
     return'<div class="dlb"><div><b>'+DKN.n(CUR)+" "+MD[m].n+"</b><small>"+(one?$t("Bestenliste"):$t("Bestenliste {name}##Größe",{name:CUR==="wordle"?$t("{n} Buchstaben",{n}):CUR==="shiki"?$t("{n} Zeichen",{n}):CUR==="schiffe"?n:n+" · "+head().split(" · ").pop()}))+'</small></div><div class="dls">'
@@ -1937,8 +1939,7 @@ const DLG=(()=>{const CUR="meirei",$=i=>document.getElementById(i),G="var(--gs-m
       +list(o.m,o.z,o.r)+'<div class="dll">'+(o.share?btn("share","share",$t("Ergebnis teilen"),$t("Ohne die Lösung zu verraten")):o.nw===false?"":btn("nw","new",o.nw||$t("Neues Rätsel"),$t("Wieder {was}",{was:head()})))+btn("home","home",$t("Zur Startseite"),$t("Anderes Spiel wählen"))+"</div>"}
   function open(){const b=$("card")||$("mb");b.classList.add("dlg","res");b.setAttribute("role","dialog");b.setAttribute("aria-labelledby","dlgt");const l=b.querySelector(".dls"),f=()=>{l.classList.toggle("up",l.scrollTop>3);l.classList.toggle("dn",l.scrollTop<l.scrollHeight-l.clientHeight-3)};
     const h=l.querySelector(".hl");l.scrollTop=h?Math.max(0,h.offsetTop-(l.clientHeight-h.offsetHeight)/2):0;l.onscroll=f;f();
-    // A message of the last move must not lie on the headline
-    const t=$("toast");if(t)t.classList.remove("on")}
+    hush()}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dl]");if(!b)return;const k=b.dataset.dl,W=$("card");
     if(k==="x")W?closeSheet():closeM();else if(k==="nw")again();else if(k==="home")W?goHome():showStart();else if(DLG.share)DLG.share()});
   return{end,open,again}})();
