@@ -1449,7 +1449,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-29.24";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-29.25";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2516,7 +2516,7 @@ const o=new ResizeObserver(init);o.observe(box);o.observe(T[0]);init()}
 // Several players solve the same puzzle at the same time. Rules in gemeinsam/challenge/challenge.md, the server in server/README.md.
 // The start page and every game share this block. A game hands over itself with CHL.game({make, wait, open}).
 // ch-name; ch-vor: reminder in minutes; ch-l: list of the challenges [{c: code, k: token, me, r: remind again at, lt: takes part later, s: last state, x: not taking part, z: ready}]
-// In the session: ch-mode = the Challenge half is chosen, ch-play = code of the challenge being played
+// In the session: ch-res = finished challenge whose result the start page shows, ch-mode = the Challenge half is chosen, ch-play = code of the challenge being played
 // var: the start screen is drawn before this line is reached
 // Small pictures (Jo, 2026-12-29): the size as a letter in a frame like on clothes, the level as the diamond of the app. Also used by "Weiterspielen" on the start screens and by the Creator (bauen.py takes these two lines)
 function szi(k){const l={klein:"S",mittel:"M",gross:"L",mega:"XL"}[k];return l?'<svg class="tsz" viewBox="0 0 24 16" width="1.8em" height="1.2em" aria-hidden="true"><rect x=".8" y=".8" width="22.4" height="14.4" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="12" y="12.1" text-anchor="middle" font-size="11" font-weight="700" font-family="Geist,sans-serif" style="fill:currentColor;stroke:none">'+l+"</text></svg>":""}
@@ -2769,6 +2769,8 @@ var CHL=(()=>{const CUR="akari",SRV="https://challenge.logitopia.workers.dev",MO
     if(!no(A.what().mode))return;if(typeof cfgMd!=="undefined"){cfgMd="classic";mdUI()}else{cfg.md="classic";cfgUI()}if(typeof showDemo==="function")showDemo();if(typeof fitStart==="function")fitStart()}
   let play="",E=null,over=false,c0=0;const pre=()=>H.classList.contains("ch-w")&&now()<c0;
   function gameOn(a){A=a;play=ss.get("ch-play")||"";E=play&&find(play);if(!E||!SRV||!INST){play="";ss.set("ch-play",null);if(ss.get("ch-mode")==="1"&&SRV&&INST){H.classList.add("ch-i");sorts()}return}
+    // Finished before the page was loaded again, for example by an update with the result open: never play it twice, show the result on the start page
+    const m=mine(E);if(E.z||m&&m.st!=="in"){ss.set("ch-res",play);H.style.visibility="hidden";return home()}
     H.classList.add("ch-p");wait()}
   // Live: until the common start. Flexible: a few seconds to get ready, then the puzzle is fetched and the own time runs from there
   async function wait(){const s=E.s,f=!!s.until;c0=f?beg(E)||now()+5900:s.start;H.classList.add("ch-w");A.wait(s);const w=document.createElement("div");w.className="chw";w.innerHTML="<p></p><div class=cdb></div>"+'<button class="hi">'+$t("Lies so lange die Anleitung zu {name}.",{name:esc(vname(s))})+'</button><small></small><div class="chn2"></div>';document.querySelector(":is(#app,#game) .gs-tile").append(w);w.querySelector(".hi").onclick=()=>($("hp")||$("help")).click();
@@ -2781,7 +2783,7 @@ var CHL=(()=>{const CUR="akari",SRV="https://challenge.logitopia.workers.dev",MO
   const home=()=>{ss.set("ch-play",null);ss.set("ch-mode","1");go("../index.html")};
   function leave(){if(over)return home();const w=H.classList.contains("ch-w"),pc=getComputedStyle($("gsp")).getPropertyValue("--p")||0;dlg(X+'<h3 class="o">'+(pre()?$t("Warteraum verlassen?"):$t("Challenge aufgeben?"))+"</h3>"+(w?"":"<p>"+$t("<b>{n} %</b> gelöst",{n:Math.round(pc*100)})+"</p>")+"<p>"+(pre()?E.s.until?$t("Deine Zeit läuft noch nicht. Du kannst bis {zeit} zurückkehren.",{zeit:till(E.s.until)}):$t("Bis zum Start kannst du jederzeit zurückkehren."):$t("Wenn du jetzt gehst, hast du aufgegeben. Im Ranking sehen das alle Teilnehmer. Du kannst nicht zurückkehren."))+"</p>"+'<div class="cha"><button data-c="x">'+$t("Weiterspielen")+'</button><button class="r" data-c="up">'+(pre()?$t("Verlassen"):$t("Aufgeben"))+"</button></div>",async k=>{if(k!=="up")return;if(pre())return home();busy(true);over=true;A.end();await send("giveup",{});home()})}
   // The result must arrive: it is kept and sent again until the server has it
-  async function send(k,b){put(play,{z:1,o:[k,b]});return flush(play)}
+  async function send(k,b){const e=find(play);if(!e||!e.z)put(play,{z:1,o:[k,b],s:E.s});return flush(play)}
   async function flush(c){const e=find(c);if(!e||!e.o)return e;const o=await api("c/"+c+"/"+e.o[0],Object.assign({token:e.k},e.o[1]));if(o.error&&o.error!=="unknown"&&o.error!=="over"&&o.error!=="off")return e;return put(c,Object.assign({o:null},o.error?{}:{s:o}))}
   // The end: the usual window of the game, with this ranking in place of the high scores
   function end(ms,lost){over=true;const s=E.s,m=(s.players||[]).find(p=>p.id===E.me);s.state="run";if(m){m.st=lost?"lost":"done";m.t=ms;const f=s.players.filter(p=>p.st==="done").sort((a,b)=>a.t-b.t);if(!lost)m.rank=f.indexOf(m)+1;s.players=[...f,...s.players.filter(p=>p.st!=="done")]}
@@ -2792,7 +2794,7 @@ var CHL=(()=>{const CUR="akari",SRV="https://challenge.logitopia.workers.dev",MO
   addEventListener("pageshow",()=>{if(!CUR)ss.set("ch-play",null);load().filter(e=>e.o&&e.c!==ss.get("ch-play")).forEach(e=>flush(e.c))});
   setTimeout(()=>{if(pOk&&Notification.permission==="granted")push();tapped()},900);
   if(!CUR&&SRV){const link=()=>{const m=/^#challenge(?:=([2-9A-Za-z]{6})|-test)$/.exec(location.hash);if(!m)return;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}if(m[1]&&!INST)return need(m[1]);mode(true);if(m[1])invited(m[1])};
-    addEventListener("hashchange",link);Promise.resolve().then(()=>{start();link();const c=ss.get("ch-inv");if(c&&INST){ss.set("ch-inv",null);mode(true);invited(c)}});}
+    addEventListener("hashchange",link);Promise.resolve().then(()=>{start();link();const c=ss.get("ch-inv");if(c&&INST){ss.set("ch-inv",null);mode(true);invited(c)}const d=ss.get("ch-res");if(d){ss.set("ch-res",null);if(INST&&find(d)){mode(true);cal();result(d)}}});}
   return{game:gameOn,get on(){return!!play},get code(){return play},say,get mode(){return H.classList.contains("ch-i")},invite,leave,end,shown,home,pick}})();
 // ---- End of the challenge ----
 // ---- This game in a challenge ----
