@@ -9,7 +9,7 @@
 .se-r{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:0;padding:7px 14px;background:none;border:0;border-radius:0;text-align:left;text-decoration:none;font-size:15.5px;font-weight:500;line-height:1.3;color:var(--tx)}.se-r+.se-r{border-top:1px solid var(--line)}
 /* The taps belong to the row, so a game can read id and data-… from the target */
 .se-r>*{pointer-events:none}.se-r>.se-sg{pointer-events:auto}:is(button,a).se-r:active{background:var(--line)}
-.se-r>span{flex:1;min-width:0}.se-r small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;line-height:1.35;color:var(--dim)}.se-r>svg{flex:none}.se-r .thv{display:block;width:66px;height:auto;margin-left:-5px;border-radius:10px;box-shadow:0 0 0 1px rgba(128,128,128,.35)}.se-c{color:var(--dim)}
+.se-r>span{flex:1;min-width:0}.se-r small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;line-height:1.35;color:var(--dim)}.se-r>svg{flex:none}.se-r .thv{display:block;width:66px;height:auto;margin-left:-5px;border-radius:10px;box-shadow:0 0 0 1px rgba(128,128,128,.35)}.se-c{color:var(--dim)}#setd>span{font-size:14.5px;letter-spacing:-.01em;text-wrap:balance}
 .se-r.end{justify-content:center;font-weight:600;color:var(--red,var(--tx))}.se-r.end>span{flex:none}
 .se-k{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--se-off);transition:background .15s}.se-k::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
 [aria-checked="true"]>.se-k{background:var(--gs-m)}[aria-checked="true"]>.se-k::after{transform:translateX(18px)}
