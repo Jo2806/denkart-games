@@ -1122,5 +1122,11 @@
  "Espresso": "Expresso",
  "Kontrast": "Contraste",
  "Dunkel": "Sombre",
- "Hell": "Clair"
+ "Hell": "Clair",
+ "Große Waben": "Grandes alvéoles",
+ "Wabenpaar": "Duo d’alvéoles",
+ "Zwei Gehege": "Deux enclos",
+ "Kombination aus Waben und Große Felder": "Combinaison de Alvéoles et Grandes cases",
+ "Kombination aus Waben und Zwei Wege": "Combinaison de Alvéoles et Deux chemins",
+ "Kombination aus Zwei Wege, Schafe und Wölfe": "Combinaison de Deux chemins, Moutons et loups"
 }

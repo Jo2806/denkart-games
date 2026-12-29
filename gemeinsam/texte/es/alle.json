@@ -1122,5 +1122,11 @@
  "Espresso": "Espresso",
  "Kontrast": "Contraste",
  "Dunkel": "Oscuro",
- "Hell": "Claro"
+ "Hell": "Claro",
+ "Große Waben": "Celdas dobles",
+ "Wabenpaar": "Panal doble",
+ "Zwei Gehege": "Dos cercados",
+ "Kombination aus Waben und Große Felder": "Combinación de Panal y Casillas grandes",
+ "Kombination aus Waben und Zwei Wege": "Combinación de Panal y Dos caminos",
+ "Kombination aus Zwei Wege, Schafe und Wölfe": "Combinación de Dos caminos, Ovejas y lobos"
 }

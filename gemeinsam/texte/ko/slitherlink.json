@@ -46,5 +46,8 @@
  "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken.": "판은 육각형으로 되어 있습니다. 숫자는 그 칸의 여섯 변을 세고, 점마다 많아야 세 구간이 만납니다.",
  "Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier.": "팔각형 사이에 작은 정사각형이 있습니다. 팔각형은 변이 여덟, 정사각형은 넷입니다.",
  "Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett.": "고리를 정확히 두 개 찾아야 합니다. 서로 닿거나 교차하지 않지만 하나가 다른 하나 안에 있을 수 있습니다. 먼저 닫힌 고리는 보라색이 됩니다.",
- "Auf dem Weg": "길 위에"
+ "Auf dem Weg": "길 위에",
+ "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken. Manche Waben sind doppelt so groß. Ihre Zahl zählt alle zehn Seiten, und durch die Wabe hindurch führt kein Weg.": "판은 육각형으로 되어 있습니다. 숫자는 그 칸의 여섯 변을 세고, 점마다 많아야 세 구간이 만납니다. 몇몇 벌집 칸은 두 배로 큽니다. 그 숫자는 열 변을 모두 세며, 길은 그 칸을 가로지르지 않습니다.",
+ "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken. Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett.": "판은 육각형으로 되어 있습니다. 숫자는 그 칸의 여섯 변을 세고, 점마다 많아야 세 구간이 만납니다. 고리를 정확히 두 개 찾아야 합니다. 서로 닿거나 교차하지 않지만 하나가 다른 하나 안에 있을 수 있습니다. 먼저 닫힌 고리는 보라색이 됩니다.",
+ "Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett. Beide Wege sind Zäune: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb. Liegt ein Zaun im anderen, gilt der Platz im inneren wieder als außerhalb.": "고리를 정확히 두 개 찾아야 합니다. 서로 닿거나 교차하지 않지만 하나가 다른 하나 안에 있을 수 있습니다. 먼저 닫힌 고리는 보라색이 됩니다. 두 길은 모두 울타리입니다. 마지막에는 모든 양이 안쪽에, 모든 늑대가 바깥쪽에 있습니다. 한 울타리가 다른 울타리 안에 있으면 안쪽 울타리의 안은 다시 바깥으로 칩니다."
 }

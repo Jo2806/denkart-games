@@ -31,7 +31,7 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'schiffe': ['classic', 'daily', 'riff', 'ring', 'hidden', 'sonar', 'flow', 'tetris', 'colors', 'secret', '-duel'],
          'wordle': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'warm', 'nebel', 'zaehlen', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
          'shiki': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'groesser', 'nebel', 'zaehlen', 'beide', 'klammer', 'quadrat', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
-         'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two'],
+         'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two', 'grosswaben', 'wabenpaar', 'gehege'],
          'tentai': ['classic', 'daily', 'loch', 'planet', 'gurt', 'groesse', 'farbe', 'paar', 'waben', 'achse'],
          'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))

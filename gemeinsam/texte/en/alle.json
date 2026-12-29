@@ -1122,5 +1122,11 @@
  "Espresso": "Espresso",
  "Kontrast": "Contrast",
  "Dunkel": "Dark",
- "Hell": "Light"
+ "Hell": "Light",
+ "Große Waben": "Large Combs",
+ "Wabenpaar": "Comb Pair",
+ "Zwei Gehege": "Two Pens",
+ "Kombination aus Waben und Große Felder": "Combination of Honeycomb and Large Cells",
+ "Kombination aus Waben und Zwei Wege": "Combination of Honeycomb and Two Paths",
+ "Kombination aus Zwei Wege, Schafe und Wölfe": "Combination of Two Paths, Sheep and Wolves"
 }
