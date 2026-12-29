@@ -2,9 +2,9 @@
 
 Several players solve the same puzzle at the same time and see each other's times in a ranking (Jo, 2026-12-29). The server: `server/README.md`.
 
-- Visible for everybody since 2026-12-29 (Jo). With an empty `server.txt` it stays switched off. Games that do not take part yet are faded in the Challenge half.
+- Visible for everybody since 2026-12-29 (Jo), in all 24 games since 2026-12-29.16. With an empty `server.txt` it stays switched off. Games that do not take part yet are faded in the Challenge half.
 - **Update first:** only if the app does not know the game or the variant of an invitation (Jo), it looks whether the start page or this game has a newer version (`newer`), offers it and opens again after it (`ch-inv` in the session). The page behind the link can not see the version of the app, so it carries a folded hint.
-- **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle. Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
+- **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle, and none of the variants with a "-" in `MODES` (time trial, duel, Hinterlistig, Hinterhalt: they can not be compared). Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
 - **Live or Flexible** (Jo, 2026-12-29): Live = one start for everybody. Flexible = `s.until` is set: everybody starts between `start` and `until`, the time counts from the own start (`begin` of the player, given by the server with the puzzle). Whoever does not start in time has no result. `later()` = take part later with an optional reminder (`r` in the stored entry), `way()` = the three steps to the calendar. Running challenges stand at the top of the calendar with a play button.
 - **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.
 - **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
@@ -16,8 +16,11 @@ Several players solve the same puzzle at the same time and see each other's time
 1. Add its variants to `MODES` in `einbauen.py`, in the order of its strip `ueber/arten-<game>.webp`.
 2. At the end of its script, after the line `// ---- This game in a challenge ----`, call `CHL.game({...})`:
    `what()` the chosen `{game, mode, size, level, zt}` (`zt`: size in numbers, like 9×9), `make()` the finished puzzle in the form of a saved game (or null), `wait(s)` the empty board behind the countdown, `open(z, start, code)` the puzzle, or what this player had filled in before a reload, `pause()`, `end()`.
-3. A challenge is saved under a key of its own (`SG()`), so that the game saved before stays.
+3. A challenge is saved under a key of its own (`cgKey()`, Sudoku, Brücken and Netzwerk `SG()`), so that the game saved before stays.
 4. `#go` invites while `CHL.mode`; `showStart()`, `pzSet()`, `pzHome()`, the clock and the end of the game ask `CHL.on`. See Sudoku: search for `CHL`.
+
+- **Wordle and Kalkule:** `size` is the length. Everybody looks for the same word, so the words and the keyboard of Wordle are in the language of the host (`CH_L`), and the window names that language where it is another one. Who runs out of tries has lost (`CHL.end(ms,true)`).
+- A game may look for its puzzle in a worker: then `make()` returns a Promise.
 
 ## Only in the installed app (Jo, 2026-12-29)
 

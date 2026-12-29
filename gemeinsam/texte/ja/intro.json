@@ -1,4 +1,9 @@
 {
+ "Fordere andere heraus": "みんなに挑戦しよう",
+ "Alle lösen dasselbe Rätsel": "全員が同じパズルを解きます",
+ "Eure <i>Challenge</i>": "みんなの<i>チャレンジ</i>",
+ "Du##Ranking": "あなた",
+ "Verschick einen Link. Danach zeigt das Ranking, wer am schnellsten war.": "リンクを送るだけ。終わると、一番速かった人が順位でわかります。",
  "<span id=\"ct\">{n}</span> Spiele": "ゲーム<span id=\"ct\">{n}</span>種",
  "So spielst du": "遊び方",
  "Tippen": "タップ",
