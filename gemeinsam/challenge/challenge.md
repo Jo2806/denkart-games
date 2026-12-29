@@ -10,7 +10,7 @@ Several players solve the same puzzle at the same time and see each other's time
 - **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
 
 - **Called off:** the host is asked first (`offQ()`). The server then sends the others the words their app handed over with the reminder (`offTitle`, `offBody`), only to phones that allow notifications; everybody sees a window once in the app (`offW()`, `offs()`).
-- **The host after inviting (Jo, 2026-12-29):** once the invitation is shared (or its window closed), `how()` shows the way to the own challenge in three steps, with "Jetzt starten" if it runs already. When inviting, the start is now and moves along until a time is chosen (`sync()`), one hour long; Live starts at the next full five minutes, at least five minutes ahead.
+- **The host after inviting (Jo, 2026-12-29):** once the invitation is shared (or its window closed), `how()` shows the way to the own challenge in three steps, with "Jetzt starten" if it runs already. When inviting, the start is now and moves along until a time is chosen (`sync()`), 15 minutes long (Jo, 2026-12-29); Live starts at the next full five minutes, at least five minutes ahead.
 - **Reminder on the phone:** `push()` hands the push address of the phone to the server for every open challenge, the server sends the words 5 minutes before the start (`ch-psh`), `denkart-sw.js` shows them and leads to the challenge (`tapped()`). The phone asks for permission only after a tap: once after inviting or accepting (`ask()`), later in the settings of the Challenge. On the iPhone only in the app on the home screen.
 
 ## A game takes part

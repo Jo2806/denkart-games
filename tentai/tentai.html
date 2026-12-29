@@ -2723,7 +2723,7 @@ var CHL=(()=>{const CUR="tentai",SRV="https://challenge.logitopia.workers.dev",M
     for(const a of[.84,.7,.5]){const r=k.toDataURL("image/jpeg",a).split(",")[1]||"";if(r.length<21e4)return r}}catch(e){}return""}
   const sw=(n,i,t,y)=>'<button class="chu" data-c="al" data-n="'+n+'" role="switch" aria-checked="'+y+'">'+S(i,20,1.9)+"<span>"+t+"</span><i></i></button>";
   // Inviting: the puzzle is made as soon as the window stands, so that the menu for sharing can open right after the tap
-  function invite(){const m=A.what();if(!known(m))return toast($t("Diese Spielvariante gibt es nicht als Challenge."));let z=null,fl=true,len=60,own=false,eown=false,ck=true,hi=false;// The start is now (Jo, 2026-12-29) and moves along until a time is chosen; Live needs a few minutes, because all begin together
+  function invite(){const m=A.what();if(!known(m))return toast($t("Diese Spielvariante gibt es nicht als Challenge."));let z=null,fl=true,len=15,own=false,eown=false,ck=true,hi=false;// The start is now (Jo, 2026-12-29) and moves along until a time is chosen; Live needs a few minutes, because all begin together
     const base=()=>{const x=new Date;if(fl)x.setSeconds(0,0);else x.setMinutes(Math.ceil((x.getMinutes()+6)/5)*5,0,0);return+x},d=new Date(base());const get=()=>{if(!z){const q=z=Promise.resolve().then(()=>A.make()).catch(()=>null);q.then(o=>{if(!o&&z===q)z=null})}return z}; // some games look for the puzzle in a worker
     const img=strip(m); // Flexible unless chosen otherwise (Jo, 2026-12-29)
     let turn;const end=()=>{const t=rd("ce");$("chez").innerHTML=$t("Ende: {zeit}",{zeit:"<b>"+(t?low(t):"–")+"</b>"})};
