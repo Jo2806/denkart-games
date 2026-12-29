@@ -735,5 +735,11 @@
  "Kleinerer Server": "サーバーを小さく",
  "Der Server ist etwas kleiner. So siehst du auf allen Seiten besser, welche Kabel an ihm anschließen.": "サーバーを少し小さくしました。どの側にケーブルがつながっているか、見やすくなりました。",
  "Kleinere Computer": "コンピューターを小さく",
- "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "コンピューターも少し小さくしました。ケーブルのつながりが見やすくなりました。"
+ "Auch die Computer sind etwas kleiner. So siehst du ihre Anschlüsse besser.": "コンピューターも少し小さくしました。ケーブルのつながりが見やすくなりました。",
+ "Feuerwerk im Ergebnis": "結果の花火",
+ "Über deinem Ergebnis leuchtet das Feuerwerk jetzt sanft weiter, solange das Fenster offen ist.": "結果の上の花火が、ウィンドウを開いている間ずっとやさしく光り続けます。",
+ "Pokale besser zu sehen": "トロフィーが見やすく",
+ "In der Zeile mit deinem neuen Ergebnis steht der Pokal jetzt auf dunklem Grund.": "新しい結果の行では、トロフィーが暗い背景の上に表示されます。",
+ "Bestenliste in drei Spalten": "ハイスコアを3列に",
+ "Links steht das Wort, in der Mitte die Zahl der Versuche, rechts deine Zeit und darunter das Datum. So sieht auch die Liste nach dem Spiel aus.": "左に単語、中央に回数、右にタイムとその下に日付が並びます。ゲーム後のリストも同じ見た目です。"
 }
