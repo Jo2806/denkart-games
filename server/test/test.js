@@ -1,9 +1,10 @@
 // Plays whole challenges against a local server (wrangler dev) with short times. Run: npm test
 import { spawn } from "node:child_process";
+import http from "node:http";
 import assert from "node:assert/strict";
-const PORT = 8799, U = "http://127.0.0.1:" + PORT, sleep = ms => new Promise(r => setTimeout(r, ms));
+const PORT = 8799, PP = 8798, U = "http://127.0.0.1:" + PORT, sleep = ms => new Promise(r => setTimeout(r, ms));
 const bin = process.env.WRANGLER || "npx";
-const srv = spawn(bin, [...(bin === "npx" ? ["wrangler"] : []), "dev", "--port", PORT, "--persist-to", "/tmp/challenge-test-" + process.pid, "--var", "OPEN:1500", "--var", "CLOSE:6000", "--var", "KEEP:9000"], { cwd: new URL("..", import.meta.url).pathname, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+const srv = spawn(bin, [...(bin === "npx" ? ["wrangler"] : []), "dev", "--port", PORT, "--persist-to", "/tmp/challenge-test-" + process.pid, "--var", "OPEN:1500", "--var", "CLOSE:6000", "--var", "KEEP:9000", "--var", "PUSHTEST:http://127.0.0.1:" + PP], { cwd: new URL("..", import.meta.url).pathname, detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let log = ""; srv.stdout.on("data", d => log += d); srv.stderr.on("data", d => log += d);
 const get = async (p, o) => { const r = await fetch(U + p, o); return { s: r.status, h: r.headers, b: await r.json() }; };
 const post = (p, b) => get(p, { method: "POST", body: typeof b === "string" ? b : JSON.stringify(b) });
@@ -77,6 +78,29 @@ try {
   ok("picture for the preview: only a JPEG of the right size", () => { assert.equal(p1.s, 200); assert.deepEqual(i1, [200, "image/jpeg", 29]); assert.equal(i2[0], 404); assert.equal(p2.s, 200); assert.ok(g1.includes(`og:image" content="${U}/c/${p1.b.code}.jpg`)); assert.ok(!g2.includes("og:image")); });
   const wa = await (await fetch(U + "/c/" + p1.b.code, { headers: { "user-agent": "WhatsApp/2.24" } })).text();
   ok("title of the preview names who invites", () => assert.ok(wa.includes('og:title" content="Einladung zur Challenge von Anna"')));
+  {
+  // Fixed player ID: a small push service of our own hears what is sent (PUSHTEST)
+  const got = []; const ps = http.createServer((q, r) => { const c = []; q.on("data", d => c.push(d)); q.on("end", () => { got.push([q.url, q.headers.topic, Buffer.concat(c).length]); r.writeHead(q.url === "/gone" ? 410 : 201); r.end(); }); }).listen(PP);
+  const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]); const raw = await crypto.subtle.exportKey("raw", kp.publicKey), u64 = b => Buffer.from(b).toString("base64url"), sub = x => ({ endpoint: `http://127.0.0.1:${PP}/${x}`, keys: { p256dh: u64(raw), auth: u64(new Uint8Array(16)) } });
+  const ID = k => k.repeat(32), me = (k, o = {}) => post("/v1/me", { id: ID(k), ...o }), w = { title: "Einladung", body: "{name}: {spiel}", lang: "de" };
+  const mh = await me("h"), ma = await me("a", { sub: sub("a"), ...w }), mb = await me("b", { sub: sub("gone"), ...w }), mx = await me("x"), wrong = await post("/v1/me", { id: "short" });
+  ok("the ID others see is only a hash, the same every time", () => { assert.match(mh.b.me, /^[2-9A-HJKMNP-Z]{16}$/); assert.notEqual(mh.b.me, ma.b.me); assert.equal(ma.b.push, 1); assert.equal(wrong.s, 400); });
+  const q1 = await other(NEW({ name: "Ina", start: Date.now() + 6e4, id: ID("h") })), Q = "/v1/c/" + q1.b.code, T = { token: q1.b.token };
+  const pubq = await get(Q), iv = await post(Q + "/invite", { ...T, to: [ma.b.me, mb.b.me, ma.b.me, mh.b.me, "nonsense", 5] }), iv2 = await post(Q + "/invite", { ...T, to: [ma.b.me] });
+  ok("the host invites known players, nobody twice and not oneself", () => { assert.equal(iv.b.invited, 2); assert.equal(iv2.b.invited, 0); });
+  ok("only players see the IDs of the others, the secret never appears", () => { assert.ok(!JSON.stringify(pubq.b).includes("pid")); assert.equal(q1.b.players[0].pid, mh.b.me); assert.ok(!JSON.stringify(iv.b).includes(ID("h"))); });
+  const la = await me("a"), lx = await me("x"), lb = await me("b");
+  ok("the invitation lies in the app of the invited one, with a notification", () => { assert.deepEqual(la.b.invites.map(i => [i.code, i.from, i.name]), [[q1.b.code, mh.b.me, "Ina"]]); assert.equal(lx.b.invites.length, 0); assert.deepEqual(got.map(g => [g[0], g[1]]).sort(), [["/a", q1.b.code], ["/gone", q1.b.code]]); assert.ok(got[0][2] > 100); assert.equal(lb.b.push, 0); });
+  const j1 = await post(Q + "/join", { name: "Ada", id: ID("a") }), j2 = await post(Q + "/join", { name: "Ada", id: ID("a") }), nh = await post(Q + "/invite", { token: j1.b.token, to: [mx.b.me] });
+  ok("accepted in the app and again by the link: one player; only the host invites", () => { assert.equal(j2.b.count, 2); assert.equal(j2.b.token, j1.b.token); assert.equal(j1.b.players.find(p => p.id === j1.b.me).pid, ma.b.me); assert.equal(nh.s, 403); });
+  const dr = await me("a", { drop: [q1.b.code] }), bl = await me("b", { block: [mh.b.me] });
+  const q2 = await other(NEW({ name: "Ina", start: Date.now() + 6e4, id: ID("h") })); await post("/v1/c/" + q2.b.code + "/invite", { token: q2.b.token, to: [mb.b.me, mx.b.me] });
+  const b2 = await me("b"), x2 = await me("x");
+  ok("answered invitations go away, a blocked player can not invite", () => { assert.equal(dr.b.invites.length, 0); assert.equal(bl.b.invites.length, 0); assert.equal(b2.b.invites.length, 0); assert.equal(x2.b.invites.length, 1); });
+  const o1 = await other(NEW({ name: "Alt", start: Date.now() + 6e4 })), o2 = await post("/v1/c/" + o1.b.code + "/invite", { token: o1.b.token, to: [mx.b.me] }), o3 = await post("/v1/c/" + o1.b.code + "/get", { token: o1.b.token, id: ID("h") });
+  ok("an older app without ID plays on, and gets one after its update", () => { assert.equal(o1.s, 200); assert.ok(!("pid" in o1.b.players[0])); assert.equal(o2.b.error, "id"); assert.equal(o3.b.players[0].pid, mh.b.me); });
+  ps.close();
+  }
   const busy = []; for (let i = 0; i < 12; i++) busy.push((await post("/v1/new", NEW({ start: Date.now() + 5e5 }))).s);
   ok("no flood of invitations", () => assert.ok(busy.includes(429)));
   console.log(n + " checks passed");
