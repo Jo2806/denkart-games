@@ -1065,7 +1065,6 @@
  "Die Erinnerung muss in der Zukunft liegen.": "The reminder must be in the future.",
  "Die Erinnerung muss vor dem Ende liegen.": "The reminder must be before the end.",
  "Ende##Zeit": "End",
- "Erneut erinnern in": "Remind me again in",
  "Flexibel": "Flexible",
  "Live": "Live",
  "Nicht begonnen": "Not started",
@@ -1215,5 +1214,6 @@
  "Annehmen und gleich starten": "Accept and start now",
  "Annehmen und einsteigen": "Accept and join in",
  "Alle starten zusammen in": "Everyone starts together in",
- "Einladen": "Invite"
+ "Einladen": "Invite",
+ "Erinnern in": "Remind me in"
 }

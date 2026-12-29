@@ -1045,7 +1045,6 @@
  "Die Erinnerung muss in der Zukunft liegen.": "お知らせは今よりあとにしてください。",
  "Die Erinnerung muss vor dem Ende liegen.": "お知らせは終了より前にしてください。",
  "Ende##Zeit": "終了",
- "Erneut erinnern in": "もう一度知らせる",
  "Flexibel": "フレキシブル",
  "Live": "ライブ",
  "Nicht begonnen": "始めませんでした",
@@ -1191,5 +1190,6 @@
  "Annehmen und gleich starten": "参加して、今すぐ始める",
  "Annehmen und einsteigen": "参加して、途中から始める",
  "Alle starten zusammen in": "全員いっしょに開始するまで",
- "Einladen": "招待する"
+ "Einladen": "招待する",
+ "Erinnern in": "お知らせ"
 }

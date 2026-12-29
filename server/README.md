@@ -12,6 +12,12 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 - **Live** (without `until`): one start for all. **Flexible** (with `until`; Jo, 2026-12-29): everybody begins between `start` and `until` when they like, the first `…/puzzle` starts the own time. Whoever does not begin in time has no result (`none`). Whoever has begun may finish up to 3 hours after `until`.
 - Everything about a challenge is deleted 30 days after its start or `until`.
 
+## Player ID (Jo, 2026-12-29)
+
+- Every app makes one random secret `id` and never shows it. `new`, `join` and `get` take it along (optional, old apps send none). Others only see `pid`, 16 characters of its SHA-256 hash, and only in `players` for those who take part themselves. With a `pid` one can invite, but not read or answer anything.
+- The same `id` never takes part twice in one challenge. The displayed name is only for showing and may change at any time.
+- Each player has an own object of the same class (named `p:` + `pid`). It holds the open invitations, the blocked `pid`s and the push address, nothing else.
+
 ## Calls
 
 All answers are JSON, the body of a POST too. `token` is given to a player when inviting or accepting, the app keeps it.
@@ -26,6 +32,8 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `…/join` | `name` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled, before the start |
+| `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
+| `POST /v1/c/CODE/invite` | `token` of the host, `to` (list of `pid`) | the challenge, `invited` |
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
 | `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `offTitle`, `offBody` (words in case the challenge is called off, optional), `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425. Flexible: starts the own time, `begin` in `players` |

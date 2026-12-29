@@ -1065,7 +1065,6 @@
  "Die Erinnerung muss in der Zukunft liegen.": "Le rappel doit être dans le futur.",
  "Die Erinnerung muss vor dem Ende liegen.": "Le rappel doit être avant la fin.",
  "Ende##Zeit": "Fin",
- "Erneut erinnern in": "Me le rappeler dans",
  "Flexibel": "Flexible",
  "Live": "En direct",
  "Nicht begonnen": "Pas commencé",
@@ -1215,5 +1214,6 @@
  "Annehmen und gleich starten": "Accepter et commencer",
  "Annehmen und einsteigen": "Accepter et rejoindre",
  "Alle starten zusammen in": "Tout le monde commence dans",
- "Einladen": "Inviter"
+ "Einladen": "Inviter",
+ "Erinnern in": "Me le rappeler dans"
 }
