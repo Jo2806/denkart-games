@@ -24,6 +24,7 @@ SKIP = [(A, B), (C, '// ---- End of the names ----'), ('// ---- Portrait only (J
         ('// ---- Messages (Jo', '// ---- End of the messages ----'), ('// ---- Help (Jo', '// ---- End of the help ----'), ('// ---- Pointer to the help (Jo', '// ---- End of the pointer to the help ----'),
         ('// ---- Demo version (Jo', '// ---- End of the demo version ----'), ('// ---- Start screen (Jo', '// ---- End of the start screen ----'), ('// ---- Band of the games (Jo', '// ---- End of the band ----'),
         ('// ---- Report a bug or a wish (Jo', '// ---- End of the report ----'), ('// ---- Success animation (Jo', '// ---- End of the success animation ----'),
+        ('// ---- Settings of a game (Jo', '// ---- End of the settings of a game ----'),
         ('const KD=', '\n'), ('const PARTS=', '\n'), ('const WHATS_NEW={', '\n};'), ('const WN_PIC={', '\n};'), *((f'const {x}=', '\n') for x in ['WN_BANNER', 'WN_LIST', 'WN_HAND', 'WN_VER', 'WN_THEME', 'wIcon'])]
 # Shared blocks whose texts are not prepared yet. Take one out here once it is done
 OPEN = ['farbwelt/farbwelt.js']
