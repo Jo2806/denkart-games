@@ -929,7 +929,6 @@
  "nicht beendet": "미완료",
  "spielt noch": "푸는 중",
  "Ranking der Challenge": "챌린지 순위",
- "{a} von {b} Spielern sind fertig": "{b}명 중 {a}명 완료",
  "Dein Name": "내 이름",
  "Zur Challenge einladen": "챌린지에 초대",
  "Datum": "날짜",
@@ -1080,5 +1079,6 @@
  "Code kopieren": "코드 복사",
  "Kopiert": "복사됨",
  "App installieren": "앱 설치",
- "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "사용할 수 없는 이름이에요. 다른 이름을 선택하세요."
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "사용할 수 없는 이름이에요. 다른 이름을 선택하세요.",
+ "{a} von {b} fertig": "{b}명 중 {a}명 완료"
 }

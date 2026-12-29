@@ -929,7 +929,6 @@
  "nicht beendet": "未完了",
  "spielt noch": "プレイ中",
  "Ranking der Challenge": "チャレンジの順位",
- "{a} von {b} Spielern sind fertig": "{b}人中{a}人が完了",
  "Dein Name": "あなたの名前",
  "Zur Challenge einladen": "チャレンジに招待",
  "Datum": "日付",
@@ -1080,5 +1079,6 @@
  "Code kopieren": "コードをコピー",
  "Kopiert": "コピーしました",
  "App installieren": "アプリをインストール",
- "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "この名前は使えません。別の名前を選んでください。"
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "この名前は使えません。別の名前を選んでください。",
+ "{a} von {b} fertig": "{b}人中{a}人が完了"
 }

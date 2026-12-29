@@ -945,7 +945,6 @@
  "nicht beendet": "sin terminar",
  "spielt noch": "jugando",
  "Ranking der Challenge": "Clasificación del reto",
- "{a} von {b} Spielern sind fertig": "Han terminado {a} de {b} jugadores",
  "Dein Name": "Tu nombre",
  "Zur Challenge einladen": "Invitar a un reto",
  "Datum": "Fecha",
@@ -1102,5 +1101,6 @@
  "Code kopieren": "Copiar código",
  "Kopiert": "Copiado",
  "App installieren": "Instalar la app",
- "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Este nombre no está permitido. Elige otro, por favor."
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Este nombre no está permitido. Elige otro, por favor.",
+ "{a} von {b} fertig": "{a} de {b} han terminado"
 }
