@@ -1086,8 +1086,6 @@
  "Oben auf der Startseite": "Arriba en la página de inicio",
  "Unten auf der Startseite": "Abajo en la página de inicio",
  "Startknopf": "Botón de inicio",
- "Bei „Jetzt spielen“": "En «Jugar ahora»",
- "Bei „Jetzt spielen“, sobald es losgeht": "En «Jugar ahora», en cuanto empiece",
  "Wähle auf der Startseite „Challenge“.": "En la página de inicio, elige «Reto».",
  "Öffne unten den Kalender „Meine Challenges“.": "Abre abajo el calendario «Mis retos».",
  "Verstanden": "Entendido",
@@ -1139,9 +1137,7 @@
  "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "Combinación de Corriente, Sónar y Números ocultos",
  "Erinnerung vor dem Start": "Aviso antes del inicio",
  "Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "El aspecto, el idioma, el reloj y el zoom valen para todos los juegos, también en un reto.",
- "Jetzt spielen": "Jugar ahora",
  "Kommt noch": "Próximos",
- "Schon gespielt": "Ya jugados",
  "Gestern": "Ayer",
  "beendet": "terminado",
  "bis {zeit}": "hasta {zeit}",
@@ -1215,5 +1211,18 @@
  "Annehmen und gleich starten": "Aceptar y empezar ya",
  "Annehmen und einsteigen": "Aceptar y unirse",
  "Alle starten zusammen in": "Todos empiezan juntos en",
- "Einladen": "Invitar"
+ "Einladen": "Invitar",
+ "Einladung von {name}": "Invitación de {name}",
+ "{zeit} für {spiel}": "{zeit} para {spiel}",
+ "{spiel} beginnt um {zeit}": "{spiel} empieza a las {zeit}",
+ "Offen": "Pendientes",
+ "Gespielt": "Jugados",
+ "Wartet auf dich": "Te toca",
+ "Bei „Wartet auf dich“": "En «Te toca»",
+ "Bei „Wartet auf dich“, sobald es losgeht": "En «Te toca», en cuanto empiece",
+ "Du hast noch keine Challenge gespielt.": "Aún no has jugado ningún reto.",
+ "Challenges warten": {
+  "one": "Reto pendiente",
+  "other": "Retos pendientes"
+ }
 }
