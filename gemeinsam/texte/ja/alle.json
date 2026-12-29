@@ -1025,7 +1025,6 @@
  },
  "Alle haben noch Zeit bis {zeit}.": "全員、{zeit}まで時間があります。",
  "Alle starten zur selben Zeit.": "全員が同時に始めます。",
- "Alle starten, wann sie wollen. Die Zeit zählt ab dem eigenen Start.": "好きな時に始められます。時間は自分が始めた時から計ります。",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "終了は開始の5分以上あとにしてください。",
  "Deine Challenge wartet auf dich": "チャレンジが待っています",
  "Deine Zeit beginnt in": "開始まで",
@@ -1062,5 +1061,13 @@
  "Verstanden": "わかりました",
  "{n} Tage": {
   "other": "{n}日"
- }
+ },
+ "Größe {g}, Schwierigkeit {s}": "サイズ {g}、難易度 {s}",
+ "Alle starten, wann sie wollen.": "好きな時に始められます。",
+ "Wie wird gespielt?": "遊び方は？",
+ "Ab wann?": "いつから？",
+ "Wann?": "いつ？",
+ "Wie lange?": "どのくらい？",
+ "Wer lädt ein?": "招待する人は？",
+ "Ende: {zeit}": "終了：{zeit}"
 }

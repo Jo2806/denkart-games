@@ -1046,7 +1046,6 @@
  },
  "Alle haben noch Zeit bis {zeit}.": "Everyone still has time until {zeit}.",
  "Alle starten zur selben Zeit.": "Everyone starts at the same time.",
- "Alle starten, wann sie wollen. Die Zeit zählt ab dem eigenen Start.": "Everyone starts when they like. The clock runs from your own start.",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "The end must be at least 5 minutes after the start.",
  "Deine Challenge wartet auf dich": "Your challenge is waiting for you",
  "Deine Zeit beginnt in": "Your time starts in",
@@ -1084,5 +1083,13 @@
  "{n} Tage": {
   "one": "{n} day",
   "other": "{n} days"
- }
+ },
+ "Größe {g}, Schwierigkeit {s}": "Size {g}, difficulty {s}",
+ "Alle starten, wann sie wollen.": "Everyone starts when they like.",
+ "Wie wird gespielt?": "How will you play?",
+ "Ab wann?": "From when?",
+ "Wann?": "When?",
+ "Wie lange?": "How long?",
+ "Wer lädt ein?": "Who is inviting?",
+ "Ende: {zeit}": "Ends: {zeit}"
 }

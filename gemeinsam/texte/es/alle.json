@@ -1046,7 +1046,6 @@
  },
  "Alle haben noch Zeit bis {zeit}.": "Todos tienen tiempo hasta {zeit}.",
  "Alle starten zur selben Zeit.": "Todos empiezan a la vez.",
- "Alle starten, wann sie wollen. Die Zeit zählt ab dem eigenen Start.": "Cada uno empieza cuando quiere. El tiempo cuenta desde el inicio propio.",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "El final debe ser al menos 5 minutos después del inicio.",
  "Deine Challenge wartet auf dich": "Tu reto te está esperando",
  "Deine Zeit beginnt in": "Tu tiempo empieza en",
@@ -1084,5 +1083,13 @@
  "{n} Tage": {
   "one": "{n} día",
   "other": "{n} días"
- }
+ },
+ "Größe {g}, Schwierigkeit {s}": "Tamaño {g}, dificultad {s}",
+ "Alle starten, wann sie wollen.": "Cada uno empieza cuando quiere.",
+ "Wie wird gespielt?": "¿Cómo se juega?",
+ "Ab wann?": "¿Desde cuándo?",
+ "Wann?": "¿Cuándo?",
+ "Wie lange?": "¿Cuánto tiempo?",
+ "Wer lädt ein?": "¿Quién invita?",
+ "Ende: {zeit}": "Fin: {zeit}"
 }

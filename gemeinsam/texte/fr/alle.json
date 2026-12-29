@@ -1046,7 +1046,6 @@
  },
  "Alle haben noch Zeit bis {zeit}.": "Tout le monde a encore jusqu’à {zeit}.",
  "Alle starten zur selben Zeit.": "Tout le monde commence en même temps.",
- "Alle starten, wann sie wollen. Die Zeit zählt ab dem eigenen Start.": "Chacun commence quand il veut. Le temps compte à partir de son propre départ.",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "La fin doit être au moins 5 minutes après le départ.",
  "Deine Challenge wartet auf dich": "Ton défi t’attend",
  "Deine Zeit beginnt in": "Ton temps commence dans",
@@ -1084,5 +1083,13 @@
  "{n} Tage": {
   "one": "{n} jour",
   "other": "{n} jours"
- }
+ },
+ "Größe {g}, Schwierigkeit {s}": "Taille {g}, difficulté {s}",
+ "Alle starten, wann sie wollen.": "Chacun commence quand il veut.",
+ "Wie wird gespielt?": "Comment jouer ?",
+ "Ab wann?": "À partir de quand ?",
+ "Wann?": "Quand ?",
+ "Wie lange?": "Combien de temps ?",
+ "Wer lädt ein?": "Qui invite ?",
+ "Ende: {zeit}": "Fin : {zeit}"
 }
