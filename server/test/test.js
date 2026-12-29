@@ -70,6 +70,8 @@ try {
   const p1 = await other(NEW({ pic: jp(1200, 630) })), p2 = await other(NEW({ pic: jp(600, 630) })), im = async c => { const q = await fetch(U + "/c/" + c + ".jpg"); return [q.status, q.headers.get("content-type"), (await q.arrayBuffer()).byteLength]; };
   const i1 = await im(p1.b.code), i2 = await im(p2.b.code), g1 = await (await fetch(U + "/c/" + p1.b.code)).text(), g2 = await (await fetch(U + "/c/" + p2.b.code)).text();
   ok("picture for the preview: only a JPEG of the right size", () => { assert.equal(p1.s, 200); assert.deepEqual(i1, [200, "image/jpeg", 29]); assert.equal(i2[0], 404); assert.equal(p2.s, 200); assert.ok(g1.includes(`og:image" content="${U}/c/${p1.b.code}.jpg`)); assert.ok(!g2.includes("og:image")); });
+  const wa = await (await fetch(U + "/c/" + p1.b.code, { headers: { "user-agent": "WhatsApp/2.24" } })).text();
+  ok("title of the preview names who invites", () => assert.ok(wa.includes('og:title" content="Einladung zur Challenge von Anna"')));
   const busy = []; for (let i = 0; i < 12; i++) busy.push((await post("/v1/new", NEW({ start: Date.now() + 5e5 }))).s);
   ok("no flood of invitations", () => assert.ok(busy.includes(429)));
   console.log(n + " checks passed");
