@@ -3,7 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { page } from "./page.js";
 
 const ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0 O 1 I L
-const MIN = 60e3, DAY = 864e5, MAXP = 50, MAXB = 200e3;
+const MIN = 60e3, DAY = 864e5, MAXP = 25, MAXB = 200e3;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS } });
 const rnd = (n, abc) => [...crypto.getRandomValues(new Uint32Array(n))].map(x => abc[x % abc.length]).join("");
