@@ -595,5 +595,6 @@
  "Durch eine dicke Linie geht kein Weg hindurch.": "Ninguna ruta atraviesa una línea gruesa.",
  "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "Sobran unas cuantas cifras que no pertenecen a ningún cálculo. Cuántas son lo pone encima del tablero. Los signos nunca sobran.",
  "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "El tablero no tiene bordes: una ruta puede salir por la derecha y volver a entrar por la izquierda, y lo mismo arriba y abajo. Ninguna ruta atraviesa una línea gruesa.",
- "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "Las casillas son hexágonos. Una ruta sigue por una de las seis casillas de alrededor. Ninguna ruta atraviesa una línea gruesa."
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "Las casillas son hexágonos. Una ruta sigue por una de las seis casillas de alrededor. Ninguna ruta atraviesa una línea gruesa.",
+ "Zur Challenge##Fenster": "Ir al reto"
 }

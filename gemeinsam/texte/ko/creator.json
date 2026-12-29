@@ -580,5 +580,6 @@
  "Durch eine dicke Linie geht kein Weg hindurch.": "길은 굵은 선을 지나갈 수 없습니다.",
  "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "어떤 계산에도 들어가지 않는 숫자가 몇 개 남습니다. 몇 개인지는 판 위에 나옵니다. 계산 기호는 절대 남지 않습니다.",
  "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "판에는 가장자리가 없습니다. 길은 오른쪽으로 나가 왼쪽으로 다시 들어올 수 있고 위아래도 마찬가지입니다. 길은 굵은 선을 지나갈 수 없습니다.",
- "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "칸은 육각형입니다. 길은 주변 여섯 칸 중 하나로 이어집니다. 길은 굵은 선을 지나갈 수 없습니다."
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "칸은 육각형입니다. 길은 주변 여섯 칸 중 하나로 이어집니다. 길은 굵은 선을 지나갈 수 없습니다.",
+ "Zur Challenge##Fenster": "챌린지로 가기"
 }
