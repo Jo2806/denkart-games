@@ -1091,5 +1091,8 @@
  "Wann?": "When?",
  "Wie lange?": "How long?",
  "Wer lädt ein?": "Who is inviting?",
- "Ende: {zeit}": "Ends: {zeit}"
+ "Ende: {zeit}": "Ends: {zeit}",
+ "Zuerst das Update laden": "Load the update first",
+ "Update laden": "Load update",
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "This challenge needs the newest version of Logitopia. The invitation then opens by itself."
 }

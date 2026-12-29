@@ -1069,5 +1069,8 @@
  "Wann?": "언제?",
  "Wie lange?": "얼마 동안?",
  "Wer lädt ein?": "누가 초대하나요?",
- "Ende: {zeit}": "종료: {zeit}"
+ "Ende: {zeit}": "종료: {zeit}",
+ "Zuerst das Update laden": "먼저 업데이트하세요",
+ "Update laden": "업데이트",
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "이 챌린지에는 Logitopia 최신 버전이 필요합니다. 업데이트 후 초대가 자동으로 열립니다."
 }

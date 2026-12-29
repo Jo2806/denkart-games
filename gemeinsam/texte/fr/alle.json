@@ -1091,5 +1091,8 @@
  "Wann?": "Quand ?",
  "Wie lange?": "Combien de temps ?",
  "Wer lädt ein?": "Qui invite ?",
- "Ende: {zeit}": "Fin : {zeit}"
+ "Ende: {zeit}": "Fin : {zeit}",
+ "Zuerst das Update laden": "Charge d’abord la mise à jour",
+ "Update laden": "Mettre à jour",
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "Ce défi demande la dernière version de Logitopia. Ensuite, l’invitation s’ouvre toute seule."
 }
