@@ -69,7 +69,11 @@ self.addEventListener("fetch", e => {
 // The code is also left in a cache, because iOS sometimes opens the app without the address
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data.json(); } catch (err) {}
-  e.waitUntil(self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: "ch-" + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } }));
+  e.waitUntil((async () => {
+    // An invitation: a friend may have a name of its own on this phone (ch-names, written by the page)
+    if (d.from && d.name) try { const r = await (await caches.open("denkart-challenge")).match(PAGE + "ch-names"), n = r && (await r.json())[d.from]; if (n) d.body = String(d.body || "").replace(d.name, () => n); } catch (err) {}
+    await self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: "ch-" + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } });
+  })());
 });
 self.addEventListener("notificationclick", e => {
   const code = (e.notification.data || {}).code || ""; e.notification.close();

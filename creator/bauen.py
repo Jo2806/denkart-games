@@ -1,6 +1,11 @@
 """Builds creator.html from src/. Run after every change in src/: python3 bauen.py  (--test DIR also writes the test version for an artifact)."""
 import re,sys,json,pathlib,subprocess
 D=pathlib.Path(__file__).parent;S=D/'src';r=lambda n:(S/n).read_text()
+def modi():  # games and variants in the order of the pictures, from gemeinsam/challenge/einbauen.py
+    import ast
+    t=ast.parse((D.parent/'gemeinsam/challenge/einbauen.py').read_text())
+    return json.dumps(next(ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and n.targets[0].id=='MODES'),separators=(',',':'))
+
 def spieltexte():
     """The translations of names, short lines and rules of the variants, taken from the games: {language: {"sudoku.diag": {n, d, r}}}"""
     T=D.parent/'gemeinsam/texte';V=json.loads(r('varianten.json'));out={}
@@ -21,7 +26,7 @@ def kaufstil():
     return '\n'+re.search(r'^:root\{[^}]*?;(?=\n)',c,re.M)[0]+'}\n'+''.join(re.findall(r'^\.(?:lt|hc)\{--dmg.*\n',c,re.M))+'.dmk{flex:none}\n'+c[c.index('#dms{position'):c.index('/* ---- End of the demo')].strip()+'\n.dms .dmk{display:inline}.dms h2 i{font-style:normal;color:var(--dmg)}'
 def page(test):
     h=r('vorlage.html').replace('/*CSS*/',r('stil.css').strip()+kaufstil()).replace('<!--FARBWELT-->\n',(D.parent/'gemeinsam/farbwelt/farbwelt.js').read_text())
-    sc=[('texte',r('texte.js')),('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const ZAHLEN='+re.search(r'const NUM=(\[[\d,]+\])',(D.parent/'index.html').read_text())[1]+';\nconst VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst VARL='+json.dumps(spieltexte(),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('motive',r('motive.js')),('titel',r('titel.js')),('zeichen','\n'.join(l for l in (D.parent/'gemeinsam/challenge/challenge.js').read_text().split('\n') if l.startswith(('function szi(','function lvi(')))),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js')),('challenge',r('challenge.js').replace('/*__SERVER__*/',(D.parent/'gemeinsam/challenge/server.txt').read_text().strip()))]
+    sc=[('texte',r('texte.js')),('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const ZAHLEN='+re.search(r'const NUM=(\[[\d,]+\])',(D.parent/'index.html').read_text())[1]+';\nconst VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst VARL='+json.dumps(spieltexte(),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('motive',r('motive.js')),('titel',r('titel.js')),('zeichen','\n'.join(l for l in (D.parent/'gemeinsam/challenge/challenge.js').read_text().split('\n') if l.startswith(('function szi(','function lvi(')))),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js')),('challenge',r('challenge.js').replace('/*__SERVER__*/',(D.parent/'gemeinsam/challenge/server.txt').read_text().strip()).replace('/*__MODI__*/{}',modi()))]
     out=''.join(f'<script id="s-{n}">\n{c.strip().replace("</script","<\\/script")}\n</script>\n' for n,c in sc)
     if test:h=h.replace('<!--META-->','<meta name="claude:search" content="Baukasten für eigene Logikrätsel-Bücher. Man wählt aus 16 Spielen, bestimmt Papier, Spielvarianten und Schwierigkeit, verschiebt Seiten, gestaltet die Titelseite und speichert das fertige Heft als PDF. Dunkle Oberfläche mit Gold, für das Handy gemacht.">')
     st=D/'test/startseite.html'

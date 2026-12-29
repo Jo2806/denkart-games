@@ -1,7 +1,7 @@
 // Server of the Challenge mode: one Durable Object per challenge, found by its code. What the app may rely on stands in README.md
 import { badName } from "./names.js";
 import { DurableObject } from "cloudflare:workers";
-import { page } from "./page.js";
+import { gameName, page } from "./page.js";
 import { newKeys, seal, subOk, vapid } from "./push.js";
 
 const ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0 O 1 I L
@@ -21,6 +21,14 @@ function jpeg(s) {
       if (d[i + 1] >= 0xc0 && d[i + 1] <= 0xc2) return d[i + 5] * 256 + d[i + 6] === 630 && d[i + 7] * 256 + d[i + 8] === 1200 ? s : "";
   } catch {}
   return "";
+}
+// Fixed player ID (Jo, 2026-12-29). The app makes one random secret and keeps it; what others get to know (pid) is only its hash.
+// So nobody can pass as somebody else, and the server needs no accounts
+const SECRET = /^[2-9A-Za-z]{32,64}$/, PID = /^[2-9A-Z]{16}$/;
+async function pidOf(id) {
+  if (typeof id !== "string" || !SECRET.test(id)) return "";
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("logitopia:" + id)));
+  return [...h.slice(0, 16)].map(x => ABC[x % ABC.length]).join("");
 }
 const err = (e, s = 400) => ({ s, b: { error: e } });
 
@@ -54,13 +62,16 @@ export class Challenge extends DurableObject {
     const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
     const over = now >= end || now >= (c.until || c.start) && all.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     const rk = { done: 0, lost: 1, in: 2, up: 3 }, none = p => c.until && p.st === "in" && !bg.has(p.id) && now >= c.until;
-    const list = all.map(p => ({ id: p.id, name: p.name, st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
+    const pid = me ? this.pids() : new Map(); // only for those who take part
+    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
       .sort((a, b) => a._ - b._ || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
     let n = 0, last = -1;
     list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
       host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
   }
+  pids() { return new Map(this.q("SELECT name FROM sqlite_master WHERE name='i'").length ? this.q("SELECT id,pid FROM i").map(r => [r.id, r.pid]) : []); }
+  know(id, pid) { this.q("CREATE TABLE IF NOT EXISTS i(id INTEGER PRIMARY KEY, pid TEXT)"); this.q("INSERT OR IGNORE INTO i VALUES(?,?)", id, pid); }
   add(name, now) {
     const has = new Set(this.q("SELECT name FROM p").map(p => p.name.toLowerCase()));
     let n = name; for (let i = 2; has.has(n.toLowerCase()); i++) n = name + " " + i;
@@ -72,9 +83,9 @@ export class Challenge extends DurableObject {
   async create(c) {
     if (this.c) return null; // the code is taken
     this.init();
-    const { puzzle, pic, ...r } = c; if (pic) r.pic = 1; this.put(r); if (pic) this.q("INSERT INTO c VALUES('i',?)", pic);
+    const { puzzle, pic, pid, ...r } = c; if (pic) r.pic = 1; this.put(r); if (pic) this.q("INSERT INTO c VALUES('i',?)", pic);
     this.q("INSERT INTO c VALUES('z',?)", JSON.stringify(puzzle));
-    const me = this.add(c.host, Date.now());
+    const me = this.add(c.host, Date.now()); if (pid) this.know(me.id, pid);
     await this.plan(r);
     return { s: 200, b: { ...this.view(r, me), token: me.tok } };
   }
@@ -86,6 +97,42 @@ export class Challenge extends DurableObject {
     if (!k) { k = await newKeys(); await this.ctx.storage.put("keys", k); }
     return k;
   }
+  // One message to a phone. Answer: the status, 0 = no connection
+  async post(sub, o, ttl, topic, keys, sig, now) {
+    try {
+      const or = new URL(sub.endpoint).origin; sig[or] ??= vapid(keys, or, SITE, now);
+      return (await fetch(sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(sub, JSON.stringify(o)),
+        headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.min(86400, ttl))), urgency: "high", topic } })).status;
+    } catch { return 0; }
+  }
+  // ---- A player: an object of its own, name "p:" + pid. in: open invitations [{c, f from, n name, at, x until}]; pl: {sub, lang, title, body, block} ----
+  // Not used for half a year: the alarm deletes it, like a challenge
+  async me(b) {
+    const S = this.ctx.storage, now = Date.now(), old = await S.get("pl"), had = await S.get("in") || [];
+    let l = had.filter(i => i.x > now), pl = old || {};
+    if (Array.isArray(b.drop)) l = l.filter(i => !b.drop.includes(i.c));
+    if (Array.isArray(b.block)) { pl.block = b.block.filter(x => PID.test(x)).slice(0, 500); l = l.filter(i => !pl.block.includes(i.f)); }
+    if ("sub" in b) { // null: no notifications any more
+      const sub = b.sub && subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200);
+      if (b.sub && (!sub || !title)) return err("push");
+      const { block } = pl; pl = { ...(block ? { block } : {}), ...(sub ? { sub, title, body, lang: key(b.lang) } : {}) };
+    }
+    if ("sub" in b || b.block) { await S.put("pl", pl); await S.setAlarm(now + 180 * DAY); }
+    else if ((old || had.length) && (await S.getAlarm() || 0) < now + 150 * DAY) await S.setAlarm(now + 180 * DAY);
+    if (l.length !== had.length) await S.put("in", l);
+    return { s: 200, b: { now, push: pl.sub ? 1 : 0, invites: l.map(i => ({ code: i.c, from: i.f, name: i.n, at: i.at })) } };
+  }
+  async hear(v) { // somebody who knows the ID invites. Blocked ones get no sign of it
+    const S = this.ctx.storage, now = Date.now(), pl = await S.get("pl") || {}, l = (await S.get("in") || []).filter(i => i.x > now);
+    if ((pl.block || []).includes(v.f) || l.some(i => i.c === v.c)) return;
+    l.push({ c: v.c, f: v.f, n: v.n, at: now, x: v.x }); await S.put("in", l.slice(-40));
+    if (!await S.getAlarm()) await S.setAlarm(now + 180 * DAY);
+    if (!pl.sub) return;
+    const keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys(), fill = t => t.replaceAll("{name}", () => v.n).replaceAll("{spiel}", () => gameName(v.game, v.mode, pl.lang) || v.label);
+    const st = await this.post(pl.sub, { code: v.c, inv: 1, from: v.f, name: v.n, title: fill(pl.title), body: fill(pl.body) }, Math.round((v.x - now) / 1000), v.c, keys, {}, now);
+    if (st === 404 || st === 410) { const p = await S.get("pl"); if (p) { delete p.sub; await S.put("pl", p); } }
+  }
+  player(pid) { return this.env.CH.get(this.env.CH.idFromName("p:" + pid)); }
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
   async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(this.gone(c), l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
@@ -98,12 +145,10 @@ export class Challenge extends DurableObject {
       const send = async s => {
         const o = JSON.parse(s.v), off = !!c.off; let again = false;
         // Called off: the words for that; the reminder was sent already: the address only waited for this
-        if (off ? o.ot && s.id !== 1 && still.has(s.id) : !o.x && still.has(s.id) && now < last) try {
-          const or = new URL(o.sub.endpoint).origin; sig[or] ??= vapid(keys, or, SITE, now);
-          const x = await fetch(o.sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(o.sub, JSON.stringify({ code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body })),
-            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.min(86400, off ? 86400 : Math.round((last - now) / 1000)))), urgency: "high", topic: c.code } });
-          again = x.status === 429 || x.status >= 500;
-        } catch { again = true; }
+        if (off ? o.ot && s.id !== 1 && still.has(s.id) : !o.x && still.has(s.id) && now < last) {
+          const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body }, off ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
+          again = !x || x === 429 || x >= 500;
+        }
         // After a fault two more tries. The address of the phone is kept until the start at most, in case the challenge is called off
         if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id);
         else if (!this.c.off && !o.x && o.ot && Date.now() < c.start - 1e3) this.q("UPDATE s SET n=0,at=?,v=? WHERE id=?", c.start, JSON.stringify({ ...o, x: 1 }), s.id);
@@ -117,7 +162,11 @@ export class Challenge extends DurableObject {
 
   async act(what, b) {
     const c = this.c; if (!c) return err("unknown", 404);
-    const now = Date.now(), L = this.lim(), end = this.end(c), me = this.who(b.token);
+    const pid = await pidOf(b.id), now = Date.now(), L = this.lim(), end = this.end(c);
+    let me = this.who(b.token);
+    // The same person, also without the token (the invitation in the app and the link): never twice in a challenge
+    if (!me && pid && what === "join") { const k = [...this.pids()].find(x => x[1] === pid); if (k) me = this.q("SELECT * FROM p WHERE id=?", k[0])[0] || null; }
+    if (me && pid) this.know(me.id, pid);
     const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
     if (what === "get") return ok();
     if (what === "join") {
@@ -127,9 +176,22 @@ export class Challenge extends DurableObject {
       const name = text(b.name, 20); if (!name) return err("name"); if (badName(name)) return err("badname");
       if (this.q("SELECT COUNT(*) n FROM p WHERE st<>'out'")[0].n >= MAXP) return err("full", 409);
       if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); return ok({ token: me.tok }); }
-      const p = this.add(name, now); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
+      const p = this.add(name, now); if (pid) this.know(p.id, pid); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
     }
     if (!me) return err("token", 403);
+    if (what === "invite") { // the host invites players the app knows, by their ID
+      if (me.id !== 1) return err("host", 403);
+      const f = this.pids().get(1); if (!f) return err("id");
+      if (c.off) return err("off", 409);
+      const x = c.until || end; if (now >= x) return err("over", 409);
+      const r = this.q("SELECT v FROM c WHERE k='v'"), had = r.length ? JSON.parse(r[0].v) : [], to = [...new Set(Array.isArray(b.to) ? b.to : [])].filter(p => typeof p === "string" && PID.test(p) && p !== f && !had.includes(p)).slice(0, Math.max(0, MAXP - 1 - had.length));
+      if (to.length) {
+        this.q("INSERT OR REPLACE INTO c VALUES('v',?)", JSON.stringify([...had, ...to]));
+        const v = { c: c.code, f, n: c.host, x, game: c.game, mode: c.mode, label: [c.label.game, c.label.mode].filter(Boolean).join(", ") };
+        await Promise.allSettled(to.map(p => this.player(p).hear(v)));
+      }
+      return ok({ invited: to.length });
+    }
     if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
       this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
       this.q("DELETE FROM s WHERE id=?", me.id);
@@ -190,7 +252,7 @@ async function create(req, env, url) {
   const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
   if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
   const l = b.label || {};
-  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, ...(b.tips ? { tips: 1 } : {}), ...(b.nock ? { nock: 1 } : {}), lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  Object.assign(c, { host, start, pid: await pidOf(b.id), ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, ...(b.tips ? { tips: 1 } : {}), ...(b.nock ? { nock: 1 } : {}), lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);
@@ -220,6 +282,11 @@ export default {
       if (p[0] === "v1") {
         if (p[1] === "time") return json({ now: Date.now() });
         if (p[1] === "key") return json({ key: (await env.CH.get(env.CH.idFromName("vapid")).keys()).pub });
+        if (p[1] === "me" && p.length === 2 && req.method === "POST") {
+          const b = await body(req, 2e4); if (b.error) return json(b, 400);
+          const pid = await pidOf(b.id); if (!pid) return json({ error: "id" }, 400);
+          const r = await env.CH.get(env.CH.idFromName("p:" + pid)).me(b); return json(r.s === 200 ? { ...r.b, me: pid } : r.b, r.s);
+        }
         if (p[1] === "new" && req.method === "POST") return await create(req, env, url);
         const code = (p[2] || "").toUpperCase();
         if (p[1] === "c" && /^[2-9A-Z]{6}$/.test(code) && p.length < 5) {

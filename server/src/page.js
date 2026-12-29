@@ -1,4 +1,9 @@
 import { LG, GAMES, WORDS } from "./spiele.js";
+// "Zielzahl, Klassisch" in the language of a player, for a notification
+export function gameName(g, m, l) {
+  const G = GAMES[g], k = Math.max(0, LG.indexOf(l)); if (!G) return "";
+  return [G.n[k].replace("|", ""), (G.m[m] || [])[k]].filter(Boolean).join(", ");
+}
 // The page behind an invitation link, and the preview in WhatsApp and the like. In the language of the visitor
 const T = {
   de: ["{n} lädt dich zur Challenge ein", "Einladung zur Challenge", "Alle lösen zur selben Zeit dasselbe Rätsel. Wer ist am schnellsten?", "In Logitopia öffnen", "Die App öffnet sich nicht?", "Code kopieren", "Kopiert", "Für die Challenge brauchst du die App Logitopia.", "Diese Einladung gibt es nicht mehr.", "Diese Challenge wurde abgesagt.", "Diese Challenge ist schon beendet.", "Alle lösen dasselbe Rätsel. Du startest in diesem Zeitraum, wann du willst.", "bis", "Du siehst „Challenge“ nicht? Lade in der App zuerst das Update.", "So nimmst du in der App teil", "Kopiere den Code.", "Öffne Logitopia auf deinem Home-Bildschirm.", "Tippe auf „Einladung einfügen“.", "Logitopia ist nicht auf deinem Home-Bildschirm?", "Logitopia installieren", "Einladung zur Challenge von {n}"],
