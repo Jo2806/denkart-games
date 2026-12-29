@@ -916,7 +916,7 @@
  "Links kommt {a} heraus, rechts {b}": "The left side gives {a}, the right side {b}",
  "{r} ergibt {a}, nicht {b}": "{r} gives {a}, not {b}",
  "Fülle das ganze Spielfeld mit Rechenwegen. Jeder Weg ergibt eine richtige Rechnung.": "Fill the whole board with trails. Every trail is a correct calculation.",
- "Rechnungen füllen das ganze Feld": "Calculations fill the whole board",
+ "Rechnungen füllen das ganze Feld": "Calculations fill the board",
  "Mal und Geteilt": "Times and Divide",
  "Nur Malnehmen und Teilen": "Only multiplying and dividing",
  "Links und rechts steht eine Rechnung": "A calculation on the left and on the right",

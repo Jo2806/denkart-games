@@ -567,5 +567,18 @@
  "PDF öffnen": "PDFを開く",
  "Zurück zum Hauptmenü": "メインメニューに戻る",
  "Rückseiten umdrehen": "裏面の向きを変える",
- "falls sie auf dem Kopf stehen": "上下が逆になる場合"
+ "falls sie auf dem Kopf stehen": "上下が逆になる場合",
+ "Fülle das Feld mit Rechenwegen.": "盤面を計算の道で埋めます。",
+ "Wege": "道",
+ "Zeichne Wege von Feld zu Feld, nie schräg. Jeder Weg hat 5 bis 9 Felder und ergibt eine richtige Rechnung.": "となりのマスへ道を引きます。斜めには進めません。どの道も5〜9マスで、正しい計算になります。",
+ "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "等号の左が計算、右が答えです。かけ算と割り算を先に計算します。",
+ "Alles füllen": "全部埋める",
+ "Jedes Feld gehört zu genau einem Weg. Manche richtige Rechnung ist ein Köder und gehört nicht zur Lösung.": "どのマスもちょうど1本の道に入ります。正しい計算でも、答えに入らないおとりがあります。",
+ "{n} Ziffern übrig": {"other": "余る数字{n}個"},
+ "Hier wird nur malgenommen und geteilt. Plus und Minus kommen nicht vor.": "かけ算と割り算だけです。足し算と引き算は出てきません。",
+ "In jedem Feld mit Fragezeichen fehlt eine Ziffer. Trage sie ein. In einem Weg liegt höchstens ein Fragezeichen. Durch eine dicke Linie geht kein Weg hindurch.": "「?」のマスには数字が1つ欠けています。書き入れましょう。1本の道に入る「?」は1つまでです。太い線は道が通れません。",
+ "Durch eine dicke Linie geht kein Weg hindurch.": "太い線は道が通れません。",
+ "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "どの計算にも入らない数字がいくつか余ります。その数は盤面の上にあります。計算記号が余ることはありません。",
+ "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "盤面に端はありません。道は右から出て左に戻ることができ、上下も同じです。太い線は道が通れません。",
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "マスは六角形です。道はまわりの6マスのどれかへ進みます。太い線は道が通れません。"
 }

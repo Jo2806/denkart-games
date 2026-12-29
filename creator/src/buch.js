@@ -113,6 +113,7 @@ function ornament(G,m,T,x,y,w,h){const r=rngOf(41),n=Math.floor(w/h),q=w/n,A=[T.
   else if(m==="kagami"){const k=Math.floor(w/(h*2)),z=w/k,P=[[x,y+h*.8]];for(let i=1;i<k;i++){const u=i%2;P.push([x+i*z,y+h*(u?.8:.2)],[x+i*z,y+h*(u?.2:.8)])}P.push([x+w,P[P.length-1][1]]);G.po(P,{s:A[2],w:h*.3,open:1});G.po(P,{s:T.c,w:h*.1,open:1});P.slice(1,-1).forEach(([a,b],i)=>{const s=(i>>1)%2?-1:1,e=h*.17;G.ln(a-e,b+e*s*-1,a+e,b+e*s,h*.1,T.t)})}
   else if(m==="denki"){const k=Math.floor(w/(h*2)),z=(w-h)/(k-1),Y=y+h/2;G.ln(x+h/2,Y,x+w-h/2,Y,h*.1,T.m);for(let i=0;i<k;i++){const X=x+h/2+i*z,g=i%2;G.ci(X,Y,h*.44,{f:g?T.c:WHITE,s:T.c,w:h*.09});G.tx(X,Y,g?"1":"0",h*.5,{f:"S",c:g?WHITE:T.d})}}
   else if(m==="to"){const k=Math.floor(w/(h*2.3)),z=w/k;for(let i=0;i<k;i++){const X=x+i*z+h*.1,a=1+(i*4+2)%9,g=i%2,c=g?T.d:WHITE;G.re(X,y,z-h*.2,h,{f:g?A[2]:T.c,r:h*.5});G.tx(X+z*.25,y+h/2,String(a),h*.62,{f:"S",c});G.tx(X+z*.66,y+h/2,String(10-a),h*.62,{f:"S",c})}}
+  else if(m==="keiro"){const V=["3+4=7","8−2=6","2×3=6","9÷3=3"],k=Math.floor(w/(h*4.6)),z=w/k;for(let i=0;i<k;i++){const X=x+i*z+h*.1,b=z-h*.2,g=i%2;G.re(X,y,b,h,{f:g?A[2]:T.c,r:h*.5});[...V[i%4]].forEach((t,j)=>G.tx(X+b*(j+.6)/5.2,y+h/2,t,h*.6,{f:"S",c:g?T.d:WHITE}))}}
   else if(m==="kazu"){const k=Math.floor(w/(h*1.5)),z=w/k,Y=y+h/2;for(let i=0;i<k;i++){const X=x+(i+.5)*z,c=i%2?T.d:T.c,l=h*.28;if(i%2){G.ln(X-l,Y,X+l,Y,h*.13,c);if(i%4===1)G.ln(X,Y-l,X,Y+l,h*.13,c)}else{G.ci(X,Y,h*.5,{f:A[2]});G.ci(X,Y,h*.32,{f:WHITE});G.ci(X,Y,h*.18,{f:T.c})}}}
   else if(m==="labyrinth"){const u=h/2,k=Math.floor(w/u),z=w/k;for(let i=0;i<=k;i++){const X=x+i*z;if(i<k){const t=r();for(const j of[0,1,2])if(j!==1||t<.5)if(t>.12||j===1)G.ln(X,y+j*u,X+z,y+j*u,h*.09,T.c)}if(r()<.55)G.ln(X,y+(i%2)*u,X,y+(i%2+1)*u,h*.09,T.c)}}
   else if(m==="teile"){for(let i=0;i<n;i++){const X=x+i*q;G.re(X,y,q-.15,h,{f:A[i%3]})}for(let i=0;i<n-1;i++)G.ci(x+(i+1)*q+h*.1,y+h/2,h*.17,{f:A[i%3]})}
@@ -164,7 +165,7 @@ function inhaltFluss(B,F,P){const W=WU(F),H=Math.min((F.h-F.top-F.bot)/F.f+1.5,(
 // ---- Order of all pages. Pads a booklet to a multiple of 4, a book to an even number ---------------------
 // ---- Solutions ---------------------------------------------------------------
 // Smallest scale of a solution against its puzzle: numbers at least about 5.5 pt, clues about 4.5 pt. Not in the list: .46
-const LMIN={sudoku:.42,tentai:.42,kakuro:.56,kakurasu:.6,schiffe:.56,senro:.56,to:.55,kagami:.52,kazu:.52,denki:.56,hanjie:.48},LMAX=.66,ENG=.9; // ENG: a little smaller where that saves a page
+const LMIN={sudoku:.42,tentai:.42,kakuro:.56,kakurasu:.6,schiffe:.56,senro:.56,to:.55,kagami:.52,kazu:.52,denki:.56,hanjie:.48,keiro:.5},LMAX=.66,ENG=.9; // ENG: a little smaller where that saves a page
 // The solutions of one puzzle page in rows, W wide, all with the scale sc. null: too wide
 const LBM=new Map(); // the same rows are asked for again and again while the number of pages is searched
 function loesungBlock(F,s,W,sc){const k=[F.w,F.h,F.f,F.u,F.k,s.g,s.v,s.lv,s.lay,W,sc].join();if(!LBM.has(k)){if(LBM.size>6000)LBM.clear();LBM.set(k,loesungBlock1(F,s,W,sc))}return LBM.get(k)}
