@@ -580,5 +580,6 @@
  "Durch eine dicke Linie geht kein Weg hindurch.": "太い線は道が通れません。",
  "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "どの計算にも入らない数字がいくつか余ります。その数は盤面の上にあります。計算記号が余ることはありません。",
  "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "盤面に端はありません。道は右から出て左に戻ることができ、上下も同じです。太い線は道が通れません。",
- "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "マスは六角形です。道はまわりの6マスのどれかへ進みます。太い線は道が通れません。"
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "マスは六角形です。道はまわりの6マスのどれかへ進みます。太い線は道が通れません。",
+ "Zur Challenge##Fenster": "チャレンジへ"
 }

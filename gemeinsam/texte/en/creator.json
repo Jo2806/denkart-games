@@ -595,5 +595,6 @@
  "Durch eine dicke Linie geht kein Weg hindurch.": "No trail goes through a thick line.",
  "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "A few digits are left over, they don’t belong to any calculation. How many is written above the board. Signs are never left over.",
  "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "The board has no edge: a trail may leave on the right and come back in on the left, and the same at the top and bottom. No trail goes through a thick line.",
- "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "The cells are hexagons. A trail goes on into one of the six cells around it. No trail goes through a thick line."
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "The cells are hexagons. A trail goes on into one of the six cells around it. No trail goes through a thick line.",
+ "Zur Challenge##Fenster": "Go to challenge"
 }

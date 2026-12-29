@@ -595,5 +595,6 @@
  "Durch eine dicke Linie geht kein Weg hindurch.": "Aucun fil ne traverse un trait épais.",
  "Ein paar Ziffern bleiben übrig, sie gehören zu keiner Rechnung. Wie viele, steht über dem Feld. Rechenzeichen bleiben nie übrig.": "Quelques chiffres restent en trop, ils n’appartiennent à aucun calcul. Leur nombre est indiqué au-dessus de la grille. Les signes ne restent jamais en trop.",
  "Das Feld hat keinen Rand: Ein Weg darf rechts hinaus und links wieder herein führen, und oben und unten genauso. Durch eine dicke Linie geht kein Weg hindurch.": "La grille n’a pas de bord : un fil peut sortir à droite et rentrer à gauche, et de même en haut et en bas. Aucun fil ne traverse un trait épais.",
- "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "Les cases sont des hexagones. Un fil continue dans l’une des six cases autour. Aucun fil ne traverse un trait épais."
+ "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Durch eine dicke Linie geht kein Weg hindurch.": "Les cases sont des hexagones. Un fil continue dans l’une des six cases autour. Aucun fil ne traverse un trait épais.",
+ "Zur Challenge##Fenster": "Voir le défi"
 }
