@@ -109,7 +109,7 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     setTimeout(()=>{if(box&&$("chd")&&!z)z=A.make()},450)}
   const link=e=>e.l||SRV+"/c/"+e.c;
   // The message (Jo, 2026-12-29): who invites, set apart, then game and period, the hint and the link as the last line. The link is part of the text, so that it always stands below the hint
-  async function share(e){const s=e.s,t="🏆 "+$t("{name} lädt dich zur Challenge ein",{name:s.host})+"\n\n"+[pname(s),vname(s),size(s).split(" · ").pop(),lev(s)].filter(Boolean).join(" · ")+"\n"+per(s)+"\n"+(s.until?$t("Du startest in diesem Zeitraum, wann du willst."):$t("Alle starten zur selben Zeit."))+"\n\n"+$t("Zur Teilnahme folgenden Link klicken:")+"\n"+link(e);
+  async function share(e){const s=e.s,t="🏆 "+$t("{name} lädt dich zur Challenge ein",{name:s.host})+"\n\n"+[pname(s),vname(s),size(s).split(" · ").pop(),lev(s)].filter(Boolean).join(" · ")+"\n"+per(s)+"\n"+(s.until?$t("Du startest in diesem Zeitraum, wann du willst."):$t("Alle starten zur selben Zeit."))+"\n\n"+$t("Zur Annahme der Einladung folgenden Link klicken:")+"\n"+link(e);
     try{if(navigator.share){await navigator.share({title:$t("Einladung zur Challenge"),text:t});return}}catch(x){if(x&&x.name==="AbortError")return;if(x&&x.name==="NotAllowedError")return}
     try{await navigator.clipboard.writeText(t);say($t("Einladung kopiert"))}catch(x){}}
   // One challenge: for the host after inviting, and from the calendar for everybody
