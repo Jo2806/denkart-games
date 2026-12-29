@@ -1,0 +1,40 @@
+# Server of the Challenge mode
+
+A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on the free plan and keeps no accounts. The app itself stays on GitHub Pages.
+
+## Rules
+
+- **Old apps must always work** (Jo, 2026-12-29). Players with different versions play the same challenge. So: fields and calls are only added, never renamed, removed or given another meaning. The server ignores fields it does not know, the app does the same. If something really has to change, it becomes `/v2/` beside `/v1/`.
+- **The puzzle is data.** The app of the host sends the finished puzzle, the server hands it out unread. `fmt` is the version of its format. An app that doesn't know the game, the variant or `fmt` says already in the invitation that it needs an update.
+- **A link never holds anything about a person or an account:** only the address of the server and a random code. No addresses of players are stored and logging is off.
+- At most 50 players (`MAXP`), then `full`.
+- Nobody gets the puzzle earlier than 15 seconds before the start.
+- Everything about a challenge is deleted 30 days after its start.
+
+## Calls
+
+All answers are JSON, the body of a POST too. `token` is given to a player when inviting or accepting, the app keeps it.
+
+| Call | Body | Answer |
+| --- | --- | --- |
+| `GET /v1/time` | | `now`, to set the countdown |
+| `POST /v1/new` | `name`, `start` (ms), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle` | the challenge, `code`, `link`, `token` |
+| `GET /v1/c/CODE` | | the challenge |
+| `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
+| `…/join` | `name` | the challenge, `token` |
+| `…/leave` | `token` | declined after accepting, before the start |
+| `…/cancel` | `token` of the host | cancelled, before the start |
+| `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425 |
+| `…/done` | `token`, `t` (ms since the common start), `lost` if not solved | the ranking |
+| `…/giveup` | `token` | the ranking |
+
+The challenge: `now`, `start`, `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time), `t`, `rank`.
+
+Errors: `{error}` with `unknown`, `token`, `name`, `start`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `large`, `json`, `method`, `server`.
+
+`GET /c/CODE` is the page behind the link. It opens the app with `#challenge=CODE`; its texts are in `src/page.js` in all six languages.
+
+## Work on it
+
+- `npm install`, `npm test` (plays whole challenges with short times, about 20 seconds).
+- Cloudflare deploys the folder `server` from `main` (Workers Builds, root directory `server`, command `npx wrangler deploy`). A merge to `main` is live.

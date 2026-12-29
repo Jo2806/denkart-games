@@ -1,0 +1,16 @@
+{
+  // Server of the Challenge mode. Cloudflare deploys it from this folder, see README.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "challenge",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // no logs: they would hold the players' addresses
+  "observability": { "enabled": false },
+  "vars": {
+    "APP": "https://jo2806.github.io/denkart-games/"
+  },
+  "durable_objects": { "bindings": [{ "name": "CH", "class_name": "Challenge" }] },
+  "exports": { "Challenge": { "type": "durable-object", "storage": "sqlite" } },
+  "ratelimits": [{ "name": "NEW", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+}

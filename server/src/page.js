@@ -1,0 +1,33 @@
+// The page behind an invitation link, and the preview in WhatsApp and the like. In the language of the visitor
+const T = {
+  de: ["{n} lädt dich zur Challenge ein", "Einladung zur Challenge", "Alle lösen zur selben Zeit dasselbe Rätsel. Wer ist am schnellsten?", "In Logitopia öffnen", "Logitopia liegt schon auf deinem Home-Bildschirm? Öffne die App, tippe auf „Challenge“ und gib diesen Code ein:", "Code kopieren", "Kopiert", "Für die Challenge brauchst du die App Logitopia.", "Diese Einladung gibt es nicht mehr.", "Diese Challenge wurde abgesagt.", "Diese Challenge ist schon beendet."],
+  en: ["{n} invites you to a challenge", "Challenge invitation", "Everyone solves the same puzzle at the same time. Who is the fastest?", "Open in Logitopia", "Is Logitopia already on your home screen? Open the app, tap “Challenge” and enter this code:", "Copy code", "Copied", "You need the Logitopia app to take part in the challenge.", "This invitation no longer exists.", "This challenge was cancelled.", "This challenge is already over."],
+  es: ["{n} te invita a un reto", "Invitación al reto", "Todos resuelven el mismo puzle a la vez. ¿Quién es más rápido?", "Abrir en Logitopia", "¿Ya tienes Logitopia en la pantalla de inicio? Abre la app, toca «Reto» y escribe este código:", "Copiar código", "Copiado", "Para participar en el reto necesitas la app Logitopia.", "Esta invitación ya no existe.", "Este reto se ha cancelado.", "Este reto ya ha terminado."],
+  fr: ["{n} t’invite à un défi", "Invitation au défi", "Tout le monde résout la même grille en même temps. Qui sera le plus rapide ?", "Ouvrir dans Logitopia", "Logitopia est déjà sur ton écran d’accueil ? Ouvre l’app, touche « Défi » et saisis ce code :", "Copier le code", "Copié", "Pour participer au défi, il te faut l’app Logitopia.", "Cette invitation n’existe plus.", "Ce défi a été annulé.", "Ce défi est déjà terminé."],
+  ja: ["{n}さんからチャレンジへの招待", "チャレンジへの招待", "全員が同じ時間に同じパズルを解きます。いちばん速いのは誰？", "Logitopiaで開く", "Logitopiaがホーム画面にありますか？アプリを開いて「チャレンジ」をタップし、このコードを入力してください。", "コードをコピー", "コピーしました", "チャレンジに参加するにはアプリ「Logitopia」が必要です。", "この招待はもうありません。", "このチャレンジは中止されました。", "このチャレンジは終了しました。"],
+  ko: ["{n}님이 챌린지에 초대했어요", "챌린지 초대", "모두가 같은 시간에 같은 퍼즐을 풀어요. 누가 가장 빠를까요?", "Logitopia에서 열기", "홈 화면에 이미 Logitopia가 있나요? 앱을 열고 ‘챌린지’를 누른 다음 이 코드를 입력하세요.", "코드 복사", "복사했어요", "챌린지에 참여하려면 Logitopia 앱이 필요해요.", "이 초대는 더 이상 없어요.", "이 챌린지는 취소되었어요.", "이 챌린지는 이미 끝났어요."]
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+function lang(h) {
+  const l = (h || "").split(",").map(x => { const [a, q] = x.trim().split(";q="); return [a.slice(0, 2).toLowerCase(), q === undefined ? 1 : +q]; }).sort((a, b) => b[1] - a[1]).find(x => T[x[0]]);
+  return l ? l[0] : "en";
+}
+export function page(req, c, app) {
+  // A preview has no language of its own, it takes the one of the invitation
+  const h = req.headers.get("accept-language"), bot = /whatsapp|facebookexternalhit|telegrambot|twitterbot|slackbot|discordbot/i.test(req.headers.get("user-agent") || "");
+  const l = (bot || !h) && c && T[c.lang] ? c.lang : lang(h), t = T[l];
+  const bad = !c ? t[8] : c.state === "off" ? t[9] : c.state === "over" ? t[10] : "", title = c ? t[0].replace("{n}", () => c.host) : t[8];
+  const what = c ? [c.label.game, c.label.mode, c.label.size, c.label.level].filter(Boolean).join(" · ") : "";
+  const n = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(12))));
+  const html = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(what || t[2])}"><meta property="og:site_name" content="Logitopia">
+<style nonce="${n}">*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#1b1c1e;color:#ece8df;font:16px/1.45 system-ui,sans-serif;text-align:center}main{width:100%;max-width:380px}
+.l{font-size:38px;font-weight:700;letter-spacing:-.04em}.l i{font-style:normal;color:#c9b17a}.b{margin-top:20px;padding:22px 18px;border-radius:28px;background:#2d2e31;border:1px solid #46474c}h1{margin:0;font-size:23px;line-height:1.25;overflow-wrap:anywhere}p{margin:10px 0 0;color:#c9c5bb;text-wrap:balance}.g{margin-top:14px;font-size:19px;font-weight:700;color:#c9b17a}
+.w{margin-top:16px;padding:13px;border-radius:18px;background:#1b1c1e;font-weight:600}.w b{display:block;font-size:34px;line-height:1.2;color:#c9b17a;font-variant-numeric:tabular-nums}
+a,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;padding:0 14px;border-radius:17px;border:0;background:#c9b17a;color:#1b1c1e;font:650 17px system-ui,sans-serif;text-decoration:none}button{background:#34353a;color:#ece8df;border:1px solid #46474c;margin-top:12px}.k{margin-top:12px;font-size:32px;font-weight:700;letter-spacing:.18em;padding-left:.18em;color:#c9b17a}small{display:block;margin-top:16px;color:#a3a19b;font-size:14px}</style></head><body><main><div class="l">Logi<i>topia</i></div><div class="b">` +
+    (bad ? `<h1>${esc(bad)}</h1>` : `<h1>${esc(title)}</h1><div class="g">${esc(what)}</div><div class="w"><span id="d"></span><b id="z"></b></div><p>${esc(t[2])}</p><a href="${esc(app)}#challenge=${c.code}">${esc(t[3])}</a><p>${esc(t[4])}</p><div class="k">${c.code}</div><button id="k">${esc(t[5])}</button><small>${esc(t[7])}</small>`) +
+    `</div></main>` + (bad ? "" : `<script nonce="${n}">(()=>{const S=${c.start},O=${c.now}-Date.now(),$=i=>document.getElementById(i),two=x=>String(x).padStart(2,"0");$("d").textContent=new Date(S).toLocaleString("${l}",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+const f=()=>{const s=Math.max(0,Math.ceil((S-Date.now()-O)/1000)),d=Math.floor(s/86400);$("z").textContent=(d?new Intl.NumberFormat("${l}",{style:"unit",unit:"day",unitDisplay:"long"}).format(d)+" ":"")+[s/3600%24,s/60%60,s%60].map(x=>two(Math.floor(x))).join(":")};f();setInterval(f,1000);
+$("k").onclick=async()=>{try{await navigator.clipboard.writeText("${c.code}");$("k").textContent=${JSON.stringify(t[6])}}catch(e){}}})()</script>`) + `</body></html>`;
+  return new Response(html, { status: c ? 200 : 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "content-security-policy": `default-src 'none';style-src 'nonce-${n}';script-src 'nonce-${n}';base-uri 'none';frame-ancestors 'none'` } });
+}
