@@ -64,3 +64,21 @@ self.addEventListener("fetch", e => {
     })());
   }
 });
+
+// Reminder of a challenge, sent by the server (server/, gemeinsam/challenge/challenge.md): shown at once, a tap leads to the challenge.
+// The code is also left in a cache, because iOS sometimes opens the app without the address
+self.addEventListener("push", e => {
+  let d = {}; try { d = e.data.json(); } catch (err) {}
+  e.waitUntil(self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: "ch-" + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } }));
+});
+self.addEventListener("notificationclick", e => {
+  const code = (e.notification.data || {}).code || ""; e.notification.close();
+  e.waitUntil((async () => {
+    if (!/^[2-9A-Z]{6}$/.test(code)) return void await self.clients.openWindow(PAGE);
+    const c = await caches.open("denkart-challenge"); await c.put(PAGE + "ch-open", new Response(JSON.stringify({ c: code, t: Date.now() })));
+    const w = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).find(w => w.url.startsWith(PAGE));
+    if (!w) return void await self.clients.openWindow(PAGE + "#challenge=" + code);
+    try { await w.focus(); } catch (err) {}
+    w.postMessage({ challenge: code });
+  })());
+});

@@ -1,0 +1,19 @@
+# Challenge
+
+Several players solve the same puzzle at the same time and see each other's times in a ranking (Jo, 2026-12-29). The server: `server/README.md`.
+
+- **Switched off for now:** without `ch-on` = "1" in the storage nothing of it shows. It is switched on by opening the start page with `#challenge-test`, by an invitation (`#challenge=CODE`) or by five quick taps on the wordmark. To release it: call `start()` always and take the switch out.
+- **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle. Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
+- **Live or Flexible** (Jo, 2026-12-29): Live = one start for everybody. Flexible = `s.until` is set: everybody starts between `start` and `until`, the time counts from the own start (`begin` of the player, given by the server with the puzzle). Whoever does not start in time has no result. `later()` = take part later with an optional reminder (`r` in the stored entry), `way()` = the three steps to the calendar. Running challenges stand at the top of the calendar with a play button.
+- **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.
+- **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
+
+- **Reminder on the phone:** `push()` hands the push address of the phone to the server for every open challenge, the server sends the words 5 minutes before the start (`ch-psh`), `denkart-sw.js` shows them and leads to the challenge (`tapped()`). The phone asks for permission only after a tap: once after inviting or accepting (`ask()`), later in the settings of the Challenge. On the iPhone only in the app on the home screen.
+
+## A game takes part
+
+1. Add its variants to `MODES` in `einbauen.py`, in the order of its strip `ueber/arten-<game>.webp`.
+2. At the end of its script, after the line `// ---- This game in a challenge ----`, call `CHL.game({...})`:
+   `what()` the chosen `{game, mode, size, level, zt}` (`zt`: size in numbers, like 9×9), `make()` the finished puzzle in the form of a saved game (or null), `wait(s)` the empty board behind the countdown, `open(z, start, code)` the puzzle, or what this player had filled in before a reload, `pause()`, `end()`.
+3. A challenge is saved under a key of its own (`SG()`), so that the game saved before stays.
+4. `#go` invites while `CHL.mode`; `showStart()`, `pzSet()`, `pzHome()`, the clock and the end of the game ask `CHL.on`. See Sudoku: search for `CHL`.
