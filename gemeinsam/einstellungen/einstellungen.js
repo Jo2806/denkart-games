@@ -25,8 +25,8 @@ const group=(h,rows)=>"<h3>"+h+'</h3><div class="se-g">'+rows+"</div>",
   end=(at,t)=>'<button class="se-r end" '+at+">"+tx(t)+"</button>";
 function open(box,own){
   const {t,lt}=DKF.state(),h='<div class="hh"><h2>'+$t("Einstellungen")+'</h2><button class="hx" aria-label="'+$t("Schließen")+'">✕</button></div><div class="se-s">'+(own||"")
-    +group($t("Alle Spiele"),'<a class="se-r" id="setd" href="../#einstellungen-/*__SPIEL__*/">'+pview(t,lt,true)+tx($t("Darstellung und Uhr"),THN[t]+" · "+(lt?$t("Hell"):$t("Dunkel")))+ch+"</a>")
-    +"<p>"+$t("Darstellung, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.")+"</p></div>";
+    +group($t("Alle Spiele"),'<a class="se-r" id="setd" href="../#einstellungen-/*__SPIEL__*/">'+pview(t,lt,true)+tx($t("Darstellung, Sprache und Uhr"),THN[t]+" · "+(lt?$t("Hell"):$t("Dunkel")))+ch+"</a>")
+    +"<p>"+$t("Darstellung, Sprache, Uhr und Zoom gelten für alle Spiele. Tippe im Spiel oben rechts auf die Uhr oder das Pause-Symbol, um eine Pause zu machen oder das Spiel abzubrechen.")+"</p></div>";
   const n=document.createElement("div"),q=e=>[...e.querySelectorAll("[aria-checked],[aria-pressed]")];n.innerHTML=h;const a=q(box),b=q(n);
   if(box.classList.contains("se-w")&&box.offsetParent&&a.length===b.length&&a.length){a.forEach((e,i)=>["aria-checked","aria-pressed"].forEach(k=>b[i].hasAttribute(k)&&e.setAttribute(k,b[i].getAttribute(k))));return}
   box.className="hbox se-w";box.replaceChildren(...n.childNodes)}
