@@ -96,15 +96,19 @@ export class Challenge extends DurableObject {
     if (due.length) {
       const bg = this.begun(), last = c.until || c.start + 5 * MIN, still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id).filter(i => !bg.has(i))), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
       const send = async s => {
-        const o = JSON.parse(s.v); let again = false;
-        if (still.has(s.id) && !c.off && now < last) try {
+        const o = JSON.parse(s.v), off = !!c.off; let again = false;
+        // Called off: the words for that; the reminder was sent already: the address only waited for this
+        if (off ? o.ot && s.id !== 1 && still.has(s.id) : !o.x && still.has(s.id) && now < last) try {
           const or = new URL(o.sub.endpoint).origin; sig[or] ??= vapid(keys, or, SITE, now);
-          const x = await fetch(o.sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(o.sub, JSON.stringify({ code: c.code, title: o.title, body: o.body })),
-            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.min(86400, Math.round((last - now) / 1000)))), urgency: "high", topic: c.code } });
+          const x = await fetch(o.sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(o.sub, JSON.stringify({ code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body })),
+            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.min(86400, off ? 86400 : Math.round((last - now) / 1000)))), urgency: "high", topic: c.code } });
           again = x.status === 429 || x.status >= 500;
         } catch { again = true; }
-        // The address of the phone is needed only once. After a fault two more tries
-        if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id); else this.q("DELETE FROM s WHERE id=?", s.id);
+        // After a fault two more tries. The address of the phone is kept until the start at most, in case the challenge is called off
+        if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id);
+        else if (!this.c.off && !o.x && o.ot && Date.now() < c.start - 1e3) this.q("UPDATE s SET n=0,at=?,v=? WHERE id=?", c.start, JSON.stringify({ ...o, x: 1 }), s.id);
+        else if (this.c.off && !off) this.q("UPDATE s SET n=0,at=? WHERE id=?", now, s.id); // called off while the reminder was on its way
+        else this.q("DELETE FROM s WHERE id=?", s.id);
       };
       await Promise.all(due.map(send));
     }
@@ -135,7 +139,7 @@ export class Challenge extends DurableObject {
         const lead = Math.min(60, Math.max(1, +b.lead || 5)) * (+this.env.LEADMIN || MIN);
         if (c.until) push = c.start > now ? c.start : 0; else push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
         const at = Math.round(+b.at); if (at > now && at < (c.until || c.start)) push = at; // "remind me again"
-        if (push) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push, JSON.stringify({ sub, title, body }));
+        if (push) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push, JSON.stringify({ sub, title, body, ot: text(b.offTitle, 80), ob: text(b.offBody, 200) }));
       }
       await this.plan(c); return ok({ push });
     }
@@ -150,7 +154,9 @@ export class Challenge extends DurableObject {
     if (what === "cancel") { // only the host, only before the start
       if (me.id !== 1) return err("host", 403);
       if (now >= c.start) return err("started", 409);
-      c.off = 1; this.put(c); return ok();
+      c.off = 1; this.put(c);
+      if (this.subs().length) { this.q("DELETE FROM s WHERE id=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
+      return ok();
     }
     if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id=?", me.id); return ok(); }
     if (what === "giveup" || what === "done") {
