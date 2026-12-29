@@ -1027,5 +1027,22 @@
  "{n} Spieler sind dabei": {
   "one": "{n} joueur participe",
   "other": "{n} joueurs participent"
+ },
+ "Sollen wir dich erinnern?": "On te prévient ?",
+ "Nicht jetzt": "Pas maintenant",
+ "Ja, erinnern": "Oui, préviens-moi",
+ "Ohne deine Erlaubnis gibt es keine Mitteilung.": "Sans ton autorisation, pas de notification.",
+ "Mitteilungen sind eingeschaltet": "Notifications activées",
+ "Gleich beginnt die Challenge": "Le défi va bientôt commencer",
+ "{spiel} · Start um {zeit}": "{spiel} · Départ à {zeit}",
+ "Mitteilung aufs Handy": "Notification sur le téléphone",
+ "Sie kommt auch, wenn die App geschlossen ist.": "Elle arrive même si l’appli est fermée.",
+ "Mitteilungen sind für Logitopia ausgeschaltet. Du kannst sie in den Einstellungen deines Geräts erlauben.": "Les notifications sont désactivées pour Logitopia. Tu peux les autoriser dans les réglages de ton appareil.",
+ "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "Sur l’iPhone, les notifications ne marchent que si Logitopia est sur l’écran d’accueil.",
+ "Dieser Browser kann keine Mitteilungen anzeigen.": "Ce navigateur ne peut pas afficher de notifications.",
+ "Aus": "Non",
+ "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "{n} minute avant le départ, tu reçois une notification, même si l’appli est fermée.",
+  "other": "{n} minutes avant le départ, tu reçois une notification, même si l’appli est fermée."
  }
 }

@@ -1027,5 +1027,22 @@
  "{n} Spieler sind dabei": {
   "one": "{n} player is in",
   "other": "{n} players are in"
+ },
+ "Sollen wir dich erinnern?": "Shall we remind you?",
+ "Nicht jetzt": "Not now",
+ "Ja, erinnern": "Yes, remind me",
+ "Ohne deine Erlaubnis gibt es keine Mitteilung.": "Without your permission there is no notification.",
+ "Mitteilungen sind eingeschaltet": "Notifications are on",
+ "Gleich beginnt die Challenge": "The challenge is about to start",
+ "{spiel} · Start um {zeit}": "{spiel} · Starts at {zeit}",
+ "Mitteilung aufs Handy": "Phone notification",
+ "Sie kommt auch, wenn die App geschlossen ist.": "It comes even when the app is closed.",
+ "Mitteilungen sind für Logitopia ausgeschaltet. Du kannst sie in den Einstellungen deines Geräts erlauben.": "Notifications are off for Logitopia. You can allow them in your device’s settings.",
+ "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "On the iPhone, notifications only work when Logitopia is on the Home Screen.",
+ "Dieser Browser kann keine Mitteilungen anzeigen.": "This browser cannot show notifications.",
+ "Aus": "Off",
+ "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "{n} minute before the start you get a notification, even when the app is closed.",
+  "other": "{n} minutes before the start you get a notification, even when the app is closed."
  }
 }

@@ -1007,5 +1007,21 @@
  },
  "{n} Spieler sind dabei": {
   "other": "{n}명 참가"
+ },
+ "Sollen wir dich erinnern?": "알려 드릴까요?",
+ "Nicht jetzt": "나중에",
+ "Ja, erinnern": "네, 알려 주세요",
+ "Ohne deine Erlaubnis gibt es keine Mitteilung.": "허용하지 않으면 알림이 오지 않습니다.",
+ "Mitteilungen sind eingeschaltet": "알림이 켜졌습니다",
+ "Gleich beginnt die Challenge": "곧 챌린지가 시작됩니다",
+ "{spiel} · Start um {zeit}": "{spiel} · {zeit} 시작",
+ "Mitteilung aufs Handy": "휴대폰 알림",
+ "Sie kommt auch, wenn die App geschlossen ist.": "앱이 닫혀 있어도 옵니다.",
+ "Mitteilungen sind für Logitopia ausgeschaltet. Du kannst sie in den Einstellungen deines Geräts erlauben.": "Logitopia 알림이 꺼져 있습니다. 기기 설정에서 허용할 수 있습니다.",
+ "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "iPhone에서는 Logitopia가 홈 화면에 있을 때만 알림이 옵니다.",
+ "Dieser Browser kann keine Mitteilungen anzeigen.": "이 브라우저는 알림을 표시할 수 없습니다.",
+ "Aus": "끄기",
+ "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "other": "시작 {n}분 전에 알림이 옵니다. 앱이 닫혀 있어도 옵니다."
  }
 }

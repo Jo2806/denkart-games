@@ -1,8 +1,10 @@
 // Server of the Challenge mode: one Durable Object per challenge, found by its code. What the app may rely on stands in README.md
 import { DurableObject } from "cloudflare:workers";
 import { page } from "./page.js";
+import { newKeys, seal, subOk, vapid } from "./push.js";
 
 const ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0 O 1 I L
+const SITE = "https://challenge.logitopia.workers.dev"; // names the server to the push services, no person
 const MIN = 60e3, DAY = 864e5, MAXP = 25, MAXB = 200e3;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS } });
@@ -57,10 +59,40 @@ export class Challenge extends DurableObject {
     const { puzzle, ...r } = c; this.put(r);
     this.q("INSERT INTO c VALUES('z',?)", JSON.stringify(puzzle));
     const me = this.add(c.host, Date.now());
-    await this.ctx.storage.setAlarm(c.start + this.lim().keep);
+    await this.plan(r);
     return { s: 200, b: { ...this.view(r, me), token: me.tok } };
   }
-  async alarm() { await this.ctx.storage.deleteAll(); }
+  // ---- Reminders on the phone ----
+  // The signing key of the server is made once and stays in an object of its own (name "vapid", no challenge code looks like that)
+  async keys() {
+    let k = await this.ctx.storage.get("keys");
+    if (!k) { k = await newKeys(); await this.ctx.storage.put("keys", k); }
+    return k;
+  }
+  subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
+  // One alarm per object: the next reminder, or else the day when everything is deleted
+  async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(c.start + this.lim().keep, l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
+  async alarm() {
+    const c = this.c, now = Date.now();
+    if (!c || now >= c.start + this.lim().keep) return void await this.ctx.storage.deleteAll();
+    const due = this.subs().filter(s => s.at <= now + 500), sig = {};
+    if (due.length) {
+      const still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id)), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
+      const send = async s => {
+        const o = JSON.parse(s.v); let again = false;
+        if (still.has(s.id) && !c.off && now < c.start + 5 * MIN) try {
+          const or = new URL(o.sub.endpoint).origin; sig[or] ??= vapid(keys, or, SITE, now);
+          const x = await fetch(o.sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(o.sub, JSON.stringify({ code: c.code, title: o.title, body: o.body })),
+            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.round((c.start - now) / 1000) + 300)), urgency: "high", topic: c.code } });
+          again = x.status === 429 || x.status >= 500;
+        } catch { again = true; }
+        // The address of the phone is needed only once. After a fault two more tries
+        if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id); else this.q("DELETE FROM s WHERE id=?", s.id);
+      };
+      await Promise.all(due.map(send));
+    }
+    await this.plan(c);
+  }
 
   async act(what, b) {
     const c = this.c; if (!c) return err("unknown", 404);
@@ -77,6 +109,18 @@ export class Challenge extends DurableObject {
       const p = this.add(name, now); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
     }
     if (!me) return err("token", 403);
+    if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
+      this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
+      this.q("DELETE FROM s WHERE id=?", me.id);
+      let push = 0;
+      if (b.sub && me.st === "in" && !c.off) {
+        const sub = subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200); if (!sub || !title) return err("push");
+        const lead = Math.min(60, Math.max(1, +b.lead || 5)) * (+this.env.LEADMIN || MIN);
+        push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
+        if (push) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push, JSON.stringify({ sub, title, body }));
+      }
+      await this.plan(c); return ok({ push });
+    }
     if (what === "puzzle") {
       if (c.off) return err("off", 409);
       if (me.st === "out") return err("out", 409);
@@ -89,7 +133,7 @@ export class Challenge extends DurableObject {
       if (now >= c.start) return err("started", 409);
       c.off = 1; this.put(c); return ok();
     }
-    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); return ok(); }
+    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id=?", me.id); return ok(); }
     if (what === "giveup" || what === "done") {
       if (c.off) return err("off", 409);
       if (now < c.start) return err("early", 409);
@@ -140,6 +184,7 @@ export default {
       }
       if (p[0] === "v1") {
         if (p[1] === "time") return json({ now: Date.now() });
+        if (p[1] === "key") return json({ key: (await env.CH.get(env.CH.idFromName("vapid")).keys()).pub });
         if (p[1] === "new" && req.method === "POST") return await create(req, env, url);
         const code = (p[2] || "").toUpperCase();
         if (p[1] === "c" && /^[2-9A-Z]{6}$/.test(code) && p.length < 5) {

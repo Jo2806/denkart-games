@@ -6,7 +6,7 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 
 - **Old apps must always work** (Jo, 2026-12-29). Players with different versions play the same challenge. So: fields and calls are only added, never renamed, removed or given another meaning. The server ignores fields it does not know, the app does the same. If something really has to change, it becomes `/v2/` beside `/v1/`.
 - **The puzzle is data.** The app of the host sends the finished puzzle, the server hands it out unread. `fmt` is the version of its format. An app that doesn't know the game, the variant or `fmt` says already in the invitation that it needs an update.
-- **A link never holds anything about a person or an account:** only the address of the server and a random code. No addresses of players are stored and logging is off.
+- **A link never holds anything about a person or an account:** only the address of the server and a random code. No accounts and no network addresses of players are stored, and logging is off. For the reminder the server keeps the push address of the phone, only until the reminder is sent.
 - At most 25 players, the host included (`MAXP`; Jo, 2026-12-29), then `full`.
 - Nobody gets the puzzle earlier than 15 seconds before the start.
 - Everything about a challenge is deleted 30 days after its start.
@@ -24,13 +24,15 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `…/join` | `name` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled, before the start |
+| `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
+| `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body` | `push`: when the reminder is sent, 0 = never |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425 |
 | `…/done` | `token`, `t` (ms since the common start), `lost` if not solved | the ranking |
 | `…/giveup` | `token` | the ranking |
 
 The challenge: `now`, `start`, `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time), `t`, `rank`.
 
-Errors: `{error}` with `unknown`, `token`, `name`, `start`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `large`, `json`, `method`, `server`.
+Errors: `{error}` with `unknown`, `token`, `name`, `start`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
 `GET /c/CODE` is the page behind the link. It opens the app with `#challenge=CODE`; its texts are in `src/page.js` in all six languages.
 

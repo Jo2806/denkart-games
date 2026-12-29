@@ -7,6 +7,8 @@ Several players solve the same puzzle at the same time and see each other's time
 - **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.
 - **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
 
+- **Reminder on the phone:** `push()` hands the push address of the phone to the server for every open challenge, the server sends the words 5 minutes before the start (`ch-psh`), `denkart-sw.js` shows them and leads to the challenge (`tapped()`). The phone asks for permission only after a tap: once after inviting or accepting (`ask()`), later in the settings of the Challenge. On the iPhone only in the app on the home screen.
+
 ## A game takes part
 
 1. Add its variants to `MODES` in `einbauen.py`, in the order of its strip `ueber/arten-<game>.webp`.

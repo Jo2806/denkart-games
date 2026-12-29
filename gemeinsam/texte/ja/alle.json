@@ -1007,5 +1007,21 @@
  },
  "{n} Spieler sind dabei": {
   "other": "{n}人が参加"
+ },
+ "Sollen wir dich erinnern?": "お知らせしましょうか？",
+ "Nicht jetzt": "今はしない",
+ "Ja, erinnern": "はい、お願いします",
+ "Ohne deine Erlaubnis gibt es keine Mitteilung.": "許可がないと通知は届きません。",
+ "Mitteilungen sind eingeschaltet": "通知をオンにしました",
+ "Gleich beginnt die Challenge": "まもなくチャレンジが始まります",
+ "{spiel} · Start um {zeit}": "{spiel}・{zeit}開始",
+ "Mitteilung aufs Handy": "スマホへの通知",
+ "Sie kommt auch, wenn die App geschlossen ist.": "アプリを閉じていても届きます。",
+ "Mitteilungen sind für Logitopia ausgeschaltet. Du kannst sie in den Einstellungen deines Geräts erlauben.": "Logitopiaの通知はオフです。端末の設定で許可できます。",
+ "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "iPhoneでは、Logitopiaをホーム画面に追加した場合だけ通知が届きます。",
+ "Dieser Browser kann keine Mitteilungen anzeigen.": "このブラウザは通知を表示できません。",
+ "Aus": "オフ",
+ "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "other": "開始の{n}分前に通知が届きます。アプリを閉じていても届きます。"
  }
 }

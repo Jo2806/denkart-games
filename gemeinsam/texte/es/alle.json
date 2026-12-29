@@ -1027,5 +1027,22 @@
  "{n} Spieler sind dabei": {
   "one": "Participa {n} jugador",
   "other": "Participan {n} jugadores"
+ },
+ "Sollen wir dich erinnern?": "¿Te avisamos?",
+ "Nicht jetzt": "Ahora no",
+ "Ja, erinnern": "Sí, avisarme",
+ "Ohne deine Erlaubnis gibt es keine Mitteilung.": "Sin tu permiso no hay notificación.",
+ "Mitteilungen sind eingeschaltet": "Notificaciones activadas",
+ "Gleich beginnt die Challenge": "El reto está a punto de empezar",
+ "{spiel} · Start um {zeit}": "{spiel} · Empieza a las {zeit}",
+ "Mitteilung aufs Handy": "Notificación en el móvil",
+ "Sie kommt auch, wenn die App geschlossen ist.": "Llega aunque la app esté cerrada.",
+ "Mitteilungen sind für Logitopia ausgeschaltet. Du kannst sie in den Einstellungen deines Geräts erlauben.": "Las notificaciones de Logitopia están desactivadas. Puedes permitirlas en los ajustes de tu dispositivo.",
+ "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "En el iPhone solo hay notificaciones si Logitopia está en la pantalla de inicio.",
+ "Dieser Browser kann keine Mitteilungen anzeigen.": "Este navegador no puede mostrar notificaciones.",
+ "Aus": "No",
+ "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "{n} minuto antes de empezar recibirás una notificación, aunque la app esté cerrada.",
+  "other": "{n} minutos antes de empezar recibirás una notificación, aunque la app esté cerrada."
  }
 }
