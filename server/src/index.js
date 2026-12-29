@@ -30,19 +30,24 @@ export class Challenge extends DurableObject {
   }
   put(c) { this.q("INSERT OR REPLACE INTO c VALUES('c',?)", JSON.stringify(c)); }
   lim() { const e = this.env; return { open: +e.OPEN || 15e3, close: +e.CLOSE || 3 * 60 * MIN, keep: +e.KEEP || 30 * DAY }; }
+  // A flexible challenge has until: everybody begins between start and until when they like, and the time counts from there.
+  // Whoever has begun may finish afterwards, at most as long as in a live challenge
+  end(c) { return (c.until || c.start) + this.lim().close; }
+  gone(c) { return (c.until || c.start) + this.lim().keep; }
+  begun() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'g%'").map(r => [+r.k.slice(1), +r.v])); }
   who(tok) { return typeof tok === "string" && tok.length > 9 ? this.q("SELECT * FROM p WHERE tok=?", tok)[0] : null; }
 
   // st of a player: in, done, lost (finished without the solution, Wordle), up (gave up), out (declined after accepting)
   view(c, me) {
-    const now = Date.now(), L = this.lim(), end = c.start + L.close;
+    const now = Date.now(), L = this.lim(), end = this.end(c), bg = c.until ? this.begun() : new Map();
     const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
-    const over = now >= end || now >= c.start && all.every(p => p.st !== "in");
-    const rk = { done: 0, lost: 1, in: 2, up: 3 };
-    const list = all.map(p => ({ id: p.id, name: p.name, st: p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), _: rk[p.st] }))
+    const over = now >= end || now >= (c.until || c.start) && all.every(p => p.st !== "in" || c.until && !bg.has(p.id));
+    const rk = { done: 0, lost: 1, in: 2, up: 3 }, none = p => c.until && p.st === "in" && !bg.has(p.id) && now >= c.until;
+    const list = all.map(p => ({ id: p.id, name: p.name, st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
       .sort((a, b) => a._ - b._ || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
     let n = 0, last = -1;
     list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
-    return { v: 1, code: c.code, now, start: c.start, end, puzzleAt: c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
+    return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
       host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, label: c.label, count: list.length, players: list, ...(me ? { me: me.id } : {}) };
   }
   add(name, now) {
@@ -71,19 +76,19 @@ export class Challenge extends DurableObject {
   }
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
-  async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(c.start + this.lim().keep, l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
+  async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(this.gone(c), l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
   async alarm() {
     const c = this.c, now = Date.now();
-    if (!c || now >= c.start + this.lim().keep) return void await this.ctx.storage.deleteAll();
+    if (!c || now >= this.gone(c)) return void await this.ctx.storage.deleteAll();
     const due = this.subs().filter(s => s.at <= now + 500), sig = {};
     if (due.length) {
-      const still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id)), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
+      const bg = this.begun(), last = c.until || c.start + 5 * MIN, still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id).filter(i => !bg.has(i))), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
       const send = async s => {
         const o = JSON.parse(s.v); let again = false;
-        if (still.has(s.id) && !c.off && now < c.start + 5 * MIN) try {
+        if (still.has(s.id) && !c.off && now < last) try {
           const or = new URL(o.sub.endpoint).origin; sig[or] ??= vapid(keys, or, SITE, now);
           const x = await fetch(o.sub.endpoint, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(8000), body: await seal(o.sub, JSON.stringify({ code: c.code, title: o.title, body: o.body })),
-            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.round((c.start - now) / 1000) + 300)), urgency: "high", topic: c.code } });
+            headers: { authorization: await sig[or], "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(Math.max(60, Math.min(86400, Math.round((last - now) / 1000)))), urgency: "high", topic: c.code } });
           again = x.status === 429 || x.status >= 500;
         } catch { again = true; }
         // The address of the phone is needed only once. After a fault two more tries
@@ -96,13 +101,13 @@ export class Challenge extends DurableObject {
 
   async act(what, b) {
     const c = this.c; if (!c) return err("unknown", 404);
-    const now = Date.now(), L = this.lim(), end = c.start + L.close, me = this.who(b.token);
+    const now = Date.now(), L = this.lim(), end = this.end(c), me = this.who(b.token);
     const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
     if (what === "get") return ok();
     if (what === "join") {
       if (me && me.st !== "out") return ok({ token: me.tok });
       if (c.off) return err("off", 409);
-      if (now >= end) return err("over", 409);
+      if (now >= (c.until || end)) return err("over", 409);
       const name = text(b.name, 20); if (!name) return err("name");
       if (this.q("SELECT COUNT(*) n FROM p WHERE st<>'out'")[0].n >= MAXP) return err("full", 409);
       if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); return ok({ token: me.tok }); }
@@ -116,7 +121,8 @@ export class Challenge extends DurableObject {
       if (b.sub && me.st === "in" && !c.off) {
         const sub = subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200); if (!sub || !title) return err("push");
         const lead = Math.min(60, Math.max(1, +b.lead || 5)) * (+this.env.LEADMIN || MIN);
-        push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
+        if (c.until) push = c.start > now ? c.start : 0; else push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
+        const at = Math.round(+b.at); if (at > now && at < (c.until || c.start)) push = at; // "remind me again"
         if (push) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push, JSON.stringify({ sub, title, body }));
       }
       await this.plan(c); return ok({ push });
@@ -124,8 +130,9 @@ export class Challenge extends DurableObject {
     if (what === "puzzle") {
       if (c.off) return err("off", 409);
       if (me.st === "out") return err("out", 409);
-      if (now < c.start - L.open) return { s: 425, b: { error: "early", now, puzzleAt: c.start - L.open } };
-      this.q("INSERT OR REPLACE INTO c VALUES(?,'1')", "g" + me.id); // whoever has seen the puzzle can only give up
+      const from = c.until ? c.start : c.start - L.open; if (now < from) return { s: 425, b: { error: "early", now, puzzleAt: from } };
+      if (c.until && now >= c.until && !this.begun().has(me.id)) return err("over", 409);
+      this.q("INSERT OR IGNORE INTO c VALUES(?,?)", "g" + me.id, String(now)); // whoever has seen the puzzle can only give up. In a flexible challenge the own time starts here, once
       return ok({ puzzle: JSON.parse(this.q("SELECT v FROM c WHERE k='z'")[0].v) });
     }
     if (what === "cancel") { // only the host, only before the start
@@ -136,12 +143,12 @@ export class Challenge extends DurableObject {
     if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id=?", me.id); return ok(); }
     if (what === "giveup" || what === "done") {
       if (c.off) return err("off", 409);
-      if (now < c.start) return err("early", 409);
+      const from = c.until ? this.begun().get(me.id) : c.start; if (!from || now < from) return err("early", 409);
       if (me.st === "in" && now < end + MIN) { // the first answer counts, sending it again changes nothing
         if (what === "giveup") this.q("UPDATE p SET st='up' WHERE id=?", me.id);
         else {
           // The time of the phone counts, as long as it fits: never longer than since the start, at most 5 minutes shorter (a phone without network)
-          const el = now - c.start, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t : el, 0)));
+          const el = now - from, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t : el, 0)));
           this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
         }
       }
@@ -156,11 +163,13 @@ async function create(req, env, url) {
   const b = await body(req); if (b.error) return json(b, b.error === "large" ? 413 : 400);
   const now = Date.now(), host = text(b.name, 20), start = Math.round(+b.start);
   if (!host) return json({ error: "name" }, 400);
-  if (!(start > now && start < now + 90 * DAY)) return json({ error: "start", now }, 400);
+  const until = b.until == null ? 0 : Math.round(+b.until);
+  if (b.until != null && !(until >= start + (+env.OPEN ? 1e3 : 5 * MIN) && until > now && until <= start + 31 * DAY)) return json({ error: "until", now }, 400);
+  if (!(start > (until ? now - 2 * MIN : now) && start < now + 90 * DAY)) return json({ error: "start", now }, 400);
   const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
   if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
   const l = b.label || {};
-  Object.assign(c, { host, start, puzzle: b.puzzle, fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);

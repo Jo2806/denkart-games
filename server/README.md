@@ -9,7 +9,8 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 - **A link never holds anything about a person or an account:** only the address of the server and a random code. No accounts and no network addresses of players are stored, and logging is off. For the reminder the server keeps the push address of the phone, only until the reminder is sent.
 - At most 25 players, the host included (`MAXP`; Jo, 2026-12-29), then `full`.
 - Nobody gets the puzzle earlier than 15 seconds before the start.
-- Everything about a challenge is deleted 30 days after its start.
+- **Live** (without `until`): one start for all. **Flexible** (with `until`; Jo, 2026-12-29): everybody begins between `start` and `until` when they like, the first `…/puzzle` starts the own time. Whoever does not begin in time has no result (`none`). Whoever has begun may finish up to 3 hours after `until`.
+- Everything about a challenge is deleted 30 days after its start or `until`.
 
 ## Calls
 
@@ -18,21 +19,21 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | Call | Body | Answer |
 | --- | --- | --- |
 | `GET /v1/time` | | `now`, to set the countdown |
-| `POST /v1/new` | `name`, `start` (ms), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle` | the challenge, `code`, `link`, `token` |
+| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle` | the challenge, `code`, `link`, `token` |
 | `GET /v1/c/CODE` | | the challenge |
 | `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
 | `…/join` | `name` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled, before the start |
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
-| `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body` | `push`: when the reminder is sent, 0 = never |
-| `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425 |
-| `…/done` | `token`, `t` (ms since the common start), `lost` if not solved | the ranking |
+| `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
+| `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425. Flexible: starts the own time, `begin` in `players` |
+| `…/done` | `token`, `t` (ms since the common start or the own `begin`), `lost` if not solved | the ranking |
 | `…/giveup` | `token` | the ranking |
 
-The challenge: `now`, `start`, `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time), `t`, `rank`.
+The challenge: `now`, `start`, `until` (flexible), `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `rank`.
 
-Errors: `{error}` with `unknown`, `token`, `name`, `start`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
+Errors: `{error}` with `unknown`, `token`, `name`, `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
 `GET /c/CODE` is the page behind the link. It opens the app with `#challenge=CODE`; its texts are in `src/page.js` in all six languages.
 
