@@ -12,6 +12,16 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 const rnd = (n, abc) => [...crypto.getRandomValues(new Uint32Array(n))].map(x => abc[x % abc.length]).join("");
 const text = (s, n) => typeof s === "string" ? [...s.replace(/[\p{C}\s]+/gu, " ").trim()].slice(0, n).join("").trim() : "";
 const key = s => typeof s === "string" && /^[a-z0-9_-]{1,24}$/i.test(s) ? s : "";
+// Picture for the preview in a chat, drawn by the app (Jo, 2026-12-29): only a JPEG of exactly 1200 x 630 and at most 160 KB, everything else is left out
+function jpeg(s) {
+  if (typeof s !== "string" || s.length > 215e3 || !s.startsWith("/9j/")) return "";
+  try {
+    const d = Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    for (let i = 2; i < d.length - 9 && d[i] === 255; i += 2 + d[i + 2] * 256 + d[i + 3])
+      if (d[i + 1] >= 0xc0 && d[i + 1] <= 0xc2) return d[i + 5] * 256 + d[i + 6] === 630 && d[i + 7] * 256 + d[i + 8] === 1200 ? s : "";
+  } catch {}
+  return "";
+}
 const err = (e, s = 400) => ({ s, b: { error: e } });
 
 export class Challenge extends DurableObject {
@@ -49,7 +59,7 @@ export class Challenge extends DurableObject {
     let n = 0, last = -1;
     list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, label: c.label, count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
   }
   add(name, now) {
     const has = new Set(this.q("SELECT name FROM p").map(p => p.name.toLowerCase()));
@@ -62,12 +72,13 @@ export class Challenge extends DurableObject {
   async create(c) {
     if (this.c) return null; // the code is taken
     this.init();
-    const { puzzle, ...r } = c; this.put(r);
+    const { puzzle, pic, ...r } = c; if (pic) r.pic = 1; this.put(r); if (pic) this.q("INSERT INTO c VALUES('i',?)", pic);
     this.q("INSERT INTO c VALUES('z',?)", JSON.stringify(puzzle));
     const me = this.add(c.host, Date.now());
     await this.plan(r);
     return { s: 200, b: { ...this.view(r, me), token: me.tok } };
   }
+  picture() { const c = this.c, r = c && c.pic && !c.off ? this.q("SELECT v FROM c WHERE k='i'") : []; return r.length ? r[0].v : ""; }
   // ---- Reminders on the phone ----
   // The signing key of the server is made once and stays in an object of its own (name "vapid", no challenge code looks like that)
   async keys() {
@@ -161,7 +172,8 @@ export class Challenge extends DurableObject {
 
 async function create(req, env, url) {
   if (env.NEW && !(await env.NEW.limit({ key: req.headers.get("cf-connecting-ip") || "" })).success) return json({ error: "busy" }, 429);
-  const b = await body(req); if (b.error) return json(b, b.error === "large" ? 413 : 400);
+  const b = await body(req, MAXB + 22e4); if (b.error) return json(b, b.error === "large" ? 413 : 400);
+  if (JSON.stringify({ ...b, pic: 0 }).length > MAXB) return json({ error: "large" }, 413);
   const now = Date.now(), host = text(b.name, 20), start = Math.round(+b.start);
   if (!host) return json({ error: "name" }, 400);
   if (badName(host)) return json({ error: "badname" }, 400);
@@ -171,7 +183,7 @@ async function create(req, env, url) {
   const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
   if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
   const l = b.label || {};
-  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  Object.assign(c, { host, start, ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);
@@ -179,8 +191,8 @@ async function create(req, env, url) {
   }
   return json({ error: "busy" }, 503);
 }
-async function body(req) {
-  const s = await req.text(); if (s.length > MAXB) return { error: "large" };
+async function body(req, max = MAXB) {
+  const s = await req.text(); if (s.length > max) return { error: "large" };
   try { const o = JSON.parse(s || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : { error: "json" }; } catch { return { error: "json" }; }
 }
 
@@ -190,6 +202,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
       if (p[0] === "c" && p.length === 2 && req.method === "GET") {
+        const im = /^([2-9A-Z]{6})\.jpg$/i.exec(p[1]);
+        if (im) {
+          const s = await env.CH.get(env.CH.idFromName(im[1].toUpperCase())).picture(); if (!s) return new Response(null, { status: 404 });
+          return new Response(Uint8Array.from(atob(s), c => c.charCodeAt(0)), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff", "x-robots-tag": "noindex", "content-security-policy": "default-src 'none'" } });
+        }
         const code = p[1].toUpperCase(), r = /^[2-9A-Z]{6}$/.test(code) ? await env.CH.get(env.CH.idFromName(code)).act("get", {}) : { s: 404 };
         return page(req, r.s === 200 ? r.b : null, env.APP);
       }

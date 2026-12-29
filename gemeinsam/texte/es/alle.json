@@ -1102,5 +1102,6 @@
  "Kopiert": "Copiado",
  "App installieren": "Instalar la app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Este nombre no está permitido. Elige otro, por favor.",
- "{a} von {b} fertig": "{a} de {b} han terminado"
+ "{a} von {b} fertig": "{a} de {b} han terminado",
+ "{zeit} Uhr": "{zeit}"
 }

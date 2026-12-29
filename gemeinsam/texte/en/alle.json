@@ -1102,5 +1102,6 @@
  "Kopiert": "Copied",
  "App installieren": "Install app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "This name isn’t allowed. Please choose another one.",
- "{a} von {b} fertig": "{a} of {b} finished"
+ "{a} von {b} fertig": "{a} of {b} finished",
+ "{zeit} Uhr": "{zeit}"
 }

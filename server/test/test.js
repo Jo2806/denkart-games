@@ -58,6 +58,11 @@ try {
     for (const x of ["Hitler", "adolf hitler", "H.i.t.l.e.r", "HITLER88", "Hiiitler", "N4zi", "Nazi 88", "N a z i", "1488", "Göbbels", "Fuuuck", "fick dich", "Hurensohn", "Pädophil", "n1gg3r", "ヒトラー", "히틀러", "SS", "Hure"]) assert.ok(badName(x), x);
     for (const x of ["Al", "Julian", "Stefan88", "Ignazio", "Nazif", "Nazım", "Adolf", "Assmann", "Dickens", "Cassandra", "Jess", "Anna Zimmer", "Tess", "Essex", "Niger", "Therapist", "Sascha", "Uwe Ficht", "Max 1984", "Peter Fuchs", "Isis", "Kike", "Titus", "Hans Sachs", "さくら", "민준", "Мария", "Anna S. S.", "Lea-Sophie"]) assert.ok(!badName(x), x);
   });
+  // The smallest thing that looks like a JPEG of w x h
+  const jp = (w, h) => Buffer.from([255, 216, 255, 224, 0, 4, 0, 0, 255, 192, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 17, 0, 255, 217, 0, 0, 0, 0, 0, 0]).toString("base64");
+  const p1 = await post("/v1/new", NEW({ pic: jp(1200, 630) })), p2 = await post("/v1/new", NEW({ pic: jp(600, 630) })), p3 = await post("/v1/new", NEW({ pic: "<svg>" })), im = async c => { const q = await fetch(U + "/c/" + c + ".jpg"); return [q.status, q.headers.get("content-type"), (await q.arrayBuffer()).byteLength]; };
+  const i1 = await im(p1.b.code), i2 = await im(p2.b.code), i3 = await im(p3.b.code), g1 = await (await fetch(U + "/c/" + p1.b.code)).text(), g2 = await (await fetch(U + "/c/" + p2.b.code)).text();
+  ok("picture for the preview: only a JPEG of the right size", () => { assert.deepEqual(i1, [200, "image/jpeg", 29]); assert.equal(i2[0], 404); assert.equal(i3[0], 404); assert.equal(p3.s, 200); assert.ok(g1.includes(`og:image" content="${U}/c/${p1.b.code}.jpg`)); assert.ok(!g2.includes("og:image")); });
   // end
   await sleep(a.b.end - Date.now() + 100); const o = await get(C);
   ok("closed: who is not ready stays open", () => { assert.equal(o.b.state, "over"); assert.equal(o.b.players.find(p => p.name === "Lea").st, "open"); });

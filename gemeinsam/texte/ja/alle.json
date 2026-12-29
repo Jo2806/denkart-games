@@ -1080,5 +1080,6 @@
  "Kopiert": "コピーしました",
  "App installieren": "アプリをインストール",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "この名前は使えません。別の名前を選んでください。",
- "{a} von {b} fertig": "{b}人中{a}人が完了"
+ "{a} von {b} fertig": "{b}人中{a}人が完了",
+ "{zeit} Uhr": "{zeit}"
 }

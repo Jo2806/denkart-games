@@ -19,8 +19,9 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | Call | Body | Answer |
 | --- | --- | --- |
 | `GET /v1/time` | | `now`, to set the countdown |
-| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle` | the challenge, `code`, `link`, `token` |
+| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
 | `GET /v1/c/CODE` | | the challenge |
+| `GET /c/CODE.jpg` | | the picture for the preview in a chat, only if the challenge has one (`pic`) |
 | `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
 | `…/join` | `name` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |

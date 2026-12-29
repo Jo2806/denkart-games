@@ -1102,5 +1102,6 @@
  "Kopiert": "Copié",
  "App installieren": "Installer l’app",
  "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Ce nom n’est pas autorisé. Choisis-en un autre.",
- "{a} von {b} fertig": "{a} sur {b} ont fini"
+ "{a} von {b} fertig": "{a} sur {b} ont fini",
+ "{zeit} Uhr": "{zeit}"
 }
