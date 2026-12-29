@@ -19,7 +19,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | Call | Body | Answer |
 | --- | --- | --- |
 | `GET /v1/time` | | `now`, to set the countdown |
-| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt`, `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
+| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt` (2 when the rules differ from the usual ones, so that older apps ask for the update), `tips` (tips allowed), `nock` (Prüfen not allowed), `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
 | `GET /v1/c/CODE` | | the challenge |
 | `GET /c/CODE.jpg` | | the picture for the preview in a chat, only if the challenge has one (`pic`) |
 | `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
@@ -29,10 +29,10 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
 | `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `offTitle`, `offBody` (words in case the challenge is called off, optional), `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425. Flexible: starts the own time, `begin` in `players` |
-| `…/done` | `token`, `t` (ms since the common start or the own `begin`), `lost` if not solved | the ranking |
+| `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `lost` if not solved | the ranking |
 | `…/giveup` | `token` | the ranking |
 
-The challenge: `now`, `start`, `until` (flexible), `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `rank`.
+The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `rank`.
 
 Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
