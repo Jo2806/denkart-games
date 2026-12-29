@@ -25,4 +25,4 @@ Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only i
 
 ## Picture above the link
 
-The app of the inviting player draws a JPEG of 1200 x 630 (`card()` in `challenge.js`: logo, picture of the variant, game, variant, size, level, period; number 6 of Jo's drafts, 2026-12-29) and hands it over as `pic`. The server serves it at `/c/CODE.jpg` and names it in the page (`og:image`), so WhatsApp and others show it. Without a picture (old app, no strip loaded) the preview has only words.
+The app of the inviting player draws a JPEG of 1200 x 630 (`card()` in `challenge.js`: logo, picture of the variant, game, variant, size, level, period; with the name in a speech bubble; Jo's choice, 2026-12-29) and hands it over as `pic`. The server serves it at `/c/CODE.jpg` and names it in the page (`og:image`), so WhatsApp and others show it. Without a picture (old app, no strip loaded) the preview has only words.
