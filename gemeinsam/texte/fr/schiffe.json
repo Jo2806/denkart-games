@@ -268,5 +268,6 @@
  "{n} Schüsse, {q} % Treffer": {
   "one": "{n} tir, {q} % de réussite",
   "other": "{n} tirs, {q} % de réussite"
- }
+ },
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Là où il y a « ? », les nombres des deux flottes manquent."
 }
