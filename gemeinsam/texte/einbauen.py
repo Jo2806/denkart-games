@@ -34,7 +34,7 @@ PARTLY = []
 DATA = {'creator': ('creator/src/regeltexte.json', re.compile(r'"texte":\s*"([^"]*)"')),
         'hanjie': ('hanjie/motive-1.js', re.compile(r'const NAMES="([^"]*)"'))}
 # Words in the code that look like a text
-NOT = {'Android ', 'Anna', 'Ben', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', ' · © 2026 Denkart Games'}
+NOT = {'Logi', 'Android ', 'Anna', 'Ben', 'Escape', 'Enter', 'Backspace', 'Delete', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Geist', 'Geist Mono', 'MSStream', 'Failed to fetch', '-Rätsel (', ' · © 2026 Denkart Games'}
 
 
 # Only in the Creator: names stored or used as a key, sizes of paper, parts of markup, and the switches of its test version
