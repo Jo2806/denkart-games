@@ -73,3 +73,4 @@ html.ch-p #tm{pointer-events:none}html.ch-w .gs-keys{pointer-events:none;opacity
 .chn2{flex:0 1 auto;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.chn2 span{height:29px;padding:0 11px;border-radius:99px;background:var(--k);box-shadow:inset 0 0 0 1px var(--lq);font-size:13.5px;font-weight:600;line-height:29px}.chn2 .me{background:var(--m);color:var(--mx)}
 html.ch-w #hp>*{border-radius:50%;animation:chq 1.8s ease-in-out infinite}@keyframes chq{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gs-m) 45%,transparent);color:var(--gs-g)}}@media(prefers-reduced-motion:reduce){html.ch-w #hp>*{animation:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--gs-m) 45%,transparent)}}
 /* ---- End of the challenge ---- */
+.chcd{margin:16px 0 4px;color:var(--gold);font-size:30px;font-weight:700;letter-spacing:.16em;text-indent:.16em;text-align:center}

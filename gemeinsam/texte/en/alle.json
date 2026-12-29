@@ -992,7 +992,6 @@
  "abgesagt": "cancelled",
  "von dir": "by you",
  "von {name}": "by {name}",
- "Code einer Einladung eingeben": "Enter an invitation code",
  "Offen": "Open",
  "Wähle ein Spiel und lade jemanden ein.": "Choose a game and invite someone.",
  "Abgeschlossen": "Finished",
@@ -1094,5 +1093,13 @@
  "Ende: {zeit}": "Ends: {zeit}",
  "Zuerst das Update laden": "Load the update first",
  "Update laden": "Load update",
- "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "This challenge needs the newest version of Logitopia. The invitation then opens by itself."
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "This challenge needs the newest version of Logitopia. The invitation then opens by itself.",
+ "Einladung einfügen": "Paste invitation",
+ "Nur in der App": "Only in the app",
+ "Challenges spielst du in der installierten App, nicht im Browser.": "You play challenges in the installed app, not in the browser.",
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Challenges“ und dann auf „Einladung einfügen“.": "Is Logitopia already installed? Open the app, tap “Challenge”, then “Challenges” at the bottom, then “Paste invitation”.",
+ "Logitopia ist schon installiert? Öffne die App über ihr Symbol.": "Is Logitopia already installed? Open the app from its icon.",
+ "Code kopieren": "Copy code",
+ "Kopiert": "Copied",
+ "App installieren": "Install app"
 }

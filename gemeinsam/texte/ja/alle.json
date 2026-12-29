@@ -976,7 +976,6 @@
  "abgesagt": "中止",
  "von dir": "あなたが主催",
  "von {name}": "{name}さん主催",
- "Code einer Einladung eingeben": "招待コードを入力",
  "Offen": "予定",
  "Wähle ein Spiel und lade jemanden ein.": "ゲームを選んで、だれかを招待しましょう。",
  "Abgeschlossen": "終了",
@@ -1072,5 +1071,13 @@
  "Ende: {zeit}": "終了：{zeit}",
  "Zuerst das Update laden": "先にアップデートしてください",
  "Update laden": "アップデート",
- "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "このチャレンジにはLogitopiaの最新バージョンが必要です。更新後、招待が自動で開きます。"
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "このチャレンジにはLogitopiaの最新バージョンが必要です。更新後、招待が自動で開きます。",
+ "Einladung einfügen": "招待を貼り付け",
+ "Nur in der App": "アプリ専用です",
+ "Challenges spielst du in der installierten App, nicht im Browser.": "チャレンジはブラウザではなく、インストールしたアプリで遊びます。",
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Challenges“ und dann auf „Einladung einfügen“.": "Logitopiaをインストール済みですか？アプリを開き、上の「チャレンジ」、下の「チャレンジ」、「招待を貼り付け」の順にタップしてください。",
+ "Logitopia ist schon installiert? Öffne die App über ihr Symbol.": "Logitopiaをインストール済みですか？アイコンからアプリを開いてください。",
+ "Code kopieren": "コードをコピー",
+ "Kopiert": "コピーしました",
+ "App installieren": "アプリをインストール"
 }

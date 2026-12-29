@@ -976,7 +976,6 @@
  "abgesagt": "취소됨",
  "von dir": "내가 주최",
  "von {name}": "{name}님 주최",
- "Code einer Einladung eingeben": "초대 코드 입력",
  "Offen": "예정",
  "Wähle ein Spiel und lade jemanden ein.": "게임을 골라 누군가를 초대해 보세요.",
  "Abgeschlossen": "완료",
@@ -1072,5 +1071,13 @@
  "Ende: {zeit}": "종료: {zeit}",
  "Zuerst das Update laden": "먼저 업데이트하세요",
  "Update laden": "업데이트",
- "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "이 챌린지에는 Logitopia 최신 버전이 필요합니다. 업데이트 후 초대가 자동으로 열립니다."
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "이 챌린지에는 Logitopia 최신 버전이 필요합니다. 업데이트 후 초대가 자동으로 열립니다.",
+ "Einladung einfügen": "초대 붙여넣기",
+ "Nur in der App": "앱에서만 가능해요",
+ "Challenges spielst du in der installierten App, nicht im Browser.": "챌린지는 브라우저가 아니라 설치한 앱에서 플레이합니다.",
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Challenges“ und dann auf „Einladung einfügen“.": "Logitopia가 이미 설치되어 있나요? 앱을 열고 위의 ‘챌린지’, 아래의 ‘챌린지’, ‘초대 붙여넣기’를 차례로 누르세요.",
+ "Logitopia ist schon installiert? Öffne die App über ihr Symbol.": "Logitopia가 이미 설치되어 있나요? 앱 아이콘으로 여세요.",
+ "Code kopieren": "코드 복사",
+ "Kopiert": "복사됨",
+ "App installieren": "앱 설치"
 }

@@ -46,7 +46,7 @@ try {
   // page
   const h = await post("/v1/new", NEW({ name: "<img src=x>", start: Date.now() + 90000 })), P = async (l, c = h.b.code) => { const q = await fetch(U + "/c/" + c, { headers: { "accept-language": l } }); return { s: q.status, t: await q.text() }; };
   const de1 = await P("de-DE,de;q=0.9,en;q=0.8"), ko = await P("ko-KR"), it = await P("it"), gone = await P("fr", "ZZZZZZ"), cx = await P("de", x.b.code);
-  ok("invitation page in the language of the visitor, names are harmless", () => { assert.match(de1.t, /lädt dich zur Challenge ein/); assert.ok(!de1.t.includes("<img")); assert.match(ko.t, /챌린지/); assert.match(it.t, /invites you/); assert.equal(gone.s, 404); assert.match(cx.t, /abgesagt/); });
+  ok("invitation page in the language of the visitor, names are harmless", () => { assert.match(de1.t, /lädt dich zur Challenge ein/); assert.ok(!de1.t.includes("<img src=x")); assert.match(ko.t, /챌린지/); assert.match(it.t, /invites you/); assert.equal(gone.s, 404); assert.match(cx.t, /abgesagt/); });
   // 25 players, the host included
   const L = "/v1/c/" + h.b.code, js = [];
   for (let i = 0; i < 25; i++) js.push((await post(L + "/join", { name: "P" + i })).s);
