@@ -52,6 +52,12 @@ try {
   for (let i = 0; i < 25; i++) js.push((await post(L + "/join", { name: "P" + i })).s);
   const fl = await get(L);
   ok("at most 25 players", () => { assert.deepEqual(js, [...Array(24).fill(200), 409]); assert.equal(fl.b.count, 25); });
+  const { badName } = await import("../src/names.js"), bn = await post("/v1/new", NEW({ name: "H1tler" })), bj = await post(C + "/join", { name: "Sieg Heil" });
+  ok("forbidden names are refused, real ones are not", () => {
+    assert.equal(bn.b.error, "badname"); if (bj.b.error !== "over") assert.equal(bj.b.error, "badname");
+    for (const x of ["Hitler", "adolf hitler", "H.i.t.l.e.r", "HITLER88", "Hiiitler", "N4zi", "Nazi 88", "N a z i", "1488", "Göbbels", "Fuuuck", "fick dich", "Hurensohn", "Pädophil", "n1gg3r", "ヒトラー", "히틀러", "SS", "Hure"]) assert.ok(badName(x), x);
+    for (const x of ["Jo", "Julian", "Jochen88", "Ignazio", "Nazif", "Nazım", "Adolf", "Assmann", "Dickens", "Cassandra", "Jess", "Anna Zimmer", "Tess", "Essex", "Niger", "Therapist", "Sascha", "Uwe Ficht", "Max 1984", "Peter Fuchs", "Isis", "Kike", "Titus", "Hans Sachs", "さくら", "민준", "Мария", "Anna S. S.", "Lea-Sophie"]) assert.ok(!badName(x), x);
+  });
   // end
   await sleep(a.b.end - Date.now() + 100); const o = await get(C);
   ok("closed: who is not ready stays open", () => { assert.equal(o.b.state, "over"); assert.equal(o.b.players.find(p => p.name === "Lea").st, "open"); });

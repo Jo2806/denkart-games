@@ -34,7 +34,7 @@ for g in ['', *MODES]:
     if not f.exists():
         f = R / g / f'{g}.html'
     s = f.read_text()
-    code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps({k: [x.replace('|', '') for x in v] for k, v in NAMES.items()}, ensure_ascii=False, separators=(',', ':')))
+    code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
     s = put(s, CA, CB, css, lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
     # Behind everything else of the page, inside the block of the start page, in a game before the lines with CHL.game()
     s = put(s, JA, JB, code, lambda s: s.index(GAME) if g else s.rindex('}\n</script>'))
