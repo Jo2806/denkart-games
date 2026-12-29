@@ -1,0 +1,16 @@
+# Challenge
+
+Several players solve the same puzzle at the same time and see each other's times in a ranking (Jo, 2026-12-29). The server: `server/README.md`.
+
+- **Switched off for now:** without `ch-on` = "1" in the storage nothing of it shows. It is switched on by opening the start page with `#challenge-test`, by an invitation (`#challenge=CODE`) or by five quick taps on the wordmark. To release it: call `start()` always and take the switch out.
+- **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle. Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
+- **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.
+- **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
+
+## A game takes part
+
+1. Add its variants to `MODES` in `einbauen.py`, in the order of its strip `ueber/arten-<game>.webp`.
+2. At the end of its script, after the line `// ---- This game in a challenge ----`, call `CHL.game({...})`:
+   `what()` the chosen `{game, mode, size, level, zt}` (`zt`: size in numbers, like 9×9), `make()` the finished puzzle in the form of a saved game (or null), `wait(s)` the empty board behind the countdown, `open(z, start, code)` the puzzle, or what this player had filled in before a reload, `pause()`, `end()`.
+3. A challenge is saved under a key of its own (`SG()`), so that the game saved before stays.
+4. `#go` invites while `CHL.mode`; `showStart()`, `pzSet()`, `pzHome()`, the clock and the end of the game ask `CHL.on`. See Sudoku: search for `CHL`.

@@ -22,7 +22,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `GET /v1/c/CODE` | | the challenge |
 | `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
 | `…/join` | `name` | the challenge, `token` |
-| `…/leave` | `token` | declined after accepting, before the start |
+| `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled, before the start |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425 |
 | `…/done` | `token`, `t` (ms since the common start), `lost` if not solved | the ranking |

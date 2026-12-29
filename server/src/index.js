@@ -81,6 +81,7 @@ export class Challenge extends DurableObject {
       if (c.off) return err("off", 409);
       if (me.st === "out") return err("out", 409);
       if (now < c.start - L.open) return { s: 425, b: { error: "early", now, puzzleAt: c.start - L.open } };
+      this.q("INSERT OR REPLACE INTO c VALUES(?,'1')", "g" + me.id); // whoever has seen the puzzle can only give up
       return ok({ puzzle: JSON.parse(this.q("SELECT v FROM c WHERE k='z'")[0].v) });
     }
     if (what === "cancel") { // only the host, only before the start
@@ -88,7 +89,7 @@ export class Challenge extends DurableObject {
       if (now >= c.start) return err("started", 409);
       c.off = 1; this.put(c); return ok();
     }
-    if (what === "leave") { if (now >= c.start) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); return ok(); }
+    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); return ok(); }
     if (what === "giveup" || what === "done") {
       if (c.off) return err("off", 409);
       if (now < c.start) return err("early", 409);
