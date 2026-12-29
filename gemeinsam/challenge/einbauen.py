@@ -9,7 +9,9 @@ R = H.parents[1]
 # The address of the server, without a slash at the end; empty: the mode stays off everywhere
 SERVER = (H / 'server.txt').read_text().strip()
 # The variants of every game that takes part, in the order of its strip ueber/arten-<game>.webp ("daily" keeps its place there but is no challenge)
-MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'abst', 'par', 'gt', 'dots', 'jigsaw', 'killer']}
+MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'abst', 'par', 'gt', 'dots', 'jigsaw', 'killer'],
+         'bruecken': ['classic', 'daily', 'baum', 'netze', 'felsen', 'bojen', 'maut', 'schiffe', 'drei', 'kreuz', 'diag', 'frage', 'nebel', 'gross', 'ring', 'etagen', 'doppelring', 'dreierring', 'schraeg'],
+         'tsunagi': ['classic', 'daily', 'firewall', 'einbahn', 'zwei', 'funk', 'randlos', 'waben', 'kreuz', 'gekoppelt', 'fernfunk', 'wabennetz', 'doppelnetz']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'
 GAME = '// ---- This game in a challenge ----'
