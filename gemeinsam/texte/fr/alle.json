@@ -945,7 +945,6 @@
  "nicht beendet": "non terminé",
  "spielt noch": "joue encore",
  "Ranking der Challenge": "Classement du défi",
- "{a} von {b} Spielern sind fertig": "{a} joueurs sur {b} ont terminé",
  "Dein Name": "Ton nom",
  "Zur Challenge einladen": "Inviter à un défi",
  "Datum": "Date",
@@ -1102,5 +1101,6 @@
  "Code kopieren": "Copier le code",
  "Kopiert": "Copié",
  "App installieren": "Installer l’app",
- "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Ce nom n’est pas autorisé. Choisis-en un autre."
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Ce nom n’est pas autorisé. Choisis-en un autre.",
+ "{a} von {b} fertig": "{a} sur {b} ont fini"
 }

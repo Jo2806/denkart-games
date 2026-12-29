@@ -945,7 +945,6 @@
  "nicht beendet": "not finished",
  "spielt noch": "still playing",
  "Ranking der Challenge": "Challenge ranking",
- "{a} von {b} Spielern sind fertig": "{a} of {b} players have finished",
  "Dein Name": "Your name",
  "Zur Challenge einladen": "Invite to a challenge",
  "Datum": "Date",
@@ -1102,5 +1101,6 @@
  "Code kopieren": "Copy code",
  "Kopiert": "Copied",
  "App installieren": "Install app",
- "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "This name isn’t allowed. Please choose another one."
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "This name isn’t allowed. Please choose another one.",
+ "{a} von {b} fertig": "{a} of {b} finished"
 }

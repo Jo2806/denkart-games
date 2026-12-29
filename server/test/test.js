@@ -56,7 +56,7 @@ try {
   ok("forbidden names are refused, real ones are not", () => {
     assert.equal(bn.b.error, "badname"); if (bj.b.error !== "over") assert.equal(bj.b.error, "badname");
     for (const x of ["Hitler", "adolf hitler", "H.i.t.l.e.r", "HITLER88", "Hiiitler", "N4zi", "Nazi 88", "N a z i", "1488", "Göbbels", "Fuuuck", "fick dich", "Hurensohn", "Pädophil", "n1gg3r", "ヒトラー", "히틀러", "SS", "Hure"]) assert.ok(badName(x), x);
-    for (const x of ["Jo", "Julian", "Jochen88", "Ignazio", "Nazif", "Nazım", "Adolf", "Assmann", "Dickens", "Cassandra", "Jess", "Anna Zimmer", "Tess", "Essex", "Niger", "Therapist", "Sascha", "Uwe Ficht", "Max 1984", "Peter Fuchs", "Isis", "Kike", "Titus", "Hans Sachs", "さくら", "민준", "Мария", "Anna S. S.", "Lea-Sophie"]) assert.ok(!badName(x), x);
+    for (const x of ["Al", "Julian", "Stefan88", "Ignazio", "Nazif", "Nazım", "Adolf", "Assmann", "Dickens", "Cassandra", "Jess", "Anna Zimmer", "Tess", "Essex", "Niger", "Therapist", "Sascha", "Uwe Ficht", "Max 1984", "Peter Fuchs", "Isis", "Kike", "Titus", "Hans Sachs", "さくら", "민준", "Мария", "Anna S. S.", "Lea-Sophie"]) assert.ok(!badName(x), x);
   });
   // end
   await sleep(a.b.end - Date.now() + 100); const o = await get(C);
