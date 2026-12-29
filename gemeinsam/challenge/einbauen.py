@@ -9,10 +9,31 @@ H = Path(__file__).resolve().parent
 R = H.parents[1]
 # The address of the server, without a slash at the end; empty: the mode stays off everywhere
 SERVER = (H / 'server.txt').read_text().strip()
-# The variants of every game that takes part, in the order of its strip ueber/arten-<game>.webp ("daily" keeps its place there but is no challenge)
+# The variants of every game that takes part, in the order of its strip ueber/arten-<game>.webp ("daily" keeps its place there but is no challenge, and neither is one with a "-" in front)
 MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'abst', 'par', 'gt', 'dots', 'jigsaw', 'killer'],
          'bruecken': ['classic', 'daily', 'baum', 'netze', 'felsen', 'bojen', 'maut', 'schiffe', 'drei', 'kreuz', 'diag', 'frage', 'nebel', 'gross', 'ring', 'etagen', 'doppelring', 'dreierring', 'schraeg'],
-         'tsunagi': ['classic', 'daily', 'firewall', 'einbahn', 'zwei', 'funk', 'randlos', 'waben', 'kreuz', 'gekoppelt', 'fernfunk', 'wabennetz', 'doppelnetz']}
+         'tsunagi': ['classic', 'daily', 'firewall', 'einbahn', 'zwei', 'funk', 'randlos', 'waben', 'kreuz', 'gekoppelt', 'fernfunk', 'wabennetz', 'doppelnetz'],
+         'akari': ['classic', 'daily', 'rundum', 'weit', 'dunkel', 'doppel', 'zwei', 'kurz', 'waben', 'randlos'],
+         'bitto': ['classic', 'daily', 'sperr', 'kasten', 'luecke', 'doppelt', 'zwischen', 'maske', 'zahl', 'quad'],
+         'denki': ['classic', 'daily', 'nicht', 'xor', 'mix', 'zaehl', 'paar', 'ring', 'offen', 'fehler'],
+         'gattai': ['classic', 'daily', 'sperr', 'vorrat', 'fest', 'mauern', 'rutschen', 'hex', 'frei', 'gleich', 'ein'],
+         'hanjie': ['classic', 'daily', 'zwei', 'bunt', 'frei', 'luecke', 'nebel', 'mosaik', 'waben'],
+         'kagami': ['classic', 'daily', 'zwei', 'teiler', 'schatten', 'reihe', 'rand', 'dunkel', 'randlos', 'waben', 'setzen', 'raeume'],
+         'kakurasu': ['classic', 'daily', 'eigen', 'gegen', 'verdeckt', 'geheim', 'schwer', 'abstand', 'stapel', 'farben', 'geheimlast', 'gegenlast', 'turmlast'],
+         'kakuro': ['classic', 'daily', 'diag', 'abst', 'par', 'gt', 'hid', 'pm', 'mal', 'hex'],
+         'kazu': ['classic', 'daily', 'alle', 'kurz', 'sperr', 'einmal', '-zeit', 'kette', 'gleich', 'zeichen'],
+         'keiro': ['classic', 'daily', 'mal', 'beide', 'verdeckt', 'mauern', 'luecken', 'uebrig', 'randlos', 'waben'],
+         'meirei': ['classic', 'daily', 'kasten', 'weg', 'luecke', 'sammeln', 'zwei', 'wenn', 'unter', 'fehler'],
+         'michi': ['classic', 'daily', 'schraeg', 'waben', 'randlos', 'mauern', 'luecken', 'ring', 'zwei', 'springer', 'wegweiser'],
+         'paketto': ['classic', 'daily', 'fern', 'koppel', 'firewall', 'bruch', 'zwilling', 'unbekannt', 'laufzeit', 'fehler'],
+         'senro': ['classic', 'daily', 'bahnhof', 'fahrplan', 'tunnel', 'kreuz', 'weiche', 'zwei', 'kurven', 'luecken'],
+         'skyline': ['classic', 'daily', 'stock', 'sonne', 'luege', 'park', 'platz', 'diag', 'hex', 'frei'],
+         'schiffe': ['classic', 'daily', 'riff', 'ring', 'hidden', 'sonar', 'flow', 'tetris', 'colors', 'secret', '-duel'],
+         'wordle': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'warm', 'nebel', 'zaehlen', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
+         'shiki': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'groesser', 'nebel', 'zaehlen', 'beide', 'klammer', 'quadrat', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
+         'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two'],
+         'tentai': ['classic', 'daily', 'loch', 'planet', 'gurt', 'groesse', 'farbe', 'paar', 'waben', 'achse'],
+         'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'
 GAME = '// ---- This game in a challenge ----'
@@ -43,8 +64,8 @@ for g in ['', *MODES]:
 
 # server/src/spiele.js: names of the games and variants and the words of the app in every language, for the page behind an invitation link
 LG = ['de', 'en', 'es', 'fr', 'ja', 'ko']
-WORDS = ['Spielen', 'Challenge', 'Drucken', 'Challenges', 'Einladung einfügen', 'Flexibel', 'Live', 'Std.', 'Min.', 'Sek.', 'Größe {g}, Schwierigkeit {s}',
-         'Wähle auf der Startseite „Challenge“.', 'Öffne unten den Kalender „Challenges“.', 'Klein', 'Mittel##Größe', 'Groß', 'Mega', 'Leicht', 'Mittel', 'Schwer']
+WORDS = ['Spielen', 'Challenge', 'Drucken', 'Meine Challenges', 'Einladung einfügen', 'Flexibel', 'Live', 'Std.', 'Min.', 'Sek.', 'Größe {g}, Schwierigkeit {s}',
+         'Wähle auf der Startseite „Challenge“.', 'Öffne unten den Kalender „Meine Challenges“.', 'Klein', 'Mittel##Größe', 'Groß', 'Mega', 'Leicht', 'Mittel', 'Schwer']
 index = (R / 'index.html').read_text()
 tx = {}
 for l in LG[1:]:
@@ -59,5 +80,5 @@ for g, modes in MODES.items():
     line = re.search(r'(?m)^' + g + r':\[.*$', index)[0]
     kinds = re.findall(r"\[\$t\('([^']*)'\)(?!,\[\[)", line)
     assert len(kinds) == len(modes) and len(names) == len(LG), (g, len(kinds), len(modes))
-    games[g] = {'n': names, 'm': {m: say(k) for m, k in zip(modes, kinds)}}
+    games[g] = {'n': names, 'm': {m: say(k) for m, k in zip(modes, kinds) if m[0] != '-'}}
 (R / 'server/src/spiele.js').write_text('// Written by gemeinsam/challenge/einbauen.py, do not change it here. Every list in the order of LG\nexport const LG = ' + json.dumps(LG) + ';\nexport const GAMES = ' + json.dumps(games, ensure_ascii=False) + ';\nexport const WORDS = ' + json.dumps({**{k: say(k) for k in WORDS}, 'Tag': ['Tag'] + [d.get('one', d['other']) for d in days], 'Tage': ['Tage'] + [d['other'] for d in days]}, ensure_ascii=False) + ';\n')

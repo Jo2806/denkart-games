@@ -31,6 +31,13 @@ try {
     const [, t, k] = /^vapid t=(.+), k=(.+)$/.exec(g.h.authorization), [a1, b1, c1] = t.split("."), raw = Buffer.from(k, "base64url"); assert.equal(k, key);
     const pub = createPublicKey({ format: "jwk", key: { kty: "EC", crv: "P-256", x: raw.subarray(1, 33).toString("base64url"), y: raw.subarray(33).toString("base64url") } });
     assert.ok(verify("sha256", Buffer.from(a1 + "." + b1), { key: pub, dsaEncoding: "ieee-p1363" }, Buffer.from(c1, "base64url"))); assert.equal(JSON.parse(Buffer.from(b1, "base64url")).aud, "http://127.0.0.1:8797"); });
+  // called off: all who take part hear of it, also after their reminder; not the host, not whoever left
+  { const O = { offTitle: "Challenge abgesagt", offBody: "Anna hat abgesagt" }, x = await post("/v1/new", NEW({ start: Date.now() + 9000 })), XC = "/v1/c/" + x.b.code, ph = ["/h", "/early", "/late", "/left", "/old"].map(phone), tk = [x.b.token]; for (const n of ["B", "C", "D", "E"]) tk.push((await post(XC + "/join", { name: n })).b.token);
+    const lead = [3, 8, 3, 3, 3]; for (let i = 0; i < 5; i++) await post(XC + "/push", { token: tk[i], sub: ph[i].sub, title: T.title, body: T.body, lead: lead[i], ...(i < 4 ? O : {}) });
+    await post(XC + "/leave", { token: tk[3] }); await sleep(2500); const q = u => got.filter(g => g.u === u); const before = q("/early").length; const c = await post(XC + "/cancel", { token: tk[0] }); await sleep(1500);
+    ok("called off: told at once, in the words of each app, also after the reminder", () => { assert.equal(c.b.state, "off"); assert.equal(before, 1); assert.equal(q("/early").length, 2); assert.equal(q("/late").length, 1); assert.deepEqual(unseal(ph[2], q("/late")[0].b), { code: x.b.code, title: O.offTitle, body: O.offBody }); assert.deepEqual(["/h", "/left", "/old"].map(u => q(u).length), [0, 0, 0]); });
+    const y = await post("/v1/new", NEW({ start: Date.now() + 4500 })), yb = await post("/v1/c/" + y.b.code + "/join", { name: "B" }); await post("/v1/c/" + y.b.code + "/push", { token: yb.b.token, sub: phone("/once").sub, ...T, ...O }); await sleep(6000);
+    ok("not called off: one reminder, nothing at the start", () => assert.equal(q("/once").length, 1)); }
   const w4 = await post("/v1/new", NEW({ start: Date.now() + 20000 })); await post("/v1/c/" + w4.b.code + "/push", { token: w4.b.token, sub: f3.sub, ...T, lead: 19 }); await sleep(2500);
   ok("a busy push service is asked again later", () => assert.equal(got.filter(g => g.u === "/busy").length, 1));
   await sleep(Math.max(0, got.find(g => g.u === "/busy").at + 16500 - Date.now()));
