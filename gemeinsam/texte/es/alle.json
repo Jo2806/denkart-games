@@ -992,7 +992,6 @@
  "abgesagt": "cancelado",
  "von dir": "de ti",
  "von {name}": "de {name}",
- "Code einer Einladung eingeben": "Introducir código de invitación",
  "Offen": "Pendientes",
  "Wähle ein Spiel und lade jemanden ein.": "Elige un juego e invita a alguien.",
  "Abgeschlossen": "Terminados",
@@ -1094,5 +1093,14 @@
  "Ende: {zeit}": "Fin: {zeit}",
  "Zuerst das Update laden": "Primero carga la actualización",
  "Update laden": "Actualizar",
- "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "Este reto necesita la última versión de Logitopia. Después, la invitación se abre sola."
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "Este reto necesita la última versión de Logitopia. Después, la invitación se abre sola.",
+ "Einladung einfügen": "Pegar invitación",
+ "Nur in der App": "Solo en la app",
+ "Challenges spielst du in der installierten App, nicht im Browser.": "Los retos se juegan en la app instalada, no en el navegador.",
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Challenges“ und dann auf „Einladung einfügen“.": "¿Ya tienes Logitopia instalada? Abre la app, toca «Reto», abajo «Retos» y después «Pegar invitación».",
+ "Logitopia ist schon installiert? Öffne die App über ihr Symbol.": "¿Ya tienes Logitopia instalada? Ábrela desde su icono.",
+ "Code kopieren": "Copiar código",
+ "Kopiert": "Copiado",
+ "App installieren": "Instalar la app",
+ "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.": "Este nombre no está permitido. Elige otro, por favor."
 }

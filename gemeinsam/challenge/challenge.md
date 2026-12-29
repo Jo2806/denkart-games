@@ -18,3 +18,7 @@ Several players solve the same puzzle at the same time and see each other's time
    `what()` the chosen `{game, mode, size, level, zt}` (`zt`: size in numbers, like 9×9), `make()` the finished puzzle in the form of a saved game (or null), `wait(s)` the empty board behind the countdown, `open(z, start, code)` the puzzle, or what this player had filled in before a reload, `pause()`, `end()`.
 3. A challenge is saved under a key of its own (`SG()`), so that the game saved before stays.
 4. `#go` invites while `CHL.mode`; `showStart()`, `pzSet()`, `pzHome()`, the clock and the end of the game ask `CHL.on`. See Sudoku: search for `CHL`.
+
+## Only in the installed app (Jo, 2026-12-29)
+
+Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only in the installed app; everywhere else the Challenge half and an invitation open `need()`: code, way into the app, installing. The page behind the link (`server/src/page.js`) leads into the app by the code, because an iPhone never opens a link in an app on the home screen, nor does Firefox on Android; only Chrome on Android gets a button. "Einladung einfügen" in the calendar takes the code out of the clipboard and opens the invitation at once. `einbauen.py` also writes `server/src/spiele.js`, the names of the games and variants for that page: run it after changing `MODES`, a name or a text used there.

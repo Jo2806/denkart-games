@@ -1,4 +1,5 @@
 // Server of the Challenge mode: one Durable Object per challenge, found by its code. What the app may rely on stands in README.md
+import { badName } from "./names.js";
 import { DurableObject } from "cloudflare:workers";
 import { page } from "./page.js";
 import { newKeys, seal, subOk, vapid } from "./push.js";
@@ -108,7 +109,7 @@ export class Challenge extends DurableObject {
       if (me && me.st !== "out") return ok({ token: me.tok });
       if (c.off) return err("off", 409);
       if (now >= (c.until || end)) return err("over", 409);
-      const name = text(b.name, 20); if (!name) return err("name");
+      const name = text(b.name, 20); if (!name) return err("name"); if (badName(name)) return err("badname");
       if (this.q("SELECT COUNT(*) n FROM p WHERE st<>'out'")[0].n >= MAXP) return err("full", 409);
       if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); return ok({ token: me.tok }); }
       const p = this.add(name, now); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
@@ -163,6 +164,7 @@ async function create(req, env, url) {
   const b = await body(req); if (b.error) return json(b, b.error === "large" ? 413 : 400);
   const now = Date.now(), host = text(b.name, 20), start = Math.round(+b.start);
   if (!host) return json({ error: "name" }, 400);
+  if (badName(host)) return json({ error: "badname" }, 400);
   const until = b.until == null ? 0 : Math.round(+b.until);
   if (b.until != null && !(until >= start + (+env.OPEN ? 1e3 : 5 * MIN) && until > now && until <= start + 31 * DAY)) return json({ error: "until", now }, 400);
   if (!(start > (until ? now - 2 * MIN : now) && start < now + 90 * DAY)) return json({ error: "start", now }, 400);

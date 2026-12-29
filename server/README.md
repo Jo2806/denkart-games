@@ -33,7 +33,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 
 The challenge: `now`, `start`, `until` (flexible), `end`, `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `rank`.
 
-Errors: `{error}` with `unknown`, `token`, `name`, `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
+Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
 `GET /c/CODE` is the page behind the link. It opens the app with `#challenge=CODE`; its texts are in `src/page.js` in all six languages.
 
