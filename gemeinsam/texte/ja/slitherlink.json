@@ -46,5 +46,8 @@
  "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken.": "盤面は六角形でできています。数字はそのマスの6つの辺を数え、どの点にも辺は3本までしか集まりません。",
  "Zwischen Achtecken liegen kleine Quadrate. Ein Achteck hat acht Seiten, ein Quadrat vier.": "八角形の間に小さな正方形があります。八角形の辺は8つ、正方形の辺は4つです。",
  "Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett.": "輪をちょうど2つ描きます。触れたり交差したりはしませんが、片方がもう片方の中にあってもかまいません。最初に閉じた輪は紫色になります。",
- "Auf dem Weg": "線の上に"
+ "Auf dem Weg": "線の上に",
+ "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken. Manche Waben sind doppelt so groß. Ihre Zahl zählt alle zehn Seiten, und durch die Wabe hindurch führt kein Weg.": "盤面は六角形でできています。数字はそのマスの6つの辺を数え、どの点にも辺は3本までしか集まりません。2倍の大きさのハニカムがあります。その数字は10辺すべてを数え、道がその中を通ることはありません。",
+ "Das Spielfeld besteht aus Sechsecken. Eine Zahl zählt die sechs Seiten ihrer Wabe, an jedem Punkt treffen sich höchstens drei Strecken. Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett.": "盤面は六角形でできています。数字はそのマスの6つの辺を数え、どの点にも辺は3本までしか集まりません。輪をちょうど2つ描きます。触れたり交差したりはしませんが、片方がもう片方の中にあってもかまいません。最初に閉じた輪は紫色になります。",
+ "Gesucht sind genau zwei Rundwege. Sie berühren und kreuzen sich nicht, einer darf aber im anderen liegen. Der erste geschlossene Weg wird violett. Beide Wege sind Zäune: Am Ende stehen alle Schafe innerhalb und alle Wölfe außerhalb. Liegt ein Zaun im anderen, gilt der Platz im inneren wieder als außerhalb.": "輪をちょうど2つ描きます。触れたり交差したりはしませんが、片方がもう片方の中にあってもかまいません。最初に閉じた輪は紫色になります。2つの道はどちらも柵です。最後にはすべてのヒツジが内側、すべてのオオカミが外側にいます。一方の柵がもう一方の中にあるとき、内側の柵の中は再び外側とみなします。"
 }

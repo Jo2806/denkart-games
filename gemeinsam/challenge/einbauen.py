@@ -28,10 +28,10 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'paketto': ['classic', 'daily', 'fern', 'koppel', 'firewall', 'bruch', 'zwilling', 'unbekannt', 'laufzeit', 'fehler'],
          'senro': ['classic', 'daily', 'bahnhof', 'fahrplan', 'tunnel', 'kreuz', 'weiche', 'zwei', 'kurven', 'luecken'],
          'skyline': ['classic', 'daily', 'stock', 'sonne', 'luege', 'park', 'platz', 'diag', 'hex', 'frei'],
-         'schiffe': ['classic', 'daily', 'riff', 'ring', 'hidden', 'sonar', 'flow', 'tetris', 'colors', 'secret', '-duel'],
+         'schiffe': ['classic', 'daily', 'riff', 'ring', 'hidden', 'sonar', 'flow', 'tetris', 'colors', 'secret', '-duel', 'nebelflotten', 'tiefsee'],
          'wordle': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'warm', 'nebel', 'zaehlen', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
          'shiki': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'groesser', 'nebel', 'zaehlen', 'beide', 'klammer', 'quadrat', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
-         'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two'],
+         'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two', 'grosswaben', 'wabenpaar', 'gehege'],
          'tentai': ['classic', 'daily', 'loch', 'planet', 'gurt', 'groesse', 'farbe', 'paar', 'waben', 'achse'],
          'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))

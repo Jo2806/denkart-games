@@ -259,5 +259,6 @@
  },
  "{n} Schüsse, {q} % Treffer": {
   "other": "{n}발, 명중률 {q}%"
- }
+ },
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "‘?’가 있는 곳은 두 함대의 숫자가 모두 빠져 있습니다."
 }

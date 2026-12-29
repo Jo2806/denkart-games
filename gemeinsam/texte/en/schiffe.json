@@ -268,5 +268,6 @@
  "{n} Schüsse, {q} % Treffer": {
   "one": "{n} shot, {q}% hits",
   "other": "{n} shots, {q}% hits"
- }
+ },
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Where you see “?”, the numbers of both fleets are missing."
 }

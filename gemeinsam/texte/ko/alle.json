@@ -1103,6 +1103,16 @@
  "Kontrast": "고대비",
  "Dunkel": "어둡게",
  "Hell": "밝게",
+ "Große Waben": "큰 벌집",
+ "Wabenwege": "벌집 길",
+ "Zwei Gehege": "두 우리",
+ "Kombination aus Waben und Große Felder": "벌집 + 큰 칸 조합",
+ "Kombination aus Waben und Zwei Wege": "벌집 + 두 길 조합",
+ "Kombination aus Zwei Wege, Schafe und Wölfe": "두 길 + 양과 늑대 조합",
+ "Nebelflotten": "안개 함대",
+ "Tiefsee": "심해",
+ "Kombination aus Farbflotten und Verdeckte Zahlen": "색깔 함대 + 가려진 숫자 조합",
+ "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "해류 + 소나 + 가려진 숫자 조합",
  "Erinnerung vor dem Start": "시작 전 알림",
  "Darstellung, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "화면, 시계, 확대 설정은 챌린지를 포함한 모든 게임에 적용됩니다."
 }

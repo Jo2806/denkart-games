@@ -1103,6 +1103,16 @@
  "Kontrast": "コントラスト",
  "Dunkel": "暗い",
  "Hell": "明るい",
+ "Große Waben": "大きなハニカム",
+ "Wabenwege": "ハニカムの道",
+ "Zwei Gehege": "2つの囲い",
+ "Kombination aus Waben und Große Felder": "「ハニカム」と「大きなマス」の組み合わせ",
+ "Kombination aus Waben und Zwei Wege": "「ハニカム」と「2つの道」の組み合わせ",
+ "Kombination aus Zwei Wege, Schafe und Wölfe": "「2つの道」と「ヒツジとオオカミ」の組み合わせ",
+ "Nebelflotten": "霧の艦隊",
+ "Tiefsee": "深海",
+ "Kombination aus Farbflotten und Verdeckte Zahlen": "「2色の艦隊」と「隠れた数字」の組み合わせ",
+ "Kombination aus Strömung, Sonar und Verdeckte Zahlen": "「海流」と「ソナー」と「隠れた数字」の組み合わせ",
  "Erinnerung vor dem Start": "開始前のお知らせ",
  "Darstellung, Uhr und Zoom gelten für alle Spiele, auch in einer Challenge.": "表示、時計、ズームの設定は、チャレンジを含むすべてのゲームに共通です。"
 }

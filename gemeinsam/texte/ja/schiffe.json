@@ -259,5 +259,6 @@
  },
  "{n} Schüsse, {q} % Treffer": {
   "other": "{n}発、命中率{q}%"
- }
+ },
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "「?」のところは、両方の艦隊の数字がわかりません。"
 }
