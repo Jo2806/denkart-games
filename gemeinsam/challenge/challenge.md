@@ -2,7 +2,8 @@
 
 Several players solve the same puzzle at the same time and see each other's times in a ranking (Jo, 2026-12-29). The server: `server/README.md`.
 
-- **Switched off for now:** without `ch-on` = "1" in the storage nothing of it shows. It is switched on by opening the start page with `#challenge-test`, by an invitation (`#challenge=CODE`) or by five quick taps on the wordmark. To release it: call `start()` always and take the switch out.
+- Visible for everybody since 2026-12-29 (Jo). With an empty `server.txt` it stays switched off. Games that do not take part yet are faded in the Challenge half.
+- **Update first:** only if the app does not know the game or the variant of an invitation (Jo), it looks whether the start page or this game has a newer version (`newer`), offers it and opens again after it (`ch-inv` in the session). The page behind the link can not see the version of the app, so it carries a folded hint.
 - **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle. Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
 - **Live or Flexible** (Jo, 2026-12-29): Live = one start for everybody. Flexible = `s.until` is set: everybody starts between `start` and `until`, the time counts from the own start (`begin` of the player, given by the server with the puzzle). Whoever does not start in time has no result. `later()` = take part later with an optional reminder (`r` in the stored entry), `way()` = the three steps to the calendar. Running challenges stand at the top of the calendar with a play button.
 - **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.

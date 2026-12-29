@@ -1069,5 +1069,8 @@
  "Wann?": "いつ？",
  "Wie lange?": "どのくらい？",
  "Wer lädt ein?": "招待する人は？",
- "Ende: {zeit}": "終了：{zeit}"
+ "Ende: {zeit}": "終了：{zeit}",
+ "Zuerst das Update laden": "先にアップデートしてください",
+ "Update laden": "アップデート",
+ "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "このチャレンジにはLogitopiaの最新バージョンが必要です。更新後、招待が自動で開きます。"
 }

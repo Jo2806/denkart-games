@@ -1,7 +1,7 @@
 // ---- Challenge (Jo, 2026-12-29): from gemeinsam/challenge/, put in by einbauen.py. Do not change it here ----
 // Several players solve the same puzzle at the same time. Rules in gemeinsam/challenge/challenge.md, the server in server/README.md.
 // The start page and every game share this block. A game hands over itself with CHL.game({make, wait, open}).
-// ch-on: switched on; ch-name; ch-vor: reminder in minutes; ch-l: list of the challenges [{c: code, k: token, me, r: remind again at, lt: takes part later, s: last state, x: not taking part, z: ready}]
+// ch-name; ch-vor: reminder in minutes; ch-l: list of the challenges [{c: code, k: token, me, r: remind again at, lt: takes part later, s: last state, x: not taking part, z: ready}]
 // In the session: ch-mode = the Challenge half is chosen, ch-play = code of the challenge being played
 // var: the start screen is drawn before this line is reached
 var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{},H=document.documentElement,$=i=>document.getElementById(i),UP=CUR?"../":"",SZN={klein:$t("Klein"),mittel:$t("Mittel##Größe"),gross:$t("Groß"),mega:$t("Mega")},LVN2={leicht:$t("Leicht"),mittel:$t("Mittel"),schwer:$t("Schwer")};
@@ -93,8 +93,14 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
       if(k==="sh")return share(e);if(k==="x"){neu?ask(()=>cal(true),s):cal(true);return}busy(true);const o=await api("c/"+c+"/"+(k==="off"?"cancel":"leave"),{token:e.k});if(o.error){busy(false);return er(ERR(o.error))}put(c,{s:o,x:k==="leave"?1:0});shut();cal(true)},()=>{box.querySelector(".cdn").innerHTML=count(s.until&&now()>=s.start?s.until:s.start)});
     if(neu){share(e);push()}}
   // An invitation from a link or a code
-  async function invited(c,again){c=String(c||"").toUpperCase().replace(/[^2-9A-Z]/g,"");const old=find(c);if(old&&!old.x){if(open(old))return tapped(c);return result(c)}
+  // Is there a newer version of the start page or of this game than the one on this phone? Asks like the blue notice of the start page
+  async function newer(g){if(CUR||!window.caches||!navigator.onLine||typeof pending!=="function")return false;try{return await Promise.race([pending().then(a=>a.some(p=>p===HOME||p.id===g)),new Promise(f=>setTimeout(f,4000,false))])}catch(e){return false}}
+  // Only if this app does not know the game or the variant (Jo): first the update, then the invitation opens again by itself (ch-inv in the session)
+  function first(c){dlg(X+'<h3 class="o">'+$t("Zuerst das Update laden")+"</h3><p>"+$t("Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.")+"</p>"+ERP+'<div class="cha"><button data-c="lt">'+$t("Später")+'</button><button class="p" data-c="ok">'+$t("Update laden")+"</button></div>",async k=>{if(k==="lt")return invited(c,null,true);if(k!=="ok")return;er("");busy(true);ss.set("ch-inv",c);$("upd").onclick();
+      setTimeout(()=>{ss.set("ch-inv",null);if(box&&box.querySelector("[data-c=lt]")){busy(false);er(ERR("net"))}},2e4)})}
+  async function invited(c,again,late){c=String(c||"").toUpperCase().replace(/[^2-9A-Z]/g,"");const old=find(c);if(old&&!old.x){if(open(old))return tapped(c);return result(c)}
     const s=await api("c/"+c);if(s.error)return again?again(ERR(s.error)):dlg(X+'<h3 class="o">'+$t("Einladung zur Challenge")+"</h3><p>"+ERR(s.error)+'</p><div class="cha"><button class="p" data-c="'+(s.error==="net"?"re":"x")+'">'+(s.error==="net"?$t("Noch einmal versuchen"):$t("Schließen"))+"</button></div>",k=>{if(k==="re"){shut();invited(c)}});
+    if(!late&&!known(s)&&s.state!=="off"&&s.state!=="over"&&await newer(s.game))return first(c);
     const bad=s.state==="off"||s.state==="over"?ERR(s.state):!known(s)?$t("Für dieses Spiel brauchst du die neueste Version von Logitopia. Lade das Update und öffne die Einladung noch einmal."):"";
     dlg(X+head(s)+"<h3>"+$t("Einladung zur Challenge")+"</h3><p>"+$t("{name} fordert dich heraus",{name:"<b>"+esc(s.host)+"</b>"})+"</p>"+game(s)+'<div class="chb t">'+span(s)+'<div class="cdn"></div></div>'+(bad?'<p class="s"><b>'+bad+'</b></p><div class="cha"><button class="p" data-c="x">'+$t("Schließen")+"</button></div>":nameF($t("Dein Name"))+'<p class="s">'+$n(s.count,"{n} Spieler ist schon dabei","{n} Spieler sind schon dabei")+(s.until?"<br>"+$t("Du startest in diesem Zeitraum, wann du willst."):"")+"</p>"+ERP+'<div class="cha"><button data-c="x">'+$t("Ablehnen")+'</button><button class="p" data-c="ok">'+$t("Annehmen")+"</button></div>"),async k=>{if(k!=="ok")return;const name=nameV();if(!name)return;busy(true);const o=await api("c/"+c+"/join",{name,token:old&&old.k});if(!box)return;if(o.error){busy(false);return er(ERR(o.error))}
       const e=put(c,{k:o.token,me:o.me,s:o,x:0});shut();if(near(o,6e4))soon(e);else ask(()=>{mode(true);cal()},o)},()=>{box.querySelector(".cdn").innerHTML=count(s.until&&now()>=s.start?s.until:s.start)})}
@@ -134,9 +140,9 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
   // A tap on the reminder: the Service Worker leaves the code here, because iOS may open the app without the address
   async function tapped(c){try{const k=await caches.open("denkart-challenge"),u=new URL(CUR?"../ch-open":"ch-open",location.href).href,m=await k.match(u);if(m){await k.delete(u);const o=await m.json();if(Date.now()-o.t<6e5)c=c||o.c}}catch(e){}
     const e=c&&find(c);if(!e||!open(e)||ss.get("ch-play")||box&&box.querySelector("#chs"))return;if(CUR&&A&&A.pause)A.pause();near(e.s,36e4)?soon(e):done(c)}
-  if(pOk){navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.challenge)tapped(e.data.challenge)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ls.get("ch-on")==="1")tapped()})}
+  if(pOk){navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.challenge)tapped(e.data.challenge)});document.addEventListener("visibilitychange",()=>{if(!document.hidden)tapped()})}
   const vor=()=>(+ls.get("ch-vor")||1)*6e4;
-  function watch(){if(box&&(box.querySelector("input")||box.querySelector("#chs"))||ss.get("ch-play")||ls.get("ch-on")!=="1"||document.hidden)return;const e=load().find(e=>open(e)&&!(box&&e.s.until)&&(e.r?now()>=e.r:!asked[e.c]&&!e.lt&&!beg(e)&&near(e.s,vor())));if(!e)return;asked[e.c]=1;fresh(e.c).then(f=>{if(!f||!open(f)||box&&box.querySelector("input"))return;if(CUR&&A&&A.pause)A.pause();soon(f)})}
+  function watch(){if(box&&(box.querySelector("input")||box.querySelector("#chs"))||ss.get("ch-play")||document.hidden)return;const e=load().find(e=>open(e)&&!(box&&e.s.until)&&(e.r?now()>=e.r:!asked[e.c]&&!e.lt&&!beg(e)&&near(e.s,vor())));if(!e)return;asked[e.c]=1;fresh(e.c).then(f=>{if(!f||!open(f)||box&&box.querySelector("input"))return;if(CUR&&A&&A.pause)A.pause();soon(f)})}
   // ---- Result and settings ----
   function poll(c,me,put2){const f=async()=>{if(!put2())return clearInterval(t);if(document.hidden)return;const e=await fresh(c);put2(e);if(e&&e.s.state==="over")clearInterval(t)},t=setInterval(f,6000);f()}
   async function result(c){const e=find(c);if(!e)return;const s=e.s,m=mine(e),b=dlg(X+head(s)+"<h3>"+(e.x?$t("Nicht teilgenommen"):!m?$t("Challenge"):m.st==="done"?$t("Rätsel gelöst!"):m.st==="up"?$t("Aufgegeben"):m.st==="none"?$t("Nicht begonnen"):$t("Nicht gelöst"))+"</h3>"+(m&&m.t!=null?'<div class="cdb">'+hms1(m.t)+"</div>":"")+'<p class="s">'+esc(gname(s)+" · "+what(s))+"<br>"+(s.until?when(s.start,1)+" – "+(same(s.start,s.until)?clock(s.until):when(s.until,1)):day(s.start)+", "+clock(s.start))+'</p><div class="chb" id="chrk">'+rank(s,e.me)+"</div>",()=>{},()=>live(box,s));
@@ -164,10 +170,9 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     document.querySelectorAll(".tile[data-g]").forEach(t=>{t.classList.toggle("chn",!MODES[t.dataset.g]);const c=document.createElement("i");c.className="chc";c.innerHTML=S(CUP,19,2.1);t.append(c)});b.onclick=()=>mode(true);["was","wad"].forEach(i=>$(i).addEventListener("click",()=>{if(H.classList.contains("ch"))mode(false)},true));if(ss.get("ch-mode")==="1")mode(true);badge()}
   // In the Challenge half only games that are ready for it open
   const pick=g=>{if(!H.classList.contains("ch")||MODES[g])return true;say($t("{name} gibt es noch nicht als Challenge.",{name:DKN.n(g)}));return false};
-  const enable=()=>{if(ls.get("ch-on")!=="1"){ls.set("ch-on","1");if(!CUR)start()}};
   // ---- In a game ----
   let play="",E=null,over=false,c0=0;const pre=()=>H.classList.contains("ch-w")&&now()<c0;
-  function gameOn(a){A=a;play=ss.get("ch-play")||"";E=play&&find(play);if(!E||!SRV){play="";ss.set("ch-play",null);if(ss.get("ch-mode")==="1"&&ls.get("ch-on")==="1")H.classList.add("ch-i");return}
+  function gameOn(a){A=a;play=ss.get("ch-play")||"";E=play&&find(play);if(!E||!SRV){play="";ss.set("ch-play",null);if(ss.get("ch-mode")==="1"&&SRV)H.classList.add("ch-i");return}
     H.classList.add("ch-p");wait()}
   // Live: until the common start. Flexible: a few seconds to get ready, then the puzzle is fetched and the own time runs from there
   async function wait(){const s=E.s,f=!!s.until;c0=f?beg(E)||now()+5900:s.start;H.classList.add("ch-w");A.wait(s);const w=document.createElement("div");w.className="chw";w.innerHTML="<p></p><div class=cdb></div>"+'<button class="hi">'+$t("Lies so lange die Anleitung zu {name}.",{name:esc(vname(s))})+'</button><small></small><div class="chn2"></div>';document.querySelector("#app .gs-tile").append(w);w.querySelector(".hi").onclick=()=>$("hp").click();
@@ -189,8 +194,8 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
   function shown(){const b=paint();if(!b)return;b.classList.add("chd2");const t=setInterval(()=>{if(!b.isConnected)return clearInterval(t);live(b,E.s)},1000);poll(play,E.me,e=>{if(!b.isConnected)return false;if(e){if(e.o)flush(play);E=e;paint()}return true})}
   setInterval(()=>{if(box&&tick)tick();cnt();watch()},500);
   addEventListener("pageshow",()=>{if(!CUR)ss.set("ch-play",null);load().filter(e=>e.o&&e.c!==ss.get("ch-play")).forEach(e=>flush(e.c))});
-  setTimeout(()=>{if(ls.get("ch-on")==="1"){if(pOk&&Notification.permission==="granted")push();tapped()}},900);
-  if(!CUR&&SRV){const link=()=>{const m=/^#challenge(?:=([2-9A-Za-z]{6})|-test)$/.exec(location.hash);if(!m)return;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}enable();mode(true);if(m[1])invited(m[1])};
-    addEventListener("hashchange",link);setTimeout(()=>{if(ls.get("ch-on")==="1")start();link()},0);let n=0,t=0;document.querySelector("#home .logo").addEventListener("click",()=>{const d=Date.now();n=d-t<700?n+1:1;t=d;if(n===5){enable();mode(true)}})}
+  setTimeout(()=>{if(pOk&&Notification.permission==="granted")push();tapped()},900);
+  if(!CUR&&SRV){const link=()=>{const m=/^#challenge(?:=([2-9A-Za-z]{6})|-test)$/.exec(location.hash);if(!m)return;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}mode(true);if(m[1])invited(m[1])};
+    addEventListener("hashchange",link);Promise.resolve().then(()=>{start();link();const c=ss.get("ch-inv");if(c){ss.set("ch-inv",null);mode(true);invited(c)}});}
   return{game:gameOn,get on(){return!!play},get code(){return play},say,get mode(){return H.classList.contains("ch-i")},invite,leave,end,shown,home,pick}})();
 // ---- End of the challenge ----
