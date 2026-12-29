@@ -4,6 +4,7 @@ Several players solve the same puzzle at the same time and see each other's time
 
 - **Switched off for now:** without `ch-on` = "1" in the storage nothing of it shows. It is switched on by opening the start page with `#challenge-test`, by an invitation (`#challenge=CODE`) or by five quick taps on the wordmark. To release it: call `start()` always and take the switch out.
 - **Rules:** one start for everybody, whoever is late has less time. No pause, no Tipp, no daily puzzle. Leaving means giving up. No high scores and no statistics. It closes 3 hours after the start. The clock follows the time of the server.
+- **Live or Flexible** (Jo, 2026-12-29): Live = one start for everybody. Flexible = `s.until` is set: everybody starts between `start` and `until`, the time counts from the own start (`begin` of the player, given by the server with the puzzle). Whoever does not start in time has no result. `later()` = take part later with an optional reminder (`r` in the stored entry), `way()` = the three steps to the calendar. Running challenges stand at the top of the calendar with a play button.
 - **Files:** `challenge.js` and `challenge.css` go into the start page and the games in `MODES` with `einbauen.py`. `server.txt` holds the address of the server; empty = the mode is off everywhere.
 - **Older apps must go on working.** Calls and stored forms are only extended. If the form of a puzzle changes so that an older app can't read it, raise `fmt` in `invite()` and `known()`.
 
