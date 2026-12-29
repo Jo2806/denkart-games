@@ -4,7 +4,6 @@
  "<b>{k}</b> von {n} Zahlen": "<b>{k}</b> of {n} numbers",
  "<b>{k}</b> von {n} Reihen": "<b>{k}</b> of {n} lines",
  "Feld ausgemalt": "Cell filled in",
- "Gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Solved ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Jede Zahl steht für einen Block: so viele Felder direkt nebeneinander sind ausgemalt. Links gelten die Zahlen für die Zeile, oben für die Spalte.": "Every number stands for a block: that many cells directly side by side are filled in. The numbers on the left are for the row, those at the top for the column.",
  "Stehen mehrere Zahlen an einer Reihe, liegen die Blöcke in dieser Reihenfolge, mit mindestens einem leeren Feld dazwischen. 1 1 heißt also: ein Feld, eine Lücke, noch ein Feld.": "If a line has several numbers, the blocks appear in that order with at least one empty cell between them. So 1 1 means: one cell, a gap, one more cell.",
  "<b>Geschafft:</b> Alle Zahlen stimmen. Dann erscheint das fertige Bild.": "<b>Done:</b> All numbers are right. Then the finished picture appears.",

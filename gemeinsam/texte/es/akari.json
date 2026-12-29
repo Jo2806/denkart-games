@@ -5,7 +5,6 @@
  "Auf einem Ring steht keine Lampe": "Sobre un anillo no va ninguna lámpara",
  "Hier ist es schon hell, ein Kreuz ist nicht nötig": "Aquí ya hay luz, no hace falta una cruz",
  "Lampe gesetzt": "Lámpara colocada",
- "Alles ist hell ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todo está iluminado ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.": "Una lámpara alumbra hacia arriba, abajo, izquierda y derecha hasta que un muro o el borde detiene la luz.",
  "Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.": "El número de un muro dice cuántas lámparas hay justo a su lado: arriba, abajo, a la izquierda y a la derecha. Los muros sin número no revelan nada.",
  "<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich.": "<b>Conseguido:</b> todo está iluminado, todos los números cuadran y no hay dos lámparas que se vean.",

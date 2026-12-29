@@ -485,14 +485,11 @@
   "one": "avec {n} indice",
   "other": "avec {n} indices"
  },
- "Geschafft!": "Bravo !",
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.": "Énigme du jour du {d} ({v}) résolue en <b>{t}</b>{tip}.",
  "Serie: {n} Tage in Folge.": {
   "one": "Série : {n} jour.",
   "other": "Série : {n} jours d’affilée."
  },
  "Gewertet wird nur die erste Lösung des Tages.": "Seule la première solution du jour compte.",
- "Neuer Highscore": "Nouveau record",
  "Platz {n}": "Place {n}",
  "Neues Rätsel": "Nouvelle énigme",
  "Zur Startseite": "Vers l’accueil",
@@ -600,10 +597,7 @@
  "Hilfe": "Aide",
  "Statistik dieser Spielvariante": "Statistiques de cette variante",
  "Spiel verlassen?": "Quitter la partie ?",
- "Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.": "Si tu mets en pause, tu pourras continuer plus tard. Si tu arrêtes, ta partie est perdue.",
- "Spiel beenden": "Arrêter la partie",
  "Zurück zum Spiel": "Retour à la partie",
- "Spiel abbrechen": "Quitter la partie",
  "Pause": "Pause",
  "Was ein Tipp einträgt": "Ce que pose un toucher",
  "Tipp": "Indice",
@@ -632,7 +626,6 @@
  "Mit den roten Befehlen geht es nicht mehr auf": "Avec les commandes rouges, ce n’est plus possible",
  "Bisher stimmt alles, es geht noch auf": "Tout est juste jusqu’ici, c’est encore possible",
  "Du hast noch keinen Zug gemacht": "Tu n’as encore joué aucun coup",
- "Rätsel gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Énigme résolue ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "nimmt die letzte Änderung zurück.": "annule la dernière modification.",
  "Andere Vorgaben": "Autres données",
  "Rechnen": "Calcul",
@@ -644,7 +637,6 @@
  "hoch": "haut",
  "runter": "bas",
  "Start": "Départ",
- "Platz {rank}": "Place {rank}",
  "Sehen, was schon zusammenhängt": "Voir ce qui est déjà relié",
  "Du kommst mit Abzählen ans Ziel.": "Il suffit de compter pour trouver.",
  "Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.": "Tu es bloqué plusieurs fois et tu dois réfléchir un coup à l’avance.",
@@ -864,10 +856,6 @@
  "Leider verloren": "Perdu",
  "Alle {n} Muster gefunden": "Les {n} motifs trouvés",
  "Letzte Chance genutzt": "Dernière chance saisie",
- "Gelöst in {n} Versuchen": {
-  "one": "Trouvé en {n} essai",
-  "other": "Trouvé en {n} essais"
- },
  "Serie: {n} Tage": {
   "one": "Série : {n} jour",
   "other": "Série : {n} jours"
@@ -875,7 +863,6 @@
  "Gestrichelt: die gelogene Kachel jeder Zeile": "Pointillés : la case mensongère de chaque ligne",
  "Ergebnis teilen": "Partager le résultat",
  "Neue Runde": "Nouvelle manche",
- "Spielbrett ansehen": "Voir la grille",
  "▲ Ergebnis": "▲ Résultat",
  "Ocker": "Ocre",
  "Farben lesen": "Lire les couleurs",
@@ -923,5 +910,18 @@
  "Verdeckt": "Caché",
  "Hinter jedem ? steckt eine Ziffer": "Un chiffre se cache derrière chaque ?",
  "Übrig": "En trop",
- "Ein paar Ziffern bleiben übrig": "Quelques chiffres restent en trop"
+ "Ein paar Ziffern bleiben übrig": "Quelques chiffres restent en trop",
+ "<b>{n} %</b> gelöst": "<b>{n} %</b> résolus",
+ "Wieder {was}": "À nouveau {was}",
+ "{n} Zeichen": "{n} caractères",
+ "Rätsel gelöst!": "Énigme résolue !",
+ "Ohne die Lösung zu verraten": "Sans dévoiler la solution",
+ "Anderes Spiel wählen": "Choisir un autre jeu",
+ "Pausieren": "Mettre en pause",
+ "Später weiterspielen": "Continuer plus tard",
+ "Beenden": "Arrêter",
+ "Zur Startseite, ohne Speichern": "Vers l’accueil, sans enregistrer",
+ "Die Uhr läuft dann weiter": "Le chrono reprend alors",
+ "Bestenliste {name}##Größe": "Records : {name}",
+ "Neu##Eintrag": "Nouveau"
 }

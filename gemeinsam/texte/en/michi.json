@@ -15,7 +15,6 @@
   "one": "<b>{n}</b> number",
   "other": "<b>{n}</b> numbers"
  },
- "{x} gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} solved ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Punkte zeigen mögliche Felder": "Dots show possible cells",
  "Linie verbindet die Zahlen": "Line connects the numbers",
  "Unterbrochenen Weg rot markieren": "Mark a broken path in red",

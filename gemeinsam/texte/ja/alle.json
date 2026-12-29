@@ -482,13 +482,10 @@
  "mit {n} Tipps": {
   "other": "（ヒント{n}回）"
  },
- "Geschafft!": "クリア！",
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>{tip}.": "{d}のデイリーパズル（{v}）を<b>{t}</b>でクリア{tip}。",
  "Serie: {n} Tage in Folge.": {
   "other": "{n}日連続。"
  },
  "Gewertet wird nur die erste Lösung des Tages.": "記録されるのはその日の最初のクリアだけです。",
- "Neuer Highscore": "ハイスコア更新",
  "Platz {n}": "{n}位",
  "Neues Rätsel": "新しいパズル",
  "Zur Startseite": "スタート画面へ",
@@ -595,10 +592,7 @@
  "Hilfe": "ヘルプ",
  "Statistik dieser Spielvariante": "このルールの統計",
  "Spiel verlassen?": "ゲームをやめますか？",
- "Pausierst du, kannst du später weiterspielen. Beendest du, geht dein Spielstand verloren.": "一時停止すると、あとで続きから遊べます。終了すると、途中の状態は失われます。",
- "Spiel beenden": "ゲームを終了",
  "Zurück zum Spiel": "ゲームに戻る",
- "Spiel abbrechen": "ゲームを中止",
  "Pause": "一時停止",
  "Was ein Tipp einträgt": "ヒントで入力される内容",
  "Tipp": "ヒント",
@@ -624,7 +618,6 @@
  "Mit den roten Befehlen geht es nicht mehr auf": "赤い命令があると解けません",
  "Bisher stimmt alles, es geht noch auf": "ここまで正解、まだ解けます",
  "Du hast noch keinen Zug gemacht": "まだ何も動かしていません",
- "Rätsel gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "パズル（{wo}、{stufe}）を<b>{t}</b>でクリア{tip}。",
  "nimmt die letzte Änderung zurück.": "は直前の変更を取り消します。",
  "Andere Vorgaben": "別の条件",
  "Rechnen": "計算",
@@ -636,7 +629,6 @@
  "hoch": "上",
  "runter": "下",
  "Start": "スタート",
- "Platz {rank}": "{rank}位",
  "Sehen, was schon zusammenhängt": "つながっている部分を見る",
  "Du kommst mit Abzählen ans Ziel.": "数えるだけで解けます。",
  "Du bleibst mehrmals stecken und musst jeweils einen Schritt vorausdenken.": "何度か行き詰まり、そのたびに一手先を読む必要があります。",
@@ -849,16 +841,12 @@
  "Leider verloren": "残念、負けました",
  "Alle {n} Muster gefunden": "{n}個の模様をすべて達成",
  "Letzte Chance genutzt": "ラストチャンスをものにしました",
- "Gelöst in {n} Versuchen": {
-  "other": "{n}回で正解"
- },
  "Serie: {n} Tage": {
   "other": "{n}日連続"
  },
  "Gestrichelt: die gelogene Kachel jeder Zeile": "点線：各行のうその色",
  "Ergebnis teilen": "結果を共有",
  "Neue Runde": "もう一度遊ぶ",
- "Spielbrett ansehen": "盤面を見る",
  "▲ Ergebnis": "▲ 結果",
  "Ocker": "黄土色",
  "Farben lesen": "色を読む",
@@ -906,5 +894,18 @@
  "Verdeckt": "隠れた数字",
  "Hinter jedem ? steckt eine Ziffer": "どの「?」にも数字が隠れている",
  "Übrig": "余り",
- "Ein paar Ziffern bleiben übrig": "数字がいくつか余る"
+ "Ein paar Ziffern bleiben übrig": "数字がいくつか余る",
+ "<b>{n} %</b> gelöst": "<b>{n}%</b>完了",
+ "Wieder {was}": "もう一度 {was}",
+ "{n} Zeichen": "{n}文字",
+ "Rätsel gelöst!": "パズル クリア！",
+ "Ohne die Lösung zu verraten": "答えは見せずに共有",
+ "Anderes Spiel wählen": "別のゲームを選ぶ",
+ "Pausieren": "一時停止",
+ "Später weiterspielen": "あとで続ける",
+ "Beenden": "終了",
+ "Zur Startseite, ohne Speichern": "保存せずにスタート画面へ",
+ "Die Uhr läuft dann weiter": "時計がまた動きます",
+ "Bestenliste {name}##Größe": "ハイスコア {name}",
+ "Neu##Eintrag": "NEW"
 }

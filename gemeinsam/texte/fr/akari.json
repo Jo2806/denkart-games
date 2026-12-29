@@ -5,7 +5,6 @@
  "Auf einem Ring steht keine Lampe": "Pas de lampe sur un anneau",
  "Hier ist es schon hell, ein Kreuz ist nicht nötig": "C’est déjà éclairé ici, pas besoin de croix",
  "Lampe gesetzt": "Lampe posée",
- "Alles ist hell ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Tout est éclairé ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.": "Une lampe éclaire vers le haut, le bas, la gauche et la droite, jusqu’à ce qu’un mur ou le bord arrête la lumière.",
  "Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.": "Le nombre sur un mur dit combien de lampes se trouvent juste à côté : en haut, en bas, à gauche et à droite. Les murs sans nombre ne révèlent rien.",
  "<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich.": "<b>Réussi :</b> tout est éclairé, tous les nombres sont justes et aucune lampe n’en voit une autre.",

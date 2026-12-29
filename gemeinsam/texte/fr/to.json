@@ -12,21 +12,6 @@
   "one": "{n} paire notée ne va pas ensemble",
   "other": "{n} paires notées ne vont pas ensemble"
  },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Énigme du jour du {d} ({v}) résolue en <b>{t}</b> avec {n} indice.",
-  "other": "Énigme du jour du {d} ({v}) résolue en <b>{t}</b> avec {n} indices."
- },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.": "Énigme du jour du {d} ({v}) résolue en <b>{t}</b>.",
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Il ne reste que le solitaire ({wo}, niveau {stufe}) en <b>{t}</b> avec {n} indice.",
-  "other": "Il ne reste que le solitaire ({wo}, niveau {stufe}) en <b>{t}</b> avec {n} indices."
- },
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.": "Il ne reste que le solitaire ({wo}, niveau {stufe}) en <b>{t}</b>.",
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "La grille est vide ({wo}, niveau {stufe}) en <b>{t}</b> avec {n} indice.",
-  "other": "La grille est vide ({wo}, niveau {stufe}) en <b>{t}</b> avec {n} indices."
- },
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.": "La grille est vide ({wo}, niveau {stufe}) en <b>{t}</b>.",
  "Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.": "Deux nombres se voient quand ils sont dans la même ligne ou colonne et qu’il n’y a que des cases vides entre eux.",
  "Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.": "Chaque paire qui disparaît libère la voie pour d’autres. L’ordre est donc important.",
  "<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.": "<b>Réussi :</b> il ne reste aucun nombre. S’il en reste, reviens de quelques étapes avec Retour.",

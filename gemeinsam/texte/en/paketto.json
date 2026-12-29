@@ -6,7 +6,6 @@
  "Weiche gestellt": "Switch set",
  "Noch eine Weiche ist falsch": "One switch is still wrong",
  "Noch {n} Weichen sind falsch": "{n} switches are still wrong",
- "Alle Pakete sind da ({x}{g}, {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "All packets have arrived ({x}{g}, {mass}, level {stufe}) in <b>{t}</b>{tip}.",
  "Die Pakete starten oben und laufen auf ihren Linien nach unten. Die Computer stehen unten.": "The packets start at the top and run down along their lines. The computers are at the bottom.",
  "Jede Karte ist eine Weiche zwischen zwei Linien. Steht sie gerade, bleiben beide Pakete auf ihrer Linie. Ist sie gekreuzt, tauschen sie die Linie.": "Every card is a switch between two lines. If it is straight, both packets stay on their line. If it is crossed, they swap lines.",
  "<b>Geschafft:</b> Jedes Paket ist am richtigen Computer, und jeder Buchstabe auf den Linien stimmt.": "<b>Done:</b> Every packet is at the right computer, and every letter on the lines is right.",

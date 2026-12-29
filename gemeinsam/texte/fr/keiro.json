@@ -23,7 +23,6 @@
   "one": "{n} fil est un leurre",
   "other": "{n} fils sont des leurres"
  },
- "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Tous les fils trouvés ({wo}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "Un fil va de case en case, à gauche, à droite, en haut ou en bas, et peut tourner. Il a de 5 à {n} cases et exactement un signe égal.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "À gauche du signe égal se trouve le calcul, à droite le résultat. Les priorités s’appliquent : fois et divisé par se calculent d’abord.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "Tous les calculs justes ne font pas partie de la solution. Certains sont des <b>leurres</b> : si tu les poses, il reste à la fin des cases qui n’entrent dans aucun fil.",

@@ -26,7 +26,6 @@
  "Du suchst zwei Gleichungen gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Auf jedem Brett ist in jeder Zeile genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um ein Zeichen selbst durchzustreichen.": "Buscas dos ecuaciones a la vez. Cada intento vale para los dos tableros, y un tablero resuelto está terminado. A cambio tienes un intento más. En cada tablero, exactamente una ficha de cada fila tiene un color falso. Cuál es, la app solo lo revela al final (línea discontinua). Por eso el teclado no se colorea. Mantén pulsada una tecla para tachar tú un carácter.",
  "Die Gleichung steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Gleichungen ihrer Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Zeichen bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Zeichen gesperrt. Ist ein Zeichen in einem Tipp einmal farbig und einmal grau, darf es nur so oft vorkommen, wie es farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "Al principio, la ecuación no está fijada. Después de cada intento, la app elige los colores de modo que queden todas las ecuaciones posibles de su lista. Arriba a la derecha pone cuántas quedan. Ganas cuando solo encaja tu intento. Vale todo lo del modo estricto: los caracteres verdes se quedan en su sitio y los de color ocre deben volver a aparecer. Además, los caracteres grises están bloqueados. Si en un intento un carácter sale una vez con color y otra en gris, solo puede aparecer tantas veces como tuvo color. Un intento que no lo cumple no se acepta.",
  "Andere Gleichungen": "Otras ecuaciones",
- "{n} Zeichen": "{n} caracteres",
  "geteilt durch": "entre",
  "gleich": "igual",
  "hoch zwei": "al cuadrado",
@@ -47,19 +46,11 @@
  "Antippen zeigt die gelösten Gleichungen": "Toca para ver las ecuaciones resueltas",
  "Antippen zeigt alle Gleichungen": "Toca para ver todas las ecuaciones",
  "Gleichung des Tages {d} ({n} Zeichen)": "Ecuación del día {d} ({n} caracteres)",
- "{n} Gleichungen gelöst": {
-  "one": "{n} ecuación resuelta",
-  "other": "{n} ecuaciones resueltas"
- },
  "Keine Gleichung gelöst": "Ninguna ecuación resuelta",
  "Die letzte Gleichung war {secret}": "La última ecuación era {secret}",
  "{n} Gleichungen": {
   "one": "{n} ecuación",
   "other": "{n} ecuaciones"
- },
- "Alle {k} Gleichungen in {n} Versuchen": {
-  "one": "Las {k} ecuaciones en {n} intento",
-  "other": "Las {k} ecuaciones en {n} intentos"
  },
  "Die gesuchten Gleichungen waren": "Las ecuaciones buscadas eran",
  "Die gesuchte Gleichung war": "La ecuación buscada era",

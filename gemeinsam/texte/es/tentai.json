@@ -8,7 +8,6 @@
  "Ziehe von einem Stern aus": "Arrastra desde una estrella",
  "Falsches Feld entfernt": "Casilla incorrecta quitada",
  "Feld ergänzt": "Casilla añadida",
- "Alle Galaxien gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todas las galaxias encontradas ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Von jedem Stern aus nimmst du Feld für Feld dazu. So wächst seine Galaxie, bis sie an die anderen stößt.": "Desde cada estrella añades casilla a casilla. Así crece su galaxia hasta tocar las demás.",
  "Eine Galaxie hängt immer zusammen. Auf den Kopf gestellt sieht sie genauso aus: Zu jedem Feld gehört auch das Feld genau gegenüber vom Stern.": "Una galaxia siempre está unida. Puesta boca abajo se ve igual: a cada casilla le corresponde también la que está justo enfrente respecto a la estrella.",
  "<b>Geschafft:</b> Jedes Feld gehört zu einer Galaxie, keines bleibt übrig.": "<b>Conseguido:</b> cada casilla pertenece a una galaxia, no sobra ninguna.",

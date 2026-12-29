@@ -12,21 +12,6 @@
   "one": "One marked pair does not belong together",
   "other": "{n} marked pairs do not belong together"
  },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Daily puzzle for {d} ({v}) solved in <b>{t}</b> with {n} hint.",
-  "other": "Daily puzzle for {d} ({v}) solved in <b>{t}</b> with {n} hints."
- },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.": "Daily puzzle for {d} ({v}) solved in <b>{t}</b>.",
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Only the loner is left ({wo}, {stufe}) in <b>{t}</b> with {n} hint.",
-  "other": "Only the loner is left ({wo}, {stufe}) in <b>{t}</b> with {n} hints."
- },
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.": "Only the loner is left ({wo}, {stufe}) in <b>{t}</b>.",
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "one": "Board cleared ({wo}, {stufe}) in <b>{t}</b> with {n} hint.",
-  "other": "Board cleared ({wo}, {stufe}) in <b>{t}</b> with {n} hints."
- },
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.": "Board cleared ({wo}, {stufe}) in <b>{t}</b>.",
  "Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.": "Two numbers can see each other if they are in the same row or column with only empty cells between them.",
  "Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.": "Every pair that disappears clears the way for others. That is why the order matters.",
  "<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.": "<b>Solved:</b> No number is left. If some remain, use Undo to go back a few steps.",

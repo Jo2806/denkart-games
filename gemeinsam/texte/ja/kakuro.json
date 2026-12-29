@@ -19,7 +19,6 @@
  "Widerspruch: ein Produkt stimmt nicht": "矛盾：積が合いません",
  "Widerspruch: eine Summe stimmt nicht": "矛盾：合計が合いません",
  "Widerspruch: eine Kombination steht zweimal im Rätsel": "矛盾：同じ組み合わせが2回あります",
- "{x} gelöst ({g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x}クリア（{g} {mass}、{stufe}）、時間 <b>{t}</b>{tip}。",
  "Mögliche Kombinationen zeigen": "可能な組み合わせを表示",
  "Zeile und Spalte hervorheben": "行と列を強調",
  "Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.": "さらに、同じ数字は斜めにも触れてはいけません。",

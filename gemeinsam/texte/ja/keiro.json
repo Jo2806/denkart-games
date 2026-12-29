@@ -19,7 +19,6 @@
  "{n} Wege sind Köder": {
   "other": "おとりの道が{n}本あります"
  },
- "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべての道が見つかりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "道は上下左右のとなりのマスへ進み、曲がることもできます。長さは5〜{n}マスで、等号はちょうど1つです。",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "等号の左が計算、右が答えです。かけ算と割り算を先に計算します。",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "正しい計算がすべて答えに入るわけではありません。中には<b>おとり</b>があり、使うと最後にどの道にも入らないマスが残ります。",

@@ -6,7 +6,6 @@
  "Weiche gestellt": "Aiguillage réglé",
  "Noch eine Weiche ist falsch": "Un aiguillage est encore faux",
  "Noch {n} Weichen sind falsch": "{n} aiguillages sont encore faux",
- "Alle Pakete sind da ({x}{g}, {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Tous les paquets sont arrivés ({x}{g}, {mass}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Die Pakete starten oben und laufen auf ihren Linien nach unten. Die Computer stehen unten.": "Les paquets partent d’en haut et descendent sur leurs lignes. Les ordinateurs sont en bas.",
  "Jede Karte ist eine Weiche zwischen zwei Linien. Steht sie gerade, bleiben beide Pakete auf ihrer Linie. Ist sie gekreuzt, tauschen sie die Linie.": "Chaque carte est un aiguillage entre deux lignes. S’il est droit, les deux paquets restent sur leur ligne. S’il est croisé, ils échangent leurs lignes.",
  "<b>Geschafft:</b> Jedes Paket ist am richtigen Computer, und jeder Buchstabe auf den Linien stimmt.": "<b>Réussi :</b> chaque paquet est au bon ordinateur, et chaque lettre sur les lignes est respectée.",

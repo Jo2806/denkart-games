@@ -5,8 +5,6 @@
  "Stücke": "tramos",
  "Diese Strecke ist gesperrt": "Este tramo está cortado",
  "Wegstück ergänzt": "Tramo añadido",
- "Beide Rundwege geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Los dos circuitos están cerrados ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
- "Rundweg geschlossen ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Circuito cerrado ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Zeichne einen einzigen geschlossenen Rundweg von Punkt zu Punkt, bis alle Zahlen stimmen.": "Dibuja un único circuito cerrado de punto a punto hasta que se cumplan todos los números.",
  "Der Weg läuft auf den Linien zwischen den Feldern. Er kreuzt sich nicht, verzweigt sich nicht und hat kein loses Ende.": "El camino va por las líneas entre las casillas. No se cruza, no se divide y no tiene extremos sueltos.",
  "Die Zahl in einem Feld sagt, wie viele seiner Seiten zum Weg gehören. Ein Feld ohne Zahl verrät nichts.": "El número de una casilla dice cuántos de sus lados pertenecen al camino. Una casilla sin número no revela nada.",

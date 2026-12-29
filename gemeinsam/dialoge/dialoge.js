@@ -1,0 +1,66 @@
+// ---- Dialogs (Jo, 2026-12-29): from gemeinsam/dialoge/, put in by einbauen.py. Do not change it here ----
+// "Spiel verlassen?" (#pzh), "Pause" (#pzp) and the result of a game. The game shows #pz itself (pzSet, pzHome); this draws what is in it.
+// DLG.end(o) gives the html of the result for endOn(), DLG.open() makes it ready once it is on the page (#mb, in Wordle and Shiki #card).
+// o: t the time (large), or w = words shown there instead; h another headline, a line above t, k hints used, s more for the small line, n lines below it,
+//    m, z, r: high score list and place (0 = no entry), nw: false (daily puzzle), or its label; share: true (word of the day), pic: picture instead of the board, lost: no fireworks
+const DLG=(()=>{const CUR="/*__SPIEL__*/",$=i=>document.getElementById(i),G="var(--gs-m)",GX="var(--gs-mx)",L="var(--gs-lq)",S="var(--bg)",T="var(--gs-bar)";
+  const pic=(s,w=48)=>'<svg viewBox="0 0 64 64" width="'+w+'" height="'+w+'" aria-hidden="true">'+s+"</svg>";
+  const grid=f=>'<rect x="7" y="7" width="46" height="46" rx="9" fill="'+S+'" stroke="'+L+'" stroke-width="1.6"/>'+[...f].map((v,i)=>'<rect x="'+(12+i%3*12.6)+'" y="'+(12+(i/3|0)*12.6)+'" width="10.8" height="10.8" rx="2.6" fill="'+(+v?G:L)+'" opacity="'+(+v?1:.55)+'"/>').join("");
+  const badge=s=>'<circle cx="48" cy="48" r="14.5" fill="'+T+'"/><circle cx="48" cy="48" r="12.5" fill="'+G+'"/>'+s;
+  // The house with the open door is "end the game" and "to the start page" in one picture (Jo)
+  const house=(d,a)=>pic('<path d="M12 30v23a4 4 0 004 4h32a4 4 0 004-4V30L32 12z" fill="'+S+'" stroke="'+L+'" stroke-width="1.6"/><path d="M6 31L32 8l26 23" fill="none" stroke="'+G+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 57V38a3 3 0 013-3h15a3 3 0 013 3v19z" fill="#ffe3a0"/><path d="M46 36l-9 4.5v19.5l9-3z" fill="'+d+'"/><circle cx="39.5" cy="49" r="1.3" fill="#fff"/><path d="M4 48h22M19 40.5l8 7.5-8 7.5" fill="none" stroke="'+T+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 48h21M19 40.5l8 7.5-8 7.5" fill="none" stroke="'+a+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>');
+  const PIC={pause:pic(grid("101110000")+badge('<path d="M44.6 43v10M51.400 43v10" stroke="'+GX+'" stroke-width="3.4" stroke-linecap="round"/>')),
+    play:pic(grid("110111000")+badge('<path d="M45 42.5v11l8.5-5.500z" fill="'+GX+'" stroke="'+GX+'" stroke-width="2" stroke-linejoin="round"/>')),
+    new:pic('<rect x="15" y="3" width="42" height="42" rx="9" fill="'+L+'" opacity=".6" transform="rotate(8 36 24)"/>'+grid("000000000")+'<path d="M48 33c1.5 9.5 4.5 12.5 14 14-9.5 1.5-12.5 4.5-14 14-1.500-9.500-4.500-12.500-14-14 9.500-1.500 12.500-4.500 14-14z" fill="'+G+'" stroke="'+T+'" stroke-width="2.4"/>'),
+    share:pic(grid("110101011")+badge('<path d="M48 54V43M43.500 47l4.500-4.500 4.500 4.500" fill="none" stroke="'+GX+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>')),
+    end:house("var(--dl-r)","var(--dl-rt)"),home:house("#a07c3c",G)};
+  const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // Pictures at the top
+  let id=0;const hero=(s,h,y)=>{const g="dlg"+id++;return'<svg viewBox="0 0 350 '+h+'" aria-hidden="true"><defs><radialGradient id="'+g+'"><stop offset="0" stop-color="'+G+'" stop-opacity=".34"/><stop offset="1" stop-color="'+G+'" stop-opacity="0"/></radialGradient></defs><rect width="350" height="'+h+'" fill="'+G+'" opacity=".07"/><circle cx="175" cy="'+y+'" r="120" fill="url(#'+g+')"/>'+s+"</svg>"};
+  const board=(y,k,n,c)=>'<g transform="translate(175 '+y+") scale("+k+')"><rect x="-27" y="-27" width="54" height="54" rx="10" fill="'+S+'" stroke="'+c+'" stroke-width="2"/>'+[...Array(9)].map((_,i)=>'<rect x="'+(-21+i%3*14.6)+'" y="'+(-21+(i/3|0)*14.6)+'" width="12.6" height="12.6" rx="3" fill="'+(i<n?G:L)+'" opacity="'+(i<n?i%2?.8:1:.6)+'"/>').join("")+"</g>";
+  // The ring and the filled cells follow the progress of the game
+  const ring=p=>{const c=2*Math.PI*40,C='<circle cx="175" cy="56" r="40" fill="none" stroke-width="6" stroke="';return hero(C+L+'"/>'+(p>0?C+G+'" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 175 56)"/>':"")+board(56,.8,Math.round(p*9),L),112,56)};
+  const clock=(t,p)=>{const x=95+160*p,l='" stroke-width="5" stroke-linecap="round"/>';return hero((t?'<text x="175" y="71" text-anchor="middle" font-size="50" font-weight="700" letter-spacing="-.8" fill="var(--gs-g)" font-family="Geist,system-ui,sans-serif" style="font-variant-numeric:tabular-nums">'+t+"</text>":'<path d="M164 38v30M186 38v30" stroke="var(--gs-g)" stroke-width="12" stroke-linecap="round"/>')+'<path d="M95 96H255" stroke="'+L+l+(p>0?'<path d="M95 96H'+x+'" stroke="'+G+l:"")+'<circle cx="'+x+'" cy="96" r="7" fill="'+S+'" stroke="'+G+'" stroke-width="3.5"/>',124,60)};
+  // Still fireworks: the same dots and colours as in fireworks() of the game, half a second after the burst
+  const burst=(cx,cy,sc,ci)=>{const C=!/\b(lt|hc)\b/.test(document.documentElement.className)?["#c9b17a","#e8d9a8","#6fa27c","#d4a94a","#f4f0e6"]:["#b38a2c","#d6b565","#4e9a5f","#c9a133","#8a6516"];let s="",q=ci*7919+17;const rn=()=>(q=q*16807%2147483647)/2147483647;
+    for(let i=0;i<48;i++){const a=6.283*i/48+rn()*.2,v=70+rn()*140,d=.8+rn()*.7;let x=0,y=0,vx=Math.cos(a)*v,vy=Math.sin(a)*v;for(let t=0;t<30;t++){vx*=.985;vy=vy*.985+1.5;x+=vx/60;y+=vy/60}
+      const l=1-.5/d;if(l>.05)s+='<circle cx="'+(cx+x*sc).toFixed(1)+'" cy="'+(cy+y*sc).toFixed(1)+'" r="1.8" fill="'+(rn()<.75?C[ci]:C[rn()*5|0])+'" opacity="'+l.toFixed(2)+'"/>'}return s};
+  const cheerPic=(o)=>hero((o.lost?"":burst(104,44,.4,1)+burst(248,38,.44,0)+burst(312,82,.25,2)+burst(42,84,.25,3))+(o.pic?"":board(59,1.16,o.lost?4:9,G)),112,60);
+  const cup=n=>{const c="var(--bl-"+n+")";return'<svg viewBox="0 0 36 34" width="24" height="22.7" aria-hidden="true"><path d="M9 6H3.500c0 6 2.500 9.500 7 10M27 6h5.500c0 6-2.500 9.500-7 10" fill="none" stroke="'+c+'" stroke-width="2.600" stroke-linecap="round"/><path d="M8.500 2h19v9.500c0 7-4 11-9.500 11s-9.500-4-9.500-11z" fill="'+c+'"/><path d="M16 21h4v6h-4z" fill="'+c+'"/><rect x="10.500" y="26.500" width="15" height="5.500" rx="1.800" fill="'+c+'"/><text x="18" y="16.500" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bl-'+n+'x)" font-family="Geist,system-ui,sans-serif">'+n+"</text></svg>"};
+  // Head of the game screen: type, level and size, progress
+  const head=()=>[...$("gsm").children].map(e=>e.textContent).filter(Boolean).join(" · "),part=()=>+getComputedStyle($("gsp")).getPropertyValue("--p")||0;
+  const mode=()=>typeof gMd==="string"?gMd:"",daily=()=>CUR==="schiffe"?!!gameDaily:CUR==="wordle"||CUR==="shiki"?gMd==="tag":!!(P&&P.day);
+  // Percent only where the line shows how much is solved; tries, commands, numbers used or the time say what they count
+  const how=()=>{const c=$("gsc"),p=part();return/^(wordle|shiki|bitto|meirei|kazu)$/.test(CUR)||CUR==="schiffe"&&DU||!c.querySelector("b")?c.innerHTML:$t("<b>{n} %</b> gelöst",{n:Math.round(p*100)})};
+  // A message of the last move must not lie on a window
+  const hush=()=>{const t=$("toast");if(t)t.classList.remove("on")};
+  function draw(){const z=$("pz");if(z.hidden)return;z.classList.remove("wait");const p=part(),c=$("tm")||$("clock"),t=c.querySelector("span"),w=how(),h=$t("Wieder {was}",{was:head()}),d=daily();
+    $("pzhi").innerHTML=ring(p);$("pzpi").innerHTML=clock(t?t.textContent:"",p);$("pzhd").innerHTML=$("pzpd").innerHTML=w;
+    for(const b of[$("pzw"),$("pzhw")]){b.hidden=d;b.querySelector("small").textContent=h}
+    place()}
+  // The board can be small or low: the window always stays whole on the screen
+  function place(){for(const e of[$("pzh"),$("pzp")]){e.style.transform="";if(!e.offsetHeight)continue;const r=e.getBoundingClientRect(),q=r.height/e.offsetHeight||1,a=8,b=innerHeight-8,k=Math.min(1,(b-a)/r.height),h=r.height*k,m=(r.top+r.bottom)/2,y=Math.max(a+h/2,Math.min(b-h/2,m))-m;if(y||k<1)e.style.transform="translateY("+y/q+"px) scale("+k+")"}}
+  // A new game with the settings of the one on the board
+  function again(){if(CUR==="schiffe"){if(DU){cfg.md=DU.v3?"duel3":"duel";return newDuel()}cfg.md=gameDaily?"daily":gameMd;if(!gameDaily){cfg.sz=gameSz;cfg.diff=gameDiff;if(gameMd!=="secret"){const c={};for(let i=1;i<7;i++)c[i]=FL.filter(x=>x===i).length;cfg.cnt=c}cfg.size=Z}saveCfg()}
+    else if(CUR==="wordle"||CUR==="shiki"){const k=CUR==="wordle"?"wq-":"sh-";cfgMd=gMd;ls.set(k+"md",gMd);ls.set(k+"len",N)}
+    else{cfg.md=P.day?"daily":gMd;cfg.sz=gSz;cfg.lv=gLv;saveCfg()}
+    newGame()}
+  // From the pause: the board stays hidden while the new puzzle is made. If there is none, the window comes back
+  let nt=0;function anew(){const z=$("pz");if(!pzAt||z.classList.contains("wait")||Date.now()-pzqT<400)return;$("pzh").hidden=true;z.classList.add("wait");again();clearInterval(nt);
+    nt=setInterval(()=>{if(!z.hidden&&z.classList.contains("wait")){if(CUR!=="wordle"&&CUR!=="shiki"&&typeof busy!=="undefined"&&busy)return;draw()}clearInterval(nt)},400)}
+  $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
+  new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
+  const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";
+  function list(m,z,r){const a=HL.list(m,z),n=(BL.Z.find(x=>x[0]===z)||[0,z])[1],one=HL.one&&HL.one(m);
+    return'<div class="dlb"><div><b>'+DKN.n(CUR)+" "+MD[m].n+"</b><small>"+(one?$t("Bestenliste"):$t("Bestenliste {name}##Größe",{name:CUR==="wordle"?$t("{n} Buchstaben",{n}):CUR==="shiki"?$t("{n} Zeichen",{n}):CUR==="schiffe"?n:n+" · "+head().split(" · ").pop()}))+'</small></div><div class="dls">'
+      +(a.length?a.map((e,i)=>{const go=HL.tap&&HL.tap(e,m),s=((CUR==="wordle"||CUR==="shiki"?HL.pod:HL.sub)(e,m)||"").replace(/<svg.*?<\/svg>/g,"");return"<"+(go?'button data-bi="'+i+'" data-m="'+m+'" data-z="'+z+'"':"div")+' class="dlr'+(i===r-1?" hl":"")+'"><i>'+(i<3?cup(i+1):i+1)+"</i><b>"+HL.main(e,m)+"</b><u>"+s+"</u><em>"+(i===r-1?$t("Neu##Eintrag"):fd(e.d))+"</em></"+(go?"button":"div")+">"}).join(""):'<div class="dl0">'+$t("Noch keine Einträge")+"</div>")+"</div></div>"}
+  function end(o){const s=[head(),o.k?$n(o.k,"{n} Tipp","{n} Tipps"):"",o.s].filter(Boolean).join(" · "),w=o.w&&o.w.replace(/<[^>]*>/g,"\n").split(/\n/).reduce((a,x)=>Math.max(a,[...x].reduce((q,c)=>q+(c>"\u2e80"?1.7:1),0)),1),fs=w?Math.min(/<br>/.test(o.w)?/(<br>.*){2}/.test(o.w)?24:28:38,Math.max(17,310/(w*.72))):0;
+    return'<div class="dlh'+(o.pic?" pic":"")+'">'+cheerPic(o)+(o.pic||"")+'</div><button class="dlx" data-dl="x" aria-label="'+$t("Schließen")+'">'+X+'</button><h3 id="dlgt">'+(o.h||$t("Rätsel gelöst!"))+"</h3>"+(o.a?"<p>"+o.a+"</p>":"")+(o.w?'<div class="dlt w" style="font-size:'+fs.toFixed(1)+'px">'+o.w+"</div>":o.t?'<div class="dlt">'+o.t+"</div>":"")+'<p class="s">'+s+"</p>"+(o.n||[]).filter(Boolean).map(x=>"<p>"+x+"</p>").join("")
+      +list(o.m,o.z,o.r)+'<div class="dll">'+(o.share?btn("share","share",$t("Ergebnis teilen"),$t("Ohne die Lösung zu verraten")):o.nw===false?"":btn("nw","new",o.nw||$t("Neues Rätsel"),$t("Wieder {was}",{was:head()})))+btn("home","home",$t("Zur Startseite"),$t("Anderes Spiel wählen"))+"</div>"}
+  function open(){const b=$("card")||$("mb");b.classList.add("dlg","res");b.setAttribute("role","dialog");b.setAttribute("aria-labelledby","dlgt");const l=b.querySelector(".dls"),f=()=>{l.classList.toggle("up",l.scrollTop>3);l.classList.toggle("dn",l.scrollTop<l.scrollHeight-l.clientHeight-3)};
+    const h=l.querySelector(".hl");l.scrollTop=h?Math.max(0,h.offsetTop-(l.clientHeight-h.offsetHeight)/2):0;l.onscroll=f;f();
+    hush()}
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dl]");if(!b)return;const k=b.dataset.dl,W=$("card");
+    if(k==="x")W?closeSheet():closeM();else if(k==="nw")again();else if(k==="home")W?goHome():showStart();else if(DLG.share)DLG.share()});
+  return{end,open,again}})();
+// ---- End of the dialogs ----

@@ -23,7 +23,6 @@
   "one": "{n} ruta es un señuelo",
   "other": "{n} rutas son señuelos"
  },
- "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todas las rutas encontradas ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "Una ruta va de casilla en casilla, a la izquierda, a la derecha, arriba o abajo, y puede girar. Tiene de 5 a {n} casillas y exactamente un signo igual.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "A la izquierda del signo igual está el cálculo, a la derecha el resultado. Se respeta la prioridad: primero se calculan por y entre.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "No todos los cálculos correctos forman parte de la solución. Algunos son <b>señuelos</b>: si los usas, al final sobran casillas que ya no caben en ninguna ruta.",

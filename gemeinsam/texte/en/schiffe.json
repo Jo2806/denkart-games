@@ -51,9 +51,7 @@
  "Flotte aufstellen": "Place your fleet",
  "<b>{k}</b> von {n} versenkt": "<b>{k}</b> of {n} sunk",
  "Flotte {name} eintragen": "Enter fleet {name}",
- "Tagesrätsel vom {d} ({v}) gelöst in {t}.": "Daily puzzle of {d} ({v}) solved in {t}.",
  "Bestenliste Tagesrätsel": "Daily puzzle high scores",
- "Alle Schiffe gefunden ({v}Spielgröße {g}, Vorgaben {stufe}, {mass}) in {t}.": "All ships found ({v}size {g}, givens {stufe}, {mass}) in {t}.",
  "Die geheime Flotte: {flotte}.": "The secret fleet: {flotte}.",
  "<b>Heute, {d}</b>": "<b>Today, {d}</b>",
  "Dort steht schon ein Schiff": "There is already a ship there",
@@ -73,16 +71,6 @@
  "Daneben.": "Missed.",
  "Du bist dran.": "It’s your turn.",
  "Gewonnen!": "You won!",
- "Alle gegnerischen Schiffe versenkt (Gegner {name}, {mass}).": "All enemy ships sunk (opponent {name}, {mass}).",
- "Der Computer hat deine Flotte versenkt (Gegner {name}, {mass}).": "The computer has sunk your fleet (opponent {name}, {mass}).",
- "{n} Züge mit {s} Schüssen, {q} % Treffer, {t}.": {
-  "one": "{n} move with {s} shots, {q}% hits, {t}.",
-  "other": "{n} moves with {s} shots, {q}% hits, {t}."
- },
- "{n} Schüsse, {q} % Treffer, {t}.": {
-  "one": "{n} shot, {q}% hits, {t}.",
-  "other": "{n} shots, {q}% hits, {t}."
- },
  "Bilanz gegen „{name}“: {w} gewonnen, {l} verloren.": "Record against “{name}”: {w} won, {l} lost.",
  "Zeichnen": "Draw",
  "Radierer": "Eraser",
@@ -273,5 +261,13 @@
  "Flotte und Feld · 8×8": "Fleet and board · 8×8",
  "Klassisch · Mittel · 8×8": "Classic · Medium · 8×8",
  "Spiel fortsetzen": "Continue game",
- "Uhr anzeigen": "Show clock"
+ "Uhr anzeigen": "Show clock",
+ "{n} Züge mit {s} Schüssen, {q} % Treffer": {
+  "one": "{n} move with {s} shots, {q}% hits",
+  "other": "{n} moves with {s} shots, {q}% hits"
+ },
+ "{n} Schüsse, {q} % Treffer": {
+  "one": "{n} shot, {q}% hits",
+  "other": "{n} shots, {q}% hits"
+ }
 }

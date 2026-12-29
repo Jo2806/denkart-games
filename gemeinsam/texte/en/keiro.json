@@ -23,7 +23,6 @@
   "one": "{n} trail is a decoy",
   "other": "{n} trails are decoys"
  },
- "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "All trails found ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "A trail goes from cell to cell, left, right, up or down, and may turn. It has 5 to {n} cells and exactly one equals sign.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "The calculation is to the left of the equals sign, the result to the right. Times and divided by are calculated first.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "Not every correct calculation belongs to the solution. Some are <b>decoys</b>: if you use them, cells are left over at the end that don’t fit into any trail.",

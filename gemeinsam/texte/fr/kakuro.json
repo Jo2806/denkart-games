@@ -19,7 +19,6 @@
  "Widerspruch: ein Produkt stimmt nicht": "Contradiction : un produit est faux",
  "Widerspruch: eine Summe stimmt nicht": "Contradiction : une somme est fausse",
  "Widerspruch: eine Kombination steht zweimal im Rätsel": "Contradiction : une combinaison apparaît deux fois dans l’énigme",
- "{x} gelöst ({g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} résolu ({g} {mass}, niveau {stufe}) en <b>{t}</b>{tip}.",
  "Mögliche Kombinationen zeigen": "Afficher les combinaisons possibles",
  "Zeile und Spalte hervorheben": "Surligner ligne et colonne",
  "Zusätzlich dürfen sich gleiche Ziffern auch schräg nicht berühren.": "En plus, deux chiffres identiques ne doivent pas se toucher en diagonale.",

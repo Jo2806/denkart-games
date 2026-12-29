@@ -35,19 +35,11 @@
  "Antippen zeigt die gelösten Wörter": "Tap to see the solved words",
  "Antippen zeigt alle Wörter": "Tap to see all words",
  "Wort des Tages {d} ({n} Buchstaben)": "Word of the day {d} ({n} letters)",
- "{n} Wörter gelöst": {
-  "one": "{n} word solved",
-  "other": "{n} words solved"
- },
  "Kein Wort gelöst": "No word solved",
  "Das letzte Wort war {secret}": "The last word was {secret}",
  "{n} Wörter": {
   "one": "{n} word",
   "other": "{n} words"
- },
- "Alle {k} Wörter in {n} Versuchen": {
-  "one": "All {k} words in {n} guess",
-  "other": "All {k} words in {n} guesses"
  },
  "Die gesuchten Wörter waren": "The words were",
  "Das gesuchte Wort war": "The word was",

@@ -58,19 +58,11 @@
  "Ab Zeile {n} geht es nicht mehr auf": "Desde la línea {n} ya no hay solución",
  "Spätestens ab Zeile {n} geht es nicht mehr auf": "Como muy tarde desde la línea {n} ya no hay solución",
  "Ich prüfe …": "Comprobando …",
- "Du hast <b>{n} Ziele</b> geschafft ({g}, Stufe {stufe}){tip}.": {
-  "one": "Has logrado <b>{n} objetivo</b> ({g}, nivel {stufe}){tip}.",
-  "other": "Has logrado <b>{n} objetivos</b> ({g}, nivel {stufe}){tip}."
- },
- "Diesmal kein Ziel geschafft ({g}, Stufe {stufe}){tip}.": "Esta vez ningún objetivo ({g}, nivel {stufe}){tip}.",
  "{n} Ziele": {
   "one": "{n} objetivo",
   "other": "{n} objetivos"
  },
  "Neues Rennen": "Nueva carrera",
- "Alle Ziele erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Todos los objetivos logrados ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
- "Ziel {ziel} erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Objetivo {ziel} logrado ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
- "{g} mit {zahlen}": "{g} con {zahlen}",
  "Mit dem Ergebnis gleich weiterrechnen": "Seguir calculando con el resultado",
  "Du nimmst zwei Zahlen und wählst plus, minus, mal oder geteilt. Aus beiden wird eine neue Zahl, mit der du weiterrechnest.": "Tomas dos números y eliges más, menos, por o entre. De los dos sale un número nuevo con el que sigues calculando.",
  "Jede Zahl zählt nur einmal, auch jedes Zwischenergebnis. Zahlen dürfen übrig bleiben.": "Cada número vale solo una vez, también cada resultado intermedio. Pueden sobrar números.",

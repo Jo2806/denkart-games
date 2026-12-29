@@ -11,18 +11,6 @@
  "{n} vorgemerkte Paare gehören nicht zusammen": {
   "other": "予約した{n}組がペアではありません"
  },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b> mit {n} Tipps.": {
-  "other": "{d}のデイリーパズル（{v}）を<b>{t}</b>でクリア（ヒント{n}回）。"
- },
- "Tagesrätsel vom {d} ({v}) gelöst in <b>{t}</b>.": "{d}のデイリーパズル（{v}）を<b>{t}</b>でクリア。",
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "other": "「ひとりぼっち」だけが残りました（{wo}、{stufe}）。時間 <b>{t}</b>（ヒント{n}回）。"
- },
- "Nur der Einzelgänger ist übrig ({wo}, Stufe {stufe}) in <b>{t}</b>.": "「ひとりぼっち」だけが残りました（{wo}、{stufe}）。時間 <b>{t}</b>。",
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b> mit {n} Tipps.": {
-  "other": "盤面が空になりました（{wo}、{stufe}）。時間 <b>{t}</b>（ヒント{n}回）。"
- },
- "Das Feld ist leer ({wo}, Stufe {stufe}) in <b>{t}</b>.": "盤面が空になりました（{wo}、{stufe}）。時間 <b>{t}</b>。",
  "Zwei Zahlen sehen sich, wenn sie in derselben Zeile oder Spalte stehen und nur leere Felder dazwischen liegen.": "同じ行か列にあり、間に空いたマスしかなければ、2つの数字は互いに見えています。",
  "Jedes Paar, das verschwindet, macht den Weg für andere frei. Darum kommt es auf die Reihenfolge an.": "ペアが消えるたびに、ほかの数字の道が開きます。だから順番が大切です。",
  "<b>Geschafft:</b> Keine Zahl ist mehr übrig. Bleiben welche liegen, gehst du mit Zurück ein paar Schritte zurück.": "<b>クリア：</b>数字が1つも残らなければ完成です。残ってしまったら、「戻す」で何手か戻ります。",

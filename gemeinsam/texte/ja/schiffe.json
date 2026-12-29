@@ -46,9 +46,7 @@
  "Flotte aufstellen": "艦隊を配置",
  "<b>{k}</b> von {n} versenkt": "{n}隻中<b>{k}</b>撃沈",
  "Flotte {name} eintragen": "{name}の艦隊を入力",
- "Tagesrätsel vom {d} ({v}) gelöst in {t}.": "{d}のデイリーパズル（{v}）を{t}でクリア。",
  "Bestenliste Tagesrätsel": "デイリーパズルのハイスコア",
- "Alle Schiffe gefunden ({v}Spielgröße {g}, Vorgaben {stufe}, {mass}) in {t}.": "すべての船を発見（{v}サイズ {g}、最初のヒント {stufe}、{mass}）、時間 {t}。",
  "Die geheime Flotte: {flotte}.": "秘密の艦隊：{flotte}。",
  "<b>Heute, {d}</b>": "<b>今日、{d}</b>",
  "Dort steht schon ein Schiff": "そこにはもう船がいます",
@@ -67,14 +65,6 @@
  "Daneben.": "はずれ。",
  "Du bist dran.": "あなたの番です。",
  "Gewonnen!": "勝ちました！",
- "Alle gegnerischen Schiffe versenkt (Gegner {name}, {mass}).": "相手の船をすべて撃沈しました（相手 {name}、{mass}）。",
- "Der Computer hat deine Flotte versenkt (Gegner {name}, {mass}).": "コンピューターに艦隊を撃沈されました（相手 {name}、{mass}）。",
- "{n} Züge mit {s} Schüssen, {q} % Treffer, {t}.": {
-  "other": "{n}手、{s}発、命中率{q}%、{t}。"
- },
- "{n} Schüsse, {q} % Treffer, {t}.": {
-  "other": "{n}発、命中率{q}%、{t}。"
- },
  "Bilanz gegen „{name}“: {w} gewonnen, {l} verloren.": "「{name}」との成績：{w}勝{l}敗。",
  "Zeichnen": "描く",
  "Radierer": "消しゴム",
@@ -264,5 +254,11 @@
  "Flotte und Feld · 8×8": "艦隊と盤面・8×8",
  "Klassisch · Mittel · 8×8": "クラシック・中・8×8",
  "Spiel fortsetzen": "ゲームを続ける",
- "Uhr anzeigen": "時計を表示"
+ "Uhr anzeigen": "時計を表示",
+ "{n} Züge mit {s} Schüssen, {q} % Treffer": {
+  "other": "{n}手、{s}発、命中率{q}%"
+ },
+ "{n} Schüsse, {q} % Treffer": {
+  "other": "{n}発、命中率{q}%"
+ }
 }

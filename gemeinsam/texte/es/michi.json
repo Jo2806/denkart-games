@@ -15,7 +15,6 @@
   "one": "<b>{n}</b> número",
   "other": "<b>{n}</b> números"
  },
- "{x} gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x} resuelto ({wo}, nivel {stufe}) en <b>{t}</b>{tip}.",
  "Punkte zeigen mögliche Felder": "Los puntos muestran casillas posibles",
  "Linie verbindet die Zahlen": "Una línea une los números",
  "Unterbrochenen Weg rot markieren": "Marcar en rojo el camino cortado",

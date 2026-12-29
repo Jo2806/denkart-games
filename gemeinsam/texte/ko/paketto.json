@@ -6,7 +6,6 @@
  "Weiche gestellt": "스위치를 맞췄습니다",
  "Noch eine Weiche ist falsch": "스위치 하나가 아직 틀렸습니다",
  "Noch {n} Weichen sind falsch": "스위치 {n}개가 아직 틀렸습니다",
- "Alle Pakete sind da ({x}{g}, {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 패킷이 도착했습니다({x}{g}, {mass}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Die Pakete starten oben und laufen auf ihren Linien nach unten. Die Computer stehen unten.": "패킷은 위에서 출발해 선을 따라 아래로 갑니다. 컴퓨터는 아래에 있습니다.",
  "Jede Karte ist eine Weiche zwischen zwei Linien. Steht sie gerade, bleiben beide Pakete auf ihrer Linie. Ist sie gekreuzt, tauschen sie die Linie.": "카드마다 두 선 사이의 스위치입니다. 직진이면 두 패킷이 자기 선에 남고, 교차면 선을 맞바꿉니다.",
  "<b>Geschafft:</b> Jedes Paket ist am richtigen Computer, und jeder Buchstabe auf den Linien stimmt.": "<b>완성:</b> 모든 패킷이 맞는 컴퓨터에 있고, 선 위의 모든 글자가 맞습니다.",

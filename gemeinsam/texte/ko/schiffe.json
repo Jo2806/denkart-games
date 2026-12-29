@@ -46,9 +46,7 @@
  "Flotte aufstellen": "함대 배치",
  "<b>{k}</b> von {n} versenkt": "{n}척 중 <b>{k}</b> 격침",
  "Flotte {name} eintragen": "{name} 함대 넣기",
- "Tagesrätsel vom {d} ({v}) gelöst in {t}.": "{d} 오늘의 퍼즐({v}) 해결, 시간 {t}.",
  "Bestenliste Tagesrätsel": "오늘의 퍼즐 최고 기록",
- "Alle Schiffe gefunden ({v}Spielgröße {g}, Vorgaben {stufe}, {mass}) in {t}.": "모든 배를 찾았습니다({v}크기 {g}, 처음 단서 {stufe}, {mass}), 시간 {t}.",
  "Die geheime Flotte: {flotte}.": "비밀 함대: {flotte}.",
  "<b>Heute, {d}</b>": "<b>오늘, {d}</b>",
  "Dort steht schon ein Schiff": "거기에는 이미 배가 있습니다",
@@ -67,14 +65,6 @@
  "Daneben.": "빗나감.",
  "Du bist dran.": "내 차례입니다.",
  "Gewonnen!": "이겼습니다!",
- "Alle gegnerischen Schiffe versenkt (Gegner {name}, {mass}).": "상대의 배를 모두 격침했습니다(상대 {name}, {mass}).",
- "Der Computer hat deine Flotte versenkt (Gegner {name}, {mass}).": "컴퓨터가 내 함대를 격침했습니다(상대 {name}, {mass}).",
- "{n} Züge mit {s} Schüssen, {q} % Treffer, {t}.": {
-  "other": "{n}수, {s}발, 명중률 {q}%, {t}."
- },
- "{n} Schüsse, {q} % Treffer, {t}.": {
-  "other": "{n}발, 명중률 {q}%, {t}."
- },
  "Bilanz gegen „{name}“: {w} gewonnen, {l} verloren.": "‘{name}’ 상대 전적: {w}승 {l}패.",
  "Zeichnen": "그리기",
  "Radierer": "지우개",
@@ -264,5 +254,11 @@
  "Flotte und Feld · 8×8": "함대와 판 · 8×8",
  "Klassisch · Mittel · 8×8": "클래식 · 중형 · 8×8",
  "Spiel fortsetzen": "게임 이어 하기",
- "Uhr anzeigen": "시계 표시"
+ "Uhr anzeigen": "시계 표시",
+ "{n} Züge mit {s} Schüssen, {q} % Treffer": {
+  "other": "{n}수, {s}발, 명중률 {q}%"
+ },
+ "{n} Schüsse, {q} % Treffer": {
+  "other": "{n}발, 명중률 {q}%"
+ }
 }

@@ -51,9 +51,7 @@
  "Flotte aufstellen": "Colocar la flota",
  "<b>{k}</b> von {n} versenkt": "<b>{k}</b> de {n} hundidos",
  "Flotte {name} eintragen": "Poner la flota {name}",
- "Tagesrätsel vom {d} ({v}) gelöst in {t}.": "Puzle del día del {d} ({v}) resuelto en {t}.",
  "Bestenliste Tagesrätsel": "Récords del puzle del día",
- "Alle Schiffe gefunden ({v}Spielgröße {g}, Vorgaben {stufe}, {mass}) in {t}.": "Todos los barcos encontrados ({v}tamaño {g}, casillas dadas: {stufe}, {mass}) en {t}.",
  "Die geheime Flotte: {flotte}.": "La flota secreta: {flotte}.",
  "<b>Heute, {d}</b>": "<b>Hoy, {d}</b>",
  "Dort steht schon ein Schiff": "Ahí ya hay un barco",
@@ -73,16 +71,6 @@
  "Daneben.": "Fallado.",
  "Du bist dran.": "Te toca a ti.",
  "Gewonnen!": "¡Has ganado!",
- "Alle gegnerischen Schiffe versenkt (Gegner {name}, {mass}).": "Todos los barcos del rival hundidos (rival {name}, {mass}).",
- "Der Computer hat deine Flotte versenkt (Gegner {name}, {mass}).": "El ordenador ha hundido tu flota (rival {name}, {mass}).",
- "{n} Züge mit {s} Schüssen, {q} % Treffer, {t}.": {
-  "one": "{n} turno con {s} tiros, {q} % de aciertos, {t}.",
-  "other": "{n} turnos con {s} tiros, {q} % de aciertos, {t}."
- },
- "{n} Schüsse, {q} % Treffer, {t}.": {
-  "one": "{n} tiro, {q} % de aciertos, {t}.",
-  "other": "{n} tiros, {q} % de aciertos, {t}."
- },
  "Bilanz gegen „{name}“: {w} gewonnen, {l} verloren.": "Balance contra «{name}»: {w} ganados, {l} perdidos.",
  "Zeichnen": "Dibujar",
  "Radierer": "Goma",
@@ -273,5 +261,13 @@
  "Flotte und Feld · 8×8": "Flota y tablero · 8×8",
  "Klassisch · Mittel · 8×8": "Clásico · Mediano · 8×8",
  "Spiel fortsetzen": "Seguir la partida",
- "Uhr anzeigen": "Mostrar el reloj"
+ "Uhr anzeigen": "Mostrar el reloj",
+ "{n} Züge mit {s} Schüssen, {q} % Treffer": {
+  "one": "{n} turno con {s} tiros, {q} % de aciertos",
+  "other": "{n} turnos con {s} tiros, {q} % de aciertos"
+ },
+ "{n} Schüsse, {q} % Treffer": {
+  "one": "{n} tiro, {q} % de aciertos",
+  "other": "{n} tiros, {q} % de aciertos"
+ }
 }

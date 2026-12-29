@@ -19,7 +19,6 @@
  "{n} Wege sind Köder": {
   "other": "길 {n}개가 미끼입니다"
  },
- "Alle Rechenwege gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "모든 길을 찾았습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "Ein Weg geht von Feld zu Feld, nach links, rechts, oben oder unten, und darf abbiegen. Er hat 5 bis {n} Felder und genau ein Gleichheitszeichen.": "길은 왼쪽, 오른쪽, 위, 아래 칸으로 이어지고 꺾일 수 있습니다. 길이는 5~{n}칸이고 등호는 정확히 하나입니다.",
  "Links vom Gleichheitszeichen steht die Rechnung, rechts das Ergebnis. Punkt vor Strich gilt auch hier.": "등호 왼쪽은 계산, 오른쪽은 결과입니다. 곱하기와 나누기를 먼저 계산합니다.",
  "Nicht jede richtige Rechnung gehört zur Lösung. Manche sind <b>Köder</b>: Legst du sie, bleiben am Ende Felder übrig, die in keinen Weg mehr passen.": "올바른 계산이라고 모두 정답에 들어가지는 않습니다. 일부는 <b>미끼</b>입니다. 미끼를 놓으면 마지막에 어떤 길에도 들어가지 않는 칸이 남습니다.",

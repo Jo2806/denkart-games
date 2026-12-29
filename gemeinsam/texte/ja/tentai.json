@@ -8,7 +8,6 @@
  "Ziehe von einem Stern aus": "星からドラッグしてください",
  "Falsches Feld entfernt": "間違ったマスを取り除きました",
  "Feld ergänzt": "マスを追加しました",
- "Alle Galaxien gefunden ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべての銀河が見つかりました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Von jedem Stern aus nimmst du Feld für Feld dazu. So wächst seine Galaxie, bis sie an die anderen stößt.": "どの星からも、マスを1つずつ加えていきます。銀河は、ほかの銀河に当たるまで大きくなります。",
  "Eine Galaxie hängt immer zusammen. Auf den Kopf gestellt sieht sie genauso aus: Zu jedem Feld gehört auch das Feld genau gegenüber vom Stern.": "銀河は必ずひと続きです。逆さにしても同じ形になります。どのマスも、星をはさんで向かい側のマスと組になっています。",
  "<b>Geschafft:</b> Jedes Feld gehört zu einer Galaxie, keines bleibt übrig.": "<b>クリア：</b>どのマスも銀河に入り、残りがなければ完成です。",

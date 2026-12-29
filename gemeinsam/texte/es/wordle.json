@@ -35,19 +35,11 @@
  "Antippen zeigt die gelösten Wörter": "Toca para ver las palabras resueltas",
  "Antippen zeigt alle Wörter": "Toca para ver todas las palabras",
  "Wort des Tages {d} ({n} Buchstaben)": "Palabra del día {d} ({n} letras)",
- "{n} Wörter gelöst": {
-  "one": "{n} palabra resuelta",
-  "other": "{n} palabras resueltas"
- },
  "Kein Wort gelöst": "Ninguna palabra resuelta",
  "Das letzte Wort war {secret}": "La última palabra era {secret}",
  "{n} Wörter": {
   "one": "{n} palabra",
   "other": "{n} palabras"
- },
- "Alle {k} Wörter in {n} Versuchen": {
-  "one": "Las {k} palabras en {n} intento",
-  "other": "Las {k} palabras en {n} intentos"
  },
  "Die gesuchten Wörter waren": "Las palabras buscadas eran",
  "Das gesuchte Wort war": "La palabra buscada era",

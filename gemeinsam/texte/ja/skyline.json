@@ -65,8 +65,6 @@
  "Widerspruch: eine Zahl am Marktplatz stimmt nicht": "矛盾：広場の数字が合いません",
  "Widerspruch: eine Zahl am Rand stimmt nicht": "矛盾：端の数字が合いません",
  "Häuser": "ビル",
- "{wo} Tippe auf die Stadt, um die Zahlen zu sehen.": "{wo} 街をタップすると数字が見えます。",
- "Die Stadt steht ({wo}, Stufe {stufe}), gelöst in <b>{t}</b>{tip}.": "街が完成しました（{wo}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Straßen des Feldes hervorheben": "マスの通りを強調",
  "Gleiche Höhen hervorheben": "同じ高さを強調",
  "Langes Drücken hebt Höhe hervor": "長押しで高さを強調",
@@ -107,5 +105,6 @@
  "Du betrachtest beide Enden einer Straße zusammen und vergleichst Straßen miteinander.": "通りの両端を合わせて考え、通りどうしも比べます。",
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "{d}のあなたの街<br>タップで閉じる",
  "Antippen zeigt die fertige Stadt": "タップすると完成した街を表示",
- "Zahl antippen: Blick in die Straße": "数字をタップ：通りをのぞく"
+ "Zahl antippen: Blick in die Straße": "数字をタップ：通りをのぞく",
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "街をタップすると数字が見えます。"
 }

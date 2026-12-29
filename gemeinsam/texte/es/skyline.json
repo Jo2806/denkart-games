@@ -66,8 +66,6 @@
  "Widerspruch: eine Zahl am Marktplatz stimmt nicht": "Contradicción: un número de la plaza no se cumple",
  "Widerspruch: eine Zahl am Rand stimmt nicht": "Contradicción: un número del borde no se cumple",
  "Häuser": "Edificios",
- "{wo} Tippe auf die Stadt, um die Zahlen zu sehen.": "{wo} Toca la ciudad para ver los números.",
- "Die Stadt steht ({wo}, Stufe {stufe}), gelöst in <b>{t}</b>{tip}.": "La ciudad está lista ({wo}, nivel {stufe}), resuelta en <b>{t}</b>{tip}.",
  "Straßen des Feldes hervorheben": "Resaltar las calles de la casilla",
  "Gleiche Höhen hervorheben": "Resaltar alturas iguales",
  "Langes Drücken hebt Höhe hervor": "Mantener pulsado resalta la altura",
@@ -108,5 +106,6 @@
  "Du betrachtest beide Enden einer Straße zusammen und vergleichst Straßen miteinander.": "Miras juntos los dos extremos de una calle y comparas calles entre sí.",
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "Tu ciudad del {d}<br>Toca para cerrar",
  "Antippen zeigt die fertige Stadt": "Toca para ver la ciudad terminada",
- "Zahl antippen: Blick in die Straße": "Tocar un número: mirar la calle"
+ "Zahl antippen: Blick in die Straße": "Tocar un número: mirar la calle",
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "Toca la ciudad para ver los números."
 }

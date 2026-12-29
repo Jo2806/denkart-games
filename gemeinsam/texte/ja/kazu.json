@@ -56,17 +56,10 @@
  "Ab Zeile {n} geht es nicht mehr auf": "{n}行目からは解けません",
  "Spätestens ab Zeile {n} geht es nicht mehr auf": "遅くとも{n}行目からは解けません",
  "Ich prüfe …": "調べています…",
- "Du hast <b>{n} Ziele</b> geschafft ({g}, Stufe {stufe}){tip}.": {
-  "other": "<b>目標{n}個</b>を達成しました（{g}、{stufe}）{tip}。"
- },
- "Diesmal kein Ziel geschafft ({g}, Stufe {stufe}){tip}.": "今回は目標を達成できませんでした（{g}、{stufe}）{tip}。",
  "{n} Ziele": {
   "other": "目標{n}個"
  },
  "Neues Rennen": "もう一度挑戦",
- "Alle Ziele erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべての目標を達成（{wo}、{stufe}）、時間 <b>{t}</b>{tip}。",
- "Ziel {ziel} erreicht ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "目標{ziel}を達成（{wo}、{stufe}）、時間 <b>{t}</b>{tip}。",
- "{g} mit {zahlen}": "{g}、{zahlen}",
  "Mit dem Ergebnis gleich weiterrechnen": "結果をそのまま次の計算に使う",
  "Du nimmst zwei Zahlen und wählst plus, minus, mal oder geteilt. Aus beiden wird eine neue Zahl, mit der du weiterrechnest.": "2つの数字を取り、足す、引く、かける、割るのどれかを選びます。2つが新しい数字になり、それを使って計算を続けます。",
  "Jede Zahl zählt nur einmal, auch jedes Zwischenergebnis. Zahlen dürfen übrig bleiben.": "どの数字も、途中の結果も、使えるのは1回だけです。数字が余ってもかまいません。",

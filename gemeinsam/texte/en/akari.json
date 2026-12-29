@@ -5,7 +5,6 @@
  "Auf einem Ring steht keine Lampe": "No lamp goes on a ring",
  "Hier ist es schon hell, ein Kreuz ist nicht nötig": "It is already lit here, no cross needed",
  "Lampe gesetzt": "Lamp placed",
- "Alles ist hell ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "Everything is lit ({wo}, level {stufe}) in <b>{t}</b>{tip}.",
  "Eine Lampe leuchtet nach oben, unten, links und rechts, bis eine Mauer oder der Rand das Licht aufhält.": "A lamp shines up, down, left and right until a wall or the edge stops the light.",
  "Die Zahl auf einer Mauer sagt, wie viele Lampen direkt neben ihr stehen, oben, unten, links und rechts. Mauern ohne Zahl verraten nichts.": "The number on a wall says how many lamps are directly next to it: above, below, left and right. Walls without a number tell you nothing.",
  "<b>Geschafft:</b> Alles ist hell, alle Zahlen stimmen, und keine zwei Lampen sehen sich.": "<b>Done:</b> Everything is lit, all numbers are right, and no two lamps see each other.",

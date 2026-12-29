@@ -14,7 +14,6 @@
  "<b>{n}</b> Zahlen": {
   "other": "数字<b>{n}</b>個"
  },
- "{x} gelöst ({wo}, Stufe {stufe}) in <b>{t}</b>{tip}.": "{x}クリア（{wo}、{stufe}）、時間 <b>{t}</b>{tip}。",
  "Punkte zeigen mögliche Felder": "入るマスを点で表示",
  "Linie verbindet die Zahlen": "数字を線で結ぶ",
  "Unterbrochenen Weg rot markieren": "途切れた道を赤で表示",

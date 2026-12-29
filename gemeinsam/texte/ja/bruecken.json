@@ -10,7 +10,6 @@
  "{sb} Schiffe sind eingeschlossen": "船が{sb}隻閉じ込められています",
  "Falsche Brücke korrigiert": "間違った橋を直しました",
  "Brücke ergänzt": "橋を追加しました",
- "Alle Inseln verbunden ({x}{g} {mass}, Stufe {stufe}) in <b>{t}</b>{tip}.": "すべての島がつながりました（{x}{g} {mass}、{stufe}）。時間 <b>{t}</b>{tip}。",
  "Eine Brücke führt gerade zur nächsten Insel, waagerecht oder senkrecht. Sie kreuzt keine andere Brücke und läuft nicht über eine Insel hinweg.": "橋は隣の島まで、縦か横にまっすぐかかります。ほかの橋とは交差せず、島の上も通りません。",
  "Zwischen zwei Inseln liegt keine, eine oder eine doppelte Brücke.": "2つの島の間の橋は、なし、1本、2本のどれかです。",
  "<b>Geschafft:</b> Alle Zahlen stimmen, und du kommst über die Brücken von jeder Insel zu jeder anderen.": "<b>クリア：</b>数字がすべて合い、橋を渡ってどの島からどの島へも行ければ完成です。",

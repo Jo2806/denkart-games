@@ -20,7 +20,6 @@
  "Hier liegt auf jeden Fall ein Gleis. Wähle eine Form": "여기에는 반드시 기찻길이 있습니다. 모양을 고르세요",
  "Diese Form würde aus dem Feld führen": "이 모양은 판 밖으로 나갑니다",
  "Gleis ergänzt": "기찻길을 추가했습니다",
- "Freie Fahrt! Die Strecke steht ({wo}, Stufe {stufe}), gebaut in <b>{t}</b>{tip}.": "출발! 기찻길이 완성되었습니다({wo}, 난이도 {stufe}), 시간 <b>{t}</b>{tip}.",
  "In jedes Feld passt ein Stück Gleis: gerade oder als Kurve. Felder, die das Gleis nicht braucht, bleiben leer.": "칸마다 직선이나 곡선 기찻길 조각이 하나 들어갑니다. 기찻길이 필요 없는 칸은 비어 있습니다.",
  "Die Zahl am Rand sagt, auf wie vielen Feldern ihrer Zeile oder Spalte Gleis liegt. A und B zählen mit.": "가장자리 숫자는 그 가로줄이나 세로줄에서 기찻길이 놓인 칸의 수입니다. A와 B도 셉니다.",
  "Das Gleis kreuzt und verzweigt sich nicht. Einige Stücke liegen schon da.": "기찻길은 교차하거나 갈라지지 않습니다. 몇몇 조각은 이미 놓여 있습니다.",

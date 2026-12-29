@@ -26,7 +26,6 @@
  "Du suchst zwei Gleichungen gleichzeitig. Jeder Tipp zählt für beide Bretter, ein gelöstes Brett ist fertig. Dafür hast du einen Versuch mehr. Auf jedem Brett ist in jeder Zeile genau eine Kachel falsch gefärbt. Welche, verrät die App erst am Ende (gestrichelt). Die Tastatur bleibt deshalb ungefärbt. Halte eine Taste gedrückt, um ein Zeichen selbst durchzustreichen.": "Tu cherches deux équations à la fois. Chaque essai vaut pour les deux grilles, une grille résolue est terminée. Tu as donc un essai de plus. Sur chaque grille, une seule case par ligne a une fausse couleur. L’app ne révèle laquelle qu’à la fin (en pointillés). Le clavier reste donc sans couleur. Garde le doigt sur une touche pour barrer un caractère.",
  "Die Gleichung steht am Anfang nicht fest. Nach jedem Tipp wählt die App die Farben so, dass möglichst viele Gleichungen ihrer Liste übrig bleiben. Oben rechts steht, wie viele noch möglich sind. Du gewinnst, wenn nur noch dein Tipp passt. Es gilt alles aus dem strengen Modus: Grüne Zeichen bleiben an ihrer Stelle, ockerfarbene müssen wieder vorkommen. Zusätzlich sind graue Zeichen gesperrt. Ist ein Zeichen in einem Tipp einmal farbig und einmal grau, darf es nur so oft vorkommen, wie es farbig war. Ein Tipp, der das nicht erfüllt, wird nicht angenommen.": "Au début, l’équation n’est pas fixée. Après chaque essai, l’app choisit les couleurs pour qu’il reste le plus d’équations possible de sa liste. En haut à droite est indiqué combien il en reste. Tu gagnes quand seul ton essai convient encore. Tout le mode strict s’applique : les caractères verts restent à leur place, les caractères ocre doivent réapparaître. En plus, les caractères gris sont bloqués. Si un caractère est une fois coloré et une fois gris dans un essai, il ne peut apparaître qu’autant de fois qu’il était coloré. Un essai qui ne respecte pas cela n’est pas accepté.",
  "Andere Gleichungen": "Autres équations",
- "{n} Zeichen": "{n} caractères",
  "geteilt durch": "divisé par",
  "gleich": "égal",
  "hoch zwei": "au carré",
@@ -47,19 +46,11 @@
  "Antippen zeigt die gelösten Gleichungen": "Touche pour voir les équations trouvées",
  "Antippen zeigt alle Gleichungen": "Touche pour voir toutes les équations",
  "Gleichung des Tages {d} ({n} Zeichen)": "Équation du jour {d} ({n} caractères)",
- "{n} Gleichungen gelöst": {
-  "one": "{n} équation trouvée",
-  "other": "{n} équations trouvées"
- },
  "Keine Gleichung gelöst": "Aucune équation trouvée",
  "Die letzte Gleichung war {secret}": "La dernière équation était {secret}",
  "{n} Gleichungen": {
   "one": "{n} équation",
   "other": "{n} équations"
- },
- "Alle {k} Gleichungen in {n} Versuchen": {
-  "one": "Les {k} équations en {n} essai",
-  "other": "Les {k} équations en {n} essais"
  },
  "Die gesuchten Gleichungen waren": "Les équations recherchées étaient",
  "Die gesuchte Gleichung war": "L’équation recherchée était",
