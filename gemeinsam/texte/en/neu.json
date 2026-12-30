@@ -1,4 +1,6 @@
 {
+ "Freunde leichter auswählen": "Easier to pick friends",
+ "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "When you invite, the three dots next to the name are gone, so you no longer tap them by mistake. You can rename, remove and block friends in “My profile”.",
  "Hauptmenü auf älteren iPads": "Main menu on older iPads",
  "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "In portrait, the tiles are now large on older iPads too, and the page fills the whole screen.",
  "Übersichtlichere Einladung": "Clearer invitation",
@@ -877,5 +879,9 @@
  "Eine Version für die ganze App": "One version for the whole app",
  "Alle Spiele und das Hauptmenü haben jetzt dieselbe Versionsnummer. Du findest sie bei „Entdecken“.": "All games and the main menu now share one version number. You’ll find it under “Discover”.",
  "Mehr Luft auf den Startbildschirmen": "More space on the start screens",
- "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "The line at the bottom is gone, so the title and the buttons at the top have more room."
+ "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "The line at the bottom is gone, so the title and the buttons at the top have more room.",
+ "Mehr Ruhe beim Einladen": "A calmer invite page",
+ "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "The page “Invite to a challenge” has a smaller header and more room between the steps.",
+ "Seiten reichen bis ganz nach oben": "Pages reach right to the top",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "In “My profile” and on invitations, the glow at the top no longer ends in a visible edge."
 }

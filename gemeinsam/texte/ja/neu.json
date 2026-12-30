@@ -1,4 +1,6 @@
 {
+ "Freunde leichter auswählen": "友だちを選びやすく",
+ "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "招待するとき、誤って触れやすかった名前の横の3つの点をなくしました。友だちの名前の変更、削除、ブロックは「プロフィール」でできます。",
  "Hauptmenü auf älteren iPads": "以前のiPadのメインメニュー",
  "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "縦向きのタイルが以前のiPadでも大きく表示され、ページが画面全体に広がるようになりました。",
  "Übersichtlichere Einladung": "招待メッセージが見やすく",
@@ -877,5 +879,9 @@
  "Eine Version für die ganze App": "アプリ全体でひとつのバージョンに",
  "Alle Spiele und das Hauptmenü haben jetzt dieselbe Versionsnummer. Du findest sie bei „Entdecken“.": "すべてのゲームとメインメニューのバージョン番号がひとつになりました。「見つける」で確認できます。",
  "Mehr Luft auf den Startbildschirmen": "スタート画面がすっきり",
- "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "下の表示をなくし、タイトルと上のボタンの間にゆとりができました。"
+ "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "下の表示をなくし、タイトルと上のボタンの間にゆとりができました。",
+ "Mehr Ruhe beim Einladen": "招待ページが見やすく",
+ "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "「チャレンジに招待」のページは上の部分が小さくなり、ステップの間が広くなりました。",
+ "Seiten reichen bis ganz nach oben": "画面のいちばん上まで",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "「プロフィール」と招待の画面で、上の光に境目が見えなくなりました。"
 }

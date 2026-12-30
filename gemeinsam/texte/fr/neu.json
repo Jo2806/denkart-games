@@ -1,4 +1,6 @@
 {
+ "Freunde leichter auswählen": "Choisir ses amis plus facilement",
+ "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "Lors de l’invitation, les trois points à côté du nom ont disparu : on les touchait par erreur. Tu peux renommer, retirer et bloquer tes amis dans « Mon profil ».",
  "Hauptmenü auf älteren iPads": "Menu principal sur les anciens iPad",
  "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "En mode portrait, les tuiles sont désormais grandes aussi sur les anciens iPad, et la page occupe tout l’écran.",
  "Übersichtlichere Einladung": "Invitation plus claire",
@@ -877,5 +879,9 @@
  "Eine Version für die ganze App": "Une seule version pour toute l’appli",
  "Alle Spiele und das Hauptmenü haben jetzt dieselbe Versionsnummer. Du findest sie bei „Entdecken“.": "Tous les jeux et le menu principal ont maintenant le même numéro de version. Tu le trouves dans « Découvrir ».",
  "Mehr Luft auf den Startbildschirmen": "Plus d’espace sur les écrans d’accueil",
- "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "La ligne du bas a disparu, le titre et les boutons du haut ont donc plus de place."
+ "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "La ligne du bas a disparu, le titre et les boutons du haut ont donc plus de place.",
+ "Mehr Ruhe beim Einladen": "Une page d’invitation plus claire",
+ "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "La page « Inviter à un défi » a un en-tête plus petit et plus d’espace entre les étapes.",
+ "Seiten reichen bis ganz nach oben": "Des pages jusqu’en haut de l’écran",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "Dans « Mon profil » et les invitations, la lueur du haut ne s’arrête plus sur un bord visible."
 }

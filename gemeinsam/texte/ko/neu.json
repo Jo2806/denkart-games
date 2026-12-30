@@ -1,4 +1,6 @@
 {
+ "Freunde leichter auswählen": "친구 선택이 더 쉬워졌어요",
+ "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "초대할 때 실수로 누르기 쉬웠던 이름 옆의 점 세 개를 없앴습니다. 친구의 이름 변경, 삭제, 차단은 ‘내 프로필’에서 할 수 있어요.",
  "Hauptmenü auf älteren iPads": "이전 iPad의 메인 메뉴",
  "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "세로 화면에서 이제 이전 iPad에서도 타일이 크게 보이고, 페이지가 화면 전체를 채워요.",
  "Übersichtlichere Einladung": "더 보기 쉬운 초대",
@@ -877,5 +879,9 @@
  "Eine Version für die ganze App": "앱 전체가 하나의 버전으로",
  "Alle Spiele und das Hauptmenü haben jetzt dieselbe Versionsnummer. Du findest sie bei „Entdecken“.": "모든 게임과 메인 메뉴의 버전 번호가 하나로 통일되었어요. ‘둘러보기’에서 확인할 수 있어요.",
  "Mehr Luft auf den Startbildschirmen": "시작 화면이 더 여유롭게",
- "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "아래쪽 문구를 없애 제목과 위쪽 버튼 사이가 넓어졌어요."
+ "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "아래쪽 문구를 없애 제목과 위쪽 버튼 사이가 넓어졌어요.",
+ "Mehr Ruhe beim Einladen": "더 보기 편한 초대 화면",
+ "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "‘챌린지에 초대’ 화면의 윗부분이 작아지고 단계 사이가 넓어졌습니다.",
+ "Seiten reichen bis ganz nach oben": "화면 맨 위까지 이어져요",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "‘내 프로필’과 초대 화면에서 위쪽 빛이 더 이상 눈에 띄게 끊기지 않아요."
 }
