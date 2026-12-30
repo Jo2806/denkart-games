@@ -1650,7 +1650,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.68";
+const APP_VER="2026-12-30.69";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2873,7 +2873,7 @@ var CHL=(()=>{const CUR="takuzu",SRV="https://challenge.logitopia.workers.dev",M
   // Older apps do not send their tries, so these challenges have fmt 3 and ask them for the update
   const byTry=(g,m)=>/^(wordle|shiki)$/.test(g)&&!["zeit","rueck","letzte"].includes(m),crit=s=>!/^(wordle|shiki)$/.test(s.game)?"":'<div class="chcr">'+S(CUPS,24,2)+"<span><b>"+(s.tries?$t("Die wenigsten Versuche gewinnen"):$t("Die schnellste Zeit gewinnt"))+"</b>"+(s.tries?"<small>"+$t("Bei Gleichstand zählt die Zeit")+"</small>":"")+"</span></div>",
     trT=(p,h)=>'<b class="n">'+$n(p.n,"{n} Versuch","{n} Versuche")+"</b><small>"+h+"</small>",trOk=(s,p)=>!!s.tries&&p.st==="done"&&p.n>0;
-  // What the host allows (Jo, 2026-12-29): Prüfen unless switched off (nock), Tipp only if switched on (tips). Some games have no Prüfen, or its key is part of playing: Start in Roboter, Licht in Spiegel
+  // What the host allows (Jo, 2026-12-29): Prüfen (else nock) and Tipp (tips), both off until the host switches them on (Jo, 2026-12-30). Some games have no Prüfen, or its key is part of playing: Start in Roboter, Licht in Spiegel
   const hasCk=s=>!["wordle","shiki","meirei"].includes(s.game)&&!(s.game==="kagami"&&s.mode==="dunkel"),rules=s=>!hasCk(s)?s.tips?$t("Tipps sind erlaubt."):$t("Tipps sind nicht erlaubt."):s.nock?s.tips?$t("Tipps sind erlaubt, Prüfen nicht."):$t("Prüfen und Tipps sind nicht erlaubt."):s.tips?$t("Prüfen und Tipps sind erlaubt."):$t("Prüfen ist erlaubt, Tipps nicht.");
   const vname=s=>{const i=(MODES[s.game]||[]).indexOf(s.mode);try{if(CUR&&CUR===s.game&&MD[s.mode])return MD[s.mode].n;if(!CUR&&i>=0&&typeof GI!=="undefined")return GI[s.game][1][i][0]}catch(e){}return(s.label||{}).mode||s.mode};
   const gname=s=>{try{if(MODES[s.game])return DKN.n(s.game)}catch(e){}return(s.label||{}).game||s.game},gh=s=>{const n=gname(s),k=n.length>3?Math.ceil(n.length/2)-(n.length>5?1:0):n.length;let h="";try{h=MODES[s.game]?DKN.w(s.game):""}catch(e){}return h||esc(n.slice(0,k))+"<i>"+esc(n.slice(k))+"</i>"};
@@ -3001,7 +3001,7 @@ var CHL=(()=>{const CUR="takuzu",SRV="https://challenge.logitopia.workers.dev",M
   let what0=null;function invite(re){if(what0){A.what=what0;what0=null;if(A.take)A.take(null)}XP={};let rs=new Set,rn=false;
     if(re){const s=re.s,m={game:s.game,mode:s.mode,size:s.size,level:s.level,zt:"",label:s.label},f=frs();what0=A.what;A.what=()=>m;if(A.take)A.take(m);
       for(const p of s.players||[]){if(p.id===re.me)continue;if(!p.pid){rn=true;continue}if(p.pid===ls.get("ch-me")||f[p.pid]&&f[p.pid].b)continue;if(!f[p.pid]||f[p.pid].r)XP[p.pid]={n:nm(p),v:p.av,t:s.start};rs.add(p.pid)}}
-    const m=A.what();if(!known(m))return toast($t("Diese Spielvariante gibt es nicht als Challenge."));let z=null,fl=!re||!!re.s.until,len=re&&LEN.includes((re.s.until-re.s.start)/6e4)?(re.s.until-re.s.start)/6e4:15,own=false,eown=false,ck=!(re&&re.s.nock),hi=!!(re&&re.s.tips);// The start is now (Jo, 2026-12-29) and moves along until a time is chosen; Live needs a few minutes, because all begin together
+    const m=A.what();if(!known(m))return toast($t("Diese Spielvariante gibt es nicht als Challenge."));let z=null,fl=!re||!!re.s.until,len=re&&LEN.includes((re.s.until-re.s.start)/6e4)?(re.s.until-re.s.start)/6e4:15,own=false,eown=false,ck=re?!re.s.nock:!hasCk(m),hi=!!(re&&re.s.tips);// The start is now (Jo, 2026-12-29) and moves along until a time is chosen; Live needs a few minutes, because all begin together
     const base=()=>{const x=new Date;if(fl)x.setSeconds(0,0);else x.setMinutes(Math.ceil((x.getMinutes()+6)/5)*5,0,0);return+x},d=new Date(base());const get=()=>{if(!z){const q=z=Promise.resolve().then(()=>A.make()).catch(()=>null);q.then(o=>{if(!o&&z===q)z=null})}return z}; // some games look for the puzzle in a worker
     const img=strip(m); // Flexible unless chosen otherwise (Jo, 2026-12-29)
     let turn;const end=()=>{const t=rd("ce");$("chez").innerHTML=$t("Ende: {zeit}",{zeit:"<b>"+(t?low(t):"–")+"</b>"})};
