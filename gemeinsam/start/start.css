@@ -5,6 +5,9 @@
 #start{--s-m:#c9b17a;--s-mx:#1b1c1e;--s-fr:var(--gold);--s-bx:#1b1c1e;--s-sub:var(--dim);--s-sd:var(--gold-d);--s-cd:var(--panel);--s-ed:var(--line);--s-bo:1px;
   --s-tt:68px;--s-tg:26px;--s-in:26px;--s-bw:84px;--s-fx:calc(30vw - 47px);--s-lg:13px;--s-lp:9px;--s-lb:13px;--s-pt:28px;--s-rd:62px;--s-pb:46px;
   position:relative;height:100%;max-width:480px;margin:0 auto;padding:0 20px 10px;overflow-y:auto;display:flex;flex-direction:column;text-align:left}
+/* Shown only once everything has its place (html.sr, start.js); before that the card was painted too low for a moment and jumped up (Jo, 2026-12-30).
+   The animation shows it after 2.5 s in any case */
+html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visibility:hidden}100%{visibility:visible}}
 #start>*{flex:none}/* Title and card sit rather low, close to the band (Jo, 2026-12-25) */
 #start::before{content:"";flex:1.8 0 10px}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}

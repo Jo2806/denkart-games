@@ -795,5 +795,7 @@
  "Gespielte Challenges löschen": "Delete played challenges",
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "Under “Played”, push a challenge to the left out of the list to delete it. By mistake? A tap on “Undo” brings it back.",
  "Statistik für deine Challenges": "Statistics for your challenges",
- "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "“My challenges” now has a “Statistics” tab. It shows your ranks, who invites how often and how you stand against every other player. Tap a name for the head-to-head."
+ "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "“My challenges” now has a “Statistics” tab. It shows your ranks, who invites how often and how you stand against every other player. Tap a name for the head-to-head.",
+  "Ruhiger Start": "Calmer start",
+  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "The start screen no longer jumps when you open a game."
 }

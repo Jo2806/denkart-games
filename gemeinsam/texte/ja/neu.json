@@ -795,5 +795,7 @@
  "Gespielte Challenges löschen": "プレイ済みのチャレンジを削除",
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "「プレイ済み」のチャレンジを左にスワイプしてリストの外へ出すと、削除できます。間違えたときは「元に戻す」をタップすると戻ります。",
  "Statistik für deine Challenges": "チャレンジの統計",
- "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "「マイチャレンジ」に「統計」タブができました。自分の順位、招待の回数、対戦相手ごとの成績がわかります。名前をタップすると直接対決を表示します。"
+ "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "「マイチャレンジ」に「統計」タブができました。自分の順位、招待の回数、対戦相手ごとの成績がわかります。名前をタップすると直接対決を表示します。",
+  "Ruhiger Start": "落ち着いた開始画面",
+  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "ゲームを開いたときに開始画面が動かなくなりました。"
 }
