@@ -45,8 +45,10 @@ const cellXY=(p,i,g)=>{g=g||p.g0||(p.g0=geo(p));const c=p.C[i];return g.hx?[g.ox
 // e: [x1, y1, x2, y2] lines where the water touches a rock of the same tank, so its edge is closed there too (Jo, 2026-12-30)
 // Water of one tank as one shape: a light tint that fades only a little towards the bottom (Jo, 2026-12-30), below a wavy surface. cs: [{x, y, h: height of the surface in the cell, top}]
 const TINT=d=>.34-.1*Math.min(1,d/5);
+// low: oil right above the surface of the water ends in the same wave, a narrow gap above it (Jo, 2026-12-30). 0 = no gap
+const OGAP=.05;
 function pool(cs,hx,col,cl,mini){const id="wg"+(++uid),y0=Math.min(...cs.map(c=>c.y));let d="",w="";
-  for(const{x,y,h,top,e}of cs){for(const[a,b,c,z]of e||[])w+="M"+wf(x+a)+" "+wf(y+Math.max(b,top?h:0))+"L"+wf(x+c)+" "+wf(y+z);const X=wf(x),b=hx?"V"+wf(y+.866)+"L"+wf(x+.5)+" "+wf(y+1.1547)+"L"+X+" "+wf(y+.866)+"Z":"V"+wf(y+1.002)+"H"+X+"Z";
+  for(const{x,y,h,top,e,low}of cs){for(const[a,b,c,z]of e||[])w+="M"+wf(x+a)+" "+wf(y+Math.max(b,top?h:0))+"L"+wf(x+c)+" "+wf(y+z);const X=wf(x),b=hx?"V"+wf(y+.866)+"L"+wf(x+.5)+" "+wf(y+1.1547)+"L"+X+" "+wf(y+.866)+"Z":low?"V"+wf(y+1.2-(OGAP?OGAP+(mini?.055:.0375):0))+"q-.25.11-.5 0t-.5 0Z":"V"+wf(y+1.002)+"H"+X+"Z";
     if(top){const q="M"+X+" "+wf(y+h)+"q.25-.11 .5 0t.5 0";d+=q+b;w+=q}else d+=hx?"M"+X+" "+wf(y+.2887)+"L"+wf(x+.5)+" "+wf(y)+"L"+wf(x+1)+" "+wf(y+.2887)+b:"M"+X+" "+wf(y-.002)+"h1.002"+b}
   return'<g class="'+cl+'"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+wf(y0)+'" y2="'+wf(y0+5)+'">'+[0,1,2,3,4,5].map(i=>'<stop offset="'+i/5+'" stop-color="'+col+'" stop-opacity="'+wf(TINT(i))+'"/>').join("")+'</linearGradient><path d="'+d+'" fill="url(#'+id+')"/><path d="'+w+'" fill="none" stroke="'+col+'" stroke-width="'+(mini?.11:.075)+'" stroke-linecap="round"/></g>'}
 // Oil: bubbles on top of its tint, so the colour is not the only difference
@@ -75,7 +77,7 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
     if(p.rock.has(i))s+=stone(x,y);
     else if(t.gas){if(v===2)s+=steam(x,y,!has(c.t,c.y+1,z=>z===2),mini);else if(!mini&&c.y===t.y0&&!t.c.some(j=>C[j].y===c.y&&C[j].x<c.x))s+='<path d="M'+wf(x+.2)+" "+wf(y+.4)+'v-.22m-.09 .09l.09-.09l.09 .09" fill="none" stroke="var(--wst)" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>'}
     else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV),e:rockE(p,i,!has(c.t,c.y-1,wetV))});
-    else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top});over+=oilB(x,y,top,mini)}
+    else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top,low:c.n[2]!=null&&C[c.n[2]].t===c.t&&wetV(val[c.n[2]])});over+=oilB(x,y,top,mini)}
     if(v===0&&!done&&!mini)over+=X_(x+.5,cy);
     c.n.forEach((q,k)=>{if(q!=null&&(C[q].w===c.w||q<i))return;const e=(hx?HXE:SQE)[k];wl+="M"+wf(x+e[0])+" "+wf(y+e[1])+"L"+wf(x+e[2])+" "+wf(y+e[3])});
     if(opt.hin&&opt.hin.has(i))S.push('<rect class="ahi" x="'+wf(x+.08)+'" y="'+wf(cy-.42)+'" width=".84" height=".84" rx=".18" stroke-width=".05"/>');
