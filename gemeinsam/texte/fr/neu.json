@@ -1,4 +1,8 @@
 {
+ "Meldungen zur Challenge aus einem Guss": "Des messages de défi harmonisés",
+ "Einladung, Erinnerung, Absage und „Alle sind fertig“ erscheinen in der App jetzt als dasselbe kleine Fenster. Ein Tipp führt dich gleich an die richtige Stelle.": "Invitation, rappel, annulation et « Tout le monde a terminé » s’affichent désormais dans l’app dans la même petite fenêtre. Un toucher t’emmène directement au bon endroit.",
+ "Revanche für alle außer dem Sieger": "La revanche, sauf pour le vainqueur",
+ "Wer auf Platz 1 liegt, kann keine Revanche mehr starten, aber bei der eines anderen mitspielen.": "La personne à la 1re place ne peut plus lancer de revanche, mais peut participer à celle de quelqu’un d’autre.",
  "Teilnehmerzahl in „Meine Challenges“": "Nombre de joueurs dans « Mes défis »",
  "In „Meine Challenges“ steht jetzt auch bei Einladungen und beendeten Challenges, wie viele mitspielen.": "Dans « Mes défis », les invitations et les défis terminés indiquent maintenant aussi le nombre de joueurs.",
  "Neue Ansicht nach dem Spiel": "Nouvel affichage de fin de partie",
@@ -899,5 +903,7 @@
  "Gewichte: alle Möglichkeiten sichtbar": "Poids : toutes les possibilités visibles",
  "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "Quand tu touches une somme, le panneau du bas utilise maintenant la place libre. Tu ne fais défiler que s’il y a vraiment beaucoup de possibilités.",
  "Aufgeräumte Challenge-Seite": "Page des défis plus claire",
- "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "Quand rien n’est en cours, « Mes défis » te montre maintenant la suite : lancer un nouveau défi, accepter une invitation ou prendre ta revanche sur le dernier défi."
+ "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "Quand rien n’est en cours, « Mes défis » te montre maintenant la suite : lancer un nouveau défi, accepter une invitation ou prendre ta revanche sur le dernier défi.",
+ "Profilbilder immer rund": "Des images de profil toujours rondes",
+ "Auf der Seite zum Teilen einer Einladung war das Profilbild in die Breite gezogen. Jetzt ist es dort wieder rund.": "Sur la page de partage d’une invitation, l’image de profil était étirée en largeur. Elle est de nouveau ronde."
 }

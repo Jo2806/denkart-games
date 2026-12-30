@@ -71,8 +71,13 @@ self.addEventListener("push", e => {
   let d = {}; try { d = e.data.json(); } catch (err) {}
   e.waitUntil((async () => {
     // An invitation: a friend may have a name of its own on this phone (ch-names, written by the page)
-    if (d.from && d.name) try { const r = await (await caches.open("denkart-challenge")).match(PAGE + "ch-names"), n = r && (await r.json())[d.from]; if (n) d.body = String(d.body || "").replace(d.name, () => n); } catch (err) {}
-    await self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: (d.k === "end" ? "ch-end-" : "ch-") + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } });
+    if (d.from && d.name) try { const r = await (await caches.open("denkart-challenge")).match(PAGE + "ch-names"), n = r && (await r.json())[d.from]; if (n) { d.title = String(d.title || "").replace(d.name, () => n); d.body = String(d.body || "").replace(d.name, () => n); } } catch (err) {}
+    // The open app shows its own note: it looks here every two seconds
+    try { await (await caches.open("denkart-challenge")).put(PAGE + "ch-news", new Response(String(Date.now()))); } catch (err) {}
+    // iPhone and iPad often don't report a tap while the app is open (WebKit 268797). With navigate they open the address by themselves (iOS 18.4), without notificationclick.
+    // Not for the others: Firefox and the like would open a new tab
+    const nav = /AppleWebKit/.test(navigator.userAgent) && !/Chrom|Android/.test(navigator.userAgent) ? { navigate: PAGE + (/^[2-9A-Z]{6}$/.test(d.code) ? "#challenge=" + d.code : "") } : {};
+    await self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: (d.k === "end" ? "ch-end-" : "ch-") + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" }, ...nav });
   })());
 });
 self.addEventListener("notificationclick", e => {
