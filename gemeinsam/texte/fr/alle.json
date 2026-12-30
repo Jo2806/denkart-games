@@ -1224,5 +1224,7 @@
  "Challenges warten": {
   "one": "Défi en attente",
   "other": "Défis en attente"
- }
+ },
+ "Challenge absagen": "Annuler le défi",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Quelqu’un a déjà commencé. Tu ne peux plus annuler le défi."
 }

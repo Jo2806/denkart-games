@@ -1199,5 +1199,7 @@
  "Du hast noch keine Challenge gespielt.": "아직 플레이한 챌린지가 없습니다.",
  "Challenges warten": {
   "other": "대기 중인 챌린지"
- }
+ },
+ "Challenge absagen": "챌린지 취소",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "이미 시작한 사람이 있어 챌린지를 취소할 수 없습니다."
 }

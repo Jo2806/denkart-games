@@ -1199,5 +1199,7 @@
  "Du hast noch keine Challenge gespielt.": "まだチャレンジをプレイしていません。",
  "Challenges warten": {
   "other": "待っているチャレンジ"
- }
+ },
+ "Challenge absagen": "チャレンジを中止",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "もう始めた人がいるため、チャレンジを中止できません。"
 }

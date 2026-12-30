@@ -1224,5 +1224,7 @@
  "Challenges warten": {
   "one": "Challenge waiting",
   "other": "Challenges waiting"
- }
+ },
+ "Challenge absagen": "Cancel challenge",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Someone has already started. You can no longer cancel the challenge."
 }

@@ -6,7 +6,7 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 
 - **Old apps must always work** (Jo, 2026-12-29). Players with different versions play the same challenge. So: fields and calls are only added, never renamed, removed or given another meaning. The server ignores fields it does not know, the app does the same. If something really has to change, it becomes `/v2/` beside `/v1/`.
 - **The puzzle is data.** The app of the host sends the finished puzzle, the server hands it out unread. `fmt` is the version of its format. An app that doesn't know the game, the variant or `fmt` says already in the invitation that it needs an update.
-- **A link never holds anything about a person or an account:** only the address of the server and a random code. No accounts and no network addresses of players are stored, and logging is off. For the reminder the server keeps the push address of the phone, until the start at most (or until the later time somebody asked to be reminded at): when the host calls the challenge off, the others hear of it at once.
+- **A link never holds anything about a person or an account:** only the address of the server and a random code. No accounts and no network addresses of players are stored, and logging is off. For the reminder the server keeps the push address of the phone, until the start at most (flexible: until its end; or until the later time somebody asked to be reminded at): when the host calls the challenge off, the others hear of it at once.
 - At most 25 players, the host included (`MAXP`; Jo, 2026-12-29), then `full`.
 - Nobody gets the puzzle earlier than 15 seconds before the start.
 - **Live** (without `until`): one start for all. **Flexible** (with `until`; Jo, 2026-12-29): everybody begins between `start` and `until` when they like, the first `…/puzzle` starts the own time. Whoever does not begin in time has no result (`none`). Whoever has begun may finish up to 3 hours after `until`.
@@ -31,7 +31,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
 | `…/join` | `name` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
-| `…/cancel` | `token` of the host | cancelled, before the start |
+| `…/cancel` | `token` of the host | cancelled: before the start; a flexible one also later, until another player has begun |
 | `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
 | `POST /v1/c/CODE/invite` | `token` of the host, `to` (list of `pid`) | the challenge, `invited` |
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
