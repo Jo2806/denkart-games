@@ -1,4 +1,8 @@
 {
+ "Meldungen zur Challenge aus einem Guss": "Avisos de reto unificados",
+ "Einladung, Erinnerung, Absage und „Alle sind fertig“ erscheinen in der App jetzt als dasselbe kleine Fenster. Ein Tipp führt dich gleich an die richtige Stelle.": "La invitación, el recordatorio, la cancelación y «Todos han terminado» aparecen ahora en la app en la misma ventanita. Con un toque llegas directamente al lugar adecuado.",
+ "Revanche für alle außer dem Sieger": "Revancha para todos menos para quien gana",
+ "Wer auf Platz 1 liegt, kann keine Revanche mehr starten, aber bei der eines anderen mitspielen.": "Quien va en primer lugar ya no puede iniciar una revancha, pero sí unirse a la de otra persona.",
  "Teilnehmerzahl in „Meine Challenges“": "Número de jugadores en «Mis retos»",
  "In „Meine Challenges“ steht jetzt auch bei Einladungen und beendeten Challenges, wie viele mitspielen.": "En «Mis retos», las invitaciones y los retos terminados también muestran ahora cuántas personas participan.",
  "Neue Ansicht nach dem Spiel": "Nueva vista al terminar",
@@ -899,5 +903,7 @@
  "Gewichte: alle Möglichkeiten sichtbar": "Pesos: todas las posibilidades a la vista",
  "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "Al tocar una suma, el panel de abajo aprovecha ahora el espacio libre. Solo tienes que desplazarte si hay muchísimas posibilidades.",
  "Aufgeräumte Challenge-Seite": "Página de retos más clara",
- "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "Si no hay nada abierto, «Mis retos» te muestra ahora cómo seguir: empezar uno nuevo, aceptar una invitación o pedir la revancha del último reto."
+ "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "Si no hay nada abierto, «Mis retos» te muestra ahora cómo seguir: empezar uno nuevo, aceptar una invitación o pedir la revancha del último reto.",
+ "Profilbilder immer rund": "Imágenes de perfil siempre redondas",
+ "Auf der Seite zum Teilen einer Einladung war das Profilbild in die Breite gezogen. Jetzt ist es dort wieder rund.": "En la página para compartir una invitación, la imagen de perfil aparecía estirada a lo ancho. Ahora vuelve a ser redonda."
 }

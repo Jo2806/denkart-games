@@ -1,4 +1,8 @@
 {
+ "Meldungen zur Challenge aus einem Guss": "Consistent challenge messages",
+ "Einladung, Erinnerung, Absage und „Alle sind fertig“ erscheinen in der App jetzt als dasselbe kleine Fenster. Ein Tipp führt dich gleich an die richtige Stelle.": "Invitation, reminder, cancellation and “Everyone has finished” now appear in the app as the same small window. One tap takes you straight to the right place.",
+ "Revanche für alle außer dem Sieger": "A rematch for everyone but the winner",
+ "Wer auf Platz 1 liegt, kann keine Revanche mehr starten, aber bei der eines anderen mitspielen.": "Whoever is in 1st place can no longer start a rematch, but can join one started by someone else.",
  "Teilnehmerzahl in „Meine Challenges“": "Number of players in “My challenges”",
  "In „Meine Challenges“ steht jetzt auch bei Einladungen und beendeten Challenges, wie viele mitspielen.": "In “My challenges”, invitations and finished challenges now also show how many people are playing.",
  "Neue Ansicht nach dem Spiel": "New look after a game",
@@ -899,5 +903,7 @@
  "Gewichte: alle Möglichkeiten sichtbar": "Weights: all possibilities visible",
  "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "When you tap a sum, the panel at the bottom now uses the free space. You only scroll when there are very many possibilities.",
  "Aufgeräumte Challenge-Seite": "Tidier challenges page",
- "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "When nothing is open, “My challenges” now shows you what to do next: start a new one, accept an invitation or ask for a rematch of the last challenge."
+ "Ist gerade nichts offen, zeigt „Meine Challenges“ dir jetzt, wie es weitergeht: neu starten, eine Einladung annehmen oder eine Revanche zur letzten Challenge.": "When nothing is open, “My challenges” now shows you what to do next: start a new one, accept an invitation or ask for a rematch of the last challenge.",
+ "Profilbilder immer rund": "Profile pictures always round",
+ "Auf der Seite zum Teilen einer Einladung war das Profilbild in die Breite gezogen. Jetzt ist es dort wieder rund.": "On the page for sharing an invitation, the profile picture was stretched sideways. It is round again now."
 }
