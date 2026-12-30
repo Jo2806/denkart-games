@@ -825,5 +825,7 @@
  "Drehen verschiebt nichts mehr": "Turning no longer shifts anything",
  "Drehst du das iPhone, bleibt die Startseite jetzt genau an ihrem Platz stehen.": "When you turn your iPhone, the start page now stays exactly in its place.",
  "Wordle und Kalkule: Versuche zählen": "Word Guess and Math Guess: guesses count",
- "In einer Challenge gewinnen jetzt die wenigsten Versuche. Bei Gleichstand zählt die Zeit. Das steht auch unter dem Countdown.": "In a challenge, the fewest guesses now win. In a tie, the time decides. This is also shown below the countdown."
+ "In einer Challenge gewinnen jetzt die wenigsten Versuche. Bei Gleichstand zählt die Zeit. Das steht auch unter dem Countdown.": "In a challenge, the fewest guesses now win. In a tie, the time decides. This is also shown below the countdown.",
+ "Binär: Mittel und Schwer sind leichter": "Binary: Medium and Hard are easier",
+ "Dass keine zwei Reihen gleich sind, brauchst du in Mittel höchstens zweimal. In Schwer kommt es öfter vor, dafür denkst du seltener weit voraus.": "In Medium you need the rule that no two lines are equal twice at most. In Hard you need it more often, but you rarely have to think far ahead."
 }
