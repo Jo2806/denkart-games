@@ -1,5 +1,5 @@
 // ---- Profile pictures (Jo, 2026-12-30): fixed drawings in the main colour of the theme, always on a dark disc like the pictures of the games ----
-  // ch-av: the key of the own picture. Only this key goes to the server (av of a player). An unknown one (newer app) or none shows the first letter of the name, so keys are only added, never renamed
+  // ch-av: the key of the own picture. Only this key goes to the server (av of a player). An unknown one (newer app) or none shows the user symbol (Jo), so keys are only added, never renamed
   const AV={
     schaf:'<path d="M9.500 25l-4-2.500c1-3 5-3.500 7-1.500zM38.500 25l4-2.500c-1-3-5-3.500-7-1.500z" fill="var(--a)"/><circle cx="24" cy="13" r="7" fill="#ece8df"/><circle cx="16" cy="15.5" r="6" fill="#ece8df"/><circle cx="32" cy="15.5" r="6" fill="#ece8df"/><circle cx="13" cy="22" r="5" fill="#ece8df"/><circle cx="35" cy="22" r="5" fill="#ece8df"/><path d="M15 21c3-3 15-3 18 0 1 9-3 18-9 18s-10-9-9-18z" fill="var(--a)"/><circle cx="20.5" cy="27" r="1.9" fill="#1b1c1e"/><circle cx="27.5" cy="27" r="1.9" fill="#1b1c1e"/><path d="M22 34.500q2 1.500 4 0" fill="none" stroke="#1b1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     wolf:'<path d="M9 7l9 8h12l9-8 1 17-8 10-8 7-8-7-8-10z" fill="var(--a)"/><path d="M10 25l8 2 6 13.500L16 34zM38 25l-8 2-6 13.500L32 34z" fill="#ece8df"/><path d="M17 22.500l4 2M31 22.500l-4 2" fill="none" stroke="#1b1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 35h6l-3 4z" fill="#1b1c1e"/>',
@@ -15,6 +15,6 @@
     planet:'<ellipse cx="24" cy="24" rx="20" ry="7.500" fill="none" stroke="#ece8df" stroke-width="2.400" transform="rotate(-24 24 24)"/><circle cx="24" cy="24" r="10.5" fill="var(--a)"/><path d="M16 28.500c6 .5 12-2 16.500-7.500" fill="none" stroke="#ece8df" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="1.7" fill="#ece8df"/><circle cx="10" cy="9" r="1.7" fill="#ece8df"/><circle cx="37" cy="8" r="1.2" fill="#ece8df"/>'
   },
     myAv=()=>{const k=ls.get("ch-av")||"";return Object.hasOwn(AV,k)?k:""},
-    face=(k,n,w)=>'<span class="cav" style="--w:'+w+'px" aria-hidden="true">'+(Object.hasOwn(AV,k||"")?'<svg viewBox="0 0 48 48">'+AV[k]+"</svg>":esc([...String(n||"?")][0].toUpperCase()))+"</span>",
+    face=(k,n,w)=>'<span class="cav" style="--w:'+w+'px" aria-hidden="true">'+(Object.hasOwn(AV,k||"")?'<svg viewBox="0 0 48 48">'+AV[k]+"</svg>":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I.usr+"</svg>")+"</span>",
     // A player of a challenge; the own picture is always the one chosen now, that of a friend the last one known (v), also in old rankings
     fc=(p,w,me)=>{const f=p.pid&&frs()[p.pid];return face(p.id===me?myAv():f&&f.v!==undefined?f.v:p.av,nm(p),w)};
