@@ -16,6 +16,7 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 - "Drucken" writes the sheets as SVG into the page (`druckSeiten`, `alsSvg`) and calls `window.print()`. Landscape sheets are turned upright. If the call is ignored (no `beforeprint` within a second), the PDF goes to the share window or is saved.
 - The wizard itself follows the theme of the app and Dunkel/Hell: `bauen.py` puts in `gemeinsam/farbwelt/farbwelt.js`, `stil.css` has the colours of `.lt` (Hell) and `.hc` (Kontrast). Small pictures use `var(--gold)`, `var(--pap)` and so on, never fixed colours. Whatever shows or prints the book keeps its colours: `data-fix` on the element. Do not use the class `r`, Titan clears its background.
 - Tablet (Jo, 2026-12-30, layout 3 of three): from 700 px on everything starts at one left edge. In landscape the first page of the book stays on the left in every step (`#dh`, `heftBild()`, called by `zeige` and `merke`) and follows every change; the last step has the booklet there instead (`.hf`). Phones stay as they are.
+- Typing on a touch screen: iOS lays the keyboard over the page and pushes the page up. While a field in `main` has the keyboard (`html.tipp`, below `kopfPassen` in `src/app.js`), `#app` is only as high as the room above it and the footer is hidden. `test/tastatur.js` imitates the keyboard; a real iPhone must confirm it.
 - Demo (`dk-demo`): the whole wizard works, only printing, sharing and saving belong to the full version.
 
 ## Languages
