@@ -815,5 +815,7 @@
  "Das Spiel „Binär“ ist da": "新しいゲーム「バイナリ」",
  "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "盤面を0と1で埋めます。同じ数字を3つ続けたり、同じ並びを2つ作ったりしてはいけません。10種類のルール、4つのサイズ、3つの難易度。",
  "Kabelsalat ist da": "からまりが登場",
- "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "ケーブルが交差しなくなるまでリングを動かします。10種類のルール、4つのサイズ、3つの難易度。"
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "ケーブルが交差しなくなるまでリングを動かします。10種類のルール、4つのサイズ、3つの難易度。",
+ "Das Spiel „Wasserstand“ ist da": "新しいゲーム「水槽」",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "端の数字がすべて合うように、水槽に水を入れます。10種類のルール、4つのサイズ、3つの難易度。"
 }

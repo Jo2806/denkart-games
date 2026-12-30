@@ -815,5 +815,7 @@
  "Das Spiel „Binär“ ist da": "The game “Binary” is here",
  "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "Fill the grid with 0 and 1 without three equal digits in a row or two equal lines. Ten variants, four sizes, three levels.",
  "Kabelsalat ist da": "Untangle is here",
- "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Move the rings until no cables cross. Ten variants, four sizes, three levels."
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Move the rings until no cables cross. Ten variants, four sizes, three levels.",
+ "Das Spiel „Wasserstand“ ist da": "The game “Water Level” is here",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Fill tanks with water until every number at the edge is right. Ten variants, four sizes, three levels."
 }
