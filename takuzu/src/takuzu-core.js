@@ -89,7 +89,8 @@ function gen(mode,n,lv,seed){const R=rng(seed);for(let l=LV.indexOf(lv);l>=0;l--
 // Easy steps first; what follows for the other cells is entered on the way
 function next(q,v,want){const p=open(q),Q=cons(p),w=v.slice(),byc=p.C.map(()=>[]);Q.forEach(o=>o.c.forEach(c=>byc[c].push(o)));
  for(let g=0;g<999;g++){let hit=null;
-  for(const K of[1,2,3,4,6,10,20,50,1e9]){const all=[];for(const o of Q){const f=force(o,w,K);if(!f)return null;all.push(...f)}if(all.length){hit=all.find(([c])=>want(c))||all[0];break}}
+  // The third rule comes before long comparisons, because it is the easier step to see
+  for(const K of[1,2,3,4,0,6,10,20,50,1e9]){if(!K){const f=p.m!=='waben'?twin(Q,w,2):[];if(!f)return null;if(f.length){hit=[...(f.find(([c])=>want(c))||f[0]),1];break}continue}const all=[];for(const o of Q){const f=force(o,w,K);if(!f)return null;all.push(...f)}if(all.length){hit=all.find(([c])=>want(c))||all[0];break}}
   for(let c=0;c<w.length&&!hit;c++)if(w[c]==null)for(const x of[0,1])if(clash(w,Q,byc,c,x,99)){hit=[c,1-x];break}
   if(!hit&&p.m!=='waben'){const f=twin(Q,w,99);if(f&&f.length)hit=[...(f.find(([c])=>want(c))||f[0]),1]}
   if(!hit)return null;if(want(hit[0]))return hit;w[hit[0]]=hit[1]}return null}
