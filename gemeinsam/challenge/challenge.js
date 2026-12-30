@@ -347,8 +347,8 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     k.addEventListener("click",e=>{if(no){no=false;if(e.detail&&!e.target.closest(".dl")){e.stopPropagation();e.preventDefault()}}},true);
     k.addEventListener("focusin",e=>{const n=e.target.closest(".cdl");if(e.target.matches(".dl:focus-visible")){shut(n);to(n,-wide(n))}})}
   function del(k,n){const c=n.firstChild.dataset.v;if(n.classList.contains("go"))return;k.sw=true;n.style.height=n.offsetHeight+"px";n.lastChild.style.transform="translateX(-105%)";n.classList.add("go");void n.offsetHeight;n.classList.add("ze");
-    setTimeout(()=>{k.sw=false;if(find(c))put(c,{d:1});ls.set("ch-dl","1");if(!k.isConnected)return;draw(k);undo(k,c)},330)}
-  function undo(k,c){const o=$("chud"),u=document.createElement("div");if(o)o.remove();u.id="chud";u.className="chud";u.setAttribute("role","status");u.innerHTML="<span>"+$t("Challenge gelöscht")+"</span><button>"+$t("Rückgängig##Löschen")+"</button>";k.append(u);const t=setTimeout(()=>u.remove(),6e3);u.lastChild.onclick=()=>{clearTimeout(t);u.remove();if(find(c))put(c,{d:0});draw(k)}}
+    setTimeout(()=>{k.sw=false;if(find(c))put(c,{d:1});ls.set("ch-dl","1");if(!k.isConnected)return;draw(k);undo(k,$t("Challenge gelöscht"),()=>{if(find(c))put(c,{d:0})})},330)}
+  function undo(k,h,f){const o=$("chud"),u=document.createElement("div");if(o)o.remove();u.id="chud";u.className="chud";u.setAttribute("role","status");u.innerHTML="<span>"+h+"</span><button>"+$t("Rückgängig##Löschen")+"</button>";k.append(u);const t=setTimeout(()=>u.remove(),6e3);u.lastChild.onclick=()=>{clearTimeout(t);u.remove();f();draw(k)}}
   // The open list asks again every 15 seconds and when the app comes back; it is drawn only when something is new
   const state=()=>JSON.stringify(load().map(e=>[e.c,e.x,e.z,e.s.state,e.s.players]));
   function again(k){k.at=Date.now();const l=load().filter(e=>alive(e)&&!(e.x&&!e.k));Promise.all(l.map(e=>fresh(e.c))).then(()=>{if(k.isConnected&&!k.sw&&k.was!==state())draw(k)})}

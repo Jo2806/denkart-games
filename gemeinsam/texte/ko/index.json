@@ -209,5 +209,11 @@
  "Letztes Buch": "지난 책",
  "Öffnen##Buch": "열기",
  "Neues##Buch": "새 책",
- "Beginnen##Buch": "시작"
+ "Beginnen##Buch": "시작",
+ "Statistik gegen {name} löschen": "{name}님과의 통계 삭제",
+ "Statistik gegen {name} löschen?": "{name}님과의 통계를 삭제할까요?",
+ "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "맞대결 기록이 삭제되고 {name}님이 통계에서 사라집니다. 내 순위와 승리는 그대로 남습니다.",
+ "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "다시 함께 플레이하면 맞대결은 0 : 0부터 새로 시작합니다.",
+ "Behalten": "유지",
+ "Statistik gegen {name} gelöscht": "{name}님과의 통계를 삭제했습니다"
 }

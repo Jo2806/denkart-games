@@ -891,7 +891,7 @@ html.hc .chr :is(i,b,u,small){color:#000}
 /* Pushed to the left: "Löschen" behind the row (Jo, 2026-12-30) */
 .cdl{position:relative;margin-bottom:6px;border-radius:17px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cdl .che.old{margin:0;transition:transform .24s cubic-bezier(.2,.8,.3,1)}.cdl.mv .che{transition:none}.cdl .dl{position:absolute;right:0;top:0;bottom:0;min-width:92px;padding:0 16px;border:0;border-radius:17px;background:#b3392d;color:#fff!important;font-size:15px;font-weight:650;opacity:0;pointer-events:none}.cdl:is(.op,.go) .dl{opacity:1;pointer-events:auto}.cdl:is(.op,.go) .che{background:color-mix(in srgb,var(--panel) 60%,var(--bg))}.cdl:is(.far,.go) .dl{left:0;text-align:right}.cdl.go{transition:height .2s .13s,margin .2s .13s,opacity .2s .13s}.cdl.ze{height:0!important;margin-bottom:0;opacity:0}
 .dlh{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;font-size:13.5px;line-height:18px;color:var(--dim)}.dlh svg{flex:none}
-.chk>.chud{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:2px 6px 2px 18px;border:1px solid var(--ln2);border-radius:16px;background:var(--panel);box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:15px;color:var(--tx)}.chud button{min-height:46px;padding:0 12px;border:0;background:none;font-size:15px;font-weight:650;color:var(--gold)}
+.chk>.chud{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:2px 6px 2px 18px;border:1px solid var(--ln2);border-radius:16px;background:var(--panel);box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:15px;color:var(--tx)}.chk>.chud{box-sizing:border-box}.chud span{flex:1 1 auto;min-width:0;padding:5px 0;line-height:1.3;overflow-wrap:anywhere}.chud button{flex:none;white-space:nowrap;min-height:46px;padding:0 12px;border:0;background:none;font-size:15px;font-weight:650;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.cdl .che.old,.cdl.go{transition:none}}
 .che .pp{position:relative;display:inline-flex;align-items:center;flex:none;gap:4px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln2);background:none;font-size:12px;font-weight:600}.che .pp::before{content:"";position:absolute;inset:-7px -8px}
 /* Running now: framed, pulsing, with a play button */
@@ -1496,7 +1496,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.17";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.18";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2900,8 +2900,8 @@ var CHL=(()=>{const CUR="to",SRV="https://challenge.logitopia.workers.dev",MODES
     k.addEventListener("click",e=>{if(no){no=false;if(e.detail&&!e.target.closest(".dl")){e.stopPropagation();e.preventDefault()}}},true);
     k.addEventListener("focusin",e=>{const n=e.target.closest(".cdl");if(e.target.matches(".dl:focus-visible")){shut(n);to(n,-wide(n))}})}
   function del(k,n){const c=n.firstChild.dataset.v;if(n.classList.contains("go"))return;k.sw=true;n.style.height=n.offsetHeight+"px";n.lastChild.style.transform="translateX(-105%)";n.classList.add("go");void n.offsetHeight;n.classList.add("ze");
-    setTimeout(()=>{k.sw=false;if(find(c))put(c,{d:1});ls.set("ch-dl","1");if(!k.isConnected)return;draw(k);undo(k,c)},330)}
-  function undo(k,c){const o=$("chud"),u=document.createElement("div");if(o)o.remove();u.id="chud";u.className="chud";u.setAttribute("role","status");u.innerHTML="<span>"+$t("Challenge gelöscht")+"</span><button>"+$t("Rückgängig##Löschen")+"</button>";k.append(u);const t=setTimeout(()=>u.remove(),6e3);u.lastChild.onclick=()=>{clearTimeout(t);u.remove();if(find(c))put(c,{d:0});draw(k)}}
+    setTimeout(()=>{k.sw=false;if(find(c))put(c,{d:1});ls.set("ch-dl","1");if(!k.isConnected)return;draw(k);undo(k,$t("Challenge gelöscht"),()=>{if(find(c))put(c,{d:0})})},330)}
+  function undo(k,h,f){const o=$("chud"),u=document.createElement("div");if(o)o.remove();u.id="chud";u.className="chud";u.setAttribute("role","status");u.innerHTML="<span>"+h+"</span><button>"+$t("Rückgängig##Löschen")+"</button>";k.append(u);const t=setTimeout(()=>u.remove(),6e3);u.lastChild.onclick=()=>{clearTimeout(t);u.remove();f();draw(k)}}
   // The open list asks again every 15 seconds and when the app comes back; it is drawn only when something is new
   const state=()=>JSON.stringify(load().map(e=>[e.c,e.x,e.z,e.s.state,e.s.players]));
   function again(k){k.at=Date.now();const l=load().filter(e=>alive(e)&&!(e.x&&!e.k));Promise.all(l.map(e=>fresh(e.c))).then(()=>{if(k.isConnected&&!k.sw&&k.was!==state())draw(k)})}

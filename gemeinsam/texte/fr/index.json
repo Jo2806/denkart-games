@@ -218,5 +218,11 @@
  "Letztes Buch": "Dernier livre",
  "Öffnen##Buch": "Ouvrir",
  "Neues##Buch": "Nouveau",
- "Beginnen##Buch": "Créer"
+ "Beginnen##Buch": "Créer",
+ "Statistik gegen {name} löschen": "Supprimer les statistiques contre {name}",
+ "Statistik gegen {name} löschen?": "Supprimer les statistiques contre {name} ?",
+ "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "Votre face à face est supprimé et {name} disparaît de tes statistiques. Tes places et tes victoires restent.",
+ "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "Si vous rejouez ensemble, la comparaison repart de 0 : 0.",
+ "Behalten": "Conserver",
+ "Statistik gegen {name} gelöscht": "Statistiques contre {name} supprimées"
 }
