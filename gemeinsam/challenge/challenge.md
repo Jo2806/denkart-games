@@ -33,7 +33,7 @@ Several players solve the same puzzle at the same time and see each other's time
 
 ## Only in the installed app (Jo, 2026-12-29)
 
-Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only in the installed app; everywhere else the Challenge half and an invitation open `need()`: code, way into the app, installing. The page behind the link (`server/src/page.js`) leads into the app by the code, because an iPhone never opens a link in an app on the home screen, nor does Firefox on Android; only Chrome on Android gets a button. "Einladung einfügen" in the calendar takes the code out of the clipboard and opens the invitation at once. `einbauen.py` also writes `server/src/spiele.js`, the names of the games and variants for that page: run it after changing `MODES`, a name or a text used there.
+Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only in the installed app; everywhere else the Challenge half and an invitation open `need()`: code, way into the app, installing. The page behind the link (`server/src/page.js`) leads into the app by the code, because an iPhone never opens a link in an app on the home screen, nor does Firefox on Android; only Chrome on Android gets a button. The shared message holds the code and the way to it, with the link last for people without the app (Jo, 2026-12-30). "Code eingeben" in the calendar shows six boxes, goes on by itself after the sixth character and also takes the code out of the whole pasted message (`codeOf()`). `einbauen.py` also writes `server/src/spiele.js`, the names of the games and variants for that page: run it after changing `MODES`, a name or a text used there.
 
 ## Picture above the link
 
