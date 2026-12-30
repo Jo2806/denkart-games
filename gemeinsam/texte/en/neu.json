@@ -880,6 +880,12 @@
  "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "The line at the bottom is gone, so the title and the buttons at the top have more room.",
  "Mehr Ruhe beim Einladen": "A calmer invite page",
  "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "The page “Invite to a challenge” has a smaller header and more room between the steps.",
+ "Seiten reichen bis ganz nach oben": "Pages reach right to the top",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "In “My profile” and on invitations, the glow at the top no longer ends in a visible edge.",
  "Mitteilung, wenn alle fertig sind": "A notification when everyone has finished",
- "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "When everyone has played a challenge, you get a notification. Tap it to see the ranking."
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "When everyone has played a challenge, you get a notification. Tap it to see the ranking.",
+ "Einladungen öffnen sich zuverlässiger": "Invitations open more reliably",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "Tapping the notification for an invitation now opens it right after a game, too.",
+ "Gewichte: alle Möglichkeiten sichtbar": "Weights: all possibilities visible",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "When you tap a sum, the panel at the bottom now uses the free space. You only scroll when there are very many possibilities."
 }

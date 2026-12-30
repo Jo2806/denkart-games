@@ -53,3 +53,7 @@ The Creator has no copy of the block: `creator/src/challenge.js` only watches `c
 - Synced when the start page opens or becomes visible, every three minutes while it is open, and on coming back from a game. A game itself only sends: about a second after a puzzle is solved its result goes out (`geraete-spiel.js`), what the others have done is taken in on the start page. A challenge begun on one device is not continued on another, the app asks first.
 - Not synced: puzzles begun, colours, language, the purchase.
 - A new storage key with statistics or scores needs its kind in `kind()` in `geraete.js`, else it stays on its device.
+
+## Head of the full pages and the status bar
+
+In the installed app on the iPhone the start page, and what is opened from it, begins below the status bar; iOS paints the strip above in the colour of `theme-color`. So the glow in a head (`.cy-v`, `.pfk`) must have faded out at its top edge, otherwise a hard edge shows there (Jo, 2026-12-30): the vertical radius of the gradient is not larger than the position of its centre (62 % at 62 %, 80 % at 80 %).

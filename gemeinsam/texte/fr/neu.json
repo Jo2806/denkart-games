@@ -880,6 +880,12 @@
  "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "La ligne du bas a disparu, le titre et les boutons du haut ont donc plus de place.",
  "Mehr Ruhe beim Einladen": "Une page d’invitation plus claire",
  "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "La page « Inviter à un défi » a un en-tête plus petit et plus d’espace entre les étapes.",
+ "Seiten reichen bis ganz nach oben": "Des pages jusqu’en haut de l’écran",
+ "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "Dans « Mon profil » et les invitations, la lueur du haut ne s’arrête plus sur un bord visible.",
  "Mitteilung, wenn alle fertig sind": "Une notification quand tout le monde a terminé",
- "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "Quand tout le monde a joué un défi, tu reçois une notification. Touche-la pour voir le classement."
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "Quand tout le monde a joué un défi, tu reçois une notification. Touche-la pour voir le classement.",
+ "Einladungen öffnen sich zuverlässiger": "Les invitations s’ouvrent mieux",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "Toucher la notification d’une invitation l’ouvre désormais aussi juste après une partie.",
+ "Gewichte: alle Möglichkeiten sichtbar": "Poids : toutes les possibilités visibles",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "Quand tu touches une somme, le panneau du bas utilise maintenant la place libre. Tu ne fais défiler que s’il y a vraiment beaucoup de possibilités."
 }
