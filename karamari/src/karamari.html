@@ -167,6 +167,7 @@ html.lt #toast{box-shadow:0 8px 22px rgba(20,22,30,.15)}html.hc #toast{border:2p
 :root{--off:#77787e;--spt:#5a5b61;--n0:var(--gold);--n1:var(--vl);--o0:#7d725a;--o1:#6c6485}html.lt{--off:#9a9ca4;--spt:#a9abb3;--o0:#c2ab74;--o1:#aaa0cc}html.hc{--off:#8a8a8a;--spt:#6a6a6a;--o0:#9a9a9a;--o1:#a894d6}
 .ks{overflow:visible}.mbg{fill:var(--mbg)}
 .kb{stroke:var(--off);stroke-linecap:round}.kb.o0{stroke:var(--o0)}.kb.o1{stroke:var(--o1)}.kb.l0{stroke:var(--n0)}.kb.l1{stroke:var(--n1)}.kb.dm{opacity:.55}.kb.lg{stroke:var(--red);stroke-linecap:butt;opacity:1}
+.kbe{stroke:var(--bg)}.mini .kbe{stroke:var(--mbg)}
 .rg{fill:var(--bg);stroke:var(--off)}.mini .rg{fill:var(--mbg)}.rg.l0{stroke:var(--n0)}.rgf{fill:var(--n0)}.hal{fill:var(--n0);opacity:.22}
 .spt{fill:var(--spt)}.rch{fill:var(--n0)}.src{fill:none;stroke:var(--off);stroke-width:1.5px;stroke-dasharray:3 4}.tgt{fill:var(--gold-d);stroke:var(--gold);stroke-width:1.5px}.hnt{fill:none;stroke:var(--hin);stroke-width:2.5px;animation:nthi 2.2s ease-out both}@keyframes nthi{0%,45%{opacity:1}100%{opacity:0}}
 .cab rect{fill:var(--panel);stroke:var(--dim);stroke-width:.035}.cab path{fill:none;stroke:var(--dim);stroke-width:.03;stroke-linecap:round}.mini .cab rect{stroke-width:.05}
@@ -1580,7 +1581,7 @@ const snap=()=>({s:st.map(q=>Array.isArray(q)?q.slice():q),l:[...lk],a:path.map(
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=p.mode;st=p.start.slice();lk=new Set();path=p.path||[];used=0;
   if(state&&state.s&&state.s.length===st.length)back(JSON.parse(JSON.stringify(state)));
-  hist=[];hin=new Set();won=false;pick=-1;drag=null;aniS();lkSet(false);lkN=0;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
+  hist=[];hin=new Set();won=false;pick=-1;drag=null;aniD=null;aniS();lkSet(false);lkN=ovN=0;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
   $("lo").hidden=!!p.turn;
   zOff();$("start").hidden=true;$("app").hidden=false;if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 let CS=30;
@@ -1606,21 +1607,23 @@ function reachOf(v){const X=now(),nb=P.E.filter(e=>e.includes(v)).map(e=>e[0]===
 function calcCS(){const bd=$("bd");CS=Math.max(10,Math.min((bd.clientWidth-16)/wOf(P,PAD),(bd.clientHeight-16)/hOf(P,PAD),Z>1?112:92))}
 let fitK="";function fit(){if(!P||CHW)return;const k=$("bd").clientWidth+"x"+$("bd").clientHeight;if(k===fitK)return;fitK=k;aniS();render()}
 // Slides the rings from X0 to where they stand now. mid: they turn round this point (Drehscheibe)
-let aniR=0;
-function aniS(){cancelAnimationFrame(aniR);aniR=0}
+// aniD: what follows the slide (is it solved?). It must not get lost when the slide is cut short by the next touch or a new size
+let aniR=0,aniD=null;
+function aniS(){cancelAnimationFrame(aniR);aniR=0;const d=aniD;aniD=null;if(d){knob=null;d()}}
 function slide(X0,done,mid,a0){aniS();const X1=now(),C=KS.check(P,X1),T=performance.now(),D=mid?260:220,my=gid;
   if(matchMedia("(prefers-reduced-motion:reduce)").matches){render();done&&done();return}
+  aniD=done||null;
   const f=t=>{if(gid!==my)return;const u=Math.min(1,Math.max(0,(t-T)/D)),k=u*u*(3-2*u);
     if(u<1){render(X1.map((q,v)=>{const o=X0[v];if(o[0]===q[0]&&o[1]===q[1])return q;if(!mid)return[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k];
       const r0=Math.hypot(o[0]-mid[0],o[1]-mid[1]),r1=Math.hypot(q[0]-mid[0],q[1]-mid[1]),b0=Math.atan2(o[1]-mid[1],o[0]-mid[0]);let w=Math.atan2(q[1]-mid[1],q[0]-mid[0])-b0;if(a0>0&&w<0)w+=2*Math.PI;if(a0<0&&w>0)w-=2*Math.PI;const r=r0+(r1-r0)*k,b=b0+w*k;return[mid[0]+Math.cos(b)*r,mid[1]+Math.sin(b)*r]}),C);aniR=requestAnimationFrame(f)}
-    else{aniR=0;knob=null;render();done&&done()}};
+    else{aniR=0;knob=null;render();aniS()}};
   f(T)}
 // ---- Input ----
 // Drag a ring: it goes to the nearest place, and a ring that stands there takes the old place. Or tap a ring and then a place (or another ring).
 // On a phone the ring floats a little above the finger, so that it stays in sight. Freihand: the ring stays where it is let go.
 // Drehscheibe: a tap on an arrow turns the four places round it clockwise, a swipe to the left (or up) turns them back.
 // Key "Sperren": tap or swipe locks rings so that they can't be moved by accident; starting on a locked one unlocks.
-let drag=null,pick=-1,knob=null,lkOn=false,lkN=0;
+let ovN=0,drag=null,pick=-1,knob=null,lkOn=false,lkN=0;
 const LOCK=w=>{const v=(c,sw,f)=>'<svg class="'+c+'" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"'+(f?' fill="currentColor"':"")+'/><path d="M8.2 10.5V7.4a3.8 3.8 0 0 1 7.6 0v3.1"/></svg>';return'<x-ic class="ic lkI">'+v("ic2",2.2,1)+v("ic4",2.5)+"</x-ic>"};
 $("lo").firstChild.innerHTML=LOCK(25);
 document.documentElement.classList.toggle("hcd",ls.get("dk-th")==="contrast"&&ls.get("dk-hcd")==="1");
@@ -1640,8 +1643,10 @@ function clear(v,q){const w=P.size[0]-1,h=P.H,X=now(),lim=q=>[Math.max(-.35,Math
 const rd=q=>[+q[0].toFixed(3),+q[1].toFixed(3)];
 function put(v,q,X0){if(P.free){q=clear(v,q);if(!q)return render();q=rd(q)}else if(q===st[v])return slide(X0);
   hist.push(snap());st=P.free?st.map((o,i)=>i===v?q:o):KS.move(st,v,q);used++;moved(X0)}
-function spin(q,k){if(won)return;aniS();const X0=now(),o=knobs(P).find(n=>n[0]===q);hist.push(snap());st=KS.turn(P,st,q,k);path=KS.addTurn(path,q,k);used++;knob=q;hin=new Set();save();slide(X0,fin,[o[1],o[2]],k)}
-function moved(X0,keep){pick=-1;if(!keep)hin=new Set();save();slide(X0,()=>{fin();if(!won&&P.moves&&used>=P.moves)toast($t("Keine Züge mehr. „Zurück“ gibt dir einen wieder."))})}
+function spin(q,k){if(won)return;aniS();if(won)return;const X0=now(),o=knobs(P).find(n=>n[0]===q);hist.push(snap());st=KS.turn(P,st,q,k);path=KS.addTurn(path,q,k);used++;knob=q;hin=new Set();save();slide(X0,fin,[o[1],o[2]],k)}
+function moved(X0,keep){pick=-1;if(!keep)hin=new Set();save();slide(X0,()=>{fin();if(won)return;if(P.moves&&used>=P.moves)return toast($t("Keine Züge mehr. „Zurück“ gibt dir einen wieder."));
+  // Nothing crosses any more, but a cable still runs over a ring: say it once in a round
+  const C=KS.check(P,now());if(netOn()&&!ovN&&C.over.length&&C.over.length===C.cr){ovN=1;toast($t("Fast: Ein Kabel läuft noch über einen fremden Ring."),4200)}})}
 // Lock mode: the finger is on ring v. d.lock: true locks, false unlocks
 function lockOver(d,v){if(v<0||d.seen.has(v))return;d.seen.add(v);if(isFix(v))return d.seen.size>1||toast($t("Dieser Ring ist festgeschraubt"));if(d.lock===undefined)d.lock=!lk.has(v);if(lk.has(v)===d.lock)return;if(!d.old)d.old=snap();d.lock?lk.add(v):lk.delete(v);render()}
 // One finger moves the enlarged board where there is no ring (or arrow); two fingers zoom and move
@@ -1681,7 +1686,7 @@ ZG.area.addEventListener("wheel",e=>{if(!zOk())return;if(e.ctrlKey){e.preventDef
 // The board got a new size (device turned): show all of it again
 addEventListener("resize",()=>requestAnimationFrame(()=>{const s=ZG.brd.offsetWidth+"x"+ZG.brd.offsetHeight;if(s!==zsz){zsz=s;if(zk>1)zOff()}}));
 // ---- End of the zoom block ----
-$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||CHW||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;if(aniR){aniS();knob=null;render()}const[x,y]=pt(e),X=e.clientX,Y=e.clientY;
+$("bd").addEventListener("pointerdown",e=>{if(won||pzAt||!P||CHW||drag||zp.size>1||!e.isPrimary||!$("brd").querySelector("svg"))return;if(aniR){aniS();if(won)return;knob=null;render()}const[x,y]=pt(e),X=e.clientX,Y=e.clientY;
   if(P.turn){const K=knobs(P),i=nearest(K.map(k=>[k[1],k[2]]),x,y,.6);if(i<0){if(ringAt(x,y)>=0)toast($t("Tippe auf einen Pfeil. Er dreht die vier Plätze darum."));return}drag={q:K[i][0],x:X,y:Y,dx:0,dy:0}}
   else{const v=ringAt(x,y);
     if(lkOn){drag={seen:new Set(),x:X,y:Y};lockOver(drag,v)}
@@ -1705,9 +1710,9 @@ function up(e){if(!e.isPrimary||!drag)return;const d=drag;drag=null;
   const X0=now();X0[d.v]=d.at;if(e.type!=="pointerup"||!P.free&&d.to<0)return slide(X0);
   if(P.free)return put(d.v,d.at,X0);const u=st.indexOf(d.to);if(u>=0&&u!==d.v)X0[u]=P.P[st[d.v]];put(d.v,d.to,X0)}
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
-$("un").onclick=()=>{if(won||drag||pzAt||!hist.length)return;aniS();knob=null;const X0=now();back(hist.pop());pick=-1;hin=new Set();save();slide(X0)};
+$("un").onclick=()=>{if(won||drag||pzAt||!hist.length)return;aniS();if(won)return;knob=null;const X0=now();back(hist.pop());pick=-1;hin=new Set();save();slide(X0)};
 // Hint: one good move (+30 s). If always taking the best next move solves the puzzle, it is the first of these, otherwise a move towards the known solution
-$("hi").onclick=()=>{if(won||pzAt||drag||!P)return;if(aniR){aniS();knob=null}const X0=now();
+$("hi").onclick=()=>{if(won||pzAt||drag||!P)return;if(aniR){aniS();if(won)return;knob=null}const X0=now();
   if(P.turn){let t=path[path.length-1];for(const[q]of knobs(P))for(const k of[1,-1])if(KS.check(P,KS.pos(P,KS.turn(P,st,q,k))).ok)t=[q,-k];if(!t)return;pay();return spin(t[0],-t[1])}
   const busy=new Set([...lk,...(P.fix||[])]);let m=null;
   if(P.free){const C=KS.check(P,X0),T=st.map((q,v)=>v).filter(v=>KS.len(st[v],P.sol[v])>.02&&!lk.has(v));let b=1e9;for(const v of T.length?T:st.map((_,v)=>v).filter(v=>KS.len(st[v],P.sol[v])>.02)){const X=X0.slice();X[v]=P.sol[v];if(X.some((q,i)=>i!==v&&KS.len(q,X[v])<.5))continue;const c=KS.check(P,X).cr;if(c<b){b=c;m=[v,P.sol[v]]}}
@@ -2019,7 +2024,7 @@ function helpData(){const p=exP("classic"),sol=p.sol,w=wOf(p,PAD),h=hOf(p,PAD),F
   const ARW='<svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">',R0=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="6" stroke-width="3.6"/>';
   const vx=k=>{const q=exP(k);return boardSVG(q,KS.pos(q,q.sol),{u:k==="eine"?52:62,won:k!=="dreh",knob:k==="dreh"?0:null})};
   const ic=(c,o)=>'<svg viewBox="0 0 44 40" width="44" height="40" class="ks">'+(o||"")+'<circle class="rg'+c+'" cx="22" cy="20" r="8" stroke-width="4.6"/></svg>',ln=(c,x)=>'<line class="kb'+c+'" stroke-width="3.2" '+x+"/>";
-  return{goal:[$t("Verschiebe die Ringe, bis sich kein Kabel mehr mit einem anderen kreuzt."),$t("Die Kabel hängen fest an ihren Ringen und wandern mit."),$t("Ein Kabel darf auch nicht hinter einem fremden Ring durchlaufen."),$t("Leere Plätze dürfen übrig bleiben, und jede Lösung zählt."),$t("<b>Geschafft:</b> Alle Kabel sind frei.")],
+  return{goal:[$t("Verschiebe die Ringe, bis sich kein Kabel mehr mit einem anderen kreuzt."),$t("Die Kabel hängen fest an ihren Ringen und wandern mit."),$t("Ein Kabel darf auch nicht über einen fremden Ring laufen."),$t("Leere Plätze dürfen übrig bleiben, und jede Lösung zählt."),$t("<b>Geschafft:</b> Alle Kabel sind frei.")],
     ex:B(sol,{won:1}),vp:mini,vr:k=>mdTx(k,"r"),vx,
     how:$t("Ziehe einen Ring auf einen anderen Platz."),
     ops:[{ic:ARW+R0(9,28)+R0(35,28)+'<path d="M12 16a12 11 0 0 1 19 1M31 10v7h-7"/></svg>',n:$t("Ziehen"),s:$t("Der Ring springt auf den nächsten Platz"),
@@ -2031,7 +2036,7 @@ function helpData(){const p=exP("classic"),sol=p.sol,w=wOf(p,PAD),h=hOf(p,PAD),F
       {ic:LOCK(30),n:$t("Ringe sperren"),s:$t("Mit der Taste Sperren"),
         film:{keys:[LOCK(22)],st:[{b:B(a.s),k:0,on:[0],t:$t("Schalte unten Sperren ein.")},{b:B(a.s,{lock:L(1)}),p:F(p.P[a.s[other[0]]]),m:"down",on:[0],t:$t("Jetzt sperrt ein Tipp einen Ring. Er lässt sich nicht mehr aus Versehen bewegen.")},{b:B(a.s,{lock:L(3)}),p:F(p.P[a.s[other[2]]]),m:"drag",on:[0],t:$t("Wischen sperrt alle Ringe unter deinem Finger. Beginnst du auf einem gesperrten Ring, löst du die Sperren.")},{b:B(a.s,{lock:L(3)}),k:0,t:$t("Schalte Sperren wieder aus, dann ziehst du weiter.")}]}}],
     zb:B(a.s),
-    signs:[[ic("",ln("",'x1="2" y1="20" x2="42" y2="20"')),$t("<b>Grau:</b> Mindestens ein Kabel dieses Rings ist noch verheddert.")],[ic(" l0",ln(" l0",'x1="2" y1="20" x2="42" y2="20"')),hc?$t("<b>Schwarz:</b> Alle Kabel dieses Rings sind frei."):$t("<b>Gold:</b> Alle Kabel dieses Rings sind frei.")],['<svg viewBox="0 0 44 40" width="44" height="40" class="ks"><circle class="spt" cx="22" cy="20" r="2.4"/></svg>',$t("<b>Kleiner Punkt:</b> ein leerer Platz.")],[IC("gear",30),$t("<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Freie Kabel zeigen“ aus.")]],
+    signs:[[ic("",ln("",'x1="2" y1="20" x2="42" y2="20"')),$t("<b>Grau:</b> Mindestens ein Kabel dieses Rings ist noch verheddert.")],[ic(" l0",ln(" l0",'x1="2" y1="20" x2="42" y2="20"')),hc?$t("<b>Schwarz:</b> Alle Kabel dieses Rings sind frei."):$t("<b>Gold:</b> Alle Kabel dieses Rings sind frei.")],['<svg viewBox="0 0 44 40" width="44" height="40" class="ks"><circle class="rg l0" cx="22" cy="20" r="8" stroke-width="4.6"/>'+ln("e",'x1="8" y1="26" x2="36" y2="14" style="stroke-width:7"')+ln("",'x1="2" y1="29" x2="42" y2="11"')+"</svg>",$t("<b>Kabel über einem Ring:</b> Es ist dort nicht angeschlossen. Verschiebe den Ring oder das Kabel.")],['<svg viewBox="0 0 44 40" width="44" height="40" class="ks"><circle class="spt" cx="22" cy="20" r="2.4"/></svg>',$t("<b>Kleiner Punkt:</b> ein leerer Platz.")],[IC("gear",30),$t("<b>Lieber ohne Hilfe?</b> In den Einstellungen dieses Spiels schaltest du „Freie Kabel zeigen“ aus.")]],
     keys:[[LOCK(24),$t("<b>Sperren</b> schaltet um: Antippen und Wischen sperren jetzt Ringe, statt sie zu bewegen. In der Drehscheibe gibt es diese Taste nicht.")],[IC("tip",24),$t("<b>Tipp</b> macht einen guten nächsten Zug. Er kostet 30 Sekunden.")]],
     lv:[$t("Wenige Kabel und viele leere Plätze. Oft reicht es, immer den besten nächsten Zug zu machen."),$t("Mehr Kabel und weniger leere Plätze."),$t("Viele Kabel und kaum leere Plätze. Du musst mehrere Züge vorausdenken.")],end:$t("Meist gibt es mehrere Lösungen, und jede zählt.")}}
 const help=()=>HELP.open(helpData());

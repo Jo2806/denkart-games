@@ -9,23 +9,26 @@ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 const LV={leicht:{n:.5,m:1.1},mittel:{n:.62,m:1.25},schwer:{n:.75,m:1.4}};
 const zi=N=>N<=16?0:N<=25?1:N<=42?2:3,li=l=>l==="leicht"?0:l==="mittel"?1:2;
 const ROW=[1.2,1.27,1.17,1.12]; // rows are further apart than columns, so the board fills a phone
-const NEAR=.3,TOUCH=.2,CAB=.27; // a solution keeps NEAR between a cable and a foreign ring, in play only touching counts; CAB: half the width of a cabinet
+const NEAR=.3,TOUCH=.24,CAB=.27; // a solution keeps NEAR between a cable and a foreign ring, in play only touching counts; CAB: half the width of a cabinet
 const cross=(a,b,c,d)=>{const f=(p,q,s)=>(q[0]-p[0])*(s[1]-p[1])-(q[1]-p[1])*(s[0]-p[0]);return f(a,b,c)*f(a,b,d)<0&&f(c,d,a)*f(c,d,b)<0};
 const dist=(p,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=x*x+y*y,u=l?Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/l)):0;return Math.hypot(p[0]-a[0]-u*x,p[1]-a[1]-u*y)};
+// Do two cables cross in sight? Where one ends in a ring that the other one runs over, only the ring counts, and only the cable that runs over it is in trouble
+const hit=(a,b,c,d)=>{if(!cross(a,b,c,d))return false;const x=b[0]-a[0],y=b[1]-a[1],u=d[0]-c[0],v=d[1]-c[1],t=((c[0]-a[0])*v-(c[1]-a[1])*u)/(x*v-y*u),p=a[0]+t*x,q=a[1]+t*y;return[a,b,c,d].every(e=>Math.hypot(e[0]-p,e[1]-q)>=TOUCH)};
 const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 // Does the line run through the cabinet at q?
 const inCab=(q,a,b)=>{let t0=0,t1=1;for(const i of[0,1]){const d=b[i]-a[i],l=q[i]-CAB-a[i],h=q[i]+CAB-a[i];if(Math.abs(d)<1e-9){if(l>0||h<0)return false}else{const u=l/d,v=h/d;t0=Math.max(t0,Math.min(u,v));t1=Math.min(t1,Math.max(u,v))}}return t0<=t1};
 const at=(p,s)=>p.free?s:p.P[s];
 // State of a position. X: points of the rings. bad: how often each cable is in trouble, cr: all troubles, pts: pairs that cross, long: cables that are too long
-function check(p,X){const E=p.E,bad=E.map(()=>0),pts=[],long=new Set();let cr=0;
+function check(p,X){const E=p.E,bad=E.map(()=>0),pts=[],over=[],long=new Set();let cr=0;
   for(let i=0;i<E.length;i++){const[a,b]=E[i],A=X[a],B=X[b];
-    for(let j=0;j<i;j++){if(p.col&&p.col[i]!==p.col[j])continue;const[c,d]=E[j];if(a===c||a===d||b===c||b===d)continue;if(cross(A,B,X[c],X[d])){bad[i]++;bad[j]++;cr++;pts.push([i,j])}}
-    for(let v=0;v<X.length;v++)if(v!==a&&v!==b&&dist(X[v],A,B)<TOUCH){bad[i]++;cr++}
+    for(let j=0;j<i;j++){if(p.col&&p.col[i]!==p.col[j])continue;const[c,d]=E[j];if(a===c||a===d||b===c||b===d)continue;if(hit(A,B,X[c],X[d])){bad[i]++;bad[j]++;cr++;pts.push([i,j])}}
+    for(let v=0;v<X.length;v++)if(v!==a&&v!==b&&dist(X[v],A,B)<TOUCH){bad[i]++;cr++;over.push([i,v])}
     if(p.block)for(const q of p.block)if(inCab(p.P[q],A,B)){bad[i]++;cr++}
     if(p.max&&len(A,B)>p.max){bad[i]++;cr++;long.add(i)}}
   // The one crossing that may stay
   const ok=cr===0||!!p.allow&&cr===pts.length&&cr<=p.allow;if(ok&&cr)bad.fill(0);
-  return{bad,cr,pts,long,ok,free:bad.filter(v=>!v).length}}
+  // over: [cable, ring it runs over]
+  return{bad,cr,pts,over,long,ok,free:bad.filter(v=>!v).length}}
 const pos=(p,st)=>st.map(s=>at(p,s));
 // Moves the ring v to place q; a ring that stands there takes the old place
 function move(st,v,q){const s=st.slice(),u=s.indexOf(q);if(u>=0)s[u]=s[v];s[v]=q;return s}
@@ -66,7 +69,7 @@ function blockOk(E){if(E.length<9)return true;const nb=new Map(),ad=(a,b)=>{if(!
   return true}
 // ---- "Always the best next move": the measure for the levels and the first idea of a hint. Returns the moves, or null when it gets stuck or runs out of time (ms) ----
 function greedy(p,st,ms,ban){const T=Date.now()+ms,E=p.E,N=p.P.length,P=p.P,C=new Map(),no=new Set(p.block||[]),lock=v=>ban&&ban.has(v);if(p.free||p.turn)return null;
-  const X=(a,b,c,d)=>{if(a===c||a===d||b===c||b===d)return false;let i=a<b?a*N+b:b*N+a,j=c<d?c*N+d:d*N+c;if(i>j)[i,j]=[j,i];const k=i*N*N+j;let v=C.get(k);if(v===undefined)C.set(k,v=cross(P[a],P[b],P[c],P[d]));return v},
+  const X=(a,b,c,d)=>{if(a===c||a===d||b===c||b===d)return false;let i=a<b?a*N+b:b*N+a,j=c<d?c*N+d:d*N+c;if(i>j)[i,j]=[j,i];const k=i*N*N+j;let v=C.get(k);if(v===undefined)C.set(k,v=hit(P[a],P[b],P[c],P[d]));return v},
     near=new Map(),nr=(a,b)=>{const k=a<b?a*N+b:b*N+a;let v=near.get(k);if(!v){v=[];for(let q=0;q<N;q++)if(q!==a&&q!==b&&(no.has(q)?inCab(P[q],P[a],P[b]):dist(P[q],P[a],P[b])<TOUCH))v.push(q);near.set(k,v)}return v};
   st=st.slice();const occ=Array(N).fill(-1);st.forEach((q,v)=>occ[q]=v);let cr=check(p,pos(p,st)).cr;const out=[];
   const local=S=>{let c=0;const inc=E.map(e=>S.includes(e[0])||S.includes(e[1]));for(let i=0;i<E.length;i++){const a=st[E[i][0]],b=st[E[i][1]];if(!inc[i]){for(const q of nr(a,b))if(occ[q]>=0&&S.includes(occ[q]))c++;continue}

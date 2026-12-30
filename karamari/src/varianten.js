@@ -7,7 +7,7 @@ const MD={
   zuege:{n:$t("Wenige Züge"),d:$t("Du hast nur eine bestimmte Zahl von Zügen"),r:$t("Oben steht, wie viele Züge du noch hast. Verschieben und Tauschen zählen je einen Zug. Mit „Zurück“ bekommst du einen Zug wieder.")},
   kurz:{n:$t("Kurze Kabel"),d:$t("Kein Kabel reicht weiter als seine Länge"),r:$t("Die Kabel lassen sich nicht beliebig dehnen. Ein zu langes Kabel ist rot gestrichelt. Beim Ziehen zeigen goldene Punkte, wohin alle Kabel des Rings reichen.")},
   farben:{n:$t("Zwei Farben"),d:$t("Nur Kabel gleicher Farbe dürfen sich nicht kreuzen"),r:$t("Es gibt Kabel in zwei Farben. Kabel verschiedener Farbe dürfen sich kreuzen, Kabel derselben Farbe nicht.")},
-  schrank:{n:$t("Schränke"),d:$t("Durch einen Schrank führt kein Kabel"),r:$t("Auf manchen Plätzen steht ein Schrank. Dorthin passt kein Ring, und kein Kabel darf hinter einem Schrank durchlaufen.")},
+  schrank:{n:$t("Schränke"),d:$t("Durch einen Schrank führt kein Kabel"),r:$t("Auf manchen Plätzen steht ein Schrank. Dorthin passt kein Ring, und kein Kabel darf über einen Schrank laufen.")},
   frei:{n:$t("Freihand"),d:$t("Ohne feste Plätze, du stellst alles frei hin"),r:$t("Es gibt keine festen Plätze. Du legst jeden Ring genau dorthin, wo du ihn loslässt. Getauscht wird hier nicht.")},
   dreh:{n:$t("Drehscheibe"),d:$t("Vier Plätze drehen sich gemeinsam"),r:$t("Einzelne Ringe kannst du hier nicht verschieben. Tippe auf einen Pfeil, und die vier Plätze darum drehen sich ein Stück nach rechts. Wischst du auf dem Pfeil nach links, drehen sie sich zurück.")},
   eine:{n:$t("Eine Kreuzung"),d:$t("Genau eine Kreuzung bleibt übrig"),r:$t("Ganz ohne Kreuzung geht dieses Rätsel nicht auf. Du bist fertig, wenn nur noch eine einzige übrig ist.")}};
@@ -52,6 +52,11 @@ function boardSVG(p,X,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,pd=mini?P
     if(fx.has(v))s+='<g class="scr" transform="translate('+x(q[0])+" "+y(q[1])+") scale("+f(mini?1.15:1)+')"><rect x="-.34" y="-.34" width=".68" height=".68" rx=".1"/>'+[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>'<circle cx="'+a*.25+'" cy="'+b*.25+'" r=".035"/>').join("")+"</g>";
     s+=opt.won&&!mini?cir(q,.3,"hal")+cir(q,RG+RW/2,"rgf"):cir(q,RG*big,"rg"+c,' stroke-width="'+f(RW*big)+'"');
     if(opt.lock&&opt.lock.has(v)&&!opt.won)s+='<g transform="translate('+x(q[0]+.24)+" "+y(q[1]-.24)+") scale("+f(1.75)+')"><rect class="lok" x="-.07" y="-.02" width=".14" height=".11" rx=".025"/><path class="loh" d="M-.042-.02V-.05A.042 .042 0 0 1 .042-.05V-.02"/></g>'}
+  // A cable that runs over a ring that is not its own lies on top, with an edge, so it doesn't look as if it were plugged in there (Jo's screenshot, 2026-12-30)
+  // The edge only where few cables run over the ring, or nothing would be left of it
+  if(!opt.won)for(const[i,v]of C.over){const[A,B]=p.E[i].map(e=>X[e]),q=X[v],l=KS.len(A,B)||1,a=(B[0]-A[0])/l,b=(B[1]-A[1])/l,t=(q[0]-A[0])*a+(q[1]-A[1])*b,d=KS.dist(q,A,B);
+    for(const[c,r,w]of[["kbe",.235*k,C.over.filter(e=>e[1]===v).length<2?.125:.095],["kb"+(p.col?" o"+p.col[i]:"")+(C.long.has(i)?" lg":""),.33*k,.062]]){if(c==="kbe"&&C.over.filter(e=>e[1]===v).length>2)continue;const h=Math.sqrt(Math.max(0,r*r-d*d)),m=[Math.max(0,t-h),Math.min(l,t+h)].map(e=>[A[0]+a*e,A[1]+b*e]);
+      s+='<line class="'+c+'" stroke-width="'+f(mini?w*1.5:w)+'" x1="'+x(m[0][0])+'" y1="'+y(m[0][1])+'" x2="'+x(m[1][0])+'" y2="'+y(m[1][1])+'"/>'}}
   if(mini&&p.moves)s+='<g transform="translate('+(Math.max(W,H)-u*.42)+" "+(Math.max(W,H)-u*.42)+')"><circle class="bdg" r="'+f(.36)+'"/><text class="bdt" y="'+f(.17)+'" font-size="'+f(.5)+'">'+p.moves+"</text></g>";
   const S=mini?Math.max(W,H):0;
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(S||W).toFixed(1)+" "+(S||H).toFixed(1)+'" class="ks'+(opt.won?" won":mini?" mini":"")+'">'+s+"</svg>"}
