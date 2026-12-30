@@ -11,7 +11,7 @@ const MLD=(()=>{
   let el,ctx={},kind="f",txt="",game="",info=true,back=null,skip=false;
   function dev(){const n=navigator,u=n.userAgent,pad=/iPad/.test(u)||n.platform==="MacIntel"&&n.maxTouchPoints>1,m=/Version\/(\d+)/.exec(u),a=/Android (\d+)/.exec(u);
     return(pad?"iPad":/iPhone/.test(u)?"iPhone":a?"Android "+a[1]:$t("Computer"))+((pad||/iPhone/.test(u))&&m?", iOS "+m[1]:"")+", "+innerWidth+"×"+innerHeight}
-  function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":get("dk-thm")||"anthrazit",lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
+  function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":DKF.state().t,lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
     const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
   const name=()=>game?DKN.n(game):$t("Allgemein");
   const mail=()=>({to:TO,s:kind==="f"?$t("Logitopia: Fehler ({g})",{g:name()}):$t("Logitopia: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
