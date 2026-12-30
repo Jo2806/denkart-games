@@ -1132,7 +1132,6 @@
  "mit einem Code": "코드로",
  "nennt sich {name}": "본인이 쓰는 이름: {name}",
  "Wähle mindestens einen Mitspieler aus.": "한 명 이상 선택하세요.",
- "Wirklich blockieren?": "정말 차단할까요?",
  "Wir erinnern dich an den Start": "시작할 때 알려 드립니다",
  "Wer annimmt, steht beim nächsten Mal in deiner Liste.": "수락한 사람은 다음부터 목록에 표시됩니다.",
  "Wen lädst du ein?": "누구를 초대할까요?",
@@ -1273,5 +1272,17 @@
  "Morgen wieder": "내일 다시",
  "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "오늘의 퍼즐은 <b>{spiel}</b>에서 했어요. 내일 새 퍼즐이 나와요.",
  "Dein Tagesrätsel ist da": "오늘의 퍼즐이 도착했어요",
- "Gratis, in einem Spiel deiner Wahl": "원하는 게임에서 무료"
+ "Gratis, in einem Spiel deiner Wahl": "원하는 게임에서 무료",
+ "{name} blockieren?": "{name} 님을 차단할까요?",
+ "{name} entfernen?": "{name} 님을 삭제할까요?",
+ "Nicht mehr in deiner Liste": "목록에서 사라짐",
+ "{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.": "{name} 님이 ‘내 친구’와 초대할 때의 선택 목록에 더 이상 나오지 않습니다.",
+ "Keine Einladungen mehr": "더 이상 초대 없음",
+ "Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.": "{name} 님이 초대해도 알림이 오지 않습니다. 차단한 사실은 {name} 님에게 알려지지 않습니다.",
+ "Einladungen kommen weiter an": "초대는 계속 도착",
+ "{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.": "{name} 님은 계속 초대할 수 있습니다. 다시 함께 플레이하면 {name} 님이 목록에 다시 나타납니다.",
+ "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "함께한 챌린지와 {name} 님과의 전적 통계.",
+ "Du kannst es zurücknehmen": "되돌릴 수 있음",
+ "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "‘내 프로필’의 ‘차단한 플레이어’에서 {name} 님의 차단을 풀 수 있습니다.",
+ "Das bleibt": "남는 것"
 }

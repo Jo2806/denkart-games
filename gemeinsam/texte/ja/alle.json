@@ -1132,7 +1132,6 @@
  "mit einem Code": "コードで",
  "nennt sich {name}": "本人の名前：{name}",
  "Wähle mindestens einen Mitspieler aus.": "1人以上選んでください。",
- "Wirklich blockieren?": "本当にブロック？",
  "Wir erinnern dich an den Start": "開始をお知らせします",
  "Wer annimmt, steht beim nächsten Mal in deiner Liste.": "参加した人は、次回からリストに表示されます。",
  "Wen lädst du ein?": "だれを招待しますか？",
@@ -1273,5 +1272,17 @@
  "Morgen wieder": "また明日",
  "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "今日のデイリーパズルは<b>{spiel}</b>で遊びました。明日また新しい問題が出ます。",
  "Dein Tagesrätsel ist da": "今日のデイリーパズルが届きました",
- "Gratis, in einem Spiel deiner Wahl": "好きなゲームで1問無料"
+ "Gratis, in einem Spiel deiner Wahl": "好きなゲームで1問無料",
+ "{name} blockieren?": "{name}をブロックしますか？",
+ "{name} entfernen?": "{name}を削除しますか？",
+ "Nicht mehr in deiner Liste": "リストから消えます",
+ "{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.": "{name}は「マイフレンド」と、招待するときの選択に表示されなくなります。",
+ "Keine Einladungen mehr": "招待は届きません",
+ "Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.": "{name}から招待されても通知されません。ブロックしたことは{name}に伝わりません。",
+ "Einladungen kommen weiter an": "招待は引き続き届きます",
+ "{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.": "{name}は引き続きあなたを招待できます。また一緒に遊ぶと、{name}はリストに戻ります。",
+ "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "一緒に遊んだチャレンジと、{name}との対戦統計。",
+ "Du kannst es zurücknehmen": "元に戻せます",
+ "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "「プロフィール」の「ブロックしたプレイヤー」で{name}のブロックを解除できます。",
+ "Das bleibt": "残るもの"
 }

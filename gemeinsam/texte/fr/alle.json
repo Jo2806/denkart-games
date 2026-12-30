@@ -1156,7 +1156,6 @@
  "mit einem Code": "avec un code",
  "nennt sich {name}": "se fait appeler {name}",
  "Wähle mindestens einen Mitspieler aus.": "Choisis au moins un joueur.",
- "Wirklich blockieren?": "Vraiment bloquer ?",
  "Wir erinnern dich an den Start": "Nous te rappellerons le départ",
  "Wer annimmt, steht beim nächsten Mal in deiner Liste.": "Ceux qui acceptent seront dans ta liste la prochaine fois.",
  "Wen lädst du ein?": "Qui invites-tu ?",
@@ -1298,5 +1297,17 @@
  "Morgen wieder": "Reviens demain",
  "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "Ton énigme du jour était dans <b>{spiel}</b>. Il y en aura une nouvelle demain.",
  "Dein Tagesrätsel ist da": "Ton énigme du jour est là",
- "Gratis, in einem Spiel deiner Wahl": "Gratuite, dans le jeu de ton choix"
+ "Gratis, in einem Spiel deiner Wahl": "Gratuite, dans le jeu de ton choix",
+ "{name} blockieren?": "Bloquer {name} ?",
+ "{name} entfernen?": "Retirer {name} ?",
+ "Nicht mehr in deiner Liste": "Plus dans ta liste",
+ "{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.": "{name} n’apparaît plus dans « Mes amis » ni dans la sélection quand tu invites.",
+ "Keine Einladungen mehr": "Plus d’invitations",
+ "Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.": "Si {name} t’invite, tu n’en sauras rien. {name} n’apprend pas ton blocage.",
+ "Einladungen kommen weiter an": "Les invitations arrivent toujours",
+ "{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.": "{name} peut toujours t’inviter. Si vous rejouez ensemble, {name} revient dans ta liste.",
+ "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Vos défis communs et les statistiques contre {name}.",
+ "Du kannst es zurücknehmen": "Tu peux revenir en arrière",
+ "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "Dans « Mon profil », sous « Joueurs bloqués », tu peux débloquer {name}.",
+ "Das bleibt": "Ce qui reste"
 }

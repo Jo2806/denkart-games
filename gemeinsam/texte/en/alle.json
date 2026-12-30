@@ -1156,7 +1156,6 @@
  "mit einem Code": "with a code",
  "nennt sich {name}": "calls themselves {name}",
  "Wähle mindestens einen Mitspieler aus.": "Choose at least one player.",
- "Wirklich blockieren?": "Really block?",
  "Wir erinnern dich an den Start": "We will remind you of the start",
  "Wer annimmt, steht beim nächsten Mal in deiner Liste.": "Whoever accepts will be in your list next time.",
  "Wen lädst du ein?": "Who do you invite?",
@@ -1298,5 +1297,17 @@
  "Morgen wieder": "Back tomorrow",
  "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "Today’s daily puzzle was in <b>{spiel}</b>. There’s a new one tomorrow.",
  "Dein Tagesrätsel ist da": "Your daily puzzle is here",
- "Gratis, in einem Spiel deiner Wahl": "Free, in any game you like"
+ "Gratis, in einem Spiel deiner Wahl": "Free, in any game you like",
+ "{name} blockieren?": "Block {name}?",
+ "{name} entfernen?": "Remove {name}?",
+ "Nicht mehr in deiner Liste": "No longer in your list",
+ "{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.": "{name} no longer appears under “My friends” or in the selection when you invite.",
+ "Keine Einladungen mehr": "No more invitations",
+ "Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.": "If {name} invites you, you won’t notice. {name} isn’t told that you blocked them.",
+ "Einladungen kommen weiter an": "Invitations still arrive",
+ "{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.": "{name} can still invite you. If you play together again, {name} returns to your list.",
+ "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Your challenges together and the statistics vs. {name}.",
+ "Du kannst es zurücknehmen": "You can undo it",
+ "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "Unblock {name} in “My profile” under “Blocked players”.",
+ "Das bleibt": "This stays"
 }

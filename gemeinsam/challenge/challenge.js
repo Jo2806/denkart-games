@@ -181,22 +181,31 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     try{await navigator.clipboard.writeText(t);say($t("Einladung kopiert"));return true}catch(x){return false}}
   // Whom to invite (Jo's choice 1A, 2026-12-29): everybody on the list with a tap, new people with the last row. Known ones get it straight into their app
   const seen=t=>!t?"":same(t,now())?$t("zuletzt heute gespielt"):same(t,now()-864e5)?$t("zuletzt gestern gespielt"):$t("zuletzt am {tag} gespielt",{tag:new Date(t).toLocaleDateString(TXT.loc,{day:"numeric",month:"short"})});
+  const xli=(c,i,h,t)=>'<li class="'+c+'">'+S(i,20,2.4)+"<div><b>"+h+"</b><span>"+t+"</span></div></li>";
+  // Asks before a friend is removed or blocked and says what it means (Jo, 2026-12-30). f: yes, no: back
+  function askF(k,i,f,no){const o=frs()[i];if(!o)return no();const N=esc(o.a||o.n),bl=k==="bl",w={name:N};
+    dlg(X+'<h3 class="o">'+(bl?$t("{name} blockieren?",w):$t("{name} entfernen?",w))+'</h3><ul class="xdw">'
+      +xli("xdr",'<circle cx="12" cy="12" r="8.500"/><path d="M8 12h8"/>',$t("Nicht mehr in deiner Liste"),$t("{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.",w))
+      +(bl?xli("xdr",'<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/>',$t("Keine Einladungen mehr"),$t("Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.",w)):xli("",'<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/>',$t("Einladungen kommen weiter an"),$t("{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.",w)))
+      +xli("xdk",'<path d="M5 12.5l4.5 4.5L19 7.5"/>',$t("Das bleibt"),$t("Eure gemeinsamen Challenges und die Statistik gegen {name}.",w))
+      +(bl?xli("",'<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/>',$t("Du kannst es zurücknehmen"),$t("In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.",w)):"")
+      +'</ul><div class="cha"><button data-c="x">'+$t("Abbrechen")+'</button><button class="r" data-c="ok">'+(bl?$t("Blockieren"):$t("Entfernen"))+"</button></div>",q=>{if(q==="ok")f();else if(q==="x")no()});
+    const b=box;b.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();no()}};const c=b.onclick;b.onclick=e=>{if(e.target===b)no();else c(e)}}
   // Changing a friend: in the list for inviting and in "Mein Profil" (sv: name, rm: remove, bl: block)
-  const edR=(p,sure)=>'<div class="cy-r cy-e">'+face(p.v,p.n,34)+'<div><input id="chfn" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="'+$t("Name")+'" value="'+esc(p.n)+'"><small>'+$t("nennt sich {name}",{name:esc(p.o)})+'</small><div class="cy-x"><button data-c="rm" data-n="'+p.i+'">'+$t("Entfernen")+'</button><button data-c="bl" data-n="'+p.i+'"'+(sure?' class="r"':"")+">"+(sure?$t("Wirklich blockieren?"):$t("Blockieren"))+'</button></div></div><button class="cy-c" data-c="sv" data-n="'+p.i+'" aria-label="'+$t("Speichern")+'">'+S(I.ok,15,3)+"</button></div>",
+  const edR=p=>'<div class="cy-r cy-e">'+face(p.v,p.n,34)+'<div><input id="chfn" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="'+$t("Name")+'" value="'+esc(p.n)+'"><small>'+$t("nennt sich {name}",{name:esc(p.o)})+'</small><div class="cy-x"><button data-c="rm" data-n="'+p.i+'">'+$t("Entfernen")+'</button><button data-c="bl" data-n="'+p.i+'">'+$t("Blockieren")+'</button></div></div><button class="cy-c" data-c="sv" data-n="'+p.i+'" aria-label="'+$t("Speichern")+'">'+S(I.ok,15,3)+"</button></div>",
     alter=(k,i)=>{const f=frs(),o=f[i];if(!o)return;if(k==="sv"){const v=$("chfn").value.replace(/\s+/g," ").trim();if(v&&v!==o.n)o.a=v;else delete o.a}else if(k==="rm")o.r=load().map(e=>e.c);else o.b=1;frSet(f);if(k==="bl")inbox(true)},
     edOn=(i,no)=>{const x=$("chfn");x.focus();x.select();x.onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();box.querySelector("[data-c=sv]").click()}if(e.key==="Escape"){e.stopPropagation();no()}}};
-  function whom(m,back,f){const on=new Set;let neu=false,ed="",sure=false,q="";const L=pals(),many=L.length>6,
-      row=p=>ed===p.i?edR(p,sure)
+  function whom(m,back,f,on=new Set,neu=false){let ed="",q="";const L=pals(),many=L.length>6,
+      row=p=>ed===p.i?edR(p)
         :'<div class="cy-r"><button class="cy-k" data-c="fr" data-n="'+p.i+'" role="checkbox" aria-checked="'+on.has(p.i)+'">'+face(p.v,p.n,38)+"<span>"+esc(p.n)+"<small>"+seen(p.t)+'</small></span><u class="cy-c">'+S(I.ok,15,3)+'</u></button><button class="cy-d" data-c="ed" data-n="'+p.i+'" aria-label="'+$t("{name} bearbeiten",{name:esc(p.n)})+'">'+S(I.more,18,3)+"</button></div>",
       nr=()=>'<div class="cy-r"><button class="cy-k" data-c="neu" role="checkbox" aria-checked="'+neu+'">'+S(I.cod,21,1.8)+"<span>"+$t("Neue Leute")+"<small>"+$t("mit einem Code")+'</small></span><u class="cy-c">'+S(I.ok,15,3)+"</u></button></div>",
       paint=()=>{const l=pals().filter(p=>!q||(p.n+" "+p.o).toLowerCase().includes(q.toLowerCase()));$("chli").innerHTML=l.map(row).join("")||'<p class="cy-m">'+$t("Niemand gefunden")+"</p>";$("chnr").innerHTML=nr();box.querySelector(".chbar .t").textContent=on.size+neu>0?on.size?$n(on.size,"{n} Freund einladen","{n} Freunde einladen"):$t("Weiter"):$t("Einladen")};
     dlg(hdr($t("Zur Challenge einladen"),m)+'<main class="cy-f"><div class="cy-q"><h4 id="chs">'+$t("Wen lädst du ein?")+"</h4>"+(many?'<label>'+S(I.find,18,2.2)+'<input id="chq" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+$t("Suchen")+'" aria-label="'+$t("Suchen")+'"></label>':"")+'</div><div id="chli"></div>'+(many?"":'<h5>'+$t("Noch nicht in deiner Liste")+'</h5><div id="chnr"></div>')+"</main><footer>"+(many?'<div id="chnr"></div>':"")+ERP+bar($t("Einladen"),I.send,"bk")+"</footer>",(k,b)=>{const i=b.dataset.n;er("");
       if(k==="bk")return back();if(k==="neu"){neu=!neu;return paint()}
       if(k==="fr"){if(on.has(i))on.delete(i);else if(on.size>=24)return er($t("Es können höchstens 25 Spieler mitmachen."));else on.add(i);return paint()}
-      if(k==="ed"){ed=i;sure=false;paint();edOn(i,()=>{ed="";paint()});return}
-      if(k==="sv"||k==="rm"||k==="bl"){if(k==="bl"&&!sure){sure=true;b.textContent=$t("Wirklich blockieren?");b.classList.add("r");return}
-        if(k!=="sv")on.delete(i);alter(k,i);ed="";
-        return pals().length?paint():(back(),undefined)}
+      if(k==="ed"){ed=i;paint();edOn(i,()=>{ed="";paint()});return}
+      if(k==="sv"||k==="rm"||k==="bl"){if(k!=="sv"){const re=()=>whom(m,back,f,on,neu);return askF(k,i,()=>{on.delete(i);alter(k,i);if(pals().length)re();else back()},re)}
+        alter(k,i);ed="";return paint()}
       if(k==="go"){if(!on.size&&!neu)return er($t("Wähle mindestens einen Mitspieler aus."));f([...on],neu)}},null,"pg cy-y");fitH();paint();const w=box;looks().then(y=>{if(y&&box===w&&!ed)paint()});const x=$("chq");if(x)x.oninput=()=>{q=x.value.trim();ed="";paint()}}
   // The link for new people (Jo's choice 4, 2026-12-29): who is invited already stands above. One may share as often as needed
   function linkP(c,to){const e=find(c),s=e.s,f=frs(),N=to.map(i=>f[i]?f[i].a||f[i].n:"").filter(Boolean),V=to.filter(i=>f[i]&&(f[i].a||f[i].n)).map(i=>f[i].v),few=N.length<5;let n=0;
