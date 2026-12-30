@@ -16,7 +16,7 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 
 - Every app makes one random secret `id` and never shows it. `new`, `join` and `get` take it along (optional, old apps send none). Others only see `pid`, 16 characters of its SHA-256 hash, and only in `players` for those who take part themselves. With a `pid` one can invite, but not read or answer anything.
 - The same `id` never takes part twice in one challenge. The displayed name is only for showing and may change at any time.
-- Each player has an own object of the same class (named `p:` + `pid`). It holds the open invitations, the blocked `pid`s and the push address, nothing else.
+- Each player has an own object of the same class (named `p:` + `pid`). It holds the open invitations, the blocked `pid`s, the key of the profile picture and the push address, nothing else.
 
 ## Calls
 
@@ -25,14 +25,15 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | Call | Body | Answer |
 | --- | --- | --- |
 | `GET /v1/time` | | `now`, to set the countdown |
-| `POST /v1/new` | `name`, `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt` (2 when the rules differ from the usual ones, so that older apps ask for the update), `tips` (tips allowed), `nock` (Prüfen not allowed), `tries` (Wordle and Kalkule: the fewest tries win, the time decides between equal ones; with `fmt` 3, because older apps do not send their tries), `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
+| `POST /v1/new` | `name`, `av` (optional: key of the profile picture, up to 12 letters a to z, "" = none), `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt` (2 when the rules differ from the usual ones, so that older apps ask for the update), `tips` (tips allowed), `nock` (Prüfen not allowed), `tries` (Wordle and Kalkule: the fewest tries win, the time decides between equal ones; with `fmt` 3, because older apps do not send their tries), `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
 | `GET /v1/c/CODE` | | the challenge |
 | `GET /c/CODE.jpg` | | the picture for the preview in a chat, only if the challenge has one (`pic`) |
-| `POST /v1/c/CODE/get` | `token` | the challenge, `me` = own id |
-| `…/join` | `name` | the challenge, `token` |
+| `POST /v1/c/CODE/get` | `token`, optional `av` (new picture) | the challenge, `me` = own id |
+| `…/join` | `name`, optional `av` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled: before the start; a flexible one also later, until another player has begun |
-| `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
+| `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `av` (own picture, for friends), `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
+| `POST /v1/faces` | `ids` (list of `pid`, at most 40) | `faces` {`pid`: key of the picture or ""} |
 | `POST /v1/c/CODE/invite` | `token` of the host, `to` (list of `pid`) | the challenge, `invited` |
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
 | `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `offTitle`, `offBody` (words in case the challenge is called off, optional), `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
@@ -40,7 +41,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `n` (tries, only used with `tries`), `lost` if not solved | the ranking |
 | `…/giveup` | `token` | the ranking |
 
-The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `rank`.
+The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `av` (only if the app of this player sent one; an unknown key shows the first letter), `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `rank`.
 
 Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 

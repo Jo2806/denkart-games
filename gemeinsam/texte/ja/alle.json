@@ -1,4 +1,5 @@
 {
+ "Zurück zum Profil": "プロフィールに戻る",
  "Der japanische Name dieses Spiels ist „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "このゲームの日本語名は「{name}」です。表示する名前はスタート画面の設定で選べます。",
  "Auf Deutsch heißt dieses Spiel „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "このゲームの名前は「{name}」です。表示する名前はスタート画面の設定で選べます。",
  "{name} auswählen": "{name}を選ぶ",
@@ -966,7 +967,6 @@
  "Aufgegeben": "ギブアップ",
  "Nicht gelöst": "未完成",
  "lädt ein": "主催",
- "Diesen Namen sehen die anderen Teilnehmer.": "この名前はほかの参加者に表示されます。",
  "Hinweis in der App": "アプリ内のお知らせ",
  "So lange vor dem Start erinnert dich die geöffnete App.": "アプリを開いていると、開始のこの時間前にお知らせします。",
  "Abgesagt": "中止・辞退",

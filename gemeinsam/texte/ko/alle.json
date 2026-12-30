@@ -1,4 +1,5 @@
 {
+ "Zurück zum Profil": "프로필로 돌아가기",
  "Der japanische Name dieses Spiels ist „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "이 게임의 일본어 이름은 ‘{name}’입니다. 표시할 이름은 시작 화면의 설정에서 고를 수 있습니다.",
  "Auf Deutsch heißt dieses Spiel „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "이 게임의 한국어 이름은 ‘{name}’입니다. 표시할 이름은 시작 화면의 설정에서 고를 수 있습니다.",
  "{name} auswählen": "{name} 선택",
@@ -966,7 +967,6 @@
  "Aufgegeben": "포기함",
  "Nicht gelöst": "풀지 못함",
  "lädt ein": "주최",
- "Diesen Namen sehen die anderen Teilnehmer.": "다른 참가자에게 보이는 이름입니다.",
  "Hinweis in der App": "앱 알림",
  "So lange vor dem Start erinnert dich die geöffnete App.": "앱이 열려 있으면 시작 전 이 시간에 알려 줍니다.",
  "Abgesagt": "취소됨",

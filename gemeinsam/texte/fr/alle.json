@@ -1,4 +1,5 @@
 {
+ "Zurück zum Profil": "Retour au profil",
  "Der japanische Name dieses Spiels ist „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "Le nom japonais de ce jeu est « {name} ». Tu peux choisir les noms affichés dans les réglages de la page d’accueil.",
  "Auf Deutsch heißt dieses Spiel „{name}“. Welche Namen du siehst, wählst du in den Einstellungen der Startseite.": "En français, ce jeu s’appelle « {name} ». Tu peux choisir les noms affichés dans les réglages de la page d’accueil.",
  "{name} auswählen": "Choisir {name}",
@@ -982,7 +983,6 @@
  "Aufgegeben": "Abandon",
  "Nicht gelöst": "Non résolu",
  "lädt ein": "invite",
- "Diesen Namen sehen die anderen Teilnehmer.": "Les autres participants voient ce nom.",
  "Hinweis in der App": "Rappel dans l’appli",
  "So lange vor dem Start erinnert dich die geöffnete App.": "L’appli ouverte te prévient ce temps avant le départ.",
  "Abgesagt": "Annulés",
