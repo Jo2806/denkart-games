@@ -2720,7 +2720,7 @@ if(CUR!=="start"){
   // Below the start buttons: the free Tagesrätsel and the full version side by side in one line
   const t=el("button","dmd",""),pair=document.createElement("div");pair.id="dmr";$("two").after(pair);pair.append(t,v);
   // Two lines of about the same length in every language; Japanese has no spaces and breaks after the gold part
-  {const s=v.querySelector(".dmn>span"),w=s.innerHTML.split(s.innerHTML.includes(" ")?" ":/(?<=<\/i>)/),n=x=>x.join(" ").replace(/<.*?>/g,"").length;let k=1;for(let i=2;i<w.length;i++)if(Math.max(n(w.slice(0,i)),n(w.slice(i)))<=Math.max(n(w.slice(0,k)),n(w.slice(k))))k=i;s.innerHTML=w.slice(0,k).join(" ")+"<br>"+w.slice(k).join(" ")}
+  {const s=v.querySelector(".dmn>span"),w=s.innerHTML.split(s.innerHTML.includes(" ")?" ":/(?<=<\/i>)/),n=x=>x.join(" ").replace(/<.*?>/g,"").length;let k=1;for(let i=2;i<w.length;i++)if(Math.max(n(w.slice(0,i)),n(w.slice(i)))<=Math.max(n(w.slice(0,k)),n(w.slice(k))))k=i;s.innerHTML=w.slice(0,k).join(" ")+(s.innerHTML.includes(" ")?" ":"")+"<br>"+w.slice(k).join(" ")}
   const tag=()=>{const o=on(),f=free(D);pair.hidden=!o;t.hidden=!o;t.classList.toggle("off",!f);t.innerHTML=CAL+"<span>"+MD[D].n+"<br><i>"+(f?$t("Heute gratis"):$t("Morgen wieder"))+"</i></span>"};
   t.onclick=()=>{if(!free(D))return buy(type(D));if(md()===D)return;if(W){cfgMd=D;ls.set(W[0]+"md",D)}else{cfg.md=D;saveCfg()}fix();draw()};
   // Pictures of the offer. A type: its small picture from the list, large, between two others; a size: all sizes side by side; Wordle: the word with the letters that are locked
