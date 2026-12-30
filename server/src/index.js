@@ -33,6 +33,8 @@ async function pidOf(id) {
 const FACE = /^[a-z]{0,12}$/; // key of a profile picture the app knows (Jo, 2026-12-30), "" = none
 // Connected devices (2026-12-30): a group of devices of one person. DEV: made by the app, one per device
 const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, ENDS = 1e6, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
+// The guesses of a player in Wordle and Kalkule (Jo, 2026-12-30): ["STERN:aapaa", ...], with several words at once their colors one after the other ("STERN:aapaa/caaaa")
+const WAY = /^[\p{L}\d?+*/=()²ー-]{1,16}:[cpahqn]{1,16}(\/[cpahqn]{1,16}){0,3}$/u, way = w => Array.isArray(w) && w.length > 0 && w.length < 25 && w.every(x => typeof x === "string" && x.length < 90 && WAY.test(x)) ? w : null;
 const err = (e, s = 400) => ({ s, b: { error: e } });
 
 export class Challenge extends DurableObject {
@@ -58,6 +60,8 @@ export class Challenge extends DurableObject {
   end(c) { return (c.until || c.start) + this.lim().close; }
   gone(c) { return (c.until || c.start) + this.lim().keep; }
   tried() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'n%'").map(r => [+r.k.slice(1), +r.v])); }
+  // Nobody sees the guesses of the others while still playing: only who has finished or given up, or when all is over
+  ways(me, over) { return me && (over || me.st !== "in") ? new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'w%'").map(r => [+r.k.slice(1), JSON.parse(r.v)])) : new Map(); }
   begun() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'g%'").map(r => [+r.k.slice(1), +r.v])); }
   who(tok) { return typeof tok === "string" && tok.length > 9 ? this.q("SELECT * FROM p WHERE tok=?", tok)[0] : null; }
 
@@ -67,16 +71,19 @@ export class Challenge extends DurableObject {
     const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
     const over = now >= end || now >= (c.until || c.start) && all.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     const nt = c.tries ? this.tried() : new Map(); // the fewest tries win (Jo, 2026-12-30), the time decides between equal ones
+    const wy = c.tries ? this.ways(me, over) : new Map();
     const rk = { done: 0, lost: 1, in: 2, up: 3 }, none = p => c.until && p.st === "in" && !bg.has(p.id) && now >= c.until;
     const fc = new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'a%'").map(r => [+r.k.slice(1), r.v]));
     const pid = me ? this.pids() : new Map(); // only for those who take part
-    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), ...(fc.has(p.id) ? { av: fc.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
+    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), ...(fc.has(p.id) ? { av: fc.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(wy.has(p.id) ? { w: wy.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
       .sort((a, b) => a._ - b._ || (c.tries && a.st === "done" ? (a.n || 99) - (b.n || 99) : 0) || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
     let n = 0, last = "";
     list.forEach((p, i) => { delete p._; if (p.st === "done") { const w = (c.tries ? p.n || 99 : 0) + "/" + p.t; if (w !== last) n = i + 1; last = w; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id, ...(this.re() ? { re: this.re() } : {}) } : {}) };
   }
+  // One rematch per challenge, however many ask for it (Jo, 2026-12-30): c its code, by the player who invites
+  re() { const r = this.q("SELECT v FROM c WHERE k='r'"); return r.length ? JSON.parse(r[0].v) : null; }
   pids() { return new Map(this.q("SELECT name FROM sqlite_master WHERE name='i'").length ? this.q("SELECT id,pid FROM i").map(r => [r.id, r.pid]) : []); }
   know(id, pid) { this.q("CREATE TABLE IF NOT EXISTS i(id INTEGER PRIMARY KEY, pid TEXT)"); this.q("INSERT OR IGNORE INTO i VALUES(?,?)", id, pid); }
   // Picture of a player: only stored if the app sends one, and only written when it changed
@@ -276,6 +283,15 @@ export class Challenge extends DurableObject {
       }
       return ok({ invited: to.length });
     }
+    if (what === "again") { // the rematch: the first one counts, the others get its code (re). Only when that one was called off or is over a new one may take its place
+      if (me.st === "out") return err("out", 409);
+      const code = typeof b.code === "string" && /^[2-9A-Z]{6}$/.test(b.code) && b.code !== c.code ? b.code : ""; if (!code) return err("code");
+      const live = async k => { const r = await this.env.CH.get(this.env.CH.idFromName(k)).act("get", {}); return r.s === 200 && r.b.state !== "off" && r.b.state !== "over"; };
+      if (!await live(code)) return err("code");
+      const old = this.re(), free = !old || old.c !== code && !await live(old.c), is = this.re(); // somebody else may have been quicker while asking
+      if (free && (is ? is.c : "") === (old ? old.c : "")) this.q("INSERT OR REPLACE INTO c VALUES('r',?)", JSON.stringify({ c: code, by: me.id }));
+      return ok();
+    }
     if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
       this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
       const dev = typeof b.dev === "string" && DEV.test(b.dev) ? b.dev : "", mine = this.q("SELECT id,v FROM s WHERE id%1000=? AND id<?", me.id, ENDS).map(r => ({ id: r.id, o: JSON.parse(r.v) })), had = mine.find(r => (r.o.dev || "") === dev || b.sub && r.o.sub.endpoint === b.sub.endpoint);
@@ -329,6 +345,8 @@ export class Challenge extends DurableObject {
           this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
           if (c.tries && Number.isInteger(b.n) && b.n > 0 && b.n < 100) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "n" + me.id, String(b.n));
         }
+        const w = c.tries && way(b.w); if (w) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "w" + me.id, JSON.stringify(w));
+        me.st = "up"; // finished: this answer may already hold the guesses of the others
         if (this.ends().length) { this.finish(c, me.id); await this.plan(c); }
       }
       return ok();

@@ -117,6 +117,15 @@ try {
     for (let i = 0; i < 5; i++) { const [t, n, lost] = fin[i]; r1 = await post(c1 + "/done", { token: g1[i].b.token, t, n, lost }); r2 = await post(c2 + "/done", { token: g2[i].b.token, t, n, lost }); }
     ok("the fewest tries win, the time decides between equal ones", () => { assert.equal(r1.b.tries, 1); assert.deepEqual(names(r1.b), ["1 Cem done", "2 Ben done", "2 Dora done", "4 Anna done", "- Eva lost"]); assert.deepEqual(r1.b.players.map(p => p.n), [3, 3, 3, 5, 6]); });
     ok("without tries it stays the time, as with older apps", () => { assert.ok(!("tries" in r2.b)); assert.deepEqual(names(r2.b).slice(0, 2), ["1 Anna done", "2 Cem done"]); assert.ok(r2.b.players.every(p => !("n" in p))); });
+    // The guesses (Jo, 2026-12-30): only for those who have finished or given up themselves
+    {
+      const [c, g] = await mk({ tries: 1, fmt: 3 }), at = (x, i) => x.b.players.find(p => p.id === i + 1).w, W = ["STERN:aapaa", "LAMPE:ccccc"], see = i => post(c + "/get", { token: g[i].b.token });
+      const own = await post(c + "/done", { token: g[1].b.token, t: 300, n: 2, w: W }), still = await see(0), pub = await get(c);
+      await post(c + "/done", { token: g[2].b.token, t: 400, n: 2, w: ["<b>:aaa"] }); await post(c + "/done", { token: g[3].b.token, t: 400, n: 2, w: ["3*5=15:aapcaa/cccccc"] });
+      const up = await post(c + "/giveup", { token: g[4].b.token, w: ["ORGEL:aaaap"] }), aft = await see(1);
+      ok("guesses are hidden while playing", () => { assert.deepEqual(at(own, 1), W); assert.ok(!/STERN/.test(JSON.stringify(still.b) + JSON.stringify(pub.b))); });
+      ok("guesses show after finishing or giving up, only in the right form", () => { assert.deepEqual(at(up, 1), W); assert.equal(at(aft, 2), undefined); assert.deepEqual(at(aft, 3), ["3*5=15:aapcaa/cccccc"]); assert.deepEqual(at(aft, 4), ["ORGEL:aaaap"]); assert.equal(at(aft, 0), undefined); });
+    }
   }
   // Profile pictures (Jo, 2026-12-30)
   {

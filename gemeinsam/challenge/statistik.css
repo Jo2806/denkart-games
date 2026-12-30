@@ -44,3 +44,7 @@
 #chk{--pw:1100px}#chk .ck2:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:24px;align-items:start}#chk .ck2 .ckg>div:not([hidden]){display:block}#chk .ck2 .ckg{grid-column:1}#chk .ck2 .ckg-open{grid-column:2;grid-row:1/3}#chk .ck2 .cde{grid-column:1/-1}
 }
 @media(min-width:700px) and (max-width:799px) and (min-height:600px){#chk>div{padding-left:16px;padding-right:16px}#chk .top,#chk .hero{margin-left:-16px;margin-right:-16px}#chk .ckg>div:not([hidden]),#chk .ckd:not([hidden]){column-gap:8px}}
+/* The fireworks of the result (gemeinsam/dialoge/dialoge.css) */
+.dfw{animation:dfw 8s linear infinite}.dfw.f0{animation-delay:-2.4s}.dfw.f1{animation-delay:-4.4s}.dfw.f2{animation-delay:-.4s}.dfw.f3{animation-delay:-6.4s}
+@keyframes dfw{0%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.15,.7,.3,1)}14%{opacity:1}45%{opacity:1;transform:scale(1)}70%{opacity:.75;transform:translateY(2px) scale(1.04)}96%,100%{opacity:0;transform:translateY(6px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.dfw{animation:none}}

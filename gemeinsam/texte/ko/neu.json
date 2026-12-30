@@ -1,4 +1,8 @@
 {
+ "Neue Ansicht nach dem Spiel": "게임 종료 화면이 새로워졌어요",
+ "Deine Bestenliste ist größer und luftiger. Auch in der Challenge steht das Ergebnis jetzt groß oben, darunter das Ranking. Passt eine Liste nicht ganz hinein, zeigt ein kleiner Balken, dass du scrollen kannst.": "최고 기록이 더 크고 보기 편해졌습니다. 챌린지에서도 결과가 위에 크게 표시되고 그 아래에 순위가 나옵니다. 목록이 다 들어가지 않으면 작은 막대로 스크롤할 수 있음을 알려 줍니다.",
+ "Revanche nach einer Challenge": "챌린지 후 재대결",
+ "Mit einem Tipp lädst du dieselben Mitspieler zum selben Spiel ein. Pro Challenge gibt es eine Revanche: Hat schon jemand eingeladen, führt der Knopf dich dorthin.": "한 번의 탭으로 같은 플레이어를 같은 게임에 초대할 수 있습니다. 재대결은 챌린지마다 한 번입니다. 누군가 이미 초대했다면 버튼이 그 초대로 안내합니다.",
  "Freunde leichter auswählen": "친구 선택이 더 쉬워졌어요",
  "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "초대할 때 실수로 누르기 쉬웠던 이름 옆의 점 세 개를 없앴습니다. 친구의 이름 변경, 삭제, 차단은 ‘내 프로필’에서 할 수 있어요.",
  "Hauptmenü auf älteren iPads": "이전 iPad의 메인 메뉴",
@@ -884,6 +888,8 @@
  "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "‘챌린지에 초대’ 화면의 윗부분이 작아지고 단계 사이가 넓어졌습니다.",
  "Seiten reichen bis ganz nach oben": "화면 맨 위까지 이어져요",
  "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "‘내 프로필’과 초대 화면에서 위쪽 빛이 더 이상 눈에 띄게 끊기지 않아요.",
+ "Lösungswege vergleichen": "풀이 비교하기",
+ "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "‘단어 맞히기’와 ‘등식 맞히기’ 챌린지 순위에 작은 색 무늬가 표시됩니다. 내가 끝낸 뒤 무늬를 누르면 다른 사람의 시도를 내 것과 비교할 수 있습니다.",
  "Mitteilung, wenn alle fertig sind": "모두 끝나면 알림",
  "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "모두가 챌린지를 마치면 알림이 옵니다. 누르면 순위가 열립니다.",
  "Einladungen öffnen sich zuverlässiger": "초대가 더 잘 열립니다",

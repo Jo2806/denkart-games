@@ -902,7 +902,6 @@
  "Beenden": "끝내기",
  "Zur Startseite, ohne Speichern": "저장하지 않고 시작 화면으로",
  "Die Uhr läuft dann weiter": "시계가 다시 갑니다",
- "Bestenliste {name}##Größe": "최고 기록 {name}",
  "Neu##Eintrag": "신규",
  "Keine Verbindung. Bitte versuch es gleich noch einmal.": "연결되지 않았습니다. 잠시 후 다시 시도해 주세요.",
  "Diese Challenge gibt es nicht.": "존재하지 않는 챌린지입니다.",
@@ -924,7 +923,6 @@
  "aufgegeben": "포기",
  "nicht beendet": "미완료",
  "spielt noch": "푸는 중",
- "Ranking der Challenge": "챌린지 순위",
  "Dein Name": "내 이름",
  "Zur Challenge einladen": "챌린지에 초대",
  "Datum": "날짜",
@@ -1027,7 +1025,6 @@
  "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
   "other": "시작 {n}분 전과 모두 끝났을 때 알림이 옵니다. 앱이 닫혀 있어도 옵니다."
  },
- "Alle haben noch Zeit bis {zeit}.": "모두 {zeit}까지 시간이 있습니다.",
  "Alle starten zur selben Zeit.": "모두 같은 시간에 시작합니다.",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "종료는 시작보다 5분 이상 뒤여야 합니다.",
  "Deine Challenge wartet auf dich": "챌린지가 기다리고 있습니다",
@@ -1291,5 +1288,21 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "함께한 챌린지와 {name} 님과의 전적 통계.",
  "Du kannst es zurücknehmen": "되돌릴 수 있음",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "‘내 프로필’의 ‘차단한 플레이어’에서 {name} 님의 차단을 풀 수 있습니다.",
- "Das bleibt": "남는 것"
+ "Das bleibt": "남는 것",
+ "So hat {name} gelöst": "{name} 님의 풀이",
+ "So hat {name} gespielt": "{name} 님의 기록",
+ "So hast du gelöst": "내 풀이",
+ "So hast du gespielt": "내 기록",
+ "Lösungsweg von {name} ansehen": "{name} 님의 풀이 보기",
+ "Zurück zum Ranking": "순위로 돌아가기",
+ "Du": "나",
+ "Deine Bestenliste": "내 최고 기록",
+ "Ranking": "순위",
+ "Zeit bis {zeit}": "{zeit}까지",
+ "Revanche": "재대결",
+ "Gleiches Spiel, gleiche Mitspieler": "같은 게임, 같은 플레이어",
+ "Zur Revanche": "재대결로 이동",
+ "Du hast schon eingeladen": "이미 초대했습니다",
+ "Zur Revanche von {name}": "{name}님의 재대결",
+ "{name} hat schon eingeladen": "{name}님이 이미 초대했습니다"
 }

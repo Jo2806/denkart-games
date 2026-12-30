@@ -33,16 +33,17 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `…/join` | `name`, optional `av` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled: before the start; a flexible one also later, until another player has begun |
+| `…/again` | `token`, `code` of a new challenge | the rematch: one per challenge, the first one counts. The answer has `re` = `{c: code, by: player}` of the one that counts; also in every view for players. Replaced only when that one was called off or is over |
 | `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `av` (own picture, for friends), `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
 | `POST /v1/faces` | `ids` (list of `pid`, at most 40) | `faces` {`pid`: key of the picture or ""} |
 | `POST /v1/c/CODE/invite` | `token` of the host, `to` (list of `pid`) | the challenge, `invited` |
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
 | `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `offTitle`, `offBody` (words in case the challenge is called off, optional), `endTitle`, `endBody`, `upTitle` (words for "all have finished", `upTitle` when the time is up and somebody never began, optional; with them alone, without `title`, a reminder stays as it is), `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425. Flexible: starts the own time, `begin` in `players` |
-| `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `n` (tries, only used with `tries`), `lost` if not solved | the ranking |
-| `…/giveup` | `token` | the ranking |
+| `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `n` (tries, only used with `tries`), `lost` if not solved, `w` (guesses, only used with `tries`: up to 24 of the form `STERN:aapaa`) | the ranking |
+| `…/giveup` | `token`, `w` | the ranking |
 
-The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `av` (only if the app of this player sent one; an unknown key shows the first letter), `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `rank`.
+The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `av` (only if the app of this player sent one; an unknown key shows the first letter), `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `w` (guesses, with `tries`; only for a `token` that has finished or given up, or when all is over), `rank`.
 
 Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
