@@ -218,7 +218,7 @@ const mitZahl=(G,g,W,Z,o)=>G.at(.75,.375,()=>{becken(G,g,W,o);Z.forEach((t,j)=>t
 const suiso={
  verdeckt(G){mitZahl(G,"aabacbacc",{a:1,b:1,c:2},["?",2,"?"])},
  daneben(G){G.at(0,.75,()=>{for(let i=0;i<3;i++)i&&(G.re(i,0,1.01,1,{f:LITE}),G.po(welle(i,.22,1,.08),{s:"#6f6f6f",w:.08,open:1,cap:1}));gr(G,3,1);G.tx(.62,1.75,"1",.72,{b:1,c:DARK});G.tx(1.5,1.75,$t("oder"),.36,{});G.tx(2.38,1.75,"3",.72,{b:1,c:DARK})})},
- fels(G){becken(G,"aaaaaaaaa",{a:1},{fels:[4]});G.po([[1.12,1.78],[1.1,1.5],[1.26,1.3],[1.52,1.15],[1.78,1.22],[1.9,1.5],[1.86,1.8],[1.5,1.88]],{f:DARK})},
+ fels(G){becken(G,"aaaaaaaaa",{a:1},{fels:[4]});for(const l of[[1,1.2,1,2],[2,1.2,2,2],[1,2,2,2]])G.po([l.slice(0,2),l.slice(2)],{s:"#6f6f6f",w:.08,open:1,cap:1});G.po([[1.12,1.78],[1.1,1.5],[1.26,1.3],[1.52,1.15],[1.78,1.22],[1.9,1.5],[1.86,1.8],[1.5,1.88]],{f:DARK})},
  halb(G){mitZahl(G,"aabaabaab",{a:1.5,b:2.5},["","1","2½"])},
  dampf(G){becken(G,"aabaabaab",{a:1,b:1},{dampf:"a"})},
  oel(G){becken(G,"aaaaaaaaa",{a:2});G.re(.05,1.2,2.9,.95,{f:"#efefef"});G.po(welle(.05,1.2,2.9,.08,3),{s:"#9a9a9a",w:.08,open:1});G.po(welle(.05,2.2,2.9,.08,3),{s:"#6f6f6f",w:.08,open:1});for(const[x,y,r]of[[.5,1.65,.13],[1.3,1.8,.1],[1.75,1.55,.12],[2.45,1.75,.13]])G.ci(x,y,r,{s:"#9a9a9a",w:.06})},

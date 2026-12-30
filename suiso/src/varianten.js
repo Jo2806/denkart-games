@@ -42,12 +42,13 @@ function geo(p,bare){const n=p.n;if(p.mode==="waben"){const w=2*n-1,k=bare?0:.85
 const dimOf=p=>{const g=p.g0||(p.g0=geo(p));return[g.W,g.H]};
 // Left upper corner of a cell
 const cellXY=(p,i,g)=>{g=g||p.g0||(p.g0=geo(p));const c=p.C[i];return g.hx?[g.ox+c.x/2,g.oy+c.y*.866]:[g.ox+c.x,g.oy+c.y]};
+// e: [x1, y1, x2, y2] lines where the water touches a rock of the same tank, so its edge is closed there too (Jo, 2026-12-30)
 // Water of one tank as one shape: a light tint that fades only a little towards the bottom (Jo, 2026-12-30), below a wavy surface. cs: [{x, y, h: height of the surface in the cell, top}]
 const TINT=d=>.34-.1*Math.min(1,d/5);
 function pool(cs,hx,col,cl,mini){const id="wg"+(++uid),y0=Math.min(...cs.map(c=>c.y));let d="",w="";
-  for(const{x,y,h,top}of cs){const X=wf(x),b=hx?"V"+wf(y+.866)+"L"+wf(x+.5)+" "+wf(y+1.1547)+"L"+X+" "+wf(y+.866)+"Z":"V"+wf(y+1.002)+"H"+X+"Z";
+  for(const{x,y,h,top,e}of cs){for(const[a,b,c,z]of e||[])w+="M"+wf(x+a)+" "+wf(y+Math.max(b,top?h:0))+"L"+wf(x+c)+" "+wf(y+z);const X=wf(x),b=hx?"V"+wf(y+.866)+"L"+wf(x+.5)+" "+wf(y+1.1547)+"L"+X+" "+wf(y+.866)+"Z":"V"+wf(y+1.002)+"H"+X+"Z";
     if(top){const q="M"+X+" "+wf(y+h)+"q.25-.11 .5 0t.5 0";d+=q+b;w+=q}else d+=hx?"M"+X+" "+wf(y+.2887)+"L"+wf(x+.5)+" "+wf(y)+"L"+wf(x+1)+" "+wf(y+.2887)+b:"M"+X+" "+wf(y-.002)+"h1.002"+b}
-  return'<g class="'+cl+'"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+wf(y0)+'" y2="'+wf(y0+5)+'">'+[0,1,2,3,4,5].map(i=>'<stop offset="'+i/5+'" stop-color="'+col+'" stop-opacity="'+wf(TINT(i))+'"/>').join("")+'</linearGradient><path d="'+d+'" fill="url(#'+id+')"/><path d="'+w+'" fill="none" stroke="'+col+'" stroke-width="'+(mini?.11:.075)+'"/></g>'}
+  return'<g class="'+cl+'"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+wf(y0)+'" y2="'+wf(y0+5)+'">'+[0,1,2,3,4,5].map(i=>'<stop offset="'+i/5+'" stop-color="'+col+'" stop-opacity="'+wf(TINT(i))+'"/>').join("")+'</linearGradient><path d="'+d+'" fill="url(#'+id+')"/><path d="'+w+'" fill="none" stroke="'+col+'" stroke-width="'+(mini?.11:.075)+'" stroke-linecap="round"/></g>'}
 // Oil: bubbles on top of its tint, so the colour is not the only difference
 const oilB=(x,y,top,m)=>(top?[[.28,.56,.06],[.7,.66,.08],[.4,.84,.05]]:[[.68,.18,.055],[.28,.36,.075],[.72,.58,.065],[.35,.8,.055]]).map(([a,b,r])=>'<circle cx="'+wf(x+a)+'" cy="'+wf(y+b)+'" r="'+r*(m?1.2:1)+'" fill="none" stroke="var(--wso)" stroke-width="'+(m?.06:.04)+'"/>').join("");
 // Steam: curls that rise; low = this is its lower edge
@@ -60,6 +61,8 @@ function pipeG(x,y,m){const id="wg"+(++uid),k=m?1.45:1,b=(x,w,h,r)=>'<rect x="'+
   return'<g transform="translate('+wf(x)+" "+wf(y)+") scale("+k+')"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-.21" y2=".21">'+[[0,"#6d7176"],[.27,"#e9ebed"],[.42,"#b9bdc1"],[.68,"#83888d"],[.9,"#54585d"],[1,"#6d7176"]].map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join("")+"</linearGradient>"+
     b(0,.66,.125,0)+(m?"":'<path d="M-.22-.12V.12M.22-.12V.12" stroke="#33363a" stroke-opacity=".35" stroke-width=".02"/>')+b(-.33,.1,.2,.03)+b(.33,.1,.2,.03)+b(0,.17,.185,.03)+(m?"":'<g fill="#3d4145"><circle cy="-.115" r=".028"/><circle cy=".115" r=".028"/></g>')+"</g>"}
 const SQE=[[1,0,1,1],[0,0,0,1],[0,1,1,1],[0,0,1,0]],HXE=[[1,.2887,1,.866],[0,.2887,0,.866],[1,.866,.5,1.1547],[0,.866,.5,1.1547],[.5,0,1,.2887],[.5,0,0,.2887]],HX6="M.5 0L1 .2887V.866L.5 1.1547L0 .866V.2887Z";
+// Sides of a wet cell that touch a rock without a wall between; the upper one not where the surface is
+const rockE=(p,i,top)=>p.rock.size?p.C[i].n.flatMap((q,k)=>q!=null&&p.rock.has(q)&&p.C[q].w===p.C[i].w&&!(top&&k===3)?[SQE[k]]:[]):[];
 // Where the number of a line stands: its place, and the direction in which its line runs into the board
 function edgeOf(p,l){const g=p.g0||(p.g0=geo(p)),C=p.C;if(!g.hx)return l.k==="r"?[g.ox-.44,g.oy+C[l.c[0]].y+.5,1,0]:[g.ox+C[l.c[0]].x+.5,g.oy-.44,0,1];
   const c=l.c.reduce((a,b)=>l.k==="r"?C[b].x<C[a].x?b:a:l.k==="d"===C[b].y>C[a].y?b:a),[x,y]=cellXY(p,c);return l.k==="r"?[x-.42,y+.577,1,0]:l.k==="d"?[x+.98,y+1.41,-.5,-.866]:[x+.98,y-.256,-.5,.866]}
@@ -71,7 +74,7 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
   const A={},O={};C.forEach((c,i)=>{const[x,y]=xy(i),v=val[i],t=p.T[c.t],cy=y+(hx?.577:.5);
     if(p.rock.has(i))s+=stone(x,y);
     else if(t.gas){if(v===2)s+=steam(x,y,!has(c.t,c.y+1,z=>z===2),mini);else if(!mini&&c.y===t.y0&&!t.c.some(j=>C[j].y===c.y&&C[j].x<c.x))s+='<path d="M'+wf(x+.2)+" "+wf(y+.4)+'v-.22m-.09 .09l.09-.09l.09 .09" fill="none" stroke="var(--wst)" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>'}
-    else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV)});
+    else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV),e:rockE(p,i,!has(c.t,c.y-1,wetV))});
     else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top});over+=oilB(x,y,top,mini)}
     if(v===0&&!done&&!mini)over+=X_(x+.5,cy);
     c.n.forEach((q,k)=>{if(q!=null&&(C[q].w===c.w||q<i))return;const e=(hx?HXE:SQE)[k];wl+="M"+wf(x+e[0])+" "+wf(y+e[1])+"L"+wf(x+e[2])+" "+wf(y+e[3])});
