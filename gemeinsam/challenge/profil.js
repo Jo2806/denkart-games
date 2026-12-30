@@ -31,6 +31,7 @@
       if(k==="rm"||k==="bl"){return askF(k,i,()=>{alter(k,i);re()},re)}
       if(k==="ub"){const f=frs();delete f[i].b;f[i].u=Date.now();frSet(f);inbox(true);paint()}},null,"pg pfp");
     b.setAttribute("aria-labelledby","pft");b.addEventListener("click",e=>{if(!e.target.closest(".pfm,.pfd"))off()},true);b.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();if(!off())close()}};paint();
+    const mn=b.querySelector("main");mn.addEventListener("scroll",()=>mn.style.setProperty("--o",Math.max(0,1-mn.scrollTop/24)),{passive:true});
     const w=box,again=()=>{if(box===w&&!ren&&!gre&&!own&&!box.querySelector(".pfm")){keep(...load());paint()}};looks().then(y=>{if(y&&box===w)again()});PAINT=again}
   // The five series as tabs. A tap on a picture chooses it and leads back
   const SN={personen:$t("Personen##Bilderserie"),lustig:$t("Lustig##Bilderserie"),tiere:$t("Tiere##Bilderserie"),monster:$t("Monster##Bilderserie"),figuren:$t("Figuren##Bilderserie")};

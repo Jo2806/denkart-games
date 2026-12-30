@@ -18,6 +18,7 @@
     others=M=>Object.values(M).reduce((s,e)=>cnt(s,e.c,1),{}),
     local=()=>{const c={};for(const k of keys()){const t=kind(k);if(t==="n")c[k]=num(ls.get(k));else if(t==="du"){const o=obj(k);c[k]={w:num(o.w),l:num(o.l)}}else if(t==="st"){const o=obj(k);if(o.a)c[k]={a:o.a,o:o.o||{},w:o.w||{},ow:o.ow||{}}}}return c},
     own=()=>cnt(local(),others(obj("gv-m")),-1),
+    // <only the start page>
     // ---- Lists: joined, sorted like hsAdd() in the games, 20 places
     byT=(a,b)=>a.t-b.t,byK=k=>/^zl-/.test(k)?(a,b)=>a.x!==undefined?b.x-a.x||a.k-b.k:a.t-b.t:/^sv-hs-duel/.test(k)?(a,b)=>a.s-b.s||a.t-b.t:byT,byW=q=>/^zeit:/.test(q)?(a,b)=>b.n-a.n||a.r-b.r:/^(rueck|letzte):/.test(q)?byT:(a,b)=>a.r-b.r||a.t-b.t,
     uni=(a,b,f)=>{const h=new Set;return[...a||[],...b||[]].filter(e=>{const q=js(e);return e&&!h.has(q)&&h.add(q)}).sort((x,y)=>f(x,y)||num(x.d)-num(y.d)||(js(x)<js(y)?-1:1)).slice(0,20)},
@@ -26,8 +27,10 @@
     // Days solved; the series counts back from the last day, a longer one that a device still knows stays
     days=(a,b)=>{if(!a||!b)return a||b;const d=map2(a.d,b.d,(x,y)=>x&&y?hi(x,y):x||y),K=Object.keys(d).sort(),last=K[K.length-1]||"";let n=0;for(let t=last;t&&d[t];n++){const p=new Date(t+"T12:00:00");p.setDate(p.getDate()-1);t=p.getFullYear()+"-"+String(p.getMonth()+1).padStart(2,"0")+"-"+String(p.getDate()).padStart(2,"0")}
       for(const o of[a,b])if(o.last===last)n=Math.max(n,num(o.streak));return Object.assign({},hi(a,b),{d,last,streak:n})},
+    // </only the start page>
     // ---- Challenges and friends
     idx=e=>Object.assign({c:e.c,k:e.k,me:e.me,s:e.s},e.h?{h:e.h}:{},e.x?{x:1}:{},e.z?{z:1}:{},e.d?{d:1}:{},e.g||e.G?{G:1}:{}),
+    // <only the start page>
     chl=(a,b)=>{const m=new Map(a.map(e=>[e.c,e]));for(const f of b||[]){if(!f||!f.c||!f.s)continue;const e=m.get(f.c);if(!e){m.set(f.c,f);continue}if(e.k!==f.k){if(f.k&&(!e.k||f.me<e.me))m.set(f.c,f);continue}
         const n=Object.assign({},e),w=num(f.s.now)>num(e.s.now)?f:e;n.s=w.s;if(w.x)n.x=1;else delete n.x;if(f.z)n.z=1;if(f.d&&!open(n))n.d=1;if(f.G&&!e.g)n.G=1;if(f.h)n.h=f.h;m.set(f.c,n)}return[...m.values()].sort((p,q)=>p.s.start-q.s.start).slice(-60)},
     // What was changed later counts, by equal times the same choice on every device
@@ -36,6 +39,7 @@
     evm=(a,b)=>map2(a,b,(x,y)=>{if(!x||!y)return x||y;const o=Object.assign({},hi(x,y));for(const k of["o","r","x"])if(x[k]||y[k])o[k]=1;if(x.to||y.to)o.to=[...new Set([...x.to||[],...y.to||[]])].sort();o.f=x.f||y.f||"";return o}),
     // The same challenge under two IDs (both devices took part, before they were connected): the better place counts
     stm=(a,b)=>map2(a,b,(x,y)=>!x||!y?x||y:x.i!==y.i?x.i<y.i?x:y:hi(x,y)),dxm=(a,b)=>map2(a,b,(x,y)=>[...new Set([...x||[],...y||[]])].sort()),
+    // </only the start page>
     // ---- The data of this device, as the others get it
     lists=()=>{const o={};for(const k of keys()){const t=kind(k);if(t==="l"){const a=arr(k);if(a.length)o[k]=a}else if(t==="L"){const h=obj(k);for(const q in h)if(Array.isArray(h[q])&&h[q].length)o[k+"|"+q]=h[q]}}return o},
     build=(first)=>{const d=obj("gv-d"),n=Date.now(),L=lists(),x=obj("gv-x"),T=obj("gv-t");let y=false;
@@ -44,6 +48,7 @@
       const c=own(),h=mark(js(c)),me=obj("gv-n");if(me.h!==h){me.h=h;me.n=num(me.n)+1;ls.set("gv-n",js(me))}
       const B={f:1,n:me.n,c,m:obj("gv-m"),x,t:T,l:L,b:{},d:{},ch:{ids:[ls.get("ch-id"),...arr("gv-i")].filter(Boolean),p:selfs(),l:load().map(idx),st:kept(),ev:evs(),dx:obj("ch-dx"),fr:frs()}};delete B.ch.st[""];
       for(const k of keys()){const t=kind(k);if(t==="b"&&num(ls.get(k)))B.b[k]=num(ls.get(k));if(/^[dDR]$/.test(t)&&ls.get(k))B.d[k]=obj(k)}return B},
+    // <only the start page>
     // Joins the data of the others with what is here. Answer: {key: new value}, nothing is stored yet
     merge=(blobs,me)=>{const O={},put=(k,v)=>{v=typeof v==="string"?v:js(v);if(v!==(ls.get(k)||""))O[k]=v},L=Object.values(blobs).filter(b=>b&&b.f&&b.c),M=obj("gv-m"),C=own();
       for(const i in blobs){const b=blobs[i];if(!b||!b.c)continue;for(const[k,e]of[[i,{n:b.n,c:b.c}],...Object.entries(b.m||{})])if(k!==me&&e&&(!M[k]||num(M[k].n)<num(e.n)))M[k]={n:e.n,c:e.c}}
@@ -62,14 +67,20 @@
       if(Object.keys(st).length)put("ch-st",st);if(Object.keys(ev).length)put("ch-ev",ev);if(Object.keys(dx).length)put("ch-dx",dx);if(l.length)put("ch-l",l);if(Object.keys(fr).length||ls.get("ch-fr"))put("ch-fr",fr);return O},
     // All or nothing: with a full memory everything stays as it was
     store=O=>{const old={};try{for(const k in O){old[k]=localStorage.getItem(k);localStorage.setItem(k,O[k])}return true}catch(e){for(const k in old)try{old[k]==null?localStorage.removeItem(k):localStorage.setItem(k,old[k])}catch(e){}return false}},
+    // </only the start page>
     // ---- Packed for the way: "z" + base64
     b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},
     pack=async o=>{const s=js(o);if(typeof CompressionStream==="undefined")return"j"+s;return"z"+b64(new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()))},
+    // <only the start page>
     unpack=async s=>{try{return JSON.parse(s[0]==="j"?s.slice(1):await new Response(new Blob([Uint8Array.from(atob(s.slice(1)),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text())}catch(e){return null}},
+    // </only the start page>
     // ---- Device and group
     A62="23456789ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz",dev=()=>{const d=obj("gv-d");if(!d.i){d.i=[...crypto.getRandomValues(new Uint32Array(16))].map(x=>A62[x%A62.length]).join("");ls.set("gv-d",js(d))}return d},save=o=>{const d=Object.assign(dev(),o);ls.set("gv-d",js(d));return d},on=()=>!!obj("gv-d").gid,
+    // <only the start page>
     what=()=>{const u=navigator.userAgent;return/iPad/.test(u)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1?"iPad":/iPhone|iPod/.test(u)?"iPhone":/Android/.test(u)?/Mobile/.test(u)?$t("Android-Handy"):$t("Android-Tablet"):$t("Computer")},
+    // </only the start page>
     call=(p,b)=>{const d=dev();return api("g/"+p,Object.assign(d.gid?{gid:d.gid,tok:d.tok}:{},b))},
+    // <only the start page>
     // Leaves the group here. What came together stays, and gv-m too: whoever connects again later is not counted twice
     quit=()=>{const d=dev();delete d.gid;delete d.tok;delete d.dv;delete d.h;delete d.H;delete d.z;ls.set("gv-d",js(d));ls.set("ch-pa","")},
     after=()=>{usr();badge();own1();if(PAINT)PAINT()},own1=()=>frSet(frs());

@@ -972,6 +972,7 @@ html.ch-nt :is(#hi,.k.hk),html.ch-nc #ck{opacity:.3!important;filter:grayscale(1
 /* Questions that say what goes and what stays */
 .xdw{list-style:none;margin:16px 0 0;padding:0;text-align:left}.xdw li{display:flex;gap:12px;padding:12px 2px;border-top:1px solid var(--lq)}.xdw svg{margin-top:1px;color:var(--di)}.xdw b,.xdw span{display:block;overflow-wrap:anywhere}.xdw b{font-size:15.5px;font-weight:650;line-height:1.35}.xdw span{margin-top:2px;font-size:14px;line-height:1.42;color:var(--di)}.xdw .xdk svg{color:var(--g)}.xdw .xdr svg{color:#e39a94}.lt .xdw .xdr svg{color:#a83526}.hc .xdw .xdr svg{color:color-mix(in srgb,var(--x) 35%,#d8301c)}.chd .xdn{margin:4px 0 0;padding-top:14px;border-top:1px solid var(--lq);font-size:14.5px;font-weight:650;color:var(--x)}
 @media(max-height:600px){.xdw{margin-top:10px}.xdw li{padding:7px 2px}.xdw span{margin-top:0;font-size:13.5px;line-height:1.35}.chd .xdn{margin-top:0;padding-top:9px}.xdn+.cha{margin-top:12px}}
+
 /* ---- End of the challenge ---- */
 </style>
 <script>
@@ -1602,7 +1603,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.54";
+const APP_VER="2026-12-30.55";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -3225,6 +3226,50 @@ var CHL=(()=>{const CUR="tentai",SRV="https://challenge.logitopia.workers.dev",M
       +'<div class="tb">'+[["",$t("Offen"),V.length+g.length+o.length],["did",$t("Gespielt"),did.length],["st",$t("Statistik")]].map(([i,t,n])=>'<button data-k="tab" data-v="'+i+'" aria-pressed="'+((k.tb||"")===i)+'">'+t+(n==null?"":"<i>"+n+"</i>")+"</button>").join("")+'</div><div class="cko'+(V.length+g.length&&(o.length||!g.length)?" ck2":"")+'"'+(k.tb?" hidden":"")+">"
       +(V.length?sec("inv",$t("Einladungen"),V,V.map(i=>{const s=i.s,f=frs()[i.f];return'<div class="che run inv"><button data-k="inv" data-v="'+i.c+'" aria-label="'+esc(gname(s)+", "+what(s))+'"></button>'+tm(s.start,s.until?"<small>"+$t("bis {zeit}",{zeit:same(s.start,s.until)?tc(s.until):dy(s.until)||tc(s.until)})+"</small>":"")+pic(s)+name(s)+'<small class="z sl">'+two2(s,1)+'</small><small class="by"><span>'+$t("von {name}",{name:"<b>"+esc(f&&f.a||s.host)+"</b>"})+"</span></small></div>"}).join("")):"")
       +(g.length?sec("run",$t("Wartet auf dich"),g,g.map(e=>row(e,1)).join("")):"")+(o.length||!g.length?sec("open",$t("Kommt noch"),o,o.map(e=>row(e)).join("")||'<p class="no">'+$t("Wähle ein Spiel und lade jemanden ein.")+"</p>"):"")+'<button class="cde" data-k="code">'+S(I.tick,20)+$t("Code eingeben")+'</button></div><div class="ckd"'+(k.tb==="did"?"":" hidden")+">"+(z.length&&!ls.get("ch-dl")?'<p class="dlh">'+S('<path d="M19 12H5m6-6l-6 6 6 6"/>',16,2.2)+$t("Zum Löschen nach links schieben")+"</p>":"")+(did.map(e=>old(e)).join("")||'<p class="no">'+$t("Du hast noch keine Challenge gespielt.")+"</p>")+(pass.length?sec("pass",$t("Nicht teilgenommen"),pass,pass.map(e=>old(e,1)).join("")):"")+(off.length?sec("off",$t("Abgesagt"),off,off.map(e=>old(e,1)).join("")):"")+'</div><div class="cks"'+(k.tb==="st"?">"+stats(k):" hidden>")+'</div></div><i class="sb"><u></u></i>';if(ud)k.append(ud);k.scrollTop=y;bar1(k);cnt();fit(k)}
+  const SXP={"sudoku":"sd-","bruecken":"hb-","tsunagi":"ts-","akari":"ar-","bitto":"bt-","denki":"sk-","gattai":"gt-","hanjie":"hj-","kagami":"kg-","kakurasu":"gw-","kakuro":"kk-","kazu":"zl-","keiro":"ke-","meirei":"mr-","michi":"mi-","paketto":"pk-","senro":"sn-","skyline":"sl-","schiffe":"sv-","wordle":"wq-","shiki":"sh-","slitherlink":"rw-","tentai":"tn-","to":"to-","suiso":"ws-","kaiten":"kt-","karamari":"km-","takuzu":"tk-"};
+  // ---- "Meine Geräte" (Jo's wish, 2026-12-30): one person on several devices without an account. From gemeinsam/challenge/geraete.js; how it works: challenge.md, "Connected devices" ----
+  // gv-d: {i: this device, gid, tok: its group on the server, h: mark of the data sent last, H: {device: mark of the data known}, dv: [{i, n, t}] all devices, ok: last sync, z: lists that had entries}; without gid: not connected, i stays
+  // gv-m: {device: {n: number, c: counters}} of the others, already added to the counters of this device. gv-n: {n, h} number of the own counters. gv-x: {list: when it was deleted}. gv-t: {key: [value, when changed]}
+  // Counting twice is not possible: own counters = what is stored here minus gv-m, and everybody passes on the counters of each device by itself
+  (()=>{const P3=Object.values(SXP),num=v=>+v||0,PL=["n","p","k","s","w","v","y"],js=JSON.stringify,has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),hi=(a,b)=>js(a)>=js(b)?a:b,
+    // Mark of a text (cyrb53)
+    mark=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)},
+    // What a key of a game holds: st statistics, n counter, du duels won and lost, b best time, l high scores, L all high scores of Wordle and Kalkule, d daily puzzles, D word of the day, R its series
+    kind=k=>{if(!P3.includes(k.slice(0,3)))return"";const r=k.slice(3),w=/^(wq|sh)-/.test(k);if(r==="stat")return"st";if(/^n-/.test(r))return"n";if(/^duel3?-/.test(r))return"du";if(/^b-/.test(r))return"b";if(/^hs-/.test(r)&&k!=="sv-hs-m")return"l";if(r==="daily")return"d";if(w&&r==="hs")return"L";if(w&&/^day(-..)?$/.test(r))return"D";if(w&&/^ser(-..)?$/.test(r))return"R";return""},
+    keys=()=>{const a=[];for(let i=0;i<localStorage.length;i++)a.push(localStorage.key(i));return a.sort()},
+    wk0=()=>{const d=new Date;return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)-60},
+    // ---- Counters: s = 1 adds, s = -1 takes away. Shortest, longest and best are not added, so nothing is taken away there
+    rec=(a,b,s)=>{const o=Object.assign({},a);for(const f of PL)if(a[f]||b[f])o[f]=Math.max(0,num(a[f])+s*num(b[f]));if(s>0){if(a.l||b.l)o.l=Math.min(a.l||1/0,b.l||1/0);for(const f of["h","x"])if(a[f]||b[f])o[f]=Math.max(a[f]||0,b[f]||0)}
+      if(a.r||b.r){o.r={};for(const q of new Set([...Object.keys(a.r||{}),...Object.keys(b.r||{})])){const v=num((a.r||{})[q])+s*num((b.r||{})[q]);if(v>0)o.r[q]=v}}return o},
+    map2=(a,b,f)=>{const o={};for(const q of[...new Set([...Object.keys(a||{}),...Object.keys(b||{})])].sort()){const v=f((a||{})[q],(b||{})[q],q);if(v!==undefined)o[q]=v}return o},
+    recs=(a,b,s)=>map2(a,b,(x,y)=>{const r=rec(x||{n:0,p:0,k:0,s:0},y||{},s);return r.n>0?r:undefined}),nums=(a,b,s)=>map2(a,b,(x,y)=>{const v=num(x)+s*num(y);return v>0?v:undefined}),
+    cnt=(a,b,s)=>map2(a,b,(x,y,k)=>{const t=kind(k);if(t==="n")return num(x)+s*num(y)||undefined;if(t==="du")return nums(x,y,s);x=x||{};y=y||{};return{a:recs(x.a,y.a,s),o:recs(x.o,y.o,s),w:nums(x.w,y.w,s),ow:nums(x.ow,y.ow,s)}}),
+    others=M=>Object.values(M).reduce((s,e)=>cnt(s,e.c,1),{}),
+    local=()=>{const c={};for(const k of keys()){const t=kind(k);if(t==="n")c[k]=num(ls.get(k));else if(t==="du"){const o=obj(k);c[k]={w:num(o.w),l:num(o.l)}}else if(t==="st"){const o=obj(k);if(o.a)c[k]={a:o.a,o:o.o||{},w:o.w||{},ow:o.ow||{}}}}return c},
+    own=()=>cnt(local(),others(obj("gv-m")),-1),
+    // ---- Challenges and friends
+    idx=e=>Object.assign({c:e.c,k:e.k,me:e.me,s:e.s},e.h?{h:e.h}:{},e.x?{x:1}:{},e.z?{z:1}:{},e.d?{d:1}:{},e.g||e.G?{G:1}:{}),
+    // ---- The data of this device, as the others get it
+    lists=()=>{const o={};for(const k of keys()){const t=kind(k);if(t==="l"){const a=arr(k);if(a.length)o[k]=a}else if(t==="L"){const h=obj(k);for(const q in h)if(Array.isArray(h[q])&&h[q].length)o[k+"|"+q]=h[q]}}return o},
+    build=(first)=>{const d=obj("gv-d"),n=Date.now(),L=lists(),x=obj("gv-x"),T=obj("gv-t");let y=false;
+      for(const k of d.z||[])if(!L[k]&&!(x[k]>num(d.ok))){x[k]=n;y=true}if(y)ls.set("gv-x",js(x));
+      for(const k of["ch-name","ch-av"]){const v=ls.get(k)||"";if(!T[k]||T[k][0]!==v)T[k]=[v,first?1:v||T[k]?n:0]}ls.set("gv-t",js(T));
+      const c=own(),h=mark(js(c)),me=obj("gv-n");if(me.h!==h){me.h=h;me.n=num(me.n)+1;ls.set("gv-n",js(me))}
+      const B={f:1,n:me.n,c,m:obj("gv-m"),x,t:T,l:L,b:{},d:{},ch:{ids:[ls.get("ch-id"),...arr("gv-i")].filter(Boolean),p:selfs(),l:load().map(idx),st:kept(),ev:evs(),dx:obj("ch-dx"),fr:frs()}};delete B.ch.st[""];
+      for(const k of keys()){const t=kind(k);if(t==="b"&&num(ls.get(k)))B.b[k]=num(ls.get(k));if(/^[dDR]$/.test(t)&&ls.get(k))B.d[k]=obj(k)}return B},
+    // ---- Packed for the way: "z" + base64
+    b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},
+    pack=async o=>{const s=js(o);if(typeof CompressionStream==="undefined")return"j"+s;return"z"+b64(new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()))},
+    // ---- Device and group
+    A62="23456789ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz",dev=()=>{const d=obj("gv-d");if(!d.i){d.i=[...crypto.getRandomValues(new Uint32Array(16))].map(x=>A62[x%A62.length]).join("");ls.set("gv-d",js(d))}return d},save=o=>{const d=Object.assign(dev(),o);ls.set("gv-d",js(d));return d},on=()=>!!obj("gv-d").gid,
+    call=(p,b)=>{const d=dev();return api("g/"+p,Object.assign(d.gid?{gid:d.gid,tok:d.tok}:{},b))},
+    // ---- In a game (Jo, 2026-12-30): a solved puzzle goes to the other devices at once. It only sends; what the others have done is taken in on the start page.
+    // From gemeinsam/challenge/geraete-spiel.js, it goes on where geraete.js stops ("only the start page"). STAT writes <letters>stat at the end of every game, so that is what is watched
+    KEY=typeof SX==="undefined"?"":SX.p+"stat";let seen=ls.get(KEY),due=0,busy=false;
+  const post=async()=>{busy=true;due=Date.now()+3e4;try{const v=ls.get(KEY),d=dev(),B=build(),h=mark(js(B)),o=h===d.h?{}:await call("sync",{have:d.H||{},h,b:await pack(B)});if(o.error&&o.error!=="gone")return;if(!o.error&&obj("gv-d").gid===d.gid)save({h});seen=v;due=0}catch(e){}finally{busy=false}};
+  // A moment later, then the high scores are written too. Without a connection again every half a minute, and at the latest on the start page
+  if(KEY&&SRV){setInterval(()=>{if(busy||!on()||ls.get(KEY)===seen)return;if(!due)due=Date.now()+1200;else if(Date.now()>=due)post()},600);
+    document.addEventListener("visibilitychange",()=>{if(document.hidden&&!busy&&on()&&ls.get(KEY)!==seen)post()})}})();
   // A long variant gets smaller letters; when that is not enough, the name of the game too (Jo). The period likewise
   const fit=k=>{k.fw=k.clientWidth;if(k.tb==="st")xfit(k);const T=k.querySelector(".tb"),tb=T?[...T.children]:[];tb.forEach(b=>b.style.fontSize="");for(let z=16.5;z>11&&tb.some(b=>b.scrollWidth>b.clientWidth);)tb.forEach(b=>b.style.fontSize=(z-.5)+"px"),z-=.5;k.querySelectorAll(".che .tm>*").forEach(b=>{b.style.fontSize="";for(let z=parseFloat(getComputedStyle(b).fontSize);b.scrollWidth>b.clientWidth&&z>9;)b.style.fontSize=(z-=.5)+"px"});k.querySelectorAll(".che .z").forEach(b=>{b.style.fontSize=b.style.gap="";if(b.scrollWidth>b.clientWidth)b.style.gap="7px";for(let z=12.5;b.scrollWidth>b.clientWidth&&z>=10;z-=.5)b.style.fontSize=z+"px"});k.querySelectorAll(".che .t").forEach(b=>{const u=b.querySelector("u"),big=()=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width>b.getBoundingClientRect().width};b.style.fontSize="";if(u)u.style.fontSize="";for(let z=15.5;u&&big()&&z>=12.5;z-=.5)u.style.fontSize=z+"px";for(let z=u?15.5:12.5;big()&&z>=(u?11:10);z-=.5)b.style.fontSize=z+"px";if(u&&big())u.style.fontSize="10.5px"})};
   // Thin bar at the right (Jo): the phones show theirs only while scrolling. Only a sign, it cannot be dragged
