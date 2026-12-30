@@ -393,6 +393,10 @@ def main():
             if f.parent != H and str(f.relative_to(H.parent)) not in OPEN:
                 x = f.read_text()
                 bad += [f'{f.relative_to(R)}:{l}: outside $t(): {v[:110]!r}' for l, v in loose(x if '<script' not in x else scripts(x))]
+        # One version for the whole app (Jo, 2026-12-30): the start page always has the highest number
+        num = lambda f: [int(x) for x in re.findall(r'\d+', re.search(r'''const APP_VER=["']([^"']+)''', f.read_text())[1])]
+        top = num(R / 'index.html')
+        bad += [f'{f.relative_to(R)}: newer than index.html, give index.html the same APP_VER' for f in sorted(R.glob('*/*.html')) if f.stem == f.parent.name and 'const APP_VER=' in f.read_text() and num(f) > top]
         print('\n'.join(bad) or 'ok: ' + ', '.join(f'{n} {len(k)}' for n, k in seen.items()))
         sys.exit(bool(bad))
     js = (H / 'texte.js').read_text()
