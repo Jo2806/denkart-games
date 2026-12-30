@@ -902,7 +902,6 @@
  "Beenden": "終了",
  "Zur Startseite, ohne Speichern": "保存せずにスタート画面へ",
  "Die Uhr läuft dann weiter": "時計がまた動きます",
- "Bestenliste {name}##Größe": "ハイスコア {name}",
  "Neu##Eintrag": "NEW",
  "Keine Verbindung. Bitte versuch es gleich noch einmal.": "接続できません。少し待ってからもう一度お試しください。",
  "Diese Challenge gibt es nicht.": "このチャレンジは見つかりません。",
@@ -924,7 +923,6 @@
  "aufgegeben": "ギブアップ",
  "nicht beendet": "未完了",
  "spielt noch": "プレイ中",
- "Ranking der Challenge": "チャレンジの順位",
  "Dein Name": "あなたの名前",
  "Zur Challenge einladen": "チャレンジに招待",
  "Datum": "日付",
@@ -1027,7 +1025,6 @@
  "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
   "other": "開始の{n}分前と全員が終わったときに通知が届きます。アプリを閉じていても届きます。"
  },
- "Alle haben noch Zeit bis {zeit}.": "全員、{zeit}まで時間があります。",
  "Alle starten zur selben Zeit.": "全員が同時に始めます。",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "終了は開始の5分以上あとにしてください。",
  "Deine Challenge wartet auf dich": "チャレンジが待っています",
@@ -1298,5 +1295,14 @@
  "So hast du gespielt": "あなたの挑戦",
  "Lösungsweg von {name} ansehen": "{name} の解き方を見る",
  "Zurück zum Ranking": "順位表に戻る",
- "Du": "あなた"
+ "Du": "あなた",
+ "Deine Bestenliste": "あなたのハイスコア",
+ "Ranking": "ランキング",
+ "Zeit bis {zeit}": "{zeit}まで",
+ "Revanche": "リベンジ",
+ "Gleiches Spiel, gleiche Mitspieler": "同じゲーム、同じメンバー",
+ "Zur Revanche": "リベンジへ",
+ "Du hast schon eingeladen": "招待済みです",
+ "Zur Revanche von {name}": "{name}さんのリベンジへ",
+ "{name} hat schon eingeladen": "{name}さんが招待済みです"
 }

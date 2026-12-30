@@ -33,6 +33,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `…/join` | `name`, optional `av` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |
 | `…/cancel` | `token` of the host | cancelled: before the start; a flexible one also later, until another player has begun |
+| `…/again` | `token`, `code` of a new challenge | the rematch: one per challenge, the first one counts. The answer has `re` = `{c: code, by: player}` of the one that counts; also in every view for players. Replaced only when that one was called off or is over |
 | `POST /v1/me` | `id` (secret player ID, 40 characters, made by the app), optional `av` (own picture, for friends), `sub`, `title`, `body`, `lang` (push address and words for invitations), `block` (list of `pid`: their invitations are refused), `drop` (codes of invitations dealt with) | `me` = own `pid`, `push`, `invites` [{`code`, `from`, `name`, `at`}] |
 | `POST /v1/faces` | `ids` (list of `pid`, at most 40) | `faces` {`pid`: key of the picture or ""} |
 | `POST /v1/c/CODE/invite` | `token` of the host, `to` (list of `pid`) | the challenge, `invited` |

@@ -918,7 +918,6 @@
  "Beenden": "Arrêter",
  "Zur Startseite, ohne Speichern": "Vers l’accueil, sans enregistrer",
  "Die Uhr läuft dann weiter": "Le chrono reprend alors",
- "Bestenliste {name}##Größe": "Records : {name}",
  "Neu##Eintrag": "Nouveau",
  "Keine Verbindung. Bitte versuch es gleich noch einmal.": "Pas de connexion. Réessaie dans un instant.",
  "Diese Challenge gibt es nicht.": "Ce défi n’existe pas.",
@@ -940,7 +939,6 @@
  "aufgegeben": "abandon",
  "nicht beendet": "non terminé",
  "spielt noch": "joue encore",
- "Ranking der Challenge": "Classement du défi",
  "Dein Name": "Ton nom",
  "Zur Challenge einladen": "Inviter à un défi",
  "Datum": "Date",
@@ -1047,7 +1045,6 @@
   "one": "Tu reçois une notification {n} minute avant le départ et quand tout le monde a terminé, même si l’appli est fermée.",
   "other": "Tu reçois une notification {n} minutes avant le départ et quand tout le monde a terminé, même si l’appli est fermée."
  },
- "Alle haben noch Zeit bis {zeit}.": "Tout le monde a encore jusqu’à {zeit}.",
  "Alle starten zur selben Zeit.": "Tout le monde commence en même temps.",
  "Das Ende muss mindestens 5 Minuten nach dem Start liegen.": "La fin doit être au moins 5 minutes après le départ.",
  "Deine Challenge wartet auf dich": "Ton défi t’attend",
@@ -1323,5 +1320,14 @@
  "So hast du gespielt": "Ta partie",
  "Lösungsweg von {name} ansehen": "Voir comment {name} a joué",
  "Zurück zum Ranking": "Retour au classement",
- "Du": "Toi"
+ "Du": "Toi",
+ "Deine Bestenliste": "Tes records",
+ "Ranking": "Classement",
+ "Zeit bis {zeit}": "Temps jusqu’à {zeit}",
+ "Revanche": "Revanche",
+ "Gleiches Spiel, gleiche Mitspieler": "Même jeu, mêmes joueurs",
+ "Zur Revanche": "Voir la revanche",
+ "Du hast schon eingeladen": "Tu as déjà lancé l’invitation",
+ "Zur Revanche von {name}": "Revanche de {name}",
+ "{name} hat schon eingeladen": "{name} a déjà lancé l’invitation"
 }

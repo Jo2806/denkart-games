@@ -80,8 +80,10 @@ export class Challenge extends DurableObject {
     let n = 0, last = "";
     list.forEach((p, i) => { delete p._; if (p.st === "done") { const w = (c.tries ? p.n || 99 : 0) + "/" + p.t; if (w !== last) n = i + 1; last = w; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id, ...(this.re() ? { re: this.re() } : {}) } : {}) };
   }
+  // One rematch per challenge, however many ask for it (Jo, 2026-12-30): c its code, by the player who invites
+  re() { const r = this.q("SELECT v FROM c WHERE k='r'"); return r.length ? JSON.parse(r[0].v) : null; }
   pids() { return new Map(this.q("SELECT name FROM sqlite_master WHERE name='i'").length ? this.q("SELECT id,pid FROM i").map(r => [r.id, r.pid]) : []); }
   know(id, pid) { this.q("CREATE TABLE IF NOT EXISTS i(id INTEGER PRIMARY KEY, pid TEXT)"); this.q("INSERT OR IGNORE INTO i VALUES(?,?)", id, pid); }
   // Picture of a player: only stored if the app sends one, and only written when it changed
@@ -280,6 +282,15 @@ export class Challenge extends DurableObject {
         await Promise.allSettled(to.map(p => this.player(p).hear(v)));
       }
       return ok({ invited: to.length });
+    }
+    if (what === "again") { // the rematch: the first one counts, the others get its code (re). Only when that one was called off or is over a new one may take its place
+      if (me.st === "out") return err("out", 409);
+      const code = typeof b.code === "string" && /^[2-9A-Z]{6}$/.test(b.code) && b.code !== c.code ? b.code : ""; if (!code) return err("code");
+      const live = async k => { const r = await this.env.CH.get(this.env.CH.idFromName(k)).act("get", {}); return r.s === 200 && r.b.state !== "off" && r.b.state !== "over"; };
+      if (!await live(code)) return err("code");
+      const old = this.re(), free = !old || old.c !== code && !await live(old.c), is = this.re(); // somebody else may have been quicker while asking
+      if (free && (is ? is.c : "") === (old ? old.c : "")) this.q("INSERT OR REPLACE INTO c VALUES('r',?)", JSON.stringify({ c: code, by: me.id }));
+      return ok();
     }
     if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
       this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");

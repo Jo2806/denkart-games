@@ -48,6 +48,9 @@ SXS = 'const SXP=' + json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / 
 gj = re.sub(r'    // <only the start page>\n.*?(?:    // </only the start page>\n|\Z)', '', (H / 'geraete.js').read_text(), flags=re.S)
 gj = '  ' + SXS + '  ' + gj.replace('const GV=(()=>', '(()=>', 1) + (H / 'geraete-spiel.js').read_text()
 js = js.replace('/*__BILDER__*/\n', (H / 'bilder.js').read_text())
+# The picture with the fireworks: the games have it in their dialogs, the start page takes the same lines
+_d = (R / 'gemeinsam/dialoge/dialoge.js').read_text()
+CHEER = 'const cheer=(()=>{const G="var(--m)",L="var(--lq)",S="var(--bg)";\n' + _d[_d.index('  let id=0;const hero='):_d.index('  // </cheer>')] + '  return cheerPic})();'
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'
 GAME = '// ---- This game in a challenge ----'
 JA, JB = '// ---- Challenge (Jo', '// ---- End of the challenge ----\n'
@@ -69,6 +72,7 @@ for g in ['', *MODES]:
         f = R / g / f'{g}.html'
     s = f.read_text()
     code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
+    code = code.replace('/*__CHEER__*/', 'const cheer=o=>DLG.cheer(o);' if g else CHEER)
     code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', gj if g else '  ' + pj)
     s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
     # Behind everything else of the page, inside the block of the start page, in a game before the lines with CHL.game()
