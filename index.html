@@ -327,8 +327,8 @@ html.hc button:is(.hx,.mf-x,[data-sx="x"])::before{border-width:2px}
 /* The footer without boxes (Jo, 2026-12-29): the ground glows a little below a fine line that fades out to both sides. It lies behind the keys and takes no room; not while choosing games for a book, there "Alle abwählen" stands on the line */
 #home .ft{position:relative;gap:0;justify-content:center}#home .ft::before{content:"";position:absolute;z-index:0;left:-20px;right:-20px;top:-9px;bottom:-20px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ln2) 50%,transparent) top/100% 1px no-repeat,radial-gradient(ellipse 60% 100% at 50% 0,var(--tile),transparent);transition:opacity .3s}#home.dr .ft::before{opacity:0}.hc #home .ft::before{background:linear-gradient(var(--ln),var(--ln)) top/100% 2px no-repeat}
 #home .ft .gear{position:relative;border:0!important;background:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}#home .gear:active{opacity:.6}
-/* "Spielen": as large as the bar under "Challenge" and the same height (Jo's choice 8, 2026-12-30): "Entdecken" large on the left, the settings with their word on the right */
-#home .ft{padding:0 max(4px,calc(50% - 219px));justify-content:space-between}#home .ft .gear{flex:none;padding:0}#home #about{gap:14px;font-size:min(19px,5.1vw);font-weight:700;letter-spacing:-.02em}#home #gear{gap:8px;font-size:min(15.5px,4.15vw);letter-spacing:-.01em}#home #about .d4{grid-template-columns:15px 15px;gap:4.5px;margin:0 5px}#home #about .d4 i{height:15px;border-radius:4px}#home #about .d4 i:first-child{border-radius:50%}@media(max-width:349px){#home #about{gap:9px}#home #about .d4{margin:0 2px}}
+/* "Spielen": as large as the bar under "Challenge" and the same height (Jo's choice 8, 2026-12-30): "Entdecken" large on the left, the settings with their word on the right; both stand together in the middle, not at the edges (Jo, 2026-12-30) */
+#home .ft{padding:0;gap:clamp(20px,calc(35vw - 90px),62px);justify-content:center}#home .ft .gear{flex:none;padding:0}#home #about{gap:14px;font-size:min(19px,5.1vw);font-weight:700;letter-spacing:-.02em}#home #gear{gap:8px;font-size:min(15.5px,4.15vw);letter-spacing:-.01em}#home #about .d4{grid-template-columns:15px 15px;gap:4.5px;margin:0}#home #about .d4 i{height:15px;border-radius:4px}#home #about .d4 i:first-child{border-radius:50%}@media(max-width:349px){#home #about{gap:9px}}
 @media(min-width:481px){#home .ft::before{left:max(-20px,calc(50% - 340px));right:max(-20px,calc(50% - 340px));background:linear-gradient(90deg,transparent,var(--ln2) 50%,transparent) top/100% 1px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,var(--tile),transparent)}}
 .lb{position:absolute;inset:0;max-width:470px;margin:0 auto;display:flex;align-items:center}
 .alw{position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);height:30px;padding:0 16px;border:0;background:none;color:var(--gold)!important;font-size:15px!important;font-weight:600!important;white-space:nowrap}.alw::before{content:"";position:absolute;inset:-4px 0 0}
@@ -1044,7 +1044,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-30.3';
+const APP_VER='2026-12-30.4';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
