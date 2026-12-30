@@ -1312,5 +1312,12 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Vos défis communs et les statistiques contre {name}.",
  "Du kannst es zurücknehmen": "Tu peux revenir en arrière",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "Dans « Mon profil », sous « Joueurs bloqués », tu peux débloquer {name}.",
- "Das bleibt": "Ce qui reste"
+ "Das bleibt": "Ce qui reste",
+ "So hat {name} gelöst": "Comment {name} a réussi",
+ "So hat {name} gespielt": "Comment {name} a joué",
+ "So hast du gelöst": "Ta solution",
+ "So hast du gespielt": "Ta partie",
+ "Lösungsweg von {name} ansehen": "Voir comment {name} a joué",
+ "Zurück zum Ranking": "Retour au classement",
+ "Du": "Toi"
 }

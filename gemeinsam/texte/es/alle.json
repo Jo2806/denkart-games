@@ -1312,5 +1312,12 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Vuestros retos en común y las estadísticas contra {name}.",
  "Du kannst es zurücknehmen": "Puedes deshacerlo",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "En «Mi perfil», en «Jugadores bloqueados», puedes desbloquear a {name}.",
- "Das bleibt": "Se conserva"
+ "Das bleibt": "Se conserva",
+ "So hat {name} gelöst": "Así lo ha resuelto {name}",
+ "So hat {name} gespielt": "Así ha jugado {name}",
+ "So hast du gelöst": "Así lo has resuelto tú",
+ "So hast du gespielt": "Así has jugado tú",
+ "Lösungsweg von {name} ansehen": "Ver cómo ha jugado {name}",
+ "Zurück zum Ranking": "Volver a la clasificación",
+ "Du": "Tú"
 }

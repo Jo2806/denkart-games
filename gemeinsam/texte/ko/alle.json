@@ -1287,5 +1287,12 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "함께한 챌린지와 {name} 님과의 전적 통계.",
  "Du kannst es zurücknehmen": "되돌릴 수 있음",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "‘내 프로필’의 ‘차단한 플레이어’에서 {name} 님의 차단을 풀 수 있습니다.",
- "Das bleibt": "남는 것"
+ "Das bleibt": "남는 것",
+ "So hat {name} gelöst": "{name} 님의 풀이",
+ "So hat {name} gespielt": "{name} 님의 기록",
+ "So hast du gelöst": "내 풀이",
+ "So hast du gespielt": "내 기록",
+ "Lösungsweg von {name} ansehen": "{name} 님의 풀이 보기",
+ "Zurück zum Ranking": "순위로 돌아가기",
+ "Du": "나"
 }

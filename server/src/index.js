@@ -33,6 +33,8 @@ async function pidOf(id) {
 const FACE = /^[a-z]{0,12}$/; // key of a profile picture the app knows (Jo, 2026-12-30), "" = none
 // Connected devices (2026-12-30): a group of devices of one person. DEV: made by the app, one per device
 const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
+// The guesses of a player in Wordle and Kalkule (Jo, 2026-12-30): ["STERN:aapaa", ...], with several words at once their colors one after the other ("STERN:aapaa/caaaa")
+const WAY = /^[\p{L}\d?+*/=()²ー-]{1,16}:[cpahqn]{1,16}(\/[cpahqn]{1,16}){0,3}$/u, way = w => Array.isArray(w) && w.length > 0 && w.length < 25 && w.every(x => typeof x === "string" && x.length < 90 && WAY.test(x)) ? w : null;
 const err = (e, s = 400) => ({ s, b: { error: e } });
 
 export class Challenge extends DurableObject {
@@ -57,6 +59,8 @@ export class Challenge extends DurableObject {
   end(c) { return (c.until || c.start) + this.lim().close; }
   gone(c) { return (c.until || c.start) + this.lim().keep; }
   tried() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'n%'").map(r => [+r.k.slice(1), +r.v])); }
+  // Nobody sees the guesses of the others while still playing: only who has finished or given up, or when all is over
+  ways(me, over) { return me && (over || me.st !== "in") ? new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'w%'").map(r => [+r.k.slice(1), JSON.parse(r.v)])) : new Map(); }
   begun() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'g%'").map(r => [+r.k.slice(1), +r.v])); }
   who(tok) { return typeof tok === "string" && tok.length > 9 ? this.q("SELECT * FROM p WHERE tok=?", tok)[0] : null; }
 
@@ -66,10 +70,11 @@ export class Challenge extends DurableObject {
     const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
     const over = now >= end || now >= (c.until || c.start) && all.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     const nt = c.tries ? this.tried() : new Map(); // the fewest tries win (Jo, 2026-12-30), the time decides between equal ones
+    const wy = c.tries ? this.ways(me, over) : new Map();
     const rk = { done: 0, lost: 1, in: 2, up: 3 }, none = p => c.until && p.st === "in" && !bg.has(p.id) && now >= c.until;
     const fc = new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'a%'").map(r => [+r.k.slice(1), r.v]));
     const pid = me ? this.pids() : new Map(); // only for those who take part
-    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), ...(fc.has(p.id) ? { av: fc.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
+    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), ...(fc.has(p.id) ? { av: fc.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(wy.has(p.id) ? { w: wy.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
       .sort((a, b) => a._ - b._ || (c.tries && a.st === "done" ? (a.n || 99) - (b.n || 99) : 0) || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
     let n = 0, last = "";
     list.forEach((p, i) => { delete p._; if (p.st === "done") { const w = (c.tries ? p.n || 99 : 0) + "/" + p.t; if (w !== last) n = i + 1; last = w; p.rank = n; } });
@@ -302,6 +307,8 @@ export class Challenge extends DurableObject {
           this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
           if (c.tries && Number.isInteger(b.n) && b.n > 0 && b.n < 100) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "n" + me.id, String(b.n));
         }
+        const w = c.tries && way(b.w); if (w) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "w" + me.id, JSON.stringify(w));
+        me.st = "up"; // finished: this answer may already hold the guesses of the others
       }
       return ok();
     }

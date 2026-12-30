@@ -1287,5 +1287,12 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "一緒に遊んだチャレンジと、{name}との対戦統計。",
  "Du kannst es zurücknehmen": "元に戻せます",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "「プロフィール」の「ブロックしたプレイヤー」で{name}のブロックを解除できます。",
- "Das bleibt": "残るもの"
+ "Das bleibt": "残るもの",
+ "So hat {name} gelöst": "{name} の解き方",
+ "So hat {name} gespielt": "{name} の挑戦",
+ "So hast du gelöst": "あなたの解き方",
+ "So hast du gespielt": "あなたの挑戦",
+ "Lösungsweg von {name} ansehen": "{name} の解き方を見る",
+ "Zurück zum Ranking": "順位表に戻る",
+ "Du": "あなた"
 }

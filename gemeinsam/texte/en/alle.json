@@ -1312,5 +1312,12 @@
  "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Your challenges together and the statistics vs. {name}.",
  "Du kannst es zurücknehmen": "You can undo it",
  "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "Unblock {name} in “My profile” under “Blocked players”.",
- "Das bleibt": "This stays"
+ "Das bleibt": "This stays",
+ "So hat {name} gelöst": "How {name} solved it",
+ "So hat {name} gespielt": "How {name} played",
+ "So hast du gelöst": "How you solved it",
+ "So hast du gespielt": "How you played",
+ "Lösungsweg von {name} ansehen": "See how {name} played",
+ "Zurück zum Ranking": "Back to the ranking",
+ "Du": "You"
 }

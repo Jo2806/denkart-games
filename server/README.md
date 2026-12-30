@@ -39,10 +39,10 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `GET /v1/key` | | `key`, the public key for `pushManager.subscribe()` |
 | `…/push` | `token`, `sub` (PushSubscription as JSON, without it: no reminder), `lead` (minutes, 1 to 60), `title`, `body`, `offTitle`, `offBody` (words in case the challenge is called off, optional), `at` (ms, a certain time instead: "remind me again") | `push`: when the reminder is sent, 0 = never. Flexible: at the start |
 | `…/puzzle` | `token` | `puzzle`; before `puzzleAt` 425. Flexible: starts the own time, `begin` in `players` |
-| `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `n` (tries, only used with `tries`), `lost` if not solved | the ranking |
-| `…/giveup` | `token` | the ranking |
+| `…/done` | `token`, `t` (ms since the common start or the own `begin`, extra time included), `pen` (ms, the extra time for tips in it), `n` (tries, only used with `tries`), `lost` if not solved, `w` (guesses, only used with `tries`: up to 24 of the form `STERN:aapaa`) | the ranking |
+| `…/giveup` | `token`, `w` | the ranking |
 
-The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `av` (only if the app of this player sent one; an unknown key shows the first letter), `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `rank`.
+The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries` (only when set), `puzzleAt`, `state` (`wait`, `run`, `over`, `off`), `host`, `game` ..., `count`, `players` in the order of the ranking with `name`, `av` (only if the app of this player sent one; an unknown key shows the first letter), `st` (`in`, `done`, `lost`, `up`, `open` = not finished in time, `none` = not begun in time), `begin` (flexible), `t`, `n` (with `tries`), `w` (guesses, with `tries`; only for a `token` that has finished or given up, or when all is over), `rank`.
 
 Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
