@@ -1156,7 +1156,6 @@
  "mit einem Code": "con un código",
  "nennt sich {name}": "se hace llamar {name}",
  "Wähle mindestens einen Mitspieler aus.": "Elige al menos un jugador.",
- "Wirklich blockieren?": "¿Bloquear?",
  "Wir erinnern dich an den Start": "Te avisaremos del inicio",
  "Wer annimmt, steht beim nächsten Mal in deiner Liste.": "Quien acepte aparecerá en tu lista la próxima vez.",
  "Wen lädst du ein?": "¿A quién invitas?",
@@ -1298,5 +1297,17 @@
  "Morgen wieder": "Vuelve mañana",
  "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "Tu puzle del día fue en <b>{spiel}</b>. Mañana habrá uno nuevo.",
  "Dein Tagesrätsel ist da": "Tu puzle del día está listo",
- "Gratis, in einem Spiel deiner Wahl": "Gratis, en el juego que elijas"
+ "Gratis, in einem Spiel deiner Wahl": "Gratis, en el juego que elijas",
+ "{name} blockieren?": "¿Bloquear a {name}?",
+ "{name} entfernen?": "¿Quitar a {name}?",
+ "Nicht mehr in deiner Liste": "Ya no estará en tu lista",
+ "{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.": "{name} dejará de aparecer en «Mis amigos» y en la selección al invitar.",
+ "Keine Einladungen mehr": "Sin más invitaciones",
+ "Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.": "Si {name} te invita, no te enterarás. {name} no sabrá que has bloqueado.",
+ "Einladungen kommen weiter an": "Las invitaciones siguen llegando",
+ "{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.": "{name} puede seguir invitándote. Si volvéis a jugar juntos, {name} volverá a tu lista.",
+ "Eure gemeinsamen Challenges und die Statistik gegen {name}.": "Vuestros retos en común y las estadísticas contra {name}.",
+ "Du kannst es zurücknehmen": "Puedes deshacerlo",
+ "In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.": "En «Mi perfil», en «Jugadores bloqueados», puedes desbloquear a {name}.",
+ "Das bleibt": "Se conserva"
 }
