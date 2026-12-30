@@ -1,6 +1,8 @@
 {
  "Freunde leichter auswählen": "Choisir ses amis plus facilement",
  "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "Lors de l’invitation, les trois points à côté du nom ont disparu : on les touchait par erreur. Tu peux renommer, retirer et bloquer tes amis dans « Mon profil ».",
+ "Hauptmenü auf älteren iPads": "Menu principal sur les anciens iPad",
+ "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "En mode portrait, les tuiles sont désormais grandes aussi sur les anciens iPad, et la page occupe tout l’écran.",
  "Übersichtlichere Einladung": "Invitation plus claire",
  "Die Nachricht zur Challenge erklärt das Mitmachen jetzt Schritt für Schritt, und der Code steht in einer eigenen Zeile.": "Le message du défi explique maintenant pas à pas comment participer, et le code a sa propre ligne.",
  "Creator auf dem iPad": "Creator sur l’iPad",
@@ -883,5 +885,11 @@
  "Seiten reichen bis ganz nach oben": "Des pages jusqu’en haut de l’écran",
  "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "Dans « Mon profil » et les invitations, la lueur du haut ne s’arrête plus sur un bord visible.",
  "Lösungswege vergleichen": "Compare les solutions",
- "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "Dans Mot caché et Calcul caché, le classement du défi montre maintenant de petits motifs de couleurs. Touche-en un pour comparer les essais avec les tiens, dès que tu as terminé."
+ "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "Dans Mot caché et Calcul caché, le classement du défi montre maintenant de petits motifs de couleurs. Touche-en un pour comparer les essais avec les tiens, dès que tu as terminé.",
+ "Mitteilung, wenn alle fertig sind": "Une notification quand tout le monde a terminé",
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "Quand tout le monde a joué un défi, tu reçois une notification. Touche-la pour voir le classement.",
+ "Einladungen öffnen sich zuverlässiger": "Les invitations s’ouvrent mieux",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "Toucher la notification d’une invitation l’ouvre désormais aussi juste après une partie.",
+ "Gewichte: alle Möglichkeiten sichtbar": "Poids : toutes les possibilités visibles",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "Quand tu touches une somme, le panneau du bas utilise maintenant la place libre. Tu ne fais défiler que s’il y a vraiment beaucoup de possibilités."
 }

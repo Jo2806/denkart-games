@@ -1,6 +1,8 @@
 {
  "Freunde leichter auswählen": "Elegir amigos es más fácil",
  "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "Al invitar ya no aparecen los tres puntos junto al nombre, que se tocaban sin querer. Puedes cambiar el nombre, quitar y bloquear a tus amigos en «Mi perfil».",
+ "Hauptmenü auf älteren iPads": "Menú principal en iPad más antiguos",
+ "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "En vertical, las fichas ahora también son grandes en los iPad más antiguos y la página ocupa toda la pantalla.",
  "Übersichtlichere Einladung": "Invitación más clara",
  "Die Nachricht zur Challenge erklärt das Mitmachen jetzt Schritt für Schritt, und der Code steht in einer eigenen Zeile.": "El mensaje del reto explica ahora paso a paso cómo participar, y el código está en una línea aparte.",
  "Creator auf dem iPad": "Creator en el iPad",
@@ -883,5 +885,11 @@
  "Seiten reichen bis ganz nach oben": "Las páginas llegan hasta arriba",
  "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "En «Mi perfil» y en las invitaciones, el brillo de arriba ya no termina en un borde visible.",
  "Lösungswege vergleichen": "Compara cómo lo habéis resuelto",
- "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "En Palabra oculta y Cuenta oculta, la clasificación del reto muestra ahora pequeños patrones de colores. Toca uno para comparar los intentos con los tuyos en cuanto hayas terminado."
+ "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "En Palabra oculta y Cuenta oculta, la clasificación del reto muestra ahora pequeños patrones de colores. Toca uno para comparar los intentos con los tuyos en cuanto hayas terminado.",
+ "Mitteilung, wenn alle fertig sind": "Notificación cuando todos han terminado",
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "Cuando todos han jugado un reto, recibes una notificación. Tócala para ver la clasificación.",
+ "Einladungen öffnen sich zuverlässiger": "Las invitaciones se abren mejor",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "Al tocar la notificación de una invitación, ahora también se abre justo después de una partida.",
+ "Gewichte: alle Möglichkeiten sichtbar": "Pesos: todas las posibilidades a la vista",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "Al tocar una suma, el panel de abajo aprovecha ahora el espacio libre. Solo tienes que desplazarte si hay muchísimas posibilidades."
 }

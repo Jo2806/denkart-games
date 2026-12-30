@@ -1,6 +1,8 @@
 {
  "Freunde leichter auswählen": "友だちを選びやすく",
  "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "招待するとき、誤って触れやすかった名前の横の3つの点をなくしました。友だちの名前の変更、削除、ブロックは「プロフィール」でできます。",
+ "Hauptmenü auf älteren iPads": "以前のiPadのメインメニュー",
+ "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "縦向きのタイルが以前のiPadでも大きく表示され、ページが画面全体に広がるようになりました。",
  "Übersichtlichere Einladung": "招待メッセージが見やすく",
  "Die Nachricht zur Challenge erklärt das Mitmachen jetzt Schritt für Schritt, und der Code steht in einer eigenen Zeile.": "チャレンジのメッセージで参加方法を順番に説明し、コードを1行に分けました。",
  "Creator auf dem iPad": "iPadのCreator",
@@ -883,5 +885,11 @@
  "Seiten reichen bis ganz nach oben": "画面のいちばん上まで",
  "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "「プロフィール」と招待の画面で、上の光に境目が見えなくなりました。",
  "Lösungswege vergleichen": "解き方をくらべよう",
- "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "「ことば当て」と「数式当て」では、チャレンジの順位表に小さな色の模様が表示されます。自分が終わったあとにタップすると、ほかの人の回答を自分のものとくらべられます。"
+ "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "「ことば当て」と「数式当て」では、チャレンジの順位表に小さな色の模様が表示されます。自分が終わったあとにタップすると、ほかの人の回答を自分のものとくらべられます。",
+ "Mitteilung, wenn alle fertig sind": "全員が終わると通知",
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "チャレンジを全員がプレイし終わると通知が届きます。タップするとランキングが開きます。",
+ "Einladungen öffnen sich zuverlässiger": "招待が開きやすく",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "招待の通知をタップすると、プレイ直後でも招待が開くようになりました。",
+ "Gewichte: alle Möglichkeiten sichtbar": "重り：すべての組み合わせを表示",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "合計をタップすると、下のパネルが空いている場所を使って表示されます。スクロールするのは、組み合わせがとても多いときだけです。"
 }

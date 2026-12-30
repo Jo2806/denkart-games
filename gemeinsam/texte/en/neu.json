@@ -1,6 +1,8 @@
 {
  "Freunde leichter auswählen": "Easier to pick friends",
  "Beim Einladen stehen neben dem Namen keine drei Punkte mehr, die man aus Versehen trifft. Umbenennen, entfernen und blockieren kannst du Freunde in „Mein Profil“.": "When you invite, the three dots next to the name are gone, so you no longer tap them by mistake. You can rename, remove and block friends in “My profile”.",
+ "Hauptmenü auf älteren iPads": "Main menu on older iPads",
+ "Im Hochformat sind die Kacheln jetzt auch auf älteren iPads groß, und die Seite füllt den ganzen Bildschirm.": "In portrait, the tiles are now large on older iPads too, and the page fills the whole screen.",
  "Übersichtlichere Einladung": "Clearer invitation",
  "Die Nachricht zur Challenge erklärt das Mitmachen jetzt Schritt für Schritt, und der Code steht in einer eigenen Zeile.": "The challenge message now explains step by step how to join, and the code has a line of its own.",
  "Creator auf dem iPad": "Creator on the iPad",
@@ -883,5 +885,11 @@
  "Seiten reichen bis ganz nach oben": "Pages reach right to the top",
  "In „Mein Profil“ und bei den Einladungen endet der Lichtschein oben nicht mehr an einer sichtbaren Kante.": "In “My profile” and on invitations, the glow at the top no longer ends in a visible edge.",
  "Lösungswege vergleichen": "Compare how you solved it",
- "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "In Word Guess and Math Guess, the challenge ranking now shows small color patterns. Tap one to compare the guesses with yours, once you have finished yourself."
+ "Bei Wordle und Kalkule zeigt das Ranking der Challenge jetzt kleine Farbmuster. Tippe auf eines, um die Versuche mit deinen zu vergleichen, sobald du selbst fertig bist.": "In Word Guess and Math Guess, the challenge ranking now shows small color patterns. Tap one to compare the guesses with yours, once you have finished yourself.",
+ "Mitteilung, wenn alle fertig sind": "A notification when everyone has finished",
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "When everyone has played a challenge, you get a notification. Tap it to see the ranking.",
+ "Einladungen öffnen sich zuverlässiger": "Invitations open more reliably",
+ "Ein Tipp auf die Mitteilung zu einer Einladung öffnet sie jetzt auch direkt nach einem Spiel.": "Tapping the notification for an invitation now opens it right after a game, too.",
+ "Gewichte: alle Möglichkeiten sichtbar": "Weights: all possibilities visible",
+ "Tippst du auf eine Summe, nutzt das Feld unten jetzt den freien Platz. Nur bei sehr vielen Möglichkeiten scrollst du noch.": "When you tap a sum, the panel at the bottom now uses the free space. You only scroll when there are very many possibilities."
 }

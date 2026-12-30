@@ -32,7 +32,7 @@ async function pidOf(id) {
 }
 const FACE = /^[a-z]{0,12}$/; // key of a profile picture the app knows (Jo, 2026-12-30), "" = none
 // Connected devices (2026-12-30): a group of devices of one person. DEV: made by the app, one per device
-const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
+const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, ENDS = 1e6, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
 // The guesses of a player in Wordle and Kalkule (Jo, 2026-12-30): ["STERN:aapaa", ...], with several words at once their colors one after the other ("STERN:aapaa/caaaa")
 const WAY = /^[\p{L}\d?+*/=()²ー-]{1,16}:[cpahqn]{1,16}(\/[cpahqn]{1,16}){0,3}$/u, way = w => Array.isArray(w) && w.length > 0 && w.length < 25 && w.every(x => typeof x === "string" && x.length < 90 && WAY.test(x)) ? w : null;
 const err = (e, s = 400) => ({ s, b: { error: e } });
@@ -41,6 +41,7 @@ export class Challenge extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.q = (s, ...a) => ctx.storage.sql.exec(s, ...a).toArray();
+    this.seen = new Map(); // who looks at the ranking right now, only in memory
   }
   // Only an invitation makes the tables: asking for a wrong code stores nothing, and after deleting nothing is left.
   // Later columns only as new tables or with ALTER, running challenges must go on
@@ -203,19 +204,36 @@ export class Challenge extends DurableObject {
   player(pid) { return this.env.CH.get(this.env.CH.idFromName("p:" + pid)); }
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
-  async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(this.gone(c), l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
+  async plan(c) {
+    const l = this.subs(), now = Date.now(), u = c.until && now < c.until ? c.until : this.end(c), f = !c.off && this.ends().length ? Math.max(u, now) + 300 : Infinity;
+    await this.ctx.storage.setAlarm(Math.min(this.gone(c), f, l.length ? Math.max(l[0].at, now) : Infinity));
+  }
+  // "All have finished" (Jo, 2026-12-30): the phones that want to hear of it, a table of its own (f). Told once all who take part are through, and again
+  // when somebody joined later and finished too; or when the time is up and somebody never began. Not those who look at the ranking anyway, nor the last one (who)
+  ends() { return this.q("SELECT name FROM sqlite_master WHERE name='f'").length ? this.q("SELECT id,v FROM f") : []; }
+  finish(c, who) {
+    const rows = this.ends(); if (!rows.length || c.off) return;
+    const now = Date.now(), bg = this.begun(), P = this.q("SELECT id,st FROM p WHERE st<>'out'"), fin = new Set(P.filter(p => p.st !== "in").map(p => p.id)), all = fin.size === P.length;
+    const over = now >= this.end(c) || now >= (c.until || c.start) && P.every(p => p.st !== "in" || c.until && !bg.has(p.id));
+    if ((all || over) && P.length > 1 && fin.size > (c.fin || 0)) {
+      c.fin = fin.size; this.put(c); this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
+      for (const x of rows) { const i = x.id % 1000, o = JSON.parse(x.v); if (i !== who && fin.has(i) && !(now - this.seen.get(i) < 10e3)) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", ENDS + x.id, now, JSON.stringify({ e: 1, sub: o.sub, title: all ? o.et : o.ut || o.et, body: o.eb })); }
+    }
+    if (over && now >= (c.until || 0)) this.q("DELETE FROM f"); // nobody can join any more
+  }
   async alarm() {
     const c = this.c, now = Date.now(), g = c ? null : await this.ctx.storage.get("g");
     if (g) await this.box("k:" + g.rec).kDrop(); // a group nobody used for a year
     if (!c || now >= this.gone(c)) return void await this.ctx.storage.deleteAll();
+    this.finish(c);
     const due = this.subs().filter(s => s.at <= now + 500), sig = {};
     if (due.length) {
       const bg = this.begun(), last = c.until || c.start + 5 * MIN, still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id).filter(i => !bg.has(i))), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
       const send = async s => {
         const o = JSON.parse(s.v), off = !!c.off, who = s.id % 1000; let again = false;
         // Called off: the words for that; the reminder was sent already: the address only waited for this
-        if (off ? o.ot && who !== 1 && still.has(who) : !o.x && still.has(who) && now < last) {
-          const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body }, off ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
+        if (o.e ? !off : off ? o.ot && who !== 1 && still.has(who) : !o.x && still.has(who) && now < last) {
+          const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body, ...(o.e ? { k: "end" } : {}) }, off || o.e ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
           again = !x || x === 429 || x >= 500;
         }
         // After a fault two more tries. The address of the phone is kept until the start at most (flexible: until its end), in case the challenge is called off
@@ -238,6 +256,7 @@ export class Challenge extends DurableObject {
     if (me && pid) this.know(me.id, pid);
     const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
     if (me && (what === "get" || what === "join")) this.face(me.id, b.av);
+    if (me && what === "get" && b.look) this.seen.set(me.id, now);
     if (what === "get") return ok();
     if (what === "join") {
       if (me && me.st !== "out") return ok({ token: me.tok });
@@ -264,12 +283,20 @@ export class Challenge extends DurableObject {
     }
     if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
       this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
-      const dev = typeof b.dev === "string" && DEV.test(b.dev) ? b.dev : "", mine = this.q("SELECT id,v FROM s WHERE id%1000=?", me.id).map(r => ({ id: r.id, o: JSON.parse(r.v) })), had = mine.find(r => (r.o.dev || "") === dev || b.sub && r.o.sub.endpoint === b.sub.endpoint);
+      const dev = typeof b.dev === "string" && DEV.test(b.dev) ? b.dev : "", mine = this.q("SELECT id,v FROM s WHERE id%1000=? AND id<?", me.id, ENDS).map(r => ({ id: r.id, o: JSON.parse(r.v) })), had = mine.find(r => (r.o.dev || "") === dev || b.sub && r.o.sub.endpoint === b.sub.endpoint);
       let row = had ? had.id : me.id; while (!had && mine.some(r => r.id === row) && row < 1000 * MAXD) row += 1000; // one row for each device of the player
+      const et = text(b.endTitle, 80), sub = b.sub ? subOk(b.sub, this.env.PUSHTEST) : null, title = text(b.title, 80), body = text(b.body, 200);
+      if (b.sub && (!sub || !title && !et)) return err("push");
+      // endTitle, endBody: words for "all have finished", upTitle: the time is up and somebody never began
+      this.q("CREATE TABLE IF NOT EXISTS f(id INTEGER PRIMARY KEY, v TEXT)");
+      const fm = this.q("SELECT id,v FROM f WHERE id%1000=?", me.id).map(r => ({ id: r.id, o: JSON.parse(r.v) })), fh = fm.find(r => (r.o.dev || "") === dev || sub && r.o.sub.endpoint === sub.endpoint);
+      let fr = fh ? fh.id : me.id; while (!fh && fm.some(r => r.id === fr) && fr < 1000 * MAXD) fr += 1000;
+      if (!sub || et) this.q("DELETE FROM f WHERE id=?", fr);
+      if (sub && et && me.st !== "out" && !c.off && now < end) this.q("INSERT OR REPLACE INTO f VALUES(?,?)", fr, JSON.stringify({ ...(dev ? { dev } : {}), sub, et, ut: text(b.upTitle, 80), eb: text(b.endBody, 200) }));
+      if (sub && !title) { await this.plan(c); return ok({ push: 0 }); } // begun or played already: the reminder stays as it is
       this.q("DELETE FROM s WHERE id=?", row);
       let push = 0;
-      if (b.sub && me.st === "in" && !c.off) {
-        const sub = subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200); if (!sub || !title) return err("push");
+      if (sub && me.st === "in" && !c.off) {
         const lead = Math.min(60, Math.max(1, +b.lead || 5)) * (+this.env.LEADMIN || MIN);
         if (c.until) push = c.start > now ? c.start : 0; else push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
         const at = Math.round(+b.at); if (at > now && at < (c.until || c.start)) push = at; // "remind me again"
@@ -294,7 +321,7 @@ export class Challenge extends DurableObject {
       if (this.subs().length) { this.q("DELETE FROM s WHERE id%1000=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
       return ok();
     }
-    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id%1000=?", me.id); return ok(); }
+    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id%1000=?", me.id); if (this.ends().length) this.q("DELETE FROM f WHERE id%1000=?", me.id); this.finish(c, me.id); await this.plan(c); return ok(); }
     if (what === "giveup" || what === "done") {
       if (c.off) return err("off", 409);
       const from = c.until ? this.begun().get(me.id) : c.start; if (!from || now < from) return err("early", 409);
@@ -309,6 +336,7 @@ export class Challenge extends DurableObject {
         }
         const w = c.tries && way(b.w); if (w) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "w" + me.id, JSON.stringify(w));
         me.st = "up"; // finished: this answer may already hold the guesses of the others
+        if (this.ends().length) { this.finish(c, me.id); await this.plan(c); }
       }
       return ok();
     }
