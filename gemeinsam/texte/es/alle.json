@@ -1225,6 +1225,8 @@
   "one": "Reto pendiente",
   "other": "Retos pendientes"
  },
+ "Challenge absagen": "Cancelar el reto",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Alguien ya ha empezado. Ya no puedes cancelar el reto.",
  "Löschen##Eintrag": "Eliminar",
  "Rückgängig##Löschen": "Deshacer",
  "Challenge gelöscht": "Reto eliminado",

@@ -1200,6 +1200,8 @@
  "Challenges warten": {
   "other": "대기 중인 챌린지"
  },
+ "Challenge absagen": "챌린지 취소",
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "이미 시작한 사람이 있어 챌린지를 취소할 수 없습니다.",
  "Löschen##Eintrag": "삭제",
  "Rückgängig##Löschen": "실행 취소",
  "Challenge gelöscht": "챌린지를 삭제했습니다",

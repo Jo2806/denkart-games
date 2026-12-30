@@ -149,9 +149,9 @@ export class Challenge extends DurableObject {
           const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body }, off ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
           again = !x || x === 429 || x >= 500;
         }
-        // After a fault two more tries. The address of the phone is kept until the start at most, in case the challenge is called off
+        // After a fault two more tries. The address of the phone is kept until the start at most (flexible: until its end), in case the challenge is called off
         if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id);
-        else if (!this.c.off && !o.x && o.ot && Date.now() < c.start - 1e3) this.q("UPDATE s SET n=0,at=?,v=? WHERE id=?", c.start, JSON.stringify({ ...o, x: 1 }), s.id);
+        else if (!this.c.off && !o.x && o.ot && Date.now() < (c.until || c.start) - 1e3) this.q("UPDATE s SET n=0,at=?,v=? WHERE id=?", c.until || c.start, JSON.stringify({ ...o, x: 1 }), s.id);
         else if (this.c.off && !off) this.q("UPDATE s SET n=0,at=? WHERE id=?", now, s.id); // called off while the reminder was on its way
         else this.q("DELETE FROM s WHERE id=?", s.id);
       };
@@ -201,7 +201,8 @@ export class Challenge extends DurableObject {
         const lead = Math.min(60, Math.max(1, +b.lead || 5)) * (+this.env.LEADMIN || MIN);
         if (c.until) push = c.start > now ? c.start : 0; else push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
         const at = Math.round(+b.at); if (at > now && at < (c.until || c.start)) push = at; // "remind me again"
-        if (push) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push, JSON.stringify({ sub, title, body, ot: text(b.offTitle, 80), ob: text(b.offBody, 200) }));
+        const ot = text(b.offTitle, 80), only = !push && c.until > now && ot; // it runs already and no reminder is wanted: the address only waits for being called off
+        if (push || only) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push || c.until, JSON.stringify({ sub, title, body, ot, ob: text(b.offBody, 200), ...(only ? { x: 1 } : {}) }));
       }
       await this.plan(c); return ok({ push });
     }
@@ -213,9 +214,10 @@ export class Challenge extends DurableObject {
       this.q("INSERT OR IGNORE INTO c VALUES(?,?)", "g" + me.id, String(now)); // whoever has seen the puzzle can only give up. In a flexible challenge the own time starts here, once
       return ok({ puzzle: JSON.parse(this.q("SELECT v FROM c WHERE k='z'")[0].v) });
     }
-    if (what === "cancel") { // only the host, only before the start
+    if (what === "cancel") { // only the host. After the start only a flexible challenge, and only until another player has begun (Jo, 2026-12-30)
       if (me.id !== 1) return err("host", 403);
-      if (now >= c.start) return err("started", 409);
+      if (now >= c.start && (!c.until || [...this.begun().keys()].some(i => i !== me.id))) return err("started", 409);
+      if (c.until && now >= c.until) return err("over", 409);
       c.off = 1; this.put(c);
       if (this.subs().length) { this.q("DELETE FROM s WHERE id=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
       return ok();
