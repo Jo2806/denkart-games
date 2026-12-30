@@ -334,8 +334,10 @@ suiso:{n:"Wasserstand",c:8,li:v=>v==="oel"?1.5:v==="waben"?.85:.94,
   tipp:$t("Male nasse Felder aus und mach in trockene ein Kreuz."),
   draw(G,q,sol){let p=WASSER.get(q);if(!p)WASSER.set(q,p=eng("suiso").open({...q,g:q.t}));const n=q.n,hx=q.mode==="waben",two=q.mode==="oel",C=p.C,ox=hx?.85:two?1.5:.94,oy=hx?.8:ox,H=S3/2,val=p.sol,
       XY=C.map(c=>hx?[ox+c.x/2,oy+c.y*H]:[ox+c.x,oy+c.y]),nass=v=>v===1||v===2,hat=(t,y,f)=>p.T[t].c.some(i=>C[i].y===y&&f(val[i])),six=(x,y)=>[[x+.5,y],[x+1,y+.2887],[x+1,y+.866],[x+.5,y+1.1547],[x,y+.866],[x,y+.2887]];
-    if(sol)C.forEach((c,i)=>{const[x,y]=XY[i],v=val[i];if(!v)return;const gas=p.T[c.t].gas,oel=v===3,f=oel?fb(GOL,"#eeeeee"):gas?fb(VIL,"#e2e2e2"):fb("#b9d6f0","#c6c6c6"),top=!gas&&!hat(c.t,c.y-1,oel?z=>z===3:nass);
-        if(top){const h=y+(hx?.42:v===1?.5:.2);G.po([...welle(x,h,1,.07),...(hx?[[x+1,y+.866],[x+.5,y+1.1547],[x,y+.866]]:[[x+1,y+1],[x,y+1]])],{f})}else hx?G.po(six(x,y),{f}):G.re(x,y,1.01,1.01,{f});
+    if(sol)C.forEach((c,i)=>{const[x,y]=XY[i],v=val[i];if(!v)return;const gas=p.T[c.t].gas,oel=v===3,f=oel?fb(GOL,"#eeeeee"):gas?fb(VIL,"#e2e2e2"):fb("#b9d6f0","#c6c6c6"),top=!gas&&!hat(c.t,c.y-1,oel?z=>z===3:nass),
+          // Oil right above the surface of the water ends in the same wave, with a narrow gap
+          low=oel&&c.n[2]!=null&&C[c.n[2]].t===c.t&&nass(val[c.n[2]])?welle(x,y+1.12,1,.07).reverse():null;
+        if(top){const h=y+(hx?.42:v===1?.5:.2);G.po([...welle(x,h,1,.07),...(hx?[[x+1,y+.866],[x+.5,y+1.1547],[x,y+.866]]:low||[[x+1,y+1],[x,y+1]])],{f})}else hx?G.po(six(x,y),{f}):low?G.po([[x,y],[x+1,y],...low],{f}):G.re(x,y,1.01,1.01,{f});
         if(gas)for(const a of[.3,.5,.7])G.po(Array.from({length:11},(_,k)=>[x+a+.055*Math.sin(k*Math.PI/5),y+.2+k*.06]),{s:fb(VI,"#777777"),w:.035,open:1})
         else if(oel)for(const[a,b,r]of top?[[.28,.56,.06],[.7,.66,.08],[.4,.84,.05]]:[[.68,.2,.055],[.28,.38,.075],[.72,.6,.065],[.35,.82,.055]])G.ci(x+a,y+b,r,{s:fb("#b07a10","#555555"),w:.03})});
     if(hx)C.forEach((_,i)=>G.po(six(...XY[i]),{s:"#a5a5a5",w:.02}));else grid(G,ox,oy,n,n,{frame:0});
