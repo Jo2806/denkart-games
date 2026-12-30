@@ -1,5 +1,5 @@
 // ---- Report a bug or a wish (Jo, 2026-12-27): from gemeinsam/melden/, put in by einbauen.py. Do not change it here ----
-// MLD.open({v: [variant, size, level], ver: version of the page if APP_VER is not global}).
+// MLD.open({v: [variant, size, level], ver: version of the app; without it the one the start page noted (dk-ver)}).
 // Nothing is sent by the app: it opens the player's own mail program with the finished mail
 const MLD=(()=>{
   const CUR="CUR_"; // folder of the game, empty on the start page; einbauen.py puts it in
@@ -12,7 +12,7 @@ const MLD=(()=>{
   function dev(){const n=navigator,u=n.userAgent,pad=/iPad/.test(u)||n.platform==="MacIntel"&&n.maxTouchPoints>1,m=/Version\/(\d+)/.exec(u),a=/Android (\d+)/.exec(u);
     return(pad?"iPad":/iPhone/.test(u)?"iPhone":a?"Android "+a[1]:$t("Computer"))+((pad||/iPhone/.test(u))&&m?", iOS "+m[1]:"")+", "+innerWidth+"×"+innerHeight}
   function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":get("dk-thm")||"anthrazit",lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
-    const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
+    const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||get("dk-ver")||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
   const name=()=>game?DKN.n(game):$t("Allgemein");
   const mail=()=>({to:TO,s:kind==="f"?$t("Logitopia: Fehler ({g})",{g:name()}):$t("Logitopia: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
   const keep=()=>put("dk-mld",txt.trim()?JSON.stringify({kind,txt,game}):null);

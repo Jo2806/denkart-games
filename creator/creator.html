@@ -480,7 +480,7 @@ const TXT=(()=>{const L=/*SPRACHEN*/{"en":{"Der japanische Name dieses Spiels is
     fill=(s,p)=>s.replace(/##.*$/s,"").replace(/\{(\w+)\}/g,(m,k)=>p&&own(p,k)?p[k]:m),
     t=(k,p)=>{const v=get(k);return fill(typeof v==="string"?v:k,p)},
     n=(c,one,many,p)=>{const v=get(many);return fill(v&&typeof v==="object"?v[rule.select(c)]||v.other:c===1?one:many,{n:c,...p})},
-    no="script,style,svg,h1,.gs-wm,.cr,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null},
+    no="script,style,svg,h1,.gs-wm,[data-nm],[lang]",one=s=>s.replace(/\s+/g," ").trim(),put=(s,c)=>{const v=get(one(s)+(c?"##"+c:""));return typeof v==="string"?fill(v):null},
     neu=s=>own(NW,s)&&NW[s][NW[""].indexOf(lang)]||s;
   // The texts written in the HTML of the page. data-t: the element is one text together with its markup, data-tc: the part after ##
   function page(){if(lang==="de")return;document.documentElement.lang=lang;
