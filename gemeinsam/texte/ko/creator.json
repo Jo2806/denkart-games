@@ -622,5 +622,12 @@
  "Das Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.": "맨 위의 패턴이 도중에, 즉 시작과 목표 사이의 어느 줄에 나와야 합니다.",
  "Das Muster ganz oben ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind.": "맨 위의 패턴이 마스크입니다. AND는 마스크에서도 찬 칸만 남깁니다. OR는 마스크의 칸을 모두 채웁니다. XOR는 마스크에서 찬 칸만 뒤집습니다.",
  "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters.": "목표는 숫자입니다. 각 칸의 값은 위에 적혀 있습니다. 찬 칸의 값을 모두 더하면 패턴의 수가 됩니다.",
- "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "물이 칸의 절반 높이까지만 찰 수도 있습니다. 반만 찬 칸은 ½로 셉니다."
+ "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "물이 칸의 절반 높이까지만 찰 수도 있습니다. 반만 찬 칸은 ½로 셉니다.",
+ "Eigene Farben": "직접 고른 색",
+ "Dezent##Farbe": "은은하게",
+ "Kräftig##Farbe": "선명하게",
+ "Kraft der Farben": "색의 강도",
+ "Muster##Farbe": "무늬",
+ "Hintergrund##Farbe": "배경",
+ "Schrift##Farbe": "글자"
 }

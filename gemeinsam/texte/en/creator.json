@@ -638,5 +638,12 @@
  "Das Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.": "The pattern at the very top must appear along the way, in any row between start and target.",
  "Das Muster ganz oben ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind.": "The pattern at the very top is the mask. AND only leaves a cell full if it is full in the mask too. OR adds all cells of the mask. XOR inverts exactly the cells that are full in the mask.",
  "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters.": "The target is a number. Every cell has the value shown above it. Add up the values of the full cells to get the number of a pattern.",
- "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "The water can also stand halfway up a cell. A half-full cell counts ½."
+ "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "The water can also stand halfway up a cell. A half-full cell counts ½.",
+ "Eigene Farben": "Own colors",
+ "Dezent##Farbe": "Subtle",
+ "Kräftig##Farbe": "Bold",
+ "Kraft der Farben": "Strength of the colors",
+ "Muster##Farbe": "Pattern",
+ "Hintergrund##Farbe": "Background",
+ "Schrift##Farbe": "Lettering"
 }

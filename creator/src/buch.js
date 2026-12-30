@@ -76,7 +76,7 @@ function HASH(s){let h=7;for(const c of s)h=Math.imul(h,31)+c.charCodeAt(0)|0;re
 // th(game): c accent, d darker for small text, l light area, m thin frame, t headings. Light areas only: ink (Jo)
 const AKZENT={anthrazit:"#a3823a",titan:"#54708a",saphir:"#2a68b0",smaragd:"#26835f",amethyst:"#8550c0",petrol:"#15828c",espresso:"#a5622f",rubin:"#b53a58"},JEDEM=["saphir","espresso","smaragd","rubin","amethyst","petrol","anthrazit","titan"];
 let THEMA={};const GRAU={c:"#4d4d4d",d:"#3a3a3a",l:"#ebebeb",m:"#a2a2a2",t:INK};const thV=(k,F)=>({c:k,d:mixc(k,"#000000",.22),l:mixc("#ffffff",k,.1),m:mixc("#ffffff",k,.45),t:mixc(F,"#000000",.15)});
-const stil=()=>THEMA.stil||0,th=g=>{const n=stil();if(!n)return{c:INK,d:"#555555",l:"#f1f1f1",m:"#8b8b8b",t:INK};if(!BUNT)return GRAU;const f=n===4&&g?JEDEM[Math.max(0,THEMA.spiele.indexOf(g))%8]:THEMA.farbe;return thV(AKZENT[f],FARBEN[f].a)};
+const stil=()=>THEMA.stil||0,th=g=>{const n=stil();if(!n)return{c:INK,d:"#555555",l:"#f1f1f1",m:"#8b8b8b",t:INK};if(!BUNT)return GRAU;const f=n===4&&g?farbVon({farbe:JEDEM[Math.max(0,THEMA.spiele.indexOf(g))%8]}):THEMA.farbe;return thV(f.k,f.a)};
 const feldK=(G,x,y,w,h,r,T)=>{const n=stil();n===1||n===3?G.re(x+.15,y+.15,w-.3,h-.3,{f:WHITE,s:T.m,w:.3,r}):G.re(x,y,w,h,{f:T.l,r})};
 // The strip of a style: the motif of the cover, or the pattern of the game; without a game the patterns of all games side by side
 const streifen=(G,T,x,y,w,h,g)=>{if(!THEMA.muster)return ornament(G,THEMA.motiv,T,x,y,w,h);const L=g?[g]:THEMA.spiele.slice(0,8),l=h*.5,b=(w-l*(L.length-1))/L.length;L.forEach((q,i)=>muster(G,Math.max(0,THEMA.spiele.indexOf(q))%8,T,x+i*(b+l),y,b,h))};
@@ -206,6 +206,15 @@ function auto(B){const seq=[];let best=null;const t=B.umfang;B.lsMehr=0;let lo=1
   return A}
 // ---- Colours and cover ---------------------------------------------------------
 const FARBEN={anthrazit:{n:$t("Anthrazit##Farbe"),a:"#1d1e20",b:"#2b2c2f",c:"#c9b17a",t:"#f1ede4"},titan:{n:$t("Titan##Farbe"),a:"#3a3f45",b:"#4c525a",c:"#d5dbe2",t:"#ffffff"},saphir:{n:$t("Saphir##Farbe"),a:"#142640",b:"#1f3a5f",c:"#8fbbe8",t:"#f2f6fb"},smaragd:{n:$t("Smaragd##Farbe"),a:"#0f2e27",b:"#1a463b",c:"#8fd0b2",t:"#f0f7f3"},amethyst:{n:$t("Amethyst##Farbe"),a:"#2b1d3d",b:"#40305a",c:"#c5a6ea",t:"#f7f3fc"},petrol:{n:$t("Petrol##Farbe"),a:"#0c3238",b:"#164a52",c:"#7fd0d6",t:"#eef8f9"},espresso:{n:$t("Espresso##Farbe"),a:"#2e2018",b:"#463226",c:"#dcb48a",t:"#fbf5ef"},rubin:{n:$t("Rubin##Farbe"),a:"#3c1420",b:"#581f30",c:"#ec9fae",t:"#fdf3f5"}};
+// Own colours (Jo, 2026-12-30): cover.farbe "eigen" and cover.eigen {h,m,k}: hue of the background, hue of the pattern (0 to 360), strength (0 to 100).
+// All tones of a book are worked out in OKLCH with a fixed lightness, so title, headings and pattern can be read in every colour. Never let the reader choose the lightness
+const oklch=(L,C,h)=>{const w=h*Math.PI/180;for(;;C-=.003){const a=C*Math.cos(w),b=C*Math.sin(w),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3,v=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+  if(C<=0||v.every(x=>x>=-.0005&&x<=1.0005))return"#"+v.map(x=>{x=Math.min(1,Math.max(0,x));return Math.round((x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)*255).toString(16).padStart(2,"0")}).join("")}};
+const eigenTon={},eigenFarbe=({h,m,k})=>{const s=k/100,q=h+"|"+m+"|"+k;if(eigenTon.q!==q){eigenTon.q=q;eigenTon.f={a:oklch(.25+.17*s,.018+.13*s,h),b:oklch(.34+.15*s,.025+.135*s,h),c:oklch(.8+.05*s,.05+.09*s,m),t:oklch(.975,.008,h),k:oklch(.5,.03+.14*s,m)}}return eigenTon.f};
+// Where the own colours start: at the hues of the colour chosen before
+const EIGEN0={anthrazit:[265,87],titan:[250,250],saphir:[256,250],smaragd:[175,162],amethyst:[305,303],petrol:[210,205],espresso:[50,68],rubin:[8,8]};
+// The colours of a cover: a paper, b soft area, c accent, t text, k accent on white
+const farbVon=c=>{if(c.farbe==="eigen"&&c.eigen)return eigenFarbe(c.eigen);const f=FARBEN[c.farbe]?c.farbe:"anthrazit";return{...FARBEN[f],k:AKZENT[f]}};
 const mixc=(a,b,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=p(a),y=p(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
 // ---- One page ------------------------------------------------------------------
 // Title bar of a page: game and variant at the binding side, the page number large at the outer edge, a line below
@@ -226,7 +235,7 @@ const grauVon=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),h=Math.rou
 function seite(G,B,P,i,get){BUNT=B.ton!=="grau";const n=G.o.length;seiteBunt(G,B,P,i,get);if(!BUNT)for(const o of G.o.slice(n))o.forEach((c,k)=>{if(!(o[0]==="t"&&k===3)&&typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c))o[k]=grauVon(c)})}
 function seiteBunt(G,B,P,i,get){const F=format(B),p=P[i],o=B.opt,rechts=rechteSeite(B,i),x=rechts?F.i:F.a,f=F.f,W=F.w,H=F.h;
   if(p.t==="cover"||p.t==="rueck")return umschlag(G,B,P,W,H,p.t==="rueck");
-  const sg=B.stilG??2;THEMA={stil:BUNT?B.stil:sg===5?3:sg,muster:!BUNT&&sg===5,farbe:B.cover.farbe,motiv:motivVon(B),spiele:B.spiele};const K=(a,b,c,d,g)=>kopf(G,F,x,rechts,p.n,a,b,c,d,g,p.t==="inhalt"||p.t==="regeln");
+  const sg=B.stilG??2;THEMA={stil:BUNT?B.stil:sg===5?3:sg,muster:!BUNT&&sg===5,farbe:farbVon(B.cover),motiv:motivVon(B),spiele:B.spiele};const K=(a,b,c,d,g)=>kopf(G,F,x,rechts,p.n,a,b,c,d,g,p.t==="inhalt"||p.t==="regeln");
   G.tx(rechts?x+F.u:x,H-F.fu,RECHTE(),1.65*f,{a:rechts?"e":"s",base:1,c:"#a3a3a3"});
   if(o.perf&&B.art==="buch"){const X=rechts?8:W-8;G.ln(X,0,X,H,.12,"#9a9a9a",[1.6,1.4])}
   if(o.loch&&B.art==="buch"){const X=rechts?(o.perf?12.5:10):W-(o.perf?12.5:10);for(const d of[-40,40]){G.ci(X,H/2+d,.5,{s:"#b0b0b0",w:.1});G.ln(X-1.6,H/2+d,X+1.6,H/2+d,.1,"#c4c4c4");G.ln(X,H/2+d-1.6,X,H/2+d+1.6,.1,"#c4c4c4")}}

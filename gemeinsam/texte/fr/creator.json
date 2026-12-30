@@ -638,5 +638,12 @@
  "Das Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.": "Le motif tout en haut doit apparaître en chemin, donc dans une ligne quelconque entre le départ et la cible.",
  "Das Muster ganz oben ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind.": "Le motif tout en haut est le masque. ET ne laisse une case pleine que si elle l’est aussi dans le masque. OU ajoute toutes les cases du masque. XOR inverse exactement les cases pleines du masque.",
  "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters.": "La cible est un nombre. Chaque case a la valeur inscrite au-dessus d’elle. Additionne les valeurs des cases pleines : cela donne le nombre d’un motif.",
- "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "L’eau peut aussi s’arrêter à mi-hauteur d’une case. Une case à moitié pleine compte ½."
+ "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "L’eau peut aussi s’arrêter à mi-hauteur d’une case. Une case à moitié pleine compte ½.",
+ "Eigene Farben": "Couleurs personnalisées",
+ "Dezent##Farbe": "Discret",
+ "Kräftig##Farbe": "Intense",
+ "Kraft der Farben": "Intensité des couleurs",
+ "Muster##Farbe": "Motif",
+ "Hintergrund##Farbe": "Fond",
+ "Schrift##Farbe": "Texte"
 }

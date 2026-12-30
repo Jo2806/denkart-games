@@ -638,5 +638,12 @@
  "Das Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.": "El patrón de arriba del todo debe aparecer por el camino, es decir, en alguna línea entre el inicio y la meta.",
  "Das Muster ganz oben ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind.": "El patrón de arriba del todo es la máscara. Y deja llena una casilla solo si también está llena en la máscara. O añade todas las casillas de la máscara. XOR invierte justo las casillas llenas en la máscara.",
  "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters.": "La meta es un número. Cada casilla tiene el valor que está sobre ella. Suma los valores de las casillas llenas y obtienes el número de un patrón.",
- "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "El agua también puede llegar a media altura de una casilla. Una casilla medio llena cuenta ½."
+ "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "El agua también puede llegar a media altura de una casilla. Una casilla medio llena cuenta ½.",
+ "Eigene Farben": "Colores propios",
+ "Dezent##Farbe": "Suave",
+ "Kräftig##Farbe": "Intenso",
+ "Kraft der Farben": "Intensidad de los colores",
+ "Muster##Farbe": "Dibujo",
+ "Hintergrund##Farbe": "Fondo",
+ "Schrift##Farbe": "Texto"
 }
