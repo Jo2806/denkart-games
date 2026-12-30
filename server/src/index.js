@@ -31,6 +31,8 @@ async function pidOf(id) {
   return [...h.slice(0, 16)].map(x => ABC[x % ABC.length]).join("");
 }
 const FACE = /^[a-z]{0,12}$/; // key of a profile picture the app knows (Jo, 2026-12-30), "" = none
+// Connected devices (2026-12-30): a group of devices of one person. DEV: made by the app, one per device
+const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
 const err = (e, s = 400) => ({ s, b: { error: e } });
 
 export class Challenge extends DurableObject {
@@ -121,13 +123,15 @@ export class Challenge extends DurableObject {
     if ("sub" in b) { // null: no notifications any more
       const sub = b.sub && subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200);
       if (b.sub && (!sub || !title)) return err("push");
-      const { block, av } = pl; pl = { ...(block ? { block } : {}), ...(av ? { av } : {}), ...(sub ? { sub, title, body, lang: key(b.lang) } : {}) };
+      const { block, av, more } = pl, v = sub ? { sub, title, body, lang: key(b.lang) } : null, dev = typeof b.dev === "string" && DEV.test(b.dev) ? b.dev : "";
+      if (dev) { const m = { ...more }; delete m[dev]; if (v) m[dev] = v; pl.more = Object.fromEntries(Object.entries(m).slice(-MAXD)); if (v && pl.sub && pl.sub.endpoint === sub.endpoint) { delete pl.sub; delete pl.title; delete pl.body; delete pl.lang; } }
+      else pl = { ...(block ? { block } : {}), ...(av ? { av } : {}), ...(more ? { more } : {}), ...(v || {}) };
     }
     const fresh = typeof b.av === "string" && FACE.test(b.av) && b.av !== (pl.av || ""); if (fresh) pl.av = b.av; // the picture, for friends (Jo, 2026-12-30)
     if ("sub" in b || b.block || fresh) { await S.put("pl", pl); await S.setAlarm(now + 180 * DAY); }
     else if ((old || had.length) && (await S.getAlarm() || 0) < now + 150 * DAY) await S.setAlarm(now + 180 * DAY);
     if (l.length !== had.length) await S.put("in", l);
-    return { s: 200, b: { now, push: pl.sub ? 1 : 0, invites: l.map(i => ({ code: i.c, from: i.f, name: i.n, at: i.at })) } };
+    return { s: 200, b: { now, push: pl.sub || Object.keys(pl.more || {}).length ? 1 : 0, invites: l.map(i => ({ code: i.c, from: i.f, name: i.n, at: i.at })) } };
   }
   async look() { const pl = await this.ctx.storage.get("pl"); return pl && pl.av || ""; } // stores nothing
   async hear(v) { // somebody who knows the ID invites. Blocked ones get no sign of it
@@ -135,25 +139,77 @@ export class Challenge extends DurableObject {
     if ((pl.block || []).includes(v.f) || l.some(i => i.c === v.c)) return;
     l.push({ c: v.c, f: v.f, n: v.n, at: now, x: v.x }); await S.put("in", l.slice(-40));
     if (!await S.getAlarm()) await S.setAlarm(now + 180 * DAY);
-    if (!pl.sub) return;
-    const keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys(), fill = t => t.replaceAll("{name}", () => v.n).replaceAll("{spiel}", () => gameName(v.game, v.mode, pl.lang) || v.label);
-    const st = await this.post(pl.sub, { code: v.c, inv: 1, from: v.f, name: v.n, title: fill(pl.title), body: fill(pl.body) }, Math.round((v.x - now) / 1000), v.c, keys, {}, now);
-    if (st === 404 || st === 410) { const p = await S.get("pl"); if (p) { delete p.sub; await S.put("pl", p); } }
+    const to = [...(pl.sub ? [["", pl]] : []), ...Object.entries(pl.more || {})]; if (!to.length) return;
+    const keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys(), fill = (t, l) => t.replaceAll("{name}", () => v.n).replaceAll("{spiel}", () => gameName(v.game, v.mode, l) || v.label), sig = {};
+    await Promise.all(to.map(async ([dev, q]) => {
+      const st = await this.post(q.sub, { code: v.c, inv: 1, from: v.f, name: v.n, title: fill(q.title, q.lang), body: fill(q.body, q.lang) }, Math.round((v.x - now) / 1000), v.c, keys, sig, now);
+      if (st === 404 || st === 410) { const p = await S.get("pl"); if (p) { if (dev) delete (p.more || {})[dev]; else delete p.sub; await S.put("pl", p); } }
+    }));
   }
+  // ---- Connected devices: an object "g:" + secret of the group. g: {rec, code, dv: [{i, tok, n name, t last sync, h}]}, "b:" + device: its data, packed by the app and never read here ----
+  // Each device writes only its own data and gets that of the others, the apps do the joining. So nothing can be overwritten.
+  // One year without any device: the alarm deletes everything
+  box(k) { return this.env.CH.get(this.env.CH.idFromName(k)); }
+  async gAuth(b) { const g = await this.ctx.storage.get("g"), d = g && typeof b.tok === "string" && g.dv.find(d => d.tok === b.tok); return d ? { g, d } : null; }
+  gDevs(g) { return g.dv.map(d => ({ i: d.i, n: d.n, t: d.t })); }
+  async gAdd(b) {
+    const S = this.ctx.storage, now = Date.now(), g = await S.get("g") || (b.gid ? { gid: b.gid, rec: b.rec, dv: [] } : null); if (!g) return err("unknown", 404);
+    let d = g.dv.find(d => d.i === b.dev); if (!d) { if (g.dv.length >= MAXD) return err("full", 409); g.dv.push(d = { i: b.dev }); }
+    let n = text(b.n, 20) || "?"; for (let i = 2, m = n; g.dv.some(x => x !== d && x.n === n); i++) n = m + " " + i;
+    Object.assign(d, { n, t: now, tok: rnd(40, LONG) }); await S.put("g", g); await S.setAlarm(now + (+this.env.GKEEP || YEAR));
+    return { s: 200, b: { now, gid: g.gid, tok: d.tok, devs: this.gDevs(g) } };
+  }
+  async gLook() { // what the preview needs, for somebody with a valid code
+    const S = this.ctx.storage, g = await S.get("g"); if (!g) return err("unknown", 404);
+    const blobs = {}; for (const [k, v] of await S.list({ prefix: "b:" })) blobs[k.slice(2)] = v.b;
+    return { s: 200, b: { now: Date.now(), devs: this.gDevs(g), blobs } };
+  }
+  async group(what, b) {
+    const a = await this.gAuth(b); if (!a) return err("gone", 403);
+    const S = this.ctx.storage, { g, d } = a, now = Date.now(), ok = x => ({ s: 200, b: { now, devs: this.gDevs(g), ...x } });
+    if (what === "sync") { // have: {device: mark of the data this app knows}; b and h: own data and its mark, only after a change
+      const put = typeof b.b === "string" && typeof b.h === "string" && b.h.length < 40, blobs = {};
+      if (put) { if (b.b.length > MAXBLOB) return err("large", 413); await S.put("b:" + d.i, { h: b.h, b: b.b }); }
+      if (put || now - d.t > 10 * MIN) { d.t = now; await S.put("g", g); await S.setAlarm(now + (+this.env.GKEEP || YEAR)); }
+      const have = b.have && typeof b.have === "object" ? b.have : {};
+      for (const [k, v] of await S.list({ prefix: "b:" })) { const i = k.slice(2); if (i !== d.i && have[i] !== v.h) blobs[i] = v; }
+      return ok({ blobs });
+    }
+    if (what === "code") { // six characters for ten minutes, used once; a new one takes the place of the last
+      if (g.dv.length >= MAXD) return err("full", 409);
+      if (g.code) await this.box("k:" + g.code).kDrop();
+      const x = now + (+this.env.CODE || 10 * MIN);
+      for (let i = 0; i < 6; i++) { const c = rnd(6, ABC); if (await this.box("k:" + c).kSet(g.gid, x)) { g.code = c; await S.put("g", g); return ok({ code: c, x }); } }
+      return err("busy", 503);
+    }
+    if (what === "rec") return ok({ rec: g.rec });
+    if (what === "name") { const e = g.dv.find(e => e.i === b.i), n = text(b.n, 20); if (e && n) { e.n = n; await S.put("g", g); } return ok(); }
+    if (what === "off") { // the counters of a device that leaves stay with the others. The last one takes everything along
+      g.dv = g.dv.filter(e => e.i !== b.i);
+      if (g.dv.length) { await S.put("g", g); return ok(); }
+      if (g.code) await this.box("k:" + g.code).kDrop(); await this.box("k:" + g.rec).kDrop(); await S.deleteAlarm(); await S.deleteAll(); return ok();
+    }
+    return err("unknown", 404);
+  }
+  // A code: an object "k:" + code that only knows the group. x: until when, 0 = the recovery code
+  async kGet() { const k = await this.ctx.storage.get("k"); return k && (!k.x || k.x > Date.now()) ? k : null; }
+  async kSet(g, x) { if (await this.kGet()) return false; await this.ctx.storage.put("k", { g, x }); if (x) await this.ctx.storage.setAlarm(x); return true; }
+  async kDrop() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
   player(pid) { return this.env.CH.get(this.env.CH.idFromName("p:" + pid)); }
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
   async plan(c) { const l = this.subs(); await this.ctx.storage.setAlarm(Math.min(this.gone(c), l.length ? Math.max(l[0].at, Date.now()) : Infinity)); }
   async alarm() {
-    const c = this.c, now = Date.now();
+    const c = this.c, now = Date.now(), g = c ? null : await this.ctx.storage.get("g");
+    if (g) await this.box("k:" + g.rec).kDrop(); // a group nobody used for a year
     if (!c || now >= this.gone(c)) return void await this.ctx.storage.deleteAll();
     const due = this.subs().filter(s => s.at <= now + 500), sig = {};
     if (due.length) {
       const bg = this.begun(), last = c.until || c.start + 5 * MIN, still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id).filter(i => !bg.has(i))), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
       const send = async s => {
-        const o = JSON.parse(s.v), off = !!c.off; let again = false;
+        const o = JSON.parse(s.v), off = !!c.off, who = s.id % 1000; let again = false;
         // Called off: the words for that; the reminder was sent already: the address only waited for this
-        if (off ? o.ot && s.id !== 1 && still.has(s.id) : !o.x && still.has(s.id) && now < last) {
+        if (off ? o.ot && who !== 1 && still.has(who) : !o.x && still.has(who) && now < last) {
           const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body }, off ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
           again = !x || x === 429 || x >= 500;
         }
@@ -203,7 +259,9 @@ export class Challenge extends DurableObject {
     }
     if (what === "push") { // sub: address for the reminder, without it no reminder. The app sends the words, in its language and time zone
       this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
-      this.q("DELETE FROM s WHERE id=?", me.id);
+      const dev = typeof b.dev === "string" && DEV.test(b.dev) ? b.dev : "", mine = this.q("SELECT id,v FROM s WHERE id%1000=?", me.id).map(r => ({ id: r.id, o: JSON.parse(r.v) })), had = mine.find(r => (r.o.dev || "") === dev || b.sub && r.o.sub.endpoint === b.sub.endpoint);
+      let row = had ? had.id : me.id; while (!had && mine.some(r => r.id === row) && row < 1000 * MAXD) row += 1000; // one row for each device of the player
+      this.q("DELETE FROM s WHERE id=?", row);
       let push = 0;
       if (b.sub && me.st === "in" && !c.off) {
         const sub = subOk(b.sub, this.env.PUSHTEST), title = text(b.title, 80), body = text(b.body, 200); if (!sub || !title) return err("push");
@@ -211,7 +269,7 @@ export class Challenge extends DurableObject {
         if (c.until) push = c.start > now ? c.start : 0; else push = c.start - lead > now ? c.start - lead : c.start - 90e3 > now ? c.start - MIN : 0; // too late for the usual time: one minute before
         const at = Math.round(+b.at); if (at > now && at < (c.until || c.start)) push = at; // "remind me again"
         const ot = text(b.offTitle, 80), only = !push && c.until > now && ot; // it runs already and no reminder is wanted: the address only waits for being called off
-        if (push || only) this.q("INSERT INTO s VALUES(?,?,0,?)", me.id, push || c.until, JSON.stringify({ sub, title, body, ot, ob: text(b.offBody, 200), ...(only ? { x: 1 } : {}) }));
+        if (push || only) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", row, push || c.until, JSON.stringify({ ...(dev ? { dev } : {}), sub, title, body, ot, ob: text(b.offBody, 200), ...(only ? { x: 1 } : {}) }));
       }
       await this.plan(c); return ok({ push });
     }
@@ -228,10 +286,10 @@ export class Challenge extends DurableObject {
       if (now >= c.start && (!c.until || [...this.begun().keys()].some(i => i !== me.id))) return err("started", 409);
       if (c.until && now >= c.until) return err("over", 409);
       c.off = 1; this.put(c);
-      if (this.subs().length) { this.q("DELETE FROM s WHERE id=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
+      if (this.subs().length) { this.q("DELETE FROM s WHERE id%1000=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
       return ok();
     }
-    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id=?", me.id); return ok(); }
+    if (what === "leave") { if (now >= c.start && this.q("SELECT 1 FROM c WHERE k=?", "g" + me.id).length) return err("started", 409); this.q("UPDATE p SET st='out' WHERE id=? AND st='in'", me.id); if (this.subs().length) this.q("DELETE FROM s WHERE id%1000=?", me.id); return ok(); }
     if (what === "giveup" || what === "done") {
       if (c.off) return err("off", 409);
       const from = c.until ? this.begun().get(me.id) : c.start; if (!from || now < from) return err("early", 409);
@@ -272,6 +330,25 @@ async function create(req, env, url) {
   }
   return json({ error: "busy" }, 503);
 }
+// Calls of connected devices. Trying codes is as limited as inviting: ten in a minute from one address
+async function devices(what, b, req, env) {
+  const box = k => env.CH.get(env.CH.idFromName(k)), code = typeof b.code === "string" ? b.code.toUpperCase().replace(/[^2-9A-Z]/g, "") : "";
+  if (/^(new|look|join)$/.test(what) && env.NEW && !(await env.NEW.limit({ key: "g:" + (req.headers.get("cf-connecting-ip") || "") })).success) return err("busy", 429);
+  if (/^(new|join)$/.test(what) && !(typeof b.dev === "string" && DEV.test(b.dev))) return err("dev");
+  if (what === "new") {
+    const gid = rnd(32, LONG), rec = rnd(16, ABC);
+    if (!await box("k:" + rec).kSet(gid, 0)) return err("busy", 503);
+    return await box("g:" + gid).gAdd({ gid, rec, dev: b.dev, n: b.n });
+  }
+  if (what === "look" || what === "join") {
+    const k = code.length === 6 || code.length === 16 ? await box("k:" + code).kGet() : null; if (!k) return err("unknown", 404);
+    if (what === "look") return await box("g:" + k.g).gLook();
+    const r = await box("g:" + k.g).gAdd({ dev: b.dev, n: b.n }); if (r.s === 200 && k.x) await box("k:" + code).kDrop();
+    return r;
+  }
+  if (typeof b.gid !== "string" || !GID.test(b.gid)) return err("gone", 403);
+  return await box("g:" + b.gid).group(what, b);
+}
 async function body(req, max = MAXB) {
   const s = await req.text(); if (s.length > max) return { error: "large" };
   try { const o = JSON.parse(s || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : { error: "json" }; } catch { return { error: "json" }; }
@@ -304,6 +381,10 @@ export default {
           const b = await body(req, 2e4); if (b.error) return json(b, 400);
           const l = [...new Set(Array.isArray(b.ids) ? b.ids : [])].filter(i => typeof i === "string" && PID.test(i)).slice(0, 40);
           return json({ faces: Object.fromEntries(await Promise.all(l.map(async i => [i, await env.CH.get(env.CH.idFromName("p:" + i)).look()]))) });
+        }
+        if (p[1] === "g" && p.length === 3 && req.method === "POST") {
+          const b = await body(req, MAXBLOB + 2e4); if (b.error) return json(b, b.error === "large" ? 413 : 400);
+          const r = await devices(p[2], b, req, env); return json(r.b, r.s);
         }
         if (p[1] === "new" && req.method === "POST") return await create(req, env, url);
         const code = (p[2] || "").toUpperCase();

@@ -2,11 +2,12 @@
   // SXP = letters of every game before its keys, einbauen.py reads them out of SX in the games
   const SXP=/*__SX__*/{};
   // Counts like view() in the games (STAT): records in <letters>stat (o = older, a = since then), and the counters <letters>n-..., the larger number counts. W = the last eight weeks
-  function played(){const R={n:0,p:0,G:[],W:[]},wk=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)},w0=wk(Date.now()),wks={};let K=[];try{K=Object.keys(localStorage)}catch(e){}
-    for(const g in SXP){const P=SXP[g],D=obj(P+"stat"),A={},lv={},c={};let p=0,n=0,du=0;
+  // g, K0: reads other values than those of this device (preview of geraete.js)
+  function played(g0,K0){const G=g0||(k=>ls.get(k)),ob=k=>{try{const o=JSON.parse(G(k));return o&&typeof o==="object"?o:{}}catch(e){return{}}},R={n:0,p:0,G:[],W:[]},wk=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)},w0=wk(Date.now()),wks={};let K=K0||[];if(!K0)try{K=Object.keys(localStorage)}catch(e){}
+    for(const g in SXP){const P=SXP[g],D=ob(P+"stat"),A={},lv={},c={};let p=0,n=0,du=0;
       for(const M of[D.o,D.a])for(const q in M||{}){A[q]=(A[q]||0)+(M[q].n||0);p+=M[q].p||0}
-      for(const k of K)if(k.startsWith(P+"n-")){const v=+ls.get(k)||0,x=k.slice(P.length+2),i=x.lastIndexOf("-"),l=x.slice(i+1),h=x.slice(0,Math.max(0,i)),j=h.lastIndexOf("-");if(i<0)c[l]=v;else{const q=(h==="daily"?"daily|mittel":j<0?"classic|"+h:h.slice(0,j)+"|"+h.slice(j+1))+"|"+l;A[q]=Math.max(A[q]||0,v)}}
-      const vs={};if(g==="schiffe")for(const k of K){const m=/^sv-(duel3?)-\w+$/.exec(k);if(m){const o=obj(k);vs[m[1]]=(vs[m[1]]||0)+(+o.w||0)+(+o.l||0)}}
+      for(const k of K)if(k.startsWith(P+"n-")){const v=+G(k)||0,x=k.slice(P.length+2),i=x.lastIndexOf("-"),l=x.slice(i+1),h=x.slice(0,Math.max(0,i)),j=h.lastIndexOf("-");if(i<0)c[l]=v;else{const q=(h==="daily"?"daily|mittel":j<0?"classic|"+h:h.slice(0,j)+"|"+h.slice(j+1))+"|"+l;A[q]=Math.max(A[q]||0,v)}}
+      const vs={};if(g==="schiffe")for(const k of K){const m=/^sv-(duel3?)-\w+$/.exec(k);if(m){const o=ob(k);vs[m[1]]=(vs[m[1]]||0)+(+o.w||0)+(+o.l||0)}}
       const ds={};for(const q in A){const[m,,l]=q.split("|");if(g==="schiffe"&&/^duel3?$/.test(m)){ds[m]=(ds[m]||0)+A[q];continue}n+=A[q];lv[l]=(lv[l]||0)+A[q]}
       for(const m of["duel","duel3"])du+=Math.max(ds[m]||0,vs[m]||0);
       if(Object.keys(c).length){let s=0;for(const l of new Set([...Object.keys(lv).filter(Boolean),...Object.keys(c)]))s+=Math.max(lv[l]||0,c[l]||0);n=Math.max(n,s)}
