@@ -6,7 +6,7 @@ NUM for "Vollversion freischalten" and the purchase window). The games get them 
 
 Run it after changing demo.css or demo.js, and whenever a game, a variant or a size is added or removed. Then raise the version of every
 page that changed; those with a build.sh have to be built again (before counting, since the numbers come from the built pages). After a new variant that is only index.html. A new game needs an entry in
-KD, the markers of both blocks and a place in DAYS (demo.js).
+KD, the markers of both blocks.
 
 einbauen.py --pruefen changes nothing and fails if a number or a block is out of date."""
 import re
@@ -49,8 +49,6 @@ line = re.search(r'^const KD=\[\[.*?\]\]', idx, re.M)[0]
 games = [k for _, k, _ in re.findall(KD, line)]
 css = (H / 'demo.css').read_text()
 js = (H / 'demo.js').read_text()
-days = re.findall(r'"(\w+)"', re.search(r'DAYS=\[(.*?)\]', js)[1])
-assert sorted(days) == sorted(games), 'DAYS in demo.js and KD in index.html differ'
 folders = sorted(p.name for p in R.iterdir() if (p / f'{p.name}.html').exists())
 assert set(games) <= set(folders), 'KD names a game that does not exist'
 if set(folders) - set(games):
