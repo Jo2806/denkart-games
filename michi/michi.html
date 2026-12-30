@@ -737,6 +737,28 @@ html.gt{--gs-h:126px}html.gt .gs-tt{padding-top:11px}html.gt.gs body{padding-top
 body.zm{--gs-h:106px}html.gt.gs body.zm{padding-top:calc(var(--sat) + 24px)}.zm .gs-tt{padding-top:8px}.zm .gs-r{height:30px}.zm .gs-wm{font-size:31px}.zm #gsp{margin-top:7px}
 @media(max-width:350px){.gs-bar .gs-i{width:28px}#gsm{padding:0 2px 0 8px;font-size:14px}.gs-bar .gs-tm{font-size:15px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.gs-tm.bump{animation:none}#gsp s,#gsp i{transition:none}}
+/* ---- Tablet in landscape (Jo, 2026-12-30): the head over the full width, the board large on the left, the keys beside it. From gemeinsam/quer/, don't edit it here ---- */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+/* p and q are empty and share the space that is left, so x (what a game shows besides the board) and k (the keys) stand in the middle beside the board */
+#app:not([hidden]),#game:not([hidden]){display:grid;grid-template:"h h" auto "t t" auto "b p" minmax(0,1fr) "b x" auto "b k" auto "b q" minmax(0,1fr)/minmax(0,1fr) var(--qk,clamp(350px,35%,400px));column-gap:24px;box-sizing:border-box;width:100%;max-width:1240px;padding:0 24px 8px}
+:is(#app,#game)>.gs-bar{grid-area:h}:is(#app,#game)>.gs-tt{grid-area:t;margin-bottom:8px}
+:is(#app,#game)>.gs-tile,:is(#app,#game)>#bd{grid-area:b;min-width:0;min-height:0}
+:is(#app,#game)>.gs-keys{grid-area:k;min-width:0;margin:0;padding:12px}
+/* Keys: larger, in several rows. What is hidden leaves no gap, the last row fills up */
+:is(#app,#game) .gs-keys :is(.pr,#mkeys):not([hidden]),#app .gs-keys #pal:not([hidden]):not(:has(>.pr)){display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+#app .gs-keys #pal:has(>.pr){gap:8px}
+#app .gs-keys .pb{flex:1 1 28%;height:62px;flex-direction:column;gap:4px;font-size:13px;letter-spacing:0;line-height:1.1}
+#app .gs-keys :where(.pr,#pal,#mkeys:not(:has(>:nth-child(5)))):where(:has(>.pb:nth-child(4)))>.pb{flex-basis:40%}
+#app .gs-keys #act>.pb{flex-basis:21%;font-size:12px;letter-spacing:-.01em}
+#app .gs-keys #act>#ck{flex-basis:46%}
+#app .gs-keys #mkeys{margin-bottom:8px}
+#app .gs-keys #pad{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:12px}
+#app .gs-keys #pad:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#app .gs-keys #pad:has(>:nth-child(7):last-child),#app .gs-keys #pad:has(>:nth-child(8):last-child),#app .gs-keys #pad:has(>:nth-child(10)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#app .gs-keys #pad .nb{height:66px}#app .gs-keys #pad:not(.nm) .nb b{font-size:28px}#app .gs-keys #pad .nb small{font-size:11.5px}
+#app .gs-keys #pad:has(>:nth-child(13)) .nb{height:56px}
+}
+/* ---- End of the tablet in landscape ---- */
 /* Only this game */
 html:not(.lt):not(.hc){--c0:#2e2f33;--ar:#2b3846;--vh:#2e2f33}
 /* mv: second way, mw: walls, pa and pv: line of the way, md: dots, ml: lines of the board */
@@ -1678,7 +1700,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.35";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.39";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("michi-sw.js",{scope:"./michi.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -1893,7 +1915,7 @@ function setup(p,sz,lv,st,el,hn,pz){P=p;R=P.R=MI.rules(P,P.g);P.gs=new Set(P.giv
   zOff();$("start").hidden=true;$("app").hidden=false;fitK="";stBuild();fit();tickT();save();stCenter(false)}
 // Board size: as large as the free space allows
 let fitK="";function fit(){if(!P||CHW)return;const w=$("bw"),k=w.clientWidth+"x"+w.clientHeight;if(k===fitK)return;fitK=k;zOff();
-  U=Math.max(12,Math.min((w.clientWidth-16)/GE.W,(w.clientHeight-16)/GE.H,72));render();stEnds()}
+  U=Math.max(12,Math.min((w.clientWidth-16)/GE.W,(w.clientHeight-16)/GE.H,QU(72)));render();stEnds()}
 
 // ---- Which number comes next ----
 const put=(k,c)=>{pos[k]=c;at[c]=k},off=k=>{at[pos[k]]=-1;pos[k]=-1};
@@ -2248,6 +2270,10 @@ const hello=()=>{toast($t("Neu hier? Mit dem Fragezeichen erhältst du eine Anle
 const ng=newGame;newGame=function(){hush();clearTimeout(tm);if(!done()&&!(typeof busy!=="undefined"&&busy===true))ls.set(key(),count()+1);return ng.apply(this,arguments)};
 if(most())when($("hp0"),()=>!$("start").hidden&&count()<most(),hello)}
 // ---- End of the pointer to the help ----
+// ---- Tablet in landscape: gemeinsam/quer/, don't edit it here ----
+// The board has far more room there, so the largest size of a cell (or of a number in it) may grow too. Use QU(n) for every such limit
+function QU(n){return matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches?n*1.75:n}
+// ---- End of the tablet in landscape ----
 // ---- Dialogs (Jo, 2026-12-29): from gemeinsam/dialoge/, put in by einbauen.py. Do not change it here ----
 // "Spiel verlassen?" (#pzh), "Pause" (#pzp) and the result of a game. The game shows #pz itself (pzSet, pzHome); this draws what is in it.
 // DLG.end(o) gives the html of the result for endOn(), DLG.open() makes it ready once it is on the page (#mb, in Wordle and Shiki #card).
