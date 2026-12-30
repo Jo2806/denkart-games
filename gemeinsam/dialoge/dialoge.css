@@ -18,6 +18,8 @@ html.lt :is(#pz,#mo,#modal) .dlg{--dl-rt:#a83526;--dl-k:#f0f1f4;box-shadow:0 14p
 /* The choices: one list with hair lines */
 .dlg .dll{flex:none;margin-top:14px;border-radius:20px;overflow:hidden;background:var(--dl-k);box-shadow:inset 0 0 0 1px var(--gs-lq)}
 .dlg .dll button{position:relative;display:flex;align-items:center;gap:13px;width:100%;height:auto;min-height:60px;padding:6px 34px 6px 10px;border-radius:0;background:none;box-shadow:none;text-align:left;font-size:16.5px;line-height:1.25}.dlg .dll button+button{border-top:1px solid var(--gs-lq)}.dlg .dll button[hidden]{display:none}
+/* The frame of the chosen row follows the round corners of the list, else it is cut off there (Jo, 2026-12-30) */
+.dlg .dll button:first-child{border-top-left-radius:20px;border-top-right-radius:20px}.dlg .dll button:last-child{border-bottom-left-radius:20px;border-bottom-right-radius:20px}.dlg .dll button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--gs-ln)}html.hc .dlg .dll button:focus-visible{box-shadow:inset 0 0 0 4px #000}
 .dlg .dll button::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:2.2px 2.2px 0 0;border-radius:1.5px;transform:rotate(45deg);opacity:.55}.dlg .dll button:active{background:color-mix(in srgb,var(--gs-m) 20%,transparent)}
 .dlg .dll i{flex:none}.dlg .dll span{flex:1;min-width:0}.dlg .dll b{display:block;font-weight:600}.dlg .dll #pzx b,.dlg .dll #pzhx b{color:var(--dl-rt)}
 html.hc .dlg :is(.dll,.dlb){box-shadow:inset 0 0 0 2px #000}html.hc .dlg .dll button+button{border-top:2px solid #000}html.hc .dlg :is(small,p){color:#000}
