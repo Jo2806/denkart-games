@@ -986,6 +986,8 @@ html.ch-nt :is(#hi,.k.hk),html.ch-nc #ck{opacity:.3!important;filter:grayscale(1
 .chy section+section{margin-top:26px}.wyn{display:flex;align-items:center;gap:10px;margin:8px 0 13px;text-align:left}.wyn small{flex:none;margin-left:auto}.wyb2{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:16px}
 .chy footer{flex:none;border-top:1px solid var(--lq);background:color-mix(in srgb,var(--bg) 60%,var(--k))}.chy footer>div{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;max-width:480px;margin:0 auto;padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 10px)}.chy footer>div::-webkit-scrollbar{display:none}.chy footer button{position:relative;flex:none;display:grid;grid-template-rows:40px auto;justify-items:center;align-items:center;gap:6px;width:76px;padding:2px 4px 9px;border:0;background:none;font-size:13px;font-weight:550;color:var(--di)}.chy footer button:first-child{margin-left:auto}.chy footer button:last-child{margin-right:auto}.chy footer span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chy footer [aria-current]{font-weight:700;color:var(--x)}.chy footer [aria-current]::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2.500px;border-radius:2px;background:var(--g)}
 @media(max-width:350px){.chr.wy b:empty{display:none}.chr.wy>div{gap:7px}.chr.wy .cav{display:none}.chy header,.chy main{padding-left:14px;padding-right:14px}}
+/* The frame of the focus only for the keyboard (Jo, 2026-12-30: a square frame stood around the back arrow on the iPhone): html.ch-kb, see challenge.js */
+html:not(.ch-kb) :is(.r,.chd,.chk,.chy) :focus-visible:not(input,textarea,select){outline:0!important}
 /* ---- End of the challenge ---- */
 </style>
 <script>
@@ -1605,7 +1607,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.67";
+const APP_VER="2026-12-30.68";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2931,6 +2933,8 @@ var CHL=(()=>{const CUR="bitto",SRV="https://challenge.logitopia.workers.dev",MO
   function scr(l){let u=l.nextElementSibling;if(!u||u.className!=="chrb"){u=document.createElement("u");u.className="chrb";u.setAttribute("aria-hidden","true");u.innerHTML="<i></i>";l.after(u)}
     const f=()=>{const h=l.clientHeight,H=l.scrollHeight,y=l.scrollTop,m=H>h+2;u.hidden=!m;l.classList.toggle("up",m&&y>3);l.classList.toggle("dn",m&&y<H-h-3);if(!m)return;u.style.top=l.offsetTop+4+"px";u.style.height=h-8+"px";const k=Math.max(24,(h-8)*h/H);u.firstChild.style.cssText="height:"+k.toFixed(1)+"px;transform:translateY("+((h-8-k)*Math.min(1,Math.max(0,y/(H-h)))).toFixed(1)+"px)"};
     l.onscroll=f;if(window.ResizeObserver){const o=new ResizeObserver(()=>l.isConnected?f():o.disconnect());o.observe(l)}f()}
+  // iPhones also frame what a page focuses by itself. The frame is only for those who move with the Tab key
+  addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("ch-kb")},true);addEventListener("pointerdown",()=>document.documentElement.classList.remove("ch-kb"),true);
   // ---- Windows ----
   const shut=()=>{wayX();if(box){box.remove();box=null;on1=tick=null}};
   // Puts the page aside and takes it back as it was (from the friends back to the settings of the invitation)

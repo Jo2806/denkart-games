@@ -132,6 +132,8 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
   function scr(l){let u=l.nextElementSibling;if(!u||u.className!=="chrb"){u=document.createElement("u");u.className="chrb";u.setAttribute("aria-hidden","true");u.innerHTML="<i></i>";l.after(u)}
     const f=()=>{const h=l.clientHeight,H=l.scrollHeight,y=l.scrollTop,m=H>h+2;u.hidden=!m;l.classList.toggle("up",m&&y>3);l.classList.toggle("dn",m&&y<H-h-3);if(!m)return;u.style.top=l.offsetTop+4+"px";u.style.height=h-8+"px";const k=Math.max(24,(h-8)*h/H);u.firstChild.style.cssText="height:"+k.toFixed(1)+"px;transform:translateY("+((h-8-k)*Math.min(1,Math.max(0,y/(H-h)))).toFixed(1)+"px)"};
     l.onscroll=f;if(window.ResizeObserver){const o=new ResizeObserver(()=>l.isConnected?f():o.disconnect());o.observe(l)}f()}
+  // iPhones also frame what a page focuses by itself. The frame is only for those who move with the Tab key
+  addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("ch-kb")},true);addEventListener("pointerdown",()=>document.documentElement.classList.remove("ch-kb"),true);
   // ---- Windows ----
   const shut=()=>{wayX();if(box){box.remove();box=null;on1=tick=null}};
   // Puts the page aside and takes it back as it was (from the friends back to the settings of the invitation)
