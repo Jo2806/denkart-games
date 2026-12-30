@@ -117,7 +117,8 @@
  "Zurück zu allen Spielen": "すべてのゲームに戻る",
  "Intro ansehen": "イントロを見る",
  "Alles Wichtige in einer Minute": "大切なことを1分で",
- "Alle Änderungen nach Spielen": "ゲーム別のすべての変更",
+ "Alle Änderungen nach Bereichen": "項目別のすべての変更",
+ "Rätselbuch": "パズルブック",
  "{n} Spielvarianten": {
   "other": "ルール{n}種"
  },
