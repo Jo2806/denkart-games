@@ -1,0 +1,32 @@
+{
+  "id": "./kaiten.html",
+  "name": "Kaiten",
+  "short_name": "Kaiten",
+  "lang": "de",
+  "start_url": "./kaiten.html",
+  "scope": "./kaiten.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    {
+      "src": "kaiten-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kaiten-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kaiten-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
