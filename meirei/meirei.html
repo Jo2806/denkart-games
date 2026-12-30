@@ -2635,12 +2635,12 @@ function barLow(){if(!document.documentElement.classList.contains("gt"))return;
     free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
 // Shows the start screen (html.sr) when the page is read, the fonts are there (0.6 s at most) and everything has its place.
-// In the installed app on iPhone and iPad the games fill the screen up to its top edge, the start page begins below the clock. iOS makes that
-// change only after the new page has come up, and moved it before everyone's eyes (Jo, 2026-12-30). So wait there until the top edge is
-// known and nothing has moved for 0.1 s, 0.8 s at most
-{const calm=f=>{if(navigator.standalone!==true||!matchMedia("(orientation:portrait)").matches)return f();const t0=performance.now();let was="",t=t0;
-    const k=()=>{const n=performance.now(),e=topIn(),v=window.visualViewport,w=[e,innerWidth,innerHeight,v?Math.round(v.offsetTop):0].join();if(w!==was){was=w;t=n}
-      if(e>0&&n-t>=100||n-t0>800){fitGap();dispatchEvent(new Event("resize"));return f()}requestAnimationFrame(k)};requestAnimationFrame(k)},
+// In the installed app on iPhone and iPad a game uses the screen down to its lower edge (viewport-fit=cover), the start page doesn't. iOS makes that
+// change only after the new page has come up, and moved it before everyone's eyes (Jo, 2026-12-30). So wait there until nothing has moved for
+// 0.1 s, or 0.45 s while no safe area is known (older devices have none), 0.8 s at most
+{const calm=f=>{if(navigator.standalone!==true)return f();const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";document.body.append(p);const t0=performance.now();let was="",t=t0;
+    const k=()=>{const n=performance.now(),e=p.offsetHeight,v=window.visualViewport,w=[e,innerWidth,innerHeight,v?Math.round(v.offsetTop):0].join();if(w!==was){was=w;t=n}
+      if(n-t>=(e?100:450)||n-t0>800){p.remove();fitGap();dispatchEvent(new Event("resize"));return f()}requestAnimationFrame(k)};requestAnimationFrame(k)},
   show=()=>calm(()=>{try{fitStart()}catch(e){}document.documentElement.classList.add("sr");const s=$("start");if(s.animate&&!s.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches)s.animate([{opacity:0},{opacity:1}],160)}),
   wait=()=>{const f=document.fonts&&document.fonts.ready;f?Promise.race([f,new Promise(r=>setTimeout(r,600))]).then(show):show()};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",wait):wait()}
