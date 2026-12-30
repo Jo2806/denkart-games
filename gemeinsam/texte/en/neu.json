@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "Four new games",
+ "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "Water Level, Spin Sums, Untangle and Binary are here, each with ten variants. Number Path now belongs to the Logic group.",
  "Anthrazit ist wieder das Standard-Theme": "Anthracite is the default theme again",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "Everything looks as it did before. You can still find Titanium and the other themes in the settings.",
  "Challenge mit allen Spielen": "Challenges in every game",
@@ -809,5 +811,13 @@
  "Dein letztes Rätselbuch": "Your last puzzle book",
  "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "“Continue or start new?” now only appears once you have reached “Pages” with a puzzle book. A 1 at “Print” means that a finished book is still waiting. After you have printed, saved or shared it, you can open it again at the bottom left.",
  "Rätselbücher starten frisch": "Puzzle books start afresh",
- "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "The puzzle books made so far have been reset once. Best times, statistics and settings stay."
+ "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "The puzzle books made so far have been reset once. Best times, statistics and settings stay.",
+ "Drehsummen ist da": "Spin Sums is here",
+ "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "Turn the tiles until touching numbers add up to 10 everywhere. Ten game types, four sizes, three levels.",
+ "Das Spiel „Binär“ ist da": "The game “Binary” is here",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "Fill the grid with 0 and 1 without three equal digits in a row or two equal lines. Ten variants, four sizes, three levels.",
+ "Kabelsalat ist da": "Untangle is here",
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Move the rings until no cables cross. Ten variants, four sizes, three levels.",
+ "Das Spiel „Wasserstand“ ist da": "The game “Water Level” is here",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Fill tanks with water until every number at the edge is right. Ten variants, four sizes, three levels."
 }

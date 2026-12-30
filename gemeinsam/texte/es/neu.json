@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "Cuatro juegos nuevos",
+ "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "Ya están aquí Nivel de agua, Gira y suma, Enredos y Binario, cada uno con diez variantes. Camino numérico pertenece ahora al grupo Lógica.",
  "Anthrazit ist wieder das Standard-Theme": "Antracita vuelve a ser el tema predeterminado",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "Todo vuelve a verse como antes. Titanio y los demás temas siguen en los ajustes.",
  "Challenge mit allen Spielen": "Retos en todos los juegos",
@@ -809,5 +811,13 @@
  "Dein letztes Rätselbuch": "Tu último libro de pasatiempos",
  "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "«¿Continuar o empezar de nuevo?» solo aparece si ya habías llegado a «Páginas» con un libro. Un 1 en «Imprimir» significa que un libro terminado todavía te espera. Cuando lo hayas impreso, guardado o compartido, puedes volver a abrirlo abajo a la izquierda.",
  "Rätselbücher starten frisch": "Los libros empiezan de cero",
- "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "Los libros de pasatiempos creados hasta ahora se han restablecido una sola vez. Los mejores tiempos, las estadísticas y los ajustes se conservan."
+ "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "Los libros de pasatiempos creados hasta ahora se han restablecido una sola vez. Los mejores tiempos, las estadísticas y los ajustes se conservan.",
+ "Drehsummen ist da": "Ya está aquí Gira y suma",
+ "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "Gira las fichas hasta que los números que se tocan sumen 10 en todas partes. Diez variantes, cuatro tamaños, tres niveles.",
+ "Das Spiel „Binär“ ist da": "Ya está aquí el juego «Binario»",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "Llena la cuadrícula con 0 y 1 sin que haya tres iguales seguidos ni dos líneas iguales. Diez variantes, cuatro tamaños, tres niveles.",
+ "Kabelsalat ist da": "Ya está aquí Enredos",
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Mueve los anillos hasta que no se cruce ningún cable. Diez variantes, cuatro tamaños, tres niveles.",
+ "Das Spiel „Wasserstand“ ist da": "Ya está aquí el juego «Nivel de agua»",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Llena tanques de agua hasta que cada número del borde sea correcto. Diez variantes, cuatro tamaños, tres niveles."
 }
