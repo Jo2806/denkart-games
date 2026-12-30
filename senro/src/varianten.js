@@ -80,11 +80,12 @@ function boardSVG(p,st,opt){opt=opt||{};const u=opt.u||40,mini=opt.mini,show=opt
     else if(m)s+=at(c,track(m,mini,from[c]),cl+cm(c)+(an?" pce":""),an);
     if(q&&q.t!=="x")top+=at(c,sign(q,mini,big,m),q.l||vi.has(c)?"vi":"")}
   s+='<g class="trn"></g>'+top;
-  if(lab){const N=counts(p,st);s+='<g class="num">'+N.map(([k,z],i)=>numTx(k,z,show,f(mini?.62:.4),i<p.w?X(i+.5):X(-L*.52),i<p.w?X(-L*.52):X(i-p.w+.5))).join("");
+  if(lab){const N=counts(p,st);s+='<g class="num">'+N.map(([k,z],i)=>numTx(k,z,show,f(mini?.62:.4),i<p.w?X(i+.5):X(-L*.52),i<p.w?X(-L*.52):X(i-p.w+.5),mini)).join("");
     // Reminder in the corner: here the numbers count curves
     if(p.mode==="kurven")s+=curveIc(X(-L*.52),X(-L*.5),u*(mini?.75:.5));s+="</g>"}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+" "+H.toFixed(1)+'" class="sr'+(opt.won?" won":mini?" mini":"")+'">'+s+"</svg>"}
-const numTx=(k,z,show,fs,x,y)=>'<text class="nm'+(k==null?" no":show||z===k?" ok":z>k?" ov":"")+'" font-size="'+fs+'" x="'+x+'" y="'+(+y+fs*.36).toFixed(1)+'">'+(k==null?"?":k)+"</text>";
+// Reached numbers stand bold and green on a pale green spot, as in Schiffe (Jo, 2026-12-30); on the small icons they stay plain gold
+const numTx=(k,z,show,fs,x,y,mini)=>(k!=null&&!mini&&(show||z===k)?'<circle class="nmo" cx="'+x+'" cy="'+y+'" r="'+(fs*.88).toFixed(1)+'"/>':"")+'<text class="nm'+(k==null?" no":show||z===k?" ok":z>k?" ov":"")+'" font-size="'+fs+'" x="'+x+'" y="'+(+y+fs*.36).toFixed(1)+'">'+(k==null?"?":k)+"</text>";
 const curveIc=(x,y,k)=>'<path class="cui" d="M-.38 .38V.1A.5 .5 0 0 1 .1-.38H.38" stroke-width=".13" transform="translate('+x+" "+y+") scale("+(+k).toFixed(1)+')"/>';
 
 // ---- The train: engine and two wagons ----
