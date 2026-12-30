@@ -796,6 +796,13 @@
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "En «Jugados», desliza un reto hacia la izquierda fuera de la lista para eliminarlo. ¿Ha sido sin querer? Toca «Deshacer» para recuperarlo.",
  "Statistik für deine Challenges": "Estadísticas de tus retos",
  "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "«Mis retos» tiene ahora la pestaña «Estadísticas». Ves tus puestos, quién invita y con qué frecuencia, y cómo vas contra cada rival. Toca un nombre para el cara a cara.",
+ "Ruhiger Start": "Inicio más tranquilo",
+ "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "La pantalla de inicio ya no salta al abrir un juego.",
+ "Tipp-Buchstabe in Lila": "Letra de la pista en lila",
+ "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "La letra que muestra una pista ahora es lila en vez de roja. Así ya no parece un error.",
+ "Tipp-Zeichen in Lila": "Carácter de la pista en lila",
+ "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "El carácter que muestra una pista ahora es lila en vez de rojo. Así ya no parece un error.",
+ "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "La página de inicio ya no se mueve al abrirla ni al volver de un juego. Los juegos tampoco saltan al abrirse.",
  "Neues Symbol für „Beenden“": "Nuevo icono para terminar",
  "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "Los botones para terminar y para volver al inicio muestran ahora un tablero con una casita, a juego con los demás iconos. La fila dorada de los récords es un poco más discreta."
 }

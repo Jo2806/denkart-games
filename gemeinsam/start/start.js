@@ -23,4 +23,8 @@ function barLow(){if(!document.documentElement.classList.contains("gt"))return;
     // the page begins 12px below the status bar; .13: free room above the capitals in the line
     free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
+// Shows the start screen (html.sr) when the page is read, the fonts are there (0.6 s at most) and everything has its place
+{const show=()=>{try{fitStart()}catch(e){}document.documentElement.classList.add("sr");const s=$("start");if(s.animate&&!s.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches)s.animate([{opacity:0},{opacity:1}],160)},
+  wait=()=>{const f=document.fonts&&document.fonts.ready;f?Promise.race([f,new Promise(r=>setTimeout(r,600))]).then(show):show()};
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",wait):wait()}
 // ---- End of the start screen ----

@@ -796,6 +796,13 @@
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "Sous « Joués », fais glisser un défi vers la gauche hors de la liste pour le supprimer. Une erreur ? Touche « Annuler » pour le récupérer.",
  "Statistik für deine Challenges": "Des statistiques pour tes défis",
  "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "« Mes défis » a maintenant l’onglet « Statistiques ». Tu y vois tes places, qui invite et combien de fois, et où tu en es face à chaque adversaire. Touche un nom pour le face à face.",
+ "Ruhiger Start": "Ouverture plus fluide",
+ "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "L’écran d’accueil ne saute plus à l’ouverture d’un jeu.",
+ "Tipp-Buchstabe in Lila": "Lettre de l’indice en violet",
+ "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "Une lettre montrée par un indice est maintenant violette au lieu de rouge. Elle ne ressemble plus à une erreur.",
+ "Tipp-Zeichen in Lila": "Caractère de l’indice en violet",
+ "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "Un caractère montré par un indice est maintenant violet au lieu de rouge. Il ne ressemble plus à une erreur.",
+ "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "La page d’accueil ne bouge plus à l’ouverture ni au retour d’un jeu. Les jeux ne sautent plus non plus à l’ouverture.",
  "Neues Symbol für „Beenden“": "Nouvelle icône pour « Arrêter »",
  "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "« Arrêter » et « Vers l’accueil » montrent maintenant une grille avec une petite maison, assortie aux autres icônes. La ligne dorée des records est un peu plus discrète."
 }
