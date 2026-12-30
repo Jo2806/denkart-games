@@ -955,14 +955,17 @@ html.ch-nt :is(#hi,.k.hk),html.ch-nc #ck{opacity:.3!important;filter:grayscale(1
 // back: it stays where it was on the device, like in an app with a fixed orientation. Tablets and computers keep their landscape layout.
 // The style sheet is rewritten once, at the start: it holds both cases, so the very first picture after a turn is already right and the page
 // is never drawn in landscape (Jo, 2026-12-26). iOS turns the window with an animation; meanwhile the page is blank and then fades in (veil).
-// The scripts of the page notice nothing: sizes, touch points and rectangles are converted here
+// The scripts of the page notice nothing: sizes, touch points and rectangles are converted here.
+// A page without viewport-fit=cover (the start page) gets a strip on both sides when the installed app on the iPhone is turned, and its footer slid up
+// (Jo, 2026-12-30). So while turned it asks for the whole screen (cover) and keeps the place and height it has upright: --hf-off is the strip of the
+// clock, --hf-len the height of the page. Pages with cover (the games) stay in place without that
 (()=>{const W=window,D=document,R=D.documentElement,phone=Math.min(screen.width,screen.height)<600&&(navigator.maxTouchPoints>0||"ontouchstart"in W);if(!phone)return;
 const own=(o,k)=>Object.getOwnPropertyDescriptor(o,k),dw=own(W,"innerWidth"),dh=own(W,"innerHeight");if(!dw||!dw.get||!dh||!dh.get)return;
 const iw=()=>dw.get.call(W),ih=()=>dh.get.call(W);
 // Turned = at least 560px wide. The width decides, not the orientation: a keyboard makes an upright window wider than high
-const UP="(max-width:559.98px)",LY="(min-width:560px)";
-let rot=0,vw=0,vh=0;// rot: 90 = top of the phone on the left, -90 = on the right. vw, vh: the real window
-const lx=(x,y)=>rot>0?vh-y:y,ly=(x,y)=>rot>0?x:vw-x;// window to page
+const UP="(max-width:559.98px)",LY="screen and (min-width:560px)";// screen: paper is wide too, and the Creator prints
+let rot=0,vw=0,vh=0,off=0,len=0;// rot: 90 = top of the phone on the left, -90 = on the right. vw, vh: the real window. off, len: see above
+const lx=(x,y)=>rot>0?vh-y:y,ly=(x,y)=>rot>0?x-off:vw-off-x;// window to page
 const angle=()=>{let a=W.orientation;if(typeof a!=="number")a=screen.orientation?screen.orientation.angle:0;return a===270?-90:a};
 // A media query that asks for a size gets a second half with width and height exchanged
 const flip=q=>q.replace(/\((min|max)-(width|height):/g,(_,k,s)=>"("+k+"-"+(s==="width"?"height":"width")+":").replace(/\((min|max)-aspect-ratio:\s*(\d+)\/(\d+)\)/g,(_,k,a,b)=>"("+(k==="min"?"max":"min")+"-aspect-ratio:"+b+"/"+a+")")
@@ -972,23 +975,37 @@ const css=t=>t.replace(/@media([^{]+)\{/g,(m,q)=>/width:|height:|ratio:|orientat
   .replace(/env\(safe-area-inset-(top|bottom),\s*0px\)/g,"var(--u-$1)").replace(/touch-action:(none|pan-y)/g,(m,v)=>m+";--own:"+v);
 const U=["","s","d","l"],uv=f=>U.map(k=>"--u-"+k+"vw:"+f(k,"w")+";--u-"+k+"vh:"+f(k,"h")+";").join("");
 for(const e of D.querySelectorAll("style"))e.textContent=":root{"+uv((k,s)=>"1"+k+"v"+s)+"--u-top:env(safe-area-inset-top,0px);--u-bottom:env(safe-area-inset-bottom,0px)}html,body{--own:no}"+
-  "@media "+LY+"{:root{"+uv((k,s)=>s==="w"?"1dvh":"1vw")+"--u-top:env(safe-area-inset-left,0px);--u-bottom:min(34px,env(safe-area-inset-right,0px))}:root[data-turned=\"-90\"]{--u-top:env(safe-area-inset-right,0px);--u-bottom:min(34px,env(safe-area-inset-left,0px))}body{overflow:hidden auto}}"+css(e.textContent)+
-  "@media "+LY+"{html{overflow:hidden!important}body{position:absolute!important;left:0;top:0;margin:0!important;width:100dvh!important;height:100vw!important;transform:translateY(100dvh) rotate(-90deg)!important;transform-origin:0 0!important}html[data-turned=\"-90\"] body{transform:translateX(100vw) rotate(90deg)!important}*{touch-action:none!important}}"+
-  "html[data-veil] body{opacity:0!important;transition:none!important}html[data-unveil] body{transition:opacity .16s ease-out!important}";
-function turn(){const w=iw(),h=ih(),r=w>=560?angle()===-90?-90:90:0,c=r!==rot||w!==vw||h!==vh,t=r!==rot;rot=r;vw=w;vh=h;
-  if(t){if(r)R.setAttribute("data-turned",r);else R.removeAttribute("data-turned")}return t?2:c?1:0}
+  "@media "+LY+"{:root{"+uv((k,s)=>s==="w"?"1dvh":"calc(var(--hf-len)/100)")+"--hf-off:0px;--hf-len:100vw;--u-top:env(safe-area-inset-left,0px);--u-bottom:min(34px,env(safe-area-inset-right,0px))}:root[data-turned=\"-90\"]{--u-top:env(safe-area-inset-right,0px);--u-bottom:min(34px,env(safe-area-inset-left,0px))}body{overflow:hidden auto}"+
+  ":root[data-low]{--u-top:0px;--u-bottom:var(--hf-pb,min(34px,env(safe-area-inset-right,0px)));--hf-off:max(env(safe-area-inset-left,0px),var(--hf-sg,0px));--hf-len:min(var(--hf-ph,100vw),calc(100vw - var(--hf-off)))}:root[data-low][data-turned=\"-90\"]{--hf-off:max(env(safe-area-inset-right,0px),var(--hf-sg,0px))}"+
+  "html{scroll-margin:var(--hf-off) 0 0 var(--hf-len)}}"+css(e.textContent)+
+  "@media "+LY+"{html{overflow:hidden!important}body{position:absolute!important;left:0;top:0;margin:0!important;width:100dvh!important;height:var(--hf-len)!important;transform:translate(var(--hf-off),100dvh) rotate(-90deg)!important;transform-origin:0 0!important}html[data-turned=\"-90\"] body{transform:translateX(calc(100vw - var(--hf-off))) rotate(90deg)!important}*{touch-action:none!important}}"+
+  "@media screen{html[data-veil] body{opacity:0!important;transition:none!important}html[data-unveil] body{transition:opacity .16s ease-out!important}}";
+// Upright, such a page remembers its place; low = the page begins below the clock (no safe area at the top)
+const vp=D.querySelector('meta[name="viewport"]'),v0=vp?vp.content:"",app=navigator.standalone===true&&!!vp&&!/viewport-fit/.test(v0),px=v=>parseFloat(v)||0;
+function place(){if(!app)return;const p=D.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)";R.append(p);
+  const c=getComputedStyle(p),t=px(c.paddingTop),b=px(c.paddingBottom),g=screen.height-ih();p.remove();if(t)return R.removeAttribute("data-low");R.setAttribute("data-low","");
+  // Only the full height: a keyboard makes the window lower
+  if(g<130&&g>=0){const m=[ih(),b,g<=25?g:0];known(m);try{localStorage.setItem("dk-hf",JSON.stringify(m))}catch(e){}}}
+// Kept in dk-hf for a page that is opened while the phone already lies on its side
+function known(m){["ph","pb","sg"].forEach((k,i)=>R.style.setProperty("--hf-"+k,m[i]+"px"))}
+function turn(){const w=iw(),h=ih(),r=w>=560?angle()===-90?-90:90:0,t=r!==rot;rot=r;
+  if(t){if(r)R.setAttribute("data-turned",r);else R.removeAttribute("data-turned");
+    if(app)vp.content=v0+(r&&R.hasAttribute("data-low")?",viewport-fit=cover":"")}
+  let o=0,l=w;if(r){const c=getComputedStyle(R);o=px(c.scrollMarginTop);l=px(c.scrollMarginLeft)||w}
+  const c=t||w!==vw||h!==vh||o!==off||l!==len;vw=w;vh=h;off=o;len=l;if(!r)place();return t?2:c?1:0}
+if(app){R.setAttribute("data-low","");try{const m=JSON.parse(localStorage.getItem("dk-hf"));if(Array.isArray(m)&&m.length===3&&m.every(Number.isFinite)&&m[0]>=screen.height/2)known(m)}catch(e){}}
 // Blank while iOS turns the window, so nobody sees the page swing or jump
 let vt=0;function veil(){clearTimeout(vt);R.removeAttribute("data-unveil");R.setAttribute("data-veil","");
   vt=setTimeout(()=>{R.setAttribute("data-unveil","");R.removeAttribute("data-veil");vt=setTimeout(()=>R.removeAttribute("data-unveil"),220)},420)}
 // What the page reads
 Object.defineProperty(W,"innerWidth",{configurable:true,get:()=>rot?vh:iw(),set:dw.set});
-Object.defineProperty(W,"innerHeight",{configurable:true,get:()=>rot?vw:ih(),set:dh.set});
+Object.defineProperty(W,"innerHeight",{configurable:true,get:()=>rot?len:ih(),set:dh.set});
 for(const C of[W.MouseEvent,W.PointerEvent,W.Touch]){if(!C)continue;const p=C.prototype,x=own(p,"clientX"),y=own(p,"clientY");if(!x||!y||!x.get)continue;
   Object.defineProperty(p,"clientX",{...x,get(){const a=x.get.call(this);return rot?lx(a,y.get.call(this)):a}});
   Object.defineProperty(p,"clientY",{...y,get(){const b=y.get.call(this);return rot?ly(x.get.call(this),b):b}})}
-const box=q=>rot&&(q.width||q.height)?new DOMRect(rot>0?vh-q.bottom:q.top,rot>0?q.left:vw-q.right,q.height,q.width):q,gr=Element.prototype.getBoundingClientRect,rr=Range.prototype.getBoundingClientRect;
+const box=q=>rot&&(q.width||q.height)?new DOMRect(rot>0?vh-q.bottom:q.top,rot>0?q.left-off:vw-off-q.right,q.height,q.width):q,gr=Element.prototype.getBoundingClientRect,rr=Range.prototype.getBoundingClientRect;
 Element.prototype.getBoundingClientRect=function(){return box(gr.call(this))};Range.prototype.getBoundingClientRect=function(){return box(rr.call(this))};
-const ep=D.elementFromPoint;D.elementFromPoint=function(x,y){return rot?ep.call(D,rot>0?y:vw-y,rot>0?vh-x:x):ep.call(D,x,y)};
+for(const k of["elementFromPoint","elementsFromPoint"]){const ep=D[k];D[k]=function(x,y){return rot?ep.call(D,rot>0?y+off:vw-off-y,rot>0?vh-x:x):ep.call(D,x,y)}}
 // Swiping while turned: browsers disagree about the direction in turned boxes, so it is done here for every list and row. What handles
 // the finger itself (touch-action none or pan-y in the style sheet, here --own) keeps it
 let sw=null,an=0;
@@ -1006,19 +1023,25 @@ for(const k of["touchend","touchcancel"])addEventListener(k,()=>{const s=sw;sw=n
   // Where it comes to rest: the browser finds the snap point, then it glides there
   e.style.scrollSnapType="";e[p]=a+v*260;const z=e[p];e.style.scrollSnapType="none";e[p]=a;let t0=0;
   const go=t=>{t0=t0||t;const q=Math.min(1,(t-t0)/380);e.style.scrollSnapType="none";e[p]=a+(z-a)*(1-(1-q)**3);if(q<1)an=requestAnimationFrame(go);else e.style.scrollSnapType=""};an=requestAnimationFrame(go)},{passive:true});
-// After turning back, iOS leaves the installed app shifted up by the height of the status bar, although nothing can scroll there. scrollTo() puts
-// it back; it takes iOS a moment, so it is tried several times. If it stays shifted, body moves down by the same amount
-const V=W.visualViewport,app=navigator.standalone===true;let sh=0;
-function level(last){if(!app)return;const f=D.activeElement;if(f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))return;if(V&&V.scale>1.01)return;
+// After turning back, iOS leaves the installed app shifted up by the height of the status bar, although nothing can scroll there; after turning
+// to the side it leaves it shifted DOWN by the same amount (scrollY and visualViewport.offsetTop are negative; Jo's screenshot, 2026-12-30).
+// scrollTo() puts it back; it takes iOS a moment, so it is tried several times. If it stays shifted, body moves by the same amount
+const V=W.visualViewport;let sh=0;
+function level(last){if(navigator.standalone!==true)return;
+  const back=()=>{W.scrollTo(0,1);W.scrollTo(0,0);R.scrollTop=0},put=s=>{if(s!==sh){sh=s;D.body.style.translate=s?"0 "+s+"px":""}};
+  if(rot){const neg=()=>Math.round(Math.min(W.scrollY,V?V.offsetTop:0,-gr.call(R).top,0));let n=neg();if(n<0){back();n=neg()}if(n<0){if(last)put(n);return}}
+  const f=D.activeElement;if(f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))return rot?put(0):0;if(V&&V.scale>1.01)return rot?put(0):0;
   const off=()=>Math.round(Math.max(V?V.offsetTop:0,R.scrollHeight<=R.clientHeight+1?Math.max(W.scrollY,-gr.call(R).top):0));
-  let s=off();if(s>0){W.scrollTo(0,0);R.scrollTop=0;s=off()}
+  let s=off();if(s>0){back();s=off()}
   if(rot||s<=0)s=0;else if(!last)return;
-  if(s!==sh){sh=s;D.body.style.translate=s?"0 "+s+"px":""}}
+  put(s)}
+// The shift can also come later than the timers below; at most 12 tries for each turn, so that nothing goes round in circles
+let lt=0;const late=()=>{if(rot&&D.body&&lt++<12)level(false)};addEventListener("scroll",late,{passive:true});if(V)for(const k of["scroll","resize"])V.addEventListener(k,late);
 let tm=[];
-function check(e){const c=turn();if(c===2||(e&&e.type==="orientationchange"))veil();if(D.body)level(false);
+function check(e){const c=turn();if(c===2||(e&&e.type==="orientationchange")||(c&&rot&&R.hasAttribute("data-veil")))veil();if(D.body)level(false);
   // Only a resize reaches the page by itself
   if(c===2&&!(e&&e.type==="resize"&&e.target===W))W.dispatchEvent(new Event("resize"));
-  if(e){tm.forEach(clearTimeout);tm=[60,150,300,500,800,1200,2000].map(t=>setTimeout(()=>{check();level(t>=500)},t))}}
+  if(e){lt=0;tm.forEach(clearTimeout);tm=[60,150,300,500,800,1200,2000].map(t=>setTimeout(()=>{check();level(t>=500)},t))}}
 turn();
 addEventListener("resize",e=>{if(e.isTrusted)check(e)});addEventListener("orientationchange",check);addEventListener("pageshow",check);
 D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener("change",check);
@@ -1506,7 +1529,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.30";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.31";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
