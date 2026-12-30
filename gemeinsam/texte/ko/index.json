@@ -204,5 +204,10 @@
  },
  "In welchem Spiel?": "어떤 게임에서?",
  "du : {name}": "나 : {name}님",
- "Zuletzt gemeinsam": "최근 함께한 챌린지"
+ "Zuletzt gemeinsam": "최근 함께한 챌린지",
+ "Rätselbuch drucken, ein fertiges Buch wartet": "퍼즐북 인쇄, 완성된 책이 있습니다",
+ "Letztes Buch": "지난 책",
+ "Öffnen##Buch": "열기",
+ "Neues##Buch": "새 책",
+ "Beginnen##Buch": "시작"
 }

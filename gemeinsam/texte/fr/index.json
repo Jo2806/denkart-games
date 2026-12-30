@@ -213,5 +213,10 @@
  },
  "In welchem Spiel?": "Dans quel jeu ?",
  "du : {name}": "toi : {name}",
- "Zuletzt gemeinsam": "Derniers défis ensemble"
+ "Zuletzt gemeinsam": "Derniers défis ensemble",
+ "Rätselbuch drucken, ein fertiges Buch wartet": "Imprimer un livre, un livre terminé t’attend",
+ "Letztes Buch": "Dernier livre",
+ "Öffnen##Buch": "Ouvrir",
+ "Neues##Buch": "Nouveau",
+ "Beginnen##Buch": "Créer"
 }

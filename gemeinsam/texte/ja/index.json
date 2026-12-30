@@ -204,5 +204,10 @@
  },
  "In welchem Spiel?": "どのゲームで？",
  "du : {name}": "あなた : {name}さん",
- "Zuletzt gemeinsam": "最近の対戦"
+ "Zuletzt gemeinsam": "最近の対戦",
+ "Rätselbuch drucken, ein fertiges Buch wartet": "パズルブックを印刷、完成した本があります",
+ "Letztes Buch": "前回の本",
+ "Öffnen##Buch": "開く",
+ "Neues##Buch": "新しい本",
+ "Beginnen##Buch": "始める"
 }

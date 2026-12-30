@@ -213,5 +213,10 @@
  },
  "In welchem Spiel?": "In which game?",
  "du : {name}": "you : {name}",
- "Zuletzt gemeinsam": "Recently together"
+ "Zuletzt gemeinsam": "Recently together",
+ "Rätselbuch drucken, ein fertiges Buch wartet": "Print puzzle book, a finished book is waiting",
+ "Letztes Buch": "Last book",
+ "Öffnen##Buch": "Open",
+ "Neues##Buch": "New book",
+ "Beginnen##Buch": "Start"
 }
