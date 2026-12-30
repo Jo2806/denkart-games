@@ -40,7 +40,7 @@ Nobody plays a challenge in the browser. `INST` in `challenge.js` is true only i
 
 ## Picture above the link
 
-The app of the inviting player draws a JPEG of 1200 x 630 (`card()` in `challenge.js`: logo, "Challenge", who invites, game, variant, size and level with their signs, the period in the gold band; Jo's choice, 2026-12-29; WhatsApp shows it whole or only its middle square, so all that matters stands between x 285 and 915) and hands it over as `pic`. The server serves it at `/c/CODE.jpg` and names it in the page (`og:image`), so WhatsApp and others show it. Without a picture (old app, no strip loaded) the preview has only words.
+The app of the inviting player draws a JPEG of 1200 x 630 (about 60 to 80 KB, so that it comes fast; `card()` in `challenge.js`: logo, "Challenge", who invites, game, variant, size and level with their signs, the period in the gold band; Jo's choice, 2026-12-29; WhatsApp shows it whole or only its middle square, so all that matters stands between x 285 and 915) and hands it over as `pic`. The server serves it at `/c/CODE.jpg` and names it in the page (`og:image`), so WhatsApp and others show it. Without a picture (old app, no strip loaded) the preview has only words.
 
 The Creator has no copy of the block: `creator/src/challenge.js` only watches `ch-l`, shows a short window when a challenge begins and leads to the start page, whose `watch()` then opens the real window. A change to `open`, `near` or `watch` has to be made there too.
 

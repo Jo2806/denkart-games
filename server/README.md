@@ -28,7 +28,7 @@ All answers are JSON, the body of a POST too. `token` is given to a player when 
 | `GET /v1/time` | | `now`, to set the countdown |
 | `POST /v1/new` | `name`, `av` (optional: key of the profile picture, up to 12 letters a to z, "" = none), `start` (ms), `until` (ms, only flexible: 5 minutes to 31 days after `start`), `game`, `mode`, `size`, `level`, `lang`, `label` {`game`, `mode`, `size`, `level`} as shown, `fmt` (2 when the rules differ from the usual ones, so that older apps ask for the update), `tips` (tips allowed), `nock` (Prüfen not allowed), `tries` (Wordle and Kalkule: the fewest tries win, the time decides between equal ones; with `fmt` 3, because older apps do not send their tries), `puzzle`, `pic` (JPEG 1200 x 630, base64, at most 160 KB, otherwise left out) | the challenge, `code`, `link`, `token` |
 | `GET /v1/c/CODE` | | the challenge |
-| `GET /c/CODE.jpg` | | the picture for the preview in a chat, only if the challenge has one (`pic`) |
+| `GET /c/CODE.jpg` | | the picture for the preview in a chat, only if the challenge has one (`pic`); kept in memory for ten minutes after inviting, so that it comes fast; `HEAD` works too, also for the page |
 | `POST /v1/c/CODE/get` | `token`, optional `av` (new picture) | the challenge, `me` = own id |
 | `…/join` | `name`, optional `av` | the challenge, `token` |
 | `…/leave` | `token` | declined after accepting: before the start, or later as long as the puzzle was not fetched |

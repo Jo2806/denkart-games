@@ -326,6 +326,7 @@ async function create(req, env, url) {
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);
+    if (r && r.s === 200 && c.pic) keepPic(c.code, c.pic);
     if (r) return json({ ...r.b, link: url.origin + "/c/" + c.code });
   }
   return json({ error: "busy" }, 503);
@@ -354,15 +355,20 @@ async function body(req, max = MAXB) {
   try { const o = JSON.parse(s || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : { error: "json" }; } catch { return { error: "json" }; }
 }
 
+// Preview pictures just made, ready before the inviter's chat app asks (Jo, 2026-12-30): its request mostly lands in the same place a few seconds later. Only a shortcut for ten minutes, the challenge keeps the picture
+const PICS = new Map(), PICT = 6e5;
+const keepPic = (code, s) => { PICS.delete(code); PICS.set(code, { s, t: Date.now() }); while (PICS.size > 40) PICS.delete(PICS.keys().next().value); };
+const freshPic = code => { const o = PICS.get(code); if (o && Date.now() - o.t < PICT) return o.s; PICS.delete(code); return ""; };
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname.split("/").filter(Boolean);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
-      if (p[0] === "c" && p.length === 2 && req.method === "GET") {
+      if (p[0] === "c" && p.length === 2 && (req.method === "GET" || req.method === "HEAD")) {
         const im = /^([2-9A-Z]{6})\.jpg$/i.exec(p[1]);
         if (im) {
-          const s = await env.CH.get(env.CH.idFromName(im[1].toUpperCase())).picture(); if (!s) return new Response(null, { status: 404 });
+          const code = im[1].toUpperCase(); let s = freshPic(code); if (!s) { s = await env.CH.get(env.CH.idFromName(code)).picture(); if (s) keepPic(code, s); } if (!s) return new Response(null, { status: 404 });
           return new Response(Uint8Array.from(atob(s), c => c.charCodeAt(0)), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff", "x-robots-tag": "noindex", "content-security-policy": "default-src 'none'" } });
         }
         const code = p[1].toUpperCase(), r = /^[2-9A-Z]{6}$/.test(code) ? await env.CH.get(env.CH.idFromName(code)).act("get", {}) : { s: 404 };
