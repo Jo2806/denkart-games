@@ -25,12 +25,12 @@ const digit=s=>s?(s&3)===1?1:0:null,valAt=(p,st,i)=>st[i]?digit(st[i]):p.giv[i],
 const solSt=p=>p.sol.map((x,i)=>p.giv[i]===x?0:stOf(x));
 // ---- Drawing. One cell is one unit wide; HD: room for the edge at the top and on the left ----
 const bf=x=>+(+x).toFixed(3),bt=(x,y,t,s,c)=>'<text class="bnt" x="'+bf(x)+'" y="'+bf(y+s*.355)+'" font-size="'+s+'" fill="'+c+'">'+t+"</text>";
-const isH=p=>p.mode==="waben",HD=p=>isH(p)?0:p.mode==="wechsel"?.66:.42,dimOf=p=>isH(p)?[2*p.n-1,(2*p.n-2)*.866+1.155]:[p.n+HD(p),p.n+HD(p)];
+const isH=p=>p.mode==="waben",HD=p=>isH(p)?0:p.mode==="wechsel"?.86:.74,EC=p=>p.mode==="wechsel"?.37:.31,dimOf=p=>isH(p)?[2*p.n-1,(2*p.n-2)*.866+1.155]:[p.n+HD(p),p.n+HD(p)];
 const posOf=(p,c)=>{const C=BN.fr(p.mode,p.n).C[c],h=HD(p);return isH(p)?[C.x+.5,C.y*.866+.577]:[h+C.x+.5,h+C.y+.5]};
 const hexP=r=>"M"+[0,1,2,3,4,5].map(i=>bf(r*Math.sin(i*Math.PI/3))+" "+bf(-r*Math.cos(i*Math.PI/3))).join("L")+"Z";
 // The digits (Jo, 2026-12-30): 1 is a bar with a hint of a one at the top, 0 a ring. k: "t" guess, "e" part of three equal ones
-const bit=(v,k)=>{const c=k==="e"?"var(--bne)":k==="t"?"var(--bns)":v?"var(--bn1)":"var(--bn0)",w=k==="m"?.03:0;
-  return v?'<path d="M-.165-.125L.015-.245" fill="none" stroke="'+c+'" stroke-width="'+(.12+w)+'" stroke-linecap="round"/><path d="M.015-.24V.24" fill="none" stroke="'+c+'" stroke-width="'+(.15+w)+'" stroke-linecap="round"/>':'<circle r=".235" fill="none" stroke="'+c+'" stroke-width="'+(.09+w)+'"/>'};
+const bit=(v,k)=>{const c=k==="e"?"var(--bne)":k==="t"?"var(--bns)":v?"var(--bn1)":"var(--bn0)",w=k==="m"?.045:0;
+  return v?'<path d="M-.13-.1L.012-.195" fill="none" stroke="'+c+'" stroke-width="'+(.074+w)+'" stroke-linecap="round"/><path d="M.012-.19V.19" fill="none" stroke="'+c+'" stroke-width="'+(.098+w)+'" stroke-linecap="round"/>':'<circle r=".19" fill="none" stroke="'+c+'" stroke-width="'+(.064+w)+'"/>'};
 // Signs of the variants in a calm colour of their own, so that blue stays the colour of the guesses
 const eqS=(x,y,e,k,bad)=>{const c=bad?"var(--bne)":"var(--bnz)";return'<g transform="translate('+bf(x)+" "+bf(y)+") scale("+k+')"><circle r=".17" fill="var(--bnb)" stroke="'+c+'" stroke-width=".035"/><path d="M-.085-.04h.17M-.085 .045h.17'+(e?"":"M-.055 .105L.055-.1")+'" stroke="'+c+'" stroke-width=".042" stroke-linecap="round"/></g>'};
 const pill=(x,y,t,s,w,bad)=>{const c=bad?"var(--bne)":"var(--bnz)";w=w||Math.max(.36,t.length*s*.68+.14);return'<rect x="'+bf(x-w/2)+'" y="'+bf(y-s*.68)+'" width="'+bf(w)+'" height="'+bf(s*1.36)+'" rx="'+bf(s*.6)+'" fill="var(--bnb)" stroke="'+c+'" stroke-width=".035"/>'+bt(x,y,t,s,c)};
@@ -65,12 +65,12 @@ function boardSVG(p,st,opt){opt=opt||{};const m=opt.m,u=opt.u||40,F=BN.fr(p.mode
   // Edge: the number of changes, or a point per line: green = finished (the green of Schiffe; Jo, 2026-12-30), red = breaks a rule, a digit in a ring = only this one is still missing.
   // Every item stands in a group of its own, so stick() can keep it in view on the enlarged board
   if(h&&!opt.bare){if(!m)e+=["l","t","tl"].map(d=>'<rect class="eb" data-s="'+d+'" x="0" y="0" width="'+(d==="t"?W:h)+'" height="'+(d==="l"?H:h)+'"/>').join("");
-    F.L.forEach((l,i)=>{const q=lineNow(p,i,st),r=l.k==="r",fu=q.z+q.e===n,over=mk&&Math.max(q.z,q.e)>n/2,ok=lineOk(p,i,st,T3,EQ),gr=ok&&!m?'<circle r=".19" fill="var(--okt)"/>':"";let t="";
-      if(p.mode==="wechsel"){const c=p.chg[i];if(c==null)return;const bad=mk&&(EQ.has(i)||fu&&q.ch!==c||q.ch>c);t=(gr?gr.replace(".19",".29"):"")+bt(0,0,c,m?.6:.42,bad?"var(--bne)":ok?"var(--okn)":"var(--bn0)")}
-      else if(m)return;else if(ok)t=gr+'<circle r=".085" fill="var(--okn)"/>';else if(over||mk&&fu)t='<circle r=".085" fill="var(--bne)"/>';
-      else if(!fu&&(q.z===n/2||q.e===n/2)&&p.mode!=="fehler"&&opt.eg!==0)t='<circle r=".17" fill="none" stroke="var(--bn2)" stroke-width=".035"/>'+bt(0,0,q.z===n/2?1:0,.25,"var(--bn2)");
-      else t='<circle r=".06" fill="var(--bnh)"/>';
-      e+='<g class="ei" data-s="'+(r?"l":"t")+'" data-i="'+l.i+'" transform="translate('+bf(r?h/2-.02:h+l.i+.5)+" "+bf(r?h+l.i+.5:h/2-.02)+')">'+t+"</g>"})}
+    F.L.forEach((l,i)=>{const q=lineNow(p,i,st),r=l.k==="r",fu=q.z+q.e===n,over=mk&&Math.max(q.z,q.e)>n/2,ok=lineOk(p,i,st,T3,EQ),gr=ok&&!m?'<circle r=".27" fill="var(--okt)"/>':"";let t="";
+      if(p.mode==="wechsel"){const c=p.chg[i];if(c==null)return;const bad=mk&&(EQ.has(i)||fu&&q.ch!==c||q.ch>c);t=(gr?gr.replace(".27",".33"):"")+bt(0,0,c,m?.6:.5,bad?"var(--bne)":ok?"var(--okn)":"var(--bn0)")}
+      else if(m)return;else if(ok)t=gr+'<circle r=".135" fill="var(--okn)"/>';else if(over||mk&&fu)t='<circle r=".135" fill="var(--bne)"/>';
+      else if(!fu&&(q.z===n/2||q.e===n/2)&&p.mode!=="fehler"&&opt.eg!==0)t='<circle r=".25" fill="none" stroke="var(--bn2)" stroke-width=".04"/>'+bt(0,0,q.z===n/2?1:0,.36,"var(--bn2)");
+      else t='<circle r=".085" fill="var(--bnh)"/>';
+      e+='<g class="ei" data-s="'+(r?"l":"t")+'" data-i="'+l.i+'" transform="translate('+bf(r?EC(p):h+l.i+.5)+" "+bf(r?h+l.i+.5:EC(p))+')">'+t+"</g>"})}
   const o=m?.12:0;return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+[-o*u,-o*u,(W+2*o)*u,(H+2*o)*u].map(bf).join(" ")+'" class="bn'+(m?" mini":"")+'"'+(m?' width="70" height="70"':"")+'><g transform="scale('+u+')">'+s+e+"</g></svg>"}
 // Small pictures of the types, for the list, the start screen (anim: one digit after another) and the high scores. "ab" are digits of the player, "10" given ones
 function miniP(k){const n=k==="waben"?2:4,p={mode:k,n,giv:[],sol:[]},Q=s=>[...s.replace(/ /g,"")].map(c=>c==="."?0:stOf(+c));let v;
