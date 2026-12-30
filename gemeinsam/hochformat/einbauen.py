@@ -14,8 +14,10 @@ for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists()):
 for f in pages:
     s = f.read_text()
     if A in s:
-        i = s.index(A)
-        s = s[:i] + s[s.index(B, i) + len(B):]
-    i = s.index('</head>')
-    f.write_text(s[:i] + new + s[i:])
+        i = s.index(A)  # it stays where it is
+        s = s[:i] + new + s[s.index(B, i) + len(B):]
+    elif f.parent.name != 'creator' and 'creator' not in f.parts:
+        i = s.index('</head>')
+        s = s[:i] + new + s[i:]
+    f.write_text(s)
     print(f.relative_to(R))
