@@ -66,7 +66,7 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 #upd.up{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}#upd span{white-space:nowrap}#upd small{display:block;color:#fff;opacity:.9;font-size:12px}.hc #upd{border:2px solid #000;background:#0b3d91}
 #wn,#hz,#nb,#prefs{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(10,10,11,.72)}#wn::after,#hz::after,#nb::after,#prefs::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}.lt #wn,.hc #wn,.lt #hz,.hc #hz,.lt #nb,.hc #nb,.lt #prefs,.hc #prefs{background:rgba(20,22,30,.5)}
 .wbx{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:var(--panel);border:var(--bw) solid var(--ln)}.wbx .hd{justify-content:space-between}.wbx>.n{margin:2px 0 12px}
-#wnb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:0 18px}
+#wnv b{display:block;margin-bottom:2px;font-size:16px;font-weight:500}#wnb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:0 18px}
 #wnok,#hzok{flex:none;min-height:50px;margin-top:14px;border-radius:14px;border:var(--bw) solid var(--main);background:var(--main);color:var(--mt);font-weight:600}.hc #wnok,.hc #hzok{border-color:#000}
 /* one card per game: picture, name, version, then its versions: new ones open, older ones folded */
 .wg{margin-bottom:12px;border-radius:16px;background:var(--bg);border:var(--bw) solid var(--ln)}.wg:last-child{margin-bottom:2px}
@@ -1762,7 +1762,8 @@ function card(p,ver,list,since){
 const page=async p=>await inst(p)||await Promise.race([online(p,'default').then(r=>r.text()).catch(()=>''),new Promise(r=>setTimeout(r,2500,''))]);
 const own=p=>p===HOME||!!p.s;
 const cardOf=async(p,since)=>{const t=own(p)?'':await page(p);return card(p,own(p)?APP_VER:verOf(t),own(p)?mine(p.k||''):news(t),since)};
-function open(cards,sub,title,btn){sub=$t('Version {v}',{v:APP_VER})+' · '+sub;$('wnok').textContent=btn;$('wnh').textContent=title;$('wnv').textContent=sub;$('wnb').replaceChildren(...cards);$('wn').hidden=false;$('wnb').scrollTop=0}
+// The version stands in a line of its own, a little larger (Jo, 2026-12-30)
+function open(cards,sub,title,btn){$('wnok').textContent=btn;$('wnh').textContent=title;$('wnv').replaceChildren(el('b','',$t('Version {v}',{v:APP_VER})),sub);$('wnb').replaceChildren(...cards);$('wn').hidden=false;$('wnb').scrollTop=0}
 $('wn').onclick=e=>{if(['wn','wnx','wnok'].includes(e.target.id))$('wn').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lk').hidden)look(false);else if(!$('wn').hidden)$('wn').hidden=true;else if(SUB)sub('');else if(!$('prefs').hidden)$('prefs').querySelector('.back').click();else if(GAME)game('');else if(!$('ab').hidden)about(false)}});
 // Own list of the start page: all of it, or only one group ('' = what belongs to no group of its own)
