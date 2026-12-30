@@ -56,7 +56,7 @@
  "<b>Tipp</b> macht einen guten nächsten Zug. Er kostet 30 Sekunden.": "<b>Hint</b> makes a good next move. It costs 30 seconds.",
  "Wenige Kabel und viele leere Plätze. Oft reicht es, immer den besten nächsten Zug zu machen.": "Few cables and many empty spots. Often it’s enough to always make the best next move.",
  "Mehr Kabel und weniger leere Plätze.": "More cables and fewer empty spots.",
- "Viele Kabel und kaum leere Plätze. Du musst mehrere Züge vorausdenken.": "Many cables and hardly any empty spots. You have to think several moves ahead.",
+ "Noch mehr Kabel und noch weniger leere Plätze. Du musst mehrere Züge vorausdenken.": "Even more cables and even fewer empty spots. You have to think several moves ahead.",
  "Meist gibt es mehrere Lösungen, und jede zählt.": "There are usually several solutions, and each one counts.",
  "Kabelsalat": "Untangle",
  "Ringe mit vier Schrauben sitzen fest. Du kannst sie weder verschieben noch tauschen, alle anderen müssen sich nach ihnen richten.": "Rings with four screws are fixed. You can neither move nor swap them; all the others have to fit around them.",
