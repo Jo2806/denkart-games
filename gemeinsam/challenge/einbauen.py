@@ -70,7 +70,7 @@ for g in ['', *MODES]:
 
 # server/src/spiele.js: names of the games and variants and the words of the app in every language, for the page behind an invitation link
 LG = ['de', 'en', 'es', 'fr', 'ja', 'ko']
-WORDS = ['Spielen', 'Challenge', 'Drucken', 'Meine Challenges', 'Einladung einfügen', 'Flexibel', 'Live', 'Std.', 'Min.', 'Sek.', 'Größe {g}, Schwierigkeit {s}',
+WORDS = ['Spielen', 'Challenge', 'Drucken', 'Meine Challenges', 'Code eingeben', 'Flexibel', 'Live', 'Std.', 'Min.', 'Sek.', 'Größe {g}, Schwierigkeit {s}',
          'Wähle auf der Startseite „Challenge“.', 'Öffne unten den Kalender „Meine Challenges“.', 'Klein', 'Mittel##Größe', 'Groß', 'Mega', 'Leicht', 'Mittel', 'Schwer']
 index = (R / 'index.html').read_text()
 tx = {}
