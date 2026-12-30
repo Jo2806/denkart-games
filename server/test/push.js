@@ -48,6 +48,11 @@ try {
     ok("all have finished: only then, not the last one, not who looks at the ranking", () => { assert.equal(a, "00000"); assert.equal(b, "10000"); assert.deepEqual(unseal(ph[0], q("/e0")[0].b), { code: x.b.code, title: E.endTitle, body: E.endBody, k: "end" }); });
     await add(3); await add(4); await go(3, "puzzle"); await go(3, "done", { t: 7 }); await sleep(500); const c = num(); await sleep(Math.max(0, s0 + 13000 + 1500 - Date.now())); const d = num();
     ok("time is up and somebody never began: those who played hear of it, with the other title", () => { assert.equal(c, "10000"); assert.equal(d, "21110"); assert.equal(unseal(ph[3], q("/e3")[0].b).title, E.upTitle); }); await sleep(800); assert.equal(num(), "21110"); }
+  // told only of what happens after the phone has given its address
+  { const s0 = Date.now() - 500, x = await post("/v1/new", NEW({ start: s0, until: s0 + 5000 })), XC = "/v1/c/" + x.b.code, b = await post(XC + "/join", { name: "B" }), f = phone("/tolate");
+    for (const t of [x.b.token, b.b.token]) { await post(XC + "/puzzle", { token: t }); await post(XC + "/done", { token: t, t: 5 }); }
+    await post(XC + "/push", { token: x.b.token, sub: f.sub, endTitle: "Alle sind fertig", upTitle: "Zu Ende", endBody: "-" }); await sleep(Math.max(0, s0 + 6500 - Date.now()));
+    ok("all had finished before the address came: nothing", () => assert.equal(got.filter(g => g.u === "/tolate").length, 0)); }
   const w4 = await post("/v1/new", NEW({ start: Date.now() + 20000 })); await post("/v1/c/" + w4.b.code + "/push", { token: w4.b.token, sub: f3.sub, ...T, lead: 19 }); await sleep(2500);
   ok("a busy push service is asked again later", () => assert.equal(got.filter(g => g.u === "/busy").length, 1));
   await sleep(Math.max(0, got.find(g => g.u === "/busy").at + 16500 - Date.now()));
