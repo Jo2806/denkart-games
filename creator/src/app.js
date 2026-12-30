@@ -117,6 +117,22 @@ function kopfPassen(){const k=$("header .pk"),t=$(".hz h2");if(!k||!t)return;con
   const L=$$("button:not(.mm)",k);k.classList.remove("nur");L.forEach(e=>e.style.fontSize="");k.classList.add("mess");const eng=()=>{const r=L.map(breit);return r.some((x,i)=>i&&x.left-r[i-1].right<7)||r[5].right>innerWidth-4};
   for(f=13.5;eng()&&f>11.5;){f-=.25;L.forEach(e=>e.style.fontSize=f+"px")}if(eng()){L.forEach(e=>e.style.fontSize="");k.classList.add("nur")}k.classList.remove("mess")}
 addEventListener("resize",kopfPassen);
+// Typing on a touch screen (Jo, 2026-12-30: the field for the subtitle slid out of sight on the iPhone). iOS lays the keyboard over the page and pushes the
+// whole page up, again with every change of the text. So while a field has the keyboard, #app is only as high as the room above it, without the footer,
+// the field is brought into view inside main, and a push by iOS is taken back. html.tipp = the keyboard is up
+(()=>{const V=window.visualViewport,R=document.documentElement;if(!V)return;let feld=null,sh=0,finger=false,tm=[];
+  const da=()=>{const f=document.activeElement;return f&&f.matches("#app main input:not([type=range])")?f:null},app=()=>$("#app");
+  const ruhe=()=>{if(finger)return;if(V.offsetTop>0||scrollY>0){scrollTo(0,0);R.scrollTop=0}const s=Math.max(0,Math.round(V.offsetTop));if(s!==sh){sh=s;app().style.translate=s?`0 ${s}px`:""}};
+  const zeigen=f=>{const m=$("main"),g=f.closest(".tf")||f.closest("label"),r=m.getBoundingClientRect(),q=g.getBoundingClientRect(),e=q.height+24<=r.height?q:f.closest("label").getBoundingClientRect();
+    if(e.top<r.top+12)m.scrollTop+=e.top-r.top-12;else if(e.bottom>r.bottom-12)m.scrollTop+=e.bottom-r.bottom+12};
+  function pruefen(){const f=da(),auf=f&&V.scale<1.01&&!R.hasAttribute("data-turned")&&R.clientHeight-V.height>120,A=app();
+    if(!auf){if(!R.classList.contains("tipp"))return;R.classList.remove("tipp");A.style.height="";feld=null;finger=false;ruhe();A.style.translate="";sh=0;heftBild();return}
+    const h=Math.round(V.height)+"px",neu=A.style.height!==h||feld!==f;R.classList.add("tipp");A.style.height=h;if(neu){feld=f;zeigen(f);heftBild()}ruhe()}
+  // iOS pushes the page a moment later, without telling at once
+  const bald=()=>{tm.forEach(clearTimeout);tm=[0,80,200,400,700].map(t=>setTimeout(pruefen,t))};
+  for(const k of["focusin","focusout","input"])document.addEventListener(k,e=>{if(e.target.matches("#app main input:not([type=range])"))bald()});
+  V.addEventListener("resize",bald);V.addEventListener("scroll",()=>{if(R.classList.contains("tipp"))pruefen()});
+  for(const[k,x]of[["touchstart",true],["touchend",false],["touchcancel",false]])document.addEventListener(k,()=>{finger=x;if(!x&&R.classList.contains("tipp"))bald()},{passive:true})})();
 function geh(n){if(!n&&!TEST){schritt=1;return zurWahl()}modus="druck";$(".meld")?.remove();const d=n-schritt;schritt=n;if(n>1&&!B.dran){const g=istErledigt();B.dran=true;if(g)gedruckt=klon()}if(n>weit)weit=n;if(weit>4&&!TEST)try{localStorage.removeItem("lc-letzt")}catch(e){}geh.zur=!n;merke();zeige();const m=$("main");m.classList.add(d>0?"in":"zu");m.addEventListener("animationend",()=>m.classList.remove("in","zu"),{once:true});m.scrollTop=0;if(n)$("h1",m)?.focus({preventScroll:true})}
 function zurueckZumSpiel(){if(TEST&&$("#st-css")){merke();geh.zur=false;startseite("spiel")}else{sichern();try{sessionStorage.removeItem("lc-zur")}catch(e){}leave("../index.html")}}
 // Only in the test version: a copy of the start page (test/startseite.js) that carries both halves of the choice. Playing and printing are
