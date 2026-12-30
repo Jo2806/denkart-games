@@ -25,14 +25,14 @@ def kaufstil():
     c=(D.parent/'gemeinsam/demo/demo.css').read_text()
     return '\n'+re.search(r'^:root\{[^}]*?;(?=\n)',c,re.M)[0]+'}\n'+''.join(re.findall(r'^\.(?:lt|hc)\{--dmg.*\n',c,re.M))+'.dmk{flex:none}\n'+c[c.index('#dms{position'):c.index('/* ---- End of the demo')].strip()+'\n.dms .dmk{display:inline}.dms h2 i{font-style:normal;color:var(--dmg)}'
 def page(test):
-    h=r('vorlage.html').replace('/*CSS*/',r('stil.css').strip()+kaufstil()).replace('<!--FARBWELT-->\n',(D.parent/'gemeinsam/farbwelt/farbwelt.js').read_text())
+    h=r('vorlage.html').replace('/*CSS*/',r('stil.css').strip()+kaufstil()).replace('<!--FARBWELT-->\n',(D.parent/'gemeinsam/farbwelt/farbwelt.js').read_text()).replace('<!--HOCHFORMAT-->\n',(D.parent/'gemeinsam/hochformat/hochformat.js').read_text())
     sc=[('texte',r('texte.js')),('schrift',r('schrift.js')),('motoren',r('motoren.js')),('zeichnen',r('zeichnen.js')),('pdf',r('pdf.js')),('spiele',r('spiele.js')),('daten','const ZAHLEN='+re.search(r'const NUM=(\[[\d,]+\])',(D.parent/'index.html').read_text())[1]+';\nconst VAR='+json.dumps(json.loads(r('varianten.json')),ensure_ascii=False,separators=(',',':'))+';\nconst VARL='+json.dumps(spieltexte(),ensure_ascii=False,separators=(',',':'))+';\nconst BEISPIEL='+r('beispiele.json')+';'+("\nconst TESTVERSION=1;" if test else '')),('regeln',r('regeln.js')),('motive',r('motive.js')),('titel',r('titel.js')),('zeichen','\n'.join(l for l in (D.parent/'gemeinsam/challenge/challenge.js').read_text().split('\n') if l.startswith(('function szi(','function lvi(')))),('buch',r('buch.js')),('ansicht',r('ansicht.js')),('app',r('app.js')),('challenge',r('challenge.js').replace('/*__SERVER__*/',(D.parent/'gemeinsam/challenge/server.txt').read_text().strip()).replace('/*__MODI__*/{}',modi()))]
     out=''.join(f'<script id="s-{n}">\n{c.strip().replace("</script","<\\/script")}\n</script>\n' for n,c in sc)
     if test:h=h.replace('<!--META-->','<meta name="claude:search" content="Baukasten für eigene Logikrätsel-Bücher. Man wählt aus 16 Spielen, bestimmt Papier, Spielvarianten und Schwierigkeit, verschiebt Seiten, gestaltet die Titelseite und speichert das fertige Heft als PDF. Dunkle Oberfläche mit Gold, für das Handy gemacht.">')
     st=D/'test/startseite.html'
     if test and st.exists():out=st.read_text()+out
     # In the installed app iOS blurs the top of a page that reaches behind the clock, so the page begins below it, like the start page
-    if not test:h=h.replace(',viewport-fit=cover','')
+    if not test:h=h.replace(',viewport-fit=cover','',1)  # only the first one, the portrait block below holds the same words
     return h.replace('<!--META-->\n','').replace('<!--SCRIPTS-->\n',out)
 # The rules for paper whose words depend on colour or grey are put together in regeln.js: the list of them for gemeinsam/texte/einbauen.py
 subprocess.run(['node',D/'regeltexte.js'],check=True)
