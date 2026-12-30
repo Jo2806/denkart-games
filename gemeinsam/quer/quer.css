@@ -1,0 +1,22 @@
+/* ---- Tablet in landscape (Jo, 2026-12-30): the head over the full width, the board large on the left, the keys beside it. From gemeinsam/quer/, don't edit it here ---- */
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+/* p and q are empty and share the space that is left, so x (what a game shows besides the board) and k (the keys) stand in the middle beside the board */
+#app:not([hidden]),#game:not([hidden]){display:grid;grid-template:"h h" auto "t t" auto "b p" minmax(0,1fr) "b x" auto "b k" auto "b q" minmax(0,1fr)/minmax(0,1fr) var(--qk,clamp(350px,35%,400px));column-gap:24px;box-sizing:border-box;width:100%;max-width:1240px;padding:0 24px 8px}
+:is(#app,#game)>.gs-bar{grid-area:h}:is(#app,#game)>.gs-tt{grid-area:t;margin-bottom:8px}
+:is(#app,#game)>.gs-tile,:is(#app,#game)>#bd{grid-area:b;min-width:0;min-height:0}
+:is(#app,#game)>.gs-keys{grid-area:k;min-width:0;margin:0;padding:12px}
+/* Keys: larger, in several rows. What is hidden leaves no gap, the last row fills up */
+:is(#app,#game) .gs-keys :is(.pr,#mkeys):not([hidden]),#app .gs-keys #pal:not([hidden]):not(:has(>.pr)){display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+#app .gs-keys #pal:has(>.pr){gap:8px}
+#app .gs-keys .pb{flex:1 1 28%;height:62px;flex-direction:column;gap:4px;font-size:13px;letter-spacing:0;line-height:1.1}
+#app .gs-keys :where(.pr,#pal,#mkeys:not(:has(>:nth-child(5)))):where(:has(>.pb:nth-child(4)))>.pb{flex-basis:40%}
+#app .gs-keys #act>.pb{flex-basis:21%;font-size:12px;letter-spacing:-.01em}
+#app .gs-keys #act>#ck{flex-basis:46%}
+#app .gs-keys #mkeys{margin-bottom:8px}
+#app .gs-keys #pad{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:12px}
+#app .gs-keys #pad:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#app .gs-keys #pad:has(>:nth-child(7):last-child),#app .gs-keys #pad:has(>:nth-child(8):last-child),#app .gs-keys #pad:has(>:nth-child(10)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#app .gs-keys #pad .nb{height:66px}#app .gs-keys #pad:not(.nm) .nb b{font-size:28px}#app .gs-keys #pad .nb small{font-size:11.5px}
+#app .gs-keys #pad:has(>:nth-child(13)) .nb{height:56px}
+}
+/* ---- End of the tablet in landscape ---- */

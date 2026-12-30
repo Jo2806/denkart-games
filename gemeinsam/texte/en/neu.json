@@ -834,6 +834,8 @@
  "Wasserstand, Binär und Bitmuster kommen jetzt auch in deine Rätselbücher, jedes mit neun Spielvarianten.": "Water Level, Binary and Bit Pattern can now go into your puzzle books too, each with nine variants.",
  "Schönere Rohre": "Nicer pipes",
  "In der Spielvariante Rohre verbinden jetzt graue Metallrohre die Becken.": "In the Pipes variant, gray metal pipes now join the tanks.",
+ "Wasser an Felsen": "Water next to rocks",
+ "Wo Wasser ohne Mauer an einen Felsen grenzt, zeigt jetzt eine blaue Linie den Rand.": "Where water meets a rock with no wall between, a blue line now marks the edge.",
  "Felsen trennen Becken": "Rocks divide tanks",
  "Teilt ein Fels ein Becken, hat jeder Teil seinen eigenen Wasserstand und lässt sich einzeln füllen.": "If a rock divides a tank, each part has its own water level and can be filled separately.",
  "Schwer ist leichter geworden": "Hard is easier now",
@@ -845,5 +847,7 @@
 "Ruhigeres Hauptmenü auf dem iPad": "Calmer main menu on iPad",
 "Die Spiele stehen auf dem iPad jetzt größer in einem Band, das du zur Seite wischst, wie auf dem iPhone.": "On iPad, the games now appear larger in a row you swipe sideways, just like on iPhone.",
 "Bojen besser zu sehen": "Buoys easier to see",
-"In der hellen Darstellung haben die Bojen jetzt eine feine Kontur.": "In light mode the buoys now have a fine outline."
+"In der hellen Darstellung haben die Bojen jetzt eine feine Kontur.": "In light mode the buoys now have a fine outline.",
+"Mehr Platz für die Spielfelder auf dem iPad": "More room for the boards on iPad",
+"Im Querformat steht das Spielfeld auf dem iPad jetzt groß links, die Tasten liegen direkt daneben.": "In landscape on iPad, the board is now large on the left and the keys sit next to it."
 }

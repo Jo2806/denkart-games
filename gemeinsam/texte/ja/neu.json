@@ -834,6 +834,8 @@
  "Wasserstand, Binär und Bitmuster kommen jetzt auch in deine Rätselbücher, jedes mit neun Spielvarianten.": "「水槽」「バイナリ」「ビット模様」もパズルブックに入れられます。ルールはそれぞれ9種類です。",
  "Schönere Rohre": "パイプがきれいになりました",
  "In der Spielvariante Rohre verbinden jetzt graue Metallrohre die Becken.": "「パイプ」では、灰色の金属パイプが水槽をつなぐようになりました。",
+ "Wasser an Felsen": "岩に接する水",
+ "Wo Wasser ohne Mauer an einen Felsen grenzt, zeigt jetzt eine blaue Linie den Rand.": "壁がないところで水が岩に接していると、青い線で境目を示すようになりました。",
  "Felsen trennen Becken": "岩が水槽を分けます",
  "Teilt ein Fels ein Becken, hat jeder Teil seinen eigenen Wasserstand und lässt sich einzeln füllen.": "岩が水槽を分けているとき、それぞれの部分に別々に水を入れられます。",
  "Schwer ist leichter geworden": "「むずかしい」がやさしくなりました",
@@ -845,5 +847,7 @@
 "Ruhigeres Hauptmenü auf dem iPad": "iPadのメインメニューがすっきり",
 "Die Spiele stehen auf dem iPad jetzt größer in einem Band, das du zur Seite wischst, wie auf dem iPhone.": "iPadでは、ゲームが大きく表示され、iPhoneと同じように横にスワイプして選べるようになりました。",
 "Bojen besser zu sehen": "ブイが見やすく",
-"In der hellen Darstellung haben die Bojen jetzt eine feine Kontur.": "ライト表示で、ブイに細い輪郭が付きました。"
+"In der hellen Darstellung haben die Bojen jetzt eine feine Kontur.": "ライト表示で、ブイに細い輪郭が付きました。",
+"Mehr Platz für die Spielfelder auf dem iPad": "iPadで盤面がもっと広く",
+"Im Querformat steht das Spielfeld auf dem iPad jetzt groß links, die Tasten liegen direkt daneben.": "iPadを横向きにすると、左に盤面が大きく表示され、その横にキーが並びます。"
 }
