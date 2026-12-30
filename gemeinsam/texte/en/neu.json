@@ -795,5 +795,12 @@
  "Gespielte Challenges löschen": "Delete played challenges",
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "Under “Played”, push a challenge to the left out of the list to delete it. By mistake? A tap on “Undo” brings it back.",
  "Statistik für deine Challenges": "Statistics for your challenges",
- "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "“My challenges” now has a “Statistics” tab. It shows your ranks, who invites how often and how you stand against every other player. Tap a name for the head-to-head."
+ "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "“My challenges” now has a “Statistics” tab. It shows your ranks, who invites how often and how you stand against every other player. Tap a name for the head-to-head.",
+  "Ruhiger Start": "Calmer start",
+  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "The start screen no longer jumps when you open a game.",
+  "Tipp-Buchstabe in Lila": "Hint letter in purple",
+  "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "A letter shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
+  "Tipp-Zeichen in Lila": "Hint character in purple",
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "A character shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
+  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "The start page stays still when you open it or come back from a game. The games no longer jump when they open either."
 }

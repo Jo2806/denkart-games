@@ -18,6 +18,8 @@ for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists()):
     if not f.exists():
         f = d / f'{d.name}.html'
     s = f.read_text()
+    if '/* ---- Start screen (Jo' not in s:  # the Creator has a page of its own
+        continue
     s = put(s, (H / 'start.css').read_text(), '/* ---- Start screen (Jo', '/* ---- End of the start screen ---- */\n')
     s = put(s, (H / 'start.js').read_text(), '// ---- Start screen (Jo', '// ---- End of the start screen ----\n')
     f.write_text(s)
