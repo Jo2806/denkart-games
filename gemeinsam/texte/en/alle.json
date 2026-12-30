@@ -1043,9 +1043,9 @@
  "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "On the iPhone, notifications only work when Logitopia is on the Home Screen.",
  "Dieser Browser kann keine Mitteilungen anzeigen.": "This browser cannot show notifications.",
  "Aus": "Off",
- "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
-  "one": "{n} minute before the start you get a notification, even when the app is closed.",
-  "other": "{n} minutes before the start you get a notification, even when the app is closed."
+ "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "You get a notification {n} minute before the start and when everyone has finished, even when the app is closed.",
+  "other": "You get a notification {n} minutes before the start and when everyone has finished, even when the app is closed."
  },
  "Alle haben noch Zeit bis {zeit}.": "Everyone still has time until {zeit}.",
  "Alle starten zur selben Zeit.": "Everyone starts at the same time.",
@@ -1069,7 +1069,10 @@
  "Starten kannst du bis {zeit}": "You can start until {zeit}",
  "Um": "At",
  "Zeit seit deinem Start": "Time since your start",
- "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "You get a notification at the start, even when the app is closed.",
+ "Zum Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "You get a notification at the start and when everyone has finished, even when the app is closed.",
+ "Alle sind fertig": "Everyone has finished",
+ "Die Challenge ist zu Ende": "The challenge is over",
+ "{spiel} · Sieh dir das Ranking an.": "{spiel} · Take a look at the ranking.",
  "noch {zeit}": "{zeit} left",
  "Starte in diesem Zeitraum, wann du willst.": "Start whenever you like within this period.",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel} · Play it any time until {zeit}.",

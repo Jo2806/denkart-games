@@ -879,5 +879,7 @@
  "Mehr Luft auf den Startbildschirmen": "スタート画面がすっきり",
  "Der Hinweis unten ist weg, dadurch haben Titel und Knöpfe oben mehr Abstand.": "下の表示をなくし、タイトルと上のボタンの間にゆとりができました。",
  "Mehr Ruhe beim Einladen": "招待ページが見やすく",
- "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "「チャレンジに招待」のページは上の部分が小さくなり、ステップの間が広くなりました。"
+ "Die Seite „Zur Challenge einladen“ hat einen kleineren Kopf und mehr Abstand zwischen den Schritten.": "「チャレンジに招待」のページは上の部分が小さくなり、ステップの間が広くなりました。",
+ "Mitteilung, wenn alle fertig sind": "全員が終わると通知",
+ "Haben alle eine Challenge gespielt, bekommst du eine Mitteilung. Ein Tipp darauf zeigt dir das Ranking.": "チャレンジを全員がプレイし終わると通知が届きます。タップするとランキングが開きます。"
 }

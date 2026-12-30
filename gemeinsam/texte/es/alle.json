@@ -1043,9 +1043,9 @@
  "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "En el iPhone solo hay notificaciones si Logitopia está en la pantalla de inicio.",
  "Dieser Browser kann keine Mitteilungen anzeigen.": "Este navegador no puede mostrar notificaciones.",
  "Aus": "No",
- "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
-  "one": "{n} minuto antes de empezar recibirás una notificación, aunque la app esté cerrada.",
-  "other": "{n} minutos antes de empezar recibirás una notificación, aunque la app esté cerrada."
+ "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "Recibirás una notificación {n} minuto antes de empezar y cuando todos hayan terminado, aunque la app esté cerrada.",
+  "other": "Recibirás una notificación {n} minutos antes de empezar y cuando todos hayan terminado, aunque la app esté cerrada."
  },
  "Alle haben noch Zeit bis {zeit}.": "Todos tienen tiempo hasta {zeit}.",
  "Alle starten zur selben Zeit.": "Todos empiezan a la vez.",
@@ -1069,7 +1069,10 @@
  "Starten kannst du bis {zeit}": "Puedes empezar hasta {zeit}",
  "Um": "A las",
  "Zeit seit deinem Start": "Tiempo desde tu inicio",
- "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "Al empezar recibirás una notificación, aunque la app esté cerrada.",
+ "Zum Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "Recibirás una notificación al empezar y cuando todos hayan terminado, aunque la app esté cerrada.",
+ "Alle sind fertig": "Todos han terminado",
+ "Die Challenge ist zu Ende": "El reto ha terminado",
+ "{spiel} · Sieh dir das Ranking an.": "{spiel} · Mira la clasificación.",
  "noch {zeit}": "quedan {zeit}",
  "Starte in diesem Zeitraum, wann du willst.": "Empieza cuando quieras dentro de este plazo.",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel} · Puedes jugarlo cuando quieras hasta {zeit}.",

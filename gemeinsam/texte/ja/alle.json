@@ -1024,8 +1024,8 @@
  "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "iPhoneでは、Logitopiaをホーム画面に追加した場合だけ通知が届きます。",
  "Dieser Browser kann keine Mitteilungen anzeigen.": "このブラウザは通知を表示できません。",
  "Aus": "オフ",
- "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
-  "other": "開始の{n}分前に通知が届きます。アプリを閉じていても届きます。"
+ "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "other": "開始の{n}分前と全員が終わったときに通知が届きます。アプリを閉じていても届きます。"
  },
  "Alle haben noch Zeit bis {zeit}.": "全員、{zeit}まで時間があります。",
  "Alle starten zur selben Zeit.": "全員が同時に始めます。",
@@ -1049,7 +1049,10 @@
  "Starten kannst du bis {zeit}": "{zeit}まで始められます",
  "Um": "時刻",
  "Zeit seit deinem Start": "始めてからの時間",
- "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "開始時に通知が届きます。アプリを閉じていても届きます。",
+ "Zum Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "開始時と全員が終わったときに通知が届きます。アプリを閉じていても届きます。",
+ "Alle sind fertig": "全員が終わりました",
+ "Die Challenge ist zu Ende": "チャレンジが終了しました",
+ "{spiel} · Sieh dir das Ranking an.": "{spiel} · ランキングを見てみましょう。",
  "noch {zeit}": "残り{zeit}",
  "Starte in diesem Zeitraum, wann du willst.": "この期間内なら、いつ始めてもOK。",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel}・{zeit}までいつでも遊べます。",

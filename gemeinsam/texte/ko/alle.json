@@ -1024,8 +1024,8 @@
  "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "iPhone에서는 Logitopia가 홈 화면에 있을 때만 알림이 옵니다.",
  "Dieser Browser kann keine Mitteilungen anzeigen.": "이 브라우저는 알림을 표시할 수 없습니다.",
  "Aus": "끄기",
- "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
-  "other": "시작 {n}분 전에 알림이 옵니다. 앱이 닫혀 있어도 옵니다."
+ "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "other": "시작 {n}분 전과 모두 끝났을 때 알림이 옵니다. 앱이 닫혀 있어도 옵니다."
  },
  "Alle haben noch Zeit bis {zeit}.": "모두 {zeit}까지 시간이 있습니다.",
  "Alle starten zur selben Zeit.": "모두 같은 시간에 시작합니다.",
@@ -1049,7 +1049,10 @@
  "Starten kannst du bis {zeit}": "{zeit}까지 시작할 수 있습니다",
  "Um": "시각",
  "Zeit seit deinem Start": "시작한 뒤 지난 시간",
- "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "시작할 때 알림이 옵니다. 앱이 닫혀 있어도 옵니다.",
+ "Zum Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "시작할 때와 모두 끝났을 때 알림이 옵니다. 앱이 닫혀 있어도 옵니다.",
+ "Alle sind fertig": "모두 끝났습니다",
+ "Die Challenge ist zu Ende": "챌린지가 끝났습니다",
+ "{spiel} · Sieh dir das Ranking an.": "{spiel} · 순위를 확인해 보세요.",
  "noch {zeit}": "{zeit} 남음",
  "Starte in diesem Zeitraum, wann du willst.": "이 기간 안에 원하는 때 시작하세요.",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel} · {zeit}까지 언제든 할 수 있습니다.",

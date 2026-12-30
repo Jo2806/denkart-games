@@ -72,7 +72,7 @@ self.addEventListener("push", e => {
   e.waitUntil((async () => {
     // An invitation: a friend may have a name of its own on this phone (ch-names, written by the page)
     if (d.from && d.name) try { const r = await (await caches.open("denkart-challenge")).match(PAGE + "ch-names"), n = r && (await r.json())[d.from]; if (n) d.body = String(d.body || "").replace(d.name, () => n); } catch (err) {}
-    await self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: "ch-" + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } });
+    await self.registration.showNotification(d.title || "Logitopia", { body: d.body || "", tag: (d.k === "end" ? "ch-end-" : "ch-") + (d.code || ""), icon: "denkart-icon-192.png?v=4", data: { code: d.code || "" } });
   })());
 });
 self.addEventListener("notificationclick", e => {
