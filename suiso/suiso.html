@@ -1518,7 +1518,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.23";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.24";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1604,6 +1604,10 @@ function steam(x,y,low,m){const F=m?1.5:1;let s="";for(const a of[.27,.5,.73])s+
   return'<g class="wsS">'+(low?s+'<path d="M'+wf(x+.04)+" "+wf(y+.86)+'h.92" stroke="var(--wst)" stroke-width="'+.07*F+'" stroke-dasharray=".12 .078"/>':s)+"</g>"}
 const X_=(x,y,k=1)=>'<path d="M'+wf(x-.14*k)+" "+wf(y-.14*k)+"l"+.28*k+" "+.28*k+"m0-"+.28*k+"l-"+.28*k+" "+.28*k+'" stroke="var(--wsx)" stroke-width=".06" stroke-linecap="round" fill="none"/>';
 const stone=(x,y)=>'<g transform="translate('+wf(x)+" "+wf(y)+')"><path d="M.14 .72Q.1 .5 .24 .34T.55 .16Q.78 .18 .86 .44T.8 .8Q.5 .9 .2 .84Q.15 .8 .14 .72Z" fill="var(--wsr)" stroke="var(--wsh)" stroke-width=".04"/><path d="M.32 .42Q.42 .3 .56 .3M.62 .52l.1 .14" fill="none" stroke="var(--wsh)" stroke-width=".04" stroke-linecap="round"/></g>';
+// Pipe through a wall: a grey metal tube with shine, a flange at each end and a collar with bolts on the wall (Jo, 2026-12-30)
+function pipeG(x,y,m){const id="wg"+(++uid),k=m?1.45:1,b=(x,w,h,r)=>'<rect x="'+wf(x-w/2)+'" y="'+wf(-h)+'" width="'+w+'" height="'+wf(2*h)+'" rx="'+r+'" fill="url(#'+id+')" stroke="#33363a" stroke-width="'+(m?.035:.025)+'"/>';
+  return'<g transform="translate('+wf(x)+" "+wf(y)+") scale("+k+')"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-.21" y2=".21">'+[[0,"#6d7176"],[.27,"#e9ebed"],[.42,"#b9bdc1"],[.68,"#83888d"],[.9,"#54585d"],[1,"#6d7176"]].map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join("")+"</linearGradient>"+
+    b(0,.66,.125,0)+(m?"":'<path d="M-.22-.12V.12M.22-.12V.12" stroke="#33363a" stroke-opacity=".35" stroke-width=".02"/>')+b(-.33,.1,.2,.03)+b(.33,.1,.2,.03)+b(0,.17,.185,.03)+(m?"":'<g fill="#3d4145"><circle cy="-.115" r=".028"/><circle cy=".115" r=".028"/></g>')+"</g>"}
 const SQE=[[1,0,1,1],[0,0,0,1],[0,1,1,1],[0,0,1,0]],HXE=[[1,.2887,1,.866],[0,.2887,0,.866],[1,.866,.5,1.1547],[0,.866,.5,1.1547],[.5,0,1,.2887],[.5,0,0,.2887]],HX6="M.5 0L1 .2887V.866L.5 1.1547L0 .866V.2887Z";
 // Where the number of a line stands: its place, and the direction in which its line runs into the board
 function edgeOf(p,l){const g=p.g0||(p.g0=geo(p)),C=p.C;if(!g.hx)return l.k==="r"?[g.ox-.44,g.oy+C[l.c[0]].y+.5,1,0]:[g.ox+C[l.c[0]].x+.5,g.oy-.44,0,1];
@@ -1624,7 +1628,7 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
     if(opt.err&&opt.err.has(i))S.push('<rect class="aer" x="'+wf(x+.1)+'" y="'+wf(cy-.4)+'" width=".8" height=".8" rx=".18" stroke-width=".06"/>')});
   let q=0;for(const k in O)s+=pool(O[k],hx,"var(--wso)","wsO",mini);for(const k in A)s+=pool(A[k],hx,"var(--wa)","wsW"+(opt.an?' an" style="--w:'+(.2+q++*.18).toFixed(2)+"s":""),mini);
   s+=over+'<path d="'+wl+'" fill="none" stroke="var(--wsl)" stroke-width="'+(mini?.13:.075)+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  (p.X.pipe||[]).forEach(([a,b])=>{const[x,y]=xy(Math.max(a,b)),k=mini?1.35:1;s+='<g transform="translate('+wf(x)+" "+wf(y+.68)+") scale("+k+')"><rect x="-.24" y="-.13" width=".48" height=".26" fill="var(--wsk)"/>'+(wetV(val[a])&&wetV(val[b])?'<path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0V.13H-.24Z" fill="var(--wa)" fill-opacity=".34"/><path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0" fill="none" stroke="var(--wa)" stroke-width=".05"/>':"")+'<path d="M-.24-.13H.24M-.24 .13H.24" stroke="var(--wsl)" stroke-width=".06"/><path d="M-.25-.19V.19M.25-.19V.19" stroke="var(--wsl)" stroke-width=".085" stroke-linecap="round"/></g>'});
+  (p.X.pipe||[]).forEach(([a,b])=>{const[x,y]=xy(Math.max(a,b));s+=pipeG(x,y+(mini?.62:.66),mini)});
   s+=S.join("");
   if(!bare){const sel=opt.sel,two=p.mode==="oel";
     if(sel){const l=p.L[sel.i];if(hx){const q=l.c.map(i=>xy(i)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]),a=q[0],b=q[q.length-1];s+='<path d="M'+wf(a[0]+.5)+" "+wf(a[1]+.577)+"L"+wf(b[0]+.5)+" "+wf(b[1]+.577)+'" stroke="var(--wsf)" stroke-width=".8" stroke-linecap="round" opacity=".3"/>'}

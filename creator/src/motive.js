@@ -210,12 +210,51 @@ const keiro={
  uebrig(G){rw(G,"6−2+7=314",[[0,1,2,5,8]],()=>G.ci(1.5,1.5,.4,{s:INK,w:.06,d:[.13,.1]}))},
  randlos(G){for(let i=1;i<3;i++){G.ln(i,0,i,3,.03,MID);G.ln(0,i,3,i,.03,MID)}for(const l of[[0,0,3,0],[3,0,3,3],[0,3,3,3],[0,0,0,3]])G.ln(...l,.06,INK,[.16,.12]);for(const[w,c]of[[.78,INK],[.68,LITE]]){for(const P of[[[1.5,.5],[3,.5]],[[0,.5],[.5,.5],[.5,2.5]]])G.po(P,{s:c,w,open:1});G.ci(1.5,.5,w/2,{f:c});G.ci(.5,2.5,w/2,{f:c})}[..."12+=7−348"].forEach((t,i)=>dg(G,i%3,i/3|0,t,{z:.56,c:[0,1,2,3,6].includes(i)?INK:"#8b8b8b"}))},
  waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2],P=[[.5,Y[1]],[1,Y[0]],[2,Y[0]],[2.5,Y[1]],[2,Y[2]],[1.5,Y[1]],[1,Y[2]]];P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.035}));for(const[w,c]of[[.66,INK],[.56,LITE]])G.po(P.slice(0,5),{s:c,w,open:1,cap:1});P.forEach(([x,y],i)=>G.tx(x,y,"2+4=67−"[i],.5,{m:1,c:i<5?INK:"#8b8b8b"}))}};
-return{keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
+// ---- Wasserstand: g names the tank of each of the nine cells, W the level (water stands in all cells from this row on), o: kind of filling
+const becken=(G,g,W,o={})=>{const n=3,f={w:LITE,o:"#efefef",d:"#f4f4f4"};[...g].forEach((t,i)=>{const x=i%n,y=i/n|0,w=W[t];if(w==null||(o.fels||[]).includes(i))return;if((o.dampf||"").includes(t)){if(y<=w){G.re(x,y,1.01,1.01,{f:f.d});for(const a of[.3,.5,.7])G.po(Array.from({length:9},(_,k)=>[x+a+.06*Math.sin(k*Math.PI/4),y+.2+k*.075]),{s:"#9a9a9a",w:.05,open:1})}return}
+    const h=y>=w?y===Math.ceil(w)&&w%1===0?y+.2:y:y+1>w&&y<w?w+.02:null;if(h==null)return;const top=!(y>w);G.po(top?[...welle(x,h,1,.08),[x+1,y+1],[x,y+1]]:[[x,y],[x+1.01,y],[x+1.01,y+1],[x,y+1]],{f:f.w});if(top)G.po(welle(x,h,1,.08),{s:"#6f6f6f",w:.08,open:1,cap:1})});
+  for(let i=1;i<n;i++){G.ln(i,0,i,n,.03,MID);G.ln(0,i,n,i,.03,MID)}[...g].forEach((t,i)=>{const x=i%n,y=i/n|0;if(x<2&&g[i+1]!==t)G.ln(x+1,y,x+1,y+1,.1,INK);if(y<2&&g[i+n]!==t)G.ln(x,y+1,x+1,y+1,.1,INK)});G.re(0,0,n,n,{s:INK,w:.1})};
+const mitZahl=(G,g,W,Z,o)=>G.at(.75,.375,()=>{becken(G,g,W,o);Z.forEach((t,j)=>t!==""&&G.tx(-.5,j+.5,String(t),String(t).length>1?.56:.72,{b:1}))},.75);
+const suiso={
+ verdeckt(G){mitZahl(G,"aabacbacc",{a:1,b:1,c:2},["?",2,"?"])},
+ daneben(G){G.at(0,.75,()=>{for(let i=0;i<3;i++)i&&(G.re(i,0,1.01,1,{f:LITE}),G.po(welle(i,.22,1,.08),{s:"#6f6f6f",w:.08,open:1,cap:1}));gr(G,3,1);G.tx(.62,1.75,"1",.72,{b:1,c:DARK});G.tx(1.5,1.75,$t("oder"),.36,{});G.tx(2.38,1.75,"3",.72,{b:1,c:DARK})})},
+ fels(G){becken(G,"aaaaaaaaa",{a:1},{fels:[4]});G.po([[1.12,1.78],[1.1,1.5],[1.26,1.3],[1.52,1.15],[1.78,1.22],[1.9,1.5],[1.86,1.8],[1.5,1.88]],{f:DARK})},
+ halb(G){mitZahl(G,"aabaabaab",{a:1.5,b:2.5},["","1","2½"])},
+ dampf(G){becken(G,"aabaabaab",{a:1,b:1},{dampf:"a"})},
+ oel(G){becken(G,"aaaaaaaaa",{a:2});G.re(.05,1.2,2.9,.95,{f:"#efefef"});G.po(welle(.05,1.2,2.9,.08,3),{s:"#9a9a9a",w:.08,open:1});G.po(welle(.05,2.2,2.9,.08,3),{s:"#6f6f6f",w:.08,open:1});for(const[x,y,r]of[[.5,1.65,.13],[1.3,1.8,.1],[1.75,1.55,.12],[2.45,1.75,.13]])G.ci(x,y,r,{s:"#9a9a9a",w:.06})},
+ rohr(G){becken(G,"aababbabb",{a:1,b:1});becken(G,"aababbabb",{a:1,b:1});rohr(G,1,2.42,1.7)},
+ waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2],P=[[1,Y[0]],[2,Y[0]],[.5,Y[1]],[1.5,Y[1]],[2.5,Y[1]],[1,Y[2]],[2,Y[2]]];P.slice(2).forEach(([x,y],i)=>i<3?G.po([...welle(x-.5,y-.1,1,.08),[x+.5,y+.2887],[x,y+.5774],[x-.5,y+.2887]],{f:LITE}):G.po(hexPts(x,y,1/S3),{f:LITE}));P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#8b8b8b",w:.035}));P.slice(2,5).forEach(([x,y])=>G.po(welle(x-.5,y-.1,1,.08),{s:"#6f6f6f",w:.08,open:1,cap:1}));
+  G.po([[0,1.2113],[.5,.9226],[.5,.3453],[1,.0566],[1.5,.3453],[2,.0566],[2.5,.3453],[2.5,.9226],[3,1.2113],[3,1.7887],[2.5,2.0774],[2.5,2.6547],[2,2.9434],[1.5,2.6547],[1,2.9434],[.5,2.6547],[.5,2.0774],[0,1.7887]],{s:INK,w:.1})}};
+// ---- Binär
+const ziff=(G,x,y,t,o={})=>dg(G,x,y,t,{z:.62,...o}),gl=(G,x,y,e)=>{G.ci(x,y,.24,{f:WHITE,s:DARK,w:.05});for(const d of[-.065,.065])G.ln(x-.12,y+d,x+.12,y+d,.05,DARK);if(!e)G.ln(x-.08,y+.15,x+.08,y-.15,.05,DARK)},schild=(G,x,y,t,z)=>{z=Math.min(z,.95/TW(t,1,"B"));const w=Math.max(TW(t,z,"B")+.2,z*1.3);G.re(x-w/2,y-z*.66,w,z*1.32,{f:WHITE,s:DARK,w:.05,r:z*.5});G.tx(x,y,t,z,{b:1,c:DARK})};
+const takuzu={
+ gleich(G){feld(G,2,2,()=>{gr(G,2,2);["1","1","","0"].forEach((t,i)=>t&&ziff(G,i%2,i/2|0,t));gl(G,1,.5,1);gl(G,1.5,1,0)})},
+ gatter(G){G.at(0,1,()=>{gr(G,3,1);G.re(.06,.06,2.88,.88,{s:DARK,w:.05,r:.2});ziff(G,0,.03,"1");ziff(G,1,.03,"0");ziff(G,2,.03,"0");schild(G,1,.02,$t("UND"),.36);gl(G,2,.5,1)})},
+ rechnen(G){G.at(0,.5,()=>{gr(G,3,2);G.re(.06,.06,2.88,1.88,{s:DARK,w:.05,r:.2});[..."101010"].forEach((t,i)=>dg(G,i%3+.06,(i/3|0)+.06,t,{z:.55}));schild(G,.14,.04,"7",.42)})},
+ wechsel(G){G.at(0,1.25,()=>G.at(.98,0,()=>{G.tx(-.75,.5,"2",1.1,{b:1,c:DARK});grid(G,0,0,4,1,{w:.03,frame:.07});[..."1001"].forEach((t,i)=>ziff(G,i,0,t))},.5))},
+ randlos(G){for(let i=1;i<3;i++){G.ln(i,0,i,3,.03,MID);G.ln(0,i,3,i,.03,MID)}for(const l of[[0,0,3,0],[3,0,3,3],[0,3,3,3],[0,0,0,3]])G.ln(...l,.07,INK,[.2,.15]);ziff(G,1,1,"1");ziff(G,2,1,"1");ziff(G,0,1,"0",{c:DARK});pfeil(G,2.7,.5,1,0,"#8b8b8b",.22);pfeil(G,.3,.5,1,0,"#8b8b8b",.22)},
+ bloecke(G){feld(G,4,4,()=>{const b=[0,0,1,1,0,1,1,2,0,3,2,2,3,3,3,2];b.forEach((t,i)=>t%2&&cells(G,4,4,[[i%4,i/4|0]]));grid(G,0,0,4,4,{w:.035,frame:.09});b.forEach((t,i)=>{const x=i%4,y=i/4|0;if(x<3&&b[i+1]!==t)G.ln(x+1,y,x+1,y+1,.09,INK);if(y<3&&b[i+4]!==t)G.ln(x,y+1,x+1,y+1,.09,INK)});for(const[x,y,t]of[[0,0,"1"],[1,0,"0"],[0,1,"0"],[0,2,"1"]])ziff(G,x,y,t)})},
+ fehler(G){G.at(0,.5,()=>{gr(G,3,2);[..."110"].forEach((t,i)=>i-1&&ziff(G,i,0,t));weg(G,1,0,"1");[..."011"].forEach((t,i)=>i&&ziff(G,i,1,t));weg(G,0,1,"0")})},
+ waben(G){const Y=[1.5-S3/2,1.5,1.5+S3/2];[[1,Y[0],"1"],[2,Y[0],"0"],[.5,Y[1],"0"],[1.5,Y[1],"1"],[2.5,Y[1],"0"],[1,Y[2],"1"],[2,Y[2],"0"]].forEach(([x,y,t])=>{G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.04});G.tx(x,y,t,.52,{m:1})})}};
+// ---- Bitmuster: rows of bits
+const bits=(G,x,y,t,q,f=DARK)=>[...t].forEach((c,i)=>{G.re(x+i*q,y,q,q,{f:c==="1"?f:WHITE,s:INK,w:.035});G.tx(x+(i+.5)*q,y+q/2,c,q*.62,{b:1,c:c==="1"?WHITE:"#777777"})}),karte=(G,x,y,c,o={})=>{G.re(x-.5,y-.36,1,.72,{f:o.leer?WHITE:LITE,s:INK,w:.045,r:.12,d:o.leer?[.13,.1]:0});c==="?"?G.tx(x,y,"?",.5,{b:1}):befehl(G,x,y,c,.74)};
+const bitto={
+ sperr(G){befehl(G,1.5,1.5,"M",2.3);G.ln(.35,2.5,2.65,.5,.16,fb(RO,INK))},
+ kasten(G){karte(G,.65,.75,"I");karte(G,2.1,.75,"S2");karte(G,1.4,2.1,"P");G.tx(.5,2.1,"?",.6,{c:"#8b8b8b"});G.tx(2.3,2.1,"?",.6,{c:"#8b8b8b"})},
+ luecke(G){[["M",.5],["?",1.5],["I",2.5]].forEach(([c,y])=>{karte(G,.6,y,c,{leer:c==="?"});for(let i=0;i<3;i++)G.re(1.25+i*.56,y-.28,.56,.56,{s:MID,w:.035})})},
+ doppelt(G){bits(G,.4,.03,"0110",.55);bits(G,.4,.58,"1000",.55);karte(G,1.5,1.5,"S1",{});bits(G,.4,1.87,"1100",.55,"#8b8b8b");bits(G,.4,2.42,"0001",.55,"#8b8b8b")},
+ zwischen(G){bits(G,.1,.1,"1100",.7);bits(G,.1,1.15,"0011",.7,"#6f6f6f");G.re(.02,1.07,2.96,.86,{s:"#6f6f6f",w:.07,r:.12});bits(G,.1,2.2,"0100",.7)},
+ maske(G){bits(G,.1,.1,"0110",.7,"#6f6f6f");bits(G,.1,1.05,"1100",.7);G.tx(1.5,2.03,$t("UND"),.36,{b:1});bits(G,.1,2.27,"0100",.7,"#8b8b8b")},
+ zahl(G){["4","2","1"].forEach((t,i)=>G.tx(.5+i,.35,t,.5,{c:DARK}));bits(G,0,.7,"101",1);G.tx(1.5,2.4,"4 + 1 = 5",.56,{b:1})},
+ quad(G){[..."110010000"].forEach((c,i)=>G.re(.1+i%3*.62,.1+(i/3|0)*.62,.62,.62,{f:c==="1"?DARK:WHITE,s:INK,w:.035}));befehl(G,2.45,2.45,"T",1.15);pfeil(G,2.45,.95,0,1,INK,.32)}};
+return{takuzu,bitto,suiso,keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
 // In colour the greys of a picture become the colours that the puzzle itself has. "*": the whole game
 const MF={sudoku:{"*":{"#c9c9c9":GOL,"#e0e0e0":GOL,"#e6e6e6":GOL}},skyline:{sonne:{"#777777":VI},platz:{"#e0e0e0":GOL},diag:{"#e0e0e0":GOL}},michi:{"*":{"#c4c4c4":"#f2c45a"},wegweiser:{"#4a4a4a":BL}},
   kakurasu:{schwer:{"#e0e0e0":GOL},abstand:{"#e0e0e0":GOL}},bruecken:{bojen:{"#8b8b8b":RO},maut:{"#dcdcdc":"#f8d67c"},schiffe:{"#4a4a4a":BL}},slitherlink:{bau:{"#777777":RO},gross:{"#e0e0e0":GOL}},schiffe:{flow:{"#4a4a4a":BL}},
   hanjie:{mosaik:{"#bdbdbd":"#f6d88a"}},akari:{"*":{"#e4e4e4":GOL,"#ededed":GOL,"#c9c9c9":GOL,"#bdbdbd":"#f0bf4c"},dunkel:{"#e4e4e4":GOL,"#9a9a9a":VI}},tentai:{"*":{"#dedede":GOL,"#d6d6d6":GOL,"#f4f4f4":BLL},paar:{"#dedede":GOL,"#777777":BL},gurt:{"#dedede":GOL,"#f4f4f4":BLL,"#4a4a4a":"#80573a"}},
-  to:{"*":{"#c9c9c9":"#f6d88a"}},kazu:{"*":{"#e0e0e0":GOL}},keiro:{"*":{"#e0e0e0":GOL}}};
+  to:{"*":{"#c9c9c9":"#f6d88a"}},kazu:{"*":{"#e0e0e0":GOL}},keiro:{"*":{"#e0e0e0":GOL}},
+  takuzu:{"*":{"#4a4a4a":BL,"#e0e0e0":GOL},wechsel:{"#4a4a4a":BL},randlos:{},fehler:{}},bitto:{"*":{"#e0e0e0":GOL,"#6f6f6f":BL,"#8b8b8b":GO}},
+  suiso:{"*":{"#e0e0e0":"#b9d6f0","#6f6f6f":BL,"#efefef":GOL,"#9a9a9a":"#b07a10"},dampf:{"#e0e0e0":"#b9d6f0","#6f6f6f":BL,"#f4f4f4":VIL,"#9a9a9a":VI},fels:{"#e0e0e0":"#b9d6f0","#6f6f6f":BL,"#4a4a4a":ROCK}}};
 const motiv3=(G,g,v,x,y,w)=>{const f=MOT[g][v];if(!f)return bildVon(G,g,v,x,y,w,w,0);const n=G.o.length,t=BUNT&&MF[g]&&(MF[g][v]||MF[g]["*"]);G.at(x,y,()=>f(G),w/3);if(t)for(const o of G.o.slice(n))o.forEach((c,i)=>{if(t[c])o[i]=t[c]})};
 // The example puzzle of a variant, in the middle of a room w x h
 const bildVon=(G,g,v,x,y,w,h,sol)=>{const b=BEISPIEL[g][v],D=SPIELE[g],s=D.sz(v)[b[0]],f=D.foot(v,s),k=Math.min(w/f[0],h/f[1]);G.at(x+(w-f[0]*k)/2,y+(h-f[1]*k)/2,()=>D.draw(G,b[1],sol,v,s),k)};

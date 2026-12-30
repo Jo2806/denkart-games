@@ -28,6 +28,22 @@ const star=(x,y,r)=>Array.from({length:10},(_,k)=>{const q=k%2?r*.45:r,a=k*Math.
 const moon=(G,x,y,r,c)=>{const P=[];for(let k=0;k<=16;k++){const a=-.9+k*(2*Math.PI-1.4)/16+.6;P.push([x+r*Math.cos(a),y+r*Math.sin(a)])}for(let k=0;k<=12;k++){const a=(-.3+2*Math.PI-.5)-k*(2*Math.PI-1.7)/12;P.push([x+r*.42+r*.78*Math.cos(a),y-r*.12+r*.78*Math.sin(a)])}G.po(P,{f:c})};
 const arrow=(G,x,y,a,l,c,w)=>{const u=Math.cos(a),v=Math.sin(a);G.ln(x-u*l,y-v*l,x+u*l*.6,y+v*l*.6,w||.06,c);const t=[x+u*l,y+v*l];G.po([t,[x+u*l*.3-v*l*.5,y+v*l*.3+u*l*.5],[x+u*l*.3+v*l*.5,y+v*l*.3-u*l*.5]],{f:c})};
 const all4=(a,b,c,d)=>({k:a,m:b,g:c,x:d});
+// Wasserstand: a wavy line from x on, b wide, and the unpacked puzzles
+const welle=(x,y,b,a,n=1)=>Array.from({length:8*n+1},(_,i)=>[x+b*i/(8*n),y-a*Math.sin(i*Math.PI/4)]),WASSER=new WeakMap();
+// Wasserstand: a grey metal pipe through a wall, shaded in bands; k: scale
+function rohr(G,x,y,k){const T=(X,w,h,r)=>{X=x+X*k;w*=k;h*=k;G.re(X-w/2,y-h,w,2*h,{f:"#969a9e",r:r*k});for(const[a,b,c]of[[.08,.5,"#c3c6c8"],[.14,.42,"#dfe1e2"],[.2,.33,"#fafafa"],[.5,.7,"#adb0b3"]])G.re(X-w/2,y-h+2*h*a,w,2*h*(b-a),{f:c});G.re(X-w/2,y-h,w,2*h,{s:"#3a3d40",w:.02*k,r:r*k})};
+  T(0,.66,.125,0);T(-.33,.1,.2,.03);T(.33,.1,.2,.03);T(0,.17,.185,.03);for(const d of[-1,1])G.ci(x,y+d*.115*k,.028*k,{f:"#2b2d30"})}
+// Bitmuster: the most commands a variant allows in a size, the cell in "Im Quadrat", and the sign of a command (h: height of its box)
+const bitMax=(v,s)=>({classic:[4,5,5,6],maske:[4,5,5,6],zahl:[4,5,5,6],sperr:[5,5,5,6],kasten:[4,5,6,6],luecke:[4,5,5,6],doppelt:[5,5,6,6],zwischen:[5,5,6,7],quad:[4,5,6,6]})[v][(v==="doppelt"?[4,6,8,10]:v==="quad"?[3,4,5,6]:[4,6,8,12]).indexOf(s)],bitQ=n=>n<5?.8:n<6?.68:.6;
+function befehl(G,x,y,c,h){const k=c[0],u=h*.5,halb=(X,r)=>{G.ci(X,y,r,{f:WHITE,s:INK,w:u*.09});G.po(Array.from({length:13},(_,i)=>[X+r*Math.sin(i*Math.PI/12),y-r*Math.cos(i*Math.PI/12)]),{f:INK})};
+  if(k==="S"||k==="V"){const n=+c.slice(1);arrow(G,x-u*.5,y,k==="S"?n>0?Math.PI:0:n>0?-Math.PI/2:Math.PI/2,u*.48,INK,u*.12);G.tx(x+u*.5,y,String(Math.abs(n)),u*1.05,{b:1})}
+  else if(k==="M"){G.ln(x,y-u*.7,x,y+u*.7,u*.08,INK,[u*.18,u*.14]);G.po([[x-u*.2,y-u*.5],[x-u*.2,y+u*.5],[x-u*.85,y+u*.5]],{s:INK,w:u*.09,f:WHITE});G.po([[x+u*.2,y-u*.5],[x+u*.2,y+u*.5],[x+u*.85,y+u*.5]],{s:INK,w:u*.09,f:INK})}
+  else if(k==="I")halb(x,u*.58);
+  else if(k==="H"){G.re(x-u*.95,y-u*.52,u*1.9,u*1.04,{s:"#777777",w:u*.07,d:[u*.18,u*.14],r:u*.2});halb(x+u*.45,u*.36)}
+  else if(k==="P")G.tx(x,y,"+1",u*1.1,{b:1});
+  else if(k==="T"){const r=u*.58,P=Array.from({length:19},(_,i)=>{const a=-.9-i*Math.PI*1.5/18;return[x+r*Math.cos(a),y+r*Math.sin(a)]});G.po(P,{s:INK,w:u*.12,open:1,cap:1});const[a,b]=P[0];G.po([[a+u*.34,b+u*.24],[a+u*.2,b-u*.36],[a-u*.26,b+u*.1]],{f:INK})}
+  else if(k==="Z"){const q=u*.42;for(let i=0;i<3;i++){G.re(x+(i-1.5)*q*1.2,y-u*.62,q,q,{f:i!==1?INK:WHITE,s:INK,w:u*.07});for(const j of[1,2])G.re(x+(i-1.5)*q*1.2,y-u*.62+j*q*1.15,q,q*.8,{s:SOFT,w:u*.06})}}
+  else{const t={A:$t("UND"),O:$t("ODER"),X:$t("XOR")}[k];G.tx(x,y,t,Math.min(u*.85,h*1.5/TW(t,1,"B")),{b:1})}}
 const SPIELE={
 sudoku:{n:"Sudoku",c:8.4,
   sz:v=>v==="windoku"?{m:9}:v==="jigsaw"||v==="killer"?{k:6,m:9}:all4(6,9,12,16),foot:(v,s)=>[s,s],
@@ -263,6 +279,78 @@ denki:{n:"Schaltkreis",c:9.8,
     p.N.forEach((q,i)=>{const x=X(q),y=Y(q);if(q.k==="S"){G.ci(x,y,.36,{f:WHITE,s:INK,w:.045});if(sol)G.tx(x,y,String(p.sv[i]),.42,{b:1});if(pair.has(i)){G.ci(x+.34,y-.3,.2,{f:INK});G.tx(x+.34,y-.3,pair.get(i),.28,{b:1,c:WHITE})}}
       else{G.re(x-.45,y-.28,.9,.56,{f:sol&&p.bad===i?fb("#f3b8ae","#c9c9c9"):BUNT?{A:BLL,O:GRL,X:ORL}[q.open&&!sol?"":q.k]||WHITE:WHITE,s:INK,w:.045,r:.1});if(!q.open||sol)baustein(G,x,y,{A:"UND",O:"ODER",X:"NUR 1"}[q.k],q.k==="A"?.31:q.k==="O"?.27:.25,.84);if(q.lamp)G.ci(x+.45,y-.28,.15,{f:q.t?fb("#f2b01e",INK):WHITE,s:INK,w:.035})}});
     if(p.sum!=null)G.tx(.1,.2,$t("Schalter an: {n}",{n:p.sum}),.34,{a:"s",b:1})}},
+takuzu:{n:"Binär",c:7.8,li:v=>v==="wechsel"?.8:0,
+  sz:v=>v==="waben"?{k:3,m:4,g:5,x:6}:all4(6,8,10,12),
+  foot:(v,s)=>v==="waben"?[2*s-1,(s-1)*S3+2/S3]:v==="wechsel"?[s+.8,s+.8]:[s,s],
+  gen:(v,s,lv,r)=>eng("takuzu").gen(v,s,lv,r),
+  ziel:$t("Fülle das Raster mit 0 und 1."),
+  schritte:[[$t("Nie drei gleiche"),$t("Nie stehen drei gleiche Zahlen direkt nebeneinander oder untereinander.")],[$t("Gleich viele"),$t("In jeder Zeile und in jeder Spalte gibt es gleich viele Nullen und Einsen.")],[$t("Keine doppelten Reihen"),$t("Keine zwei Zeilen sind gleich, und keine zwei Spalten sind gleich.")]],
+  draw(G,p,sol){const n=p.n,F=eng("takuzu").fr(p.mode,n),hx=p.mode==="waben",o=p.mode==="wechsel"?.8:0,P=F.C.map(c=>hx?[c.x+.5,c.y*S3/2+1/S3]:[o+c.x+.5,o+c.y+.5]),Z=fb(BL,"#555555"),mitte=(a,b)=>[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2],
+      zeichen=(x,y,e)=>{G.ci(x,y,.17,{f:WHITE,s:Z,w:.03});for(const d of[-.045,.045])G.ln(x-.085,y+d,x+.085,y+d,.035,Z);if(!e)G.ln(x-.055,y+.11,x+.055,y-.11,.035,Z)},marke=(x,y,t,z,w)=>{w=w||TW(t,z,"B")+.18;G.re(x-w/2,y-z*.66,w,z*1.32,{f:WHITE,s:Z,w:.03,r:z*.5});G.tx(x,y,t,z,{b:1,c:Z})};
+    if(hx)P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#6f6f6f",w:.03}));
+    else{grid(G,o,o,n,n,{frame:p.mode==="randlos"?0:.06});if(p.mode==="randlos")for(const l of[[0,0,n,0],[n,0,n,n],[0,n,n,n],[0,0,0,n]])G.ln(...l,.06,INK,[.2,.15]);
+      if(p.blk)F.C.forEach((c,i)=>{const x=o+c.x,y=o+c.y;if(c.x<n-1&&p.blk[i]!==p.blk[i+1])G.ln(x+1,y,x+1,y+1,.07,INK);if(c.y<n-1&&p.blk[i]!==p.blk[i+n])G.ln(x,y+1,x+1,y+1,.07,INK)})}
+    for(const q of[...(p.gat||[]),...(p.sum||[])]){const[a,b]=P[q.c[0]],[c,d]=P[q.c[q.c.length-1]];G.re(a-.44,b-.44,c-a+.88,d-b+.88,{s:Z,w:.04,r:.2})}
+    P.forEach(([x,y],i)=>{const g=p.giv[i],v=p.sol[i];if(sol&&g!=null&&g!==v)G.ci(x,y,.38,{f:fb("#f3b8ae","#d4d4d4")});if(g!=null&&!(sol&&g!==v))G.tx(x,y,String(g),.58,{b:1});else if(sol)G.tx(x,y,String(v),.56,{})});
+    for(const s of p.sig||[])zeichen(...mitte(s.a,s.b),s.e);
+    for(const q of p.gat||[]){const[x,y]=mitte(q.c[0],q.c[1]),t={and:$t("UND"),or:$t("ODER"),xor:$t("XOR")}[q.t],w=P[q.c[0]][1]===P[q.c[1]][1];marke(x,w?y-.42:y,t,Math.min(.25,.62/TW(t,1,"B")));zeichen(...mitte(q.c[1],q.c[2]),1)}
+    for(const q of p.sum||[]){const[x,y]=P[q.c[0]];marke(x-.22,y-.4,String(q.s),.32,.5)}
+    if(p.chg)F.L.forEach((l,i)=>{const t=p.chg[i];if(t!=null)l.k==="r"?G.tx(.38,o+l.i+.5,String(t),.46,{b:1,c:Z}):G.tx(o+l.i+.5,.38,String(t),.46,{b:1,c:Z})})}},
+bitto:{n:"Bitmuster",c:7.6,li:v=>v==="quad"?0:2,
+  sz:v=>v==="doppelt"?all4(4,6,8,10):v==="quad"?all4(3,4,5,6):all4(4,6,8,12),
+  foot(v,s){const L=bitMax(v,s);if(v==="quad"){const q=bitQ(s)*s;return[3*q+1.2,Math.ceil((L+1)/3)*(q+1.2)+1.55]}return[s+2,(L+1)*(v==="doppelt"?2:1.2)+.45+(s<7?2.4:1.7)+(v==="maske"||v==="zwischen"?1.45:v==="zahl"?.5:0)]},
+  // z: the target; the examples leave out keys named g
+  gen(v,s,lv,r){const q=eng("bitto").generate(v,["klein","mittel","gross","mega"][(v==="doppelt"?[4,6,8,10]:v==="quad"?[3,4,5,6]:[4,6,8,12]).indexOf(s)],lv,r);if(!q)return null;const{g,...o}=q;return{...o,z:g}},
+  ziel:$t("Mach aus dem Startmuster das Zielmuster."),
+  schritte:[[$t("Befehle"),$t("Jeder Befehl macht aus dem Muster darüber ein neues. Zeichne den Befehl in das Kästchen und trage daneben ein, was herauskommt.")],[$t("Schieben"),$t("Alles rückt im Kreis weiter: Was links hinausfällt, kommt rechts wieder herein, und umgekehrt. Schreib neben den Pfeil, um wie viele Felder. Das ist ein einziger Befehl.")],[$t("Die anderen"),$t("Spiegeln vertauscht links und rechts. Umkehren macht aus 1 eine 0 und aus 0 eine 1. Hälfte tut das nur rechts von der Mitte. Plus eins zählt die Binärzahl um eins weiter.")],[$t("Ziel##Muster"),$t("Der letzte Befehl muss genau das Ziel ergeben. Brauchst du weniger Befehle, bleiben Zeilen davor leer. Oft führen mehrere Wege zum Ziel.")]],
+  draw(G,p,sol){const B=eng("bitto"),n=p.n,L=p.lim,m=p.mode,R=sol?B.rows(p,p.sol,p.s):[p.s],K=p.sol.length,cmd=i=>!sol?(p.pre?p.pre[i-1]:null):i===L?p.sol[K-1]:i<K?p.sol[i-1]:null,mu=i=>i===0?p.s:i===L?p.z:sol&&i<K?R[i]:null;
+    const DU="#4a4a4a",ZI=fb(GO,DU),zelle=(x,y,w,h,v,f)=>{G.re(x,y,w,h,{f:v?f:WHITE,s:v===undefined?MID:"#555555",w:.03});if(v!==undefined)G.tx(x+w/2,y+h/2,String(v),Math.min(w,h)*.6,{b:1,c:v?f===GO?INK:WHITE:"#777777"})},
+      reihe=(y,h,v,f)=>{const b=v==null?[]:B.bits(p,v);for(let i=0;i<n;i++)zelle(2+i,y,1,h,b[i],f)},kasten=(x,y,w,h,c)=>{G.re(x,y,w,h,{s:INK,w:.04,r:.14,f:c&&!sol?PALE:WHITE});if(c)befehl(G,x+w/2,y+h/2,c,Math.min(h,.95))},wort=(x,y,t,w,o={})=>G.tx(x,y,t,Math.min(.42,w/TW(t,1,"B")),{b:1,...o});
+    let y=0;
+    if(m==="quad"){const q=bitQ(n),S=q*n;for(let i=0;i<=L;i++){const x=i%3*(S+.6),Y=(i/3|0)*(S+1.2),v=mu(i),b=v==null?[]:B.bits(p,v);if(i)kasten(x,Y,1.45,.82,cmd(i));if(!i)wort(x,Y+.45,$t("Start"),S,{a:"s"});if(i===L)wort(x+1.6,Y+.45,$t("Ziel##Muster"),S-1.6,{a:"s"});
+        for(let k=0;k<n*n;k++)zelle(x+k%n*q,Y+.92+(k/n|0)*q,q,q,b[k],i===L?ZI:i?MID:DU);G.re(x,Y+.92,S,S,{s:INK,w:i===L||!i?.07:.04})}y=Math.ceil((L+1)/3)*(S+1.2)}
+    else{const two=m==="doppelt",h=.95,H=two?2:1.2,hd=p.mask??p.mid;
+      if(hd!=null){reihe(0,h,hd,fb(BL,"#777777"));wort(0,h/2,p.mask!=null?$t("Maske"):$t("Unterwegs"),1.8,{a:"s",c:fb(BL,INK)});G.ln(0,1.2,n+2,1.2,.025,MID);y=1.45}
+      if(m==="zahl"){for(let i=0;i<n;i++)G.tx(2.5+i,.22,String(2**(n-1-i)),n>10&&i<2?.32:.36,{c:"#555555"});y=.5}
+      for(let i=0;i<=L;i++){if(i===L){wort(2,y+.2,$t("Ziel##Muster"),3,{a:"s"});y+=.45}const v=mu(i),f=i===L?ZI:i?MID:DU,hh=two?1.75:h;
+        if(i)kasten(0,y+(hh-.95)/2,1.75,.95,cmd(i));else wort(0,y+hh/2,$t("Start"),1.8,{a:"s"});
+        if(m==="zahl"&&i===L&&!sol){G.re(2,y,n,h,{f:fb(GOL,PALE)});G.tx(2+n/2,y+h/2,String(p.z),.62,{b:1})}
+        else if(two){const a=v==null?[null,null]:B.parts(p,v);reihe(y,.87,a[0],f);reihe(y+.88,.87,a[1],f)}else reihe(y,h,v,f);
+        G.re(2,y,n,hh,{s:INK,w:i===L||!i?.07:.045});if(!(m==="zahl"&&i===L&&!sol))G.ln(2+n/2,y,2+n/2,y+hh,.06,INK);y+=H}}
+    y+=.3;const W=m==="quad"?3*bitQ(n)*n+1.2:n+2;
+    // below the puzzle, not in the solutions at the back (sol 2): the cards to put in order, or the commands there are
+    const zwei=m!=="quad"&&W<9?2:3,w=W/zwei,wo=i=>[i%zwei*w,y+(i/zwei|0)*.74],N={M:$t("spiegeln"),I:$t("umkehren"),H:$t("Hälfte"),P:$t("plus eins"),T:$t("drehen"),Z:$t("1. Zeile")},gr=(L,b)=>Math.min(.42,...L.filter(c=>N[c[0]]).map(c=>b/TW(N[c[0]],1)));
+    if(sol===2)return;
+    if(p.kit){const z=gr(p.kit,w-1.2);p.kit.forEach((c,i)=>{const[x,Y]=wo(i),t=N[c[0]];G.re(x,Y,w-.15,.62,{s:MID,w:.03,r:.1});befehl(G,t?x+.45:x+w/2-.08,Y+.31,c,.62);if(t)G.tx(x+.92,Y+.31,t,z,{a:"s"})})}
+    else{const E=m==="quad"?["S","T","Z"]:m==="maske"?["S","I","A","O","X"]:["S","M","I","H","P"],z=Math.min(gr(E,w-.95),(w-.95)/TW($t("schieben"),1));
+      E.forEach((c,i)=>{const[x,Y0]=wo(i),Y=Y0+.31,t=c==="S"?$t("schieben"):N[c];if(c==="S")for(const[a,b,d]of m==="quad"?[[.2,0,Math.PI],[.55,0,0],[.375,-.17,-Math.PI/2],[.375,.17,Math.PI/2]]:[[.2,0,Math.PI],[.52,0,0]])arrow(G,x+a,Y+b,d,m==="quad"?.12:.14,INK,.04);else if(t)befehl(G,x+.36,Y,c,.6);else G.tx(x+.06,Y,{A:$t("UND"),O:$t("ODER"),X:$t("XOR")}[c],.36,{b:1,a:"s"});if(t)G.tx(x+.78,Y,t,z,{a:"s"});if(p.no===c)G.ln(x+.02,Y+.22,x+Math.min(w-.1,.8+TW(t,z)),Y-.22,.07,fb(RO,INK))})}}},
+suiso:{n:"Wasserstand",c:8,li:v=>v==="oel"?1.5:v==="waben"?.85:.94,
+  sz:v=>v==="waben"?{k:3,m:4,g:5,x:6}:all4(6,8,10,12),
+  foot:(v,s)=>v==="waben"?[2*s+.27,(2*s-2)*S3/2+2.775]:v==="oel"?[s+1.53,s+1.53]:[s+.97,s+.97],
+  // t: tank of every cell; the examples leave out keys named g
+  gen(v,s,lv,r){const q=eng("suiso").gen(v,s,lv,r);if(!q)return null;const{g,...o}=q;return{...o,t:g}},
+  ziel:$t("Fülle die Becken, bis jede Zahl stimmt."),
+  schritte:[[$t("Becken füllen"),$t("Dicke Linien teilen das Feld in Becken. Jedes Becken kann ganz voll, teilweise voll oder leer sein.")],[$t("Gleich hoch"),$t("Wasser sammelt sich unten. In einem Becken steht es überall gleich hoch, auch wenn sich das Becken verzweigt.")],[$t("Zahlen"),$t("Die Zahlen sagen, wie viele Felder in der Zeile oder Spalte unter Wasser stehen.")]],
+  tipp:$t("Male nasse Felder aus und mach in trockene ein Kreuz."),
+  draw(G,q,sol){let p=WASSER.get(q);if(!p)WASSER.set(q,p=eng("suiso").open({...q,g:q.t}));const n=q.n,hx=q.mode==="waben",two=q.mode==="oel",C=p.C,ox=hx?.85:two?1.5:.94,oy=hx?.8:ox,H=S3/2,val=p.sol,
+      XY=C.map(c=>hx?[ox+c.x/2,oy+c.y*H]:[ox+c.x,oy+c.y]),nass=v=>v===1||v===2,hat=(t,y,f)=>p.T[t].c.some(i=>C[i].y===y&&f(val[i])),six=(x,y)=>[[x+.5,y],[x+1,y+.2887],[x+1,y+.866],[x+.5,y+1.1547],[x,y+.866],[x,y+.2887]];
+    if(sol)C.forEach((c,i)=>{const[x,y]=XY[i],v=val[i];if(!v)return;const gas=p.T[c.t].gas,oel=v===3,f=oel?fb(GOL,"#eeeeee"):gas?fb(VIL,"#e2e2e2"):fb("#b9d6f0","#c6c6c6"),top=!gas&&!hat(c.t,c.y-1,oel?z=>z===3:nass);
+        if(top){const h=y+(hx?.42:v===1?.5:.2);G.po([...welle(x,h,1,.07),...(hx?[[x+1,y+.866],[x+.5,y+1.1547],[x,y+.866]]:[[x+1,y+1],[x,y+1]])],{f})}else hx?G.po(six(x,y),{f}):G.re(x,y,1.01,1.01,{f});
+        if(gas)for(const a of[.3,.5,.7])G.po(Array.from({length:11},(_,k)=>[x+a+.055*Math.sin(k*Math.PI/5),y+.2+k*.06]),{s:fb(VI,"#777777"),w:.035,open:1})
+        else if(oel)for(const[a,b,r]of top?[[.28,.56,.06],[.7,.66,.08],[.4,.84,.05]]:[[.68,.2,.055],[.28,.38,.075],[.72,.6,.065],[.35,.82,.055]])G.ci(x+a,y+b,r,{s:fb("#b07a10","#555555"),w:.03})});
+    if(hx)C.forEach((_,i)=>G.po(six(...XY[i]),{s:"#a5a5a5",w:.02}));else grid(G,ox,oy,n,n,{frame:0});
+    if(sol)C.forEach((c,i)=>{const[x,y]=XY[i],v=val[i];if(!v||p.T[c.t].gas)return;const oel=v===3;if(!hat(c.t,c.y-1,oel?z=>z===3:nass))G.po(welle(x,y+(hx?.42:v===1?.5:.2),1,.07),{s:oel?fb("#b07a10","#555555"):fb(BL,INK),w:.06,open:1,cap:1})});
+    for(const i of q.X.rock||[]){const[x,y]=XY[i];G.po([[.14,.74],[.12,.52],[.26,.32],[.52,.17],[.76,.24],[.88,.5],[.84,.78],[.5,.86]].map(([a,b])=>[x+a,y+b]),{f:fb(ROCK,"#737373")});G.po([[.34,.44],[.44,.34],[.56,.32]].map(([a,b])=>[x+a,y+b]),{s:WHITE,w:.04,open:1,cap:1})}
+    p.T.forEach((t,k)=>{if(!t.gas)return;const i=t.c.filter(i=>C[i].y===t.y0).sort((a,b)=>C[a].x-C[b].x)[0],[x,y]=XY[i],c=fb(VI,"#444444");if(sol&&val[i])return;G.ln(x+.24,y+.5,x+.24,y+.2,.05,c);G.po([[x+.12,y+.31],[x+.24,y+.18],[x+.36,y+.31]],{s:c,w:.05,open:1,cap:1})});
+    const E=hx?[[1,.2887,1,.866],[0,.2887,0,.866],[1,.866,.5,1.1547],[0,.866,.5,1.1547],[.5,0,1,.2887],[.5,0,0,.2887]]:[[1,0,1,1],[0,0,0,1],[0,1,1,1],[0,0,1,0]];
+    C.forEach((c,i)=>c.n.forEach((o,k)=>{if(o!=null&&(C[o].w===c.w||o<i))return;const[x,y]=XY[i],e=E[k];G.ln(x+e[0],y+e[1],x+e[2],y+e[3],.075,INK)}));
+    for(const[a,b]of q.X.pipe||[]){const[x,y]=XY[Math.max(a,b)];rohr(G,x,y+.66,1)}
+    const half=s=>s%2?(s>1?s>>1:"")+"½":String(s/2);
+    p.L.forEach(l=>{let x,y,dx=0,dy=0;if(!hx)[x,y,dx,dy]=l.k==="r"?[ox-.44,oy+C[l.c[0]].y+.5,1,0]:[ox+C[l.c[0]].x+.5,oy-.44,0,1];else{const c=l.c.reduce((a,b)=>l.k==="r"?C[b].x<C[a].x?b:a:l.k==="d"===C[b].y>C[a].y?b:a),[a,b]=XY[c];[x,y,dx,dy]=l.k==="r"?[a-.42,b+.577,1,0]:l.k==="d"?[a+.98,b+1.41,-.5,-.866]:[a+.98,b-.256,-.5,.866]}
+      if(hx&&l.k!=="r")G.ln(x+dx*.3,y+dy*.3,x+dx*.46,y+dy*.46,.04,MID);
+      if(l.hid)return G.tx(x,y,"?",.48,{b:1,c:"#777777"});
+      if(two){G.ci(x,y,.28,{f:fb(BLL,WHITE),s:fb(BLL,MID),w:.025});G.tx(x,y,half(l.s&63),.42,{b:1});G.ci(x-.6*dx,y-.6*dy,.28,{f:fb(GOL,"#dcdcdc")});return G.tx(x-.6*dx,y-.6*dy,half(l.s>>6),.42,{b:1})}
+      const t=half(l.lie?l.s0:l.s);G.tx(x,y,t,t.length>1&&t.endsWith("½")?t.length>2?.33:.38:t.length>2?.38:.48,{b:1})})}},
 keiro:{n:"Rechenweg",c:7.8,
   sz:v=>v==="waben"?all4([4,4],[4,5],[5,6],[6,8]):all4([4,4],[5,5],[6,7],[8,10]),
   foot:(v,s)=>v==="waben"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="uebrig"?.75:0)],

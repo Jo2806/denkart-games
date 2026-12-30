@@ -7,7 +7,7 @@ Run it again when a Japanese or Korean text needs a character that is not in the
 import sys,base64,json,io,pathlib
 from fontTools import subset
 from fontTools.ttLib import TTFont
-src=sys.argv[1];CH=''.join(map(chr,range(32,127)))+'ÄÖÜäöüßÉÈÊÀÂÇÑÓÍÚéèêàâçñóíúáôîûëïœ¿¡„“”‚‘’–—…·•×÷−½°«»?&©→←✓ÎÔÛÙŒÁÏËÌÒùìòý'
+src=sys.argv[1];CH=''.join(map(chr,range(32,127)))+'ÄÖÜäöüßÉÈÊÀÂÇÑÓÍÚéèêàâçñóíúáôîûëïœ¿¡„“”‚‘’–—…·•×÷−½°«»?&©→←✓≠ÎÔÛÙŒÁÏËÌÒùìòý'
 def satz(name,ch):
     s=subset.Subsetter(subset.Options(layout_features=[],hinting=False,desubroutinize=True,glyph_names=False,notdef_outline=True))
     t=TTFont(f"{src}/{name}.ttf");s.populate(text=ch);s.subset(t);b=io.BytesIO();t.save(b)

@@ -16,7 +16,7 @@
  "{n} zu viel": "{n} 초과",
  "Zahl antippen": "숫자 탭하기",
  "Im Beispiel sind in der untersten Zeile alle 4 Felder nass.": "예에서는 맨 아래 가로줄의 4칸이 모두 젖어 있습니다.",
- "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.": "바위가 있는 칸에는 물이 들어가지 않고 세지도 않습니다. 그래도 옆의 수면 높이는 어디나 같습니다.",
+ "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.": "바위가 있는 칸에는 물이 들어가지 않으며 그 칸은 세지 않습니다. 바위가 수조를 여러 부분으로 나누면 부분마다 수면의 높이가 따로 정해집니다.",
  "Wasser": "물",
  "{n} Waben": "{n}칸",
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "한 번 탭하면 이 수조의 그 줄이 모두 채워집니다.",

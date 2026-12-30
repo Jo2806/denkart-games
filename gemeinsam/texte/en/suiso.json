@@ -16,7 +16,7 @@
  "{n} zu viel": "{n} too much",
  "Zahl antippen": "Tap a number",
  "Im Beispiel sind in der untersten Zeile alle 4 Felder nass.": "In the example, all 4 cells of the bottom row are wet.",
- "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.": "Some cells hold a rock. No water fits there, and the cell never counts. The water beside it still stands equally high everywhere.",
+ "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.": "Some cells hold a rock. No water fits there, and the cell never counts. If a rock cuts a tank into parts, each part has a water level of its own.",
  "Wasser": "Water",
  "{n} Waben": "{n} hexagons",
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "One tap fills the whole row in this tank.",

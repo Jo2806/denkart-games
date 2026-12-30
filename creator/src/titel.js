@@ -108,6 +108,24 @@ const BILD={
    for(const[c,S]of an)for(const[u,v]of D){const E=S.filter(s=>s!==c&&Math.sign(s%n-c%n)===u&&Math.sign((s/n|0)-(c/n|0))===v);if(E.length){const e=E[E.length-1];G.ln(X(c),Y(c),X(e)+u*qx*.4,Y(e)+v*qy*.4,q*.11,mi(C,C.hell?.5:.72),[1e4])}}
    for(let i=0;i<N;i++){if(B.has(i)){const z=D.filter(([u,v])=>i%n+u>=0&&i%n+u<n&&L.has(i+u+v*n)).length;if(z||r()<.4)G.tx(X(i),Y(i),String(z),q*.52,{f:"O",c:C.hell?"#ffffff":C.c})}
      if(L.has(i)){if(i===fehlt){G.ci(X(i),Y(i),q*.27,{s:C.c,w:q*.05,d:[q*.1,q*.09]});continue}G.ci(X(i),Y(i),q*.36,{f:C.c});const c=auf(C,C.c);G.ci(X(i),Y(i),q*.12,{f:c});for(let t=0;t<8;t++){const u=t*Math.PI/4;G.ln(X(i)+q*.18*Math.cos(u),Y(i)+q*.18*Math.sin(u),X(i)+q*.26*Math.cos(u),Y(i)+q*.26*Math.sin(u),q*.05,c)}}}},
+ // Zeros and ones in balance, one cell still open
+ takuzu(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,8]),T=toene(C),N=n*k,V=Array(N).fill(null),ok=(i,v)=>{const a=i%n,b=i/n|0,z=Array.from({length:a},(_,j)=>V[b*n+j]),s=Array.from({length:b},(_,j)=>V[j*n+a]);return!(a>1&&z[a-1]===v&&z[a-2]===v)&&!(b>1&&s[b-1]===v&&s[b-2]===v)&&z.filter(t=>t===v).length<n/2&&s.filter(t=>t===v).length<Math.ceil(k/2)};let bud=9000;
+   const go=i=>{if(i===N)return true;if(--bud<0)return false;const f=r()<.5?1:0;for(const v of[f,1-f])if(ok(i,v)){V[i]=v;if(go(i+1))return true}V[i]=null;return false};for(let t=0;t<30&&!go(0);t++){V.fill(null);bud=9000}
+   const offen=(Math.floor(k*.4))*n+(n>>1);for(let i=0;i<N;i++){const X=x+(i%n+.5)*qx,Y=y+((i/n|0)+.5)*qy,v=V[i],me=i===offen;G.re(X-qx*.47,Y-qy*.47,qx*.94,qy*.94,{f:me?C.c:C.hell?mi(C,.08):C.b,r:q*.12});if(me){G.tx(X,Y,"?",q*.62,{f:"O",c:auf(C,C.c)});continue}
+     if(v){G.ln(X+q*.02,Y-q*.23,X+q*.02,Y+q*.23,q*.13,C.c);G.ln(X-q*.13,Y-q*.12,X+q*.02,Y-q*.23,q*.1,C.c)}else G.ci(X,Y,q*.22,{s:C.hell?mi(C,.45):C.t,w:q*.085})}},
+ // A pattern on its way, row by row; the one at the bottom is the target
+ bitto(G,C,x,y,w,h,r){const n=8,k=Math.max(3,Math.round(h/w*n*.72)),qx=w/n,d=h/k,q=Math.min(qx,d);let V=[1,1,0,1,0,0,1,0];const M=[v=>[...v.slice(1),v[0]],v=>v.map(a=>1-a),v=>[...v].reverse(),v=>v.map((a,i)=>i<4?a:1-a),v=>[v[7],...v.slice(0,7)]];
+   for(let j=0;j<k;j++){const e=j===k-1,Y=y+j*d;V.forEach((v,i)=>{const f=e?C.t:C.c,o=j===k-2;G.re(x+i*qx+qx*.05,Y+d*.08,qx*.9,d*.84,o?{s:mi(C,.6),w:.35,d:[1.4,1.1],r:q*.16}:{f:v?f:C.hell?mi(C,.1):C.b,r:q*.16});if(!o)G.tx(x+(i+.5)*qx,Y+d/2,String(v),q*.5,{f:"O",c:v?auf(C,f):mi(C,.62)})});V=M[(j+Math.floor(r()*2))%5](V)}},
+ // Tanks of all shapes, the water stands level in each; the tank in the middle is still dry
+ suiso(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6]),T=toene(C),N=n*k,g=Array(N).fill(-1),nb=i=>[i%n?i-1:-1,i%n<n-1?i+1:-1,i-n,i+n].filter(j=>j>=0&&j<N),S=[];
+   for(const s of misch(r,[...Array(N).keys()])){if(g[s]>=0)continue;const A=[s],l=4+Math.floor(r()*4);g[s]=S.length;while(A.length<l){const F=A.flatMap(nb).filter(j=>g[j]<0);if(!F.length)break;const j=aus1(r,[...F,...F.filter(j=>j>=n&&g[j-n]===S.length)]);g[j]=S.length;A.push(j)}S.push(A)}
+   S.forEach((A,t)=>{if(A.length>2||!A.length)return;const o=A.flatMap(nb).map(j=>g[j]).filter(v=>v!==t);if(!o.length)return;const z=o.sort((a,b)=>S[a].length-S[b].length)[0];A.forEach(j=>g[j]=z);S[z].push(...A);S[t]=[]});
+   G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});let nr=0;
+   S.forEach((A,t)=>{if(!A.length)return;const Y=A.map(i=>i/n|0),a=Math.min(...Y),b=Math.max(...Y),e=(nr++)%5===3?b+1:b>a?a+1+Math.floor(r()*(b-a)):r()<.5?a:a+1,f=[C.c,T[1],T[2]][nr%3];
+     for(const i of A){const j=i/n|0;if(j<e)continue;const X=x+i%n*qx,V=y+j*qy;if(j>e)G.re(X,V,qx+.06,qy+.06,{f});else G.po([...welle(X,V+qy*.24,qx+.06,q*.075),[X+qx+.06,V+qy+.06],[X,V+qy+.06]],{f})}
+     for(const i of A)if((i/n|0)===e)G.po(welle(x+i%n*qx,y+e*qy+qy*.24,qx,q*.075),{s:C.t,w:q*.05,open:1,cap:1})});
+   for(let i=1;i<n;i++)G.ln(x+i*qx,y,x+i*qx,y+h,.2,mi(C,C.hell?.4:.45));for(let j=1;j<k;j++)G.ln(x,y+j*qy,x+w,y+j*qy,.2,mi(C,C.hell?.4:.45));
+   g.forEach((t,i)=>{const X=x+i%n*qx,V=y+(i/n|0)*qy;if(i%n<n-1&&g[i+1]!==t)G.ln(X+qx,V,X+qx,V+qy,q*.085,C.t);if(i+n<N&&g[i+n]!==t)G.ln(X,V+qy,X+qx,V+qy,q*.085,C.t)});G.re(x,y,w,h,{s:C.t,w:q*.085})},
  // Ways that wind through the field, each one a calculation; the last ones are still open
  keiro(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6,7]),T=toene(C),V={5:["3+4=7","8−2=6","2×3=6","8÷2=4","9−4=5"],6:["7+5=12","4×6=24","13−5=8","9+8=17"],7:["9+14=23","2+3×2=8","25−7=18"]};let P=[];for(let j=0;j<k;j++)for(let i=0;i<n;i++)P.push([j%2?n-1-i:i,j]);
    for(let t=0;t<n*k*14;t++){if(r()<.5)P.reverse();const[a,b]=P[P.length-1],[u,v]=aus1(r,[[1,0],[-1,0],[0,1],[0,-1]]),i=P.findIndex(p=>p[0]===a+u&&p[1]===b+v);if(i>=0&&i<P.length-2)P=[...P.slice(0,i+1),...P.slice(i+1).reverse()]}
