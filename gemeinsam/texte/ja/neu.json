@@ -796,11 +796,13 @@
  "Schiebe eine Challenge unter „Gespielt“ nach links aus der Liste, um sie zu löschen. Aus Versehen? Ein Tipp auf „Rückgängig“ holt sie zurück.": "「プレイ済み」のチャレンジを左にスワイプしてリストの外へ出すと、削除できます。間違えたときは「元に戻す」をタップすると戻ります。",
  "Statistik für deine Challenges": "チャレンジの統計",
  "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "「マイチャレンジ」に「統計」タブができました。自分の順位、招待の回数、対戦相手ごとの成績がわかります。名前をタップすると直接対決を表示します。",
-  "Ruhiger Start": "落ち着いた開始画面",
-  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "ゲームを開いたときに開始画面が動かなくなりました。",
-  "Tipp-Buchstabe in Lila": "ヒントの文字が紫に",
-  "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "ヒントで表示された文字は、赤ではなく紫になりました。間違いに見えなくなります。",
-  "Tipp-Zeichen in Lila": "ヒントの記号が紫に",
-  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "ヒントで表示された数字や記号は、赤ではなく紫になりました。間違いに見えなくなります。",
-  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "スタートページは、開いたときもゲームから戻ったときも動かなくなりました。ゲームを開いたときの揺れもなくなりました。"
+ "Ruhiger Start": "落ち着いた開始画面",
+ "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "ゲームを開いたときに開始画面が動かなくなりました。",
+ "Tipp-Buchstabe in Lila": "ヒントの文字が紫に",
+ "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "ヒントで表示された文字は、赤ではなく紫になりました。間違いに見えなくなります。",
+ "Tipp-Zeichen in Lila": "ヒントの記号が紫に",
+ "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "ヒントで表示された数字や記号は、赤ではなく紫になりました。間違いに見えなくなります。",
+ "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "スタートページは、開いたときもゲームから戻ったときも動かなくなりました。ゲームを開いたときの揺れもなくなりました。",
+ "Neues Symbol für „Beenden“": "終了ボタンの新しいアイコン",
+ "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "終了とスタート画面へ戻るボタンに、小さな家のついた盤面のアイコンが付きました。ほかのアイコンとそろったデザインです。ハイスコアの金色の行は少し控えめになりました。"
 }

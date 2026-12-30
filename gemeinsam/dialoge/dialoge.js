@@ -7,13 +7,13 @@ const DLG=(()=>{const CUR="/*__SPIEL__*/",$=i=>document.getElementById(i),G="var
   const pic=(s,w=48)=>'<svg viewBox="0 0 64 64" width="'+w+'" height="'+w+'" aria-hidden="true">'+s+"</svg>";
   const grid=f=>'<rect x="7" y="7" width="46" height="46" rx="9" fill="'+S+'" stroke="'+L+'" stroke-width="1.6"/>'+[...f].map((v,i)=>'<rect x="'+(12+i%3*12.6)+'" y="'+(12+(i/3|0)*12.6)+'" width="10.8" height="10.8" rx="2.6" fill="'+(+v?G:L)+'" opacity="'+(+v?1:.55)+'"/>').join("");
   const badge=s=>'<circle cx="48" cy="48" r="14.5" fill="'+T+'"/><circle cx="48" cy="48" r="12.5" fill="'+G+'"/>'+s;
-  // The house with the open door is "end the game" and "to the start page" in one picture (Jo)
-  const house=(d,a)=>pic('<path d="M12 30v23a4 4 0 004 4h32a4 4 0 004-4V30L32 12z" fill="'+S+'" stroke="'+L+'" stroke-width="1.6"/><path d="M6 31L32 8l26 23" fill="none" stroke="'+G+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 57V38a3 3 0 013-3h15a3 3 0 013 3v19z" fill="#ffe3a0"/><path d="M46 36l-9 4.5v19.5l9-3z" fill="'+d+'"/><circle cx="39.5" cy="49" r="1.3" fill="#fff"/><path d="M4 48h22M19 40.5l8 7.5-8 7.5" fill="none" stroke="'+T+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 48h21M19 40.5l8 7.5-8 7.5" fill="none" stroke="'+a+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>');
+  // End the game and back to the start page: the board with the house of the button at the top left (Jo, 2026-12-30; no red in it, as calm as the other pictures)
+  const house=pic(grid("110100000")+badge('<path transform="translate(48 47.6) scale(.62)" fill-rule="evenodd" d="M-1.900-11.200a2.900 2.900 0 013.800 0L10.900-3.300a3 3 0 011 2.300V8a3 3 0 01-3 3H-8.900a3 3 0 01-3-3V-1a3 3 0 011-2.300zM-3 11V4.200a1.400 1.400 0 011.400-1.400h3.200A1.400 1.400 0 013 4.200V11z" fill="'+GX+'"/>'));
   const PIC={pause:pic(grid("101110000")+badge('<path d="M44.6 43v10M51.400 43v10" stroke="'+GX+'" stroke-width="3.4" stroke-linecap="round"/>')),
     play:pic(grid("110111000")+badge('<path d="M45 42.5v11l8.5-5.500z" fill="'+GX+'" stroke="'+GX+'" stroke-width="2" stroke-linejoin="round"/>')),
     new:pic('<rect x="15" y="3" width="42" height="42" rx="9" fill="'+L+'" opacity=".6" transform="rotate(8 36 24)"/>'+grid("000000000")+'<path d="M48 33c1.5 9.5 4.5 12.5 14 14-9.5 1.5-12.5 4.5-14 14-1.500-9.500-4.500-12.500-14-14 9.500-1.500 12.500-4.500 14-14z" fill="'+G+'" stroke="'+T+'" stroke-width="2.4"/>'),
     share:pic(grid("110101011")+badge('<path d="M48 54V43M43.500 47l4.500-4.500 4.500 4.500" fill="none" stroke="'+GX+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>')),
-    end:house("var(--dl-r)","var(--dl-rt)"),home:house("#a07c3c",G)};
+    end:house,home:house};
   const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Pictures at the top
   let id=0;const hero=(s,h,y)=>{const g="dlg"+id++;return'<svg viewBox="0 0 350 '+h+'" aria-hidden="true"><defs><radialGradient id="'+g+'"><stop offset="0" stop-color="'+G+'" stop-opacity=".34"/><stop offset="1" stop-color="'+G+'" stop-opacity="0"/></radialGradient></defs><rect width="350" height="'+h+'" fill="'+G+'" opacity=".07"/><circle cx="175" cy="'+y+'" r="120" fill="url(#'+g+')"/>'+s+"</svg>"};
