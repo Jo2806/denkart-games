@@ -95,7 +95,7 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
 // Small pictures of the types, made by hand, for the list, the start screen (an: the water rises) and the high scores
 function miniSVG(k,an){if(k==="daily")k=dType(dKey());const mp=(m,rows,X={})=>{const p=WS.mk(m,m==="waben"?2:rows.length,[...rows.join("")],X);p.mode=m;return p},Q=s=>[...s.replace(/ /g,"")].map(Number),o={mini:1,an};let p,v,x="";
   if(k==="waben"){p=mp("waben",["aa","bbc","bc"]);v=Q("00 022 22")}
-  else if(k==="fels"){p=mp("fels",["aab","aab","ccc"],{rock:[3,8]});v=Q("002 022 220")}
+  else if(k==="fels"){p=mp("fels",["aab","aab","ccc"],{rock:[3,7]});v=Q("002 022 200")}
   else if(k==="halb"){p=mp("halb",["aab","acb","ccb"]);v=Q("001 212 222")}
   else if(k==="dampf"){p=mp("dampf",["aabb","aabb","ccdd","ccdd"],{gas:[1,2]});v=Q("0022 2200 2200 0022")}
   else if(k==="oel"){p=mp("oel",["aabb","aabb","aacc","aacc"]);v=Q("0033 3322 3333 2222")}

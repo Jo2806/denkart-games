@@ -803,7 +803,7 @@ return{LIST,state,apply,
 <div id="inw" data-fix role="dialog" aria-modal="true" aria-label="Intro"></div>
 <script>
 // Shows ueber/intro.html, a page of its own, over the start page. INTRO.open() again from "Entdecken", INTRO.close() ends it.
-const INTRO=(()=>{const V="5e5da48c",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
+const INTRO=(()=>{const V="a812d9c4",H=document.documentElement,w=document.getElementById("inw"),m=document.querySelector('meta[name="theme-color"]');let f=null,late=0,old="",wait=0;
 // The ground: top, middle, bottom, bowl. Light in every theme, in Dunkel too (Jo, 2026-12-27: same intensity, only another color)
 const GR={anthrazit:["251,244,230","236,220,192","207,174,132","196,157,112"],titan:["239,241,243","214,219,224","170,180,189","152,163,173"],saphir:["238,245,255","204,224,253","146,184,239","124,166,229"],smaragd:["235,248,241","199,231,214","133,198,167","106,183,148"],
   amethyst:["248,241,254","230,215,245","197,168,224","182,148,212"],petrol:["232,248,250","192,230,236","116,197,209","83,181,195"],espresso:["238,227,220","227,202,185","204,156,124","191,137,100"],kontrast:["255,255,255","255,255,255","240,240,240","240,205,98"]};
@@ -1645,7 +1645,7 @@ async function whatsNew(){
 }
 // ---- "Entdecken" (Jo, 2026-12-27; took the place of the tour "Über Denkart" and its film): intro, news, all games
 // Pictures are in ueber/; the Service Worker keeps them. When one changes, raise PV, otherwise installed apps keep the old one, then run gemeinsam/intro/einbauen.py.
-const PV=57;
+const PV=58;
 // Name, folder, number of variants (order as on the tiles). The numbers are counted by gemeinsam/demo/einbauen.py
 const KD=[['Sudoku','sudoku',12],['Wordle','wordle',16],['Rundweg','slitherlink',13],['Brücken','bruecken',19],['Schiffe','schiffe',13],['Nonogramm','hanjie',9],['Skyline','skyline',10],['Wasserstand','suiso',10],['Lampen','akari',10],['Gleise','senro',10],['Galaxien','tentai',10],['Zahlenweg','michi',11],['Summen','kakuro',10],['Kalkule','shiki',19],['Zielzahl','kazu',10],['Verschmelzen','gattai',11],['Gewichte','kakurasu',13],['Zehnerpaare','to',10],['Rechenweg','keiro',10],['Drehsummen','kaiten',10],['Netzwerk','tsunagi',13],['Schaltkreis','denki',10],['Datenpakete','paketto',10],['Spiegel','kagami',12],['Kabelsalat','karamari',10],['Binär','takuzu',10],['Bitmuster','bitto',10],['Roboter','meirei',10]];
 // What a game is about (first sentence of its help) and its variants, in the order of its own list and of its strip ueber/arten-<game>.webp
