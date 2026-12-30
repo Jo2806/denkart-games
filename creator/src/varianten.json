@@ -1645,5 +1645,278 @@
     ]
    ]
   ]
+ },
+ "suiso": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Becken füllen, bis alle Zahlen stimmen",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "verdeckt": {
+    "n": "Verdeckte Zahlen",
+    "d": "Einige Zahlen am Rand fehlen",
+    "r": "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung."
+   },
+   "daneben": {
+    "n": "Knapp daneben",
+    "d": "Jede Zahl liegt um genau 1 daneben",
+    "r": "Keine Zahl am Rand stimmt. In Wirklichkeit ist es immer genau ein nasses Feld mehr oder eines weniger. Bei einer 4 sind also 3 oder 5 Felder nass."
+   },
+   "fels": {
+    "n": "Felsen",
+    "d": "Auf Felsen passt kein Wasser",
+    "r": "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand."
+   },
+   "halb": {
+    "n": "Halbvoll",
+    "d": "Wasser kann auch halbe Felder füllen",
+    "r": "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½. Tippe auf die Oberfläche, und das Wasser sinkt um ein halbes Feld."
+   },
+   "dampf": {
+    "n": "Dampf",
+    "d": "In manchen Becken steigt Dampf auf",
+    "r": "In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er sammelt sich oben und füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen."
+   },
+   "oel": {
+    "n": "Öl und Wasser",
+    "d": "Öl schwimmt oben und hat eigene Zahlen",
+    "r": "In jedem Becken kann unten Wasser und darüber Öl stehen. Beides wird getrennt gezählt: Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl."
+   },
+   "rohr": {
+    "n": "Rohre",
+    "d": "Verbundene Becken stehen gleich hoch",
+    "r": "Ein Rohr verbindet zwei Becken. In beiden steht das Wasser gleich hoch, soweit ihre Wände reichen."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke mit Zahlen in drei Richtungen",
+    "r": "Die Felder sind Sechsecke. Die Zahlen links gelten für die waagerechten Reihen, die Zahlen rechts für die beiden schrägen Richtungen. Der kleine Strich zeigt, wohin die Reihe läuft. Bei einem Fragezeichen fehlt die Zahl."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Zahlen",
+    [
+     "verdeckt",
+     "daneben"
+    ]
+   ],
+   [
+    "Im Becken",
+    [
+     "fels",
+     "halb"
+    ]
+   ],
+   [
+    "Nicht nur Wasser",
+    [
+     "dampf",
+     "oel"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "rohr",
+     "waben"
+    ]
+   ]
+  ]
+ },
+ "takuzu": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Nie drei gleiche Zahlen nebeneinander",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "gleich": {
+    "n": "Gleich, ungleich",
+    "d": "Zeichen zwischen den Feldern helfen",
+    "r": "Bei = sind die beiden Felder gleich, bei ≠ sind sie verschieden. Dafür stehen nur ganz wenige Zahlen da."
+   },
+   "gatter": {
+    "n": "Logikgatter",
+    "d": "Drei Felder rechnen UND, ODER, XOR",
+    "r": "In jedem Rahmen ergeben die ersten beiden Felder das dritte. UND: Es ist 1, wenn beide 1 sind. ODER: Es ist 1, wenn mindestens eines 1 ist. XOR: Es ist 1, wenn genau eines 1 ist."
+   },
+   "rechnen": {
+    "n": "Binär rechnen",
+    "d": "Zwei Binärzahlen ergeben die Summe",
+    "r": "In jedem Rahmen stehen zwei Binärzahlen untereinander. Ihre Stellen zählen 4, 2 und 1, also ist 101 eine 5. Zusammen ergeben sie die Zahl in der Ecke."
+   },
+   "wechsel": {
+    "n": "Wechsel",
+    "d": "Der Rand zählt, wie oft die Zahl wechselt",
+    "r": "Die Zahl am Rand sagt, wie oft in dieser Reihe von 0 auf 1 oder von 1 auf 0 gewechselt wird. 110010 hat drei Wechsel."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Am Rand geht es gegenüber weiter",
+    "r": "Rechts außen geht es links weiter, und unten geht es oben weiter. Auch über den Rand hinweg stehen nie drei gleiche Zahlen nebeneinander."
+   },
+   "bloecke": {
+    "n": "Speicherblöcke",
+    "d": "Auch jeder Block ist ausgeglichen",
+    "r": "Kräftige Linien teilen das Raster in Blöcke. Auch in jedem Block stehen gleich viele Nullen und Einsen."
+   },
+   "fehler": {
+    "n": "Bitfehler",
+    "d": "In jeder Zeile ist eine Zahl falsch",
+    "r": "Viele Zahlen stehen schon da, aber in jeder Zeile ist genau eine davon falsch. Finde sie und drehe sie mit einem Tipp um. In den Spalten kann es keine, eine oder mehrere falsche geben."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Sechsecke mit Reihen in drei Richtungen",
+    "r": "Die Reihen laufen in drei Richtungen, und in keiner stehen drei gleiche Zahlen direkt hintereinander. Hat eine Reihe eine ungerade Zahl von Feldern, kommt eine der beiden Zahlen genau einmal mehr vor. Zwei gleiche Reihen sind hier erlaubt."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Mit Zeichen",
+    [
+     "gleich",
+     "gatter"
+    ]
+   ],
+   [
+    "Mit Zahlen",
+    [
+     "rechnen",
+     "wechsel"
+    ]
+   ],
+   [
+    "Anderes Feld",
+    [
+     "randlos",
+     "bloecke"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "fehler",
+     "waben"
+    ]
+   ]
+  ]
+ },
+ "bitto": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Mit wenigen Befehlen ans Ziel",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Muster",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "sperr": {
+    "n": "Gesperrter Befehl",
+    "d": "Ein Befehl fehlt, finde einen Umweg",
+    "r": "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden."
+   },
+   "kasten": {
+    "n": "Baukasten",
+    "d": "Alle Befehle liegen bereit, du ordnest sie",
+    "r": "Die Befehle liegen fertig bereit. Du brauchst jeden genau einmal, und nur eine Reihenfolge führt zum Ziel."
+   },
+   "luecke": {
+    "n": "Lücken",
+    "d": "Ein Teil der Befehle steht schon da",
+    "r": "Einige Befehle stehen schon da, die anderen fehlen. Tippe eine Lücke an und wähle den Befehl. Sobald eine Zeile feststeht, siehst du ihr Muster."
+   },
+   "doppelt": {
+    "n": "Doppelt",
+    "d": "Dieselben Befehle für zwei Muster",
+    "r": "Jeder Befehl verändert beide Muster zugleich. Am Ende müssen beide ihr Ziel erreichen."
+   },
+   "zwischen": {
+    "n": "Zwischenziel",
+    "d": "Unterwegs ein zweites Muster treffen",
+    "r": "Das blaue Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel."
+   },
+   "maske": {
+    "n": "Maske",
+    "d": "UND, ODER, XOR mit festem Muster",
+    "r": "Das blaue Muster ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind. Hier geht es nur vom Start aus."
+   },
+   "zahl": {
+    "n": "Als Zahl",
+    "d": "Das Ziel steht nur als Zahl da",
+    "r": "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters. Hier geht es nur vom Start aus."
+   },
+   "quad": {
+    "n": "Im Quadrat",
+    "d": "Zeilen und Spalten schieben, drehen",
+    "r": "Das Muster ist ein Quadrat. Du schiebst alles zur Seite, nach oben oder nach unten, drehst es um ein Viertel nach rechts oder kehrst die erste Zeile um."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Vorgaben",
+    [
+     "sperr",
+     "kasten",
+     "luecke"
+    ]
+   ],
+   [
+    "Mehrere Muster",
+    [
+     "doppelt",
+     "zwischen"
+    ]
+   ],
+   [
+    "Rechnen",
+    [
+     "maske",
+     "zahl"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "quad"
+    ]
+   ]
+  ]
  }
 }

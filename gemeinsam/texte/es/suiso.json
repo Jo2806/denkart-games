@@ -16,7 +16,7 @@
  "{n} zu viel": "sobran {n}",
  "Zahl antippen": "Tocar un número",
  "Im Beispiel sind in der untersten Zeile alle 4 Felder nass.": "En el ejemplo, las 4 casillas de la fila inferior están mojadas.",
- "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.": "En algunas casillas hay una roca. Allí no cabe agua y la casilla nunca cuenta. Aun así, el agua de al lado está a la misma altura en todas partes.",
+ "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.": "En algunas casillas hay una roca. Allí no cabe agua y la casilla nunca cuenta. Si una roca divide un tanque en partes, cada parte tiene su propio nivel de agua.",
  "Wasser": "Agua",
  "{n} Waben": "{n} hexágonos",
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "Un toque llena toda la fila en este tanque.",

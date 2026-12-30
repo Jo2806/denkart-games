@@ -5,7 +5,7 @@ const MD={
   daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
   verdeckt:{n:$t("Verdeckte Zahlen"),d:$t("Einige Zahlen am Rand fehlen"),r:$t("Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.")},
   daneben:{n:$t("Knapp daneben"),d:$t("Jede Zahl liegt um genau 1 daneben"),r:$t("Keine Zahl am Rand stimmt. In Wirklichkeit ist es immer genau ein nasses Feld mehr oder eines weniger. Bei einer 4 sind also 3 oder 5 Felder nass.")},
-  fels:{n:$t("Felsen"),d:$t("Auf Felsen passt kein Wasser"),r:$t("In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.")},
+  fels:{n:$t("Felsen"),d:$t("Auf Felsen passt kein Wasser"),r:$t("In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.")},
   halb:{n:$t("Halbvoll"),d:$t("Wasser kann auch halbe Felder füllen"),r:$t("Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½. Tippe auf die Oberfläche, und das Wasser sinkt um ein halbes Feld.")},
   dampf:{n:$t("Dampf"),d:$t("In manchen Becken steigt Dampf auf"),r:$t("In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er sammelt sich oben und füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen.")},
   oel:{n:$t("Öl und Wasser"),d:$t("Öl schwimmt oben und hat eigene Zahlen"),r:$t("In jedem Becken kann unten Wasser und darüber Öl stehen. Beides wird getrennt gezählt: Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl.")},
@@ -55,6 +55,10 @@ function steam(x,y,low,m){const F=m?1.5:1;let s="";for(const a of[.27,.5,.73])s+
   return'<g class="wsS">'+(low?s+'<path d="M'+wf(x+.04)+" "+wf(y+.86)+'h.92" stroke="var(--wst)" stroke-width="'+.07*F+'" stroke-dasharray=".12 .078"/>':s)+"</g>"}
 const X_=(x,y,k=1)=>'<path d="M'+wf(x-.14*k)+" "+wf(y-.14*k)+"l"+.28*k+" "+.28*k+"m0-"+.28*k+"l-"+.28*k+" "+.28*k+'" stroke="var(--wsx)" stroke-width=".06" stroke-linecap="round" fill="none"/>';
 const stone=(x,y)=>'<g transform="translate('+wf(x)+" "+wf(y)+')"><path d="M.14 .72Q.1 .5 .24 .34T.55 .16Q.78 .18 .86 .44T.8 .8Q.5 .9 .2 .84Q.15 .8 .14 .72Z" fill="var(--wsr)" stroke="var(--wsh)" stroke-width=".04"/><path d="M.32 .42Q.42 .3 .56 .3M.62 .52l.1 .14" fill="none" stroke="var(--wsh)" stroke-width=".04" stroke-linecap="round"/></g>';
+// Pipe through a wall: a grey metal tube with shine, a flange at each end and a collar with bolts on the wall (Jo, 2026-12-30)
+function pipeG(x,y,m){const id="wg"+(++uid),k=m?1.45:1,b=(x,w,h,r)=>'<rect x="'+wf(x-w/2)+'" y="'+wf(-h)+'" width="'+w+'" height="'+wf(2*h)+'" rx="'+r+'" fill="url(#'+id+')" stroke="#33363a" stroke-width="'+(m?.035:.025)+'"/>';
+  return'<g transform="translate('+wf(x)+" "+wf(y)+") scale("+k+')"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-.21" y2=".21">'+[[0,"#6d7176"],[.27,"#e9ebed"],[.42,"#b9bdc1"],[.68,"#83888d"],[.9,"#54585d"],[1,"#6d7176"]].map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join("")+"</linearGradient>"+
+    b(0,.66,.125,0)+(m?"":'<path d="M-.22-.12V.12M.22-.12V.12" stroke="#33363a" stroke-opacity=".35" stroke-width=".02"/>')+b(-.33,.1,.2,.03)+b(.33,.1,.2,.03)+b(0,.17,.185,.03)+(m?"":'<g fill="#3d4145"><circle cy="-.115" r=".028"/><circle cy=".115" r=".028"/></g>')+"</g>"}
 const SQE=[[1,0,1,1],[0,0,0,1],[0,1,1,1],[0,0,1,0]],HXE=[[1,.2887,1,.866],[0,.2887,0,.866],[1,.866,.5,1.1547],[0,.866,.5,1.1547],[.5,0,1,.2887],[.5,0,0,.2887]],HX6="M.5 0L1 .2887V.866L.5 1.1547L0 .866V.2887Z";
 // Where the number of a line stands: its place, and the direction in which its line runs into the board
 function edgeOf(p,l){const g=p.g0||(p.g0=geo(p)),C=p.C;if(!g.hx)return l.k==="r"?[g.ox-.44,g.oy+C[l.c[0]].y+.5,1,0]:[g.ox+C[l.c[0]].x+.5,g.oy-.44,0,1];
@@ -70,12 +74,12 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
     else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV)});
     else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top});over+=oilB(x,y,top,mini)}
     if(v===0&&!done&&!mini)over+=X_(x+.5,cy);
-    c.n.forEach((q,k)=>{if(q!=null&&(C[q].t===c.t||q<i))return;const e=(hx?HXE:SQE)[k];wl+="M"+wf(x+e[0])+" "+wf(y+e[1])+"L"+wf(x+e[2])+" "+wf(y+e[3])});
+    c.n.forEach((q,k)=>{if(q!=null&&(C[q].w===c.w||q<i))return;const e=(hx?HXE:SQE)[k];wl+="M"+wf(x+e[0])+" "+wf(y+e[1])+"L"+wf(x+e[2])+" "+wf(y+e[3])});
     if(opt.hin&&opt.hin.has(i))S.push('<rect class="ahi" x="'+wf(x+.08)+'" y="'+wf(cy-.42)+'" width=".84" height=".84" rx=".18" stroke-width=".05"/>');
     if(opt.err&&opt.err.has(i))S.push('<rect class="aer" x="'+wf(x+.1)+'" y="'+wf(cy-.4)+'" width=".8" height=".8" rx=".18" stroke-width=".06"/>')});
   let q=0;for(const k in O)s+=pool(O[k],hx,"var(--wso)","wsO",mini);for(const k in A)s+=pool(A[k],hx,"var(--wa)","wsW"+(opt.an?' an" style="--w:'+(.2+q++*.18).toFixed(2)+"s":""),mini);
   s+=over+'<path d="'+wl+'" fill="none" stroke="var(--wsl)" stroke-width="'+(mini?.13:.075)+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  (p.X.pipe||[]).forEach(([a,b])=>{const[x,y]=xy(Math.max(a,b)),k=mini?1.35:1;s+='<g transform="translate('+wf(x)+" "+wf(y+.68)+") scale("+k+')"><rect x="-.24" y="-.13" width=".48" height=".26" fill="var(--wsk)"/>'+(wetV(val[a])&&wetV(val[b])?'<path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0V.13H-.24Z" fill="var(--wa)" fill-opacity=".34"/><path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0" fill="none" stroke="var(--wa)" stroke-width=".05"/>':"")+'<path d="M-.24-.13H.24M-.24 .13H.24" stroke="var(--wsl)" stroke-width=".06"/><path d="M-.25-.19V.19M.25-.19V.19" stroke="var(--wsl)" stroke-width=".085" stroke-linecap="round"/></g>'});
+  (p.X.pipe||[]).forEach(([a,b])=>{const[x,y]=xy(Math.max(a,b));s+=pipeG(x,y+(mini?.62:.66),mini)});
   s+=S.join("");
   if(!bare){const sel=opt.sel,two=p.mode==="oel";
     if(sel){const l=p.L[sel.i];if(hx){const q=l.c.map(i=>xy(i)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]),a=q[0],b=q[q.length-1];s+='<path d="M'+wf(a[0]+.5)+" "+wf(a[1]+.577)+"L"+wf(b[0]+.5)+" "+wf(b[1]+.577)+'" stroke="var(--wsf)" stroke-width=".8" stroke-linecap="round" opacity=".3"/>'}
@@ -91,7 +95,7 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
 // Small pictures of the types, made by hand, for the list, the start screen (an: the water rises) and the high scores
 function miniSVG(k,an){if(k==="daily")k=dType(dKey());const mp=(m,rows,X={})=>{const p=WS.mk(m,m==="waben"?2:rows.length,[...rows.join("")],X);p.mode=m;return p},Q=s=>[...s.replace(/ /g,"")].map(Number),o={mini:1,an};let p,v,x="";
   if(k==="waben"){p=mp("waben",["aa","bbc","bc"]);v=Q("00 022 22")}
-  else if(k==="fels"){p=mp("fels",["aab","aab","ccc"],{rock:[3,8]});v=Q("002 022 220")}
+  else if(k==="fels"){p=mp("fels",["aab","aab","ccc"],{rock:[3,7]});v=Q("002 022 200")}
   else if(k==="halb"){p=mp("halb",["aab","acb","ccb"]);v=Q("001 212 222")}
   else if(k==="dampf"){p=mp("dampf",["aabb","aabb","ccdd","ccdd"],{gas:[1,2]});v=Q("0022 2200 2200 0022")}
   else if(k==="oel"){p=mp("oel",["aabb","aabb","aacc","aacc"]);v=Q("0033 3322 3333 2222")}

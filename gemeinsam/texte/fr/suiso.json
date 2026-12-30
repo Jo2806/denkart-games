@@ -16,7 +16,7 @@
  "{n} zu viel": "{n} de trop",
  "Zahl antippen": "Toucher un nombre",
  "Im Beispiel sind in der untersten Zeile alle 4 Felder nass.": "Dans l’exemple, les 4 cases de la ligne du bas sont mouillées.",
- "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.": "Certaines cases contiennent un rocher. L’eau n’y entre pas et la case ne compte jamais. À côté, l’eau est quand même partout à la même hauteur.",
+ "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.": "Certaines cases contiennent un rocher. L’eau n’y entre pas et la case ne compte jamais. Si un rocher coupe un bassin en parties, chaque partie a son propre niveau d’eau.",
  "Wasser": "Eau",
  "{n} Waben": "{n} hexagones",
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "Un toucher remplit toute la rangée dans ce bassin.",

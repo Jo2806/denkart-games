@@ -1888,6 +1888,316 @@ const gen=make;
 return{LMAX,LMIN,rng,mix,board,view,calc,isEq,read,all,covers,grade,gen,target}};
 const KE=KEF();
 return KE},
+suiso:()=>{// Wasserstand (Suisō, known as Aquarium): generator and solver that only uses logical steps. One code for all variants, runs in a worker.
+// gen() gives a compact puzzle that can be saved: {mode, n: size (Waben: length of a side), g: tank of every cell, X: {rock, gas, pipe}, z: solution
+// (one option per variable), h: hidden lines, s0: shown numbers in "Knapp daneben", k: difficulty}. open() makes the full one out of it:
+// C = cells [{x, y, t: tank, n: neighbours}], T = tanks [{c, y0, y1, gas}], V = variables, one per tank or per pair joined by a pipe
+// [{c: cells, o: options, y0, y1, gas}], an option is a Map cell -> value, L = lines {k: r row, c column, d and u slanted, c: cells, s: sum}, sol = value of every cell.
+// Felsen: a rock can cut a tank into parts, each with a water level of its own (Jo, 2026-12-30). g then holds the parts, every rock as a tank of its own,
+// and X.w the tanks as drawn (C[i].w), so older versions of the app still read the puzzle. Puzzles without X.w keep one level per tank.
+// Value of a cell: 0 dry, 1 half full, 2 full, 3 oil. Sums count 2 per cell; with oil: water + 64 * oil
+const WSF=()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hexm=m=>m==="waben";
+// Cells and neighbours. Waben: a hexagon with side n, rows are level; x counts half steps
+function board(m,n){const C=[],id=new Map();if(hexm(m)){for(let y=0;y<2*n-1;y++){const k=2*n-1-Math.abs(y-n+1);for(let i=0;i<k;i++)C.push({x:i*2+Math.abs(y-n+1),y})}}else for(let y=0;y<n;y++)for(let x=0;x<n;x++)C.push({x,y});
+  C.forEach((c,i)=>id.set(c.x+","+c.y,i));const D=hexm(m)?[[2,0],[-2,0],[1,1],[-1,1],[1,-1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1]];
+  C.forEach(c=>c.n=D.map(([a,b])=>id.get((c.x+a)+","+(c.y+b))));const L=[],by=f=>{const g=new Map();C.forEach((c,i)=>{const k=f(c);g.has(k)?g.get(k).push(i):g.set(k,[i])});return[...g.entries()].sort((a,b)=>a[0]-b[0]).map(e=>e[1])};
+  if(hexm(m)){by(c=>c.y).forEach(c=>L.push({k:"r",c}));by(c=>c.x-c.y).forEach(c=>L.push({k:"d",c}));by(c=>c.x+c.y).forEach(c=>L.push({k:"u",c}))}else{by(c=>c.y).forEach(c=>L.push({k:"r",c}));by(c=>c.x).forEach(c=>L.push({k:"c",c}))}return{C,L}}
+// Random tanks: grown cell by cell, small rests join a neighbour. Few flat ones, because they are only full or empty
+function tanks(B,R,avg){const n=B.C.length,g=new Array(n).fill(-1);let k=0;const size=[];
+  for(const s of shuf([...g.keys()],R)){if(g[s]>=0)continue;const A=[s];g[s]=k;const want=Math.max(3,Math.round(avg*(.55+R()*.95)));while(A.length<want){const z=A.flatMap(a=>B.C[a].n.filter(q=>q!=null&&g[q]<0).map(q=>[q,B.C[q].y!==B.C[a].y?1.5:1]));if(!z.length)break;const w=z.reduce((a,x)=>a+x[1],0);let r=R()*w,q=z[0][0];for(const x of z){r-=x[1];if(r<=0){q=x[0];break}}g[q]=k;A.push(q)}size[k++]=A.length}
+  for(let ch=true;ch;){ch=false;for(let t=0;t<k;t++)if(size[t]&&size[t]<3){const nb=[...new Set(g.flatMap((x,i)=>x===t?B.C[i].n.filter(q=>q!=null&&g[q]!==t).map(q=>g[q]):[]))].sort((a,b)=>size[a]-size[b]);if(!nb.length)continue;g.forEach((x,i)=>{if(x===t)g[i]=nb[0]});size[nb[0]]+=size[t];size[t]=0;ch=true}}
+  return g}
+function mk(m,n,g,X){const B=board(m,n),ids=[...new Set(g)],C=B.C;C.forEach((c,i)=>{c.t=ids.indexOf(g[i]);c.w=X.w?X.w[i]:c.t});const T=ids.map((_,t)=>{const c=[...C.keys()].filter(i=>C[i].t===t),y=c.map(i=>C[i].y);return{c,y0:Math.min(...y),y1:Math.max(...y)}});
+  const p={m,n,g,C,T,L:B.L,X},rock=new Set(X.rock||[]);p.rock=rock;(X.gas||[]).forEach(t=>T[t].gas=1);
+  const wet=(cs,f)=>new Map(cs.filter(i=>!rock.has(i)).map(i=>[i,f(C[i].y)]).filter(e=>e[1]));
+  const used=new Set(),V=[];(X.pipe||[]).forEach(([a,b])=>{const cs=[...T[C[a].t].c,...T[C[b].t].c],y0=Math.min(T[C[a].t].y0,T[C[b].t].y0),y1=Math.max(T[C[a].t].y1,T[C[b].t].y1),o=[];used.add(C[a].t);used.add(C[b].t);for(let h=y1+1;h>=y0;h--)o.push(wet(cs,y=>y>=h?2:0));V.push({c:cs,o,y0,y1})});
+  T.forEach((t,k)=>{if(used.has(k))return;const H=t.y1-t.y0+1,o=[];
+    if(t.c.every(i=>rock.has(i)))o.push(new Map());
+    else if(m==="oel"){for(let a=0;a<=H;a++)for(let b=0;a+b<=H;b++)o.push(wet(t.c,y=>y>t.y1-a?2:y>t.y1-a-b?3:0))}
+    else if(m==="halb"){for(let a=0;a<=2*H;a++)o.push(wet(t.c,y=>Math.max(0,Math.min(2,a-2*(t.y1-y)))))}
+    else for(let a=0;a<=H;a++)o.push(wet(t.c,y=>t.gas?(y<t.y0+a?2:0):(y>t.y1-a?2:0)));V.push({c:t.c,o,t:k,y0:t.y0,y1:t.y1,gas:t.gas})});
+  p.V=V;const two=m==="oel";
+  // per line: variables that touch it, their options grouped by what they add
+  p.L.forEach(l=>{const vs=[];V.forEach((v,i)=>{const cs=l.c.filter(c=>v.c.includes(c)&&!rock.has(c));if(!cs.length)return;const G=new Map();v.o.forEach((o,j)=>{let a=0,b=0;cs.forEach(c=>{const x=o.get(c)||0;if(x===3)b+=2;else a+=x});const k=a+64*b;G.has(k)?G.get(k).push(j):G.set(k,[j])});vs.push({i,n:cs.length,G:[...G.entries()]})});l.v=vs});return p}
+// Parts of the tanks that hang together beside the rocks
+function parts(C,g,rock){const h=g.map(()=>-1);let k=0;g.forEach((_,s)=>{if(h[s]>=0)return;h[s]=k;const A=[s];if(!rock.has(s))while(A.length)for(const q of C[A.pop()].n)if(q!=null&&h[q]<0&&g[q]===g[s]&&!rock.has(q)){h[q]=k;A.push(q)}k++});return h}
+// sums of a choice of options
+function sums(p,z){p.L.forEach(l=>{l.s=l.v.reduce((a,v)=>a+v.G.find(g=>g[1].includes(z[v.i]))[0],0)})}
+const okS=(p,l)=>l.lie?[l.s0-2,l.s0+2]:[l.s];
+// One line: which groups of options still occur, and how many fillings there are. D[i] = bit mask of the options of variable i
+function scan(p,l,D){const n=l.v.length,A=l.v.map(v=>v.G.map(g=>{let m=0;for(const j of g[1])if(D[v.i]>>>j&1)m|=1<<j;return[g[0],m]}).filter(x=>x[1]));
+  const B=[];B[n]=new Map(okS(p,l).map(s=>[s,1]));for(let i=n-1;i>=0;i--){const q=B[i]=new Map();for(const[s,k]of B[i+1])for(const[a]of A[i])if(s-a>=0)q.set(s-a,(q.get(s-a)||0)+k)}
+  const tot=B[0].get(0)||0;if(!tot)return[null,0];let F=new Set([0]);const out=[];for(let i=0;i<n;i++){let m=0;const N=new Set();for(const f of F)for(const[a,b]of A[i])if(B[i+1].has(f+a)){m|=b;N.add(f+a)}out.push(m);F=N}return[out,tot]}
+const full=p=>p.V.map(v=>(1<<v.o.length)-1),one=x=>(x&x-1)===0;
+function deduce(p,D,lim,rounds){D=D.slice();const L=p.L.filter(l=>l.s!=null&&!l.hid);let n=0;for(;;){const E=D.slice();let ch=0;for(const l of L){const[o,k]=scan(p,l,D);if(!k)return null;if(k>lim)continue;l.v.forEach((v,j)=>{const x=E[v.i]&o[j];if(x!==E[v.i]){E[v.i]=x;ch++}})}if(E.some(x=>!x))return null;D=E;if(ch)n++;if(!ch||n===rounds)return{D,n,ok:D.every(one)}}}
+const KS=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,60,100,200,500,1e9];
+function score(p){for(const k of KS){const r=deduce(p,full(p),k);if(r&&r.ok)return 100*Math.min(k,900)+Math.min(99,r.n)}return null}
+function count(p,max=2){let k=0;const L=p.L.filter(l=>l.s!=null&&!l.hid);const go=D=>{if(k>=max)return;const r=deduce(p,D,1e9);if(!r)return;if(r.ok){k++;return}let i=-1;r.D.forEach((x,j)=>{if(!one(x)&&(i<0||p.V[j].o.length<p.V[i].o.length))i=j});for(let j=0;j<p.V[i].o.length;j++)if(r.D[i]>>>j&1){const E=r.D.slice();E[i]=1<<j;go(E)}};go(full(p));return k}
+// Independent check for small boards (tests): no deduction, plain search over all options
+function brute(p){const L=p.L.filter(l=>!l.hid),n=p.V.length,last=L.map(l=>Math.max(...l.v.map(v=>v.i))),add=p.V.map((v,i)=>v.o.map(o=>L.map(l=>{let a=0;for(const c of l.c){const x=o.get(c)||0;a+=x===3?128:x}return a})));let k=0;const S=L.map(()=>0);
+  const go=i=>{if(k>1)return;if(i===n){k++;return}for(const a of add[i]){let ok=true;for(let j=0;j<L.length;j++){S[j]+=a[j];const T=okS(p,L[j]),M=Math.max(...T);if(p.m!=="oel"&&S[j]>M||last[j]===i&&!T.includes(S[j]))ok=false}if(ok)go(i+1);for(let j=0;j<L.length;j++)S[j]-=a[j]}};go(0);return k}
+// Waben: three directions make it easy, so some numbers go away (part: 0 to .5)
+const AVG=n=>n<=6?5:n<=8?5.6:n<=10?6.2:7;
+function attempt(m,n,R,part=0){const B=board(m,n),N=B.C.length,g=tanks(B,R,hexm(m)?AVG(2*n-1)*.9:AVG(n)*(m==="oel"?1.15:1));let X={},p=mk(m,n,g,X);if(p.T.some(t=>t.y1-t.y0>(m==="oel"?5:6)))return null;
+  if(p.T.filter(t=>t.y1===t.y0).length>p.T.length*.25)return null;
+  if(m==="fels"){const r=[];for(const c of shuf([...Array(N).keys()],R)){if(r.length>=N*.13)break;const t=p.T[p.C[c].t];if(t.c.filter(i=>p.C[i].y===p.C[c].y&&!r.includes(i)).length>1)r.push(c)}X.rock=r;X.w=g.map(t=>[...new Set(g)].indexOf(t))}
+  if(m==="dampf"){const e=shuf(p.T.map((t,i)=>i).filter(i=>p.T[i].y1>p.T[i].y0),R);X.gas=e.slice(0,Math.round(p.T.length*.42))}
+  if(m==="rohr"){const P=[],u=new Set();for(const a of shuf([...Array(N).keys()],R)){const b=p.C[a].n[0];if(b==null)continue;const s=p.C[a].t,t=p.C[b].t;if(s===t||u.has(s)||u.has(t))continue;const y=p.C[a].y;if(y!==Math.min(p.T[s].y1,p.T[t].y1)||y<Math.max(p.T[s].y0,p.T[t].y0))continue;if(p.T[s].y0===p.T[s].y1&&p.T[t].y0===p.T[t].y1)continue;P.push([a,b]);u.add(s);u.add(t);if(P.length>=Math.round(p.T.length/4.2))break}if(P.length<2)return null;X.pipe=P}
+  const N0=p.V.length;p=mk(m,n,X.rock?parts(B.C,g,new Set(X.rock)):g,X);let z=p.V.map(v=>{const H=v.o.length;return R()<.8&&H>2?1+(R()*(H-2)|0):R()*H|0});
+  const lie=m==="daneben"?p.L.map(()=>R()<.5?-2:2):null;
+  const set=z=>{sums(p,z);if(lie)p.L.forEach((l,i)=>{l.lie=1;let d=lie[i];if(l.s+d<0||l.s+d>2*l.c.length)d=lie[i]=-d;l.s0=l.s+d})},open=()=>{const r=deduce(p,full(p),1e9);return r.D.map(x=>one(x)?0:1)};
+  set(z);let o=open(),u=o.reduce((a,b)=>a+b,0);for(let it=0;u&&it<60;it++){const w=o.flatMap((x,i)=>x?[i]:[]),i=w[R()*w.length|0],e=z.slice();e[i]=R()*p.V[i].o.length|0;set(e);const o2=open(),u2=o2.reduce((a,b)=>a+b,0);if(u2<=u){z=e;o=o2;u=u2}else set(z)}
+  if(u)return null;set(z);p.z=z;const val=new Array(N).fill(0);p.V.forEach((v,i)=>v.o[z[i]].forEach((x,c)=>val[c]=x));p.sol=val;
+  const f=val.reduce((a,x)=>a+(x?x===1?.5:1:0),0)/(N-p.rock.size);if(f<.32||f>.7)return null;
+  if(p.V.filter((v,i)=>z[i]>0&&(m==="oel"||z[i]<v.o.length-1)).length<(X.rock?N0:p.V.length)*.42)return null;if(m==="oel"&&val.filter(x=>x===3).length<N*.14)return null;
+  if(m==="verdeckt"||part){const M=part||.38;let k=0;for(const l of shuf(p.L,R)){l.hid=1;if(deduce(p,full(p),1e9).ok){if(++k>=p.L.length*M)break}else l.hid=0}if(k<p.L.length*M*.55)return null}
+  p.k=score(p);return p}
+// Difficulty: 100 * (most fillings of one line to compare at once) + number of rounds. For each size the ranges of Leicht, Mittel, Schwer, from the spread of random puzzles
+const LEVELS={classic:[[0,102,103,103,203],[0,104,105,206,306],[0,108,207,406,508],[0,305,406,612,810]],
+ verdeckt:[[0,103,105,204,305],[0,204,206,307,409],[0,211,309,414,615],[0,406,414,613,1010]],
+ daneben:[[0,105,203,204,306],[0,205,207,308,411],[0,306,309,411,611],[0,313,410,611,1010]],
+ fels:[[0,102,103,103,105],[0,104,105,107,305],[0,107,207,310,410],[0,208,309,512,810]],
+ halb:[[0,103,104,204,305],[0,204,207,310,610],[0,311,415,1009,1510],[0,512,612,1512,1513]],
+ dampf:[[0,102,103,103,204],[0,104,105,204,305],[0,107,207,310,510],[0,209,313,512,1010]],
+ oel:[[0,102,103,103,204],[0,104,105,204,305],[0,203,206,307,506],[0,206,307,410,809]],
+ rohr:[[0,102,103,103,104],[0,103,104,104,203],[0,104,105,205,306],[0,105,205,308,407]],
+ waben:[[0,102,102,103,203],[0,102,103,105,206],[0,103,105,205,409],[0,104,206,308,810]]};
+const TOP=3100,SIDE=m=>m==="waben"?3:6,STEP=m=>m==="waben"?1:2;
+const pack=(p,mode)=>({mode,n:p.n,g:p.C.map(c=>c.t),X:p.X,z:p.z,h:p.L.flatMap((l,i)=>l.hid?[i]:[]),s0:p.L[0].lie?p.L.map(l=>l.s0):null,k:p.k});
+function open(q){const p=mk(q.mode,q.n,q.g,q.X||{});p.mode=q.mode;p.z=q.z;sums(p,q.z);if(q.s0)p.L.forEach((l,i)=>{l.lie=1;l.s0=q.s0[i]});(q.h||[]).forEach(i=>p.L[i].hid=1);
+  p.sol=p.C.map(()=>0);p.V.forEach((v,i)=>v.o[q.z[i]].forEach((x,c)=>p.sol[c]=x));p.own=[];p.V.forEach((v,i)=>v.c.forEach(c=>p.own[c]=i));p.k=q.k;p.day=q.day;p.raw=q;return p}
+// Same seed, same puzzle. If no attempt has the wanted difficulty, the nearest one counts
+function gen(mode,n,lv,seed){const R=rng(seed),j={leicht:0,mittel:1,schwer:2}[lv],i=(n-SIDE(mode))/STEP(mode),q=LEVELS[mode][i],lo=[0,q[2],q[4]][j],hi=[q[1],q[3],TOP][j],part=mode==="waben"?[0,.3,.55][j]:0;let best=null,bd=1e9;
+  for(let t=0,f=0;t<6000&&f<[900,500,250,70][i];t++){const p=attempt(mode,n,R,part);if(!p||p.k==null)continue;f++;const d=p.k<lo?lo-p.k:p.k>hi?p.k-hi:0;if(d<bd){best=p;bd=d}if(!d)break}
+  return best&&pack(best,mode)}
+// What follows from the options D (bit masks) with the fewest fillings to compare: a new D, or null when something is wrong
+function follow(p,D){for(const k of KS){const r=deduce(p,D,k,1);if(!r)return null;if(r.D.some((x,i)=>x!==D[i]))return r.D}return D}
+return{rng,shuf,board,mk,deduce,full,one,scan,score,count,brute,attempt,okS,pack,open,gen,follow,LEVELS}},WS=WSF();
+return WS},
+takuzu:()=>{// Binär (Takuzu): generator and solver. The page also runs it in a worker, so everything is inside BNF.
+// A puzzle as the page keeps it: {mode, n, sol: [0|1], giv: [0|1|null], sig: [{a, b, e}], gat: [{c: [3 cells], t}], sum: [{c: [6 cells], s}], chg: [per line], blk: [per cell]}.
+// Inside the solver giv is a Map, m the mode, C the cells and L the lines (frame). val: null open, 0, 1
+const BNF=()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,R)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pop=x=>{let n=0;while(x){n+=x&1;x>>>=1}return n};
+const cache={};
+// every filling of a line: never three equal, both digits equally often (odd length: one more)
+function lineOpts(n,wrap){return cache[n+"_"+wrap]||(cache[n+"_"+wrap]=(()=>{const r=[];for(let m=0;m<1<<n;m++){if(Math.abs(2*pop(m)-n)>n%2)continue;let ok=true;for(let i=0;i<(wrap?n:n-2)&&ok;i++){const a=m>>i&1,b=m>>(i+1)%n&1,c=m>>(i+2)%n&1;if(a===b&&b===c)ok=false}if(ok)r.push(m)}return r})())}
+const changes=(m,n)=>pop((m^m>>1)&(1<<n-1)-1);
+const half=n=>cache["h"+n]||(cache["h"+n]=[...Array(1<<n).keys()].filter(m=>2*pop(m)===n));
+const GATE={and:(a,b)=>a&b,or:(a,b)=>a|b,xor:(a,b)=>a^b};
+function frame(m,n){const C=[],L=[];if(m==="waben"){const id={};for(let y=0;y<2*n-1;y++)for(let x=0;x<2*n-1;x++){const q=x-n+1,r=y-n+1;if(Math.abs(q+r)<n){id[[q,r]]=C.length;C.push({q,r,x:q+r/2+(n-1),y})}}
+  const G=f=>{const M=new Map();C.forEach((c,i)=>{const k=f(c);M.has(k)||M.set(k,[]);M.get(k).push(i)});return[...M.values()]};
+  for(const f of[c=>c.r,c=>c.q,c=>c.q+c.r])for(const c of G(f))L.push({c,k:"h"})}
+ else{for(let y=0;y<n;y++)for(let x=0;x<n;x++)C.push({x,y});for(let i=0;i<n;i++)L.push({k:"r",i,c:C.map((_,j)=>j).filter(j=>C[j].y===i)});for(let i=0;i<n;i++)L.push({k:"c",i,c:C.map((_,j)=>j).filter(j=>C[j].x===i)})}
+ return{m,n,C,L}}
+function blocks(n,R){let g=[];const h=2,w=n/2;for(let y=0;y<n;y++)for(let x=0;x<n;x++)g.push(n%4&&0?y:(y/h|0)*2+(x/w|0));const nb=i=>{const x=i%n,y=i/n|0;return[x&&i-1,x<n-1&&i+1,y&&i-n,y<n-1&&i+n].filter((q,k)=>q!==false&&!(k===0&&!x)&&!(k===2&&!y))};
+ const conn=t=>{const c=[...g.keys()].filter(i=>g[i]===t),S=new Set([c[0]]),q=[c[0]];while(q.length)for(const j of nb(q.pop()))if(g[j]===t&&!S.has(j)){S.add(j);q.push(j)}return S.size===c.length};
+ for(let z=0,ok=0;z<4000&&ok<n*3;z++){const i=R()*n*n|0,a=g[i],b=g[nb(i)[R()*nb(i).length|0]];if(b==null||a===b)continue;const J=[...g.keys()].filter(j=>g[j]===b&&j!==i&&nb(j).some(k=>g[k]===a&&k!==i));if(!J.length)continue;const j=J[R()*J.length|0];g[i]=b;g[j]=a;if(conn(a)&&conn(b))ok++;else{g[i]=a;g[j]=b}}return g}
+// constraints from frame + clues. giv: Map cell->shown digit
+function cons(p){const Q=[],w=p.m==="randlos";for(const[li,l]of p.L.entries()){let o=lineOpts(l.c.length,w);if(p.m==="wechsel"&&p.chg[li]!=null)o=o.filter(m=>changes(m,l.c.length)===p.chg[li]);if(p.m==="fehler"&&l.k==="r"&&p.giv){const g=l.c.map((c,j)=>[j,p.giv.get(c)]).filter(x=>x[1]!=null);o=o.filter(m=>g.filter(([j,v])=>(m>>j&1)!==v).length===1)}Q.push({c:l.c,o,line:1,w,k:l.k,li})}
+ if(p.blk)for(let t=0;t<p.n;t++)Q.push({c:p.C.map((_,i)=>i).filter(i=>p.blk[i]===t),o:half(p.n),cnt:1});
+ for(const s of p.sig||[])Q.push({c:[s.a,s.b],o:s.e?[0,3]:[1,2],small:1});
+ for(const s of p.gat||[]){const o=[];for(let m=0;m<8;m++)if(GATE[s.t](m&1,m>>1&1)===(m>>2&1))o.push(m);Q.push({c:s.c,o,small:1})}
+ for(const s of p.sum||[]){const o=[];for(let m=0;m<64;m++){const b=i=>m>>i&1;if(4*(b(0)+b(3))+2*(b(1)+b(4))+b(2)+b(5)===s.s)o.push(m)}Q.push({c:s.c,o,frame:1})}return Q}
+const start=p=>{const v=new Array(p.C.length).fill(null);if(p.giv&&p.m!=="fehler")p.giv.forEach((x,c)=>v[c]=x);return v};
+// one constraint: simple rules, then comparison of all fillings if at most K are left. returns list of forced [cell,digit] or null (contradiction)
+function force(q,v,K){const n=q.c.length,out=[];let mk=0,vl=0;for(let j=0;j<n;j++){const x=v[q.c[j]];if(x!=null){mk|=1<<j;if(x)vl|=1<<j}}const all=(1<<n)-1;if(mk===all)return q.o.includes(vl)?[]:null;
+ if(q.line||q.cnt){const mx=Math.ceil(n/2),A=j=>v[q.c[(j+n)%n]],F=(j,x)=>out.push([q.c[(j+n)%n],x]);
+  if(n%2===0){const one=pop(vl),z=pop(mk)-one;if(one===mx)q.c.forEach(c=>v[c]==null&&out.push([c,0]));else if(z===mx)q.c.forEach(c=>v[c]==null&&out.push([c,1]))}else{const one=pop(vl),z=pop(mk)-one;if(one===mx)q.c.forEach(c=>v[c]==null&&out.push([c,0]));else if(z===mx)q.c.forEach(c=>v[c]==null&&out.push([c,1]))}
+  if(!out.length&&q.line)for(let j=0;j<(q.w?n:n-2);j++){const a=A(j),b=A(j+1),c=A(j+2);if(a!=null&&a===b&&c==null)F(j+2,1-a);if(b!=null&&b===c&&a==null)F(j,1-b);if(a!=null&&a===c&&b==null)F(j+1,1-a)}
+  if(out.length)return out}
+ let an=all,or=0,k=0;for(const o of q.o)if((o&mk)===vl){k++;an&=o;or|=o;if(!q.small&&k>K)return[]}
+ if(!k)return null;for(let j=0;j<n;j++)if(!(mk>>j&1)){if(an>>j&1)out.push([q.c[j],1]);else if(!(or>>j&1))out.push([q.c[j],0])}return out}
+function run(p,K,v=start(p),Q=cons(p),stop){let left=v.filter(x=>x==null).length;for(let ch=true;ch;){ch=false;for(const q of Q){const f=force(q,v,K);if(!f)return null;for(const[c,x]of f){if(v[c]==null){v[c]=x;ch=true;if(--left<=(stop||0)&&stop)return v}else if(v[c]!==x)return null}}}return v}
+const done=v=>v&&v.every(x=>x!=null);
+function fill(p,R,v0){const Q=cons(p);let bud=400;const go=v=>{if(--bud<0)return null;v=run(p,1e9,v,Q);if(!v)return null;const o=v.map((x,i)=>x==null?i:-1).filter(i=>i>=0);if(!o.length)return v;const c=o[R()*o.length|0],x=R()<.5?1:0;for(const y of[x,1-x]){const w=[...v];w[c]=y;const r=go(w);if(r)return r}return null};return go(v0||new Array(p.C.length).fill(null))}
+// levels: K = how many fillings of one line are compared at most, look = how many digits one has to think ahead at most
+const LIM={gleich:[[1,1,1,1],[2,2,3,4]],gatter:[[1,1,1,2],[2,3,3,4]],rechnen:[[2,2,2,3],[4,4,4,6]],wechsel:[[2,3,5,8],[4,6,14,30]],randlos:[[1,1,1,1],[1,2,2,3]],bloecke:[[1,1,1,2],[2,3,3,5]],fehler:[[2,3,4,6],[3,4,6,8]],waben:[[1,1,1,1],[1,2,2,3]],classic:[[1,1,1,1],[2,2,3,4]]};
+// tw: Mittel looks at lines with two open cells, Schwer with up to four
+const lim=(m,zi,lv)=>lv===0?{K:LIM[m][0][zi],look:0,tw:0}:{K:LIM[m][1][zi],tw:m==='waben'?0:lv===2?4:2,look:lv===2?(zi===0&&m==="randlos"?6:4):zi===0&&m==="randlos"?4:zi===0&&m==="waben"?2:0};
+// assume digit x in cell c: do simple rules lead to a contradiction within s further digits?
+function clash(v,Q,byc,c,x,s){const w=v.slice();w[c]=x;let q=[...byc[c]];const seen=[];while(q.length){const nx=new Set();for(const u of q){const f=force(u,w,1);if(!f)return seen;for(const[d,y]of f){if(w[d]==null){if(seen.length>=s)return null;w[d]=y;seen.push(d);byc[d].forEach(z=>nx.add(z))}else if(w[d]!==y)return seen}}q=[...nx]}return null}
+// Third rule (Jo, 2026-12-30): no two rows and no two columns are equal. Where a line has at most T open cells, the fillings that are already
+// taken by another line drop out. Returns forced [cell, digit], an empty list, or null (contradiction)
+function twin(Q,v,T){const full={r:new Map(),c:new Map()},ls=Q.filter(q=>q.line&&full[q.k]);
+ for(const q of ls){let m=0;if(q.c.every((c,j)=>{if(v[c])m|=1<<j;return v[c]!=null}))full[q.k].set(m,q.li)}
+ for(const q of ls){const n=q.c.length;let mk=0,vl=0;q.c.forEach((c,j)=>{if(v[c]!=null){mk|=1<<j;if(v[c])vl|=1<<j}});const op=n-pop(mk);if(!op||op>T)continue;
+  let an=(1<<n)-1,or=0,k=0,cut=-1;for(const o of q.o)if((o&mk)===vl){if(full[q.k].has(o)){cut=full[q.k].get(o);continue}k++;an&=o;or|=o}
+  if(cut<0)continue;if(!k)return null;const out=[];for(let j=0;j<n;j++)if(!(mk>>j&1)){if(an>>j&1)out.push([q.c[j],1]);else if(!(or>>j&1))out.push([q.c[j],0])}if(out.length)return out}return[]}
+// L: K, look, tw (open cells at most when the third rule is used, 0 = not used). It comes last, so v.tw counts how often it is really needed
+function solve(p,L,stop){const Q=cons(p),byc=p.C.map(()=>[]);Q.forEach(q=>q.c.forEach(c=>byc[c].push(q)));let v=start(p),tw=0;
+ for(;;){v=run(p,L.K,v,Q,stop);if(!v)return null;if(done(v)||(stop&&v.filter(x=>x==null).length<=stop)){v.tw=tw;return v}
+  let hit=null;if(L.look)for(let c=0;c<v.length&&!hit;c++)if(v[c]==null)for(const x of[0,1])if(clash(v,Q,byc,c,x,L.look)){hit=[c,1-x];break}
+  if(hit){v[hit[0]]=hit[1];continue}
+  const f=L.tw?twin(Q,v,L.tw):[];if(!f)return null;if(!f.length){v.tw=tw;return v}tw++;for(const[c,x]of f)v[c]=x}}
+// A start for the solution in which some rows and columns differ in two cells only, so that the third rule is needed later
+function near(p,n,k,R){const v=new Array(p.C.length).fill(null),O=lineOpts(n,p.m==="randlos"),all=shuf([...Array(n).keys()],R),col=R()<.5;
+ for(let t=0;t<k&&2*t+1<n;t++){const a=O[R()*O.length|0],B=O.filter(b=>pop(a^b)===2);if(!B.length)continue;const b=B[R()*B.length|0];
+  [a,b].forEach((m,q)=>{const i=all[2*t+q];for(let j=0;j<n;j++)v[col?j*n+i:i*n+j]=m>>j&1})}return v}
+// Two equal rows or two equal columns? The solution never has them (third rule)
+function twins(p,sol){for(const k of["r","c"]){const a=p.L.filter(l=>l.k===k).map(l=>l.c.map(c=>sol[c]).join(""));if(new Set(a).size<a.length)return true}return false}
+const TRY=12000;
+// Pairs of nearly equal lines laid down at the start, and how often the third rule has to be needed: [from, to]
+const PL=[0,[1,1,1,2],[1,2,3,3]],TW=[0,[[1,2],[1,2],[1,2],[1,2]],[[2,3],[2,4],[2,4],[2,4]]];
+// Jo, 2026-12-30 (10:33): Mittel was too hard. It needs the third rule twice at most, Schwer more often but not too much. So the steps that are not
+// simple are counted, too: CAP = [comparing up to four fillings of a line, comparing more, thinking ahead] at most, per size
+const CAP=(m,zi,lv)=>(m==="wechsel"||m==="rechnen"?[[[2,0,0],[4,0,0],[6,1,0],[8,2,0]],[[4,0,1],[7,1,1],[10,2,2],[13,3,2]]]:
+ [[[1,0,m==="waben"?1:0],[2,0,0],[3,0,0],[4,0,0]],[[3,0,1],[4,0,1],[6,0,2],[8,0,2]]])[lv-1][zi];
+// Solves as a player does, the easiest step first, and notes every step that is not simple: {k: 0 compare, 1 compare more, 2 ahead, 3 third rule, f: what follows}. null: it can't be solved like this
+function steps(p,lv){const Q=cons(p),byc=p.C.map(()=>[]),v=start(p),S=[],tw=p.m!=="waben";Q.forEach(q=>q.c.forEach(c=>byc[c].push(q)));
+ const cmp=(a,b,k)=>{for(const K of a)for(const q of Q){const f=force(q,v,K);if(f&&f.length)return{k,f}}return b?b():null};
+ for(;;){if(!run(p,1,v,Q))return null;if(done(v))return S;
+  const h=cmp([2,3],()=>{const f=tw?twin(Q,v,2):[];return f&&f.length?{k:3,f}:null},0)||cmp([4],()=>{const f=tw&&lv===2?twin(Q,v,4):[];return f&&f.length?{k:3,f}:null},0)||(()=>{for(const s of[2,4])for(let c=0;c<v.length;c++)if(v[c]==null)for(const x of[0,1])if(clash(v,Q,byc,c,x,s))return{k:2,f:[[c,1-x]]};return null})()||cmp([6,10,20,50],null,1)||(()=>{for(let c=0;c<v.length;c++)if(v[c]==null)for(const x of[0,1])if(clash(v,Q,byc,c,x,99))return{k:1,f:[[c,1-x]]};return null})();
+  if(!h)return null;S.push(h);for(const[c,x]of h.f)v[c]=x}}
+// Bitfehler: every row has to be searched for its wrong digit, and further digits only make that longer. So the easiest of a few puzzles is taken
+const FEW=[0,[10,10,6,4],[4,4,3,2]],load=(p,lv)=>{const S=steps(p,lv);if(!S)return null;const n=[0,0,0,0];S.forEach(h=>n[h.k]++);p.need=n;return n[0]+2*n[1]+3*n[2]};
+// Gives further digits, always where a step above the limit was needed, until the puzzle is easy enough. false: that did not work
+function ease(p,zi,lv,R){const cap=CAP(p.m,zi,lv),t=p.m==="waben"?[0,0]:TW[lv][zi];for(let g=0;g<80;g++){const S=steps(p,lv);if(!S)return false;const n=[0,0,0,0];S.forEach(h=>n[h.k]++);
+  if(n[3]<t[0])return false;const o=S.filter(h=>h.k<3?n[h.k]>cap[h.k]:n[3]>t[1]);if(!o.length){p.need=n;return true}
+  const h=o[R()*o.length|0],f=h.f.filter(([c])=>!p.giv.has(c));if(!f.length)return false;const[c,x]=f[R()*f.length|0];p.giv.set(c,x)}return false}
+function make(m,n,lv,R){let best=null,few=0;const zi=m==='waben'?n-3:(n-6)/2,LL=lim(m,zi,lv),LO=lv&&lim(m,zi,lv-1);for(let tr=0;tr<TRY;tr++){const p=frame(m,n);if(m==="bloecke")p.blk=blocks(n,R);const pl=lv&&m!=="waben"?m==="bloecke"?Math.min(2,PL[lv][zi]):PL[lv][zi]:0,sol=fill({...p,chg:[]},R,pl?near(p,n,pl,R):null);if(!sol||m!=="waben"&&twins(p,sol))continue;p.sol=sol;p.giv=new Map(sol.map((x,i)=>[i,x]));p.bad=new Set();
+ if(m==="wechsel")p.chg=p.L.map(l=>changes(l.c.reduce((a,c,j)=>a|sol[c]<<j,0),l.c.length));
+ const at=(x,y)=>y*n+x;
+ if(m==="gleich"){p.sig=[];p.C.forEach((c,i)=>{if(c.x<n-1&&R()<.3)p.sig.push({a:i,b:i+1,e:sol[i]===sol[i+1]});if(c.y<n-1&&R()<.3)p.sig.push({a:i,b:i+n,e:sol[i]===sol[i+n]})})}
+ if(m==="gatter"){p.gat=[];const u=new Set();for(const i of shuf(p.C.keys(),R)){const{x,y}=p.C[i],d=R()<.5?1:n;if(d===1?x>n-3:y>n-3)continue;const c=[i,i+d,i+2*d];if(c.some(z=>u.has(z)))continue;const T=Object.keys(GATE).filter(t=>GATE[t](sol[c[0]],sol[c[1]])===sol[c[2]]);if(!T.length)continue;c.forEach(z=>u.add(z));p.gat.push({c,t:T[R()*T.length|0]});if(p.gat.length>=n*n/6)break}}
+ if(m==="rechnen"){p.sum=[];const u=new Set();for(const i of shuf(p.C.keys(),R)){const{x,y}=p.C[i];if(x>n-3||y>n-2)continue;const c=[i,i+1,i+2,i+n,i+n+1,i+n+2];if(c.some(z=>u.has(z)))continue;c.forEach(z=>u.add(z));const b=c.map(z=>sol[z]);p.sum.push({c,s:4*(b[0]+b[3])+2*(b[1]+b[4])+b[2]+b[5]})}}
+ if(m==="fehler")p.L.filter(l=>l.k==="r").forEach(l=>{const c=l.c[R()*n|0];p.bad.add(c);p.giv.set(c,1-sol[c])});
+ const ok=()=>done(solve(p,LL));if(!ok())continue;
+ // take away digits first, then the other clues
+ for(const c of shuf(p.giv.keys(),R)){if(p.bad.has(c))continue;const r=p.L.find(l=>l.k==="r"&&l.c.includes(c));if(m==="fehler"&&r.c.filter(z=>p.giv.has(z)).length<=3)continue;const x=p.giv.get(c);p.giv.delete(c);if(!ok())p.giv.set(c,x)}
+ for(const k of["sig","gat"])if(p[k])for(const s of shuf(p[k],R)){const a=p[k];p[k]=a.filter(z=>z!==s);if(p[k].length<(k==="gat"?n*.6:n)||!ok())p[k]=a}
+ if(m==="wechsel")for(const i of shuf(p.chg.keys(),R)){const a=p.chg[i];if(p.chg.filter(z=>z!=null).length<=n)break;p.chg[i]=null;if(!ok())p.chg[i]=a}
+ p.lv=lv;p.lim=LL;if(lv&&m!=='waben'){const x=solve(p,LL).tw;if(x<TW[lv][zi][0])continue}if(lv&&done(solve(p,LO)))continue;if(lv&&m==="fehler"){const w=load(p,lv);if(w==null||p.need[3]>TW[lv][zi][1]||p.need[3]<TW[lv][zi][0])continue;if(!best||w<best.w)best={p,w};if(++few<FEW[lv][zi])continue;return best.p}if(lv&&!ease(p,zi,lv,R))continue;if(!lv&&m!=='fehler'){const o=shuf(p.C.keys(),R).filter(c=>!p.giv.has(c));o.slice(0,o.length*.12|0).forEach(c=>p.giv.set(c,sol[c]))}return p}return best&&best.p}
+// ---- What the page needs ----
+const LV=["leicht","mittel","schwer"];
+const pack=(p,mode)=>{const q={mode,n:p.n,sol:p.sol,giv:p.sol.map((_,i)=>p.giv.has(i)?p.giv.get(i):null)};for(const k of["sig","gat","sum","chg","blk"])if(p[k])q[k]=p[k];return q};
+const FR={},fr=(m,n)=>FR[m+n]||(FR[m+n]=frame(m,n));
+const open=q=>({...fr(q.mode,q.n),...q,m:q.mode,giv:new Map(q.giv.map((x,i)=>[i,x]).filter(x=>x[1]!=null))});
+// Same seed, same puzzle. If the wanted level does not come up, the nearest easier one counts
+function gen(mode,n,lv,seed){const R=rng(seed);for(let l=LV.indexOf(lv);l>=0;l--){const p=make(mode,n,l,R);if(p)return pack(p,mode)}return null}
+// What follows next from v (digit or null per cell; in Bitfehler a given digit counts only once it is known): [cell, digit, 1 if the third rule says so] of a cell for which want is true.
+// Easy steps first; what follows for the other cells is entered on the way
+function next(q,v,want){const p=open(q),Q=cons(p),w=v.slice(),byc=p.C.map(()=>[]);Q.forEach(o=>o.c.forEach(c=>byc[c].push(o)));
+ for(let g=0;g<999;g++){let hit=null;
+  // The third rule comes before long comparisons, because it is the easier step to see
+  for(const K of[1,2,3,4,0,6,10,20,50,1e9]){if(!K){const f=p.m!=='waben'?twin(Q,w,2):[];if(!f)return null;if(f.length){hit=[...(f.find(([c])=>want(c))||f[0]),1];break}continue}const all=[];for(const o of Q){const f=force(o,w,K);if(!f)return null;all.push(...f)}if(all.length){hit=all.find(([c])=>want(c))||all[0];break}}
+  for(let c=0;c<w.length&&!hit;c++)if(w[c]==null)for(const x of[0,1])if(clash(w,Q,byc,c,x,99)){hit=[c,1-x];break}
+  if(!hit&&p.m!=='waben'){const f=twin(Q,w,99);if(f&&f.length)hit=[...(f.find(([c])=>want(c))||f[0]),1]}
+  if(!hit)return null;if(want(hit[0]))return hit;w[hit[0]]=hit[1]}return null}
+return{rng,gen,make,open,pack,fr,next,run,start,cons,force,done,frame,changes,lim,solve,steps,twin,twins,GATE}},BN=BNF();
+return BN},
+bitto:()=>{// Bitmuster (Bitto): commands on rows of bits, solver, generator. No DOM in here.
+// A row of n bits is a number, the left bit is the highest. Two patterns (Doppelt) are one number a*2^n+b. A square (Im Quadrat) is a string of 0 and 1, row by row.
+// Commands: "S3" shift 3 to the left (in a circle), "S-2" 2 to the right, "V1" / "V-1" up / down (square), M mirror, I invert, H invert the right half, P plus one, A O X = and, or, xor with the mask, T quarter turn, Z invert the first row.
+// Shifting several times in a row is ONE command, so large patterns are not just more tapping.
+// Puzzle: {mode,n (bits, or side of the square),k (number of patterns),s,g,lim,min,sol:[commands], no: locked command, kit:[cards], pre:[commands or null], mask, mid}
+const BM=(()=>{
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const kind=c=>c[0],isS=c=>!!c&&(c[0]==="S"||c[0]==="V"),amt=c=>+c.slice(1),mod=(a,n)=>(a%n+n)%n;
+// ---- One command on one pattern ----
+function one(p,c,x){const n=p.n,M=2**n-1;
+  if(p.mode==="quad"){let o="";const k=isS(c)?amt(c):0;for(let y=0;y<n;y++)for(let q=0;q<n;q++){const v=c[0]==="S"?x[y*n+mod(q+k,n)]:c[0]==="V"?x[mod(y+k,n)*n+q]:c[0]==="T"?x[(n-1-q)*n+y]:c[0]==="Z"&&!y?(x[q]==="1"?"0":"1"):x[y*n+q];o+=v}return o}
+  switch(c[0]){case"S":{const k=mod(amt(c),n);return((x<<k)|(x>>>(n-k)))&M}
+    case"M":{let y=0;for(let i=0;i<n;i++)if(x>>i&1)y|=1<<(n-1-i);return y}
+    case"I":return x^M;case"H":return x^(2**(n>>1)-1);case"P":return(x+1)&M;case"-":return(x-1)&M;case"A":return x&p.mask;case"O":return x|p.mask;case"X":return x^p.mask}}
+const parts=(p,x)=>p.k===2?[Math.floor(x/2**p.n),x%2**p.n]:[x];
+const act=(p,c,x)=>p.k===2?one(p,c,Math.floor(x/2**p.n))*2**p.n+one(p,c,x%2**p.n):one(p,c,x);
+// Backwards: the pattern that the command turns into x. "and" and "or" have no way back
+const back=(p,c,x)=>c[0]==="P"?act(p,"-",x):isS(c)?act(p,c[0]+-amt(c),x):c[0]==="T"?act(p,"T",act(p,"T",act(p,"T",x))):act(p,c,x);
+const bits=(p,x)=>p.mode==="quad"?[...x].map(Number):Array.from({length:p.n},(_,i)=>x>>(p.n-1-i)&1);
+const ones=(p,x)=>parts(p,x).map(v=>bits(p,v).reduce((a,b)=>a+b,0));
+// Every amount of a shift, written the short way
+const shifts=(n,k)=>Array.from({length:n-1},(_,i)=>k+(i+1<=n/2?i+1:i+1-n));
+const KEYS={maske:["I","A","O","X"],quad:["T","Z"]};
+const cmds=p=>p._c||Object.defineProperty(p,"_c",{value:[...shifts(p.n,"S"),...(p.mode==="quad"?shifts(p.n,"V"):[]),...(KEYS[p.mode]||["M","I","H","P"])].filter(c=>c!==p.no),configurable:true})._c;
+const rows=(p,L,x)=>L.reduce((r,c)=>[...r,act(p,c,r[r.length-1])],[x]);
+// ---- Shortest way: breadth first from all sources to one of the targets ----
+// src, tgt: patterns. seen: the source has already met the pattern on the way (Zwischenziel). after: kind of the shift before the source.
+// Shifts never follow each other. That only matters where a pattern has to be met on the way: two shifts would melt into one
+function table(p){if(p._t)return p._t;const C=cmds(p),N=2**p.n,T=C.map(c=>{const a=new Uint16Array(N);for(let x=0;x<N;x++)a[x]=one(p,c,x);return a});Object.defineProperty(p,"_t",{value:T,configurable:true});return T}
+function way(p,src,tgt,max,all){const C=cmds(p),mid=p.mid;
+  if(p.mode==="quad"){const D=new Map(),q=[];for(const x of src)if(!D.has(x)){D.set(x,{x,d:0});q.push(x)}const G=new Set(tgt);
+    for(let i=0;i<q.length;i++){const e=D.get(q[i]);if(!all&&G.has(e.x))return trace(e);if(e.d>=max)continue;for(const c of C){const y=act(p,c,e.x);if(!D.has(y)){D.set(y,{x:y,d:e.d+1,c,e});q.push(y)}}}
+    return all?D:null}
+  const T=table(p),n=p.n,N=2**n,two=p.k===2,V=two?N*N:N,Z=mid==null?1:4,d=new Int8Array(V*Z).fill(-1),pa=new Int32Array(V*Z),pc=new Uint8Array(V*Z),q=[],G=new Set(tgt.map(t=>typeof t==="number"?t:t.x)),free=new Set(tgt.filter(t=>t.seen).map(t=>t.x));
+  // Index: pattern + V if the pattern on the way was met + 2V if the last command was a shift
+  for(const s of src){const o=typeof s==="number"?{x:s}:s;let i=o.x;if(mid!=null)i+=(o.seen||o.x===mid?V:0)+(o.sh?2*V:0);if(d[i]<0){d[i]=0;pa[i]=-1;q.push(i)}}
+  for(let h=0;h<q.length;h++){const i=q[h],x=i%V,f=i/V|0,D=d[i];
+    if(!all&&G.has(x)&&(mid==null||f&1||free.has(x))){const L=[];let j=i;while(pa[j]>=0){L.unshift(C[pc[j]]);j=pa[j]}return{L,src:j%V,end:x}}
+    if(D>=max)continue;
+    for(let c=0;c<C.length;c++){const S=c<n-1;if(mid!=null&&S&&f&2)continue;let y=two?T[c][x/N|0]*N+T[c][x%N]:T[c][x];if(mid!=null)y+=(f&1||y===mid?V:0)+(S?2*V:0);if(d[y]<0){d[y]=D+1;pa[y]=i;pc[y]=c;q.push(y)}}}
+  return all?{d,pa,pc,q,V,C}:null}
+function trace(e){const L=[],end=e.x;while(e.e){L.unshift(e.c);e=e.e}return{L,src:e.x,end}}
+// ---- State of a game: f = commands from the start, b = commands before the target in reading order (kit: numbers of the cards), c = all places (Lücken) ----
+const cmdOf=(p,q)=>typeof q==="number"?p.kit[q]:q;
+// Patterns from the start down and from the target up
+function sides(p,R){if(R.c){const F=[p.s],B=[p.g];for(const c of R.c){if(!c)break;F.push(act(p,c,F[F.length-1]))}for(const c of R.c.slice().reverse()){if(!c)break;B.unshift(back(p,c,B[0]))}return{F,B}}
+  const F=rows(p,R.f.map(q=>cmdOf(p,q)),p.s),B=[p.g];for(let i=R.b.length-1;i>=0;i--)B.unshift(back(p,cmdOf(p,R.b[i]),B[0]));return{F,B}}
+function solved(p,R){const{F,B}=sides(p,R);if(R.c)return R.c.every(Boolean)&&F[F.length-1]===p.g;
+  if(F[F.length-1]!==B[0]||p.kit&&R.f.length+R.b.length<p.kit.length)return false;return p.mid==null||F.includes(p.mid)||B.includes(p.mid)}
+// Is there still a way with the commands left? Returns the rest: {L: commands in between, f / b: a changed amount of the last shift on that side} or null
+function rest(p,R){
+  if(R.c){let D=[new Map([[p.s,null]])];for(const c of R.c){const m=new Map();for(const x of D[D.length-1].keys())for(const k of c?[c]:cmds(p)){const y=act(p,k,x);if(!m.has(y))m.set(y,[x,k])}D.push(m)}
+    if(!D[R.c.length].has(p.g))return null;const L=[];let x=p.g;for(let i=R.c.length;i>0;i--){const[a,k]=D[i].get(x);L.unshift(k);x=a}return{L}}
+  const{F,B}=sides(p,R),x=F[F.length-1],y=B[0];
+  if(p.kit){const left=p.kit.map((_,i)=>i).filter(i=>!R.f.includes(i)&&!R.b.includes(i));let r=null;(function go(v,L,l){if(r)return;if(!l.length){if(v===y)r=L;return}for(const i of l)go(act(p,p.kit[i],v),[...L,i],l.filter(j=>j!==i))})(x,[],left);return r&&{L:r}}
+  const n=p.lim-R.f.length-R.b.length,lf=R.f[R.f.length-1],lb=R.b[0],seen=L=>p.mid!=null&&L.includes(p.mid),w=v=>p.mid==null?v:0,A=[],Z=[];
+  const mk=(v,s,sh)=>p.mid==null?v:{x:v,seen:s,sh};
+  A.push(mk(x,seen(F),isS(lf)));if(isS(lf)){const u=F[F.length-2];for(const c of cmds(p))if(kind(c)===kind(lf))A.push(mk(act(p,c,u),seen(F.slice(0,-1)),true))}
+  Z.push(mk(y,seen(B),0));if(isS(lb))for(const c of cmds(p))if(kind(c)===kind(lb))Z.push(mk(back(p,c,B[1]),seen(B.slice(1)),0));
+  const r=way(p,A,Z,n);if(!r)return null;const o={L:r.L};
+  // A shift right before a shift on the other side would melt into it; the way is still fine, it only gets shorter
+  if(r.src!==x)o.f=cmds(p).find(c=>kind(c)===kind(lf)&&act(p,c,F[F.length-2])===r.src);
+  if(r.end!==y)o.b=cmds(p).find(c=>kind(c)===kind(lb)&&back(p,c,B[1])===r.end);return o}
+// The fewest commands that have to go so that it works again: {f,b} = how many remain, or the places to empty (Lücken)
+function wrong(p,R){if(rest(p,R))return null;
+  if(R.c){const own=R.c.map((c,i)=>c&&!p.pre[i]?i:-1).filter(i=>i>=0);let best=null;for(let m=1;m<1<<own.length;m++){const L=own.filter((_,i)=>m>>i&1);if(best&&L.length>=best.length)continue;if(rest(p,{c:R.c.map((c,i)=>L.includes(i)?null:c)}))best=L}return{c:best||own}}
+  const a=R.f.length,b=R.b.length;for(let t=1;t<=a+b;t++)for(let i=Math.min(t,a);i>=Math.max(0,t-b);i--){const q={f:R.f.slice(0,a-i),b:R.b.slice(t-i)};if(rest(p,q))return{f:a-i,b:b-(t-i)}}return{f:0,b:0}}
+// ---- Generator ----
+const SIZE={classic:[4,6,8,12],doppelt:[4,6,8,10],quad:[3,4,5,6]},SZI={klein:0,mittel:1,gross:2,mega:3},LVI={leicht:0,mittel:1,schwer:2};
+// Shortest way per size and level; Leicht has two commands to spare, Mittel one, Schwer none
+const MIN={sperr:[[3,3,3],[3,4,4],[3,4,5],[4,5,6]],classic:[[2,3,3],[3,4,4],[3,4,5],[4,5,6]],doppelt:[[3,3,4],[3,4,5],[4,5,5],[4,5,6]],zwischen:[[3,3,4],[3,4,5],[4,5,6],[5,6,7]],quad:[[2,3,4],[3,4,5],[4,5,5],[4,5,6]],kasten:[[3,4,4],[4,5,5],[4,5,6],[5,6,6]],luecke:[[3,3,4],[4,4,5],[4,5,5],[5,5,6]]};
+const GAPS=[[2,2,3],[2,3,3],[2,3,4],[3,3,4]];
+const sizeOf=(m,z)=>(SIZE[m]||SIZE.classic)[SZI[z]];
+function make(mode,sz,lv,R){const z=SZI[sz],l=LVI[lv],n=sizeOf(mode,sz),r=k=>R()*k|0,N=2**n,p={mode,n,k:mode==="doppelt"?2:1},K=(MIN[mode]||MIN.classic)[z][l],slack=[2,1,0][l];
+  const half=x=>ones(p,x).every(c=>Math.abs(c-n/2)<=Math.max(1,n/5)),pick=a=>a[r(a.length)],kinds=L=>new Set(L.map(kind)).size,fine=L=>{const q=rows(p,L,p.s);return new Set(q).size===q.length&&q.every(x=>ones(p,x).every(c=>c>0&&c<n))};
+  if(mode==="quad"){const c=n*n;p.s=Array.from({length:c},()=>R()<.4?1:0).join("");const D=way(p,[p.s],[],K,true),L=[...D.values()].filter(e=>{if(e.d!==K)return false;const o=ones(p,e.x)[0];return o>=c*.25&&o<=c*.7});if(!L.length)return null;
+    const e=pick(L),t=trace(e);if(!t.L.includes("Z")||kinds(t.L)<Math.min(K,3)||new Set(rows(p,t.L,p.s)).size<=K)return null;p.g=e.x;p.sol=t.L;p.min=K;p.lim=K+slack;return p}
+  const rand=()=>{let x;do x=r(N);while(!half(x));return x};
+  if(p.k===2){const a=r(N),b=r(N);p.s=a*N+b;if(a===b||!half(p.s))return null}else p.s=rand();
+  if(mode==="kasten"){const kit=[];while(kit.length<K){const c=pick(R()<.4?shifts(n,"S"):["M","I","H","P","P"]);if(kit.filter(x=>kind(x)===kind(c)).length<2&&!(isS(c)&&kit.length&&isS(kit[kit.length-1])))kit.push(c)}
+    if(kinds(kit)<3||!fine(kit))return null;p.sol=kit;p.g=rows(p,kit,p.s)[K];if(!half(p.g))return null;
+    // Exactly one order works; the cards lie there mixed up
+    const ok=new Set();(function go(v,L,rest){if(ok.size>1)return;if(!rest.length){if(v===p.g)ok.add(L.join());return}for(const c of new Set(rest)){const q=rest.slice();q.splice(q.indexOf(c),1);go(act(p,c,v),[...L,c],q)}})(p.s,[],kit);if(ok.size!==1)return null;
+    p.kit=kit.slice();for(let i=K-1;i;i--){const j=r(i+1);[p.kit[i],p.kit[j]]=[p.kit[j],p.kit[i]]}if(p.kit.join()===kit.join())return null;p.lim=p.min=K;return p}
+  if(mode==="luecke"){let best=null;const G=GAPS[z][l];
+    // Of several programs the one that can be filled in the fewest ways
+    for(let t=0;t<40&&!(best&&best.w===1);t++){p.s=rand();const L=[];while(L.length<K){const c=pick(R()<.35?shifts(n,"S"):["M","I","H","P"]);if(!L.length||kind(c)!==kind(L[L.length-1]))L.push(c)}
+      if(kinds(L)<Math.min(3,K)||!fine(L))continue;const g=rows(p,L,p.s)[K];if(!half(g))continue;const pre=L.slice();let a=0;while(a<G){const i=r(K);if(pre[i]){pre[i]=null;a++}}
+      let D=new Map([[p.s,1]]);for(const c of pre){const m=new Map();for(const[x,w]of D)for(const k of c?[c]:cmds(p)){const y=act(p,k,x);m.set(y,(m.get(y)||0)+w)}D=m}
+      const w=D.get(g);if(!best||w<best.w)best={w,s:p.s,g,sol:L,pre}}
+    if(!best)return null;Object.assign(p,best);p.lim=p.min=K;return p}
+  if(mode==="maske"){do p.mask=r(N);while(!half(p.mask)||p.mask===p.s)}
+  if(mode==="zwischen"){do p.mid=rand();while(p.mid===p.s)}
+  if(mode==="sperr")p.no=pick(["M","I","H","P"]);
+  const D=way(p,[p.s],[],K,true),V=D.V,L=[],gd=new Set();
+  for(const i of D.q){const x=i%V;if(p.mid!=null&&!(i/V&1))continue;if(gd.has(x))continue;gd.add(x);if(D.d[i]===K&&half(x)&&x!==p.mid)L.push(i)}if(!L.length)return null;
+  let i=pick(L);p.g=i%V;const S=[];while(D.pa[i]>=0){S.unshift(D.C[D.pc[i]]);i=D.pa[i]}
+  if(kinds(S)<Math.min(K,n===4?2:3)||!fine(S))return null;
+  // The rule of the type has to matter
+  if(mode==="sperr"){const w=way({mode:"classic",n,k:1},[p.s],[p.g],K-1);if(!w)return null}
+  if(mode==="maske"){if(!S.some(c=>c==="A"||c==="O"))return null;const e={mode:"maske",n,k:1,mask:p.mask};Object.defineProperty(e,"_c",{value:cmds(p).filter(c=>c!=="A"&&c!=="O")});if(way(e,[p.s],[p.g],K+slack))return null;if(rows(p,S,p.s).includes(p.mask))return null}
+  if(mode==="zwischen"){const w=way({mode:"classic",n,k:1},[p.s],[p.g],K-1);if(!w)return null}
+  p.sol=S;p.min=K;p.lim=K+slack;return p}
+// Never depends on the clock: the puzzle of the day has to be the same on every device
+function generate(mode,sz,lv,seed){const R=rng(seed);for(let t=0;t<4000;t++){const p=make(mode,sz,lv,R);if(p)return p}return null}
+return{act,back,bits,parts,cmds,isS,amt,kind,rows,sides,solved,rest,wrong,way,generate,sizeOf,cmdOf,shifts}})();
+return BM},
 bruecken:()=>{const ROOT={};const $t=(s,o)=>{s=s.replace(/##.*$/,'');for(const k in o||{})s=s.split('{'+k+'}').join(o[k]);return s};
 /* Hashi (Brückenrätsel): Generator, Löser, Eindeutigkeitsprüfung.
    Läuft im Browser (Web Worker) und in Node (für Tests). */

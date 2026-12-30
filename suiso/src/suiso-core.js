@@ -3,6 +3,8 @@
 // (one option per variable), h: hidden lines, s0: shown numbers in "Knapp daneben", k: difficulty}. open() makes the full one out of it:
 // C = cells [{x, y, t: tank, n: neighbours}], T = tanks [{c, y0, y1, gas}], V = variables, one per tank or per pair joined by a pipe
 // [{c: cells, o: options, y0, y1, gas}], an option is a Map cell -> value, L = lines {k: r row, c column, d and u slanted, c: cells, s: sum}, sol = value of every cell.
+// Felsen: a rock can cut a tank into parts, each with a water level of its own (Jo, 2026-12-30). g then holds the parts, every rock as a tank of its own,
+// and X.w the tanks as drawn (C[i].w), so older versions of the app still read the puzzle. Puzzles without X.w keep one level per tank.
 // Value of a cell: 0 dry, 1 half full, 2 full, 3 oil. Sums count 2 per cell; with oil: water + 64 * oil
 const WSF=()=>{
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -18,17 +20,20 @@ function tanks(B,R,avg){const n=B.C.length,g=new Array(n).fill(-1);let k=0;const
   for(const s of shuf([...g.keys()],R)){if(g[s]>=0)continue;const A=[s];g[s]=k;const want=Math.max(3,Math.round(avg*(.55+R()*.95)));while(A.length<want){const z=A.flatMap(a=>B.C[a].n.filter(q=>q!=null&&g[q]<0).map(q=>[q,B.C[q].y!==B.C[a].y?1.5:1]));if(!z.length)break;const w=z.reduce((a,x)=>a+x[1],0);let r=R()*w,q=z[0][0];for(const x of z){r-=x[1];if(r<=0){q=x[0];break}}g[q]=k;A.push(q)}size[k++]=A.length}
   for(let ch=true;ch;){ch=false;for(let t=0;t<k;t++)if(size[t]&&size[t]<3){const nb=[...new Set(g.flatMap((x,i)=>x===t?B.C[i].n.filter(q=>q!=null&&g[q]!==t).map(q=>g[q]):[]))].sort((a,b)=>size[a]-size[b]);if(!nb.length)continue;g.forEach((x,i)=>{if(x===t)g[i]=nb[0]});size[nb[0]]+=size[t];size[t]=0;ch=true}}
   return g}
-function mk(m,n,g,X){const B=board(m,n),ids=[...new Set(g)],C=B.C;C.forEach((c,i)=>{c.t=ids.indexOf(g[i])});const T=ids.map((_,t)=>{const c=[...C.keys()].filter(i=>C[i].t===t),y=c.map(i=>C[i].y);return{c,y0:Math.min(...y),y1:Math.max(...y)}});
+function mk(m,n,g,X){const B=board(m,n),ids=[...new Set(g)],C=B.C;C.forEach((c,i)=>{c.t=ids.indexOf(g[i]);c.w=X.w?X.w[i]:c.t});const T=ids.map((_,t)=>{const c=[...C.keys()].filter(i=>C[i].t===t),y=c.map(i=>C[i].y);return{c,y0:Math.min(...y),y1:Math.max(...y)}});
   const p={m,n,g,C,T,L:B.L,X},rock=new Set(X.rock||[]);p.rock=rock;(X.gas||[]).forEach(t=>T[t].gas=1);
   const wet=(cs,f)=>new Map(cs.filter(i=>!rock.has(i)).map(i=>[i,f(C[i].y)]).filter(e=>e[1]));
   const used=new Set(),V=[];(X.pipe||[]).forEach(([a,b])=>{const cs=[...T[C[a].t].c,...T[C[b].t].c],y0=Math.min(T[C[a].t].y0,T[C[b].t].y0),y1=Math.max(T[C[a].t].y1,T[C[b].t].y1),o=[];used.add(C[a].t);used.add(C[b].t);for(let h=y1+1;h>=y0;h--)o.push(wet(cs,y=>y>=h?2:0));V.push({c:cs,o,y0,y1})});
   T.forEach((t,k)=>{if(used.has(k))return;const H=t.y1-t.y0+1,o=[];
-    if(m==="oel"){for(let a=0;a<=H;a++)for(let b=0;a+b<=H;b++)o.push(wet(t.c,y=>y>t.y1-a?2:y>t.y1-a-b?3:0))}
+    if(t.c.every(i=>rock.has(i)))o.push(new Map());
+    else if(m==="oel"){for(let a=0;a<=H;a++)for(let b=0;a+b<=H;b++)o.push(wet(t.c,y=>y>t.y1-a?2:y>t.y1-a-b?3:0))}
     else if(m==="halb"){for(let a=0;a<=2*H;a++)o.push(wet(t.c,y=>Math.max(0,Math.min(2,a-2*(t.y1-y)))))}
     else for(let a=0;a<=H;a++)o.push(wet(t.c,y=>t.gas?(y<t.y0+a?2:0):(y>t.y1-a?2:0)));V.push({c:t.c,o,t:k,y0:t.y0,y1:t.y1,gas:t.gas})});
   p.V=V;const two=m==="oel";
   // per line: variables that touch it, their options grouped by what they add
   p.L.forEach(l=>{const vs=[];V.forEach((v,i)=>{const cs=l.c.filter(c=>v.c.includes(c)&&!rock.has(c));if(!cs.length)return;const G=new Map();v.o.forEach((o,j)=>{let a=0,b=0;cs.forEach(c=>{const x=o.get(c)||0;if(x===3)b+=2;else a+=x});const k=a+64*b;G.has(k)?G.get(k).push(j):G.set(k,[j])});vs.push({i,n:cs.length,G:[...G.entries()]})});l.v=vs});return p}
+// Parts of the tanks that hang together beside the rocks
+function parts(C,g,rock){const h=g.map(()=>-1);let k=0;g.forEach((_,s)=>{if(h[s]>=0)return;h[s]=k;const A=[s];if(!rock.has(s))while(A.length)for(const q of C[A.pop()].n)if(q!=null&&h[q]<0&&g[q]===g[s]&&!rock.has(q)){h[q]=k;A.push(q)}k++});return h}
 // sums of a choice of options
 function sums(p,z){p.L.forEach(l=>{l.s=l.v.reduce((a,v)=>a+v.G.find(g=>g[1].includes(z[v.i]))[0],0)})}
 const okS=(p,l)=>l.lie?[l.s0-2,l.s0+2]:[l.s];
@@ -48,16 +53,16 @@ function brute(p){const L=p.L.filter(l=>!l.hid),n=p.V.length,last=L.map(l=>Math.
 const AVG=n=>n<=6?5:n<=8?5.6:n<=10?6.2:7;
 function attempt(m,n,R,part=0){const B=board(m,n),N=B.C.length,g=tanks(B,R,hexm(m)?AVG(2*n-1)*.9:AVG(n)*(m==="oel"?1.15:1));let X={},p=mk(m,n,g,X);if(p.T.some(t=>t.y1-t.y0>(m==="oel"?5:6)))return null;
   if(p.T.filter(t=>t.y1===t.y0).length>p.T.length*.25)return null;
-  if(m==="fels"){const r=[];for(const c of shuf([...Array(N).keys()],R)){if(r.length>=N*.13)break;const t=p.T[p.C[c].t];if(t.c.filter(i=>p.C[i].y===p.C[c].y&&!r.includes(i)).length>1)r.push(c)}X.rock=r}
+  if(m==="fels"){const r=[];for(const c of shuf([...Array(N).keys()],R)){if(r.length>=N*.13)break;const t=p.T[p.C[c].t];if(t.c.filter(i=>p.C[i].y===p.C[c].y&&!r.includes(i)).length>1)r.push(c)}X.rock=r;X.w=g.map(t=>[...new Set(g)].indexOf(t))}
   if(m==="dampf"){const e=shuf(p.T.map((t,i)=>i).filter(i=>p.T[i].y1>p.T[i].y0),R);X.gas=e.slice(0,Math.round(p.T.length*.42))}
   if(m==="rohr"){const P=[],u=new Set();for(const a of shuf([...Array(N).keys()],R)){const b=p.C[a].n[0];if(b==null)continue;const s=p.C[a].t,t=p.C[b].t;if(s===t||u.has(s)||u.has(t))continue;const y=p.C[a].y;if(y!==Math.min(p.T[s].y1,p.T[t].y1)||y<Math.max(p.T[s].y0,p.T[t].y0))continue;if(p.T[s].y0===p.T[s].y1&&p.T[t].y0===p.T[t].y1)continue;P.push([a,b]);u.add(s);u.add(t);if(P.length>=Math.round(p.T.length/4.2))break}if(P.length<2)return null;X.pipe=P}
-  p=mk(m,n,g,X);let z=p.V.map(v=>{const H=v.o.length;return R()<.8&&H>2?1+(R()*(H-2)|0):R()*H|0});
+  const N0=p.V.length;p=mk(m,n,X.rock?parts(B.C,g,new Set(X.rock)):g,X);let z=p.V.map(v=>{const H=v.o.length;return R()<.8&&H>2?1+(R()*(H-2)|0):R()*H|0});
   const lie=m==="daneben"?p.L.map(()=>R()<.5?-2:2):null;
   const set=z=>{sums(p,z);if(lie)p.L.forEach((l,i)=>{l.lie=1;let d=lie[i];if(l.s+d<0||l.s+d>2*l.c.length)d=lie[i]=-d;l.s0=l.s+d})},open=()=>{const r=deduce(p,full(p),1e9);return r.D.map(x=>one(x)?0:1)};
   set(z);let o=open(),u=o.reduce((a,b)=>a+b,0);for(let it=0;u&&it<60;it++){const w=o.flatMap((x,i)=>x?[i]:[]),i=w[R()*w.length|0],e=z.slice();e[i]=R()*p.V[i].o.length|0;set(e);const o2=open(),u2=o2.reduce((a,b)=>a+b,0);if(u2<=u){z=e;o=o2;u=u2}else set(z)}
   if(u)return null;set(z);p.z=z;const val=new Array(N).fill(0);p.V.forEach((v,i)=>v.o[z[i]].forEach((x,c)=>val[c]=x));p.sol=val;
   const f=val.reduce((a,x)=>a+(x?x===1?.5:1:0),0)/(N-p.rock.size);if(f<.32||f>.7)return null;
-  if(p.V.filter((v,i)=>z[i]>0&&(m==="oel"||z[i]<v.o.length-1)).length<p.V.length*.42)return null;if(m==="oel"&&val.filter(x=>x===3).length<N*.14)return null;
+  if(p.V.filter((v,i)=>z[i]>0&&(m==="oel"||z[i]<v.o.length-1)).length<(X.rock?N0:p.V.length)*.42)return null;if(m==="oel"&&val.filter(x=>x===3).length<N*.14)return null;
   if(m==="verdeckt"||part){const M=part||.38;let k=0;for(const l of shuf(p.L,R)){l.hid=1;if(deduce(p,full(p),1e9).ok){if(++k>=p.L.length*M)break}else l.hid=0}if(k<p.L.length*M*.55)return null}
   p.k=score(p);return p}
 // Difficulty: 100 * (most fillings of one line to compare at once) + number of rounds. For each size the ranges of Leicht, Mittel, Schwer, from the spread of random puzzles

@@ -16,7 +16,7 @@
  "{n} zu viel": "{n}多い",
  "Zahl antippen": "数字をタップ",
  "Im Beispiel sind in der untersten Zeile alle 4 Felder nass.": "例では、一番下の行の4マスすべてに水があります。",
- "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.": "岩のあるマスには水が入らず、数にも入りません。それでも、まわりの水面の高さはどこも同じです。",
+ "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand.": "岩のあるマスには水が入らず、数にも入りません。岩が水槽をいくつかに分けているときは、それぞれの部分で水面の高さが別々に決まります。",
  "Wasser": "水",
  "{n} Waben": "{n}マス",
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "1回のタップで、この水槽のその段がすべて満たされます。",
