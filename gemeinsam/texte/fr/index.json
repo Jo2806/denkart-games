@@ -221,8 +221,12 @@
  "Beginnen##Buch": "Créer",
  "Statistik gegen {name} löschen": "Supprimer les statistiques contre {name}",
  "Statistik gegen {name} löschen?": "Supprimer les statistiques contre {name} ?",
- "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "Votre face à face est supprimé et {name} disparaît de tes statistiques. Tes places et tes victoires restent.",
- "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "Si vous rejouez ensemble, la comparaison repart de 0 : 0.",
  "Behalten": "Conserver",
- "Statistik gegen {name} gelöscht": "Statistiques contre {name} supprimées"
+ "Das wird gelöscht": "Ce qui est supprimé",
+ "Euer direkter Vergleich aus {c}, Stand {a} : {b}. {name} erscheint nirgends mehr in deiner Statistik.": "Votre face à face sur {c}, score {a} : {b}. {name} n’apparaît plus nulle part dans tes statistiques.",
+ "Das bleibt": "Ce qui reste",
+ "Deine eigenen Plätze, Siege und Spiele und die Vergleiche mit allen anderen.": "Tes places, tes victoires et tes jeux, ainsi que les comparaisons avec tous les autres.",
+ "Wenn ihr wieder spielt": "Si vous rejouez",
+ "Mit der nächsten gemeinsamen Challenge beginnt der Vergleich neu bei 0 : 0.": "Avec votre prochain défi ensemble, la comparaison repart de 0 : 0.",
+ "Das lässt sich nicht rückgängig machen.": "Cette action est irréversible."
 }
