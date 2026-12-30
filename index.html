@@ -321,6 +321,8 @@ html.hc button:is(.hx,.mf-x,[data-sx="x"])::before{border-width:2px}
 /* Spanish and French have names on two lines; on the smallest phones the pictures make room for it */
 @media(max-width:350px) and (max-height:600px){html:is([lang=es],[lang=fr]) #home .pic svg{max-height:57px}}
 #home :is(.fv,.rib,.hk,.gear,.lb,.alw){transition:opacity .3s,visibility .3s}.dr :is(.fv,.rib,.gear,#inst),#home:not(.dr) :is(.hk,.lb,.alw),.dr .nu .hk{opacity:0;visibility:hidden}
+/* To "Challenge" the bar changes at once: with the fade above, both bars were seen for a moment (Jo, 2026-12-30) */
+.ch #home .ft>*{transition:none}
 .hk{position:absolute;z-index:1;right:7px;bottom:12px;width:23px;height:23px;border-radius:7px;border:1.8px solid var(--ln2);display:grid;place-items:center;pointer-events:none}.hk svg{width:15px;height:15px;stroke-width:2.6;opacity:0}.ja .hk{background:var(--main);border-color:var(--main);color:var(--mt)}.ja .hk svg{opacity:1}
 .hk svg,.lb svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 /* The question as a speech bubble, its tip (--sp) at "Rätselbuch drucken" in every language */
@@ -1044,7 +1046,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-30.3';
+const APP_VER='2026-12-30.4';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
