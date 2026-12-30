@@ -801,5 +801,6 @@
   "Tipp-Buchstabe in Lila": "Lettre de l’indice en violet",
   "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "Une lettre montrée par un indice est maintenant violette au lieu de rouge. Elle ne ressemble plus à une erreur.",
   "Tipp-Zeichen in Lila": "Caractère de l’indice en violet",
-  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "Un caractère montré par un indice est maintenant violet au lieu de rouge. Il ne ressemble plus à une erreur."
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "Un caractère montré par un indice est maintenant violet au lieu de rouge. Il ne ressemble plus à une erreur.",
+  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "La page d’accueil ne bouge plus à l’ouverture ni au retour d’un jeu. Les jeux ne sautent plus non plus à l’ouverture."
 }

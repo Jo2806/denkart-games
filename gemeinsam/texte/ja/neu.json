@@ -801,5 +801,6 @@
   "Tipp-Buchstabe in Lila": "ヒントの文字が紫に",
   "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "ヒントで表示された文字は、赤ではなく紫になりました。間違いに見えなくなります。",
   "Tipp-Zeichen in Lila": "ヒントの記号が紫に",
-  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "ヒントで表示された数字や記号は、赤ではなく紫になりました。間違いに見えなくなります。"
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "ヒントで表示された数字や記号は、赤ではなく紫になりました。間違いに見えなくなります。",
+  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "スタートページは、開いたときもゲームから戻ったときも動かなくなりました。ゲームを開いたときの揺れもなくなりました。"
 }

@@ -801,5 +801,6 @@
   "Tipp-Buchstabe in Lila": "힌트 글자는 보라색",
   "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "힌트가 보여 준 글자는 이제 빨간색 대신 보라색입니다. 더 이상 틀린 것처럼 보이지 않습니다.",
   "Tipp-Zeichen in Lila": "힌트 기호는 보라색",
-  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "힌트가 보여 준 숫자나 기호는 이제 빨간색 대신 보라색입니다. 더 이상 틀린 것처럼 보이지 않습니다."
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "힌트가 보여 준 숫자나 기호는 이제 빨간색 대신 보라색입니다. 더 이상 틀린 것처럼 보이지 않습니다.",
+  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "시작 페이지를 열거나 게임에서 돌아올 때 화면이 더 이상 움직이지 않습니다. 게임을 열 때도 화면이 튀지 않습니다."
 }

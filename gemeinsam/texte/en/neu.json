@@ -801,5 +801,6 @@
   "Tipp-Buchstabe in Lila": "Hint letter in purple",
   "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "A letter shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
   "Tipp-Zeichen in Lila": "Hint character in purple",
-  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "A character shown by a hint is now purple instead of red, so it no longer looks like a mistake."
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "A character shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
+  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "The start page stays still when you open it or come back from a game. The games no longer jump when they open either."
 }
