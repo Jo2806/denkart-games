@@ -118,7 +118,8 @@
  "Zurück zu allen Spielen": "Back to all games",
  "Intro ansehen": "Watch intro",
  "Alles Wichtige in einer Minute": "Everything important in one minute",
- "Alle Änderungen nach Spielen": "All changes by game",
+ "Alle Änderungen nach Bereichen": "All changes by section",
+ "Rätselbuch": "Puzzle book",
  "{n} Spielvarianten": {
   "one": "{n} variant",
   "other": "{n} variants"

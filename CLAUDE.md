@@ -8,3 +8,4 @@
 - Raise the `APP_VER` of the page you change. The app shows only one version, the one of `index.html` (Jo, 2026-12-30): raise it to the same new number in every update, also when only a game changed.
 - Ask Jo before merging to `main`.
 - A new entry in "Was ist neu" gets its translations in the same pull request (`gemeinsam/texte.md`, `neu.json`); `python3 gemeinsam/texte/einbauen.py --pruefen` must report nothing before the merge.
+- Groups in "Was ist neu" (Jo, 2026-12-30): an entry in `index.html` about the Challenge gets `g:"challenge"`, one about the puzzle books or the Creator `g:"buch"`, after `t:"…"`. Without it, the entry stands under "Startseite".
