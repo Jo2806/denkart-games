@@ -811,5 +811,7 @@
  "Rätselbücher starten frisch": "퍼즐북을 새로 시작합니다",
  "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "지금까지 만든 퍼즐북을 한 번 초기화했습니다. 최고 기록, 통계, 설정은 그대로입니다.",
  "Drehsummen ist da": "회전 덧셈 출시",
- "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "맞닿은 숫자의 합이 모두 10이 될 때까지 타일을 돌리세요. 변형 열 가지, 크기 네 가지, 난이도 세 가지."
+ "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "맞닿은 숫자의 합이 모두 10이 될 때까지 타일을 돌리세요. 변형 열 가지, 크기 네 가지, 난이도 세 가지.",
+ "Das Spiel „Binär“ ist da": "새로운 게임 ‘이진수’",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "판을 0과 1로 채우세요. 같은 숫자 세 개가 연달아 오거나 똑같은 줄이 두 개 있으면 안 됩니다. 규칙 10가지, 크기 4가지, 난이도 3가지."
 }
