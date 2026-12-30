@@ -1555,7 +1555,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.4";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.6";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -3081,7 +3081,7 @@ var CHL=(()=>{const CUR="gattai",SRV="https://challenge.logitopia.workers.dev",M
     let z=null,t=0,q=0,b=false;const st=async()=>{if(over||!w.isConnected)return;const l=c0-now();w.querySelector("p").textContent=l>0?f?$t("Deine Zeit beginnt in"):$t("Die Challenge beginnt in"):z?"":$t("Das Rätsel wird geladen …");w.querySelector(".cdb").textContent=l>0?hms(left(c0)*1000):"00:00";
       if(E.s.state==="off"){over=true;put(play,{of:1});return dlg('<h3 class="o">'+$t("Diese Challenge wurde abgesagt.")+'</h3><div class="cha"><button class="p" data-c="h">'+$t("Zur Startseite")+"</button></div>",home)}
       if(z&&l<=0){clearInterval(t);w.remove();H.classList.remove("ch-w");document.querySelectorAll("#mo:not([hidden]) .hx").forEach(x=>x.click());b0=0;A.open(z,c0-off-(E.p||0),E.c);b0=c0-off;return}
-      if(b||Date.now()<q)return;b=true;if(!z&&l<(f?1:13000)){const o=await api("c/"+play+"/puzzle",{token:E.k});if(o.puzzle){z=o.puzzle;E=put(play,{s:o,g:1});if(f)c0=beg(E);names()}else if(o.error==="over"||o.error==="unknown"){over=true;if(!f)home();else dlg('<h3 class="o">'+ERR(o.error)+'</h3><div class="cha"><button class="p" data-c="h">'+$t("Zur Startseite")+"</button></div>",home)}q=Date.now()+2000}else if(l>4000){E=await fresh(play)||E;names();q=Date.now()+8000}b=false};
+      if(b||Date.now()<q)return;b=true;if(!z&&l<(f?1:13000)){const o=await api("c/"+play+"/puzzle",{token:E.k});if(o.puzzle){z=o.puzzle;E=put(play,{s:o,g:1});if(f)c0=beg(E);names()}else if(o.error==="over"||o.error==="unknown"){over=true;if(!f)home();else dlg('<h3 class="o">'+ERR(o.error)+'</h3><div class="cha"><button class="p" data-c="h">'+$t("Zur Startseite")+"</button></div>",home)}else if(o.error==="off")E=await fresh(play)||E;q=Date.now()+2000}else if(l>4000){E=await fresh(play)||E;names();q=Date.now()+8000}b=false};
     t=setInterval(st,250);st()}
   const home=()=>{ss.set("ch-play",null);ss.set("ch-mode","1");go("../index.html")};
   function leave(){if(over)return home();const w=H.classList.contains("ch-w"),pc=getComputedStyle($("gsp")).getPropertyValue("--p")||0;dlg(X+'<h3 class="o">'+(pre()?$t("Warteraum verlassen?"):$t("Challenge aufgeben?"))+"</h3>"+(w?"":"<p>"+$t("<b>{n} %</b> gelöst",{n:Math.round(pc*100)})+"</p>")+"<p>"+(pre()?E.s.until?$t("Deine Zeit läuft noch nicht. Du kannst bis {zeit} zurückkehren.",{zeit:till(E.s.until)}):$t("Bis zum Start kannst du jederzeit zurückkehren."):$t("Wenn du jetzt gehst, hast du aufgegeben. Im Ranking sehen das alle Teilnehmer. Du kannst nicht zurückkehren."))+"</p>"+'<div class="cha"><button data-c="x">'+$t("Weiterspielen")+'</button><button class="r" data-c="up">'+(pre()?$t("Verlassen"):$t("Aufgeben"))+"</button></div>",async k=>{if(k!=="up")return;if(pre())return home();busy(true);over=true;A.end();await send("giveup",{});home()})}
