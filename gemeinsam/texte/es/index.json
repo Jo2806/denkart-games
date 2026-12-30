@@ -213,5 +213,10 @@
  },
  "In welchem Spiel?": "¿En qué juego?",
  "du : {name}": "tú : {name}",
- "Zuletzt gemeinsam": "Últimos en común"
+ "Zuletzt gemeinsam": "Últimos en común",
+ "Rätselbuch drucken, ein fertiges Buch wartet": "Imprimir un libro, tienes un libro terminado",
+ "Letztes Buch": "Último libro",
+ "Öffnen##Buch": "Abrir",
+ "Neues##Buch": "Nuevo",
+ "Beginnen##Buch": "Empezar"
 }

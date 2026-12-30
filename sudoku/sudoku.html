@@ -1836,7 +1836,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.13";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.15";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sudoku-sw.js",{scope:"./sudoku.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -2901,7 +2901,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-30.13":[{h:"Ruhiger Start",t:"Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger."}],
+  "2026-12-30.15":[{h:"Ruhiger Start",t:"Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger."}],
   "2026-12-30.12":[{h:"Neues Symbol für „Beenden“",t:"„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter."}],
   "2026-12-30.11":[{h:"Ruhiger Start",t:"Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr."}],
   "2026-12-29.21":[{h:"Neues Symbol für die Einstellungen",t:"Zwei Regler statt Zahnrad: Die Einstellungen dieses Spiels haben jetzt dasselbe Symbol wie die auf der Startseite."}],

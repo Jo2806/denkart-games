@@ -805,5 +805,7 @@
  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "The start page stays still when you open it or come back from a game. The games no longer jump when they open either.",
  "Neues Symbol für „Beenden“": "New icon for “End game”",
  "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "“End game” and “Back to start” now show a board with a small house, matching the other icons. The gold row in the high scores is a little softer.",
- "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "Switching between the start page and a game is calmer on iPhone and iPad."
+ "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "Switching between the start page and a game is calmer on iPhone and iPad.",
+ "Dein letztes Rätselbuch": "Your last puzzle book",
+ "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "“Continue or start new?” now only appears once you have reached “Pages” with a puzzle book. A 1 at “Print” means that a finished book is still waiting. After you have printed, saved or shared it, you can open it again at the bottom left."
 }

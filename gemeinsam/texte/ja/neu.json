@@ -805,5 +805,7 @@
  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "スタートページは、開いたときもゲームから戻ったときも動かなくなりました。ゲームを開いたときの揺れもなくなりました。",
  "Neues Symbol für „Beenden“": "終了ボタンの新しいアイコン",
  "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "終了とスタート画面へ戻るボタンに、小さな家のついた盤面のアイコンが付きました。ほかのアイコンとそろったデザインです。ハイスコアの金色の行は少し控えめになりました。",
- "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "iPhoneとiPadで、スタートページとゲームの切り替えが落ち着いた動きになりました。"
+ "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "iPhoneとiPadで、スタートページとゲームの切り替えが落ち着いた動きになりました。",
+ "Dein letztes Rätselbuch": "前回のパズルブック",
+ "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "「続けますか、新しく始めますか？」は、パズルブックで「ページ」まで進んだときだけ表示されます。「印刷」の1は、完成した本がまだ待っているしるしです。印刷、保存、共有をしたあとは、左下からもう一度開けます。"
 }

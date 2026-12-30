@@ -1733,7 +1733,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.13";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.15";(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -3513,7 +3513,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Newest version first. A player who skipped versions sees every section since the one they last saw.
 const WHATS_NEW={
-  "2026-12-30.13":[{h:"Ruhiger Start",t:"Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger."}],
+  "2026-12-30.15":[{h:"Ruhiger Start",t:"Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger."}],
   "2026-12-30.12":[{h:"Neues Symbol für „Beenden“",t:"„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter."}],
   "2026-12-30.11":[{h:"Ruhiger Start",t:"Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr."}],
   "2026-12-29.23":[{img:WN_PIC.nebelflotten,h:"Neue Gruppe „Extrem“: Nebelflotten",t:"Zwei Flotten in zwei Farben, und manche Zahlen am Rand fehlen."},{img:WN_PIC.tiefsee,h:"Tiefsee",t:"Pfeile und Sonarzahlen helfen dir, dafür fehlen manche Zahlen am Rand."}],
