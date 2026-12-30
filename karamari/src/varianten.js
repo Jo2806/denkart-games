@@ -1,7 +1,7 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:$t("Klassisch"),d:$t("Ringe verschieben, bis sich kein Kabel mehr kreuzt"),r:""},
+  classic:{n:$t("Klassisch"),d:$t("Kein Kabel darf ein anderes kreuzen"),r:""},
   daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
   fest:{n:$t("Verschraubt"),d:$t("Manche Ringe lassen sich nicht bewegen"),r:$t("Ringe mit vier Schrauben sitzen fest. Du kannst sie weder verschieben noch tauschen, alle anderen müssen sich nach ihnen richten.")},
   zuege:{n:$t("Wenige Züge"),d:$t("Du hast nur eine bestimmte Zahl von Zügen"),r:$t("Oben steht, wie viele Züge du noch hast. Verschieben und Tauschen zählen je einen Zug. Mit „Zurück“ bekommst du einen Zug wieder.")},
