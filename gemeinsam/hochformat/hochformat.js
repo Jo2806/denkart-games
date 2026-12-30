@@ -12,7 +12,7 @@
 const own=(o,k)=>Object.getOwnPropertyDescriptor(o,k),dw=own(W,"innerWidth"),dh=own(W,"innerHeight");if(!dw||!dw.get||!dh||!dh.get)return;
 const iw=()=>dw.get.call(W),ih=()=>dh.get.call(W);
 // Turned = at least 560px wide. The width decides, not the orientation: a keyboard makes an upright window wider than high
-const UP="(max-width:559.98px)",LY="(min-width:560px)";
+const UP="(max-width:559.98px)",LY="screen and (min-width:560px)";// screen: paper is wide too, and the Creator prints
 let rot=0,vw=0,vh=0,off=0,len=0;// rot: 90 = top of the phone on the left, -90 = on the right. vw, vh: the real window. off, len: see above
 const lx=(x,y)=>rot>0?vh-y:y,ly=(x,y)=>rot>0?x-off:vw-off-x;// window to page
 const angle=()=>{let a=W.orientation;if(typeof a!=="number")a=screen.orientation?screen.orientation.angle:0;return a===270?-90:a};
@@ -28,7 +28,7 @@ for(const e of D.querySelectorAll("style"))e.textContent=":root{"+uv((k,s)=>"1"+
   ":root[data-low]{--u-top:0px;--u-bottom:var(--pb,min(34px,env(safe-area-inset-right,0px)));--off:max(env(safe-area-inset-left,0px),var(--sg,0px));--len:min(var(--ph,100vw),calc(100vw - var(--off)))}:root[data-low][data-turned=\"-90\"]{--off:max(env(safe-area-inset-right,0px),var(--sg,0px))}"+
   "html{scroll-margin:var(--off) 0 0 var(--len)}}"+css(e.textContent)+
   "@media "+LY+"{html{overflow:hidden!important}body{position:absolute!important;left:0;top:0;margin:0!important;width:100dvh!important;height:var(--len)!important;transform:translate(var(--off),100dvh) rotate(-90deg)!important;transform-origin:0 0!important}html[data-turned=\"-90\"] body{transform:translateX(calc(100vw - var(--off))) rotate(90deg)!important}*{touch-action:none!important}}"+
-  "html[data-veil] body{opacity:0!important;transition:none!important}html[data-unveil] body{transition:opacity .16s ease-out!important}";
+  "@media screen{html[data-veil] body{opacity:0!important;transition:none!important}html[data-unveil] body{transition:opacity .16s ease-out!important}}";
 // Upright, such a page remembers its place; low = the page begins below the clock (no safe area at the top)
 const vp=D.querySelector('meta[name="viewport"]'),v0=vp?vp.content:"",app=navigator.standalone===true&&!!vp&&!/viewport-fit/.test(v0),px=v=>parseFloat(v)||0;
 function place(){if(!app)return;const p=D.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)";R.append(p);
@@ -52,7 +52,7 @@ for(const C of[W.MouseEvent,W.PointerEvent,W.Touch]){if(!C)continue;const p=C.pr
   Object.defineProperty(p,"clientY",{...y,get(){const b=y.get.call(this);return rot?ly(x.get.call(this),b):b}})}
 const box=q=>rot&&(q.width||q.height)?new DOMRect(rot>0?vh-q.bottom:q.top,rot>0?q.left-off:vw-off-q.right,q.height,q.width):q,gr=Element.prototype.getBoundingClientRect,rr=Range.prototype.getBoundingClientRect;
 Element.prototype.getBoundingClientRect=function(){return box(gr.call(this))};Range.prototype.getBoundingClientRect=function(){return box(rr.call(this))};
-const ep=D.elementFromPoint;D.elementFromPoint=function(x,y){return rot?ep.call(D,rot>0?y+off:vw-off-y,rot>0?vh-x:x):ep.call(D,x,y)};
+for(const k of["elementFromPoint","elementsFromPoint"]){const ep=D[k];D[k]=function(x,y){return rot?ep.call(D,rot>0?y+off:vw-off-y,rot>0?vh-x:x):ep.call(D,x,y)}}
 // Swiping while turned: browsers disagree about the direction in turned boxes, so it is done here for every list and row. What handles
 // the finger itself (touch-action none or pan-y in the style sheet, here --own) keeps it
 let sw=null,an=0;
