@@ -257,7 +257,7 @@ function bogen(B,P,ops){const F=format(B),o=B.opt,n=P.length,S=[];
 const blaetter=(B,P)=>B.art==="heft"?Math.ceil(P.length/4):format(B).half?Math.ceil(P.length/2):beide(B)?Math.ceil(P.length/2):P.length;
 // A fresh book
 // The theme set in the app (gemeinsam/farbwelt/) is the first choice for the cover; the high contrast one has no cover of its own. gew: chosen by hand in "Layout", then it stays; else it follows the app
-const appFarbe=()=>{let t;try{t=localStorage.getItem("dk-thm")}catch(e){}return FARBEN[t]?t:"titan"};
+const appFarbe=()=>{let t;try{t=localStorage.getItem("dk-thm")}catch(e){}return FARBEN[t]?t:"anthrazit"};
 // The games of a fresh book: the favourites of the app (dk-fav) that can be printed, else three well known ones. vor: what was proposed, so a book not touched yet follows the favourites
 const favs=()=>{let f;try{f=JSON.parse(localStorage.getItem("dk-fav"))}catch(e){}return Array.isArray(f)?f:[]};
 const vorwahl=()=>{const a=favs(),f=Object.keys(SPIELE).filter(g=>a.includes(g));return f.length?f:["sudoku","bruecken","slitherlink"]};

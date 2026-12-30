@@ -1060,16 +1060,15 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check({})});if(screen.or
 // Every page is written in black and gold (Anthrazit) with the modes Dunkel, Hell (lt) and Kontrast (hc). Another theme maps every color of the
 // page to its own world, before the first paint: the style sheets once at the start, colors that a script writes (fill, stroke, style) as they
 // appear. So a game needs nothing of its own for a theme. In Anthrazit and in Kontrast Hell nothing is mapped and nothing is watched.
-// Storage: dk-thm = theme (missing: titan, the default since 2026-12-30), dk-th = dark | light | contrast as before, dk-hcd = "1" Kontrast in Dunkel,
-// dk-tn = "1" this device was already set to the new default
+// Storage: dk-thm = theme (missing: anthrazit), dk-th = dark | light | contrast as before, dk-hcd = "1" Kontrast in Dunkel
 const DKF=(()=>{const W=window,D=document,R=D.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 // n, nc: hue and chroma of the surfaces, a, ac, al: the accent in Dunkel (hue, chroma, lightness), g, gc, gl: the accent in Hell, w: tint of the light page,
 // dk: lighter surfaces in Dunkel, nl: hue of the surfaces in Hell. Hues in OKLCH
 const T={saphir:{n:262,nc:.052,a:262,ac:.115,al:-.02,g:262,gc:.13,gl:.40,w:.012},smaragd:{n:168,nc:.036,a:88,ac:.095,al:.02,g:160,gc:.085,gl:.36,w:.010},
   amethyst:{n:305,nc:.050,a:315,ac:.110,al:.01,g:308,gc:.13,gl:.41,w:.011},petrol:{n:215,nc:.040,a:190,ac:.095,al:.03,g:215,gc:.080,gl:.40,w:.011},
   espresso:{n:48,nc:.026,a:86,ac:.100,al:.03,g:62,gc:.062,gl:.34,w:.010,nl:78},titan:{n:245,nc:.009,a:245,ac:.080,al:-.01,g:248,gc:.085,gl:.42,w:.004,dk:.035}};
-// Order in the settings (Jo, 2026-12-27; Titan first since 2026-12-30). The first one is the default
-const LIST=["titan","anthrazit","saphir","smaragd","amethyst","petrol","espresso","kontrast"];
+// Order in the settings (Jo, 2026-12-27)
+const LIST=["anthrazit","titan","saphir","smaragd","amethyst","petrol","espresso","kontrast"];
 // OKLab, so a color keeps its lightness when the hue changes
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055,PI=Math.PI/180;
 function ok([r,g,b]){[r,g,b]=[r,g,b].map(x=>lin(x/255));const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),
@@ -1196,16 +1195,15 @@ function watch(){const m=D.querySelector('meta[name="theme-color"]');if(m)attr(m
 // Everything back to the original colors and words
 function back(){if(mo){mo.disconnect();mo=null}D.querySelectorAll("*").forEach(e=>{const r=AT.get(e);if(r)NA.forEach(a=>{const v=e.getAttribute(a);if(v)e.setAttribute(a,v.replace(CX,(m,n,h,x,f,R,G,B)=>{const q=(h||x||hex([+R,+G,+B])).toLowerCase(),o=r.get(q);return!o?m:n?n+":"+o:x?o:f+num(o)}))})});
   const w=D.createTreeWalker(R,4);while(w.nextNode()){const r=TX.get(w.currentNode);if(r&&r[1]===w.currentNode.data)w.currentNode.data=r[0]}AT=new WeakMap();TX=new WeakMap()}
-function state(){const th=get("dk-th"),t=get("dk-thm");return th==="contrast"?{t:"kontrast",lt:get("dk-hcd")!=="1"}:{t:T[t]||t==="anthrazit"?t:LIST[0],lt:th==="light"}}
+function state(){const th=get("dk-th"),t=get("dk-thm");return th==="contrast"?{t:"kontrast",lt:get("dk-hcd")!=="1"}:{t:T[t]?t:"anthrazit",lt:th==="light"}}
 function apply(){const old=now;now=state();const on=T[now.t]||now.t==="kontrast"&&!now.lt;if(old.on)back();now.on=!!on;R.dataset.dkt=now.t;M=new Map();SRC=new Set();OUT=new Set();
   if(!ST.length)D.querySelectorAll("style").forEach(e=>ST.push([e,e.textContent]));
   if(on||old.on)for(const[e,s]of ST)e.textContent=!on?s:now.t==="kontrast"?hcd(s):sheet(s,T[now.t],now.lt);
   const x=(!on?"":(now.t==="kontrast"?HCX:now.t==="titan"?metal(now.lt):"")+medals(now.t,now.lt))+ending(now.t,now.lt);if(own){own.remove();own=null}if(x){own=D.createElement("style");own.textContent=x;D.head.append(own)}
   const b=D.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(b&&now.t==="kontrast"&&!now.lt)b.content="black-translucent";if(on)watch()}
-// Once for everyone, on whichever page is opened first after the update: Titan in Dunkel (Jo, 2026-12-30), whatever was set before. From then on only the player changes it.
-// dk-th stays missing for a new player, the start page tells by it who has played before. The script at the top of a game may already have set Hell or Kontrast: back to Dunkel
-if(get("dk-tn")!=="1"){put("dk-tn","1");put("dk-thm",LIST[0]);if(get("dk-th")!==null)put("dk-th","dark");
-  if(get("dk-tn")==="1"&&(R.classList.contains("lt")||R.classList.contains("hc"))){R.classList.remove("lt","hc");const m=D.querySelector('meta[name="theme-color"]'),b=D.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(m)m.content="#1b1c1e";if(b)b.content="black-translucent"}}
+// For one night (2026-12-30.9) Titan was the default and every device was set to it (dk-tn = "1"). Jo took it back: whoever still has Titan in Dunkel from that
+// gets Anthrazit once, on whichever page is opened first (dk-tz = "1"); another choice stays. dk-tn is kept, so that an older page still stored on the device does not switch again
+if(get("dk-tz")!=="1"){const w=get("dk-tn")==="1",h=get("dk-th");put("dk-tz","1");put("dk-tn","1");if(w&&get("dk-thm")==="titan"&&h!=="light"&&h!=="contrast")put("dk-thm","anthrazit")}
 apply();
 // A page from the back-forward cache may be older than the setting
 const key=()=>JSON.stringify([get("dk-th"),get("dk-thm"),get("dk-hcd")]),k0=key();addEventListener("pageshow",e=>{if(e.persisted&&key()!==k0&&!D.getElementById("prefs"))location.reload()});
@@ -1510,7 +1508,7 @@ const MLD=(()=>{
   let el,ctx={},kind="f",txt="",game="",info=true,back=null,skip=false;
   function dev(){const n=navigator,u=n.userAgent,pad=/iPad/.test(u)||n.platform==="MacIntel"&&n.maxTouchPoints>1,m=/Version\/(\d+)/.exec(u),a=/Android (\d+)/.exec(u);
     return(pad?"iPad":/iPhone/.test(u)?"iPhone":a?"Android "+a[1]:$t("Computer"))+((pad||/iPhone/.test(u))&&m?", iOS "+m[1]:"")+", "+innerWidth+"×"+innerHeight}
-  function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":DKF.state().t,lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
+  function facts(){const th=get("dk-th"),hc=th==="contrast",t=hc?"kontrast":get("dk-thm")||"anthrazit",lt=hc?get("dk-hcd")!=="1":th==="light",a=game&&game===CUR&&ctx.v?[ctx.v.filter(Boolean).join(", ")]:[];
     const n=t[0].toUpperCase()+t.slice(1);return a.concat($t("Version {v}",{v:ctx.ver||APP_VER}),dev(),lt?$t("Theme {t}, hell",{t:n}):$t("Theme {t}, dunkel",{t:n}))}
   const name=()=>game?DKN.n(game):$t("Allgemein");
   const mail=()=>({to:TO,s:kind==="f"?$t("Logitopia: Fehler ({g})",{g:name()}):$t("Logitopia: Wunsch ({g})",{g:name()}),b:txt.trim()+(info?"\n\n---\n"+$t("Betrifft: {g}",{g:name()})+"\n"+facts().join("\n"):"")});
@@ -1632,7 +1630,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-30.9";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
+const APP_VER="2026-12-30.10";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});(function(){var e=document.getElementById("ver");if(e)e.textContent="v"+APP_VER})();
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
