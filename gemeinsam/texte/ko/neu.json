@@ -808,5 +808,7 @@
  "Dein letztes Rätselbuch": "지난 퍼즐북",
  "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "‘이어서 할까요, 새로 시작할까요?’는 퍼즐북에서 ‘페이지’까지 갔을 때만 나옵니다. ‘인쇄’ 옆의 1은 완성된 책이 아직 기다린다는 뜻입니다. 인쇄하거나 저장하거나 공유한 뒤에는 왼쪽 아래에서 다시 열 수 있습니다.",
  "Rätselbücher starten frisch": "퍼즐북을 새로 시작합니다",
- "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "지금까지 만든 퍼즐북을 한 번 초기화했습니다. 최고 기록, 통계, 설정은 그대로입니다."
+ "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "지금까지 만든 퍼즐북을 한 번 초기화했습니다. 최고 기록, 통계, 설정은 그대로입니다.",
+ "Das Spiel „Binär“ ist da": "새로운 게임 ‘이진수’",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "판을 0과 1로 채우세요. 같은 숫자 세 개가 연달아 오거나 똑같은 줄이 두 개 있으면 안 됩니다. 규칙 10가지, 크기 4가지, 난이도 3가지."
 }
