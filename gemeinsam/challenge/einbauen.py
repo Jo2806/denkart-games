@@ -43,6 +43,10 @@ sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the stat
 sc, pj = sc + (H / 'profil.css').read_text(), (H / 'profil.js').read_text()
 # "Meine Statistik" over all games: the letters before the keys of every game, read out of its SX
 pj = (H / 'gesamt.js').read_text().replace('/*__SX__*/{}', json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':'))) + '  ' + (H / 'geraete.js').read_text() + '  ' + pj
+# The part of "Meine Geräte" that a game needs to send a solved puzzle at once
+SXS = 'const SXP=' + json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':')) + ';\n'
+gj = re.sub(r'    // <only the start page>\n.*?(?:    // </only the start page>\n|\Z)', '', (H / 'geraete.js').read_text(), flags=re.S)
+gj = '  ' + SXS + '  ' + gj.replace('const GV=(()=>', '(()=>', 1) + (H / 'geraete-spiel.js').read_text()
 js = js.replace('/*__BILDER__*/\n', (H / 'bilder.js').read_text())
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'
 GAME = '// ---- This game in a challenge ----'
@@ -65,7 +69,7 @@ for g in ['', *MODES]:
         f = R / g / f'{g}.html'
     s = f.read_text()
     code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
-    code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', '' if g else '  ' + pj)
+    code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', gj if g else '  ' + pj)
     s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
     # Behind everything else of the page, inside the block of the start page, in a game before the lines with CHL.game()
     s = put(s, JA, JB, code, lambda s: s.index(GAME) if g else s.rindex('}\n</script>'))
