@@ -154,7 +154,7 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     if(one){put([[$t("{zeit} Uhr",{zeit:clock(s.start)+(un?" – "+clock(un):"")}),D]],600,un?536:562,68,700,596,"c");put([[new Date(s.start).toLocaleDateString(TXT.loc,{weekday:"long",day:"numeric",month:"long"}),D]],600,un?575:603,33,600,596,"c")}
     else{put([[dd(s.start)+", "+clock(s.start)+" –",D]],600,524,46,700,596,"c");put([[dd(un)+", "+clock(un),D]],600,573,46,700,596,"c")}
     if(un)put([[$t("Starte in diesem Zeitraum, wann du willst."),D]],600,611,27,500,596,"c");
-    for(const a of[.84,.7,.5]){const r=k.toDataURL("image/jpeg",a).split(",")[1]||"";if(r.length<21e4)return r}}catch(e){}return""}
+    for(const a of[.72,.6,.5]){const r=k.toDataURL("image/jpeg",a).split(",")[1]||"";if(r.length<21e4)return r}}catch(e){}return""}
   const sw=(n,i,t,y)=>'<button class="chu" data-c="al" data-n="'+n+'" role="switch" aria-checked="'+y+'">'+S(i,20,1.9)+"<span>"+t+"</span><i></i></button>";
   // Inviting: the puzzle is made as soon as the window stands, so that the menu for sharing can open right after the tap
   function invite(){const m=A.what();if(!known(m))return toast($t("Diese Spielvariante gibt es nicht als Challenge."));let z=null,fl=true,len=15,own=false,eown=false,ck=true,hi=false;// The start is now (Jo, 2026-12-29) and moves along until a time is chosen; Live needs a few minutes, because all begin together
@@ -177,8 +177,8 @@ var CHL=(()=>{const CUR="/*__SPIEL__*/",SRV="/*__SERVER__*/",MODES=/*__MODI__*/{
     box.addEventListener("change",e=>{const i=e.target.id;if(/^ch[dt]$/.test(i)){own=true;const t=rd("ch");if(t&&len)wr("ce",t+len*6e4)}else if(/^ce[dt]$/.test(i)){eown=true;const n=(rd("ce")-rd("ch"))/6e4;len=n>0?n:0;turn(len)}else return;end()});
     setTimeout(()=>{if(box&&$("chd"))get()},450)}
   const link=e=>e.l||SRV+"/c/"+e.c;
-  // The message (Jo, 2026-12-30): the way in the app with the code, for whoever has the app; the link as the last line for everybody else; game and period stand in the picture above, who invites in the title of the preview (server/src/page.js). The link is part of the text, so that it always stands below the code
-  async function share(e){const s=e.s,t=(now()<s.start?$t("Du kannst die Einladung schon vorher annehmen. Wir erinnern dich, wenn es losgeht."):$t("Die Challenge läuft schon."))+" "+$t("Öffne Logitopia, tippe auf „Challenge“, dann auf „Meine Challenges“ und gib diesen Code ein:")+"\n\n"+e.c+"\n\n"+$t("Du hast die App noch nicht? Hier geht es los:")+"\n"+link(e);
+  // The message (Jo, 2026-12-30): the way in the app in four numbered lines and the code alone in its line, for whoever has the app (no running text, Jo); the link as the last line for everybody else; game and period stand in the picture above, who invites in the title of the preview (server/src/page.js). The link is part of the text, so that it always stands below the code
+  async function share(e){const s=e.s,t=(now()<s.start?$t("Du kannst die Einladung schon vorher annehmen. Wir erinnern dich, wenn es losgeht."):$t("Die Challenge läuft schon."))+"\n\n"+$t("So machst du mit:")+"\n"+[$t("Öffne Logitopia."),$t("Tippe oben auf „Challenge“."),$t("Tippe unten auf „Meine Challenges“."),$t("Gib diesen Code ein:")].map((t,i)=>i+1+". "+t).join("\n")+"\n\n"+e.c+"\n\n"+$t("Du hast die App noch nicht? Hier geht es los:")+"\n"+link(e);
     try{if(navigator.share){await navigator.share({title:$t("Einladung zur Challenge"),text:t});return true}}catch(x){if(x&&(x.name==="AbortError"||x.name==="NotAllowedError"))return false}
     try{await navigator.clipboard.writeText(t);say($t("Einladung kopiert"));return true}catch(x){return false}}
   // Whom to invite (Jo's choice 1A, 2026-12-29): everybody on the list with a tap, new people with the last row. Known ones get it straight into their app
