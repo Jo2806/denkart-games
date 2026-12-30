@@ -116,6 +116,16 @@ try {
     ok("the fewest tries win, the time decides between equal ones", () => { assert.equal(r1.b.tries, 1); assert.deepEqual(names(r1.b), ["1 Cem done", "2 Ben done", "2 Dora done", "4 Anna done", "- Eva lost"]); assert.deepEqual(r1.b.players.map(p => p.n), [3, 3, 3, 5, 6]); });
     ok("without tries it stays the time, as with older apps", () => { assert.ok(!("tries" in r2.b)); assert.deepEqual(names(r2.b).slice(0, 2), ["1 Anna done", "2 Cem done"]); assert.ok(r2.b.players.every(p => !("n" in p))); });
   }
+  // Profile pictures (Jo, 2026-12-30)
+  {
+    const h = await other(NEW({ name: "Ina", start: Date.now() + 6e4, av: "schaf" })), c = "/v1/c/" + h.b.code, u = await post(c + "/join", { name: "Uwe", av: "wolf" }), o = await post(c + "/join", { name: "Alt" }), w = await post(c + "/join", { name: "Wer", av: "<img>" });
+    const p0 = await get(c), g1 = await post(c + "/get", { token: u.b.token, av: "" }), g2 = await post(c + "/get", { token: u.b.token }), av = q => q.b.players.map(p => p.av);
+    ok("pictures: seen by all, may change, older apps and wrong keys have none", () => { assert.deepEqual(av(p0), ["schaf", "wolf", undefined, undefined]); assert.deepEqual(av(g1), ["schaf", "", undefined, undefined]); assert.deepEqual(av(g2), av(g1)); assert.equal(w.s, 200); });
+  }
+  {
+    const I = c => c.repeat(40), m = o => post("/v1/me", { id: I("k"), ...o }), a = await m({ av: "eule" }), f = async () => (await post("/v1/faces", { ids: [a.b.me, "Z".repeat(16), "x", 5] })).b.faces, f1 = await f(); await m({ sub: null }); const f2 = await f(); await m({ av: "<b>" }); const f3 = await f(); await m({ av: "" }); const f4 = await f();
+    ok("pictures of friends by their ID, also without a common challenge", () => { assert.deepEqual(f1, { [a.b.me]: "eule", ["Z".repeat(16)]: "" }); assert.deepEqual(f2, f1); assert.deepEqual(f3, f1); assert.equal(f4[a.b.me], ""); });
+  }
   const busy = []; for (let i = 0; i < 12; i++) busy.push((await post("/v1/new", NEW({ start: Date.now() + 5e5 }))).s);
   ok("no flood of invitations", () => assert.ok(busy.includes(429)));
   console.log(n + " checks passed");
