@@ -9,7 +9,7 @@ const motive=B=>[...Object.entries(ALLG).map(e=>[...e,"allg"]),...Object.entries
 // The motif in use. The motif of a game that is no longer in the book gives way to the tiles
 const motivVon=B=>{const m=ALT[B.cover.motiv]||B.cover.motiv;return KOMBI[m]||ALLG[m]||B.spiele.includes(m)?m:"kacheln"};
 // Tones: a paper, b soft area, c accent, t text
-const tonVon=B=>{const F=FARBEN[B.cover.farbe]||FARBEN.anthrazit,A=AKZENT[B.cover.farbe]||AKZENT.anthrazit,hell=!!B.cover.hell;return hell?{hell,a:"#ffffff",b:mixc("#ffffff",A,.1),c:A,t:mixc(F.a,"#000000",.15)}:{hell,a:F.a,b:F.b,c:F.c,t:F.t}};
+const tonVon=B=>{const F=farbVon(B.cover),A=F.k,hell=!!B.cover.hell;return hell?{hell,a:"#ffffff",b:mixc("#ffffff",A,.1),c:A,t:mixc(F.a,"#000000",.15)}:{hell,a:F.a,b:F.b,c:F.c,t:F.t}};
 const mi=(C,k)=>mixc(C.a,C.c,k),toene=C=>C.hell?[mi(C,.12),mi(C,.3),mi(C,.58),C.c]:[C.b,mi(C,.34),mi(C,.62),C.c],helle=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return(v[0]*.299+v[1]*.587+v[2]*.114)/255},
   // the colour that reads on an area f
   auf=(C,f)=>{const[d,l]=C.hell?[C.t,"#ffffff"]:[C.a,C.t];return helle(f)>.5?d:l},aus1=(r,L)=>L[Math.floor(r()*L.length)];

@@ -632,5 +632,12 @@
  "Das Muster ganz oben muss unterwegs vorkommen, also in irgendeiner Zeile zwischen Start und Ziel.": "いちばん上の模様が、スタートと目標の間のどこかの行に出てくる必要があります。",
  "Das Muster ganz oben ist die Maske. UND lässt ein Feld nur voll, wenn es auch in der Maske voll ist. ODER füllt alle Felder der Maske dazu. XOR kehrt genau die Felder um, die in der Maske voll sind.": "いちばん上の模様がマスクです。ANDは、マスクでも塗られているマスだけを残します。ORはマスクのマスをすべて加えます。XORはマスクで塗られているマスだけを反転します。",
  "Das Ziel ist eine Zahl. Jedes Feld hat den Wert, der über ihm steht. Zähle die Werte der vollen Felder zusammen, das ergibt die Zahl eines Musters.": "目標は数です。どのマスにも、上に書かれた値があります。塗られたマスの値を足すと、模様の数になります。",
- "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "水面がマスの半分の高さになることもあります。半分のマスは½と数えます。"
+ "Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½.": "水面がマスの半分の高さになることもあります。半分のマスは½と数えます。",
+ "Eigene Farben": "自分で選ぶ色",
+ "Dezent##Farbe": "ひかえめ",
+ "Kräftig##Farbe": "あざやか",
+ "Kraft der Farben": "色の強さ",
+ "Muster##Farbe": "模様",
+ "Hintergrund##Farbe": "背景",
+ "Schrift##Farbe": "文字"
 }
