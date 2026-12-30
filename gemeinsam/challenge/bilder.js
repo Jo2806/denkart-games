@@ -1,7 +1,7 @@
   // ---- Profile pictures (Jo, 2026-12-30): five series of fixed drawings, always on a dark disc like the pictures of the games ----
   // ch-av: the key of the own picture. Only this key goes to the server (av of a player). An unknown one (newer app) or none shows the user symbol (Jo), so keys are only added, never renamed. The first letter tells the series
-  const SER={// People in columns of two, he above, she below (Jo, 2026-12-30): young, older, with glasses in brown, then grandpa and grandma, then the same in blond (b) and black (s)
-    personen:"pkurz plang pbart pdame pherr pfrau popa poma pkurzb plangb pbartb pdameb pherrb pbrille pkurzs plangs pbarts pdames pherrs pfraus".split(" "),lustig:"lzunge lmono lcool lparty lzopf lclown lpirat loh".split(" "),tiere:"tbaer thase tfrosch tfuchs tpinguin taffe thund teule".split(" "),monster:"mauge mhorn mgeist mdrei malien mkrake mstachel mnager".split(" "),figuren:"sbauer skrone sturm swuerfel sfigur spuzzle spik sdomino".split(" ")},
+  const SER={// People in columns of two, he above, she below (Jo, 2026-12-30): young, older, with glasses in blond (b), then grandpa and grandma, then the same in brown and black (s)
+    personen:"pkurzb plangb pbartb pdameb pherrb pbrille popa poma pkurz plang pbart pdame pherr pfrau pkurzs plangs pbarts pdames pherrs pfraus".split(" "),lustig:"lzunge lmono lcool lparty lzopf lclown lpirat loh".split(" "),tiere:"tbaer thase tfrosch tfuchs tpinguin taffe thund teule".split(" "),monster:"mauge mhorn mgeist mdrei malien mkrake mstachel mnager".split(" "),figuren:"sbauer skrone sturm swuerfel sfigur spuzzle spik sdomino".split(" ")},
   AV=(()=>{
     const A='var(--a)',W='#ece8df',D='#1b1c1e',M='color-mix(in srgb,var(--a) 55%,#1b1c1e)',L='color-mix(in srgb,var(--a) 55%,#fff)';
     const e=(x,y,r,f,s,x2='')=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${s||r}" fill="${f}" ${x2}/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,c=D,w=1.8)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,r=(x,y,w,h,f,q=0,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${t}/>`;
@@ -20,9 +20,9 @@
       [br,bl,sw]=['rgb(122 78 48)','rgb(224 184 92)','rgb(22 20 23)'].map(set),
       // Black hair needs a lighter disc
       disc=x=>e(24,24,26,'rgb(92 96 106)')+x;
-    const personen=[...br,
+    const personen=[...bl,
      p('M11 27C8.500 24 9 16 13 14l3 12zM37 27c2.500-3 2-11-2-13l-3 12z',G)+hd(Q,e(19.500,24.500,1.200,D)+e(28.500,24.500,1.200,D)+l('M17.500 18.800q2.500-1.500 4.500 0M26 18.800q2-1.500 4.500 0',G,1.800))+gl(24.500,1.300)+p('M24 29.500c-2.500-1.500-6-1-8.500 2.500 3 1.500 6.500 1.500 8.500 0 2 1.500 5.500 1.500 8.500 0-2.500-3.500-6-4-8.500-2.500z',G)+l('M22 34.500q2 1 4 0',D,1.200),
-     e(24,6.500,5,G)+hd(Q,fa(26))+p('M12.400 25C10 14 16 9 24 9s14 5 11.600 16c-2-6-6-9-11.600-9s-9.600 3-11.600 9z',G),...bl,...sw.map(disc)],
+     e(24,6.500,5,G)+hd(Q,fa(26))+p('M12.400 25C10 14 16 9 24 9s14 5 11.600 16c-2-6-6-9-11.600-9s-9.600 3-11.600 9z',G),...br,...sw.map(disc)],
      // Not offered any more, but some may have chosen them
      alt={plocke:[[11,19],[14,12],[20,7.500],[28,7.500],[34,12],[37,19],[10.500,27],[37.500,27]].map(([x,y])=>e(x,y,6,'rgb(58 42 36)')).join('')+hd(Q,fa(26,'rgb(27 15 10)'))+[[16,15],[21,12.500],[27,12.500],[32,15]].map(([x,y])=>e(x,y,4.200,'rgb(58 42 36)')).join(''),phut:hd(Q,fa(27))+p('M12 20h24c0-11-5-15-12-15S12 9 12 20z',W)+p('M5.500 19.500h37q1.500 3.500-2.500 3.500H8q-4 0-2.500-3.500z',W)+r(12,16,24,3.500,M)};
     // ---- funny people: only the face, as large as the disc

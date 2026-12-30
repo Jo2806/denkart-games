@@ -1269,5 +1269,9 @@
  "Aus der Nachricht einfügen": "メッセージから貼り付け",
  "Tippe jetzt auf das kleine „Einsetzen“ deines iPhones.": "iPhoneに表示される小さな「ペースト」をタップしてください。",
  "Kein Code gefunden. Kopiere die Nachricht oder tippe den Code ein.": "コードが見つかりません。メッセージをコピーするか、コードを入力してください。",
- "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "Logitopiaをインストール済みですか？アプリを開き、上の「チャレンジ」、下の「マイチャレンジ」、「コードを入力」の順にタップしてください。"
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "Logitopiaをインストール済みですか？アプリを開き、上の「チャレンジ」、下の「マイチャレンジ」、「コードを入力」の順にタップしてください。",
+ "Morgen wieder": "また明日",
+ "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "今日のデイリーパズルは<b>{spiel}</b>で遊びました。明日また新しい問題が出ます。",
+ "Dein Tagesrätsel ist da": "今日のデイリーパズルが届きました",
+ "Gratis, in einem Spiel deiner Wahl": "好きなゲームで1問無料"
 }

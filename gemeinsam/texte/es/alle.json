@@ -1294,5 +1294,9 @@
  "Aus der Nachricht einfügen": "Pegar desde el mensaje",
  "Tippe jetzt auf das kleine „Einsetzen“ deines iPhones.": "Ahora toca el pequeño botón «Pegar» de tu iPhone.",
  "Kein Code gefunden. Kopiere die Nachricht oder tippe den Code ein.": "No se ha encontrado ningún código. Copia el mensaje o escribe el código.",
- "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "¿Ya tienes Logitopia instalada? Abre la app, toca «Reto», abajo «Mis retos» y después «Introducir código»."
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "¿Ya tienes Logitopia instalada? Abre la app, toca «Reto», abajo «Mis retos» y después «Introducir código».",
+ "Morgen wieder": "Vuelve mañana",
+ "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "Tu puzle del día fue en <b>{spiel}</b>. Mañana habrá uno nuevo.",
+ "Dein Tagesrätsel ist da": "Tu puzle del día está listo",
+ "Gratis, in einem Spiel deiner Wahl": "Gratis, en el juego que elijas"
 }
