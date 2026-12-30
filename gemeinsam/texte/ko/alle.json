@@ -1269,5 +1269,9 @@
  "Aus der Nachricht einfügen": "메시지에서 붙여넣기",
  "Tippe jetzt auf das kleine „Einsetzen“ deines iPhones.": "이제 iPhone에 나타나는 작은 ‘붙여넣기’를 누르세요.",
  "Kein Code gefunden. Kopiere die Nachricht oder tippe den Code ein.": "코드를 찾지 못했어요. 메시지를 복사하거나 코드를 입력하세요.",
- "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "Logitopia가 이미 설치되어 있나요? 앱을 열고 위의 ‘챌린지’, 아래의 ‘내 챌린지’, ‘코드 입력’을 차례로 누르세요."
+ "Logitopia ist schon installiert? Öffne die App, tippe auf „Challenge“, unten auf „Meine Challenges“ und dann auf „Code eingeben“.": "Logitopia가 이미 설치되어 있나요? 앱을 열고 위의 ‘챌린지’, 아래의 ‘내 챌린지’, ‘코드 입력’을 차례로 누르세요.",
+ "Morgen wieder": "내일 다시",
+ "Dein Tagesrätsel für heute war in <b>{spiel}</b>. Morgen gibt es ein neues.": "오늘의 퍼즐은 <b>{spiel}</b>에서 했어요. 내일 새 퍼즐이 나와요.",
+ "Dein Tagesrätsel ist da": "오늘의 퍼즐이 도착했어요",
+ "Gratis, in einem Spiel deiner Wahl": "원하는 게임에서 무료"
 }
