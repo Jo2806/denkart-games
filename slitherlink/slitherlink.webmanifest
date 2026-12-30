@@ -7,8 +7,8 @@
   "scope": "./slitherlink.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#30353c",
-  "theme_color": "#24282b",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
   "icons": [
     {
       "src": "slitherlink-icon-192.png",
