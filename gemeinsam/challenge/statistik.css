@@ -32,12 +32,12 @@
 @media(max-width:350px){.xc{padding:14px 12px}.xt b{font-size:46px}.xp{margin:0 4px}.x3t{gap:5px}.xg2,.xo5{gap:8px}.xg2{grid-template-columns:36px minmax(0,1.7fr) minmax(0,1fr) auto}}
 /* "Meine Challenges" on a tablet (Jo, 2026-12-30, layout 1 of three): the same page over the full width in two columns. Panes: .cko open, .ckd played, .cks statistics.
    Upright every group has its entries in two columns; in landscape what waits stands on the left and what is to come on the right (.ck2: both are there).
-   Read row by row. "Code eingeben" is only a line of text here */
+   Read row by row. "Code eingeben" is only a line of text here. Statistics stay in one column, "Du gegen ..." too (Jo, 2026-12-30) */
 @media(min-width:700px) and (min-height:600px){
 #chk{--pw:820px}#chk>div{box-sizing:border-box;max-width:var(--pw);padding-left:30px;padding-right:30px}#chk .top{margin:0 -30px;padding-left:30px;padding-right:30px}#chk .hero{margin:-72px -30px 0}#chk .tb{max-width:520px;margin-left:auto;margin-right:auto}#chk .sb{right:max(6px,calc(50% - var(--pw)/2 + 8px))}
 #chk .ckg>div:not([hidden]),#chk .ckd:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#chk .ckd>:not(.cdl),#chk .ckg .no{grid-column:1/-1}
 #chk .ckg .che,#chk .cdl .che{align-content:center}#chk .cdl .che{box-sizing:border-box;height:100%}
-#chk .cks:not([hidden]){columns:2;column-gap:14px;padding-top:12px}#chk .cks>*{break-inside:avoid;margin:0 0 12px}
+#chk .cks{max-width:520px;margin-left:auto;margin-right:auto}
 #chk .cde{width:max-content;margin:18px auto 0;padding:0 14px;border:0;color:var(--gold)}
 }
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
