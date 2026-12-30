@@ -39,7 +39,9 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'karamari': ['classic', 'daily', 'fest', 'zuege', 'kurz', 'farben', 'schrank', 'frei', 'dreh', 'eine'],
          'takuzu': ['classic', 'daily', 'gleich', 'gatter', 'rechnen', 'wechsel', 'randlos', 'bloecke', 'fehler', 'waben']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
-sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics, only on the start page
+sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics and "Mein Profil", only on the start page
+sc, pj = sc + (H / 'profil.css').read_text(), (H / 'profil.js').read_text()
+js = js.replace('/*__BILDER__*/\n', (H / 'bilder.js').read_text())
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'
 GAME = '// ---- This game in a challenge ----'
 JA, JB = '// ---- Challenge (Jo', '// ---- End of the challenge ----\n'
@@ -61,7 +63,7 @@ for g in ['', *MODES]:
         f = R / g / f'{g}.html'
     s = f.read_text()
     code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
-    code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj)
+    code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', '' if g else '  ' + pj)
     s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
     # Behind everything else of the page, inside the block of the start page, in a game before the lines with CHL.game()
     s = put(s, JA, JB, code, lambda s: s.index(GAME) if g else s.rindex('}\n</script>'))
