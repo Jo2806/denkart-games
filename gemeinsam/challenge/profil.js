@@ -4,6 +4,17 @@
     // A name on one line: smaller type for a long one
     fitN=()=>{const n=box&&box.querySelector(".pfn");if(!n)return;let z=n.classList.contains("l")?25:34;n.style.fontSize=z+"px";while(z>19&&n.scrollWidth>n.clientWidth)n.style.fontSize=--z+"px"};
   const fitT=()=>box&&box.querySelectorAll(".psh em,.pst small").forEach(b=>{b.style.fontSize="";for(let z=parseFloat(getComputedStyle(b).fontSize);b.scrollWidth>b.clientWidth&&z>9;)b.style.fontSize=(z-=.5)+"px"});
+  // Asks before a friend is removed or blocked and says what it means (Jo, 2026-12-30). f: yes, no: back
+  function askF(k,i,f,no){const o=frs()[i];if(!o)return no();const N=esc(o.a||o.n),bl=k==="bl",w={name:N};
+    dlg(X+'<h3 class="o">'+(bl?$t("{name} blockieren?",w):$t("{name} entfernen?",w))+'</h3><ul class="xdw">'
+      +xli("xdr",'<circle cx="12" cy="12" r="8.500"/><path d="M8 12h8"/>',$t("Nicht mehr in deiner Liste"),$t("{name} steht nicht mehr unter „Meine Freunde“ und nicht mehr in der Auswahl beim Einladen.",w))
+      +(bl?xli("xdr",'<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/>',$t("Keine Einladungen mehr"),$t("Lädt {name} dich ein, bekommst du davon nichts mit. {name} erfährt nicht, dass du blockiert hast.",w)):xli("",'<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/>',$t("Einladungen kommen weiter an"),$t("{name} kann dich weiter einladen. Spielt ihr wieder zusammen, steht {name} wieder in deiner Liste.",w)))
+      +xli("xdk",'<path d="M5 12.5l4.5 4.5L19 7.5"/>',$t("Das bleibt"),$t("Eure gemeinsamen Challenges und die Statistik gegen {name}.",w))
+      +(bl?xli("",'<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/>',$t("Du kannst es zurücknehmen"),$t("In „Mein Profil“ unter „Blockierte Spieler“ gibst du {name} wieder frei.",w)):"")
+      +'</ul><div class="cha"><button data-c="x">'+$t("Abbrechen")+'</button><button class="r" data-c="ok">'+(bl?$t("Blockieren"):$t("Entfernen"))+"</button></div>",q=>{if(q==="ok")f();else if(q==="x")no()});
+    const b=box;b.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();no()}};const c=b.onclick;b.onclick=e=>{if(e.target===b)no();else c(e)}}
+  // Changing a friend (sv: name, rm: remove, bl: block)
+  const alter=(k,i)=>{const f=frs(),o=f[i];if(!o)return;if(k==="sv"){const v=$("chfn").value.replace(/\s+/g," ").trim();if(v&&v!==o.n)o.a=v;else delete o.a}else if(k==="rm")o.r=load().map(e=>e.c);else o.b=1;o.u=Date.now();frSet(f);if(k==="bl")inbox(true)};
   let PAINT=null;
   function profil(){keep(...load());let ren="",gre="",own=false,D={};const close=()=>{shut();usr();$("usr").focus({preventScroll:true})},
       // The two tiles (Jo's choice A with number 2 of profil-9): small charts, a gold disc with an arrow says that they open
