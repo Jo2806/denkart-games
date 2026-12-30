@@ -82,7 +82,7 @@ self.addEventListener("notificationclick", e => {
     const c = await caches.open("denkart-challenge"); await c.put(PAGE + "ch-open", new Response(JSON.stringify({ c: code, t: Date.now() })));
     const w = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).find(w => w.url.startsWith(PAGE));
     if (!w) return void await self.clients.openWindow(PAGE + "#challenge=" + code);
-    try { await w.focus(); } catch (err) {}
+    try { await w.focus(); } catch (err) { return void await self.clients.openWindow(PAGE + "#challenge=" + code); }
     w.postMessage({ challenge: code });
   })());
 });

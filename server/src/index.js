@@ -32,7 +32,7 @@ async function pidOf(id) {
 }
 const FACE = /^[a-z]{0,12}$/; // key of a profile picture the app knows (Jo, 2026-12-30), "" = none
 // Connected devices (2026-12-30): a group of devices of one person. DEV: made by the app, one per device
-const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, ENDS = 1e6, MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
+const DEV = /^[2-9A-Za-z]{12,24}$/, GID = /^[2-9A-Za-z]{32}$/, MAXD = 8, ENDS = 1e6, SINCE = Date.UTC(2026, 11, 30, 19, 15), MAXBLOB = 12e5, YEAR = 365 * DAY, LONG = ABC + "abcdefghjkmnpqrstuvwxyz";
 // The guesses of a player in Wordle and Kalkule (Jo, 2026-12-30): ["STERN:aapaa", ...], with several words at once their colors one after the other ("STERN:aapaa/caaaa")
 const WAY = /^[\p{L}\d?+*/=()²ー-]{1,16}:[cpahqn]{1,16}(\/[cpahqn]{1,16}){0,3}$/u, way = w => Array.isArray(w) && w.length > 0 && w.length < 25 && w.every(x => typeof x === "string" && x.length < 90 && WAY.test(x)) ? w : null;
 const err = (e, s = 400) => ({ s, b: { error: e } });
@@ -213,8 +213,10 @@ export class Challenge extends DurableObject {
   // "All have finished" (Jo, 2026-12-30): the phones that want to hear of it, a table of its own (f). Told once all who take part are through, and again
   // when somebody joined later and finished too; or when the time is up and somebody never began. Not those who look at the ranking anyway, nor the last one (who)
   ends() { return this.q("SELECT name FROM sqlite_master WHERE name='f'").length ? this.q("SELECT id,v FROM f") : []; }
+  // Not for challenges made before this was reliable (Jo, 2026-12-30: phones were told of old ones after their update)
+  early() { const h = this.q("SELECT at FROM p WHERE id=1")[0]; return !!h && h.at < (+this.env.SINCE || SINCE); }
   finish(c, who) {
-    const rows = this.ends(); if (!rows.length || c.off) return;
+    const rows = this.ends(); if (!rows.length || c.off || this.early()) return;
     const now = Date.now(), bg = this.begun(), P = this.q("SELECT id,st FROM p WHERE st<>'out'"), fin = new Set(P.filter(p => p.st !== "in").map(p => p.id)), all = fin.size === P.length;
     const over = now >= this.end(c) || now >= (c.until || c.start) && P.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     if ((all || over) && P.length > 1 && fin.size > (c.fin || 0)) {
@@ -303,6 +305,8 @@ export class Challenge extends DurableObject {
       const fm = this.q("SELECT id,v FROM f WHERE id%1000=?", me.id).map(r => ({ id: r.id, o: JSON.parse(r.v) })), fh = fm.find(r => (r.o.dev || "") === dev || sub && r.o.sub.endpoint === sub.endpoint);
       let fr = fh ? fh.id : me.id; while (!fh && fm.some(r => r.id === fr) && fr < 1000 * MAXD) fr += 1000;
       if (!sub || et) this.q("DELETE FROM f WHERE id=?", fr);
+      // The first address comes when all is over already: that is no news any more
+      if (sub && et && !this.ends().length) { const st = this.q("SELECT st FROM p WHERE st<>'out'").map(p => p.st), k = st.filter(x => x !== "in").length; if (k > (c.fin || 0) && (k === st.length || now >= (c.until || end))) { c.fin = k; this.put(c); } }
       if (sub && et && me.st !== "out" && !c.off && now < end) this.q("INSERT OR REPLACE INTO f VALUES(?,?)", fr, JSON.stringify({ ...(dev ? { dev } : {}), sub, et, ut: text(b.upTitle, 80), eb: text(b.endBody, 200) }));
       if (sub && !title) { await this.plan(c); return ok({ push: 0 }); } // begun or played already: the reminder stays as it is
       this.q("DELETE FROM s WHERE id=?", row);
