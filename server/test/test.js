@@ -83,6 +83,8 @@ try {
   const p1 = await other(NEW({ pic: jp(1200, 630) })), p2 = await other(NEW({ pic: jp(600, 630) })), im = async c => { const q = await fetch(U + "/c/" + c + ".jpg"); return [q.status, q.headers.get("content-type"), (await q.arrayBuffer()).byteLength]; };
   const i1 = await im(p1.b.code), i2 = await im(p2.b.code), g1 = await (await fetch(U + "/c/" + p1.b.code)).text(), g2 = await (await fetch(U + "/c/" + p2.b.code)).text();
   ok("picture for the preview: only a JPEG of the right size", () => { assert.equal(p1.s, 200); assert.deepEqual(i1, [200, "image/jpeg", 29]); assert.equal(i2[0], 404); assert.equal(p2.s, 200); assert.ok(g1.includes(`og:image" content="${U}/c/${p1.b.code}.jpg`)); assert.ok(!g2.includes("og:image")); });
+  const hd = await fetch(U + "/c/" + p1.b.code + ".jpg", { method: "HEAD" }), hp = await fetch(U + "/c/" + p1.b.code, { method: "HEAD" }), h0 = await fetch(U + "/c/" + p2.b.code + ".jpg", { method: "HEAD" });
+  ok("chat apps may ask for the headers first (HEAD)", () => { assert.equal(hd.status, 200); assert.equal(hd.headers.get("content-type"), "image/jpeg"); assert.equal(hp.status, 200); assert.equal(h0.status, 404); });
   const wa = await (await fetch(U + "/c/" + p1.b.code, { headers: { "user-agent": "WhatsApp/2.24" } })).text();
   ok("title of the preview names who invites", () => assert.ok(wa.includes('og:title" content="Einladung zur Challenge von Anna"')));
   {
