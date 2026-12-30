@@ -1671,7 +1671,7 @@
    "fels": {
     "n": "Felsen",
     "d": "Auf Felsen passt kein Wasser",
-    "r": "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch."
+    "r": "In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Trennt ein Fels ein Becken in Teile, hat jeder Teil seinen eigenen Wasserstand."
    },
    "halb": {
     "n": "Halbvoll",

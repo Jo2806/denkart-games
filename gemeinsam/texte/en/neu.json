@@ -827,9 +827,11 @@
  "Wordle und Kalkule: Versuche zählen": "Word Guess and Math Guess: guesses count",
  "In einer Challenge gewinnen jetzt die wenigsten Versuche. Bei Gleichstand zählt die Zeit. Das steht auch unter dem Countdown.": "In a challenge, the fewest guesses now win. In a tie, the time decides. This is also shown below the countdown.",
  "Drei weitere Spiele zum Drucken": "Three more games to print",
- "Wasserstand, Binär und Bitmuster kommen jetzt auch in deine Rätselbücher, jedes mit neun Spielvarianten.": "Water Level, Binary and Bit Patterns can now go into your puzzle books too, each with nine variants.",
+ "Wasserstand, Binär und Bitmuster kommen jetzt auch in deine Rätselbücher, jedes mit neun Spielvarianten.": "Water Level, Binary and Bit Pattern can now go into your puzzle books too, each with nine variants.",
  "Schönere Rohre": "Nicer pipes",
  "In der Spielvariante Rohre verbinden jetzt graue Metallrohre die Becken.": "In the Pipes variant, gray metal pipes now join the tanks.",
  "Felsen trennen Becken": "Rocks divide tanks",
- "Teilt ein Fels ein Becken, hat jeder Teil seinen eigenen Wasserstand und lässt sich einzeln füllen.": "If a rock divides a tank, each part has its own water level and can be filled separately."
+ "Teilt ein Fels ein Becken, hat jeder Teil seinen eigenen Wasserstand und lässt sich einzeln füllen.": "If a rock divides a tank, each part has its own water level and can be filled separately.",
+ "Binär: Mittel und Schwer sind leichter": "Binary: Medium and Hard are easier",
+ "Dass keine zwei Reihen gleich sind, brauchst du in Mittel höchstens zweimal. In Schwer kommt es öfter vor, dafür denkst du seltener weit voraus.": "In Medium you need the rule that no two lines are equal twice at most. In Hard you need it more often, but you rarely have to think far ahead."
 }
