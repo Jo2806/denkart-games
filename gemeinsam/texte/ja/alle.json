@@ -1264,5 +1264,8 @@
  "Auch jeder Block ist ausgeglichen": "ブロックの中も0と1が同数",
  "Bitfehler": "ビットエラー",
  "In jeder Zeile ist eine Zahl falsch": "どの行にも間違いが1つ",
- "Sechsecke mit Reihen in drei Richtungen": "六角形のマスで3方向に並ぶ"
+ "Sechsecke mit Reihen in drei Richtungen": "六角形のマスで3方向に並ぶ",
+ "Die wenigsten Versuche gewinnen": "回数が少ない人の勝ち",
+ "Bei Gleichstand zählt die Zeit": "同じ回数ならタイムで決定",
+ "Die schnellste Zeit gewinnt": "いちばん速い人の勝ち"
 }

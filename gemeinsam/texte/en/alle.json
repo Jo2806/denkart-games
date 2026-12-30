@@ -1289,5 +1289,8 @@
  "Auch jeder Block ist ausgeglichen": "Every block is balanced too",
  "Bitfehler": "Bit Errors",
  "In jeder Zeile ist eine Zahl falsch": "One digit in every row is wrong",
- "Sechsecke mit Reihen in drei Richtungen": "Hexagons with lines in three directions"
+ "Sechsecke mit Reihen in drei Richtungen": "Hexagons with lines in three directions",
+ "Die wenigsten Versuche gewinnen": "Fewest guesses win",
+ "Bei Gleichstand zählt die Zeit": "In a tie, the time decides",
+ "Die schnellste Zeit gewinnt": "Fastest time wins"
 }

@@ -108,6 +108,14 @@ try {
   ok("an older app without ID plays on, and gets one after its update", () => { assert.equal(o1.s, 200); assert.ok(!("pid" in o1.b.players[0])); assert.equal(o2.b.error, "id"); assert.equal(o3.b.players[0].pid, mh.b.me); });
   ps.close();
   }
+  // Wordle and Kalkule: the fewest tries win, then the time (Jo, 2026-12-30)
+  {
+    const mk = async o => { const h = await other(NEW({ game: "wordle", mode: "classic", size: "5", level: "", start: Date.now() + 1700, ...o })), c = "/v1/c/" + h.b.code, g = [h]; for (const n of ["Ben", "Cem", "Dora", "Eva"]) g.push(await post(c + "/join", { name: n })); await sleep(h.b.start - Date.now() + 900); return [c, g]; };
+    const [[c1, g1], [c2, g2]] = await Promise.all([mk({ tries: 1, fmt: 3 }), mk({})]), fin = [[300, 5], [800, 3], [500, 3], [800, 3], [100, 6, true]]; let r1, r2;
+    for (let i = 0; i < 5; i++) { const [t, n, lost] = fin[i]; r1 = await post(c1 + "/done", { token: g1[i].b.token, t, n, lost }); r2 = await post(c2 + "/done", { token: g2[i].b.token, t, n, lost }); }
+    ok("the fewest tries win, the time decides between equal ones", () => { assert.equal(r1.b.tries, 1); assert.deepEqual(names(r1.b), ["1 Cem done", "2 Ben done", "2 Dora done", "4 Anna done", "- Eva lost"]); assert.deepEqual(r1.b.players.map(p => p.n), [3, 3, 3, 5, 6]); });
+    ok("without tries it stays the time, as with older apps", () => { assert.ok(!("tries" in r2.b)); assert.deepEqual(names(r2.b).slice(0, 2), ["1 Anna done", "2 Cem done"]); assert.ok(r2.b.players.every(p => !("n" in p))); });
+  }
   const busy = []; for (let i = 0; i < 12; i++) busy.push((await post("/v1/new", NEW({ start: Date.now() + 5e5 }))).s);
   ok("no flood of invitations", () => assert.ok(busy.includes(429)));
   console.log(n + " checks passed");

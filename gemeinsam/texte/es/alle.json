@@ -1289,5 +1289,8 @@
  "Auch jeder Block ist ausgeglichen": "Cada bloque también está equilibrado",
  "Bitfehler": "Errores de bit",
  "In jeder Zeile ist eine Zahl falsch": "En cada fila hay un número incorrecto",
- "Sechsecke mit Reihen in drei Richtungen": "Hexágonos con líneas en tres direcciones"
+ "Sechsecke mit Reihen in drei Richtungen": "Hexágonos con líneas en tres direcciones",
+ "Die wenigsten Versuche gewinnen": "Gana quien necesite menos intentos",
+ "Bei Gleichstand zählt die Zeit": "En caso de empate, decide el tiempo",
+ "Die schnellste Zeit gewinnt": "Gana el tiempo más rápido"
 }
