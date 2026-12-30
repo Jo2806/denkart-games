@@ -11,6 +11,7 @@ A Cloudflare Worker with one Durable Object (SQLite) per challenge. It runs on t
 - Nobody gets the puzzle earlier than 15 seconds before the start.
 - **Live** (without `until`): one start for all. **Flexible** (with `until`; Jo, 2026-12-29): everybody begins between `start` and `until` when they like, the first `…/puzzle` starts the own time. Whoever does not begin in time has no result (`none`). Whoever has begun may finish up to 3 hours after `until`.
 - Everything about a challenge is deleted 30 days after its start or `until`.
+- Connected devices (`/v1/g/…`) are the exception: their data stays until the last device disconnects or none was used for a year.
 
 ## Player ID (Jo, 2026-12-29)
 
@@ -46,6 +47,11 @@ The challenge: `now`, `start`, `until` (flexible), `end`, `tips`, `nock`, `tries
 Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names.js`), `start`, `until`, `puzzle`, `early`, `started`, `over`, `off`, `full`, `out`, `host`, `busy`, `push`, `large`, `json`, `method`, `server`.
 
 `GET /c/CODE` is the page behind the link. It opens the app with `#challenge=CODE`; its texts are in `src/page.js` in all six languages.
+
+## Connected devices (2026-12-30)
+- A group belongs to one person and has up to eight devices. All calls are `POST /v1/g/<name>`: `new` (first device), `look` (preview with a code), `join`, `sync`, `code` (six characters, ten minutes, once), `rec` (recovery code), `name`, `off`.
+- Each device has its own token and writes only its own parcel; the server does not read the parcels. Wrong codes are limited per address.
+- Tests: `test/devices.js`.
 
 ## Work on it
 
