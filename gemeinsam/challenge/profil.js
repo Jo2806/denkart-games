@@ -4,7 +4,8 @@
     // A name on one line: smaller type for a long one
     fitN=()=>{const n=box&&box.querySelector(".pfn");if(!n)return;let z=n.classList.contains("l")?25:34;n.style.fontSize=z+"px";while(z>19&&n.scrollWidth>n.clientWidth)n.style.fontSize=--z+"px"};
   const fitT=()=>box&&box.querySelectorAll(".psh em,.pst small").forEach(b=>{b.style.fontSize="";for(let z=parseFloat(getComputedStyle(b).fontSize);b.scrollWidth>b.clientWidth&&z>9;)b.style.fontSize=(z-=.5)+"px"});
-  function profil(){keep(...load());let ren="",own=false,D={};const close=()=>{shut();usr();$("usr").focus({preventScroll:true})},
+  let PAINT=null;
+  function profil(){keep(...load());let ren="",gre="",own=false,D={};const close=()=>{shut();usr();$("usr").focus({preventScroll:true})},
       // The two tiles (Jo's choice A with number 2 of profil-9): small charts, a gold disc with an arrow says that they open
       stat=()=>{const a=played(),s=sums(),pl=i=>s.pl[i]||0,mx=Math.max(1,...a.W),pm=Math.max(1,pl(1),pl(2),pl(3)),n=s.L.length,t=(k,h,g,v,u)=>'<button class="pst" data-c="'+k+'"><span class="psh"><em>'+h+'</em><i>'+S('<path d="M9.5 6l6 6-6 6"/>',17,2.8)+'</i></span><span class="psg" aria-hidden="true">'+g+"</span><b>"+xN(v)+"</b><small>"+u+"</small></button>";
         return"<h5>"+$t("Meine Statistiken")+'</h5><div class="ps2">'+t("sg",$t("Alle Rätsel"),a.W.map(v=>'<s style="height:'+Math.max(3,26*v/mx)+'px"'+(v?"":' class="z"')+"></s>").join(""),a.n,$t("gespielt##Statistik"))
@@ -14,7 +15,7 @@
         +(own?'<input id="chn" class="pfi" maxlength="20" autocomplete="nickname" enterkeyhint="done" placeholder="'+$t("Dein Name")+'" aria-label="'+$t("Dein Name")+'" value="'+esc(n)+'">':'<button class="pfe" data-c="nm" aria-label="'+(n?$t("{name} bearbeiten",{name:esc(n)}):$t("Name eingeben"))+'"><span class="pfn'+(n?"":" l")+'">'+(n?esc(n):$t("Name eingeben"))+"</span>"+S(PEN,18,2)+"</button>")},
       row=p=>'<div class="pfr">'+face(p.v,p.n,40)+(ren===p.i?'<div><input id="chfn" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="'+$t("Name")+'" value="'+esc(p.n)+'"><small>'+$t("nennt sich {name}",{name:esc(p.o)})+"</small></div>":(D[p.i]?'<button class="pfv" data-c="du" data-n="'+p.i+'"':"<div")+"><b>"+esc(p.n)+"</b><small>"+seen(p.t)+"</small></"+(D[p.i]?"button":"div")+'><button class="pfd" data-c="mn" data-n="'+p.i+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+$t("{name} bearbeiten",{name:esc(p.n)})+'">'+S(DOTS,20,3.4)+"</button>")+"</div>",
       paint=()=>{const L=pals(),B=Object.entries(frs()).filter(([,f])=>f.b);D=sums().pp;$("pfh").innerHTML=head();$("pfl").innerHTML=stat()+"<h5>"+$t("Meine Freunde")+(L.length?" <u>"+L.length+"</u>":"")+"</h5>"+(L.map(row).join("")||'<p class="pfx">'+$t("Noch keine Freunde. Wer deine Einladung zu einer Challenge annimmt oder dich einlädt, steht danach hier.")+"</p>")
-        +(B.length?"<h5>"+$t("Blockierte Spieler")+"</h5>"+B.map(([i,f])=>'<div class="pfr">'+face(f.v,f.a||f.n,40)+"<div><b>"+esc(f.a||f.n)+'</b></div><button class="pft" data-c="ub" data-n="'+i+'">'+$t("Freigeben")+"</button></div>").join(""):"");fitN();fitT()},
+        +(B.length?"<h5>"+$t("Blockierte Spieler")+"</h5>"+B.map(([i,f])=>'<div class="pfr">'+face(f.v,f.a||f.n,40)+"<div><b>"+esc(f.a||f.n)+'</b></div><button class="pft" data-c="ub" data-n="'+i+'">'+$t("Freigeben")+"</button></div>").join(""):"")+(SRV?gvRows(gre):"");fitN();fitT()},
       off=()=>{const m=box&&box.querySelector(".pfm");if(!m)return false;m.remove();box.querySelectorAll(".pfd").forEach(b=>b.setAttribute("aria-expanded","false"));return true},
       // Typing ends with the key "Fertig" of the keyboard or a tap elsewhere; Escape leaves the old name
       type=(x,save,no)=>{let end=false;x.focus();x.select();const fin=y=>{if(end)return;end=true;if(y)save(x.value.replace(/\s+/g," ").trim());no();if(box)paint()};x.onblur=()=>fin(true);x.onkeydown=e=>{if(e.key==="Enter")x.blur();if(e.key==="Escape"){e.stopPropagation();fin(false)}}};
@@ -22,12 +23,15 @@
       if(k==="back")return close();if(k==="pic")return pics();
       if(k==="sg"){shut();return gesamt()}if(k==="sc"){shut();return chst(profil)}if(k==="du"){shut();return duel(i,profil)}
       if(k==="nm"){own=true;paint();return type($("chn"),v=>ls.set("ch-name",v),()=>own=false)}
-      if(k==="mn"){const o=q.getAttribute("aria-expanded")==="true";off();if(o)return;q.setAttribute("aria-expanded","true");const m=document.createElement("div");m.className="pfm";m.setAttribute("role","menu");m.innerHTML=[["ed",$t("Umbenennen")],["rm",$t("Entfernen")],["bl",$t("Blockieren")]].map(([c,t])=>'<button role="menuitem" data-c="'+c+'" data-n="'+i+'">'+t+"</button>").join("");q.parentNode.append(m);const s=box.querySelector("main"),d=m.getBoundingClientRect().bottom-s.getBoundingClientRect().bottom+8;if(d>0)m.classList.add("up");m.firstChild.focus({preventScroll:true});return}
+      if(k==="mn"||k==="gm"){const o=q.getAttribute("aria-expanded")==="true";off();if(o)return;q.setAttribute("aria-expanded","true");const m=document.createElement("div");m.className="pfm";m.setAttribute("role","menu");m.innerHTML=(k==="gm"?[["gn",$t("Umbenennen")],["go",$t("Trennen##Gerät")]]:[["ed",$t("Umbenennen")],["rm",$t("Entfernen")],["bl",$t("Blockieren")]]).map(([c,t])=>'<button role="menuitem" data-c="'+c+'" data-n="'+i+'">'+t+"</button>").join("");q.parentNode.append(m);const s=box.querySelector("main"),d=m.getBoundingClientRect().bottom-s.getBoundingClientRect().bottom+8;if(d>0)m.classList.add("up");m.firstChild.focus({preventScroll:true});return}
+      if(k==="ga")return gvShow();if(k==="ge")return gvEnter();if(k==="gw")return gvRec();
+      if(k==="gn"){gre=i;off();paint();return type($("gvn"),v=>{const d=GV.dev();if(!v)return;GV.save({dv:d.dv.map(e=>e.i===i?Object.assign({},e,{n:v}):e)});GV.call("name",{i,n:v})},()=>gre="")}
       if(k==="ed"){ren=i;off();paint();return type($("chfn"),()=>alter("sv",i),()=>ren="")}
-      if(k==="rm"||k==="bl"){const y=box.querySelector("main").scrollTop,re=()=>{profil();box.querySelector("main").scrollTop=y};return askF(k,i,()=>{alter(k,i);re()},re)}
-      if(k==="ub"){const f=frs();delete f[i].b;frSet(f);inbox(true);paint()}},null,"pg pfp");
+      const y=box.querySelector("main").scrollTop,re=()=>{profil();box.querySelector("main").scrollTop=y};if(k==="go")return askD(i,()=>gvOff(i).then(re),re);
+      if(k==="rm"||k==="bl"){return askF(k,i,()=>{alter(k,i);re()},re)}
+      if(k==="ub"){const f=frs();delete f[i].b;f[i].u=Date.now();frSet(f);inbox(true);paint()}},null,"pg pfp");
     b.setAttribute("aria-labelledby","pft");b.addEventListener("click",e=>{if(!e.target.closest(".pfm,.pfd"))off()},true);b.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();if(!off())close()}};paint();
-    const w=box;looks().then(y=>{if(y&&box===w&&!ren&&!own&&!box.querySelector(".pfm"))paint()})}
+    const w=box,again=()=>{if(box===w&&!ren&&!gre&&!own&&!box.querySelector(".pfm")){keep(...load());paint()}};looks().then(y=>{if(y&&box===w)again()});PAINT=again}
   // The five series as tabs. A tap on a picture chooses it and leads back
   const SN={personen:$t("Personen##Bilderserie"),lustig:$t("Lustig##Bilderserie"),tiere:$t("Tiere##Bilderserie"),monster:$t("Monster##Bilderserie"),figuren:$t("Figuren##Bilderserie")};
   function pics(){let s=Object.keys(SER).find(n=>SER[n].includes(myAv()))||"personen";const back=()=>profil(),

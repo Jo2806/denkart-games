@@ -2,7 +2,7 @@
   // From gemeinsam/challenge/statistik.js. Reads ch-st (finished ones, keep()) and ch-ev (invitations, evt()). What was deleted in the list still counts.
   // A challenge counts when at least two have begun it and nobody is playing any more. Ahead is who was faster (Wordle and Kalkule: fewer tries, then the time), or the only one who solved it.
   // The comparison with one player can be deleted (Jo, 2026-12-30): ch-dx = {code: [players left out there]}. One's own places and the comparisons with others stay, a new challenge starts at 0 : 0 again. R.cd = per player the codes it is counted in, with the keys to leave out: an entry without an ID also gets the name, its key can still become an ID.
-  function sums(){const F=frs(),C=kept(),ev=evs(),X=obj("ch-dx"),cut=(c,z,n)=>{const x=X[c]||[],y=n?"="+n:"";if(x.includes(z)||y&&x.includes(y))return true;const o=R.cd[z]=R.cd[z]||{};o[c]=[...new Set([...o[c]||[],z,y])].filter(Boolean);return false},ME=ls.get("ch-me"),t=now(),all=[],R={L:[],t:0,wait:0,pl:{},bad:0,by:{},host:{},games:{},pp:{},cd:{},run:0,own:[0,0],inv:[0,0]},off0=p=>p[1]==="none",none=(e,j)=>off0(e.p[j])||j===e.i&&!!e.y;
+  function sums(){const F=frs(),C=kept(),ev=evs(),X=obj("ch-dx"),cut=(c,z,n)=>{const x=X[c]||[],y=n?"="+n:"";if(x.includes(z)||y&&x.includes(y))return true;const o=R.cd[z]=R.cd[z]||{};o[c]=[...new Set([...o[c]||[],z,y])].filter(Boolean);return false},MEs=selfs(),t=now(),all=[],R={L:[],t:0,wait:0,pl:{},bad:0,by:{},host:{},games:{},pp:{},cd:{},run:0,own:[0,0],inv:[0,0]},off0=p=>p[1]==="none",none=(e,j)=>off0(e.p[j])||j===e.i&&!!e.y;
     for(const c in C){const e=C[c];if(!MODES[e.g]||!Array.isArray(e.p)||!e.p[e.i])continue;const D=e.d||[];if(e.p.some(p=>p[1]==="in")&&t<(e.u||e.a)+108e5){R.wait++;continue}all.push(Object.assign({c},e,{d:D}))}
     all.sort((a,b)=>a.a-b.a);
     // Before the players had IDs there was only the name: it belongs to the one player with an ID who has the same name
@@ -12,10 +12,10 @@
     for(const e of all){const hj=e.o?e.i:e.w>=0?e.w:e.p.findIndex((p,j)=>j!==e.i&&p[0]===e.h),hk=e.o?"":hj<0?"="+e.h:key(e,hj),n=e.p.filter((p,j)=>!none(e,j)).length,on=n>1&&!none(e,e.i);host(e.c,hk,e.o?"":e.h,on,hj<0||!e.d[hj]?e.h:"");if(!on)continue;
       const m=e.p[e.i],r=ok(m)?m[3]:0,k=Math.min(n,5),b=R.by[k]=R.by[k]||{n:0,c:[0,0,0,0]},g=R.games[e.g]=R.games[e.g]||{g:e.g,n:0,w:0,s:0,k:0},q=e.o?R.own:R.inv;
       e.r=r;R.L.push(e);R.t+=m[2]||0;if(r)R.pl[r]=(R.pl[r]||0)+1;else R.bad++;row=r===1?row+1:0;R.run=Math.max(R.run,row);b.n++;b.c[r?Math.min(r,4)-1:3]++;g.n++;if(r===1){g.w++;q[1]++}q[0]++;if(r){g.s+=r;g.k++}
-      e.p.forEach((p,j)=>{if(j===e.i||none(e,j))return;const z=key(e,j);if(cut(e.c,z,e.d[j]?"":p[0])){(e.no=e.no||[]).push(j);return}const o=R.pp[z]=R.pp[z]||{k:z,w:0,l:0,x:0,me:0,he:0,ot:0,dt:0,dn:0,du:[]};o.n=call(z,p[0]);e.o?o.me++:hj===j?o.he++:o.ot++;let s=0;
+      e.p.forEach((p,j)=>{if(j===e.i||none(e,j)||MEs.includes(e.d[j]))return;const z=key(e,j);if(cut(e.c,z,e.d[j]?"":p[0])){(e.no=e.no||[]).push(j);return}const o=R.pp[z]=R.pp[z]||{k:z,w:0,l:0,x:0,me:0,he:0,ot:0,dt:0,dn:0,du:[]};o.n=call(z,p[0]);e.o?o.me++:hj===j?o.he++:o.ot++;let s=0;
         if(ok(m)&&ok(p)){s=Math.sign((e.q?(p[5]||99)-(m[5]||99):0)||p[2]-m[2]);if(!e.q){o.dt+=m[2]-p[2];o.dn++}}else s=ok(m)?1:ok(p)?-1:0;s>0?o.w++:s<0?o.l++:o.x++;o.du.push({e,s,m,p})})}
     // Invitations that did not become a challenge for oneself: declined, or over without an answer
-    for(const c in ev){const i=ev[c];if(i.x||C[c]||!(i.r||t>i.u))continue;host(c,i.o?"":i.f&&i.f!==ME?i.f:ids[i.n]&&ids[i.n].size===1?[...ids[i.n]][0]:"="+i.n,i.o?"":i.n,0,i.f&&i.f!==ME?"":i.n)}
+    for(const c in ev){const i=ev[c];if(i.x||C[c]||!(i.r||t>i.u))continue;host(c,i.o?"":i.f&&!MEs.includes(i.f)?i.f:ids[i.n]&&ids[i.n].size===1?[...ids[i.n]][0]:"="+i.n,i.o?"":i.n,0,i.f&&!MEs.includes(i.f)?"":i.n)}
     // Own invitations that a friend did not take up
     for(const z in R.pp)R.pp[z].no=Object.keys(ev).filter(c=>{const i=ev[c];return i.o&&!i.x&&(i.to||[]).includes(z)&&t>i.u&&!(C[c]&&C[c].d||[]).includes(z)&&!cut(c,z)}).length;
     return R}
