@@ -832,6 +832,8 @@
  "In der Spielvariante Rohre verbinden jetzt graue Metallrohre die Becken.": "「パイプ」では、灰色の金属パイプが水槽をつなぐようになりました。",
  "Felsen trennen Becken": "岩が水槽を分けます",
  "Teilt ein Fels ein Becken, hat jeder Teil seinen eigenen Wasserstand und lässt sich einzeln füllen.": "岩が水槽を分けているとき、それぞれの部分に別々に水を入れられます。",
+ "Schwer ist leichter geworden": "「むずかしい」がやさしくなりました",
+ "Schwere Rätsel haben jetzt weniger Kabel und mehr leere Plätze. Schwerer als Mittel sind sie immer noch.": "「むずかしい」のパズルはケーブルが減り、空いた場所が増えました。それでも「ふつう」よりは難しいままです。",
  "Binär: Mittel und Schwer sind leichter": "バイナリ：「ふつう」と「むずかしい」がやさしくなりました",
  "Dass keine zwei Reihen gleich sind, brauchst du in Mittel höchstens zweimal. In Schwer kommt es öfter vor, dafür denkst du seltener weit voraus.": "「ふつう」では、「同じ並びは2つない」というルールを使うのは2回までです。「むずかしい」ではもっと使いますが、ずっと先まで考える場面は減りました。"
 }

@@ -54,7 +54,7 @@
  "<b>Tipp</b> macht einen guten nächsten Zug. Er kostet 30 Sekunden.": "<b>ヒント</b>は次の良い一手を打ちます。30秒加算されます。",
  "Wenige Kabel und viele leere Plätze. Oft reicht es, immer den besten nächsten Zug zu machen.": "ケーブルが少なく、空いた場所がたくさんあります。毎回一番良い手を選ぶだけで解けることも多いです。",
  "Mehr Kabel und weniger leere Plätze.": "ケーブルが増え、空いた場所が減ります。",
- "Viele Kabel und kaum leere Plätze. Du musst mehrere Züge vorausdenken.": "ケーブルが多く、空いた場所はほとんどありません。何手も先を読む必要があります。",
+ "Noch mehr Kabel und noch weniger leere Plätze. Du musst mehrere Züge vorausdenken.": "ケーブルがさらに増え、空いた場所はさらに減ります。何手も先を読む必要があります。",
  "Meist gibt es mehrere Lösungen, und jede zählt.": "たいてい解き方はいくつもあり、どれでも正解です。",
  "Kabelsalat": "からまり",
  "Ringe mit vier Schrauben sitzen fest. Du kannst sie weder verschieben noch tauschen, alle anderen müssen sich nach ihnen richten.": "4本のねじが付いたリングは固定されています。動かすことも入れ替えることもできないので、ほかのリングを合わせます。",

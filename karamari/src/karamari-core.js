@@ -5,8 +5,8 @@
 // moves: number of moves (Wenige Züge), free: no places, a position is a point [x,y] (Freihand), turn: squares of four places turn (Drehscheibe), path: the turns that mixed it
 const KS=(()=>{
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// Share of places taken and cables per ring
-const LV={leicht:{n:.5,m:1.1},mittel:{n:.62,m:1.25},schwer:{n:.75,m:1.4}};
+// Share of places taken and cables per ring. Schwer was .75 and 1.4, far too hard (Jo, 2026-12-30)
+const LV={leicht:{n:.5,m:1.1},mittel:{n:.62,m:1.25},schwer:{n:.66,m:1.3}};
 const zi=N=>N<=16?0:N<=25?1:N<=42?2:3,li=l=>l==="leicht"?0:l==="mittel"?1:2;
 const ROW=[1.2,1.27,1.17,1.12]; // rows are further apart than columns, so the board fills a phone
 const NEAR=.3,TOUCH=.24,CAB=.27; // a solution keeps NEAR between a cable and a foreign ring, in play only touching counts; CAB: half the width of a cabinet
@@ -81,13 +81,13 @@ function greedy(p,st,ms,ban){const T=Date.now()+ms,E=p.E,N=p.P.length,P=p.P,C=ne
 // Moves from st to the solution, as few as this solution needs: [ring, place]
 function plan(p,st){const s=st.slice(),out=[];for(let g=0;g<s.length*2;g++){const w=[...s.keys()].filter(v=>s[v]!==p.sol[v]);if(!w.length)break;const v=w.find(v=>!s.includes(p.sol[v]))??w[0];out.push([v,p.sol[v]]);const u=s.indexOf(p.sol[v]);if(u>=0)s[u]=s[v];s[v]=p.sol[v]}return out}
 // ---- Puzzle ----
-const FIX=[2,4,5,7],CABS=[2,4,6,9],MOV=[[2,3,3],[3,4,5],[4,5,7],[5,7,9]],TRN=[[3,4,6],[4,6,8],[6,9,12],[8,12,16]];
+const FIX=[2,4,5,7],CABS=[2,4,6,9],MOV=[[2,3,3],[3,4,5],[4,5,6],[5,7,8]],TRN=[[3,4,5],[4,6,7],[6,9,10],[8,12,14]];
 function once(mode,size,lv,R){const[w,h]=size,N=w*h,z=zi(N),l=li(lv),L=LV[lv],tiny=N<=9,{P,H}=places(w,h,R,mode==="dreh"),p={mode,size:[w,h],P,H};
   const nb=mode==="schrank"?tiny?2:CABS[z]:0;let n=Math.min(Math.round(N*L.n),N-nb-1);if(tiny)n=6;let m=Math.round(n*(mode==="eine"?1.75:L.m));if(mode==="farben")m=Math.round(n*1.05);
   const pl=P.map((_,i)=>i);for(let i=N;i>1;){const j=R()*i--|0;[pl[i],pl[j]]=[pl[j],pl[i]]}
   p.sol=pl.slice(0,n);if(nb)p.block=pl.slice(n,n+nb);const X=pos(p,p.sol),cab=(p.block||[]).map(q=>P[q]);
   p.E=cables(X,m,R,{cab,far:tiny?2.4:3.2});if(!p.E)return null;
-  if(mode==="farben"){const F=cables(X,Math.round(n*(.45+.15*l)),R,{cab,taken:p.E,loose:1,far:tiny?2.4:2.9});if(!F||!p.E.some(e=>F.some(f=>cross(X[e[0]],X[e[1]],X[f[0]],X[f[1]])))||planar(n,p.E.concat(F))&&l&&!tiny)return null;p.col=p.E.map(()=>0).concat(F.map(()=>1));p.E=p.E.concat(F)}
+  if(mode==="farben"){const F=cables(X,Math.round(n*[.45,.6,.67][l]),R,{cab,taken:p.E,loose:1,far:tiny?2.4:2.9});if(!F||!p.E.some(e=>F.some(f=>cross(X[e[0]],X[e[1]],X[f[0]],X[f[1]])))||planar(n,p.E.concat(F))&&l&&!tiny)return null;p.col=p.E.map(()=>0).concat(F.map(()=>1));p.E=p.E.concat(F)}
   if(mode==="kurz")p.max=+(Math.max(...p.E.map(([a,b])=>len(X[a],X[b])))+.02).toFixed(3);
   if(mode==="eine"){p.allow=1;const c=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(!p.E.some(e=>e[0]===a&&e[1]===b)&&len(X[a],X[b])<3.4){const q=Object.assign({},p,{E:p.E.concat([[a,b]])}),s=check(q,X);if(s.ok&&s.cr===1&&!X.some((r,i)=>i!==a&&i!==b&&dist(r,X[a],X[b])<NEAR)){
       // The crossing lies clearly between the rings
