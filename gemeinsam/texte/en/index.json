@@ -221,8 +221,12 @@
  "Beginnen##Buch": "Start",
  "Statistik gegen {name} löschen": "Delete statistics vs. {name}",
  "Statistik gegen {name} löschen?": "Delete statistics vs. {name}?",
- "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "Your head to head is deleted and {name} disappears from your statistics. Your own places and wins stay.",
- "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "If you play together again, the comparison starts afresh at 0 : 0.",
  "Behalten": "Keep",
- "Statistik gegen {name} gelöscht": "Statistics vs. {name} deleted"
+ "Das wird gelöscht": "This is deleted",
+ "Euer direkter Vergleich aus {c}, Stand {a} : {b}. {name} erscheint nirgends mehr in deiner Statistik.": "Your head to head from {c}, score {a} : {b}. {name} no longer appears anywhere in your statistics.",
+ "Das bleibt": "This stays",
+ "Deine eigenen Plätze, Siege und Spiele und die Vergleiche mit allen anderen.": "Your own places, wins and games, and the comparisons with everyone else.",
+ "Wenn ihr wieder spielt": "If you play again",
+ "Mit der nächsten gemeinsamen Challenge beginnt der Vergleich neu bei 0 : 0.": "With your next challenge together the comparison starts afresh at 0 : 0.",
+ "Das lässt sich nicht rückgängig machen.": "This cannot be undone."
 }

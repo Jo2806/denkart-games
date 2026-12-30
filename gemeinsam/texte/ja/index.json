@@ -212,8 +212,12 @@
  "Beginnen##Buch": "始める",
  "Statistik gegen {name} löschen": "{name}さんとの統計を削除",
  "Statistik gegen {name} löschen?": "{name}さんとの統計を削除しますか？",
- "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "直接対決の記録が削除され、{name}さんは統計に表示されなくなります。自分の順位と勝利数はそのまま残ります。",
- "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "また一緒にプレイすると、対決は0 : 0から始まります。",
  "Behalten": "残す",
- "Statistik gegen {name} gelöscht": "{name}さんとの統計を削除しました"
+ "Das wird gelöscht": "削除されるもの",
+ "Euer direkter Vergleich aus {c}, Stand {a} : {b}. {name} erscheint nirgends mehr in deiner Statistik.": "{c}の直接対決（{a} : {b}）。{name}さんは統計のどこにも表示されなくなります。",
+ "Das bleibt": "残るもの",
+ "Deine eigenen Plätze, Siege und Spiele und die Vergleiche mit allen anderen.": "自分の順位、勝利数、ゲームの記録と、ほかの全員との対決。",
+ "Wenn ihr wieder spielt": "また一緒にプレイすると",
+ "Mit der nächsten gemeinsamen Challenge beginnt der Vergleich neu bei 0 : 0.": "次に一緒に参加するチャレンジから、対決は0 : 0で新しく始まります。",
+ "Das lässt sich nicht rückgängig machen.": "この操作は元に戻せません。"
 }

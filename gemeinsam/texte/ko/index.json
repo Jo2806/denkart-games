@@ -212,8 +212,12 @@
  "Beginnen##Buch": "시작",
  "Statistik gegen {name} löschen": "{name}님과의 통계 삭제",
  "Statistik gegen {name} löschen?": "{name}님과의 통계를 삭제할까요?",
- "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "맞대결 기록이 삭제되고 {name}님이 통계에서 사라집니다. 내 순위와 승리는 그대로 남습니다.",
- "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "다시 함께 플레이하면 맞대결은 0 : 0부터 새로 시작합니다.",
  "Behalten": "유지",
- "Statistik gegen {name} gelöscht": "{name}님과의 통계를 삭제했습니다"
+ "Das wird gelöscht": "삭제되는 것",
+ "Euer direkter Vergleich aus {c}, Stand {a} : {b}. {name} erscheint nirgends mehr in deiner Statistik.": "{c}의 맞대결 기록({a} : {b}). {name}님은 통계 어디에도 더 이상 나오지 않습니다.",
+ "Das bleibt": "남는 것",
+ "Deine eigenen Plätze, Siege und Spiele und die Vergleiche mit allen anderen.": "내 순위, 승리, 게임 기록과 다른 모든 사람과의 맞대결.",
+ "Wenn ihr wieder spielt": "다시 함께 플레이하면",
+ "Mit der nächsten gemeinsamen Challenge beginnt der Vergleich neu bei 0 : 0.": "다음에 함께하는 챌린지부터 맞대결이 0 : 0에서 새로 시작합니다.",
+ "Das lässt sich nicht rückgängig machen.": "이 작업은 되돌릴 수 없습니다."
 }
