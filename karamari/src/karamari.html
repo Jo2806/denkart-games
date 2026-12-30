@@ -1991,15 +1991,18 @@ const cells=s=>q(s).map(e=>({e,...box(e)})),by=(L,f)=>[...L].sort((a,b)=>f(a)-f(
 // A wave: every part hops once, w(part) from 0 to 1 says when. both: two animations at the same time
 const wave=(I,w,o)=>{const D=o.span||1200,L=o.len||520;return{d:D+L+(o.rest||250),f(t){for(const i of I){const u=(t-w(i)*D)/L;o.f(i,cl(u),u)}}}};
 const both=(...M)=>s=>{const L=M.map(m=>m(s));return{d:Math.max(...L.map(a=>a.d)),f(t){L.forEach(a=>t<a.d&&a.f(t))}}};
-// Kabelsalat: light runs from the ring at the bottom through all cables, and every ring it reaches hops and glows
-const make=()=>{const f=map(E.B.querySelector("svg")),pts=now().map(p=>f((p[0]+PAD)*CS,(p[1]+PAD)*CS)),n=pts.length,t=Array(n).fill(-1),ed=[];
-  // Parts without a connection start by themselves
-  for(;;){let s=-1;pts.forEach((p,i)=>{if(t[i]<0&&(s<0||p[1]>pts[s][1]))s=i});if(s<0)break;t[s]=0;const Q=[s];while(Q.length){const a=Q.shift();P.E.forEach(e=>{const b=e[0]===a?e[1]:e[1]===a?e[0]:-1;if(b>=0&&t[b]<0){t[b]=t[a]+1;Q.push(b)}})}}
-  P.E.forEach(([a,b])=>{if(t[a]>t[b])[a,b]=[b,a];ed.push({t:t[a],p:poly([pts[a],pts[b]]),v:P.col?P.col[ed.length]:0})});
-  const m=Math.max(...t),D=Math.min(260,1900/(m+1)),R=q("circle.rgf").map(e=>{const b=box(e);let i=0,d=1e9;pts.forEach((p,j)=>{const w=Math.hypot(p[0]-b.cx,p[1]-b.cy);if(w<d){d=w;i=j}});return{g:W(e),i}});
-  const end=(m+1)*D;return{d:end+1100,f(T){
-    ed.forEach(e=>{const u=T/D-e.t;if(u<=0||u>=2.4)return;const L=e.p.n,w=cl(u)*L,a=cl(2.4-u);line(e.p.cut(cl(u-.8)*L,w),K.l?6:4.5,a,K.l?K.h:WH);if(u<1)glow(...e.p.at(w),12,.8)});
-    const all=bump((T-end)/700);R.forEach(({g,i})=>{const h=Math.max(bump((T-t[i]*D)/480),all*.8);mv(g,{s:1+.45*h});glow(...pts[i],CS*.7,h*.75)})}}};
+// Kabelsalat: "Knoten platzt auf" (Jo, 2026-12-30, no. 4 of 5): everything pulls together into a tangle once more and springs apart, smooth and untangled.
+// The cables and rings of the board are hidden meanwhile and drawn on the canvas. Rings that are screwed down stay where they are
+const make=o=>{const f=map(E.B.querySelector("svg")),U=CS,pts=now().map(p=>f((p[0]+PAD)*U,(p[1]+PAD)*U)),fx=new Set(P.fix||[]),col=i=>P.col&&P.col[i]?E.css("--vl"):K.g;let z=11;const rn=()=>(z=z*16807%2147483647)/2147483647;
+  q("line.kb,circle.rgf,circle.hal,.one").forEach(e=>op(e,0));
+  // The tangle: more room for more rings
+  const S=U*.95*Math.sqrt(Math.max(1,pts.length/16)),C=pts.map(()=>{const w=rn()*PI2,r=Math.sqrt(rn())*S;return[o.cx+Math.cos(w)*r,o.cy+Math.sin(w)*r]}),T1=800,T2=1250;
+  return{d:3000,f(t){const p=pts.map((a,i)=>{if(fx.has(i))return a;if(t<T1){const u=io(t/T1);return[mix(a[0],C[i][0],u),mix(a[1],C[i][1],u)]}
+      if(t<T2){const s=(t-T1)/(T2-T1)*U*.05;return[C[i][0]+Math.sin(t/17+i*2)*s,C[i][1]+Math.cos(t/15+i*3)*s]}
+      const u=(t-T2)/1000,e=1-Math.exp(-10*u)*Math.cos(11*u);return[mix(C[i][0],a[0],e),mix(C[i][1],a[1],e)]});
+    glow(o.cx,o.cy,S*2.3,bump((t-T1+250)/950)*.55);const v=(t-T2)/650;if(v>0&&v<1)ring(o.cx,o.cy,out(v)*Math.max(o.w,o.h)*.5,U*.12,(1-v)*.45);
+    P.E.forEach(([a,c],i)=>line([p[a],p[c]],.062*U,1,col(i)));
+    p.forEach((a,i)=>{const h=bump((t-T2-150)/600),s=U*(1+.15*h);dot(a[0],a[1],.3*s,.22,K.g);dot(a[0],a[1],.22*s,1,K.g);glow(...a,U*.55,h*.5)})}}};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;
