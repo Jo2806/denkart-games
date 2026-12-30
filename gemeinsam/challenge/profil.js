@@ -19,7 +19,7 @@
   function profil(){keep(...load());let ren="",gre="",own=false,D={};const close=()=>{shut();usr();$("usr").focus({preventScroll:true})},
       // The two tiles (Jo's choice A with number 2 of profil-9): small charts, a gold disc with an arrow says that they open
       stat=()=>{const a=played(),s=sums(),pl=i=>s.pl[i]||0,mx=Math.max(1,...a.W),pm=Math.max(1,pl(1),pl(2),pl(3)),n=s.L.length,t=(k,h,g,v,u)=>'<button class="pst" data-c="'+k+'"><span class="psh"><em>'+h+'</em><i>'+S('<path d="M9.5 6l6 6-6 6"/>',17,2.8)+'</i></span><span class="psg" aria-hidden="true">'+g+"</span><b>"+xN(v)+"</b><small>"+u+"</small></button>";
-        return"<h5>"+$t("Meine Statistiken")+'</h5><div class="ps2">'+t("sg",$t("Alle Rätsel"),a.W.map(v=>'<s style="height:'+Math.max(3,26*v/mx)+'px"'+(v?"":' class="z"')+"></s>").join(""),a.n,$t("gespielt##Statistik"))
+        return"<h5>"+$t("Meine Statistiken")+'</h5><div class="ps2">'+t("sg",$t("Meine Rätsel"),a.W.map(v=>'<s style="height:'+Math.max(3,26*v/mx)+'px"'+(v?"":' class="z"')+"></s>").join(""),a.n,$t("gespielt##Statistik"))
           +t("sc",$t("Challenges"),[2,1,3].map(i=>'<s class="x'+i+'" style="width:17px;height:'+Math.max(4,26*pl(i)/pm)+'px"></s>').join(""),n?pl(1):0,n?$t("von {n} gewonnen",{n:xN(n)}):$t("gespielt##Statistik"))+"</div>"},
       T=$t("Mein Profil"),i=T.lastIndexOf(" ")+1,
       head=()=>{const n=ls.get("ch-name")||"";return'<button class="pfb" data-c="pic" aria-label="'+(myAv()?$t("Bild ändern"):$t("Bild auswählen"))+'">'+(myAv()?face(myAv(),n,88):'<span class="cav" style="--w:88px">'+S(I.usr,46,1.5)+"</span>")+'<i class="pfpen">'+S(PEN,15,2.2)+"</i></button>"
