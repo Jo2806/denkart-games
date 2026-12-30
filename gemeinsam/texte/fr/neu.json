@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "Quatre nouveaux jeux",
+ "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "Niveau d’eau, Tourne et somme, Méli-mélo et Binaire sont là, chacun avec dix variantes. Chemin numéroté fait maintenant partie du groupe Logique.",
  "Anthrazit ist wieder das Standard-Theme": "Anthracite redevient le thème par défaut",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "Tout s’affiche de nouveau comme avant. Titane et les autres thèmes restent disponibles dans les réglages.",
  "Challenge mit allen Spielen": "Des défis dans tous les jeux",
@@ -810,6 +812,14 @@
  "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "« Continuer ou recommencer ? » n’apparaît plus que si tu étais déjà arrivé à « Pages » avec un livre. Un 1 près de « Imprimer » signifie qu’un livre terminé t’attend encore. Une fois imprimé, enregistré ou partagé, tu peux le rouvrir en bas à gauche.",
  "Rätselbücher starten frisch": "Les livres de jeux repartent de zéro",
  "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "Les livres de jeux créés jusqu’ici ont été réinitialisés une seule fois. Les meilleurs temps, les statistiques et les réglages sont conservés.",
+ "Drehsummen ist da": "Tourne et somme est là",
+ "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "Tourne les tuiles jusqu’à ce que les nombres qui se touchent fassent 10 partout. Dix variantes, quatre tailles, trois niveaux.",
+ "Das Spiel „Binär“ ist da": "Le jeu « Binaire » est là",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "Remplis la grille avec des 0 et des 1, sans trois chiffres identiques à la suite ni deux rangées identiques. Dix variantes, quatre tailles, trois niveaux.",
+ "Kabelsalat ist da": "Méli-mélo est là",
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Déplace les anneaux jusqu’à ce que plus aucun câble ne se croise. Dix variantes, quatre tailles, trois niveaux.",
+ "Das Spiel „Wasserstand“ ist da": "Le jeu « Niveau d’eau » est là",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "Remplis des bassins d’eau jusqu’à ce que chaque nombre au bord soit juste. Dix variantes, quatre tailles, trois niveaux.",
  "Statistik gegen einen Mitspieler löschen": "Supprimer les statistiques contre un adversaire",
  "Ganz unten auf der Seite „Du gegen …“ kannst du euren Vergleich löschen. Deine eigenen Plätze und Siege bleiben.": "Tout en bas de la page « Toi contre … », tu peux supprimer votre comparaison. Tes places et tes victoires restent."
 }

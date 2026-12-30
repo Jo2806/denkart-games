@@ -33,7 +33,11 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'shiki': ['classic', '-tag', 'streng', 'ultra', 'zwei', 'vier', '-zeit', 'groesser', 'nebel', 'zaehlen', 'beide', 'klammer', 'quadrat', 'flunker', '-hinter', 'letzte', 'rueck', 'doppelflunker', '-hinterhalt'],
          'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two', 'grosswaben', 'wabenpaar', 'gehege'],
          'tentai': ['classic', 'daily', 'loch', 'planet', 'gurt', 'groesse', 'farbe', 'paar', 'waben', 'achse'],
-         'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel']}
+         'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel'],
+         'suiso': ['classic', 'daily', 'verdeckt', 'daneben', 'fels', 'halb', 'dampf', 'oel', 'rohr', 'waben'],
+         'kaiten': ['classic', 'daily', 'summe', 'mal', 'gleich', 'zwei', 'randlos', 'hex', 'joker', 'paar'],
+         'karamari': ['classic', 'daily', 'fest', 'zuege', 'kurz', 'farben', 'schrank', 'frei', 'dreh', 'eine'],
+         'takuzu': ['classic', 'daily', 'gleich', 'gatter', 'rechnen', 'wechsel', 'randlos', 'bloecke', 'fehler', 'waben']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics, only on the start page
 CA, CB = '/* ---- Challenge (Jo', '/* ---- End of the challenge ---- */\n'

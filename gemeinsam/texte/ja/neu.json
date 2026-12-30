@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "新しいゲームが4つ",
+ "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "「水槽」「回転たし算」「からまり」「バイナリ」が加わりました。それぞれ10種類あります。「数字の道」は「論理」のグループに移りました。",
  "Anthrazit ist wieder das Standard-Theme": "標準テーマがチャコールに戻りました",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "すべてが以前の見た目に戻りました。チタンなどほかのテーマは、引き続き設定で選べます。",
  "Challenge mit allen Spielen": "すべてのゲームでチャレンジ",
@@ -810,6 +812,14 @@
  "„Weitermachen oder neu beginnen?“ kommt nur noch, wenn du bei einem Rätselbuch schon bei „Seiten“ warst. Eine 1 bei „Drucken“ heißt: Ein fertiges Buch wartet noch. Hast du es gedruckt, gespeichert oder geteilt, öffnest du es unten links wieder.": "「続けますか、新しく始めますか？」は、パズルブックで「ページ」まで進んだときだけ表示されます。「印刷」の1は、完成した本がまだ待っているしるしです。印刷、保存、共有をしたあとは、左下からもう一度開けます。",
  "Rätselbücher starten frisch": "パズルブックが新しいスタートに",
  "Bisher angelegte Rätselbücher sind einmalig zurückgesetzt. Bestzeiten, Statistik und Einstellungen bleiben.": "これまでに作ったパズルブックを一度だけリセットしました。ベストタイム、統計、設定はそのままです。",
+ "Drehsummen ist da": "「回転たし算」登場",
+ "Drehe die Kacheln, bis sich berührende Zahlen überall zusammen 10 ergeben. Zehn Spielvarianten, vier Größen, drei Stufen.": "タイルを回して、隣り合う数字の合計をすべて10にします。10種類の遊び方、4つのサイズ、3つの難易度。",
+ "Das Spiel „Binär“ ist da": "新しいゲーム「バイナリ」",
+ "Fülle das Raster mit 0 und 1, ohne dass drei gleiche nebeneinander stehen oder zwei Reihen gleich sind. Zehn Spielvarianten, vier Größen, drei Stufen.": "盤面を0と1で埋めます。同じ数字を3つ続けたり、同じ並びを2つ作ったりしてはいけません。10種類のルール、4つのサイズ、3つの難易度。",
+ "Kabelsalat ist da": "からまりが登場",
+ "Verschiebe die Ringe, bis sich kein Kabel mehr kreuzt. Zehn Spielvarianten, vier Größen, drei Stufen.": "ケーブルが交差しなくなるまでリングを動かします。10種類のルール、4つのサイズ、3つの難易度。",
+ "Das Spiel „Wasserstand“ ist da": "新しいゲーム「水槽」",
+ "Fülle Becken mit Wasser, bis jede Zahl am Rand stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "端の数字がすべて合うように、水槽に水を入れます。10種類のルール、4つのサイズ、3つの難易度。",
  "Statistik gegen einen Mitspieler löschen": "相手ごとの統計を削除",
  "Ganz unten auf der Seite „Du gegen …“ kannst du euren Vergleich löschen. Deine eigenen Plätze und Siege bleiben.": "「あなた 対 …」のページのいちばん下で、対決の記録を削除できます。自分の順位と勝利数はそのまま残ります。"
 }

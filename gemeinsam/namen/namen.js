@@ -14,7 +14,9 @@ const DKN=(()=>{const CUR="CUR_",L={
   kagami:["Kaga|mi","Spie|gel","Mir|rors","Espe|jos","Mi|roirs","鏡|と光","거|울"],meirei:["Mei|rei","Robo|ter","Ro|bot","Ro|bot","Ro|bot","ロ|ボット","로|봇"],
   tentai:["Ten|tai","Gala|xien","Gala|xies","Gala|xias","Gala|xies","銀|河","은|하"],gattai:["Gat|tai","Ver|schmelzen","Mer|ge","Fu|sión","Fu|sion","合|体","합치|기"],
   kakurasu:["Kaku|rasu","Ge|wichte","Wei|ghts","Pe|sas","Po|ids","おも|り","무게|추"],to:["T|ō","Zehner|paare","Ten |Pairs","Parejas |de diez","Paires |de dix","10の|ペア","10 |만들기"],
-  paketto:["Pa|ketto","Daten|pakete","Pack|ets","Paque|tes","Pa|quets","パ|ケット","패|킷"],bitto:["Bit|to","Bit|muster","Bit |Pattern","Patrón |de bits","Motif |de bits","ビット|模様","비트 |패턴"]
+  paketto:["Pa|ketto","Daten|pakete","Pack|ets","Paque|tes","Pa|quets","パ|ケット","패|킷"],bitto:["Bit|to","Bit|muster","Bit |Pattern","Patrón |de bits","Motif |de bits","ビット|模様","비트 |패턴"],
+  suiso:["Sui|sō","Wasser|stand","Water |Level","Nivel |de agua","Niveau |d’eau","水|槽","수|조"],kaiten:["Kai|ten","Dreh|summen","Spin |Sums","Gira |y suma","Tourne |et somme","回転|たし算","회전 |덧셈"],
+  karamari:["Kara|mari","Kabel|salat","Un|tangle","Enre|dos","Méli|-mélo","から|まり","엉킨 |선"],takuzu:["Taku|zu","Bi|när","Bi|nary","Bi|nario","Bi|naire","バイ|ナリ","이|진수"]
 };
 const LI=["de","en","es","fr","ja","ko"].indexOf(TXT.lang)+1||1;
 // An app in Japanese has only its own names, there is no second choice

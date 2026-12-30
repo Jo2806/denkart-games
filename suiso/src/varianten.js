@@ -1,0 +1,118 @@
+// ---- Game types and drawing of the board ----
+// n: name, d: short line in the list, r: rule at the top of the help
+const MD={
+  classic:{n:$t("Klassisch"),d:$t("Becken füllen, bis alle Zahlen stimmen"),r:""},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  verdeckt:{n:$t("Verdeckte Zahlen"),d:$t("Einige Zahlen am Rand fehlen"),r:$t("Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.")},
+  daneben:{n:$t("Knapp daneben"),d:$t("Jede Zahl liegt um genau 1 daneben"),r:$t("Keine Zahl am Rand stimmt. In Wirklichkeit ist es immer genau ein nasses Feld mehr oder eines weniger. Bei einer 4 sind also 3 oder 5 Felder nass.")},
+  fels:{n:$t("Felsen"),d:$t("Auf Felsen passt kein Wasser"),r:$t("In manchen Feldern liegt ein Fels. Dort passt kein Wasser hin, und das Feld zählt nie mit. Das Wasser daneben steht trotzdem überall gleich hoch.")},
+  halb:{n:$t("Halbvoll"),d:$t("Wasser kann auch halbe Felder füllen"),r:$t("Das Wasser kann auch auf halber Höhe eines Feldes stehen. Ein halb volles Feld zählt ½. Tippe auf die Oberfläche, und das Wasser sinkt um ein halbes Feld.")},
+  dampf:{n:$t("Dampf"),d:$t("In manchen Becken steigt Dampf auf"),r:$t("In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er sammelt sich oben und füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen.")},
+  oel:{n:$t("Öl und Wasser"),d:$t("Öl schwimmt oben und hat eigene Zahlen"),r:$t("In jedem Becken kann unten Wasser und darüber Öl stehen. Beides wird getrennt gezählt: Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl.")},
+  rohr:{n:$t("Rohre"),d:$t("Verbundene Becken stehen gleich hoch"),r:$t("Ein Rohr verbindet zwei Becken. In beiden steht das Wasser gleich hoch, soweit ihre Wände reichen.")},
+  waben:{n:$t("Waben"),d:$t("Sechsecke mit Zahlen in drei Richtungen"),r:$t("Die Felder sind Sechsecke. Die Zahlen links gelten für die waagerechten Reihen, die Zahlen rechts für die beiden schrägen Richtungen. Der kleine Strich zeigt, wohin die Reihe läuft. Bei einem Fragezeichen fehlt die Zahl.")}};
+// Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
+const GRP=[[$t("Original"),["classic","daily"]],[$t("Andere Zahlen"),["verdeckt","daneben"]],[$t("Im Becken"),["fels","halb"]],[$t("Nicht nur Wasser"),["dampf","oel"]],[$t("Ganz anders"),["rohr","waben"]]],MDK=GRP.flatMap(g=>g[1]);
+const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
+const SZ={klein:{n:$t("Klein"),w:6},mittel:{n:$t("Mittel##Größe"),w:8},gross:{n:$t("Groß"),w:10},mega:{n:$t("Mega"),w:12}},SZK=["klein","mittel","gross","mega"];
+// Waben: length of a side, the board has 3n(n-1)+1 cells
+const szN=(m,z)=>m==="waben"?SZK.indexOf(z)+3:SZ[z].w,cellsN=n=>3*n*(n-1)+1,szTx=(m,z)=>m==="waben"?String(cellsN(szN(m,z))):SZ[z].w+"×"+SZ[z].w;
+const dimTx=p=>p.mode==="waben"?$t("{n} Waben",{n:cellsN(p.n)}):p.n+"×"+p.n;
+// ---- State ----
+// Three numbers per variable (a tank, or two joined by a pipe): x = last row with crosses, o = first row with oil, w = first row with water.
+// Rows count from the dry end of the tank: from the top, with steam from the bottom. o = w: no oil; w ends in .5: that row is half full. So the water is always level
+const vH=v=>v.y1-v.y0+1,eOf=(v,y)=>v.gas?v.y1-y:y-v.y0,st0=p=>p.V.flatMap(v=>[-1,vH(v),vH(v)]);
+// What the player sees in a cell: null open, 0 dry, 1 half full, 2 full, 3 oil; undefined on a rock
+function valOf(p,st,i){if(p.rock.has(i))return;const k=p.own[i]*3,e=eOf(p.V[p.own[i]],p.C[i].y),w=st[k+2];return e>=w?2:e+.5===w?1:e>=st[k+1]&&p.mode==="oel"?3:e<=st[k]?0:null}
+const valsOf=(p,st)=>p.C.map((_,i)=>valOf(p,st,i)),wetV=v=>v===1||v===2;
+// The solution as a state, crosses included
+const solSt=p=>p.V.flatMap((v,k)=>{const H=vH(v);let o=H,w=H;for(const c of v.c){const e=eOf(v,p.C[c].y),x=p.sol[c];if(x===3)o=Math.min(o,e);if(x===2)w=Math.min(w,e)}for(const c of v.c)if(p.sol[c]===1)w=eOf(v,p.C[c].y)+.5;o=Math.min(o,w);return[Math.floor(o)-1,o,w]});
+// Sum of a line as entered: k = 1 oil, else water and steam; in units of ½
+const sumL=(l,val,k)=>l.c.reduce((a,c)=>a+(k?val[c]===3?2:0:val[c]===3?0:val[c]||0),0);
+// The numbers of a line: [k, what is shown], none when hidden
+const numsOf=(p,l)=>l.hid?[]:p.mode==="oel"?[[0,l.s&63],[1,l.s>>6]]:[[0,l.lie?l.s0:l.s]];
+// Reached: the sum fits. In "Knapp daneben" one more or less, but not before something is entered there. over: too much for sure
+const okN=(l,q,s,val)=>l.lie?Math.abs(q-s)===2&&(q>0||l.c.every(c=>val[c]!==null)):q===s,overN=(l,q,s)=>q>s+(l.lie?2:0);
+const half=q=>q%2?(q>1?q>>1:"")+"½":String(q/2);
+// ---- Drawing ----
+// Everything in units of a cell. hd: space for the numbers at the edge
+let uid=0;const wf=x=>(+x).toFixed(3),TX=(x,y,t,s,c,e)=>'<text x="'+wf(x)+'" y="'+wf(y+s*.355)+'" font-size="'+wf(s)+'" fill="'+c+'" '+(e||"")+">"+t+"</text>";
+function geo(p,bare){const n=p.n;if(p.mode==="waben"){const w=2*n-1,k=bare?0:.85;return{hx:1,ox:k,oy:bare?0:.8,W:w+(bare?0:k+.42),H:(w-1)*.866+1.155+(bare?0:1.62)}}
+  const hd=bare?0:p.mode==="oel"?1.5:.94,w=Math.max(...p.C.map(c=>c.x))+1,h=Math.max(...p.C.map(c=>c.y))+1;return{ox:hd,oy:hd,W:w+hd+(bare?0:.06),H:h+hd+(bare?0:.06)}}
+const dimOf=p=>{const g=p.g0||(p.g0=geo(p));return[g.W,g.H]};
+// Left upper corner of a cell
+const cellXY=(p,i,g)=>{g=g||p.g0||(p.g0=geo(p));const c=p.C[i];return g.hx?[g.ox+c.x/2,g.oy+c.y*.866]:[g.ox+c.x,g.oy+c.y]};
+// Water of one tank as one shape: a light tint that fades only a little towards the bottom (Jo, 2026-12-30), below a wavy surface. cs: [{x, y, h: height of the surface in the cell, top}]
+const TINT=d=>.34-.1*Math.min(1,d/5);
+function pool(cs,hx,col,cl,mini){const id="wg"+(++uid),y0=Math.min(...cs.map(c=>c.y));let d="",w="";
+  for(const{x,y,h,top}of cs){const X=wf(x),b=hx?"V"+wf(y+.866)+"L"+wf(x+.5)+" "+wf(y+1.1547)+"L"+X+" "+wf(y+.866)+"Z":"V"+wf(y+1.002)+"H"+X+"Z";
+    if(top){const q="M"+X+" "+wf(y+h)+"q.25-.11 .5 0t.5 0";d+=q+b;w+=q}else d+=hx?"M"+X+" "+wf(y+.2887)+"L"+wf(x+.5)+" "+wf(y)+"L"+wf(x+1)+" "+wf(y+.2887)+b:"M"+X+" "+wf(y-.002)+"h1.002"+b}
+  return'<g class="'+cl+'"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+wf(y0)+'" y2="'+wf(y0+5)+'">'+[0,1,2,3,4,5].map(i=>'<stop offset="'+i/5+'" stop-color="'+col+'" stop-opacity="'+wf(TINT(i))+'"/>').join("")+'</linearGradient><path d="'+d+'" fill="url(#'+id+')"/><path d="'+w+'" fill="none" stroke="'+col+'" stroke-width="'+(mini?.11:.075)+'"/></g>'}
+// Oil: bubbles on top of its tint, so the colour is not the only difference
+const oilB=(x,y,top,m)=>(top?[[.28,.56,.06],[.7,.66,.08],[.4,.84,.05]]:[[.68,.18,.055],[.28,.36,.075],[.72,.58,.065],[.35,.8,.055]]).map(([a,b,r])=>'<circle cx="'+wf(x+a)+'" cy="'+wf(y+b)+'" r="'+r*(m?1.2:1)+'" fill="none" stroke="var(--wso)" stroke-width="'+(m?.06:.04)+'"/>').join("");
+// Steam: curls that rise; low = this is its lower edge
+function steam(x,y,low,m){const F=m?1.5:1;let s="";for(const a of[.27,.5,.73])s+='<path d="M'+wf(x+a)+" "+wf(y+(low?.72:.9))+"q-.12-"+(low?.13:.17)+" 0-"+(low?.26:.34)+"t0-"+(low?.26:.34)+'" fill="none" stroke="var(--wst)" stroke-width="'+.045*F+'" stroke-linecap="round" opacity=".8"/>';
+  return'<g class="wsS">'+(low?s+'<path d="M'+wf(x+.04)+" "+wf(y+.86)+'h.92" stroke="var(--wst)" stroke-width="'+.07*F+'" stroke-dasharray=".12 .078"/>':s)+"</g>"}
+const X_=(x,y,k=1)=>'<path d="M'+wf(x-.14*k)+" "+wf(y-.14*k)+"l"+.28*k+" "+.28*k+"m0-"+.28*k+"l-"+.28*k+" "+.28*k+'" stroke="var(--wsx)" stroke-width=".06" stroke-linecap="round" fill="none"/>';
+const stone=(x,y)=>'<g transform="translate('+wf(x)+" "+wf(y)+')"><path d="M.14 .72Q.1 .5 .24 .34T.55 .16Q.78 .18 .86 .44T.8 .8Q.5 .9 .2 .84Q.15 .8 .14 .72Z" fill="var(--wsr)" stroke="var(--wsh)" stroke-width=".04"/><path d="M.32 .42Q.42 .3 .56 .3M.62 .52l.1 .14" fill="none" stroke="var(--wsh)" stroke-width=".04" stroke-linecap="round"/></g>';
+const SQE=[[1,0,1,1],[0,0,0,1],[0,1,1,1],[0,0,1,0]],HXE=[[1,.2887,1,.866],[0,.2887,0,.866],[1,.866,.5,1.1547],[0,.866,.5,1.1547],[.5,0,1,.2887],[.5,0,0,.2887]],HX6="M.5 0L1 .2887V.866L.5 1.1547L0 .866V.2887Z";
+// Where the number of a line stands: its place, and the direction in which its line runs into the board
+function edgeOf(p,l){const g=p.g0||(p.g0=geo(p)),C=p.C;if(!g.hx)return l.k==="r"?[g.ox-.44,g.oy+C[l.c[0]].y+.5,1,0]:[g.ox+C[l.c[0]].x+.5,g.oy-.44,0,1];
+  const c=l.c.reduce((a,b)=>l.k==="r"?C[b].x<C[a].x?b:a:l.k==="d"===C[b].y>C[a].y?b:a),[x,y]=cellXY(p,c);return l.k==="r"?[x-.42,y+.577,1,0]:l.k==="d"?[x+.98,y+1.41,-.5,-.866]:[x+.98,y-.256,-.5,.866]}
+// val: what every cell shows (valsOf). opt: mini, bare = without numbers, won, u = px per cell, err / hin: sets of cells (wrong, just set by a hint), sel {i, k}: line whose number was tapped, an: water rises at the start
+function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?geo(p,1):p.g0||(p.g0=geo(p)),hx=g.hx,C=p.C,done=opt.won,S=[],xy=i=>cellXY(p,i,g);let s="",wl="",over="";
+  const has=(t,y,q)=>p.T[t].c.some(i=>C[i].y===y&&q(val[i]));
+  if(hx)C.forEach((c,i)=>{const[x,y]=xy(i);s+='<path d="'+HX6+'" transform="translate('+wf(x)+" "+wf(y)+')" fill="none" stroke="var(--wsg)" stroke-width="'+(mini?.05:.03)+'"/>'});
+  else{const w=g.W-g.ox-(bare?0:.06),h=g.H-g.oy-(bare?0:.06);let d="";for(let a=1;a<w;a++)d+="M"+(g.ox+a)+" "+g.oy+"v"+h;for(let a=1;a<h;a++)d+="M"+g.ox+" "+(g.oy+a)+"h"+w;s+='<path d="'+d+'" stroke="var(--wsg)" stroke-width="'+(mini?.05:.028)+'"/>'}
+  const A={},O={};C.forEach((c,i)=>{const[x,y]=xy(i),v=val[i],t=p.T[c.t],cy=y+(hx?.577:.5);
+    if(p.rock.has(i))s+=stone(x,y);
+    else if(t.gas){if(v===2)s+=steam(x,y,!has(c.t,c.y+1,z=>z===2),mini);else if(!mini&&c.y===t.y0&&!t.c.some(j=>C[j].y===c.y&&C[j].x<c.x))s+='<path d="M'+wf(x+.2)+" "+wf(y+.4)+'v-.22m-.09 .09l.09-.09l.09 .09" fill="none" stroke="var(--wst)" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>'}
+    else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV)});
+    else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top});over+=oilB(x,y,top,mini)}
+    if(v===0&&!done&&!mini)over+=X_(x+.5,cy);
+    c.n.forEach((q,k)=>{if(q!=null&&(C[q].t===c.t||q<i))return;const e=(hx?HXE:SQE)[k];wl+="M"+wf(x+e[0])+" "+wf(y+e[1])+"L"+wf(x+e[2])+" "+wf(y+e[3])});
+    if(opt.hin&&opt.hin.has(i))S.push('<rect class="ahi" x="'+wf(x+.08)+'" y="'+wf(cy-.42)+'" width=".84" height=".84" rx=".18" stroke-width=".05"/>');
+    if(opt.err&&opt.err.has(i))S.push('<rect class="aer" x="'+wf(x+.1)+'" y="'+wf(cy-.4)+'" width=".8" height=".8" rx=".18" stroke-width=".06"/>')});
+  let q=0;for(const k in O)s+=pool(O[k],hx,"var(--wso)","wsO",mini);for(const k in A)s+=pool(A[k],hx,"var(--wa)","wsW"+(opt.an?' an" style="--w:'+(.2+q++*.18).toFixed(2)+"s":""),mini);
+  s+=over+'<path d="'+wl+'" fill="none" stroke="var(--wsl)" stroke-width="'+(mini?.13:.075)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  (p.X.pipe||[]).forEach(([a,b])=>{const[x,y]=xy(Math.max(a,b)),k=mini?1.35:1;s+='<g transform="translate('+wf(x)+" "+wf(y+.68)+") scale("+k+')"><rect x="-.24" y="-.13" width=".48" height=".26" fill="var(--wsk)"/>'+(wetV(val[a])&&wetV(val[b])?'<path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0V.13H-.24Z" fill="var(--wa)" fill-opacity=".34"/><path d="M-.24-.02q.06-.05 .12 0t.12 0t.12 0t.12 0" fill="none" stroke="var(--wa)" stroke-width=".05"/>':"")+'<path d="M-.24-.13H.24M-.24 .13H.24" stroke="var(--wsl)" stroke-width=".06"/><path d="M-.25-.19V.19M.25-.19V.19" stroke="var(--wsl)" stroke-width=".085" stroke-linecap="round"/></g>'});
+  s+=S.join("");
+  if(!bare){const sel=opt.sel,two=p.mode==="oel";
+    if(sel){const l=p.L[sel.i];if(hx){const q=l.c.map(i=>xy(i)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]),a=q[0],b=q[q.length-1];s+='<path d="M'+wf(a[0]+.5)+" "+wf(a[1]+.577)+"L"+wf(b[0]+.5)+" "+wf(b[1]+.577)+'" stroke="var(--wsf)" stroke-width=".8" stroke-linecap="round" opacity=".3"/>'}
+      else{const[x,y]=xy(l.c[0]),r=l.k==="r",n=l.c.length;s+='<rect x="'+wf(x+.05)+'" y="'+wf(y+.05)+'" width="'+(r?n-.1:.9)+'" height="'+(r?.9:n-.1)+'" rx=".3" fill="none" stroke="var(--wsf)" stroke-width=".07"/>'}}
+    if(!hx)s+=["l","t"].map(q=>'<rect class="es" data-s="'+q+'"/>').join("");
+    p.L.forEach((l,i)=>{const[x,y,dx,dy]=edgeOf(p,l),L=numsOf(p,l),put=(k,q,h)=>{s+='<g class="ei" data-i="'+i+'" data-k="'+k+'" transform="translate('+wf(x-(two&&k?.6*dx:0))+" "+wf(y-(two&&k?.6*dy:0))+')"><circle class="eb" r="'+(two?.3:.42)+'"/>'+q+h+"</g>"};
+      const tick=hx&&l.k!=="r"?'<path d="M'+wf(dx*.36)+" "+wf(dy*.36)+"l"+wf(dx*.13)+" "+wf(dy*.13)+'" stroke="var(--wsh)" stroke-width=".045" stroke-linecap="round"/>':"",ring=k=>sel&&sel.i===i&&(sel.k||0)===k?'<circle r="'+(two?.29:.41)+'" fill="none" stroke="var(--wsf)" stroke-width=".05"/>':"";
+      if(!L.length)return put(0,tick,TX(0,0,"?",.48,"var(--wsh)",'style="font-weight:500"'));
+      for(const[k,n]of L){const c=sumL(l,val,k),ok=done||okN(l,c,n,val),bad=!done&&overN(l,c,n),t=half(n),b=t.length;
+        put(k,(ok?'<ellipse rx="'+(two?.285:b>1?.4:.36)+'" ry="'+(two?.285:.36)+'" fill="var(--okt)"/>':"")+ring(k)+(k?"":tick),TX(0,0,t,b>2?.36:two?b>1?.36:.44:.48,bad?"var(--wse)":ok?"var(--okn)":two?k?"var(--wso)":"var(--wa)":"var(--wsn)",'style="font-weight:'+(ok||bad?700:500)+'"'))}})}
+  const m=mini?.12:0,M=Math.max(g.W,g.H),vb=mini?[g.W/2-M/2-m,g.H/2-M/2-m,M+2*m,M+2*m]:[0,0,g.W,g.H];
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb.map(wf).join(" ")+'" class="wsv'+(mini?" mini":"")+'"'+(opt.u?' width="'+Math.round(g.W*opt.u)+'" height="'+Math.round(g.H*opt.u)+'"':"")+">"+(opt.x||"")+s+"</svg>"}
+// Small pictures of the types, made by hand, for the list, the start screen (an: the water rises) and the high scores
+function miniSVG(k,an){if(k==="daily")k=dType(dKey());const mp=(m,rows,X={})=>{const p=WS.mk(m,m==="waben"?2:rows.length,[...rows.join("")],X);p.mode=m;return p},Q=s=>[...s.replace(/ /g,"")].map(Number),o={mini:1,an};let p,v,x="";
+  if(k==="waben"){p=mp("waben",["aa","bbc","bc"]);v=Q("00 022 22")}
+  else if(k==="fels"){p=mp("fels",["aab","aab","ccc"],{rock:[3,8]});v=Q("002 022 220")}
+  else if(k==="halb"){p=mp("halb",["aab","acb","ccb"]);v=Q("001 212 222")}
+  else if(k==="dampf"){p=mp("dampf",["aabb","aabb","ccdd","ccdd"],{gas:[1,2]});v=Q("0022 2200 2200 0022")}
+  else if(k==="oel"){p=mp("oel",["aabb","aabb","aacc","aacc"]);v=Q("0033 3322 3333 2222")}
+  else if(k==="rohr"){p=mp("rohr",["ccb","acb","aab"],{pipe:[[7,8]]});v=Q("220 222 222")}
+  else if(k==="verdeckt"||k==="daneben"){p=mp("classic",["aab","acb","ccb"]);v=Q("000 202 222");const T=(a,b,t)=>{x+=TX(a,b,t,.74,t==="?"?"var(--wsh)":"var(--wsn)")},A=k==="verdeckt"?["?",1,"?"]:[1,2,3];(k==="verdeckt"?[0,"?",3]:[1,1,2]).forEach((t,i)=>T(-.58,i+.5,t));A.forEach((t,i)=>T(i+.5,-.58,t));
+    return boardSVG(p,v,Object.assign(o,{x})).replace(/viewBox="[^"]*"/,'viewBox="-1.08 -1.08 4.24 4.24"')}
+  else{p=mp("classic",["aabb","acbb","accd","ccdd"]);v=Q("0000 2022 2220 2222")}
+  return boardSVG(p,v,o)}
+// ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
+// The order is fixed and separate from GRP, so new types don't change earlier days
+const DTYPES=["classic","fels","waben","verdeckt","dampf","halb","rohr","daneben","oel"];
+const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
+function makeDaily(k){let h=1779033703;for(const ch of"ws-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+  const m=dType(k),p=WS.gen(m,szN(m,"mittel"),"mittel",h>>>0);if(p)p.day=k;return p}
+// ---- What the player's state leaves open ----
+// D: bit mask of the options of every variable that fit the entries
+const optsOf=(p,val)=>p.V.map(v=>{let m=0;v.o.forEach((o,j)=>{if(v.c.every(c=>val[c]==null||(o.get(c)||0)===val[c]))m|=1<<j});return m});
+// Ways to reach the number of line i with the pieces of its tanks: [text, still possible], the same pieces count once. k = 1: oil
+function waysOf(p,i,k,val){const l=p.L[i],s=numsOf(p,l).find(q=>q[0]===k)[1],goal=l.lie?[s-2,s+2]:[s],max=Math.max(...goal),D=optsOf(p,val);let M=new Map([["",[[],0,true]]]);
+  for(const v of l.v){const A=new Map();for(const[q,J]of v.G){const a=p.mode==="oel"?k?(q>>6):q&63:q,f=J.some(j=>D[v.i]>>>j&1);A.set(a,A.get(a)||f)}
+    const N=new Map();for(const[L,q,f]of M.values())for(const[a,g]of A){if(q+a>max)continue;const z=a?[...L,a].sort((x,y)=>y-x):L,key=z.join();if(N.has(key)){if(f&&g)N.get(key)[2]=true}else N.set(key,[z,q+a,f&&g])}M=N}
+  return[...M.values()].filter(x=>goal.includes(x[1])).map(([L,,f])=>[L.length?L.map(half).join(" + "):$t("nichts"),f,L.length]).sort((a,b)=>b[1]-a[1]||a[2]-b[2])}
