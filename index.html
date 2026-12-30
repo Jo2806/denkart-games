@@ -1148,7 +1148,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2026-12-30.34';
+const APP_VER='2026-12-30.37';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1474,7 +1474,7 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
-  "2026-12-30.34":[{h:"Dein Profil mit Bild",t:"Oben neben dem Logo legst du deinen Namen fest und wählst eines von zwölf Bildern. In einer Challenge sehen dich die anderen damit, auch in der Rangliste."}],
+  "2026-12-30.37":[{h:"Dein Profil mit Bild",t:"Oben neben dem Logo legst du deinen Namen fest und wählst eines von zwölf Bildern. In einer Challenge sehen dich die anderen damit, auch in der Rangliste."}],
   "2026-12-30.32":[{h:"Ruhigeres Hauptmenü auf dem iPad",t:"Die Spiele stehen auf dem iPad jetzt größer in einem Band, das du zur Seite wischst, wie auf dem iPhone."}],
   "2026-12-30.31":[{h:"Drehen, ohne zu verrutschen",t:"Drehst du das iPhone, bleiben jetzt auch die Spiele genau an ihrem Platz."}],
   "2026-12-30.28":[{h:"Drei weitere Spiele zum Drucken",t:"Wasserstand, Binär und Bitmuster kommen jetzt auch in deine Rätselbücher, jedes mit neun Spielvarianten."}],
