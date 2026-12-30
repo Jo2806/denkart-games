@@ -1958,11 +1958,11 @@ const cells=s=>q(s).map(e=>({e,...box(e)})),by=(L,f)=>[...L].sort((a,b)=>f(a)-f(
 // A wave: every part hops once, w(part) from 0 to 1 says when. both: two animations at the same time
 const wave=(I,w,o)=>{const D=o.span||1200,L=o.len||520;return{d:D+L+(o.rest||250),f(t){for(const i of I){const u=(t-w(i)*D)/L;o.f(i,cl(u),u)}}}};
 const both=(...M)=>s=>{const L=M.map(m=>m(s));return{d:Math.max(...L.map(a=>a.d)),f(t){L.forEach(a=>t<a.d&&a.f(t))}}};
-// Drehsummen: "Einrasten". Von links oben nach rechts unten dreht sich jede Kachel noch einmal ganz herum. Steht sie wieder, blitzt ihre Linie zu jedem Nachbarn auf.
-const make=()=>{const u=CS,I=q("svg.kt g.tl").map(e=>{const b=box(e);return{b,e:W(e)}}),L=q("svg.kt .ln").map(e=>({e,...box(e)})),d=(x,y)=>x+y,lo=Math.min(...I.map(o=>d(o.b.cx,o.b.cy))),hi=Math.max(...I.map(o=>d(o.b.cx,o.b.cy))),S=Math.min(1500,500+I.length*30),T=620,at=(x,y)=>150+cl((d(x,y)-lo)/(hi-lo||1))*S;
-  I.forEach(o=>o.t=at(o.b.cx,o.b.cy));L.forEach(l=>l.t=at(l.cx+u*.25,l.cy+u*.25)+T*.86);
-  return{d:150+S+T+900,f(t){for(const o of I){const v=(t-o.t)/T;mv(o.e,{r:v<=0||v>=1?0:360*io(v),s:1-.14*bump(v)})}
-    for(const l of L){const v=(t-l.t)/520,c=K.g;op(l.e,t<150||v>=0?1:cl(1-(t-150)/200));if(v>0&&v<1){glow(l.cx,l.cy,u*.42*out(v*3),(1-v)*.9,c);star(l.cx,l.cy,u*.2*bump(Math.min(1,v*1.5)),1-v,K.h)}}}}};
+// Drehsummen: "Zahnräder" (Jo, 2026-12-30, 1 of 5 drafts). Alle Kacheln drehen sich gleichzeitig einmal herum, Nachbarn gegenläufig, und rasten ein. Dann blitzen die Linien auf.
+const make=()=>{const u=CS,T=1500,I=q("svg.kt g.tl").map(e=>{const b=box(e);return{x:b.cx,y:b.cy,e:W(e)}}),L=q("svg.kt .ln").map(e=>({e,...box(e)})),x0=Math.min(...I.map(o=>o.x)),y0=Math.min(...I.map(o=>o.y));
+  I.forEach(o=>o.s=Math.round((o.x-x0)/u)+Math.round((o.y-y0)/(u*(G.hex?.866:1)))&1?-1:1);
+  return{d:3000,f(t){const z=t-250-T,v=cl((t-250)/T),k=io(v)*360+(z>=0?5*Math.exp(-z/110)*Math.sin(z/38):0);for(const o of I)mv(o.e,{r:o.s*k,s:1-.24*Math.min(1,bump(v)*2.2)});
+    for(const l of L){const w=z/700;op(l.e,v>0&&v<1?0:1);if(w>0&&w<1){glow(l.cx,l.cy,u*.42*out(w*3),(1-w)*.9);star(l.cx,l.cy,u*.2*bump(Math.min(1,w*1.5)),1-w)}}}}};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;
