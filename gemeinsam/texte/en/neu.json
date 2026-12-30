@@ -797,5 +797,9 @@
  "Statistik für deine Challenges": "Statistics for your challenges",
  "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "“My challenges” now has a “Statistics” tab. It shows your ranks, who invites how often and how you stand against every other player. Tap a name for the head-to-head.",
   "Ruhiger Start": "Calmer start",
-  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "The start screen no longer jumps when you open a game."
+  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "The start screen no longer jumps when you open a game.",
+  "Tipp-Buchstabe in Lila": "Hint letter in purple",
+  "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "A letter shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
+  "Tipp-Zeichen in Lila": "Hint character in purple",
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "A character shown by a hint is now purple instead of red, so it no longer looks like a mistake."
 }

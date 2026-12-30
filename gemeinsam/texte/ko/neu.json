@@ -797,5 +797,9 @@
  "Statistik für deine Challenges": "챌린지 통계",
  "„Meine Challenges“ hat jetzt den Reiter „Statistik“. Du siehst deine Plätze, wer wie oft einlädt und wie du gegen jeden Mitspieler stehst. Tippe auf einen Namen für den direkten Vergleich.": "‘내 챌린지’에 ‘통계’ 탭이 생겼습니다. 내 순위, 누가 얼마나 초대했는지, 상대별 전적을 볼 수 있습니다. 이름을 누르면 맞대결이 나옵니다.",
   "Ruhiger Start": "차분해진 시작 화면",
-  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "게임을 열 때 시작 화면이 더 이상 튀지 않습니다."
+  "Beim Öffnen eines Spiels springt der Startbildschirm nicht mehr.": "게임을 열 때 시작 화면이 더 이상 튀지 않습니다.",
+  "Tipp-Buchstabe in Lila": "힌트 글자는 보라색",
+  "Ein Buchstabe, den dir der Tipp zeigt, ist jetzt lila statt rot. So sieht er nicht mehr nach einem Fehler aus.": "힌트가 보여 준 글자는 이제 빨간색 대신 보라색입니다. 더 이상 틀린 것처럼 보이지 않습니다.",
+  "Tipp-Zeichen in Lila": "힌트 기호는 보라색",
+  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "힌트가 보여 준 숫자나 기호는 이제 빨간색 대신 보라색입니다. 더 이상 틀린 것처럼 보이지 않습니다."
 }
