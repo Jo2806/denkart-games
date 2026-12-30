@@ -164,7 +164,7 @@ html.hc .gsh{display:none}
 #pan .px{flex:none;width:40px;height:34px;border-radius:10px;background:var(--gs-key);border:1px solid transparent;font-size:15px;color:var(--gs-tx)}
 #pan .pc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;margin-top:4px}
 #pan .pc span,#pan .pc button{padding:0 10px;height:29px;line-height:29px;border-radius:9px;background:var(--gs-key);color:var(--gs-tx);font-size:14px;font-weight:600;white-space:nowrap}#pan .pc .no{opacity:.45;text-decoration:line-through}#pan .pc i{font-style:normal;font-size:13.5px;line-height:1.4;color:var(--gs-dim)}
-#pan .pc.mo{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}#pan .pc.lo{gap:4px;margin-top:1px}#pan .pc.lo span{height:24px;line-height:24px;padding:0 8px;font-size:13px}html.hc #pan .pc.lo span{line-height:21px}#pan .pc button{height:46px;min-width:46px;font-size:18px;border:1px solid transparent}#pan .pc button.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
+#pan .pc.pmo{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}#pan .pc.plo{gap:4px;margin-top:1px}#pan .pc.plo span{height:24px;line-height:24px;padding:0 8px;font-size:13px}html.hc #pan .pc.plo span{line-height:21px}#pan .pc button{height:46px;min-width:46px;font-size:18px;border:1px solid transparent}#pan .pc button.on{background:var(--gold-d);border-color:var(--gold);color:var(--gold)}
 html.lt #pan .px,html.lt #pan .pc span,html.lt #pan .pc button{background:#fff;border-color:#d5d7dd}html.hc #pan .px,html.hc #pan .pc span,html.hc #pan .pc button{background:#fff;border:1.5px solid #000}html.hc #pan .pc span{line-height:26px}html.hc #pan .pc button.on{background:#fff4c2}
 .lo{animation:lo .28s var(--w) ease-out both}@keyframes lo{from{opacity:0;transform:scale(.4)}}
 @media (prefers-reduced-motion:reduce){.lo{animation:none}}
@@ -1943,12 +1943,12 @@ function panUI(){const p=$("pan");if(!sel||won){p.hidden=true;p.parentElement.st
     b=(W.dup?$t("<i>Eine Zahl steht zweimal am Rand.</i>"):!fit.length?"<i>"+(row?$t("So geht diese Zeile nicht mehr auf."):$t("So geht diese Spalte nicht mehr auf."))+"</i>":"")+fit.slice(0,60).map(x=>"<span>"+x[0]+"</span>").join("")+(fit.length>60?"<i>"+$t("und {n} weitere",{n:fit.length-60})+"</i>":"")+no.map(x=>'<span class="no">'+x[0]+"</span>").join("")}
   p.innerHTML='<div class="pt"><span>'+t+'</span><button class="px" aria-label="'+$t("Schließen")+'">✕</button></div><div class="pc">'+b+"</div>";p.dataset.k=JSON.stringify(sel);panFit()}
 // More rows than fit (Jo, 2026-12-30: the last one was cut off): the panel grows upwards over the empty space below the board, without moving anything, then its rows get lower; only what still does not fit scrolls
-function panFit(){const p=$("pan"),c=p.querySelector(".pc"),k=p.parentElement;p.style.height=$("pal").dataset.h+"px";p.style.marginTop=k.style.marginTop="";c.classList.remove("lo");
+function panFit(){const p=$("pan"),c=p.querySelector(".pc"),k=p.parentElement;p.style.height=$("pal").dataset.h+"px";p.style.marginTop=k.style.marginTop="";c.classList.remove("plo");
   const need=()=>c.scrollHeight-c.clientHeight;if(need()<=0)return;
   const u=k.getBoundingClientRect().width/k.offsetWidth||1,free=Math.floor((k.getBoundingClientRect().top-document.querySelector("#bd .gs-tile").getBoundingClientRect().bottom)/u)-10;
   const up=Math.max(0,Math.min(need(),free));if(up){p.style.height=+$("pal").dataset.h+up+"px";k.style.marginTop="calc("+getComputedStyle(k).marginTop+" - "+up+"px)"}
-  if(need()>0)c.classList.add("lo");
-  const m=()=>c.classList.toggle("mo",need()-c.scrollTop>2);c.onscroll=m;m()} // mo: more below, the last row fades out
+  if(need()>0)c.classList.add("plo");
+  const m=()=>c.classList.toggle("pmo",need()-c.scrollTop>2);c.onscroll=m;m()} // pmo: more below, the last row fades out
 $("pan").onclick=e=>{const b=e.target.closest("button");if(!b||!sel||won||pzAt)return;if(b.classList.contains("px")){panClose();render();return}
   const v=+b.dataset.v,g=sel.g;if(st[g]!==v){hist.push(st.slice());st[g]=v}sel=null;moved()};
 function tapEdge(q){const[w,h]=P.size,j=q.e-w*h;if(q.e>=0&&(j<w?P.hc&&P.hc.includes(j):P.hr&&P.hr.includes(j-w))){sel=sel&&sel.g===q.e?null:{i:q.i,g:q.e}}

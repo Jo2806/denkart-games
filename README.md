@@ -187,6 +187,7 @@ The previous versions in [Jo2806/Games](https://github.com/Jo2806/Games) stay on
 
 ## Versions and updates
 
+- **No `vh`, `svh` or `vw` inside a box with `zoom`** (Jo's iPad Pro with iPadOS 17, 2026-12-30): Safari up to 17 does not enlarge these units there, Chromium does, so tiles came out far too small on the start page in portrait. Use `calc(var(--vh)*66.6)` and `var(--vw)`, set in px in the head of `index.html`.
 - **One version for the whole app** (Jo, 2026-12-30): players see only the number of the start page, in "Entdecken" at the bottom and in "Was ist neu". So **every update raises `APP_VER` in `index.html`, even if only one game changed**: the changed games and `index.html` get the same new number, which is higher than all others. `python3 gemeinsam/texte/einbauen.py --pruefen` reports a game that is newer than the start page.
 - Every page still has its own `APP_VER` (`YYYY-MM-DD.N`), not shown in the games; it tells the app what to load. Every page also has its own `WHATS_NEW` list. Add the entry on the page that changed; the start page needs no entry of its own for a change in a game. The cards in "Was ist neu" show the date of a game's last change.
 - **Installed version:** Service Workers serve every page from a cache (`denkart-page`, `sudoku-page`, ...), so a page changes only after a tap on the blue banner.
