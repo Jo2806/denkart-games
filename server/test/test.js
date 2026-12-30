@@ -46,6 +46,13 @@ try {
   const x = await post("/v1/new", NEW({ name: "Ina", start: Date.now() + 60000 })), X = "/v1/c/" + x.b.code, y = await post(X + "/join", { name: "Uwe" });
   const no = await post(X + "/cancel", { token: y.b.token }), off = await post(X + "/cancel", { token: x.b.token }), jo = await post(X + "/join", { name: "Kai" });
   ok("only the host cancels", () => { assert.equal(no.s, 403); assert.equal(off.b.state, "off"); assert.equal(jo.s, 409); });
+  {
+    const mk = async ip => { const h = await get("/v1/new", { method: "POST", headers: { "cf-connecting-ip": ip }, body: JSON.stringify(NEW({ name: "Ina", start: Date.now() - 1000, until: Date.now() + 60000 })) }), K = "/v1/c/" + h.b.code, g = await post(K + "/join", { name: "Uwe" }); return [K, h.b.token, g.b.token]; };
+    const [K, h1, g1] = await mk("192.0.2.21"), [M, h2, g2] = await mk("192.0.2.22");
+    await post(K + "/puzzle", { token: h1 }); const o1 = await post(K + "/cancel", { token: h1 }), p1 = await post(K + "/puzzle", { token: g1 });
+    await post(M + "/puzzle", { token: g2 }); const o2 = await post(M + "/cancel", { token: h2 });
+    ok("flexible: called off after the start only until another player has begun", () => { assert.equal(o1.b.state, "off"); assert.equal(p1.s, 409); assert.equal(o2.s, 409); assert.equal(o2.b.error, "started"); });
+  }
   const bad = await Promise.all([NEW({ name: " " }), NEW({ start: 5 }), NEW({ game: "<b>" }), NEW({ puzzle: "x".repeat(210000) }), "{", "[]"].map(q => post("/v1/new", q)));
   ok("wrong invitations are refused", () => assert.deepEqual(bad.map(q => q.s), [400, 400, 400, 413, 400, 400]));
   ok("other pages may ask", () => assert.equal(pub.h.get("access-control-allow-origin"), "*"));
