@@ -209,5 +209,11 @@
  "Letztes Buch": "前回の本",
  "Öffnen##Buch": "開く",
  "Neues##Buch": "新しい本",
- "Beginnen##Buch": "始める"
+ "Beginnen##Buch": "始める",
+ "Statistik gegen {name} löschen": "{name}さんとの統計を削除",
+ "Statistik gegen {name} löschen?": "{name}さんとの統計を削除しますか？",
+ "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "直接対決の記録が削除され、{name}さんは統計に表示されなくなります。自分の順位と勝利数はそのまま残ります。",
+ "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "また一緒にプレイすると、対決は0 : 0から始まります。",
+ "Behalten": "残す",
+ "Statistik gegen {name} gelöscht": "{name}さんとの統計を削除しました"
 }

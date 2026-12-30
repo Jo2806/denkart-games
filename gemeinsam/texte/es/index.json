@@ -218,5 +218,11 @@
  "Letztes Buch": "Último libro",
  "Öffnen##Buch": "Abrir",
  "Neues##Buch": "Nuevo",
- "Beginnen##Buch": "Empezar"
+ "Beginnen##Buch": "Empezar",
+ "Statistik gegen {name} löschen": "Eliminar estadísticas contra {name}",
+ "Statistik gegen {name} löschen?": "¿Eliminar las estadísticas contra {name}?",
+ "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "Se elimina vuestro cara a cara y {name} desaparece de tus estadísticas. Tus puestos y victorias se conservan.",
+ "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "Si volvéis a jugar juntos, la comparación empieza de nuevo en 0 : 0.",
+ "Behalten": "Conservar",
+ "Statistik gegen {name} gelöscht": "Estadísticas contra {name} eliminadas"
 }

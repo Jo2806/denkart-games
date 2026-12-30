@@ -218,5 +218,11 @@
  "Letztes Buch": "Last book",
  "Öffnen##Buch": "Open",
  "Neues##Buch": "New book",
- "Beginnen##Buch": "Start"
+ "Beginnen##Buch": "Start",
+ "Statistik gegen {name} löschen": "Delete statistics vs. {name}",
+ "Statistik gegen {name} löschen?": "Delete statistics vs. {name}?",
+ "Euer direkter Vergleich wird gelöscht und {name} verschwindet aus deiner Statistik. Deine eigenen Plätze und Siege bleiben.": "Your head to head is deleted and {name} disappears from your statistics. Your own places and wins stay.",
+ "Spielt ihr wieder zusammen, beginnt der Vergleich neu bei 0 : 0.": "If you play together again, the comparison starts afresh at 0 : 0.",
+ "Behalten": "Keep",
+ "Statistik gegen {name} gelöscht": "Statistics vs. {name} deleted"
 }
