@@ -1226,5 +1226,9 @@
   "other": "Challenges waiting"
  },
  "Challenge absagen": "Cancel challenge",
- "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Someone has already started. You can no longer cancel the challenge."
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Someone has already started. You can no longer cancel the challenge.",
+ "Löschen##Eintrag": "Delete",
+ "Rückgängig##Löschen": "Undo",
+ "Challenge gelöscht": "Challenge deleted",
+ "Zum Löschen nach links schieben": "Swipe left to delete"
 }

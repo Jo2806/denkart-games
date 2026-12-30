@@ -1226,5 +1226,9 @@
   "other": "Défis en attente"
  },
  "Challenge absagen": "Annuler le défi",
- "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Quelqu’un a déjà commencé. Tu ne peux plus annuler le défi."
+ "Jemand hat schon angefangen. Du kannst die Challenge nicht mehr absagen.": "Quelqu’un a déjà commencé. Tu ne peux plus annuler le défi.",
+ "Löschen##Eintrag": "Supprimer",
+ "Rückgängig##Löschen": "Annuler",
+ "Challenge gelöscht": "Défi supprimé",
+ "Zum Löschen nach links schieben": "Glisse vers la gauche pour supprimer"
 }
