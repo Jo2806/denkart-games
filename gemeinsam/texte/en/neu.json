@@ -804,5 +804,6 @@
  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "A character shown by a hint is now purple instead of red, so it no longer looks like a mistake.",
  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "The start page stays still when you open it or come back from a game. The games no longer jump when they open either.",
  "Neues Symbol für „Beenden“": "New icon for “End game”",
- "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "“End game” and “Back to start” now show a board with a small house, matching the other icons. The gold row in the high scores is a little softer."
+ "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "“End game” and “Back to start” now show a board with a small house, matching the other icons. The gold row in the high scores is a little softer.",
+ "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "Switching between the start page and a game is calmer on iPhone and iPad."
 }

@@ -804,5 +804,6 @@
  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "ヒントで表示された数字や記号は、赤ではなく紫になりました。間違いに見えなくなります。",
  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "スタートページは、開いたときもゲームから戻ったときも動かなくなりました。ゲームを開いたときの揺れもなくなりました。",
  "Neues Symbol für „Beenden“": "終了ボタンの新しいアイコン",
- "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "終了とスタート画面へ戻るボタンに、小さな家のついた盤面のアイコンが付きました。ほかのアイコンとそろったデザインです。ハイスコアの金色の行は少し控えめになりました。"
+ "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "終了とスタート画面へ戻るボタンに、小さな家のついた盤面のアイコンが付きました。ほかのアイコンとそろったデザインです。ハイスコアの金色の行は少し控えめになりました。",
+ "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "iPhoneとiPadで、スタートページとゲームの切り替えが落ち着いた動きになりました。"
 }

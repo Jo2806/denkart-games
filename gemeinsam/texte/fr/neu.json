@@ -804,5 +804,6 @@
  "Ein Zeichen, das dir der Tipp zeigt, ist jetzt lila statt rot. So sieht es nicht mehr nach einem Fehler aus.": "Un caractère montré par un indice est maintenant violet au lieu de rouge. Il ne ressemble plus à une erreur.",
  "Die Startseite steht beim Öffnen und bei der Rückkehr aus einem Spiel sofort still. Auch die Spiele springen beim Öffnen nicht mehr.": "La page d’accueil ne bouge plus à l’ouverture ni au retour d’un jeu. Les jeux ne sautent plus non plus à l’ouverture.",
  "Neues Symbol für „Beenden“": "Nouvelle icône pour « Arrêter »",
- "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "« Arrêter » et « Vers l’accueil » montrent maintenant une grille avec une petite maison, assortie aux autres icônes. La ligne dorée des records est un peu plus discrète."
+ "„Beenden“ und „Zur Startseite“ zeigen jetzt ein Spielfeld mit kleinem Haus, passend zu den anderen Symbolen. Die goldene Zeile in der Bestenliste ist etwas dezenter.": "« Arrêter » et « Vers l’accueil » montrent maintenant une grille avec une petite maison, assortie aux autres icônes. La ligne dorée des records est un peu plus discrète.",
+ "Der Wechsel zwischen Startseite und Spiel ist auf iPhone und iPad ruhiger.": "Le passage entre la page d’accueil et un jeu est plus calme sur iPhone et iPad."
 }
