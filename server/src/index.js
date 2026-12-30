@@ -53,6 +53,7 @@ export class Challenge extends DurableObject {
   // Whoever has begun may finish afterwards, at most as long as in a live challenge
   end(c) { return (c.until || c.start) + this.lim().close; }
   gone(c) { return (c.until || c.start) + this.lim().keep; }
+  tried() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'n%'").map(r => [+r.k.slice(1), +r.v])); }
   begun() { return new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'g%'").map(r => [+r.k.slice(1), +r.v])); }
   who(tok) { return typeof tok === "string" && tok.length > 9 ? this.q("SELECT * FROM p WHERE tok=?", tok)[0] : null; }
 
@@ -61,14 +62,15 @@ export class Challenge extends DurableObject {
     const now = Date.now(), L = this.lim(), end = this.end(c), bg = c.until ? this.begun() : new Map();
     const all = this.q("SELECT id,name,st,t FROM p WHERE st<>'out' ORDER BY id");
     const over = now >= end || now >= (c.until || c.start) && all.every(p => p.st !== "in" || c.until && !bg.has(p.id));
+    const nt = c.tries ? this.tried() : new Map(); // the fewest tries win (Jo, 2026-12-30), the time decides between equal ones
     const rk = { done: 0, lost: 1, in: 2, up: 3 }, none = p => c.until && p.st === "in" && !bg.has(p.id) && now >= c.until;
     const pid = me ? this.pids() : new Map(); // only for those who take part
-    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
-      .sort((a, b) => a._ - b._ || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
-    let n = 0, last = -1;
-    list.forEach((p, i) => { delete p._; if (p.st === "done") { if (p.t !== last) n = i + 1; last = p.t; p.rank = n; } });
+    const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
+      .sort((a, b) => a._ - b._ || (c.tries && a.st === "done" ? (a.n || 99) - (b.n || 99) : 0) || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
+    let n = 0, last = "";
+    list.forEach((p, i) => { delete p._; if (p.st === "done") { const w = (c.tries ? p.n || 99 : 0) + "/" + p.t; if (w !== last) n = i + 1; last = w; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id } : {}) };
   }
   pids() { return new Map(this.q("SELECT name FROM sqlite_master WHERE name='i'").length ? this.q("SELECT id,pid FROM i").map(r => [r.id, r.pid]) : []); }
   know(id, pid) { this.q("CREATE TABLE IF NOT EXISTS i(id INTEGER PRIMARY KEY, pid TEXT)"); this.q("INSERT OR IGNORE INTO i VALUES(?,?)", id, pid); }
@@ -233,6 +235,7 @@ export class Challenge extends DurableObject {
           // pen: extra time for tips, part of t. It comes on top, no clock can show it
           const pen = Number.isFinite(b.pen) ? Math.min(DAY, Math.max(0, b.pen)) : 0, el = now - from, t = Math.round(Math.min(el, Math.max(el - 5 * MIN, Number.isFinite(b.t) ? b.t - pen : el, 0)) + pen);
           this.q("UPDATE p SET st=?,t=? WHERE id=?", b.lost ? "lost" : "done", t, me.id);
+          if (c.tries && Number.isInteger(b.n) && b.n > 0 && b.n < 100) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "n" + me.id, String(b.n));
         }
       }
       return ok();
@@ -254,7 +257,7 @@ async function create(req, env, url) {
   const c = { game: key(b.game), mode: key(b.mode), size: key(String(b.size ?? "")), level: key(b.level) };
   if (!c.game || !c.mode || b.puzzle == null) return json({ error: "puzzle" }, 400);
   const l = b.label || {};
-  Object.assign(c, { host, start, pid: await pidOf(b.id), ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, ...(b.tips ? { tips: 1 } : {}), ...(b.nock ? { nock: 1 } : {}), lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
+  Object.assign(c, { host, start, pid: await pidOf(b.id), ...(until ? { until } : {}), puzzle: b.puzzle, pic: jpeg(b.pic), fmt: Number.isInteger(b.fmt) ? b.fmt : 1, ...(b.tips ? { tips: 1 } : {}), ...(b.nock ? { nock: 1 } : {}), ...(b.tries ? { tries: 1 } : {}), lang: key(b.lang), label: { game: text(l.game, 40), mode: text(l.mode, 40), size: text(l.size, 40), level: text(l.level, 40) } });
   for (let i = 0; i < 6; i++) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);

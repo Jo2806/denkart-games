@@ -823,5 +823,7 @@
  "Statistik gegen einen Mitspieler löschen": "相手ごとの統計を削除",
  "Ganz unten auf der Seite „Du gegen …“ kannst du euren Vergleich löschen. Deine eigenen Plätze und Siege bleiben.": "「あなた 対 …」のページのいちばん下で、対決の記録を削除できます。自分の順位と勝利数はそのまま残ります。",
  "Drehen verschiebt nichts mehr": "回転してもずれなくなりました",
- "Drehst du das iPhone, bleibt die Startseite jetzt genau an ihrem Platz stehen.": "iPhoneを回転しても、スタートページは同じ位置のまま動きません。"
+ "Drehst du das iPhone, bleibt die Startseite jetzt genau an ihrem Platz stehen.": "iPhoneを回転しても、スタートページは同じ位置のまま動きません。",
+ "Wordle und Kalkule: Versuche zählen": "ことば当てと数式当て：回数で勝負",
+ "In einer Challenge gewinnen jetzt die wenigsten Versuche. Bei Gleichstand zählt die Zeit. Das steht auch unter dem Countdown.": "チャレンジでは、回数が少ない人の勝ちになりました。同じ回数ならタイムで決まります。カウントダウンの下にも表示されます。"
 }

@@ -1289,5 +1289,8 @@
  "Auch jeder Block ist ausgeglichen": "Chaque bloc est aussi équilibré",
  "Bitfehler": "Erreurs de bit",
  "In jeder Zeile ist eine Zahl falsch": "Dans chaque ligne, un chiffre est faux",
- "Sechsecke mit Reihen in drei Richtungen": "Des hexagones et des rangées dans trois directions"
+ "Sechsecke mit Reihen in drei Richtungen": "Des hexagones et des rangées dans trois directions",
+ "Die wenigsten Versuche gewinnen": "Le moins d’essais gagne",
+ "Bei Gleichstand zählt die Zeit": "En cas d’égalité, le temps décide",
+ "Die schnellste Zeit gewinnt": "Le temps le plus rapide gagne"
 }

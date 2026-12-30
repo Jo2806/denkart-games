@@ -28,7 +28,7 @@ Several players solve the same puzzle at the same time and see each other's time
 3. A challenge is saved under a key of its own (`cgKey()`, Sudoku, Brücken and Netzwerk `SG()`), so that the game saved before stays.
 4. `#go` invites while `CHL.mode`; `showStart()`, `pzSet()`, `pzHome()`, the clock and the end of the game ask `CHL.on`. See Sudoku: search for `CHL`.
 
-- **Wordle and Kalkule:** `size` is the length. Everybody looks for the same word, so the words and the keyboard of Wordle are in the language of the host (`CH_L`), and the window names that language where it is another one. Who runs out of tries has lost (`CHL.end(ms,true)`).
+- **Wordle and Kalkule:** `size` is the length. Everybody looks for the same word, so the words and the keyboard of Wordle are in the language of the host (`CH_L`), and the window names that language where it is another one. Who runs out of tries has lost (`CHL.end(ms,true)`). The fewest tries win, the time decides only between equal ones (Jo, 2026-12-30): the app of the host sets `tries`, the game hands over the tries (`CHL.end(ms,lost,tries)`), `crit()` says it below the countdown and in the invitation, and the ranking shows the tries bold with the time below. "Rückwärts" and "Letzte Chance" have a fixed number of tries and go by the time, and so do challenges made by older apps (without `tries`). `fmt` 3 makes older apps load the update first. The statistics follow the same rule (`q` and a sixth value per player in `ch-st`).
 - A game may look for its puzzle in a worker: then `make()` returns a Promise.
 
 ## Only in the installed app (Jo, 2026-12-29)

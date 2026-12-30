@@ -1264,5 +1264,8 @@
  "Auch jeder Block ist ausgeglichen": "블록마다 0과 1의 개수도 같음",
  "Bitfehler": "비트 오류",
  "In jeder Zeile ist eine Zahl falsch": "가로줄마다 틀린 숫자가 하나",
- "Sechsecke mit Reihen in drei Richtungen": "세 방향으로 이어지는 육각형"
+ "Sechsecke mit Reihen in drei Richtungen": "세 방향으로 이어지는 육각형",
+ "Die wenigsten Versuche gewinnen": "시도가 가장 적은 사람이 승리",
+ "Bei Gleichstand zählt die Zeit": "동점이면 시간으로 결정",
+ "Die schnellste Zeit gewinnt": "가장 빠른 사람이 승리"
 }
