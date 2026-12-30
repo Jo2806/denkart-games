@@ -40,6 +40,14 @@ try {
     ok("not called off: one reminder, nothing at the start", () => assert.equal(q("/once").length, 1)); }
   { const x = await post("/v1/new", NEW({ start: Date.now() - 1000, until: Date.now() + 60000 })), XC = "/v1/c/" + x.b.code, b = await post(XC + "/join", { name: "B" }), r = await post(XC + "/push", { token: b.b.token, sub: phone("/run").sub, ...T, offTitle: "Challenge abgesagt", offBody: "-" }); await sleep(600); const none = got.filter(g => g.u === "/run").length; await post(XC + "/cancel", { token: x.b.token }); await sleep(1200);
     ok("flexible and running: no reminder, but told when it is called off", () => { assert.equal(r.b.push, 0); assert.equal(none, 0); assert.equal(got.filter(g => g.u === "/run").length, 1); }); }
+  // all have finished: everybody who played hears of it, not the last one and not who looks at the ranking; again when somebody joined later
+  { const E = { endTitle: "Alle sind fertig", upTitle: "Zu Ende", endBody: "Sudoku" }, s0 = Date.now() - 500, x = await post("/v1/new", NEW({ start: s0, until: s0 + 13000 })), XC = "/v1/c/" + x.b.code, tk = [x.b.token], ph = ["/e0", "/e1", "/e2", "/e3", "/e4"].map(phone), q = u => got.filter(g => g.u === u), num = () => ["/e0", "/e1", "/e2", "/e3", "/e4"].map(u => q(u).length).join("");
+    const go = (i, w, o = {}) => post(XC + "/" + w, { token: tk[i], ...o }), add = async i => { tk[i] = (await post(XC + "/join", { name: "P" + i })).b.token; await go(i, "push", { sub: ph[i].sub, ...T, ...E }); };
+    await go(0, "push", { sub: ph[0].sub, ...E }); await add(1); await add(2); for (const i of [0, 1, 2]) await go(i, "puzzle");
+    await go(0, "done", { t: 5 }); await go(1, "giveup"); await sleep(500); const a = num(); await go(1, "get", { look: 1 }); await go(2, "done", { t: 9 }); await sleep(900); const b = num();
+    ok("all have finished: only then, not the last one, not who looks at the ranking", () => { assert.equal(a, "00000"); assert.equal(b, "10000"); assert.deepEqual(unseal(ph[0], q("/e0")[0].b), { code: x.b.code, title: E.endTitle, body: E.endBody, k: "end" }); });
+    await add(3); await add(4); await go(3, "puzzle"); await go(3, "done", { t: 7 }); await sleep(500); const c = num(); await sleep(Math.max(0, s0 + 13000 + 1500 - Date.now())); const d = num();
+    ok("time is up and somebody never began: those who played hear of it, with the other title", () => { assert.equal(c, "10000"); assert.equal(d, "21110"); assert.equal(unseal(ph[3], q("/e3")[0].b).title, E.upTitle); }); await sleep(800); assert.equal(num(), "21110"); }
   const w4 = await post("/v1/new", NEW({ start: Date.now() + 20000 })); await post("/v1/c/" + w4.b.code + "/push", { token: w4.b.token, sub: f3.sub, ...T, lead: 19 }); await sleep(2500);
   ok("a busy push service is asked again later", () => assert.equal(got.filter(g => g.u === "/busy").length, 1));
   await sleep(Math.max(0, got.find(g => g.u === "/busy").at + 16500 - Date.now()));

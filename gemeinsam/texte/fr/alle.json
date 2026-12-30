@@ -1043,9 +1043,9 @@
  "Auf dem iPhone gibt es Mitteilungen nur, wenn Logitopia auf dem Home-Bildschirm liegt.": "Sur l’iPhone, les notifications ne marchent que si Logitopia est sur l’écran d’accueil.",
  "Dieser Browser kann keine Mitteilungen anzeigen.": "Ce navigateur ne peut pas afficher de notifications.",
  "Aus": "Non",
- "{n} Minuten vor dem Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
-  "one": "{n} minute avant le départ, tu reçois une notification, même si l’appli est fermée.",
-  "other": "{n} minutes avant le départ, tu reçois une notification, même si l’appli est fermée."
+ "{n} Minuten vor dem Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": {
+  "one": "Tu reçois une notification {n} minute avant le départ et quand tout le monde a terminé, même si l’appli est fermée.",
+  "other": "Tu reçois une notification {n} minutes avant le départ et quand tout le monde a terminé, même si l’appli est fermée."
  },
  "Alle haben noch Zeit bis {zeit}.": "Tout le monde a encore jusqu’à {zeit}.",
  "Alle starten zur selben Zeit.": "Tout le monde commence en même temps.",
@@ -1069,7 +1069,11 @@
  "Starten kannst du bis {zeit}": "Tu peux commencer jusqu’à {zeit}",
  "Um": "À",
  "Zeit seit deinem Start": "Temps depuis ton départ",
- "Zum Start bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "Au départ, tu reçois une notification, même si l’appli est fermée.",
+ "Zum Start und wenn alle fertig sind, bekommst du eine Mitteilung, auch wenn die App geschlossen ist.": "Tu reçois une notification au départ et quand tout le monde a terminé, même si l’appli est fermée.",
+ "Alle sind fertig": "Tout le monde a terminé",
+ "Die Einladung wartet, bis du fertig bist.": "L’invitation t’attend jusqu’à la fin de ta partie.",
+ "Die Challenge ist zu Ende": "Le défi est terminé",
+ "{spiel} · Sieh dir das Ranking an.": "{spiel} · Regarde le classement.",
  "noch {zeit}": "encore {zeit}",
  "Starte in diesem Zeitraum, wann du willst.": "Commence quand tu veux pendant cette période.",
  "{spiel} · Du kannst sie bis {zeit} jederzeit spielen.": "{spiel} · Joue quand tu veux jusqu’à {zeit}.",
