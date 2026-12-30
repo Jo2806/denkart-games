@@ -1224,5 +1224,9 @@
  "Challenges warten": {
   "one": "Défi en attente",
   "other": "Défis en attente"
- }
+ },
+ "Löschen##Eintrag": "Supprimer",
+ "Rückgängig##Löschen": "Annuler",
+ "Challenge gelöscht": "Défi supprimé",
+ "Zum Löschen nach links schieben": "Glisse vers la gauche pour supprimer"
 }

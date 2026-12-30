@@ -1224,5 +1224,9 @@
  "Challenges warten": {
   "one": "Challenge waiting",
   "other": "Challenges waiting"
- }
+ },
+ "Löschen##Eintrag": "Delete",
+ "Rückgängig##Löschen": "Undo",
+ "Challenge gelöscht": "Challenge deleted",
+ "Zum Löschen nach links schieben": "Swipe left to delete"
 }

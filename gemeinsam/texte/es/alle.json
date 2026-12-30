@@ -1224,5 +1224,9 @@
  "Challenges warten": {
   "one": "Reto pendiente",
   "other": "Retos pendientes"
- }
+ },
+ "Löschen##Eintrag": "Eliminar",
+ "Rückgängig##Löschen": "Deshacer",
+ "Challenge gelöscht": "Reto eliminado",
+ "Zum Löschen nach links schieben": "Desliza a la izquierda para eliminar"
 }

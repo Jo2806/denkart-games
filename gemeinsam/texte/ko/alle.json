@@ -1199,5 +1199,9 @@
  "Du hast noch keine Challenge gespielt.": "아직 플레이한 챌린지가 없습니다.",
  "Challenges warten": {
   "other": "대기 중인 챌린지"
- }
+ },
+ "Löschen##Eintrag": "삭제",
+ "Rückgängig##Löschen": "실행 취소",
+ "Challenge gelöscht": "챌린지를 삭제했습니다",
+ "Zum Löschen nach links schieben": "왼쪽으로 밀어서 삭제"
 }
