@@ -17,7 +17,7 @@ const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const SZ={klein:{n:$t("Klein"),t:"5×5",r:24},mittel:{n:$t("Mittel##Größe"),t:"7×7",r:54},gross:{n:$t("Groß"),t:"8×10",r:96},mega:{n:$t("Mega"),t:"10×13",r:150}},SZK=["klein","mittel","gross","mega"];
 // Size for the generator: 0 to 3
 const szOf=(m,z)=>SZK.indexOf(z);
-const dimTx=p=>p.mode==="rauten"?$t("{n} Rauten",{n:p.sol.length}):p.w+"×"+p.h,szTx=(m,z)=>m==="rauten"?String(SZ[z].r):SZ[z].t;
+const dimTx=p=>p.mode==="rauten"?String(p.sol.length):p.w+"×"+p.h,szTx=(m,z)=>m==="rauten"?String(SZ[z].r):SZ[z].t;
 // ---- State: one number per tile. 0 open, 1 the stroke \ (Rauten: along), 2 the stroke / (Rauten: across), 3 the point of an empty tile (Lücken),
 // +4 while it is only a guess. Given strokes are not in it ----
 const optOf=s=>s?(s&3)-1:null,valAt=(p,st,i)=>p.giv[i]!=null?p.giv[i]:optOf(st[i]),stOf=o=>o+1;
