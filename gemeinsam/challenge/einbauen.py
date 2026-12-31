@@ -44,7 +44,7 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'fusen': ['classic', 'daily', 'verdeckt', 'summe', 'oder', 'doppelt', 'netz', 'abstand', 'wind', 'welt']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics and "Mein Profil", only on the start page
-sc, pj = sc + (H / 'profil.css').read_text(), (H / 'profil.js').read_text()
+sc, pj = sc + (H / 'profil.css').read_text() + (H / 'auslastung.css').read_text(), (H / 'profil.js').read_text() + (H / 'auslastung.js').read_text()
 # "Meine Statistik" over all games: the letters before the keys of every game, read out of its SX
 pj = (H / 'gesamt.js').read_text().replace('/*__SX__*/{}', json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':'))) + '  ' + (H / 'geraete.js').read_text() + '  ' + pj
 # The part of "Meine Geräte" that a game needs to send a solved puzzle at once

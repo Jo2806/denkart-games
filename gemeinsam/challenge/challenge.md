@@ -64,3 +64,9 @@ The Creator has no copy of the block: `creator/src/challenge.js` only watches `c
 ## Head of the full pages and the status bar
 
 In the installed app on the iPhone the start page, and what is opened from it, begins below the status bar; iOS paints the strip above in the colour of `theme-color`. So the glow in a head (`.cy-v`, `.pfk`) must have faded out at its top edge, otherwise a hard edge shows there (Jo, 2026-12-30): the vertical radius of the gradient is not larger than the position of its centre (62 % at 62 %, 80 % at 80 %).
+
+## "Server" in the settings (test phase, Jo, 2026-12-31)
+
+- Last row of the settings of the start page, `auslastung.js` and `auslastung.css`, only there. "Übersicht" shows one day by category (usage, course, challenges, games, users, notifications, limits), "Experte" the time line (two fingers zoom from 30 days to one hour, steps from a day to five minutes) and the list of days. The server side: `server/README.md`.
+- "Nutzer" only shows for the owner; the server decides that. Everybody else sees sums only.
+- To take it out before go-live: the block `<!-- Server (Testphase` in `index.html`, the two files, their names in `einbauen.py`, the texts in `gemeinsam/texte/*/index.json` that `--pruefen` then reports, and the server part.
