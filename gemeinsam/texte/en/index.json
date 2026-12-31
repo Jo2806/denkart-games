@@ -419,5 +419,9 @@
  "Der Server antwortet gerade nicht.": "The server is not responding right now.",
  "Auslastung und Statistik": "Usage and statistics",
  "Nur während der Testphase": "Only during the test phase",
- "Absagen##Mehrzahl": "Cancellations"
+ "Absagen##Mehrzahl": "Cancellations",
+ "Unvollständig: Die Zählung begann erst an diesem Tag.": "Incomplete: counting only began on this day.",
+ "Geschätzt": "Estimated",
+ "Anfragen gezählt": "requests counted",
+ "Auslastung unbekannt": "Usage unknown"
 }

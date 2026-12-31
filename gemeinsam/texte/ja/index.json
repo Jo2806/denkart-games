@@ -405,5 +405,9 @@
  "Der Server antwortet gerade nicht.": "サーバーが応答していません。",
  "Auslastung und Statistik": "使用状況と統計",
  "Nur während der Testphase": "テスト期間中のみ",
- "Absagen##Mehrzahl": "中止"
+ "Absagen##Mehrzahl": "中止",
+ "Unvollständig: Die Zählung begann erst an diesem Tag.": "この日に集計を始めたため、1日分そろっていません。",
+ "Geschätzt": "推定",
+ "Anfragen gezählt": "集計したリクエスト",
+ "Auslastung unbekannt": "使用率は不明"
 }
