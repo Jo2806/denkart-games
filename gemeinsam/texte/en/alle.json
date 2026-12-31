@@ -1400,5 +1400,7 @@
  "Seitenwind": "Crosswind",
  "Ballons treiben nach rechts statt nach oben": "Balloons drift to the right instead of up",
  "Verkehrte Welt": "Upside Down",
- "In blauen Spalten ist oben unten": "In blue columns, up is down"
+ "In blauen Spalten ist oben unten": "In blue columns, up is down",
+ "Das Tageslimit des Servers ist erreicht. Ab {t} Uhr geht es wieder.": "The server has reached its daily limit. It will work again from {t}.",
+ "Dein Ergebnis ist gespeichert und wird geschickt, sobald der Server wieder geht.": "Your result is saved and will be sent as soon as the server works again."
 }

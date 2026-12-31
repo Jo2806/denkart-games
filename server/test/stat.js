@@ -14,6 +14,7 @@ const cf = http.createServer((q, r) => { let s = ""; q.on("data", d => s += d); 
   if (/datetimeHour/.test(query)) return out([{ dimensions: { datetimeHour: today + "T00:00:00Z" }, sum: { requests: 44 } }]);
   if (/Invocations/.test(query)) return out(/durable/.test(query) ? [{ dimensions: { date: back(3) }, sum: { requests: 99930 } }, { dimensions: { date: today }, sum: { requests: 1234 } }] : [{ dimensions: { date: today }, sum: { requests: 900 } }]);
   if (/Periodic/.test(query)) return out([{ dimensions: { date: today }, sum: { activeTime: 1e9, rowsRead: 50, rowsWritten: 60 } }]);
+  if (/durableObjectsSqlStorageGroups/.test(query)) return out([{ dimensions: { date: back(3) }, max: { storedBytes: 4096 } }]);
   out(null); }); }).listen(CP);
 const bin = process.env.WRANGLER || "npx";
 const start = (...v) => spawn(bin, [...(bin === "npx" ? ["wrangler"] : []), "dev", "--port", PORT, "--inspector-port", 9335, "--persist-to", "/tmp/challenge-stat-" + process.pid, ...["SAMPLE:1", ...v].flatMap(x => ["--var", x])], { cwd: new URL("..", import.meta.url).pathname, detached: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -42,7 +43,7 @@ try {
   ok("nobody sees the players while no owner is named", () => assert.equal(s.owner, false)); const no0 = await post("/v1/stat/users", { id: ID });
   process.kill(-srv.pid); await sleep(1500); srv = start("OWNER:XYZ, " + me, "CF_TOKEN:T", "CFAPI:http://127.0.0.1:" + CP); hear(); await up();
   const t = (await get("/v1/stat")).b, k = asked.length; await get("/v1/stat"); const e = (await get("/v1/stat/" + today)).b;
-  ok("numbers of Cloudflare, also of days before the count; days between are 0; a missing set does no harm", () => { assert.equal(t.cf[back(3)].req, 99930); assert.equal(t.cf[back(2)].req, 0); assert.deepEqual(t.cf[today], { req: 1234, gbs: 128, rr: 50, rw: 60, wrk: 900 }); assert.equal(t.own[today].play, 1); });
+  ok("numbers of Cloudflare, also of days before the count; days between are 0; the size stays until it is measured again", () => { assert.equal(t.cf[back(3)].req, 99930); assert.equal(t.cf[back(2)].req, 0); assert.deepEqual(t.cf[today], { req: 1234, gbs: 128, rr: 50, rw: 60, wrk: 900, store: 4096 }); assert.equal(t.own[today].play, 1); });
   ok("many looks, one question; exact steps", () => { assert.equal(asked.length, k + 1); assert.equal(e.exact, true); assert.equal(e.q[1], 7); assert.equal(sum(e.q), 7); });
   ok("the token never shows", () => assert.ok(!/"T"|ACC/.test(JSON.stringify([t, e]))));
   const pu = await post("/v1/stat/users", { id: ID, day: today }), al = await post("/v1/stat/users", { id: ID }), no = await Promise.all([post("/v1/stat/users", { id: "B".repeat(40) }), post("/v1/stat/users", { id: me }), post("/v1/stat/users", {}), get("/v1/stat/users"), post("/v1/stat/users", { id: [ID] })]);
@@ -51,5 +52,12 @@ try {
   const eh = (await get("/v1/stat/hours")).b; ok("exact hours", () => { assert.equal(eh.q[696], 44); assert.equal(sum(eh.c), 1); });
   process.kill(-srv.pid); await sleep(1500); srv = start("CF_TOKEN:wrong", "CFAPI:http://127.0.0.1:" + CP); hear(); await up();
   const w = (await get("/v1/stat")).b; ok("a wrong token: the own numbers stay", () => { assert.equal(w.cf, null); assert.equal(w.token, true); assert.equal(w.own[today].new, 1); });
+  // The daily limit of the free plan is reached: every call of an object fails
+  process.kill(-srv.pid); await sleep(1500); srv = start("FAIL:Exceeded allowed volume of requests in Durable Objects free tier."); hear(); await up();
+  const li = await Promise.all([post("/v1/new", { name: "Anna", start: Date.now() + 6e4, game: "sudoku", mode: "classic", size: "klein", level: "leicht", lang: "de", label: {}, puzzle: { a: 1 }, id: ID }), post(C + "/join", { name: "Eva" }), post(C + "/done", { token: c.token, t: 5 }), post("/v1/me", { id: ID }), get(C)]);
+  ok("the limit is reached: every answer says so, and until when", () => li.forEach(r => { assert.equal(r.s, 503, JSON.stringify(r)); assert.equal(r.b.error, "limit"); assert.equal(r.b.reset % DAY, 0); assert.ok(r.b.reset > Date.now()); }));
+  const lp = await fetch(U + "/c/" + a.code, { headers: { "accept-language": "de" } }), lt = await lp.text(); ok("the page of the invitation too", () => { assert.equal(lp.status, 503); assert.ok(/Tageslimit unseres Servers ist erreicht. Ab \d+:\d\d/.test(lt), lt.slice(0, 300)); });
+  process.kill(-srv.pid); await sleep(1500); srv = start("FAIL:anything else"); hear(); await up();
+  const el = await get(C); ok("another failure stays what it was", () => { assert.equal(el.s, 500); assert.equal(el.b.error, "server"); });
   console.log(n + " checks passed");
 } catch (e) { console.error(e); console.error(log.slice(-1500)); process.exitCode = 1; } finally { try { process.kill(-srv.pid) } catch {} cf.close(); }

@@ -1400,5 +1400,7 @@
  "Seitenwind": "Viento lateral",
  "Ballons treiben nach rechts statt nach oben": "Los globos van a la derecha en vez de arriba",
  "Verkehrte Welt": "Mundo al revés",
- "In blauen Spalten ist oben unten": "En las columnas en azul, arriba es abajo"
+ "In blauen Spalten ist oben unten": "En las columnas en azul, arriba es abajo",
+ "Das Tageslimit des Servers ist erreicht. Ab {t} Uhr geht es wieder.": "El servidor ha alcanzado su límite diario. Volverá a funcionar a partir de las {t}.",
+ "Dein Ergebnis ist gespeichert und wird geschickt, sobald der Server wieder geht.": "Tu resultado está guardado y se enviará en cuanto el servidor vuelva a funcionar."
 }

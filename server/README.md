@@ -66,3 +66,7 @@ Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names
 
 - `npm install`, `npm test` (plays whole challenges with short times, about 20 seconds).
 - Cloudflare deploys the folder `server` from `main` (Workers Builds, root directory `server`, command `npx wrangler deploy`). A merge to `main` is live.
+
+## Daily limit reached
+
+When Cloudflare refuses a call because a limit of the free plan is used up, the answer is `503 {error: "limit", reset}`, `reset` = the next 00:00 UTC, and the page of an invitation says so. The app shows it with the local time (`ERR("limit")` in `gemeinsam/challenge/challenge.js`). A result stays on the phone and is sent again. Cloudflare names no fixed words for this error: the server knows several (`fetch` in `src/index.js`); if another one turns up, add it there. The tests make it with the variable `FAIL`.

@@ -1375,5 +1375,7 @@
  "Seitenwind": "옆바람",
  "Ballons treiben nach rechts statt nach oben": "풍선이 위가 아니라 오른쪽으로 갑니다",
  "Verkehrte Welt": "거꾸로 세상",
- "In blauen Spalten ist oben unten": "파란색 열에서는 위아래가 반대"
+ "In blauen Spalten ist oben unten": "파란색 열에서는 위아래가 반대",
+ "Das Tageslimit des Servers ist erreicht. Ab {t} Uhr geht es wieder.": "서버가 하루 한도에 도달했어요. {t}부터 다시 이용할 수 있어요.",
+ "Dein Ergebnis ist gespeichert und wird geschickt, sobald der Server wieder geht.": "결과를 저장했어요. 서버가 다시 작동하면 전송할게요."
 }
