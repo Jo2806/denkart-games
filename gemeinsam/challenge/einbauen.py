@@ -34,7 +34,7 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'slitherlink': ['classic', 'daily', 'station', 'bau', 'tiere', 'perlen', 'gross', 'waben', 'fliesen', 'two', 'grosswaben', 'wabenpaar', 'gehege'],
          'tentai': ['classic', 'daily', 'loch', 'planet', 'gurt', 'groesse', 'farbe', 'paar', 'waben', 'achse'],
          'to': ['classic', 'daily', 'summe', 'mal', 'mauer', 'schraeg', 'hex', 'rund', 'schluss', 'einzel'],
-         'suiso': ['classic', 'daily', 'verdeckt', 'daneben', 'fels', 'halb', 'dampf', 'oel', 'rohr', 'waben'],
+         'suiso': ['classic', 'daily', 'verdeckt', 'daneben', 'fels', 'halb', 'dampf', 'oel', 'rohr', 'waben', 'dampfoel', 'pipeline', 'dampfwaben'],
          'kaiten': ['classic', 'daily', 'summe', 'mal', 'gleich', 'zwei', 'randlos', 'hex', 'joker', 'paar'],
          'karamari': ['classic', 'daily', 'fest', 'zuege', 'kurz', 'farben', 'schrank', 'frei', 'dreh', 'eine'],
          'takuzu': ['classic', 'daily', 'gleich', 'gatter', 'rechnen', 'wechsel', 'randlos', 'bloecke', 'fehler', 'waben']}
