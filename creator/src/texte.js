@@ -43,7 +43,9 @@ const DKN=(()=>{const CUR="",L={
   kakurasu:["Kaku|rasu","Ge|wichte","Wei|ghts","Pe|sas","Po|ids","おも|り","무게|추"],to:["T|ō","Zehner|paare","Ten |Pairs","Parejas |de diez","Paires |de dix","10の|ペア","10 |만들기"],
   paketto:["Pa|ketto","Daten|pakete","Pack|ets","Paque|tes","Pa|quets","パ|ケット","패|킷"],bitto:["Bit|to","Bit|muster","Bit |Pattern","Patrón |de bits","Motif |de bits","ビット|模様","비트 |패턴"],
   suiso:["Sui|sō","Wasser|stand","Water |Level","Nivel |de agua","Niveau |d’eau","水|槽","수|조"],kaiten:["Kai|ten","Dreh|summen","Spin |Sums","Gira |y suma","Tourne |et somme","回転|たし算","회전 |덧셈"],
-  karamari:["Kara|mari","Kabel|salat","Un|tangle","Enre|dos","Méli|-mélo","から|まり","엉킨 |선"],takuzu:["Taku|zu","Bi|när","Bi|nary","Bi|nario","Bi|naire","バイ|ナリ","이|진수"]
+  karamari:["Kara|mari","Kabel|salat","Un|tangle","Enre|dos","Méli|-mélo","から|まり","엉킨 |선"],takuzu:["Taku|zu","Bi|när","Bi|nary","Bi|nario","Bi|naire","バイ|ナリ","이|진수"],
+  boheki:["Bō|heki","Viren|schutz","Fire|wall","Anti|virus","Anti|virus","ウイルス|対策","바이러스 |차단"],kanjo:["Kan|jō","Daten|ring","Data |Ring","Anillo |de datos","Anneau |de données","データ|リング","데이터 |링"],
+  naname:["Nana|me","Schräg|lage","Slan|ted","Diago|nales","Diago|nales","なな|め","빗|금"],fusen:["Fū|sen","Auf|trieb","Up|draft","Glo|bos","Bal|lons","風|船","풍|선"]
 };
 const LI=["de","en","es","fr","ja","ko"].indexOf(TXT.lang)+1||1;
 // An app in Japanese has only its own names, there is no second choice

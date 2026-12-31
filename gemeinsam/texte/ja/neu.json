@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "新しいゲームが4つ",
+ "Virenschutz, Datenring, Schräglage und Auftrieb sind da, jedes mit zehn Spielvarianten.": "「ウイルス対策」「データリング」「ななめ」「風船」が加わりました。それぞれ10種類あります。",
  "Fertige Zahlen in Grün": "完成した数字は緑色で表示",
  "Stimmt eine Zahl am Rand, steht sie jetzt fett und grün auf einem hellgrünen Kreis, wie in den anderen Spielen.": "端の数字が合うと、ほかのゲームと同じように、薄い緑の丸の上に太い緑の文字で表示されます。",
  "Meldungen zur Challenge aus einem Guss": "チャレンジのお知らせを統一",
@@ -27,7 +29,6 @@
  "Oben neben dem Logo wählst du deinen Namen und eines von 40 Bildern. Dort findest du auch deine Freunde und eine Statistik über alle Spiele.": "上部のロゴの横で、名前と40種類の画像から1つを選べます。フレンドとすべてのゲームの統計もここで確認できます。",
  "Mit Code einladen": "コードで招待",
  "Der Code steht jetzt direkt in der Einladung. Neue Mitspieler geben ihn unter „Meine Challenges“ ein, ohne erst den Link zu öffnen.": "招待にコードが直接書かれるようになりました。新しいプレイヤーは、リンクを開かずに「マイチャレンジ」でコードを入力できます。",
- "Vier neue Spiele": "新しいゲームが4つ",
  "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "「水槽」「回転たし算」「からまり」「バイナリ」が加わりました。それぞれ10種類あります。「数字の道」は「論理」のグループに移りました。",
  "Anthrazit ist wieder das Standard-Theme": "標準テーマがチャコールに戻りました",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "すべてが以前の見た目に戻りました。チタンなどほかのテーマは、引き続き設定で選べます。",
@@ -923,5 +924,13 @@
  "Pipeline": "パイプライン",
  "Rohre verbinden Becken, in denen Wasser und Öl gleich hoch stehen.": "パイプでつながった水槽では、水と油が同じ高さになります。",
  "Dampfwaben": "蒸気ハニカム",
- "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "3つの方向に数字がある六角形のマスで、一部の水槽には蒸気がのぼります。"
+ "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "3つの方向に数字がある六角形のマスで、一部の水槽には蒸気がのぼります。",
+ "Das Spiel „Virenschutz“ ist da": "新しいゲーム「ウイルス対策」",
+ "Setze wenige Firewalls so, dass kein Virus einen Computer erreicht und alle Computer verbunden bleiben. Zehn Spielvarianten, vier Größen, drei Stufen.": "少ない防火壁で、ウイルスがコンピューターに届かず、すべてのコンピューターがつながったままになるようにします。10種類のルール、4つのサイズ、3つの難易度。",
+ "Datenring ist da": "データリングが登場",
+ "Drehe die Kacheln, bis ein einziger Ring alle Rechner der Reihe nach verbindet. Zehn Spielvarianten, vier Größen, drei Stufen.": "タイルを回して、1つのリングですべてのコンピューターを順番に結びます。ルール10種類、サイズ4種類、難易度3段階です。",
+ "Das Spiel „Schräglage“ ist da": "新しいゲーム「ななめ」",
+ "Lege in jede Kachel einen schrägen Strich, bis alle Zahlen stimmen und kein Ring entsteht. Zehn Spielvarianten, vier Größen, drei Stufen.": "すべてのタイルに斜めの線を置き、輪を作らずに数字をすべて合わせます。10種類のルール、4つのサイズ、3つの難易度。",
+ "Das Spiel „Auftrieb“ ist da": "ゲーム「風船」が登場",
+ "Setze in jeden Raum einen Ballon und einen Stein. Ballons steigen, Steine fallen. Zehn Spielvarianten, vier Größen, drei Stufen.": "どの部屋にも風船と石を1つずつ置きます。風船は上がり、石は落ちます。10のバリエーション、4つのサイズ、3つのレベル。"
 }

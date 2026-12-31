@@ -37,7 +37,11 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'suiso': ['classic', 'daily', 'verdeckt', 'daneben', 'fels', 'halb', 'dampf', 'oel', 'rohr', 'waben', 'dampfoel', 'pipeline', 'dampfwaben'],
          'kaiten': ['classic', 'daily', 'summe', 'mal', 'gleich', 'zwei', 'randlos', 'hex', 'joker', 'paar'],
          'karamari': ['classic', 'daily', 'fest', 'zuege', 'kurz', 'farben', 'schrank', 'frei', 'dreh', 'eine'],
-         'takuzu': ['classic', 'daily', 'gleich', 'gatter', 'rechnen', 'wechsel', 'randlos', 'bloecke', 'fehler', 'waben']}
+         'takuzu': ['classic', 'daily', 'gleich', 'gatter', 'rechnen', 'wechsel', 'randlos', 'bloecke', 'fehler', 'waben'],
+         'boheki': ['classic', 'daily', 'rand', 'tabu', 'zwei', 'ecke', 'ausbruch', 'umbau', 'waben', 'leitung'],
+         'kanjo': ['classic', 'daily', 'takt', 'zwei', 'einbahn', 'schlaufen', 'randlos', 'hex', 'verdeckt', 'paar'],
+         'naname': ['classic', 'daily', 'farben', 'daneben', 'laenge', 'ziele', 'luecken', 'koppeln', 'rundum', 'rauten'],
+         'fusen': ['classic', 'daily', 'verdeckt', 'summe', 'oder', 'doppelt', 'netz', 'abstand', 'wind', 'welt']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics and "Mein Profil", only on the start page
 sc, pj = sc + (H / 'profil.css').read_text(), (H / 'profil.js').read_text()
