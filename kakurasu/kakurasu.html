@@ -1301,7 +1301,7 @@ return{LIST,state,apply,
   <div class="gs-bar"><button class="gs-hm" id="bk" aria-label="Zur Startseite"><span data-ic="home" data-w="24"></span></button><div id="gsm"></div><button class="gs-i" id="hp" aria-label="Hilfe"><span data-ic="help" data-w="23"></span></button><button class="gs-i" id="hsb" aria-label="Bestenliste"><span data-ic="cup" data-w="23"></span></button><button class="gs-i" id="stb" aria-label="Statistik dieser Spielvariante"><span data-ic="stat" data-w="23"></span></button><div id="pen" aria-hidden="true">+30″</div><button class="gs-tm" id="tm" aria-label="Spiel pausieren">00:00</button></div>
   <div class="gs-tt"><div class="gs-r"><div class="gs-wm">Ge<i>wichte</i></div><div id="gsc"></div></div><div id="gsp" aria-hidden="true"><s></s><i></i></div></div>
   <div id="bd"><div class="gs-tile"><div id="brd"></div></div></div>
-  <div id="pz" hidden><div id="pzh" class="dlg" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><div class="dlh" id="pzhi"></div><button class="dlx" id="pzhn" aria-label="Zurück zum Spiel"></button><h3 id="pzht">Spiel verlassen?</h3><p id="pzhd"></p><div class="dll"><button id="pzhp"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzhw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzhx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div><div id="pzp" class="dlg" role="group" aria-labelledby="pzpt"><div class="dlh" id="pzpi"></div><h3 id="pzpt">Pause</h3><p id="pzpd"></p><div class="dll"><button id="pzb"><i data-dp="play"></i><span><b>Weiterspielen</b><small>Die Uhr läuft dann weiter</small></span></button><button id="pzw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div></div>
+  <div id="pz" hidden><div id="pzh" class="dlg" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><div class="dlh" id="pzhi"></div><button class="dlx" id="pzhn" aria-label="Zurück zum Spiel"></button><h3 id="pzht">Spiel verlassen?</h3><p id="pzhd"></p><div class="dll"><button id="pzhp"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzhw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzhx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div><div id="pzp" class="dlg" role="group" aria-labelledby="pzpt"><div class="dlh" id="pzpi"></div><h3 id="pzpt">Pause</h3><p id="pzpd"></p><div class="dll"><button id="pzb"><i data-dp="play"></i><span><b>Weiterspielen</b><small>Die Uhr läuft dann weiter</small></span></button><button id="pzs"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div></div>
   <div class="gs-keys">
   <div id="pan" hidden></div>
   <div id="pal" class="ctl">
@@ -1644,7 +1644,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-31.34";
+const APP_VER="2026-12-31.36";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2250,6 +2250,8 @@ const DLG=(()=>{const CUR="kakurasu",$=i=>document.getElementById(i),G="var(--gs
   // From the pause: the board stays hidden while the new puzzle is made. If there is none, the window comes back
   let nt=0;function anew(){const z=$("pz");if(!pzAt||z.classList.contains("wait")||Date.now()-pzqT<400)return;$("pzh").hidden=true;z.classList.add("wait");again();clearInterval(nt);
     nt=setInterval(()=>{if(!z.hidden&&z.classList.contains("wait")){if(CUR!=="wordle"&&CUR!=="shiki"&&typeof busy!=="undefined"&&busy)return;draw()}clearInterval(nt)},400)}
+  // "Pausieren" in the pause does the same as in "Spiel verlassen?" (Jo, 2026-12-31)
+  $("pzs").onclick=()=>$("pzhp").click();
   $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
   new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
   const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";

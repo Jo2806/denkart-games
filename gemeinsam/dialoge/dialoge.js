@@ -50,6 +50,8 @@ const DLG=(()=>{const CUR="/*__SPIEL__*/",$=i=>document.getElementById(i),G="var
   // From the pause: the board stays hidden while the new puzzle is made. If there is none, the window comes back
   let nt=0;function anew(){const z=$("pz");if(!pzAt||z.classList.contains("wait")||Date.now()-pzqT<400)return;$("pzh").hidden=true;z.classList.add("wait");again();clearInterval(nt);
     nt=setInterval(()=>{if(!z.hidden&&z.classList.contains("wait")){if(CUR!=="wordle"&&CUR!=="shiki"&&typeof busy!=="undefined"&&busy)return;draw()}clearInterval(nt)},400)}
+  // "Pausieren" in the pause does the same as in "Spiel verlassen?" (Jo, 2026-12-31)
+  $("pzs").onclick=()=>$("pzhp").click();
   $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
   new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
   const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";

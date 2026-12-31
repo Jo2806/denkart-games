@@ -1392,7 +1392,7 @@ return{LIST,state,apply,
   <div class="gs-tile"><div id="board"></div></div>
   <div class="gs-keys"><div id="kb"></div>
   <div id="fin" hidden><button id="res"></button><div class="finb"><button class="main ghost" id="finh"><span data-ic="home" data-w="20"></span>Startseite</button><button class="main" id="fina">Neue Runde</button></div></div></div>
-  <div id="pz" hidden><div id="pzh" class="dlg" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><div class="dlh" id="pzhi"></div><button class="dlx" id="pzhn" aria-label="Zurück zum Spiel"></button><h3 id="pzht">Spiel verlassen?</h3><p id="pzhd"></p><div class="dll"><button id="pzhp"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzhw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzhx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div><div id="pzp" class="dlg" role="group" aria-labelledby="pzpt"><div class="dlh" id="pzpi"></div><h3 id="pzpt">Pause</h3><p id="pzpd"></p><div class="dll"><button id="pzb"><i data-dp="play"></i><span><b>Weiterspielen</b><small>Die Uhr läuft dann weiter</small></span></button><button id="pzw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div></div>
+  <div id="pz" hidden><div id="pzh" class="dlg" role="alertdialog" aria-labelledby="pzht" aria-describedby="pzhd" hidden><div class="dlh" id="pzhi"></div><button class="dlx" id="pzhn" aria-label="Zurück zum Spiel"></button><h3 id="pzht">Spiel verlassen?</h3><p id="pzhd"></p><div class="dll"><button id="pzhp"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzhw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzhx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div><div id="pzp" class="dlg" role="group" aria-labelledby="pzpt"><div class="dlh" id="pzpi"></div><h3 id="pzpt">Pause</h3><p id="pzpd"></p><div class="dll"><button id="pzb"><i data-dp="play"></i><span><b>Weiterspielen</b><small>Die Uhr läuft dann weiter</small></span></button><button id="pzs"><i data-dp="pause"></i><span><b>Pausieren</b><small>Später weiterspielen</small></span></button><button id="pzw"><i data-dp="new"></i><span><b>Neues Spiel</b><small></small></span></button><button id="pzx"><i data-dp="end"></i><span><b>Beenden</b><small>Zur Startseite, ohne Speichern</small></span></button></div></div></div>
 </section>
 <button id="upd" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Neue Version verfügbar<small>Tippen zum Aktualisieren</small></span></button>
 <div id="toast"></div>
@@ -1611,7 +1611,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-31.34";
+const APP_VER="2026-12-31.36";
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2362,6 +2362,8 @@ const DLG=(()=>{const CUR="wordle",$=i=>document.getElementById(i),G="var(--gs-m
   // From the pause: the board stays hidden while the new puzzle is made. If there is none, the window comes back
   let nt=0;function anew(){const z=$("pz");if(!pzAt||z.classList.contains("wait")||Date.now()-pzqT<400)return;$("pzh").hidden=true;z.classList.add("wait");again();clearInterval(nt);
     nt=setInterval(()=>{if(!z.hidden&&z.classList.contains("wait")){if(CUR!=="wordle"&&CUR!=="shiki"&&typeof busy!=="undefined"&&busy)return;draw()}clearInterval(nt)},400)}
+  // "Pausieren" in the pause does the same as in "Spiel verlassen?" (Jo, 2026-12-31)
+  $("pzs").onclick=()=>$("pzhp").click();
   $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
   new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
   const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";
