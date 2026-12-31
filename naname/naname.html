@@ -1632,7 +1632,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-31.20";
+const APP_VER="2026-12-31.25";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1716,12 +1716,14 @@ function boardSVG(p,st,opt){opt=opt||{};const m=opt.m,u=opt.u||40,q=SL.open(p),R
     for(const[S,cl]of[[opt.hin,"ahi"],[opt.err,"aer"]])if(S&&S.has(i))n+='<path class="'+cl+'" d="'+inset(t,.1)+'" stroke-width=".055" stroke-linejoin="round"/>'});
   const C=[];q.V.forEach((v,i)=>{C.push([i,v.x,v.y]);if(p.mode==="rundum"&&!v.x)C.push([i,p.w,v.y])});const r=(m?.27:.235)*(R?.66:1);
   const sgBad=v=>{if(!bad)return false;const S=lineAt(q,V,v),k=q.sy.get(v);return[...q.sy].some(([c,z])=>z!==k&&S.S.has(c))||S.shut&&[...q.sy].some(([c,z])=>z===k&&!S.S.has(c))},sgOk=v=>!m&&[...q.sy].every(([c,z])=>c===v||z!==q.sy.get(v)||lineAt(q,V,v).S.has(c));
+  // Every number and sign is a group of its own: the success animation moves them
+  const num=h=>{n+='<g class="nnn">'+h+"</g>"};
   for(const[i,x,y]of C){const z=q.N.get(i);
-    if(q.sy&&q.sy.has(i)){const j=q.sy.get(i),b=sgBad(i),ok=!b&&sgOk(i);n+='<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r*1.08)+'" fill="var(--nnn)" stroke="'+(b?"var(--nnr)":ok?"var(--okn)":SGC[j])+'" stroke-width="'+(m?.06:b||ok?.05:.035)+'"/>'+(ok?'<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r*1.08)+'" fill="var(--okt)"/>':"")+'<path d="'+SGN[j]+'" transform="translate('+bf(x)+" "+bf(y)+") scale("+(m?1.1:.95)+')" fill="'+SGC[j]+'"/>';continue}
+    if(q.sy&&q.sy.has(i)){const j=q.sy.get(i),b=sgBad(i),ok=!b&&sgOk(i);num('<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r*1.08)+'" fill="var(--nnn)" stroke="'+(b?"var(--nnr)":ok?"var(--okn)":SGC[j])+'" stroke-width="'+(m?.06:b||ok?.05:.035)+'"/>'+(ok?'<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r*1.08)+'" fill="var(--okt)"/>':"")+'<path d="'+SGN[j]+'" transform="translate('+bf(x)+" "+bf(y)+") scale("+(m?1.1:.95)+')" fill="'+SGC[j]+'"/>');continue}
     if(!z){if(!m)s+='<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r=".04" fill="var(--nnh)"/>';continue}
     const a=m?"":numAt(q,V,i),ok=a==="ok",no=a==="no"&&bad,co=z.c!=null?TCO[z.c]:null,tc=no?"var(--nnr)":ok?"var(--okn)":co||"var(--nnx)";
-    if(z.k==="s"){const w=r*1.42,d='d="M'+bf(x)+" "+bf(y-w)+"L"+bf(x+w)+" "+bf(y)+"L"+bf(x)+" "+bf(y+w)+"L"+bf(x-w)+" "+bf(y)+'Z"';n+="<path "+d+' fill="var(--nnn)"/><path '+d+' fill="'+(ok?"var(--okt)":"none")+'" stroke="'+(no?"var(--nnr)":ok?"var(--okn)":"var(--nnz)")+'" stroke-width="'+(m?.06:.04)+'" stroke-linejoin="round"/>'+bt(x,y,z.n,m?.4:.33,tc);continue}
-    n+='<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r)+'" fill="var(--nnn)" stroke="'+(co||(no?"var(--nnr)":ok?"var(--okn)":"var(--nnh)"))+'" stroke-width="'+(m?.05:co?.04:.025)+'"/>'+(ok?'<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r)+'" fill="var(--okt)"/>':"")+bt(x,y,z.n,(m?.4:.33)*(R?.7:1),tc)}
+    if(z.k==="s"){const w=r*1.42,d='d="M'+bf(x)+" "+bf(y-w)+"L"+bf(x+w)+" "+bf(y)+"L"+bf(x)+" "+bf(y+w)+"L"+bf(x-w)+" "+bf(y)+'Z"';num("<path "+d+' fill="var(--nnn)"/><path '+d+' fill="'+(ok?"var(--okt)":"none")+'" stroke="'+(no?"var(--nnr)":ok?"var(--okn)":"var(--nnz)")+'" stroke-width="'+(m?.06:.04)+'" stroke-linejoin="round"/>'+bt(x,y,z.n,m?.4:.33,tc));continue}
+    num('<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r)+'" fill="var(--nnn)" stroke="'+(co||(no?"var(--nnr)":ok?"var(--okn)":"var(--nnh)"))+'" stroke-width="'+(m?.05:co?.04:.025)+'"/>'+(ok?'<circle cx="'+bf(x)+'" cy="'+bf(y)+'" r="'+bf(r)+'" fill="var(--okt)"/>':"")+bt(x,y,z.n,(m?.4:.33)*(R?.7:1),tc))}
   if(p.mode==="rundum")for(const x of[0,p.w])s+='<path d="M'+x+" 0V"+Y+'" stroke="var(--nnz)" stroke-width="'+(m?.09:.045)+'" stroke-dasharray="'+(m?".2 .14":".12 .09")+'"/>';
   let B=[-MG,-MG,X+2*MG,Y+2*MG];if(m){const z=Math.max(B[2],B[3])+.12;B=[X/2-z/2,Y/2-z/2,z,z]}
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+B.map(v=>bf(v*u)).join(" ")+'" class="nn'+(m?" mini":"")+'"'+(m?' width="70" height="70"':"")+'><g transform="scale('+u+')">'+s+l+n+"</g></svg>"}
@@ -2235,9 +2237,16 @@ const cells=s=>q(s).map(e=>({e,...box(e)})),by=(L,f)=>[...L].sort((a,b)=>f(a)-f(
 // A wave: every part hops once, w(part) from 0 to 1 says when. both: two animations at the same time
 const wave=(I,w,o)=>{const D=o.span||1200,L=o.len||520;return{d:D+L+(o.rest||250),f(t){for(const i of I){const u=(t-w(i)*D)/L;o.f(i,cl(u),u)}}}};
 const both=(...M)=>s=>{const L=M.map(m=>m(s));return{d:Math.max(...L.map(a=>a.d)),f(t){L.forEach(a=>t<a.d&&a.f(t))}}};
-// Drehung: a wave runs over the board, every stroke turns once around itself and lights up
-const make=()=>{const D=cells("#brd .nnc").map(o=>({...o,g:W(o.e)})),x0=Math.min(...D.map(o=>o.cx)),y0=Math.min(...D.map(o=>o.cy)),m=Math.max(...D.map(o=>o.cx-x0+o.cy-y0))||1;
-  return wave(D,o=>(o.cx-x0+o.cy-y0)/m,{span:1100,len:900,rest:200,f(o,u,r){const b=bump(r);mv(o.g,{r:360*io(u),s:1+.22*b});if(r>0&&r<1)glow(o.cx,o.cy,CS*.6,b*.5)}})};
+// Alles in Schräglage (Jo, 2026-12-31): the board tips to the right and to the left, strokes slide and numbers roll along, then everything clicks home
+const make=()=>{const M=map(q("svg.nn>g")[0]),o0=M(0,0),u=Math.hypot(M(1,0)[0]-o0[0],M(1,0)[1]-o0[1]),svg=q("svg.nn")[0],hash=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)},
+  I=[...q("#brd .nnc").map((e,i)=>({e,z:hash(i)})),...q("#brd .nnn").map((e,i)=>({e,n:1,z:hash(i+200)}))].map(o=>({...o,...box(o.e),g:W(o.e)})),
+  xs=I.map(o=>o.cx),ys=I.map(o=>o.cy),x0=Math.min(...xs)-u*.3,x1=Math.max(...xs)+u*.3,y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0||1,A=11,
+  bounce=v=>{v=cl(v);const n=7.5625,d=2.75;return v<1/d?n*v*v:v<2/d?n*(v-=1.5/d)*v+.75:v<2.5/d?n*(v-=2.25/d)*v+.9375:n*(v-=2.625/d)*v+.984375};
+  return{d:4500,f(t){const tip=io((t-150)/650)-2*io((t-1550)/700)+out((t-2950)/420)-.22*bump((t-3250)/420);mv(svg,{r:A*tip,s:1-.13*io(t/500)*(1-io((t-3050)/450))});
+    for(const o of I){const l=(o.cy-y0)/h*90+o.z*170,a=bounce((t-420-l)/760),b=bounce((t-1850-l)/950),c=back((t-3080-l*1.2)/480),s=a-2*b+c,k=Math.abs(s),e=s>0?x1:x0,dx=(e-(e-o.cx)*.4-o.cx)*cl(k,0,1.1),y=(y1-o.cy)*.2*cl(k)*(.4+.6*o.z);
+      mv(o.g,{x:dx,y,r:o.n?dx/(u*.24)*57.3:s*(18+70*o.z)*(o.z<.5?1:-1)});
+      const v=(t-3480-l*1.2)/480;if(o.n&&v>0&&v<1)ring(o.cx,o.cy,u*(.24+.34*out(v)),u*.04,1-v,E.css("--okn"))}
+    const v=(t-3650)/750;if(v>0&&v<1)I.forEach((o,i)=>{if(!o.n&&i%3===0)star(o.cx,o.cy,u*.3*bump(cl(v*1.6-.6*o.z)),.95)})}}};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;
