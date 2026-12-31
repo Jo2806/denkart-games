@@ -1,6 +1,5 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>들보:</b> 풍선과 돌을 막습니다. 이 칸에는 아무것도 들어가지 않고 어느 방에도 속하지 않습니다.",
- "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>가장 중요한 규칙:</b> 방마다 풍선 하나와 돌 하나만 들어갑니다. 풍선 두 개나 돌 두 개는 들어가지 않습니다. 방은 굵은 선으로 둘러싸인 부분입니다.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>완성:</b> 모든 풍선과 돌이 맞는 자리에 있으면 완성입니다. × 표시는 없어도 됩니다.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>초록색 숫자:</b> 그 줄의 개수가 맞습니다. 그래도 자리가 틀렸을 수 있습니다.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>× 표시:</b> 여기는 비어 있습니다. 나를 위한 메모일 뿐 정답에는 상관없습니다.",
@@ -21,6 +20,7 @@
  "Der nächste Ballon in dieser Spalte stößt an ihn und bleibt darunter hängen.": "이 열의 다음 풍선은 거기에 닿아 바로 아래에 머뭅니다.",
  "Der nächste hält am vorigen an": "다음 것은 앞의 것에서 멈춤",
  "Die Linien der Räume halten nichts auf. Nur die grauen Balken tun das.": "방의 선은 아무것도 막지 않습니다. 회색 들보만 막습니다.",
+ "Die wichtigste Regel: Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "가장 중요한 규칙: 방마다 풍선 하나와 돌 하나만 들어갑니다. 풍선 두 개나 돌 두 개는 들어가지 않습니다. 방은 굵은 선으로 둘러싸인 부분입니다.",
  "Du musst öfter oder mehrere Schritte vorausdenken, bis ein Feld ausscheidet.": "더 자주, 또는 여러 단계 앞을 내다봐야 한 칸을 지울 수 있습니다.",
  "Ein Ballon und ein Stein sind nie direkt nebeneinander oder übereinander, auch nicht über die Linie eines Raums hinweg. Über Eck dürfen sie sich berühren.": "풍선과 돌은 가로로도 세로로도 바로 붙어 있지 않습니다. 방의 선을 사이에 두어도 마찬가지입니다. 대각선으로는 닿아도 됩니다.",
  "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.": "물음표는 숫자를 알려 주지 않습니다. 나머지 숫자만으로 답이 정확히 하나로 정해집니다.",

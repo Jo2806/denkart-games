@@ -1,6 +1,5 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>Beam:</b> It stops balloons and stones. Nothing goes into this cell, and it belongs to no room.",
- "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>The most important rule:</b> Each room has only one balloon and one stone, never two balloons or two stones. A room is the area inside the thick lines.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>Done:</b> All balloons and stones are in the right place. You don’t need crosses for that.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>Green number:</b> That many are in the row. Even so, they may still be in the wrong place.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Cross:</b> This stays empty. It is only a note for you and doesn’t count for the solution.",
@@ -21,6 +20,7 @@
  "Der nächste Ballon in dieser Spalte stößt an ihn und bleibt darunter hängen.": "The next balloon in this column bumps into it and stays below it.",
  "Der nächste hält am vorigen an": "The next one stops at the one before",
  "Die Linien der Räume halten nichts auf. Nur die grauen Balken tun das.": "The lines of the rooms stop nothing. Only the gray beams do.",
+ "Die wichtigste Regel: Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "The most important rule: Each room has only one balloon and one stone, never two balloons or two stones. A room is the area inside the thick lines.",
  "Du musst öfter oder mehrere Schritte vorausdenken, bis ein Feld ausscheidet.": "You have to think ahead more often, or several steps, until a cell is ruled out.",
  "Ein Ballon und ein Stein sind nie direkt nebeneinander oder übereinander, auch nicht über die Linie eines Raums hinweg. Über Eck dürfen sie sich berühren.": "A balloon and a stone are never directly next to or above each other, not even across the line of a room. They may touch at a corner.",
  "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.": "A question mark doesn’t reveal its number. The other numbers are enough for exactly one solution.",
