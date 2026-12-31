@@ -419,5 +419,9 @@
  "Der Server antwortet gerade nicht.": "El servidor no responde en este momento.",
  "Auslastung und Statistik": "Uso y estadísticas",
  "Nur während der Testphase": "Solo durante la fase de pruebas",
- "Absagen##Mehrzahl": "Cancelaciones"
+ "Absagen##Mehrzahl": "Cancelaciones",
+ "Unvollständig: Die Zählung begann erst an diesem Tag.": "Incompleto: el recuento empezó ese mismo día.",
+ "Geschätzt": "Estimado",
+ "Anfragen gezählt": "solicitudes contadas",
+ "Auslastung unbekannt": "Uso desconocido"
 }

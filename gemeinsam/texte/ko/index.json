@@ -405,5 +405,9 @@
  "Der Server antwortet gerade nicht.": "서버가 지금 응답하지 않아요.",
  "Auslastung und Statistik": "사용량과 통계",
  "Nur während der Testphase": "테스트 기간에만",
- "Absagen##Mehrzahl": "취소"
+ "Absagen##Mehrzahl": "취소",
+ "Unvollständig: Die Zählung begann erst an diesem Tag.": "이날 집계를 시작해서 하루 전체 수치가 아니에요.",
+ "Geschätzt": "추정",
+ "Anfragen gezählt": "집계된 요청",
+ "Auslastung unbekannt": "사용률을 알 수 없음"
 }

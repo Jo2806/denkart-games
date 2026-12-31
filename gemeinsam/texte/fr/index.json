@@ -419,5 +419,9 @@
  "Der Server antwortet gerade nicht.": "Le serveur ne répond pas pour le moment.",
  "Auslastung und Statistik": "Utilisation et statistiques",
  "Nur während der Testphase": "Seulement pendant la phase de test",
- "Absagen##Mehrzahl": "Annulations"
+ "Absagen##Mehrzahl": "Annulations",
+ "Unvollständig: Die Zählung begann erst an diesem Tag.": "Incomplet : le comptage n’a commencé que ce jour-là.",
+ "Geschätzt": "Estimation",
+ "Anfragen gezählt": "requêtes comptées",
+ "Auslastung unbekannt": "Utilisation inconnue"
 }
