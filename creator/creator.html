@@ -1249,6 +1249,19 @@ function logic(p,lv,part){const B=p.B||(p.B=board(p.mode,p.N)),M=top(p.mode,p.N)
     // A height with the same two places in two rows is gone from the rest of both columns (and the other way round)
     for(const w of[0,p.N])for(let h=0;h<=M;h++)for(let a=0;a<p.N;a++)for(let b=a+1;b<p.N;b++){const f=k=>B.L[w+k].c.map((i,j)=>cd[i]>>h&1?j:-1).filter(j=>j>=0),x=f(a),y=f(b);if(x.length===2&&x.join()===y.join())for(const j of x)B.L[(w?0:p.N)+j].c.forEach((i,q)=>{if(q!==a&&q!==b&&set(i,~(1<<h)))go=true})}}
   if(part)return cd;return cd.reduce((s,m)=>s+pc(m)-1,0)}
+// Without notes (Jo, 2026-12-31: the puzzles were too hard): only the houses that stand count, and every step is one look at one street. Gives the number of open cells left.
+// lv 1: streets with at most two open cells, or a number that says it all (1 or every house); 2: at most three open cells, also both numbers of a street together
+function plain(p,lv){const B=p.B,md=p.mode,M=top(md,p.N),v=new Array(B.n).fill(-1),both=md==="platz"||md==="luege",whole=M+(md==="park"||md==="platz"?1:0);for(const i of p.giv)v[i]=p.sol[i];if(md==="platz")p.sol.forEach((h,i)=>{if(!h)v[i]=0});
+  let open=v.filter(x=>x<0).length;const put=(i,m)=>{if(v[i]<0&&pc(m)===1){v[i]=31-Math.clz32(m);open--;return true}return false};
+  for(let go=true;go&&open;){go=false;let cd=free(p,v);for(let i=0;i<B.n;i++)if(put(i,cd[i]))go=true;if(go)continue;
+    if(md!=="frei"){for(const l of B.L)if(l.c.length===whole)for(let h=0;h<=M;h++){const w=l.c.filter(i=>cd[i]>>h&1);if(w.length===1&&put(w[0],1<<h))go=true}if(go)continue}
+    const full=cd.map((m,i)=>v[i]>=0?1<<v[i]:m||1);
+    for(const u of both?[3]:lv>1?[1,2,3]:[1,2]){for(let k=0;k<B.L.length;k++){const c=B.L[k].c,op=c.filter(i=>v[i]<0).length;if(!op)continue;const a=u&1?p.a[k]:null,b=u&2?p.b[k]:null;if(a==null&&b==null&&md!=="sonne")continue;
+        if(op>lv+1&&!(["classic","diag"].includes(md)&&(a===1||b===1||a===M||b===M)))continue;
+        const o=line(p,B,k,full,u);if(o)c.forEach((i,j)=>{if(cd[i]&&put(i,o[j]))go=true});if(go)break}if(go)break}}
+  return open}
+// The three levels: at most two open cells in a street, at most three, with notes (one number at a time)
+const left=(p,lv)=>lv<3?plain(p,lv):logic(p,p.N>7?1:2);
 function numbers(p){const B=p.B;p.a=[];p.b=[];B.L.forEach((l,k)=>{const v=l.c.map(i=>p.sol[i]);
   if(p.mode==="platz"){const z=v.indexOf(0);p.a.push(z?see(rev(v.slice(0,z))):null);p.b.push(z<v.length-1?see(v.slice(z+1)):null)}
   else if(p.mode==="sonne"&&l.row){p.a.push(null);p.b.push(null)}
@@ -1259,13 +1272,13 @@ function generate(mode,N,lv,seed,ms){const m0=mode==="daily"?"classic":mode,r=rn
   for(let t=0;t<400&&Date.now()-T0<ms;t++){const sol=solution(m0,N,r);if(!sol)return null;const p={mode:m0,N,sol,giv:[]};p.B=board(m0,N);numbers(p);
     if(m0==="luege")p.B.L.forEach((l,k)=>{const s=r()<.5?"a":"b",o=p[s][k];const w=[-1,1,-1,1,2,-2].map(d=>o+d).filter(x=>x>0&&x<=N&&x!==o);p[s][k]=w[Math.floor(r()*2)%w.length];(p.wrong=p.wrong||[]).push(s)});
     const ord=shuf([...Array(p.B.n).keys()].filter(i=>sol[i]>0||m0==="park"),r);let g=0;
-    while(logic(p,lv)!==0){if(g>=ord.length)break;p.giv.push(ord[g++])}
-    if(p.giv.length>p.B.n*(m0==="frei"?.34:lv===1?.3:.22))continue;
+    while(left(p,lv)!==0){if(g>=ord.length)break;p.giv.push(ord[g++])}
+    if(p.giv.length>p.B.n*(m0==="frei"?(lv===1?.42:.36):lv===1?.5:lv===2?.42:p.N>7?.27:.22))continue;
     // Take away what is not needed: first given houses, then numbers
-    for(const i of p.giv.slice()){const o=p.giv;p.giv=o.filter(x=>x!==i);if(logic(p,lv)!==0)p.giv=o}
-    const cl=shuf(p.B.L.flatMap((_,k)=>[["a",k],["b",k]]),r),keep=lv===1?.55:lv===2?.3:0;let kn=0;
-    if(m0!=="luege")for(const[s,k]of cl)if(p[s][k]!=null){if(r()<keep){kn++;continue}const o=p[s][k];p[s][k]=null;if(logic(p,lv)!==0){p[s][k]=o;kn++}}
-    if(lv>1&&logic(p,lv-1)===0){best=best||p;continue}
+    for(const i of p.giv.slice()){const o=p.giv;p.giv=o.filter(x=>x!==i);if(left(p,lv)!==0)p.giv=o}
+    const cl=shuf(p.B.L.flatMap((_,k)=>[["a",k],["b",k]]),r),keep=lv===1?.7:lv===2?.45:.25;let kn=0;
+    if(m0!=="luege")for(const[s,k]of cl)if(p[s][k]!=null){if(r()<keep){kn++;continue}const o=p[s][k];p[s][k]=null;if(left(p,lv)!==0){p[s][k]=o;kn++}}
+    if(lv>1&&left(p,lv-1)===0){best=best||p;continue}
     p.lv=lv;return p}
   return best}
 // ---- Storing: a puzzle as short text (heights ; given cells ; numbers at the starts ; at the ends) and back ----
@@ -1301,7 +1314,7 @@ function check(p,v){const B=p.B,md=p.mode,c=new Set(),e=new Set(),d=new Set();
     if(p.a[k]!=null)(see(w,md)===p.a[k]?d:e).add(k+"a");
     if(p.b[k]!=null)((md==="frei"?w.reduce((x,y)=>x+y):see(rev(w),md))===p.b[k]?d:e).add(k+"b")});
   return{c,e,d}}
-return{pack,unpack,turn,free,next,check,rng,board,solution,generate,logic,see,top,pc,rev,line}})();
+return{pack,unpack,turn,free,next,check,rng,board,solution,generate,logic,plain,see,top,pc,rev,line}})();
 return SK},
 michi:()=>{// Michi: puzzles for every game type. A puzzle is a way through all cells, some of its numbers are given.
 // Every step of thinned puzzles is checked by a solver that only deduces, so there is exactly one solution and no guessing.
