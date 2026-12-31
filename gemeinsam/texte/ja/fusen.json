@@ -1,6 +1,5 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>梁：</b>風船と石を止めます。このマスには何も入らず、どの部屋にも属しません。",
- "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>いちばん大切なルール：</b>1つの部屋に入るのは風船1つと石1つだけです。風船2つや石2つは入りません。部屋とは、太い線で囲まれた範囲のことです。",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>完成：</b>風船と石がすべて正しい場所にあれば完成です。×印はなくてもかまいません。",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>緑の数字：</b>その行の数がそろいました。ただし、場所が間違っていることもあります。",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>×印：</b>ここには何も入りません。自分用のメモなので、答えには関係ありません。",
@@ -21,6 +20,7 @@
  "Der nächste Ballon in dieser Spalte stößt an ihn und bleibt darunter hängen.": "この列の次の風船は、それに当たってすぐ下で止まります。",
  "Der nächste hält am vorigen an": "次のものは前のもので止まる",
  "Die Linien der Räume halten nichts auf. Nur die grauen Balken tun das.": "部屋の線では止まりません。止まるのは灰色の梁だけです。",
+ "Die wichtigste Regel: Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "いちばん大切なルール：1つの部屋に入るのは風船1つと石1つだけです。風船2つや石2つは入りません。部屋とは、太い線で囲まれた範囲のことです。",
  "Du musst öfter oder mehrere Schritte vorausdenken, bis ein Feld ausscheidet.": "先読みする回数が増えたり、何手も先まで考えたりして、ようやく1マスを除外できます。",
  "Ein Ballon und ein Stein sind nie direkt nebeneinander oder übereinander, auch nicht über die Linie eines Raums hinweg. Über Eck dürfen sie sich berühren.": "風船と石は、縦にも横にも隣り合いません。部屋の線をはさんでいても同じです。斜めに触れるのはかまいません。",
  "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.": "はてなの数字はわかりません。残りの数字だけで、答えは1つに決まります。",
