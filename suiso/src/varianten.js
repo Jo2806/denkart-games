@@ -53,9 +53,10 @@ function pool(cs,hx,col,cl,mini){const id="wg"+(++uid),y0=Math.min(...cs.map(c=>
   return'<g class="'+cl+'"><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+wf(y0)+'" y2="'+wf(y0+5)+'">'+[0,1,2,3,4,5].map(i=>'<stop offset="'+i/5+'" stop-color="'+col+'" stop-opacity="'+wf(TINT(i))+'"/>').join("")+'</linearGradient><path d="'+d+'" fill="url(#'+id+')"/><path d="'+w+'" fill="none" stroke="'+col+'" stroke-width="'+(mini?.11:.075)+'" stroke-linecap="round"/></g>'}
 // Oil: bubbles on top of its tint, so the colour is not the only difference
 const oilB=(x,y,top,m)=>(top?[[.28,.56,.06],[.7,.66,.08],[.4,.84,.05]]:[[.68,.18,.055],[.28,.36,.075],[.72,.58,.065],[.35,.8,.055]]).map(([a,b,r])=>'<circle cx="'+wf(x+a)+'" cy="'+wf(y+b)+'" r="'+r*(m?1.2:1)+'" fill="none" stroke="var(--wso)" stroke-width="'+(m?.06:.04)+'"/>').join("");
-// Steam: curls that rise; low = this is its lower edge
-function steam(x,y,low,m){const F=m?1.5:1;let s="";for(const a of[.27,.5,.73])s+='<path d="M'+wf(x+a)+" "+wf(y+(low?.72:.9))+"q-.12-"+(low?.13:.17)+" 0-"+(low?.26:.34)+"t0-"+(low?.26:.34)+'" fill="none" stroke="var(--wst)" stroke-width="'+.045*F+'" stroke-linecap="round" opacity=".8"/>';
-  return'<g class="wsS">'+(low?s+'<path d="M'+wf(x+.04)+" "+wf(y+.86)+'h.92" stroke="var(--wst)" stroke-width="'+.07*F+'" stroke-dasharray=".12 .078"/>':s)+"</g>"}
+// Steam: a tint like the water, three curls of the same size in every cell and a lower edge like a cloud (Jo, 2026-12-31). cs: [{x, y, low = this is its lower edge}]
+function cloud(cs,m){let d="",w="",k="";for(const{x,y,low}of cs){const X=wf(x),Y=wf(y);for(const a of[.24,.5,.76])k+="M"+wf(x+a)+" "+wf(y+.65)+"q-.1-.13 0-.26t0-.26";if(!low){d+="M"+X+" "+Y+"h1.002v1.002h-1.002Z";continue}
+    const e="M"+X+" "+wf(y+.74)+"a.2.17 0 0 0 .334 0a.2.19 0 0 0 .333 0a.2.17 0 0 0 .333 0";w+=e;d+=e+"V"+Y+"H"+X+"Z"}
+  return'<g class="wsS"><path d="'+d+'" fill="var(--wst)" fill-opacity=".27"/><path d="'+k+'" fill="none" stroke="var(--wst)" stroke-width="'+(m?.068:.045)+'" stroke-linecap="round" opacity=".8"/><path d="'+w+'" fill="none" stroke="var(--wst)" stroke-width="'+(m?.1:.065)+'" stroke-linecap="round" stroke-linejoin="round"/></g>'}
 const X_=(x,y,k=1)=>'<path d="M'+wf(x-.14*k)+" "+wf(y-.14*k)+"l"+.28*k+" "+.28*k+"m0-"+.28*k+"l-"+.28*k+" "+.28*k+'" stroke="var(--wsx)" stroke-width=".06" stroke-linecap="round" fill="none"/>';
 const stone=(x,y)=>'<g transform="translate('+wf(x)+" "+wf(y)+')"><path d="M.14 .72Q.1 .5 .24 .34T.55 .16Q.78 .18 .86 .44T.8 .8Q.5 .9 .2 .84Q.15 .8 .14 .72Z" fill="var(--wsr)" stroke="var(--wsh)" stroke-width=".04"/><path d="M.32 .42Q.42 .3 .56 .3M.62 .52l.1 .14" fill="none" stroke="var(--wsh)" stroke-width=".04" stroke-linecap="round"/></g>';
 // Pipe through a wall: a grey metal tube with shine, a flange at each end and a collar with bolts on the wall (Jo, 2026-12-30)
@@ -73,9 +74,12 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
   const has=(t,y,q)=>p.T[t].c.some(i=>C[i].y===y&&q(val[i]));
   if(hx)C.forEach((c,i)=>{const[x,y]=xy(i);s+='<path d="'+HX6+'" transform="translate('+wf(x)+" "+wf(y)+')" fill="none" stroke="var(--wsg)" stroke-width="'+(mini?.05:.03)+'"/>'});
   else{const w=g.W-g.ox-(bare?0:.06),h=g.H-g.oy-(bare?0:.06);let d="";for(let a=1;a<w;a++)d+="M"+(g.ox+a)+" "+g.oy+"v"+h;for(let a=1;a<h;a++)d+="M"+g.ox+" "+(g.oy+a)+"h"+w;s+='<path d="'+d+'" stroke="var(--wsg)" stroke-width="'+(mini?.05:.028)+'"/>'}
+  // Tanks for steam are very faintly violet from the start, in addition to the arrow (Jo, 2026-12-31)
+  const gas=C.map((c,i)=>i).filter(i=>p.T[C[i].t].gas);
+  if(gas.length)s+='<path d="'+gas.map(i=>{const[x,y]=xy(i);return"M"+wf(x)+" "+wf(y)+"h1.002v1.002h-1.002Z"}).join("")+'" fill="var(--wst)" fill-opacity=".05"/>'+cloud(gas.filter(i=>val[i]===2).map(i=>{const[x,y]=xy(i);return{x,y,low:!has(C[i].t,C[i].y+1,z=>z===2)}}),mini);
   const A={},O={};C.forEach((c,i)=>{const[x,y]=xy(i),v=val[i],t=p.T[c.t],cy=y+(hx?.577:.5);
     if(p.rock.has(i))s+=stone(x,y);
-    else if(t.gas){if(v===2)s+=steam(x,y,!has(c.t,c.y+1,z=>z===2),mini);else if(!mini&&c.y===t.y0&&!t.c.some(j=>C[j].y===c.y&&C[j].x<c.x))s+='<path d="M'+wf(x+.2)+" "+wf(y+.4)+'v-.22m-.09 .09l.09-.09l.09 .09" fill="none" stroke="var(--wst)" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>'}
+    else if(t.gas){if(v!==2&&!mini&&c.y===t.y0&&!t.c.some(j=>C[j].y===c.y&&C[j].x<c.x))s+='<path d="M'+wf(x+.2)+" "+wf(y+.4)+'v-.22m-.09 .09l.09-.09l.09 .09" fill="none" stroke="var(--wst)" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>'}
     else if(wetV(v))(A[c.t]=A[c.t]||[]).push({x,y,h:hx?.42:v===1?.5:.2,top:!has(c.t,c.y-1,wetV),e:rockE(p,i,!has(c.t,c.y-1,wetV))});
     else if(v===3){const top=!has(c.t,c.y-1,z=>z===3);(O[c.t]=O[c.t]||[]).push({x,y,h:.2,top,low:c.n[2]!=null&&C[c.n[2]].t===c.t&&wetV(val[c.n[2]])});over+=oilB(x,y,top,mini)}
     if(v===0&&!done&&!mini)over+=X_(x+.5,cy);
