@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "Quatre nouveaux jeux",
+ "Virenschutz, Datenring, Schräglage und Auftrieb sind da, jedes mit zehn Spielvarianten.": "Antivirus, Anneau de données, Diagonales et Ballons sont là, chacun avec dix variantes.",
  "Fertige Zahlen in Grün": "Nombres terminés en vert",
  "Stimmt eine Zahl am Rand, steht sie jetzt fett und grün auf einem hellgrünen Kreis, wie in den anderen Spielen.": "Quand un nombre au bord est atteint, il s’affiche désormais en gras et en vert sur un cercle vert clair, comme dans les autres jeux.",
  "Meldungen zur Challenge aus einem Guss": "Des messages de défi harmonisés",
@@ -27,7 +29,6 @@
  "Oben neben dem Logo wählst du deinen Namen und eines von 40 Bildern. Dort findest du auch deine Freunde und eine Statistik über alle Spiele.": "En haut, à côté du logo, tu choisis ton nom et une image parmi 40. Tu y trouves aussi tes amis et les statistiques de tous les jeux.",
  "Mit Code einladen": "Inviter avec un code",
  "Der Code steht jetzt direkt in der Einladung. Neue Mitspieler geben ihn unter „Meine Challenges“ ein, ohne erst den Link zu öffnen.": "Le code figure maintenant directement dans l’invitation. Les nouveaux joueurs le saisissent dans « Mes défis », sans ouvrir d’abord le lien.",
- "Vier neue Spiele": "Quatre nouveaux jeux",
  "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "Niveau d’eau, Tourne et somme, Méli-mélo et Binaire sont là, chacun avec dix variantes. Chemin numéroté fait maintenant partie du groupe Logique.",
  "Anthrazit ist wieder das Standard-Theme": "Anthracite redevient le thème par défaut",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "Tout s’affiche de nouveau comme avant. Titane et les autres thèmes restent disponibles dans les réglages.",
@@ -921,5 +922,13 @@
  "Pipeline": "Pipeline",
  "Rohre verbinden Becken, in denen Wasser und Öl gleich hoch stehen.": "Des tuyaux relient des bassins où l’eau et l’huile sont à la même hauteur.",
  "Dampfwaben": "Alvéoles à vapeur",
- "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "Des hexagones avec des nombres dans trois directions, et de la vapeur dans certains bassins."
+ "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "Des hexagones avec des nombres dans trois directions, et de la vapeur dans certains bassins.",
+ "Das Spiel „Virenschutz“ ist da": "Le jeu « Antivirus » est là",
+ "Setze wenige Firewalls so, dass kein Virus einen Computer erreicht und alle Computer verbunden bleiben. Zehn Spielvarianten, vier Größen, drei Stufen.": "Pose quelques pare-feu pour qu’aucun virus n’atteigne un ordinateur et que tous restent reliés. Dix variantes, quatre tailles, trois niveaux.",
+ "Datenring ist da": "Anneau de données est là",
+ "Drehe die Kacheln, bis ein einziger Ring alle Rechner der Reihe nach verbindet. Zehn Spielvarianten, vier Größen, drei Stufen.": "Tourne les tuiles jusqu’à ce qu’un seul anneau relie tous les ordinateurs dans l’ordre. Dix variantes, quatre tailles, trois niveaux.",
+ "Das Spiel „Schräglage“ ist da": "Le jeu « Diagonales » est là",
+ "Lege in jede Kachel einen schrägen Strich, bis alle Zahlen stimmen und kein Ring entsteht. Zehn Spielvarianten, vier Größen, drei Stufen.": "Place un trait en diagonale dans chaque tuile jusqu’à ce que tous les nombres soient justes, sans former de boucle. Dix variantes, quatre tailles, trois niveaux.",
+ "Das Spiel „Auftrieb“ ist da": "Le jeu « Ballons » est là",
+ "Setze in jeden Raum einen Ballon und einen Stein. Ballons steigen, Steine fallen. Zehn Spielvarianten, vier Größen, drei Stufen.": "Place un ballon et une pierre dans chaque pièce. Les ballons montent, les pierres tombent. Dix variantes, quatre tailles, trois niveaux."
 }

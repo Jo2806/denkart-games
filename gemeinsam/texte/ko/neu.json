@@ -1,4 +1,6 @@
 {
+ "Vier neue Spiele": "새 게임 4가지",
+ "Virenschutz, Datenring, Schräglage und Auftrieb sind da, jedes mit zehn Spielvarianten.": "‘바이러스 차단’, ‘데이터 링’, ‘빗금’, ‘풍선’이 추가되었습니다. 게임마다 10가지 종류가 있습니다.",
  "Fertige Zahlen in Grün": "완성된 숫자를 초록색으로 표시",
  "Stimmt eine Zahl am Rand, steht sie jetzt fett und grün auf einem hellgrünen Kreis, wie in den anderen Spielen.": "가장자리 숫자가 맞으면 이제 다른 게임처럼 연한 초록색 원 위에 굵은 초록색으로 표시됩니다.",
  "Meldungen zur Challenge aus einem Guss": "챌린지 알림을 하나로",
@@ -27,7 +29,6 @@
  "Oben neben dem Logo wählst du deinen Namen und eines von 40 Bildern. Dort findest du auch deine Freunde und eine Statistik über alle Spiele.": "위쪽 로고 옆에서 이름과 40개의 그림 중 하나를 고를 수 있습니다. 친구와 모든 게임의 통계도 여기에서 볼 수 있습니다.",
  "Mit Code einladen": "코드로 초대",
  "Der Code steht jetzt direkt in der Einladung. Neue Mitspieler geben ihn unter „Meine Challenges“ ein, ohne erst den Link zu öffnen.": "이제 초대장에 코드가 바로 들어 있어요. 새 플레이어는 링크를 먼저 열지 않고 ‘내 챌린지’에서 코드를 입력하면 돼요.",
- "Vier neue Spiele": "새 게임 4가지",
  "Wasserstand, Drehsummen, Kabelsalat und Binär sind da, jedes mit zehn Spielvarianten. Zahlenweg gehört jetzt zur Gruppe Logik.": "‘수조’, ‘회전 덧셈’, ‘엉킨 선’, ‘이진수’가 추가되었습니다. 게임마다 10가지 종류가 있습니다. ‘숫자 길’은 이제 ‘논리’ 그룹에 있습니다.",
  "Anthrazit ist wieder das Standard-Theme": "기본 테마가 다시 무연탄으로",
  "Alles sieht wieder aus wie zuvor. Titan und die anderen Themes findest du weiterhin in den Einstellungen.": "모든 화면이 예전 모습으로 돌아왔습니다. 티타늄과 다른 테마는 계속 설정에서 고를 수 있습니다.",
@@ -921,5 +922,13 @@
  "Pipeline": "파이프라인",
  "Rohre verbinden Becken, in denen Wasser und Öl gleich hoch stehen.": "파이프로 이어진 수조에서는 물과 기름의 높이가 같습니다.",
  "Dampfwaben": "증기 벌집",
- "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "세 방향에 숫자가 있는 육각형 칸이며, 일부 수조에는 증기가 올라갑니다."
+ "Sechsecke mit Zahlen in drei Richtungen, und in manchen Becken steigt Dampf auf.": "세 방향에 숫자가 있는 육각형 칸이며, 일부 수조에는 증기가 올라갑니다.",
+ "Das Spiel „Virenschutz“ ist da": "새로운 게임 ‘바이러스 차단’",
+ "Setze wenige Firewalls so, dass kein Virus einen Computer erreicht und alle Computer verbunden bleiben. Zehn Spielvarianten, vier Größen, drei Stufen.": "방화벽 몇 개로 바이러스가 컴퓨터에 닿지 않고 모든 컴퓨터가 연결되어 있도록 하세요. 규칙 10가지, 크기 4가지, 난이도 3가지.",
+ "Datenring ist da": "데이터 링이 나왔어요",
+ "Drehe die Kacheln, bis ein einziger Ring alle Rechner der Reihe nach verbindet. Zehn Spielvarianten, vier Größen, drei Stufen.": "타일을 돌려 링 하나로 모든 컴퓨터를 순서대로 이으세요. 변형 열 가지, 크기 네 가지, 난이도 세 단계입니다.",
+ "Das Spiel „Schräglage“ ist da": "새로운 게임 ‘빗금’",
+ "Lege in jede Kachel einen schrägen Strich, bis alle Zahlen stimmen und kein Ring entsteht. Zehn Spielvarianten, vier Größen, drei Stufen.": "모든 타일에 비스듬한 선을 놓아, 고리를 만들지 않고 모든 숫자를 맞추세요. 규칙 10가지, 크기 4가지, 난이도 3가지.",
+ "Das Spiel „Auftrieb“ ist da": "게임 ‘풍선’이 나왔습니다",
+ "Setze in jeden Raum einen Ballon und einen Stein. Ballons steigen, Steine fallen. Zehn Spielvarianten, vier Größen, drei Stufen.": "방마다 풍선 하나와 돌 하나를 넣으세요. 풍선은 올라가고 돌은 떨어집니다. 변형 열 가지, 크기 네 가지, 난이도 세 가지."
 }
