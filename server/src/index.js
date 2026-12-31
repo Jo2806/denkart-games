@@ -207,7 +207,7 @@ export class Challenge extends DurableObject {
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
   async plan(c) {
-    const l = this.subs(), now = Date.now(), u = c.until && now < c.until ? c.until : this.end(c), f = !c.off && this.ends().length ? Math.max(u, now) + 300 : Infinity;
+    const l = this.subs(), now = Date.now(), u = c.until && now < c.until ? c.until : this.end(c), f = !c.off && this.ends().length ? (u > now ? u + 300 : now + MIN) : Infinity; // never at once again: every alarm counts as a request at Cloudflare, 100,000 a day are free
     await this.ctx.storage.setAlarm(Math.min(this.gone(c), f, l.length ? Math.max(l[0].at, now) : Infinity));
   }
   // "All have finished" (Jo, 2026-12-30): the phones that want to hear of it, a table of its own (f). Told once all who take part are through, and again
@@ -216,7 +216,8 @@ export class Challenge extends DurableObject {
   // Not for challenges made before this was reliable (Jo, 2026-12-30: phones were told of old ones after their update)
   early() { const h = this.q("SELECT at FROM p WHERE id=1")[0]; return !!h && h.at < (+this.env.SINCE || SINCE); }
   finish(c, who) {
-    const rows = this.ends(); if (!rows.length || c.off || this.early()) return;
+    const rows = this.ends(); if (!rows.length || c.off) return;
+    if (this.early()) return void this.q("DELETE FROM f"); // or plan() would wake this object again and again
     const now = Date.now(), bg = this.begun(), P = this.q("SELECT id,st FROM p WHERE st<>'out'"), fin = new Set(P.filter(p => p.st !== "in").map(p => p.id)), all = fin.size === P.length;
     const over = now >= this.end(c) || now >= (c.until || c.start) && P.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     if ((all || over) && P.length > 1 && fin.size > (c.fin || 0)) {
