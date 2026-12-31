@@ -19,7 +19,7 @@ def meta(g):  # names, short lines, rules and groups of the variants
     x=re.search(r"^const MDR=(\{.*?\});?$",s,re.M)
     return "const S3=['klein','mittel','gross'],hexN=s=>3*s*(s-1)+1,WX=x=>x;"+js+f";const X={x.group(1) if x else '{}'};"
 ONLY=sys.argv[1:]
-NAMES={"sudoku":"SudokuCore","kakuro":"KakuroCore","kazu":None,"skyline":None,"michi":"MI","kakurasu":"GW","slitherlink":"RW","senro":"SR","akari":"AK","tentai":"TN","kagami":"KG","denki":"SK","to":"TO","keiro":"KE","suiso":"WS","takuzu":"BN","bitto":"BM"}
+NAMES={"sudoku":"SudokuCore","kakuro":"KakuroCore","kazu":None,"skyline":None,"michi":"MI","kakurasu":"GW","slitherlink":"RW","senro":"SR","akari":"AK","tentai":"TN","kagami":"KG","denki":"SK","to":"TO","keiro":"KE","suiso":"WS","takuzu":"BN","bitto":"BM","fusen":"FU","naname":"SL","boheki":"VS"}
 out=[]
 for g,n in NAMES.items():
     if ONLY and g not in ONLY:continue

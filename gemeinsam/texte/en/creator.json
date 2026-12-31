@@ -655,5 +655,42 @@
  "Kraft der Farben": "Strength of the colors",
  "Muster##Farbe": "Pattern",
  "Hintergrund##Farbe": "Background",
- "Schrift##Farbe": "Lettering"
+ "Schrift##Farbe": "Lettering",
+ "Setze in jeden Raum einen Ballon und einen Stein.": "Place one balloon and one stone in every room.",
+ "Räume": "Rooms",
+ "Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.": "Thick lines divide the grid into rooms. Exactly one balloon and one stone belong in every room.",
+ "Steigen und fallen": "Rising and falling",
+ "Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.": "A balloon rises until the edge, a gray beam or another balloon stops it. A stone falls in the same way. The lines of the rooms stop nothing.",
+ "Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.": "The left shows how many balloons are in the row, the right how many stones.",
+ "Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck.": "Draw a circle for a balloon and a square for a stone.",
+ "Zeichne in jede Kachel einen schrägen Strich.": "Draw a slanted line in every tile.",
+ "Striche": "Lines",
+ "In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.": "Every tile gets one line from a corner to the opposite corner. Some lines are already there.",
+ "Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.": "A number tells how many lines meet at its corner.",
+ "Keine Ringe": "No rings",
+ "Die Striche dürfen nirgends einen geschlossenen Ring bilden.": "The lines must not form a closed ring anywhere.",
+ "Eine 0 oder eine 4 verrät sofort alle Striche ringsum.": "A 0 or a 4 gives away all the lines around it at once.",
+ "Schütze alle Computer vor den Viren.": "Protect all computers from the viruses.",
+ "Firewalls": "Firewalls",
+ "Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.": "Draw exactly as many firewalls in empty cells as shown above the grid.",
+ "Viren": "Viruses",
+ "Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.": "Viruses spread horizontally and vertically across the empty cells. Firewalls and gray racks stop them. No virus may reach a computer.",
+ "Verbindung": "Connection",
+ "Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.": "All computers must stay connected with each other. Their connection can’t pass through firewalls or racks either.",
+ "Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt.": "Put a cross in a cell where no firewall can go.",
+ "{n} Firewalls": {
+  "one": "{n} firewall",
+  "other": "{n} firewalls"
+ },
+ "{n} stehen falsch": {
+  "one": "{n} is misplaced",
+  "other": "{n} are misplaced"
+ },
+ "In grauen Spalten ist oben unten": "In gray columns, up is down",
+ "In den grauen Spalten mit dem Pfeil ist alles umgekehrt: Dort sinken die Ballons nach unten, und die Steine steigen nach oben.": "In the gray columns with the arrow everything is reversed: there the balloons sink and the stones rise.",
+ "In jeder Zeile bleibt genau eine Kachel ohne Strich. Setze dort einen Punkt.": "In every row exactly one tile stays without a line. Put a dot there.",
+ "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "In tiles with the same letter the line always goes the same way.",
+ "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "There are solid and hollow viruses. They must not reach any computer, and the two kinds must not meet anywhere either.",
+ "Volle und hohle Viren trennen": "Separate solid and hollow viruses",
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "All firewalls are already there, but some are in the wrong place. How many is shown above the grid. Cross them out and draw them again in the right place. The others stay where they are."
 }

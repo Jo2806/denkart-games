@@ -247,7 +247,39 @@ const bitto={
  maske(G){bits(G,.1,.1,"0110",.7,"#6f6f6f");bits(G,.1,1.05,"1100",.7);G.tx(1.5,2.03,$t("UND"),.36,{b:1});bits(G,.1,2.27,"0100",.7,"#8b8b8b")},
  zahl(G){["4","2","1"].forEach((t,i)=>G.tx(.5+i,.35,t,.5,{c:DARK}));bits(G,0,.7,"101",1);G.tx(1.5,2.4,"4 + 1 = 5",.56,{b:1})},
  quad(G){[..."110010000"].forEach((c,i)=>G.re(.1+i%3*.62,.1+(i/3|0)*.62,.62,.62,{f:c==="1"?DARK:WHITE,s:INK,w:.035}));befehl(G,2.45,2.45,"T",1.15);pfeil(G,2.45,.95,0,1,INK,.32)}};
-return{takuzu,bitto,suiso,keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
+// ---- Auftrieb, Schräglage, Virenschutz: small boards, drawn like the puzzles themselves
+const fe=(G,x,y,v,o)=>v==="O"?ballon(G,x+.5,y+.5,o):v==="X"?brocken(G,x+.5,y+.5,o):v==="#"?balken(G,x+.5,y+.5):v==="="?netz(G,x+.5,y+.5):0;
+const luft=(G,w,R,V,o={})=>{V.forEach((z,y)=>[...z].forEach((v,x)=>v==="#"||v==="="?fe(G,x,y,v):0));grid(G,0,0,w,V.length,{w:.03,frame:.08});R.forEach((z,y)=>[...z].forEach((r,x)=>{if(x<w-1&&z[x+1]!==r)G.ln(x+1,y,x+1,y+1,.09,INK);if(R[y+1]&&R[y+1][x]!==r)G.ln(x,y+1,x+1,y+1,.09,INK)}));V.forEach((z,y)=>[...z].forEach((v,x)=>v==="O"||v==="X"?fe(G,x,y,v,o.a&&o.a(x,y,v)):0))};
+const fusen={
+ verdeckt(G){G.at(.92,0,()=>luft(G,2,["ab","ab","ab"],["OO","..","XX"]));["2","?","0"].forEach((t,y)=>G.tx(.5,y+.5,t,.6,{b:1,c:t==="?"?"#777777":fb("#6b3f96",INK)}))},
+ summe(G){G.at(.96,0,()=>luft(G,2,["ab","ab","ab"],["OO","..","XX"]));["2","0","2"].forEach((t,y)=>G.tx(.5,y+.5,t,.6,{b:1}))},
+ oder(G){luft(G,3,["aab","abb","acc"],["O..","...",".X."]);fe(G,2,0,"O")},
+ doppelt(G){luft(G,3,["aaa","aaa","aaa"],["O.O","...","X.X"])},
+ netz(G){luft(G,3,["aaa","aaa","aaa"],["...","=.=","O.."]);pfeil(G,2.5,.5,0,1,"#777777",.3);fe(G,2,2,"X")},
+ abstand(G){luft(G,3,["aaa","aaa","aaa"],["OX.","...","..."]);kreuz(G,1,.5,.26);fe(G,2,2,"X")},
+ wind(G){luft(G,3,["aaa","aaa","aaa"],["..O",".OO","..."],{a:()=>({a:1})});pfeil(G,.5,2.5,1,0,fb(VI,DARK),.32)},
+ welt(G){G.re(1,0,1,3,{f:fb(BLL,LITE)});luft(G,3,["abc","abc","abc"],["OXO","...","XOX"],{a:x=>({a:x===1?2:0})});pfeil(G,1.5,1.5,0,1,fb(BL,DARK),.26)}};
+// Z: corners with a number [x, y, kind, off by, colour]. The number itself is counted
+const strich=(G,mode,w,h,sol,Z,o={})=>{const e=eng("naname"),b=e.board(mode,w,h),at=(x,y)=>b.V.findIndex(v=>Math.abs(v.x-x)<.02&&Math.abs(v.y-y)<.02);b.col=o.col;const p={mode,w,h,sol,giv:sol.map(()=>null),N:Z.map(([x,y,k,d,c])=>{const v=at(x,y);return[v,k==="s"?d:e.deg(b,sol,v,c)+(d||0),k||"n",c]}),col:o.col,grp:o.grp,sy:o.sy&&o.sy.map(([x,y,j])=>[at(x,y),j])},f=SPIELE.naname.foot(mode,[w,h]);feld(G,...f,()=>SPIELE.naname.draw(G,p,1))};
+const naname={
+ farben(G){strich(G,"farben",2,2,[0,1,1,0],[[1,1,"n",0,0]],{col:[0,1,1,0]})},
+ daneben(G){strich(G,"daneben",2,2,[0,1,1,1],[[1,1,"l",-1]])},
+ laenge(G){strich(G,"laenge",3,3,[1,0,1,0,1,0,1,1,1],[[1,2,"s",3]])},
+ ziele(G){strich(G,"ziele",2,2,[0,1,0,0],[],{sy:[[0,0,0],[2,2,0],[0,1,1],[1,2,1]]})},
+ luecken(G){strich(G,"luecken",3,3,[0,2,1,1,0,2,2,1,0],[])},
+ koppeln(G){strich(G,"koppeln",3,3,[0,1,1,1,0,1,1,1,0],[],{grp:[[0,8],[2,6]]})},
+ rundum(G){strich(G,"rundum",3,3,[0,1,0,1,1,1,0,1,1],[[0,1],[0,2]])},
+ rauten(G){const e=eng("naname"),b=e.board("rauten",2,2),s=e.fill(b,e.rng(7)),C=[...b.V].filter(v=>v.t.length>2).slice(0,3);strich(G,"rauten",2,2,s,C.map(v=>[v.x,v.y]))}};
+const netzwerk=(G,mode,R,o={})=>{const q=[...R.join("")],p={mode,n:R.length,K:q.map(c=>({"#":1,P:2,V:3,W:4})[c]||0),L:q.flatMap((c,i)=>c==="F"?[i]:[]),pur:1,...(R.join("").includes("t")?{T:q.map(c=>c==="t"?1:0)}:{}),...o};p.k=p.L.length;const n=p.n,ra=mode==="rand"?1:0;feld(G,mode==="waben"?3:n+.86*ra,mode==="waben"?S3+1.1547:n+.8*ra,()=>SPIELE.boheki.draw(G,p,1))};
+const boheki={
+ rand(G){netzwerk(G,"rand",["V.#","..F","#FP"])},
+ tabu(G){netzwerk(G,"tabu",["V#P","tF.","#.t"])},
+ zwei(G){netzwerk(G,"zwei",["V.F","#F.","F.W"])},
+ ecke(G){netzwerk(G,"ecke",["..#P",".VF.","#FF.","P..."])},
+ umbau(G){netzwerk(G,"umbau",["V.F","#F.","..P"],{W:[2,7],mv:1})},
+ waben(G){netzwerk(G,"waben",["",""],{K:[3,0,1,0,1,0,2],L:[3,5]})},
+ leitung(G){netzwerk(G,"leitung",["","",""],{K:[3,0,2,0,0,0,0,0,2],L:[4],J:[[.05,.1],[-.1,-.05],[0,.1],[.1,0],[0,.05],[-.05,-.1],[0,-.1],[.1,.05],[0,0]],E:[[0,1],[0,3],[1,4],[3,4],[4,5],[4,7],[2,5],[5,8],[7,8],[3,6]]})}};
+return{fusen,naname,boheki,takuzu,bitto,suiso,keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
 // In colour the greys of a picture become the colours that the puzzle itself has. "*": the whole game
 const MF={sudoku:{"*":{"#c9c9c9":GOL,"#e0e0e0":GOL,"#e6e6e6":GOL}},skyline:{sonne:{"#777777":VI},platz:{"#e0e0e0":GOL},diag:{"#e0e0e0":GOL}},michi:{"*":{"#c4c4c4":"#f2c45a"},wegweiser:{"#4a4a4a":BL}},
   kakurasu:{schwer:{"#e0e0e0":GOL},abstand:{"#e0e0e0":GOL}},bruecken:{bojen:{"#8b8b8b":RO},maut:{"#dcdcdc":"#f8d67c"},schiffe:{"#4a4a4a":BL}},slitherlink:{bau:{"#777777":RO},gross:{"#e0e0e0":GOL}},schiffe:{flow:{"#4a4a4a":BL}},

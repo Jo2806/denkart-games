@@ -655,5 +655,42 @@
  "Kraft der Farben": "Intensidad de los colores",
  "Muster##Farbe": "Dibujo",
  "Hintergrund##Farbe": "Fondo",
- "Schrift##Farbe": "Texto"
+ "Schrift##Farbe": "Texto",
+ "Setze in jeden Raum einen Ballon und einen Stein.": "Coloca en cada sala un globo y una piedra.",
+ "Räume": "Salas",
+ "Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.": "Las líneas gruesas dividen el tablero en salas. En cada sala van exactamente un globo y una piedra.",
+ "Steigen und fallen": "Subir y caer",
+ "Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.": "Un globo sube hasta que lo detiene el borde, una viga gris u otro globo. Una piedra cae de la misma forma. Las líneas de las salas no detienen nada.",
+ "Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.": "A la izquierda pone cuántos globos hay en la fila; a la derecha, cuántas piedras.",
+ "Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck.": "Dibuja un círculo para un globo y un cuadrado para una piedra.",
+ "Zeichne in jede Kachel einen schrägen Strich.": "Dibuja en cada ficha un trazo inclinado.",
+ "Striche": "Trazos",
+ "In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.": "En cada ficha va un trazo de una esquina a la esquina opuesta. Algunos trazos ya están puestos.",
+ "Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.": "Un número dice cuántos trazos llegan a su esquina.",
+ "Keine Ringe": "Sin anillos",
+ "Die Striche dürfen nirgends einen geschlossenen Ring bilden.": "Los trazos no deben formar en ningún sitio un anillo cerrado.",
+ "Eine 0 oder eine 4 verrät sofort alle Striche ringsum.": "Un 0 o un 4 revela enseguida todos los trazos de alrededor.",
+ "Schütze alle Computer vor den Viren.": "Protege todos los ordenadores de los virus.",
+ "Firewalls": "Cortafuegos",
+ "Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.": "Dibuja en casillas vacías exactamente tantos cortafuegos como pone encima del tablero.",
+ "Viren": "Virus",
+ "Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.": "Los virus se extienden en horizontal y vertical por las casillas vacías. Los cortafuegos y los armarios grises los detienen. Ningún virus debe llegar a un ordenador.",
+ "Verbindung": "Conexión",
+ "Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.": "Todos los ordenadores deben seguir conectados entre sí. Su conexión tampoco pasa por cortafuegos ni armarios.",
+ "Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt.": "Marca con una cruz las casillas donde no va ningún cortafuegos.",
+ "{n} Firewalls": {
+  "one": "{n} cortafuegos",
+  "other": "{n} cortafuegos"
+ },
+ "{n} stehen falsch": {
+  "one": "{n} mal puesto",
+  "other": "{n} mal puestos"
+ },
+ "In grauen Spalten ist oben unten": "En las columnas grises, arriba es abajo",
+ "In den grauen Spalten mit dem Pfeil ist alles umgekehrt: Dort sinken die Ballons nach unten, und die Steine steigen nach oben.": "En las columnas grises con la flecha todo va al revés: allí los globos bajan y las piedras suben.",
+ "In jeder Zeile bleibt genau eine Kachel ohne Strich. Setze dort einen Punkt.": "En cada fila queda exactamente una ficha sin trazo. Pon allí un punto.",
+ "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "En las fichas con la misma letra, el trazo va siempre igual.",
+ "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "Hay virus llenos y huecos. No deben llegar a ningún ordenador, y los dos tipos tampoco deben encontrarse en ningún sitio.",
+ "Volle und hohle Viren trennen": "Separa los virus llenos y huecos",
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Todos los cortafuegos ya están ahí, pero algunos están mal puestos. Encima del tablero pone cuántos. Táchalos y dibújalos de nuevo en el lugar correcto. Los demás se quedan donde están."
 }

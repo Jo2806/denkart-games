@@ -655,5 +655,42 @@
  "Kraft der Farben": "Intensité des couleurs",
  "Muster##Farbe": "Motif",
  "Hintergrund##Farbe": "Fond",
- "Schrift##Farbe": "Texte"
+ "Schrift##Farbe": "Texte",
+ "Setze in jeden Raum einen Ballon und einen Stein.": "Place un ballon et une pierre dans chaque pièce.",
+ "Räume": "Pièces",
+ "Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.": "Des lignes épaisses divisent la grille en pièces. Chaque pièce contient exactement un ballon et une pierre.",
+ "Steigen und fallen": "Monter et tomber",
+ "Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.": "Un ballon monte jusqu’à ce que le bord, une poutre grise ou un autre ballon l’arrête. Une pierre tombe de la même façon. Les lignes des pièces n’arrêtent rien.",
+ "Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.": "À gauche, tu vois combien de ballons sont dans la ligne, à droite, combien de pierres.",
+ "Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck.": "Dessine un cercle pour un ballon et un carré pour une pierre.",
+ "Zeichne in jede Kachel einen schrägen Strich.": "Dessine un trait oblique dans chaque tuile.",
+ "Striche": "Traits",
+ "In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.": "Chaque tuile reçoit un trait d’un coin au coin opposé. Quelques traits sont déjà là.",
+ "Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.": "Un nombre dit combien de traits arrivent à son coin.",
+ "Keine Ringe": "Pas d’anneaux",
+ "Die Striche dürfen nirgends einen geschlossenen Ring bilden.": "Les traits ne doivent former nulle part un anneau fermé.",
+ "Eine 0 oder eine 4 verrät sofort alle Striche ringsum.": "Un 0 ou un 4 révèle aussitôt tous les traits autour.",
+ "Schütze alle Computer vor den Viren.": "Protège tous les ordinateurs des virus.",
+ "Firewalls": "Pare-feu",
+ "Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.": "Dessine dans des cases vides exactement autant de pare-feu qu’indiqué au-dessus de la grille.",
+ "Viren": "Virus",
+ "Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.": "Les virus se propagent à l’horizontale et à la verticale dans les cases vides. Les pare-feu et les armoires grises les arrêtent. Aucun virus ne doit atteindre un ordinateur.",
+ "Verbindung": "Liaison",
+ "Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.": "Tous les ordinateurs doivent rester reliés entre eux. Leur liaison non plus ne traverse ni les pare-feu ni les armoires.",
+ "Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt.": "Mets une croix dans une case où aucun pare-feu ne va.",
+ "{n} Firewalls": {
+  "one": "{n} pare-feu",
+  "other": "{n} pare-feu"
+ },
+ "{n} stehen falsch": {
+  "one": "{n} mal placé",
+  "other": "{n} mal placés"
+ },
+ "In grauen Spalten ist oben unten": "Colonnes grises : le haut est en bas",
+ "In den grauen Spalten mit dem Pfeil ist alles umgekehrt: Dort sinken die Ballons nach unten, und die Steine steigen nach oben.": "Dans les colonnes grises avec la flèche, tout est inversé : les ballons y descendent et les pierres y montent.",
+ "In jeder Zeile bleibt genau eine Kachel ohne Strich. Setze dort einen Punkt.": "Dans chaque ligne, exactement une tuile reste sans trait. Mets-y un point.",
+ "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "Dans les tuiles portant la même lettre, le trait va toujours dans le même sens.",
+ "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "Il y a des virus pleins et creux. Ils ne doivent atteindre aucun ordinateur, et les deux sortes ne doivent se rencontrer nulle part.",
+ "Volle und hohle Viren trennen": "Séparer les virus pleins et creux",
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Tous les pare-feu sont déjà là, mais certains sont mal placés. Leur nombre est indiqué au-dessus de la grille. Barre-les et redessine-les au bon endroit. Les autres restent où ils sont."
 }

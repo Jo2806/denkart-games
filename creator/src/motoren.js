@@ -2198,6 +2198,293 @@ function make(mode,sz,lv,R){const z=SZI[sz],l=LVI[lv],n=sizeOf(mode,sz),r=k=>R()
 function generate(mode,sz,lv,seed){const R=rng(seed);for(let t=0;t<4000;t++){const p=make(mode,sz,lv,R);if(p)return p}return null}
 return{act,back,bits,parts,cmds,isS,amt,kind,rows,sides,solved,rest,wrong,way,generate,sizeOf,cmdOf,shifts}})();
 return BM},
+fusen:()=>{// Auftrieb: generator and solver, runs in a worker, so no texts here and nothing from the page.
+// One number per cell and kind: index c = balloon in cell c, c+N = stone. In the solver: -1 open, 0 no, 1 yes
+const FUF=()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=(a,R)=>a[R()*a.length|0],shuf=(a,R)=>{for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// kind: 0 cell, 1 beam, 2 net (stones fall through). room: per cell number or -1. X.flip: columns with reversed forces
+function mk(m,n,kind,room,X={}){const N=n*n,p={m,n,kind,room,X,N},wind=m==="wind",fl=X.flip||[];
+ const go=(c,dx,dy,thru)=>{let x=c%n+dx,y=(c/n|0)+dy;for(;;){if(x<0||y<0||x>=n||y>=n)return-1;const q=y*n+x;if(!kind[q])return q;if(!(thru&&kind[q]===2))return-1;x+=dx;y+=dy}};
+ p.bu=[];p.sd=[];for(let c=0;c<N;c++){if(kind[c]){p.bu.push(-1);p.sd.push(-1);continue}const f=fl.includes(c%n)?-1:1;p.bu.push(wind?go(c,1,0):go(c,0,-f));p.sd.push(go(c,0,f,1))}
+ // v index: c = balloon, c+N = stone. imp: v true -> list true ; not: pairs that exclude each other
+ p.imp=Array.from({length:2*N},()=>[]);p.rev=Array.from({length:2*N},()=>[]);p.ex=Array.from({length:2*N},()=>[]);
+ const im=(a,b)=>{p.imp[a].push(b);p.rev[b].push(a)};
+ for(let c=0;c<N;c++){if(kind[c])continue;if(p.bu[c]>=0)im(c,p.bu[c]);if(p.sd[c]>=0)im(c+N,p.sd[c]+N);p.ex[c].push(c+N);p.ex[c+N].push(c);
+  if(m==="abstand"){const x=c%n,y=c/n|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=x+a,w=y+b;if(u>=0&&w>=0&&u<n&&w<n&&!kind[w*n+u]){p.ex[c].push(w*n+u+N);p.ex[c+N].push(w*n+u)}}}}
+ return setR(p,room)}
+function setR(p,room){const{m,N}=p;p.room=room;const k=Math.max(...room)+1;p.k=k;p.R=[];const per=m==="doppelt"?2:1;for(let r=0;r<k;r++){const cs=[];room.forEach((q,i)=>q===r&&cs.push(i));if(m==="oder")p.R.push({c:[...cs,...cs.map(i=>i+N)],s:1,t:"r"});else p.R.push({c:cs,s:per,t:"r"},{c:cs.map(i=>i+N),s:per,t:"r"})}return p}
+function lines(p,sol){const{n,N,m}=p,L=[];for(let y=0;y<n;y++){const a=[],b=[];for(let i=0;i<n;i++){const c=y*n+i,d=m==="wind"?i*n+y:c;if(!p.kind[d])a.push(d);if(!p.kind[c])b.push(c+N)}const S=q=>q.reduce((s,i)=>s+sol[i],0);if(m==="summe")L.push({c:[...a,...b],s:S(a)+S(b),t:"n",y,w:2});else L.push({c:a,s:S(a),t:"n",y,w:0},{c:b,s:S(b),t:"n",y,w:1})}p.L=L;p.sol=sol;return p}
+function start(p){const v=new Int8Array(2*p.N).fill(-1);for(let c=0;c<p.N;c++)if(p.kind[c])v[c]=v[c+p.N]=0;return v}
+function set(p,v,i,x,Q){if(v[i]===x)return true;if(v[i]>=0)return false;v[i]=x;Q.push(i);return true}
+function flush(p,v,Q){while(Q.length){const i=Q.pop();if(v[i]===1){for(const j of p.imp[i])if(!set(p,v,j,1,Q))return false;for(const j of p.ex[i])if(!set(p,v,j,0,Q))return false}else for(const j of p.rev[i])if(!set(p,v,j,0,Q))return false}return true}
+// two of one room above each other: the lower balloon needs the upper one, so it is impossible
+function first(p,v,L){const Q=[];for(const l of L)if(l.t==="r"){const S=new Set(l.c);for(const i of l.c){let k=1,j=i;const next=q=>p.imp[q][0];while((j=next(j))!=null)if(S.has(j))k++;if(k>l.s&&!set(p,v,i,0,Q))return false}}return flush(p,v,Q)}
+// ops counts the work, so a search can end after the same amount of it on every device
+let ops=0;
+function prop(p,v,L,mx=1e9){ops++;let cn=0;for(let ch=1;ch;){ch=0;for(const l of L){let a=0,o=0;for(const i of l.c){if(v[i]===1)a++;else if(v[i]<0)o++}if(a>l.s||a+o<l.s)return false;if(!o)continue;const x=a===l.s?0:a+o===l.s?1:-1;if(x<0)continue;const Q=[];for(const i of l.c)if(v[i]<0&&!set(p,v,i,x,Q))return false;if(!flush(p,v,Q))return false;ch=1;if(++cn>=mx){for(const l of L){let a=0,o=0;for(const i of l.c){if(v[i]===1)a++;else if(v[i]<0)o++}if(a>l.s||a+o<l.s)return false}return true}}}return true}
+const open=v=>{for(let i=0;i<v.length;i++)if(v[i]<0)return i;return-1};
+function count(p,L,lim,v,R,out,bud){bud=bud||{n:4000};if(!v){v=start(p);if(!first(p,v,L))return 0}if(!prop(p,v,L)||--bud.n<0)return 0;let b=null,bo=99;for(const l of L){let o=0;for(const i of l.c)if(v[i]<0)o++;if(o&&o<bo){bo=o;b=l}}if(!b){if(open(v)>=0){const i=open(v);let r=0;for(const x of[1,0]){const w=v.slice(),Q=[];if(set(p,w,i,x,Q)&&flush(p,w,Q))r+=count(p,L,lim-r,w,R,out,bud);if(r>=lim)break}return r}if(out)out.push(v.slice());return 1}
+ const o=b.c.filter(i=>v[i]<0),i=R?pick(o,R):o[0];let r=0;for(const x of R?shuf([1,0],R):[1,0]){const w=v.slice(),Q=[];if(set(p,w,i,x,Q)&&flush(p,w,Q))r+=count(p,L,lim-r,w,R,out,bud);if(r>=lim)break}return r}
+// Way of thinking: 1 = one row or one room alone; 2 = try one cell and look only at what follows directly; 3 = follow it to the end
+function solve(p,trace,max=3,rest){const L=[...p.R,...p.L.filter(l=>!l.hid)],v=start(p),h=[0,0,0,0];if(!first(p,v,L))return null;if(trace)trace.push([v.slice(),0]);
+ const one=()=>{for(const l of L){let a=0,o=0;for(const i of l.c){if(v[i]===1)a++;else if(v[i]<0)o++}if(!o)continue;const x=a===l.s?0:a+o===l.s?1:-1;if(x<0)continue;const Q=[];for(const i of l.c)if(v[i]<0)set(p,v,i,x,Q);flush(p,v,Q);return true}return false};
+ const bad=(w)=>{for(const l of L){let a=0,o=0;for(const i of l.c){if(w[i]===1)a++;else if(w[i]<0)o++}if(a>l.s||a+o<l.s)return true}return false};
+ for(;;){if(one()){h[1]++;if(trace)trace.push([v.slice(),1]);continue}if(open(v)<0)break;let hit=0;for(let lv=2;lv<=max&&!hit;lv++)for(let i=0;i<v.length&&!hit;i++)if(v[i]<0)for(const x of[1,0]){const w=v.slice(),Q=[];let b=!(set(p,w,i,x,Q)&&flush(p,w,Q))||!prop(p,w,L,lv===2?2:1e9);if(b){const Q2=[];set(p,v,i,1-x,Q2);flush(p,v,Q2);h[lv]++;hit=1;if(trace)trace.push([v.slice(),lv,i,x]);break}}p.last=v;if(!hit)return rest?v.reduce((a,x)=>a+(x<0),0):null}
+ if(rest)return 0;
+ return{v,h}}
+// What rows and rooms alone leave open: number of places, null if they contradict each other
+function left(p){const L=[...p.R,...p.L],v=start(p);if(!first(p,v,L)||!prop(p,v,L))return null;p.last=v;let a=0;for(const x of v)a+=x<0;return a}
+const nb=(c,n)=>{const x=c%n,r=[];if(x)r.push(c-1);if(x<n-1)r.push(c+1);if(c>=n)r.push(c-n);if(c<n*n-n)r.push(c+n);return r};
+const conn=(room,r,n)=>{const a=[];room.forEach((q,i)=>q===r&&a.push(i));if(!a.length)return false;const S=new Set([a[0]]),Q=[a[0]];while(Q.length)for(const q of nb(Q.pop(),n))if(room[q]===r&&!S.has(q)){S.add(q);Q.push(q)}return S.size===a.length};
+// random places that hold: every balloon has its support, every stone too. tot of each kind (oder: together)
+function heights(p,tot,or,R){const{N}=p,v=Array(2*N).fill(0);let b=0,s=0;const tb=or?Math.round(tot*(.4+R()*.2)):tot,ts=or?tot-tb:tot;for(let g=0;g<4000&&(b<tb||s<ts);g++){const kd=b<tb&&(s>=ts||R()<.5)?0:1,c=R()*N|0,i=c+kd*N;if(p.kind[c]||v[c]||v[c+N])continue;const u=p.imp[i][0];if(u!=null&&(!v[u]||R()<.45))continue;if(p.ex[i].some(j=>v[j]))continue;v[i]=1;kd?s++:b++}return b<tb||s<ts?null:v}
+// Rooms: every balloon and every stone grows an area of its own, then each balloon area joins a stone area beside it (matching)
+function grow(sol,free,n,R){const N=n*n,room=free.map(f=>f?-1:-2),sz=[];let k=0,left=0;for(let i=0;i<N;i++){if(!free[i])continue;if(sol[i]||sol[i+N]){room[i]=k++;sz.push(1+R()*2.5)}else left++}
+ // every area first takes one free cell beside it, those with the least choice first, so no room is a single cell
+ {const fr=i=>nb(i,n).filter(q=>room[q]===-1),S=[];room.forEach((r,i)=>r>=0&&S.push(i));while(S.length){let b=0,bv=9;S.forEach((i,j)=>{const f=fr(i).length;if(f<bv){bv=f;b=j}});const i=S.splice(b,1)[0],F=fr(i);if(F.length){room[pick(F,R)]=room[i];sz[room[i]]++;left--}}}
+ while(left){const z=[];for(let c=0;c<N;c++)if(room[c]===-1&&nb(c,n).some(q=>room[q]>=0))z.push(c);if(!z.length)return null;let b=null,bv=1e9;for(let t=0;t<4;t++){const c=pick(z,R),q=pick(nb(c,n).filter(q=>room[q]>=0),R);if(sz[room[q]]<bv){bv=sz[room[q]];b=[c,room[q]]}}room[b[0]]=b[1];sz[b[1]]++;left--}return room}
+// partners for as many A as possible; to: B -> A
+function match(room,A,B,n,R){const adj=new Map(A.map(a=>[a,new Set()])),bs=new Set(B);room.forEach((r,i)=>{if(adj.has(r))for(const q of nb(i,n))if(bs.has(room[q])&&room[q]!==r)adj.get(r).add(room[q])});const to=new Map(),tr=(a,seen)=>{for(const b of shuf([...adj.get(a)],R)){if(seen.has(b))continue;seen.add(b);if(!to.has(b)||tr(to.get(b),seen)){to.set(b,a);return true}}return false};const no=[];for(const a of shuf(A.slice(),R))if(!tr(a,new Set()))no.push(a);return{to,no}}
+// what finds no partner is taken away again (always the last one of its chain), sol is changed
+function rooms(p,sol,free,per,or,n,R,mx){const N=n*n;const drop=i=>{for(let j;(j=p.rev[i].find(j=>sol[j]))!=null;)i=j;sol[i]=0};
+ for(let g=0;g<40;g++){let r=grow(sol,free,n,R);if(!r)return null;const A=[],B=[],at=new Map();for(let i=0;i<N;i++){if(sol[i]){A.push(r[i]);at.set(r[i],i)}if(sol[i+N]){B.push(r[i]);at.set(r[i],i+N)}}if(!or){const{to,no}=match(r,A,B,n,R),nb2=B.filter(b=>!to.has(b));if(no.length||nb2.length){if(g%3===2){if(no.length)drop(at.get(pick(no,R)));if(nb2.length)drop(at.get(pick(nb2,R)))}continue}r=r.map(x=>to.has(x)?to.get(x):x);if(per===2){const done=new Map();if(A.length%2)continue;/* pairs of rooms */const nbR=a=>{const S=new Set();r.forEach((x,i)=>x===a&&nb(i,n).forEach(q=>r[q]>=0&&r[q]!==a&&S.add(r[q])));return[...S]};const G=new Map(A.map(a=>[a,nbR(a)]));let L=new Set(A),ok=1;while(L.size){const a=[...L].sort((x,y)=>G.get(x).filter(q=>L.has(q)).length-G.get(y).filter(q=>L.has(q)).length)[0],f=G.get(a).filter(q=>L.has(q));if(!f.length){ok=0;break}const b=pick(f,R);done.set(b,a);L.delete(a);L.delete(b)}if(!ok)continue;r=r.map(x=>done.has(x)?done.get(x):x)}}
+  const ids=[...new Set(r.filter(x=>x>=0))],sz=ids.map(x=>r.filter(y=>y===x).length);if(Math.min(...sz)<2||Math.max(...sz)>mx){if(or&&Math.min(...sz)<2)drop(at.get(ids[sz.indexOf(1)]));continue}return r.map(x=>x<0?-1:ids.indexOf(x))}return null}
+const CF={6:{b:4,r:6},8:{b:9,r:10},10:{b:15,r:16},12:{b:22,r:23}};
+function attempt(m,n,R,o={}){const N=n*n,cf={...CF[n],...o};let k=cf.r;if(n===12&&!o.r)k={oder:15,doppelt:16}[m]||k;if(m==="oder")k=Math.round(k*1.6);if(m==="doppelt")k=Math.round(k*.62);const kind=Array(N).fill(0);for(let i=0,g=0;i<cf.b&&g<999;g++){const c=R()*N|0,y=c/n|0;if(kind[c]||(m!=="wind"&&(y===0||y===n-1)&&R()<.85))continue;kind[c]=m==="netz"&&i%2?2:1;i++}
+ // free cells must hang together
+ const fr=kind.map(x=>x?-1:0);if(!conn(fr,0,n))return null;const X={};if(m==="welt")X.flip=shuf([...Array(n).keys()],R).slice(0,n>>1).sort((a,b)=>a-b);
+ const X0=mk(m,n,kind,kind.map(x=>x?-1:0),X),per=m==="doppelt"?2:1;let sol=heights(X0,k*(m==="oder"?1:per),m==="oder",R);if(!sol)return null;
+ let room=rooms(X0,sol,kind.map(x=>!x),per,m==="oder",n,R,N/k*2.6);if(!room)return null;k=Math.max(...room)+1;if(k<(o.kmin||{6:5,8:8,10:11,12:14}[n]*(m==="doppelt"?.5:m==="oder"?n>10?1.07:1.4:1)))return null;let p=mk(m,n,kind,room,X);lines(p,sol);
+ // climb: move border cells between rooms until logic alone leads to the end
+ const lim=o.lim||N/k*2.6;const cost=()=>left(p);let e0=cost();if(e0==null)return null;const fin=()=>e0===0;const own2=q=>{const a=[];q.forEach((x,i)=>x&&a.push(i));return a};let own=own2(p.sol),ok=fin();
+ const sup=(q,i)=>{const u=p.imp[i][0];return u==null||q[u]},top=(q,i)=>!p.rev[i].some(j=>q[j]);
+ const move=()=>{let r2=room,s2=p.sol;
+  if(R()<.72){const c=R()*N|0,a=room[c];if(a<0||s2[c]||s2[c+N])return null;const v=p.last;if(e0>0&&v&&v[c]>=0&&v[c+N]>=0&&R()<.6)return null;const b=room[pick(nb(c,n),R)];if(b<0||b===a)return null;let za=0,zb=0;for(const r of room){za+=r===a;zb+=r===b}if(za<3||zb+1>lim)return null;r2=room.slice();r2[c]=b;if(!conn(r2,a,n))return null}
+  else{/* a balloon or stone goes to another place in its room */const i=pick(own,R);if(!top(s2,i))return null;const S=i<N?0:N,r=room[i-S],to=[];s2=s2.slice();s2[i]=0;for(let c=0;c<N;c++)if(room[c]===r&&c+S!==i&&!s2[c]&&!s2[c+N]&&sup(s2,c+S)&&!p.ex[c+S].some(j=>s2[j]))to.push(c+S);if(!to.length)return null;s2[pick(to,R)]=1}
+  return[r2,s2]};
+ for(let g=0,f=0;f<(o.g||N*(n>8?9:4))&&g<N*200&&!ok;g++){const M=move();if(!M)continue;const[r2,s2]=M;f++;const s0=p.sol;setR(p,r2);if(s2!==s0)lines(p,s2);const e=cost();if(e!=null&&(e<=e0||R()<Math.exp((e0-e)/1.2)*.5)){room=r2;e0=e;own=own2(s2);ok=fin()}else{setR(p,room);if(s2!==s0)lines(p,s0)}}
+ if(!ok)return null;
+ // harder: keep moving as long as the puzzle stays solvable by logic and needs more thinking ahead
+ const LV=o.lv||1;if(LV>1){const val=()=>{const e=solve(p,null,LV);return e?e.h[2]+(LV>2?4*e.h[3]:0)+e.h[1]*.02:-1},goal=o.goal||(LV>2?.16:.07)*N;let e=val();for(let g=0,f=0;f<(o.w||N*8)&&g<N*400&&e<goal;g++){const M=move();if(!M)continue;f++;const s0=p.sol;setR(p,M[0]);if(M[1]!==s0)lines(p,M[1]);const x=val();if(x>=e||x>=0&&R()<.03){e=x;room=M[0];own=own2(p.sol)}else{setR(p,room);if(p.sol!==s0)lines(p,s0)}}const x=solve(p,null,LV);if(!x||!x.h[2]&&!x.h[3])return null}
+ if(m==="verdeckt"){let h=0;for(const l of shuf(p.L.slice(),R)){if(h>=n)break;l.hid=1;if(solve(p,null,LV))h++;else l.hid=0}if(h<n/2-1)return null}
+ const e=solve(p);if(!e)return null;p.h=e.h;p.sz=N/k;p.lv=e.h[3]?3:e.h[2]?2:1;p.score=e.h[2]+4*e.h[3];return p}
+// What the player enters in a cell: null open, 0 empty (cross), 1 balloon, 2 stone
+const cell=(p,c)=>p.sol[c]?1:p.sol[c+p.N]?2:0,pack=p=>({mode:p.m,n:p.n,g:p.room,d:p.kind,X:p.X,z:p.kind.map((_,c)=>cell(p,c)),h:p.L.flatMap((l,i)=>l.hid?[i]:[]),k:p.h});
+function build(q){const p=mk(q.mode,q.n,q.d,q.g,q.X||{});p.mode=q.mode;lines(p,[...q.z.map(x=>+(x===1)),...q.z.map(x=>+(x===2))]);(q.h||[]).forEach(i=>p.L[i].hid=1);p.val=q.z.slice();p.day=q.day;p.raw=q;return p}
+// Same seed, same puzzle: the search is limited by its work, not by a clock. Schwer: the first one that needs a long chain, else the one with the most trial steps
+const WORK={6:6e4,8:12e4,10:12e4,12:12e4};
+function gen(mode,n,lv,seed){const R=rng(seed),k={leicht:1,mittel:2,schwer:3}[lv];let best=null;ops=0;
+  for(let t=0;t<9000;t++){const p=attempt(mode,n,R,k===3?n===6?{lv:2,goal:9}:{lv:3}:{lv:k});if(p){if(k<3||p.h[3])return pack(p);if(!best||p.h[2]>best.h[2])best=p}if(best&&ops>WORK[n])break}
+  return best&&pack(best)}
+// The next balloon or stone that follows from the entries st, found with the fewest thoughts. null: nothing found
+function next(p,st){const N=p.N,L=[...p.R,...p.L.filter(l=>!l.hid)],v=start(p),Q=[];if(!first(p,v,L))return null;
+  for(let c=0;c<N;c++){if(p.kind[c]||st[c]==null)continue;if(!set(p,v,c,+(st[c]===1),Q)||!set(p,v,c+N,+(st[c]===2),Q))return null}if(!flush(p,v,Q))return null;
+  const neu=()=>{for(let i=0;i<2*N;i++)if(v[i]===1&&st[i%N]!==(i<N?1:2))return i;return-1};
+  const full=w=>L.some(l=>{let a=0,o=0;for(const i of l.c){if(w[i]===1)a++;else if(w[i]<0)o++}return a>l.s||a+o<l.s});
+  for(let g=0;g<4*N;g++){let i=neu();if(i>=0){while(p.imp[i].length&&st[p.imp[i][0]%N]!==(i<N?1:2))i=p.imp[i][0];return i}
+    let hit=false;for(const l of L){let a=0,o=0;for(const i of l.c){if(v[i]===1)a++;else if(v[i]<0)o++}if(!o)continue;const x=a===l.s?0:a+o===l.s?1:-1;if(x<0)continue;for(const i of l.c)if(v[i]<0&&!set(p,v,i,x,Q))return null;if(!flush(p,v,Q))return null;hit=true;break}
+    for(let d=2;d<4&&!hit;d++)for(let i=0;i<2*N&&!hit;i++)if(v[i]<0)for(const x of[1,0]){const w=v.slice(),q=[];if(!(set(p,w,i,x,q)&&flush(p,w,q))||!prop(p,w,L,d===2?2:1e9)){set(p,v,i,1-x,Q);if(!flush(p,v,Q))return null;hit=true;break}}
+    if(!hit||full(v))return null}return null}
+return{rng,mk,lines,start,solve,count,attempt,conn,nb,shuf,cell,pack,open:build,gen,next,get ops(){return ops}}},FU=FUF();
+return FU},
+naname:()=>{// Schräglage: generator and solver. Runs in the page and, as text, in a worker (SLF), so nothing here may use the page.
+// A tile has options, an option is a stroke between two corners (or none). Every puzzle has exactly one solution, and the solver of its level finds it step by step.
+const SLF=()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// Board: corners V[{x,y}], tiles T[{x,y,o:[[a,b],..]}]. option 0 = \, 1 = /, 2 = empty (gaps). Rauten: three rhombi per hexagon
+function board(m,w,h){const V=[],T=[],id=new Map(),v=(x,y)=>{const k=Math.round(x*50)+","+Math.round(y*50);if(!id.has(k)){id.set(k,V.length);V.push({x,y,t:[]})}return id.get(k)};
+ if(m==="rauten"){for(let y=0;y<h;y++)for(let x=0;x<w-(y&1);x++){const X=x+(y&1)/2,Y=y*.866,C=[X+.5,Y+.57735],H=[[.5,0],[1,.288675],[1,.866],[.5,1.1547],[0,.866],[0,.288675]].map(([a,b])=>[X+a,Y+b]);for(const k of[0,2,4]){const q=[C,H[(k+5)%6],H[k],H[(k+1)%6]],P=q.map(c=>v(...c));T.push({x:(q[0][0]+q[2][0])/2,y:(q[0][1]+q[2][1])/2,r:y,P,q,k:k/2,o:[[P[0],P[2]],[P[1],P[3]]]})}}}
+ else{const wr=m==="rundum",q=(x,y)=>v(wr?x%w:x,y);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const P=[q(x,y),q(x+1,y),q(x+1,y+1),q(x,y+1)];T.push({x,y,r:y,P,q:[[x,y],[x+1,y],[x+1,y+1],[x,y+1]],o:[[P[0],P[2]],[P[1],P[3]]]});if(m==="luecken")T.at(-1).o.push(null)}}
+ T.forEach((t,i)=>t.P.forEach(p=>V[p].t.push(i)));return{m,w,h,V,T}}
+const find=(u,a)=>{while(u[a]!==a)a=u[a]=u[u[a]];return a};
+const pc=[0,1,1,2,1,2,2,3];
+// p.N: corner -> {n, k:"n" exact | "l" off by one | "s" size, c: colour}; p.col tile colours; p.grp coupled tiles; p.sy corner -> sign
+function prep(p){p.L=[...p.N].filter(([,q])=>q.k!=="s").map(([v,q])=>({v,q,t:p.V[v].t.filter(i=>q.c==null||p.col[i]===q.c).map(i=>[i,p.T[i].o.reduce((a,o,j)=>a|(o&&o.includes(v)?1<<j:0),0)])}));p.S=[...p.N].filter(([,q])=>q.k==="s");p.K=p.grp?p.T.map((_,i)=>p.grp.findIndex(g=>g.includes(i))):null;p.sg=p.sy?[...p.sy]:[];return p}
+// Propagation. D = possible options per tile. lv 0 only numbers, 1 also rings and connections. false = contradiction. st counts what was needed
+function prop(p,D,lv,st,ord){const n=D.length;const cut=(i,m,w)=>{const d=D[i]&m;if(d===D[i])return 0;if(!d)return-1;D[i]=d;if(st)st[w]++;if(ord&&pc[d]===1)ord.push([i,w]);if(p.K&&p.K[i]>=0)for(const j of p.grp[p.K[i]])if(j!==i){const r=D[j]&d;if(!r)return-1;if(r!==D[j]){D[j]=r;if(ord&&pc[r]===1)ord.push([j,w])}}return 1};
+ for(;;){let ch=0,r;
+  for(const l of p.L){let lo=0,hi=0;for(const[i,m]of l.t){if(D[i]&m)hi++;if(D[i]&m&&!(D[i]&~m))lo++}
+   const a=l.q.k==="l"?[l.q.n-1,l.q.n+1].filter(x=>x>=lo&&x<=hi):[l.q.n].filter(x=>x>=lo&&x<=hi);if(!a.length)return false;
+   if(lo<hi){if(a.at(-1)===lo){for(const[i,m]of l.t)if(D[i]&m&&D[i]&~m){r=cut(i,~m,"num");if(r<0)return false;ch|=r}}else if(a[0]===hi){for(const[i,m]of l.t)if(D[i]&m&&D[i]&~m){r=cut(i,m,"num");if(r<0)return false;ch|=r}}}}
+  if(p.m==="luecken")for(let y=0;y<p.h;y++){let s=0,c=0,q;for(let x=0;x<p.w;x++){const d=D[y*p.w+x];if(d&4){c++;q=y*p.w+x}if(d===4)s++}if(!c||s>1)return false;if(s&&c>1){for(let x=0;x<p.w;x++){const i=y*p.w+x;if(D[i]!==4&&D[i]&4){r=cut(i,3,"num");if(r<0)return false;ch|=r}}}else if(!s&&c===1){r=cut(q,4,"num");if(r<0)return false;ch|=r}}
+  if(ch)continue;
+  // what surely hangs together
+  const u=p.V.map((_,i)=>i);for(let i=0;i<n;i++)if(pc[D[i]]===1){const o=p.T[i].o[Math.log2(D[i])];if(o){const a=find(u,o[0]),b=find(u,o[1]);if(a===b)return false;u[a]=b}}
+  const sz=new Array(p.V.length).fill(0),cap=new Array(p.V.length).fill(null),sg=new Array(p.V.length).fill(null);for(let i=0;i<n;i++)if(pc[D[i]]===1){const o=p.T[i].o[Math.log2(D[i])];if(o)sz[find(u,o[0])]++}
+  for(const[v,q]of p.S){const a=find(u,v);if(cap[a]!=null&&cap[a]!==q.n)return false;cap[a]=q.n;if(sz[a]>q.n)return false}
+  for(const[v,s]of p.sg){const a=find(u,v);if(sg[a]!=null&&sg[a]!==s)return false;sg[a]=s}
+  if(p.S.length||p.sg.length){const z=p.V.map((_,i)=>i);for(let i=0;i<n;i++)p.T[i].o.forEach((o,j)=>{if(o&&D[i]>>j&1)z[find(z,o[0])]=find(z,o[1])});
+   if(p.S.length){const c=new Array(p.V.length).fill(0);for(let i=0;i<n;i++){const s=new Set;p.T[i].o.forEach((o,j)=>{if(o&&D[i]>>j&1)s.add(find(z,o[0]))});for(const q of s)c[q]++}for(const[v,q]of p.S)if(c[find(z,v)]<q.n)return false}
+   const f={};for(const[v,s]of p.sg){const a=find(z,v);if(f[s]!=null&&f[s]!==a)return false;f[s]=a}}
+  if(lv>0)for(let i=0;i<n;i++)if(pc[D[i]]>1)p.T[i].o.forEach((o,j)=>{if(r<0||!o||!(D[i]>>j&1))return;const a=find(u,o[0]),b=find(u,o[1]),bad=a===b||(cap[a]!=null&&(sz[a]+sz[b]+1>cap[a]||cap[b]!=null&&cap[a]!==cap[b]))||(cap[b]!=null&&sz[a]+sz[b]+1>cap[b])||(sg[a]!=null&&sg[b]!=null&&sg[a]!==sg[b]);if(bad){r=cut(i,~(1<<j),"ring");if(r>0)ch=1}});
+  if(r<0)return false;if(!ch)return true}}
+const full=p=>p.T.map(t=>(1<<t.o.length)-1),done=D=>D.every(d=>pc[d]===1);
+// lv 0,1: no guess; 2: try one option of a tile, go on with the simple steps, contradiction rules it out
+function solve(p,lv,D,ord,max=1e9){prep(p);D=D||full(p);const st={num:0,ring:0,look:0};const l=Math.min(lv,1);if(!prop(p,D,l,st,ord))return null;
+ while(!done(D)){if(lv<2||st.look>=max)return{D,st,ok:false};let hit=false;
+  // look near known tiles first: tiles in the order of open neighbours
+  A:for(let i=0;i<D.length;i++)if(pc[D[i]]>1)for(let j=0;j<3;j++)if(D[i]>>j&1){const E=D.slice();E[i]=1<<j;if(p.K&&p.K[i]>=0)for(const q of p.grp[p.K[i]])E[q]&=1<<j;if(!prop(p,E,1)){D[i]&=~(1<<j);st.look++;if(ord&&pc[D[i]]===1)ord.push([i,"look"]);hit=true;if(!prop(p,D,1,st,ord))return null;break A}}
+  if(!hit)return{D,st,ok:false}}return{D,st,ok:true}}
+// A filling without rings
+function fill(p,R){const u=p.V.map((_,i)=>i),g=new Array(p.T.length);const gap=p.m==="luecken"?new Set(Array.from({length:p.h},(_,y)=>y*p.w+(R()*p.w|0))):new Set;
+ for(const i of shuf(p.T.map((_,i)=>i),R)){if(gap.has(i)){g[i]=2;continue}const c=p.T[i].o.map((o,j)=>j).filter(j=>p.T[i].o[j]&&find(u,p.T[i].o[j][0])!==find(u,p.T[i].o[j][1]));if(!c.length)return null;const j=c[R()*c.length|0],o=p.T[i].o[j];u[find(u,o[0])]=find(u,o[1]);g[i]=j}p.comp=p.V.map((_,i)=>find(u,i));return g}
+const deg=(p,g,v,c)=>p.V[v].t.filter(i=>(c==null||p.col[i]===c)&&p.T[i].o[g[i]]&&p.T[i].o[g[i]].includes(v)).length;
+// ---- Puzzle ----
+// Every number starts out in the picture; they go away one by one as long as the level can still solve the rest.
+// Given strokes (Jo, 2026-12-31): only needed ones. Without any one of them there is a second solution, and each ends at a number.
+const MODES=["classic","farben","daneben","laenge","ziele","luecken","koppeln","rundum","rauten"];
+// Least and most steps of the kind that makes the level, by size: rings in Mittel, one step ahead in Schwer
+const NEED=[[1,2],[2,3],[2,4],[3,5]],MOST=[5,9,13,17],WANT=[4,6,9,12];
+function start(p,G){const D=full(p);G.forEach(i=>D[i]=1<<p.sol[i]);return D}
+// Is there a solution in which tile i lies the other way? true, false, or null when the search takes too long
+function other(p,G,i,max=250){prep(p);const D=start(p,G.filter(j=>j!==i));D[i]&=~(1<<p.sol[i]);let k=0;
+ const go=D=>{if(!prop(p,D,1))return false;let q=-1,b=-1;for(let j=0;j<D.length;j++)if(pc[D[j]]>1){let c=0;for(const v of p.T[j].P)for(const t of p.V[v].t)if(pc[D[t]]===1)c++;if(c>b){b=c;q=j}}if(q<0)return true;if(++k>max)return null;let r=false;
+  for(let j=0;j<3;j++)if(D[q]>>j&1){const E=D.slice();E[q]=1<<j;if(p.K&&p.K[q]>=0)for(const x of p.grp[p.K[q]])E[x]&=1<<j;if(E.some(d=>!d))continue;const z=go(E);if(z)return true;if(z===null)return null}return r};return go(D)}
+function attempt(m,w,h,lv,si,R){const p=board(m,w,h),g=fill(p,R);if(!g)return null;p.sol=g;p.N=new Map;const nT=p.T.length,all=p.V.map((_,i)=>i);
+ if(m==="farben")p.col=p.T.map(()=>R()<.5?0:1);
+ if(m==="koppeln"){p.grp=[];const pool=shuf(p.T.map((_,i)=>i),R),k=Math.max(2,Math.round(nT/12));for(let q=0;q<k;q++){const a=pool.pop(),b=pool.find(i=>g[i]===g[a]&&Math.abs(p.T[i].x-p.T[a].x)+Math.abs(p.T[i].y-p.T[a].y)>2);if(b==null)break;pool.splice(pool.indexOf(b),1);p.grp.push([a,b])}}
+ const size=all.map(()=>0);p.T.forEach((t,i)=>{const o=t.o[g[i]];if(o)size[p.comp[o[0]]]++});
+ if(m==="ziele"){p.sy=new Map;const cs=shuf([...new Set(p.comp)].filter(c=>size[c]>=4),R),k=Math.min(cs.length,nT<30?2:nT<60?3:4);if(k<2)return null;for(let q=0;q<k;q++){const vs=shuf(all.filter(v=>p.comp[v]===cs[q]),R),a=vs[0],d=v=>Math.hypot(p.V[v].x-p.V[a].x,p.V[v].y-p.V[a].y),b=vs.slice(1).sort((x,y)=>d(y)-d(x))[0];p.sy.set(a,q);p.sy.set(b,q)}}
+ const S=new Set;if(m==="laenge"){const k=Math.max(3,Math.round(nT/9)),seen={};for(const v of shuf(all.slice(),R)){const s=size[p.comp[v]];if(S.size<k&&s>=2&&s<=9&&!seen[p.comp[v]]){seen[p.comp[v]]=1;S.add(v);p.N.set(v,{n:s,k:"s"})}}if(S.size<2)return null}
+ for(const v of all){if(S.has(v)||p.sy&&p.sy.has(v))continue;if(m==="farben"){const c=[0,1].filter(c=>p.V[v].t.some(i=>p.col[i]===c)),q=c[R()*c.length|0];p.N.set(v,{n:deg(p,g,v,q),k:"n",c:q})}else if(m==="daneben"){const d=deg(p,g,v),a=[d-1,d+1].filter(x=>x>=0&&x<=p.V[v].t.length);p.N.set(v,{n:a[R()*a.length|0],k:"l"})}else p.N.set(v,{n:deg(p,g,v),k:"n"})}
+ const N0=new Map(p.N),most=lv<2?0:MOST[si],look=G=>{const z=solve(p,lv,start(p,G),null,most);return z&&z.ok?z:null};
+ const touch=i=>p.T[i].o[p.sol[i]].some(v=>p.N.has(v)),free=i=>p.sol[i]!==2&&!(p.grp&&p.grp.some(g=>g.includes(i)));
+ // Strokes that may be given, never two side by side
+ let G=[];const near2=(i,j)=>Math.abs(p.T[i].x-p.T[j].x)<1.1&&Math.abs(p.T[i].y-p.T[j].y)<1.1,add=i=>free(i)&&!G.some(j=>near2(i,j))&&G.push(i);
+ for(const i of shuf(p.T.map((_,i)=>i),R))if(G.length<WANT[si]*1.6)add(i);
+ // Where even all the numbers are not enough for the level, another stroke is given at the place where it goes no further
+ for(let k=0;;k++){const z=solve(p,lv,start(p,G),null,most);if(!z)return null;if(z.ok)break;const o=shuf(z.D.map((d,i)=>pc[d]>1&&free(i)&&!G.includes(i)?i:-1).filter(i=>i>=0),R);if(k>nT/6||!o.length)return null;G.push(o.find(i=>!G.some(j=>near2(i,j)))??o[0])}
+ // Numbers go, first those around the given strokes
+ const nr=new Set(G.flatMap(i=>p.T[i].P)),vs=shuf([...p.N.keys()].filter(v=>!S.has(v)),R).sort((a,b)=>nr.has(b)-nr.has(a));
+ let far=0;for(const v of vs){const q=p.N.get(v);p.N.delete(v);let ok=G.every(touch);if(ok){const z=solve(p,Math.min(lv,1),start(p,G));if(!z)return null;ok=z.ok;if(!ok&&lv>1&&far<MOST[si]){const y=look(G);if(y){ok=true;far=y.st.look}}}if(!ok)p.N.set(v,q)}
+ // A stroke that is not needed goes. If the level then gets stuck, numbers come back where it does
+ for(let i=0,ok=0;ok<G.length;){i=i%G.length;if(other(p,G,G[i])===true){ok++;i++;continue}G.splice(i,1);ok=0;
+  for(;;){const z=solve(p,lv,start(p,G),null,most);if(!z)return null;if(z.ok)break;const c=[...new Set(z.D.flatMap((d,i)=>pc[d]>1?p.T[i].P:[]))].filter(v=>!p.N.has(v)&&N0.has(v));if(!c.length)return null;const v=c[R()*c.length|0];p.N.set(v,N0.get(v))}}
+ if(G.length<2+(si>1?1:0)||!G.every(touch))return null;
+ // Easier levels get numbers back as long as every given stroke stays needed
+ const goal=[.6,.45,0][lv]*p.V.length;let miss=0;for(const v of shuf([...N0.keys()].filter(v=>!p.N.has(v)),R)){if(p.N.size>=goal||miss>12)break;p.N.set(v,N0.get(v));const D=nr.has(v)||si<2;if((D?G:G.slice().sort((a,b)=>Math.hypot(p.T[a].x-p.V[v].x,p.T[a].y-p.V[v].y)-Math.hypot(p.T[b].x-p.V[v].x,p.T[b].y-p.V[v].y)).slice(0,99)).some(i=>other(p,G,i)!==true)){p.N.delete(v);miss++}}
+ const z=look(G);if(!z||lv&&z.st[lv<2?"ring":"look"]<NEED[si][lv-1])return z?{p,G,st:z.st,weak:1}:null;return{p,G,st:z.st}}
+// si: 0 klein to 3 mega. The same seed always gives the same puzzle (daily puzzle), so nothing here asks the clock
+const DIM=[[5,5],[7,7],[8,10],[10,13]],DIMR=[[3,3],[4,5],[5,7],[6,9]];
+function gen(m,si,lv,seed){lv=typeof lv==="number"?lv:["leicht","mittel","schwer"].indexOf(lv);const R=rng(seed),[w,h]=(m==="rauten"?DIMR:DIM)[si];let weak=null;
+ for(let k=0;k<400;k++){const a=attempt(m,w,h,lv,si,R);if(!a)continue;if(a.weak){weak=weak||a;if(k<25)continue}const q=a.weak?weak:a,p=q.p;
+  return{mode:m,w,h,lv,sol:p.sol,giv:p.sol.map((x,i)=>q.G.includes(i)?x:null),N:[...p.N].map(([v,z])=>[v,z.n,z.k,z.c]),col:p.col,grp:p.grp,sy:p.sy&&[...p.sy],st:q.st}}
+ return null}
+// Board of a stored puzzle, with everything the solver and the drawing need
+const FR={};let last,lastP;
+function open(p){if(p===last)return lastP;const k=p.mode+p.w+"x"+p.h,b=FR[k]||(FR[k]=board(p.mode,p.w,p.h)),q=Object.assign({},b,{sol:p.sol,N:new Map(p.N.map(([v,n,k,c])=>[v,{n,k,c:c==null?undefined:c}])),col:p.col,grp:p.grp,sy:p.sy&&new Map(p.sy)});last=p;lastP=q;return q}
+// Next stroke that follows from v (option per tile or null): [tile, why: num, ring, look]
+function next(p,v){const q=open(p),D=full(q);v.forEach((x,i)=>{if(x!=null)D[i]=1<<x});for(const l of[0,1,2]){const o=[];if(!solve(q,l,D.slice(),o))return null;const e=o.find(([i])=>v[i]==null);if(e)return e}return null}
+return{gen,open,next,board,fill,rng,deg,find,start,other,solve,prep,prop,full,pc,MODES}
+};const SL=SLF();
+return SL},
+boheki:()=>{// Virenschutz (Bōheki): generator and exact solver. The page also runs it in a worker, so everything is inside VSF.
+// A puzzle as the page keeps it: {mode, n, K: [kind per cell: 0 free, 1 rack, 2 computer, 3 virus, 4 virus of the second kind], k: number of firewalls, S: [cells of the solution],
+// T: [1 = no firewall possible], W: [firewalls at the start], mv: how many of them stand wrong, J, E: the net of Leitungen}.
+// Inside the solver m is the mode, C the cells [{x, y}], A the neighbours for a virus, B those for the network
+const VSF=()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function board(m,n,R){const C=[],id=new Map();if(m==="waben"){for(let y=0;y<2*n-1;y++){const o=Math.abs(y-n+1);for(let i=0;i<2*n-1-o;i++)C.push({x:i*2+o,y})}}else for(let y=0;y<n;y++)for(let x=0;x<n;x++)C.push({x,y});
+ C.forEach((c,i)=>id.set(c.x+","+c.y,i));const G=D=>C.map(c=>D.map(([a,b])=>id.get((c.x+a)+","+(c.y+b))).filter(q=>q!=null)),D4=[[1,0],[-1,0],[0,1],[0,-1]];
+ if(m==="waben"){const A=G([[2,0],[-2,0],[1,1],[-1,1],[1,-1],[-1,-1]]);return{C,A,B:A}}const B=G(D4);if(m==="ecke")return{C,A:G([...D4,[1,1],[-1,1],[1,-1],[-1,-1]]),B};
+ if(m==="leitung"){const A=C.map(()=>[]),add=(a,b)=>{A[a].push(b);A[b].push(a)};C.forEach((c,i)=>{c.j=[R()*.36-.18,R()*.36-.18];const r=c.x<n-1?i+1:null,d=c.y<n-1?i+n:null;if(r!=null&&R()<.84)add(i,r);if(d!=null&&R()<.84)add(i,d);if(r!=null&&d!=null&&R()<.3)R()<.5?add(i,d+1):add(r,d)});return{C,A,B:A}}
+ return{C,A:B,B}}
+const flood=(A,from,ok)=>{const s=new Uint8Array(A.length),q=[];for(const f of from)if(!s[f]){s[f]=1;q.push(f)}for(let i=0;i<q.length;i++)for(const b of A[q[i]])if(!s[b]&&ok(b)){s[b]=1;q.push(b)}return s};
+// Vertex flow between two sets of cells: at least so many firewalls are needed. w: 1 = wall/rack, 2 = no firewall possible, 0 = open
+function flow(p,w,src,dst,lim){const N=w.length,A=p.A,S=flood(A,src,b=>w[b]===2);for(const d of dst)if(S[d])return 1e9;const D=flood(A,dst,b=>w[b]===2);
+ // through[i]: flow leaves i to nx[i] and came from pv[i]; layers: 2i = in, 2i+1 = out
+ const nx=new Int16Array(N).fill(-1),pv=new Int16Array(N).fill(-1),f=new Map();let F=0;const inf=i=>w[i]===2;const fl=new Map(),ky=(a,b)=>a*N+b,thru=new Int16Array(N);
+ for(;;){const P=new Int32Array(2*N).fill(-2),q=[];for(let i=0;i<N;i++)if(S[i]){P[2*i+1]=-1;q.push(2*i+1)}let end=-1;
+  for(let h=0;h<q.length&&end<0;h++){const u=q[h],i=u>>1;if(u&1){for(const b of A[i]){if(w[b]===1||S[b])continue;if(P[2*b]===-2){P[2*b]=u;if(D[b]){end=2*b;break}q.push(2*b)}}if(end<0&&!S[i]&&thru[i]>0&&P[2*i]===-2){P[2*i]=u;q.push(2*i)}}
+   else{if((inf(i)||thru[i]===0)&&P[2*i+1]===-2){P[2*i+1]=u;q.push(2*i+1)}for(const a of A[i])if(!S[a]&&P[2*a+1]===-2&&(fl.get(ky(a,i))||0)>0){P[2*a+1]=u;q.push(2*a+1)}}}
+  if(end<0)return F;for(let v=end;P[v]>=0;v=P[v]){const u=P[v],a=u>>1,b=v>>1;if(a===b){(u&1)?thru[a]--:thru[a]++}else if(u&1)fl.set(ky(a,b),(fl.get(ky(a,b))||0)+1);else fl.set(ky(b,a),fl.get(ky(b,a))-1)}
+  if(++F>lim)return F}}
+// All sets of firewalls of size k (or smaller, none needless). Stops after max sets or when the work gets too much
+function solve(p,k,max=2,opt={}){const N=p.C.length,w=new Uint8Array(N),V=[],V2=[],P=[];p.K.forEach((x,i)=>{w[i]=x===1?1:x>1||p.T&&p.T[i]?2:0;if(x===2)P.push(i);if(x===3)V.push(i);if(x===4)V2.push(i)});
+ const out=[],net=!p.free&&!opt.nonet;let work=opt.work||20000,cut=false;const st=[];
+ const path=()=>{const go=(src,goal)=>{const d=new Int16Array(N).fill(999),pr=new Int16Array(N).fill(-1);let q=[...src];q.forEach(i=>d[i]=0);while(q.length){const z=[],s=[];for(let h=0;h<q.length;h++){const i=q[h];for(const b of p.A[i]){if(w[b]===1)continue;const e=w[b]===0?1:0;if(d[i]+e<d[b]){d[b]=d[i]+e;pr[b]=i;if(goal(p.K[b])){const r=[];for(let c=b;c>=0;c=pr[c])if(w[c]===0)r.push(c);return r}e?z.push(b):q.push(b)}}}q=z}return null};
+  return go(V,x=>x===2||x===4)||(V2.length?go(V2,x=>x===2||x===3):null)};
+ const rec=()=>{if(out.length>=max)return;if(--work<0){cut=true;return}const r=k-st.length;
+  if(net&&P.length>1){const I=flood(p.A,[...V,...V2],b=>w[b]===2),s=flood(p.B,[P[0]],b=>w[b]!==1&&!I[b]);if(P.some(q=>!s[q]))return}
+  const z=path();if(!z){out.push(st.slice().sort((a,b)=>a-b));return}if(!z.length||!r)return;
+  if(flow(p,w,V,[...P,...V2],r)>r||V2.length&&(flow(p,w,V2,[...P,...V],r)>r||flow(p,w,P,[...V,...V2],r)>r))return;
+  for(let i=0;i<z.length;i++){w[z[i]]=1;st.push(z[i]);rec();st.pop();w[z[i]]=2;if(out.length>=max)break}for(const c of z)w[c]=0};
+ rec();out.cut=cut;return out}
+function least(p,hi,max,opt){for(let k=1;k<=hi;k++){const s=solve(p,k,max,opt);if(s.cut&&!s.length)return null;if(s.length)return{k,s}}return null}
+const sick=(p,S)=>{const w=new Set(S),V=[],W=[];p.K.forEach((x,i)=>{if(x===3)V.push(i);if(x===4)W.push(i)});const ok=b=>p.K[b]!==1&&!w.has(b),a=flood(p.A,V,ok);if(!W.length)return a;const b=flood(p.A,W,ok);return a.map((x,i)=>b[i]?x?3:2:x)};
+// Ausbruch: day on which the virus would reach every firewall; the i-th one placed must stand on day i
+const days=(p,S)=>{const w=new Set(S),d=new Map(),q=[];p.K.forEach((x,i)=>{if(x===3){d.set(i,0);q.push(i)}});for(let h=0;h<q.length;h++)if(!w.has(q[h]))for(const b of p.A[q[h]])if(!d.has(b)&&p.K[b]!==1){d.set(b,d.get(q[h])+1);q.push(b)}return S.map(c=>[c,d.has(c)?d.get(c):99]).sort((a,b)=>a[1]-b[1])};
+const inTime=(p,S)=>days(p,S).every((x,i)=>x[1]>=i+1);
+const KR={6:[3,4],8:[4,6],10:[5,8],12:[7,10]},kr=(z,l)=>{const[a,b]=KR[z];return l===0?[a,Math.ceil((a+b)/2)]:l===2?[Math.floor((a+b)/2),b]:[a,b]},sg=(p,S)=>{const n=p.n,r=Array(n).fill(0),c=Array(n).fill(0);S.forEach(i=>{r[p.C[i].y]++;c[p.C[i].x]++});return r+"|"+c};
+// Generator: grows one clean area and some infected ones, the cells between them become racks and firewalls.
+// Every other solution found is broken by opening a rack inside one area, until only the wanted one is left
+function attempt(m,n,R,l=1){const Z=m==="waben"?n*2:n,B=board(m,n,R),N=B.C.length,[lo,hi]=kr(Z,l),big=Z/2-3,p={m,n,...B,K:Array(N).fill(0)};if(m==="ausbruch")p.free=1;
+ const nv=m==="zwei"?2+(big>1):m==="ausbruch"?1+(big>1):1+big-(big>1&&R()<.5),A=B.A,reg=new Int8Array(N).fill(-1),fr=[];
+ const cls=r=>r===0?2:m==="zwei"&&r===2?4:3,sd=[];for(const i of shuf([...Array(N).keys()],R)){if(sd.length>nv)break;if(sd.some(j=>j===i||A[i].includes(j)||A[i].some(q=>A[j].includes(q))))continue;reg[i]=sd.length;sd.push(i);}
+ if(sd.length<=nv)return null;const bad=(i,r)=>A[i].some(q=>reg[q]>=0&&reg[q]!==r);
+ const area=sd.map(i=>[i]),live=sd.map(()=>1),want=.36+R()*.16;for(let g=0;g<N*20&&live.some(x=>x);g++){let r=R()<want?0:1+(R()*nv|0);if(!live[r])continue;const z=[];for(const a of area[r])for(const q of B.B[a])if(reg[q]<0&&!bad(q,r))z.push(q);if(!z.length){live[r]=0;continue}const q=z[R()*z.length|0];reg[q]=r;area[r].push(q)}
+ if(area.some((a,i)=>a.length<(i?N*.05:N*.25)))return null;
+ const edge=[];for(let i=0;i<N;i++)if(reg[i]<0){p.K[i]=1;const c=new Set(A[i].filter(q=>reg[q]>=0).map(q=>cls(reg[q])));if(c.size>1)edge.push(i)}
+ const k=lo+(R()*(hi-lo+1)|0),S=[],cw=Array(nv+1).fill(0);const sd2=e=>{const f=A[e].filter(q=>reg[q]>=0),c=f.filter(q=>reg[q]===0).length;return Math.min(c,2)+Math.min(f.length-c,2)+R()*1.2};for(const[e]of edge.map(e=>[e,sd2(e)]).sort((a,b)=>b[1]-a[1])){if(S.length>=k)break;const t=S.filter(x=>A[e].includes(x)).length;if(t>1||t&&R()<.6)continue;const rs=[...new Set(A[e].map(q=>reg[q]).filter(q=>q>0))];if(rs.some(q=>cw[q]>=(nv===1?4:3)))continue;rs.forEach(q=>cw[q]++);S.push(e)}if(S.length<k)return null;
+ for(let r=1;r<=nv;r++)if(!S.some(e=>A[e].some(q=>reg[q]===r)))return null;S.forEach(e=>p.K[e]=0);const w=new Set(S);
+ // racks inside the areas; every area stays in one piece, every firewall keeps its two sides
+ const dn=(m==="leitung"?.06:m==="ecke"||m==="waben"?.3:.2)+R()*.08,okA=()=>area.every((a,r)=>{const o=a.filter(i=>!p.K[i]);if(!o.length)return false;const f=flood(r?A:B.B,[o[0]],b=>reg[b]===r&&!p.K[b]);return o.every(i=>f[i])})&&S.every(e=>new Set(A[e].filter(q=>reg[q]>=0&&!p.K[q]).map(q=>cls(reg[q]))).size>1);
+ let c=0;for(const i of shuf([...Array(N).keys()].filter(i=>reg[i]>=0),R)){if(c>=N*dn)break;p.K[i]=1;if(okA())c++;else p.K[i]=0}
+ const deg=i=>A[i].filter(q=>p.K[q]!==1&&!w.has(q)).length,put=(r,x,c)=>{let t=0;for(const g of[1,0])for(const i of shuf(area[r],R).sort((a,b)=>deg(b)-deg(a))){if(t>=c)return;if(p.K[i]||A[i].some(q=>p.K[q]>1)||g&&A[i].some(q=>w.has(q)||A[q].some(z=>p.K[z]===x)))continue;p.K[i]=x;t++}return t};
+ for(let r=1;r<=nv;r++){put(r,cls(r),cw[r]>2?2:1);if(!area[r].some(i=>p.K[i]>2))return null}put(0,2,2+Math.min(big,2));if(p.K.filter(x=>x===2).length<2)return null;
+ if(m==="tabu")p.T=p.K.map((x,i)=>x===0&&!w.has(i)&&R()<.3?1:0);S.sort((a,b)=>a-b);p.k=k;p.S=S;
+ {const key=S+"",lim=60;let r;for(let it=0;;it++){r=solve(p,k,2,{work:2500});if(r.cut&&r.length<2)return null;const o=r.find(x=>x+""!==key);if(!o)break;if(it>=lim)return null;
+   const x=sick(p,o),ov=new Set(o);let done=false;const Q=[];
+   for(const e of[...S.filter(i=>!ov.has(i)),...o.filter(i=>!w.has(i))])for(const q of A[e])if(p.K[q]===1){const u=new Set(A[q].filter(z=>p.K[z]!==1&&!w.has(z)).map(z=>cls(reg[z])));if(u.size===1)Q.push([q,A[q].filter(z=>w.has(z)).length*2+A[q].filter(z=>p.K[z]!==1&&!w.has(z)).length+R()])}
+   if(Q.length&&R()<.85){const q=Q.sort((a,b)=>b[1]-a[1])[0][0],z=A[q].find(z=>p.K[z]!==1&&!w.has(z));p.K[q]=0;reg[q]=reg[z];area[reg[z]].push(q);done=true}
+   if(!done){const t=sick(p,S),d=shuf([...Array(N).keys()].filter(i=>p.K[i]===0&&!w.has(i)&&!!x[i]!==!!t[i]&&!A[i].some(q=>p.K[q]>1)),R);if(!d.length||p.K.filter(x=>x>1).length>=(m==='ecke'||m==='waben'?7:6)+big*3+(big>1?2:0))return null;p.K[d[0]]=t[d[0]]?t[d[0]]===2?4:3:2;if(p.T)p.T[d[0]]=0}}
+  const c0=solve(p,k-1,1,{nonet:1,work:2500});p.bind=c0.length?1:0;if(m==="tabu"){const z=solve({...p,T:null},k,2,{work:2500});if(z.length<2)return null}
+  const e=solve(p,k+1,300,{work:4000}).filter(x=>x.length===k+1);p.score=e.length+60*p.bind}
+ return fin(p,R)}
+function fin(p,R){const{m,K,S}=p,N=K.length,s=sick(p,S),f=s.reduce((a,x)=>a+(x?1:0),0),fc=K.filter(x=>x!==1).length;if(f<fc*.22||f>fc*.75)return null;
+ if(S.filter(i=>p.A[i].some(j=>K[j]>2)).length>S.length*.5)return null;
+ return p}
+// Randzahlen: a board with many solutions, the numbers at the edge leave one
+function base(m,n,R){const p={m,n,...board(m,n,R)},N=n*n,big=n/2-3;p.K=Array(N).fill(0);const den=.25+R()*.1;for(let i=0;i<N;i++)if(R()<den)p.K[i]=1;
+ let best=[0];const seen=new Uint8Array(N);for(let i=0;i<N;i++)if(!p.K[i]&&!seen[i]){const f=flood(p.B,[i],b=>!p.K[b]);let c=0;f.forEach((x,j)=>{if(x){seen[j]=1;c++}});if(c>best[0])best=[c,f]}if(best[0]<N*.55)return null;for(let i=0;i<N;i++)if(!best[1][i])p.K[i]=1;
+return p}
+function seed(p,x,c,R){const N=p.K.length;let t=0;for(const i of shuf([...Array(N).keys()],R)){if(t>=c)break;if(p.K[i]||p.K.some((y,j)=>y>1&&(p.A[i].includes(j)||y===x&&p.A[i].some(q=>p.A[j].includes(q)))))continue;p.K[i]=x;t++}return t===c}
+function attemptR(n,R,l=1){const[lo,hi]=kr(n,l),big=n/2-3,p=base("rand",n,R);if(!p||!seed(p,3,1+big,R)||!seed(p,2,2+Math.min(2,big),R))return null;
+ const r=least(p,hi,300,{work:6000});if(!r||r.k<lo||r.s.cut||r.s.length<4||r.s.length>=300)return null;const M=new Map();r.s.forEach(x=>{const g=sg(p,x);M.set(g,(M.get(g)||0)+1)});const u=r.s.filter(x=>M.get(sg(p,x))===1);if(!u.length)return null;p.k=r.k;p.S=u[R()*u.length|0];p.score=r.s.length;return fin(p,R)}
+// Ausbruch: one firewall a day, then the virus spreads. Few of the possible walls are ready in time
+function attemptA(n,R,l=1){const[lo,hi]=kr(n,l),big=n/2-3,p=base("ausbruch",n,R);if(!p||!seed(p,3,1,R)||!seed(p,2,2+big,R))return null;p.free=1;for(let k=2;k<=hi+1;k++){const s=solve(p,k,400,{work:3000}),g=s.filter(x=>inTime(p,x));if(!g.length)continue;if(k<lo||s.length<6||g.length>s.length*.2)return null;p.k=k;p.S=g[0];p.score=Math.round(s.length/g.length*10)/10;const q=fin(p,R);return q}return null}
+// Umbauen: the firewalls of a normal puzzle, some of them moved nearby
+function wrong(p,R){const N=p.K.length,q=[1,2,3,3][p.n/2-3],W=p.S.slice();for(const i of shuf([...W.keys()],R).slice(0,q)){const c=shuf([...Array(N).keys()].filter(j=>p.K[j]===0&&!W.includes(j)&&!p.S.includes(j)&&Math.abs(p.C[j].x-p.C[p.S[i]].x)+Math.abs(p.C[j].y-p.C[p.S[i]].y)<4),R);if(!c.length)return null;W[i]=c[0]}return{...p,m:"umbau",W,mv:q}}
+const make=(m,n,R,l)=>{if(m==="rand")return attemptR(n,R,l);if(m==="ausbruch")return attemptA(n,R,l);if(m==="umbau"){const p=attempt("classic",n,R,l);return p&&wrong(p,R)}return attempt(m,n,R,l)};
+// Levels: the score counts the tempting wrong ways (sets that need one firewall more; Randzahlen: sets that fit without the numbers;
+// Ausbruch: walls that would hold, for each one that is ready in time). [up to here Leicht, from here Schwer] for the four sizes
+const SC={classic:[[9,14],[13,26],[18,32],[30,46]],rand:[[8,18],[14,24],[22,95],[40,115]],tabu:[[2,6],[3,9],[7,15],[11,24]],zwei:[[11,19],[12,23],[20,36],[30,50]],ecke:[[5,9],[9,12],[11,17],[16,24]],ausbruch:[[6,9],[8.5,17],[12,30],[16,50]],waben:[[5,9],[6,11],[9,14],[17,23]],leitung:[[5,11],[9,18],[15,27],[23,38]]},LV=["leicht","mittel","schwer"];
+// What the page keeps: the board itself is made again by fr(), only the net of Leitungen has to be stored (J: shifts, E: lines)
+function pack(p,m){const o={mode:m,n:p.n,K:p.K,k:p.k,S:p.S};if(p.T)o.T=p.T;if(p.W){o.W=p.W;o.mv=p.mv}if(m==="leitung"){o.J=p.C.map(c=>c.j.map(x=>+x.toFixed(3)));o.E=p.A.flatMap((l,i)=>l.filter(b=>b>i).map(b=>[i,b]))}return o}
+const FC=new Map(),WC=new WeakMap();
+function fr(p){const{mode:m,n}=p;if(m==="leitung"){let f=WC.get(p);if(!f){const C=p.K.map((_,i)=>({x:i%n,y:i/n|0,j:p.J[i]})),A=C.map(()=>[]);p.E.forEach(([a,b])=>{A[a].push(b);A[b].push(a)});WC.set(p,f={C,A,B:A})}return f}
+ const k=(m==="waben"||m==="ecke"?m:"x")+n;if(!FC.has(k))FC.set(k,board(m,n));return FC.get(k)}
+const open=p=>({...fr(p),m:p.mode,n:p.n,K:p.K,T:p.T,k:p.k,S:p.S,free:p.mode==="ausbruch"?1:0});
+// One puzzle of a level; the same seed gives the same puzzle. After some tries outside the level the nearest one is taken
+function gen(mode,n,lv,seed){const R=rng(seed),l=LV.indexOf(lv),[a,b]=SC[mode==="umbau"?"classic":mode][mode==="waben"?n-3:n/2-3];let best=null,bd=1e9,ok=0;
+ for(let i=0;i<60000&&ok<(n>10?3:8);i++){const p=make(mode,n,R,l);if(!p)continue;ok++;const s=p.score,d=l===0?Math.max(0,s-a):l===2?Math.max(0,b-s):Math.max(0,a-s,s-b);if(d<bd){bd=d;best=p}if(!d)break}return best&&pack(best,mode)}
+// Is this set of firewalls a solution? rand: also the numbers at the edge. Ausbruch is watched by run()
+function good(p,S){const q=open(p),s=sick(q,S),w=new Set(S),P=[];if(S.length!==p.k||S.some(i=>p.K[i]||p.T&&p.T[i]))return false;for(let i=0;i<p.K.length;i++){const x=p.K[i];if(x===2){if(s[i])return false;P.push(i)}if(x===3&&s[i]!==1||x===4&&s[i]!==2)return false}
+ if(p.mode==="rand"&&sg(q,S)!==sg(q,p.S))return false;const f=flood(q.B,[P[0]],b=>p.K[b]!==1&&!w.has(b));return P.every(i=>f[i])}
+// Ausbruch: the firewalls in the order in which they were set. After each one the viruses go one cell further, after the last one as far as they get.
+// inf: infected cells (day + 1), nxt: the cells that come next, lost: a computer is reached, held: no computer can be reached any more
+function run(p,O){const q=open(p),N=p.K.length,I=new Uint8Array(N),w=new Set();p.K.forEach((x,i)=>{if(x===3)I[i]=1});
+ const nx=()=>{const r=new Set();for(let i=0;i<N;i++)if(I[i])for(const b of q.A[i])if(!I[b]&&p.K[b]!==1&&!w.has(b))r.add(b);return r};
+ O.forEach((c,d)=>{w.add(c);nx().forEach(b=>I[b]=d+2)});for(let d=O.length;O.length>=p.k;d++){const r=nx();if(!r.size)break;r.forEach(b=>I[b]=d+2)}
+ const f=flood(q.A,[...I.keys()].filter(i=>I[i]),b=>p.K[b]!==1&&!w.has(b));return{inf:I,nxt:nx(),lost:p.K.some((x,i)=>x===2&&I[i]),held:!p.K.some((x,i)=>x===2&&f[i])}}
+// Ausbruch: firewalls that still save all computers from here, in the order in which they are needed; null if it is too late
+function ahead(p,O){const r=run(p,O),left=p.k-O.length;if(r.held)return[];if(r.lost||left<1)return null;const K=p.K.map((x,i)=>r.inf[i]?3:O.includes(i)?1:x),q={...open(p),K,free:1};
+ for(let k=1;k<=left;k++){const g=solve(q,k,400,{work:20000}).filter(x=>inTime(q,x));if(g.length)return days(q,(g.find(x=>x.every(i=>p.S.includes(i)))||g[0])).map(x=>x[0])}return null}
+return{rng,shuf,board,flood,solve,sick,days,inTime,make,sg,pack,fr,open,gen,good,run,ahead,LV}},VS=VSF();
+return VS},
 bruecken:()=>{const ROOT={};const $t=(s,o)=>{s=s.replace(/##.*$/,'');for(const k in o||{})s=s.split('{'+k+'}').join(o[k]);return s};
 /* Hashi (Brückenrätsel): Generator, Löser, Eindeutigkeitsprüfung.
    Läuft im Browser (Web Worker) und in Node (für Tests). */

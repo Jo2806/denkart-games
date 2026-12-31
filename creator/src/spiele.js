@@ -44,6 +44,21 @@ function befehl(G,x,y,c,h){const k=c[0],u=h*.5,halb=(X,r)=>{G.ci(X,y,r,{f:WHITE,
   else if(k==="T"){const r=u*.58,P=Array.from({length:19},(_,i)=>{const a=-.9-i*Math.PI*1.5/18;return[x+r*Math.cos(a),y+r*Math.sin(a)]});G.po(P,{s:INK,w:u*.12,open:1,cap:1});const[a,b]=P[0];G.po([[a+u*.34,b+u*.24],[a+u*.2,b-u*.36],[a-u*.26,b+u*.1]],{f:INK})}
   else if(k==="Z"){const q=u*.42;for(let i=0;i<3;i++){G.re(x+(i-1.5)*q*1.2,y-u*.62,q,q,{f:i!==1?INK:WHITE,s:INK,w:u*.07});for(const j of[1,2])G.re(x+(i-1.5)*q*1.2,y-u*.62+j*q*1.15,q,q*.8,{s:SOFT,w:u*.06})}}
   else{const t={A:$t("UND"),O:$t("ODER"),X:$t("XOR")}[k];G.tx(x,y,t,Math.min(u*.85,h*1.5/TW(t,1,"B")),{b:1})}}
+// The signs of the three games of round 7, drawn around 0,0 in a cell of 1. a: turned by quarter turns
+const bezug=(L,n=7)=>{const P=[L[0]];for(let i=1;i<L.length;i+=3){const a=P[P.length-1],[b,c,d]=[L[i],L[i+1],L[i+2]];for(let k=1;k<=n;k++){const t=k/n,u=1-t;P.push([0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j]))}}return P},
+  gedreht=(P,a,x,y,k=1)=>P.map(([u,v])=>{for(let i=0;i<(a||0);i++)[u,v]=[-v,u];return[x+u*k,y+v*k]}),
+  HUELLE=bezug([[-.05,.23],[-.13,.18],[-.29,.06],[-.29,-.12],[-.29,-.27],[-.2,-.42],[0,-.42],[.2,-.42],[.29,-.27],[.29,-.12],[.29,.06],[.13,.18],[.05,.23]]),
+  SCHNUR=bezug([[0,.24],[.06,.29],[.05,.33],[0,.36],[-.05,.39],[-.03,.43],[0,.46]]),STEIN=[[-.35,.38],[-.37,.16],[-.27,-.08],[-.08,-.25],[.06,-.28],[.19,-.21],[.33,.03],[.37,.2],[.35,.38]],
+  ballon=(G,x,y,o={})=>{const k=o.k||1,c=fb(VI,INK);G.po(gedreht(SCHNUR,o.a,x,y,k),{s:c,w:.045*k,open:1,cap:1});G.po(gedreht(HUELLE,o.a,x,y,k),{f:fb(VIL,WHITE),s:c,w:.06*k})},
+  brocken=(G,x,y,o={})=>{const k=o.k||1;G.po(gedreht(STEIN,o.a,x,y,k),{f:fb("#c2c5cc","#bdbdbd"),s:"#4a4a4a",w:.055*k});G.po(gedreht([[-.17,.03],[-.03,-.1]],o.a,x,y,k),{s:"#4a4a4a",w:.04*k,open:1,cap:1})},
+  balken=(G,x,y)=>{G.re(x-.45,y-.45,.9,.9,{f:"#8f8f8f",r:.08});for(const d of[-.5,-.17,.17,.5])G.ln(x+Math.max(-.38,d-.38),y+Math.min(.38,d+.38),x+Math.min(.38,d+.38),y+Math.max(-.38,d-.38),.035,"#c9c9c9")},
+  netz=(G,x,y)=>{const c=fb(BL,"#5a5a5a");G.re(x-.42,y-.42,.84,.84,{s:c,w:.05,r:.1});for(const d of[-.2,0,.2]){G.ln(x+d,y-.42,x+d,y+.42,.028,c);G.ln(x-.42,y+d,x+.42,y+d,.028,c)}},
+  schrank=(G,x,y,k=1)=>{G.re(x-.4*k,y-.4*k,.8*k,.8*k,{f:"#7d7d7d",r:.1*k});for(const d of[-.17,.02,.21]){G.ln(x-.22*k,y+d*k,x+.07*k,y+d*k,.05*k,"#d6d6d6");G.ci(x+.23*k,y+d*k,.032*k,{f:"#d6d6d6"})}},
+  rechner=(G,x,y,o={})=>{const k=o.k||1;G.re(x-.32*k,y-.31*k,.64*k,.46*k,{f:WHITE,s:INK,w:.06*k,r:.06*k});G.ln(x,y+.15*k,x,y+.29*k,.06*k,INK);G.ln(x-.16*k,y+.3*k,x+.16*k,y+.3*k,.06*k,INK)},
+  // zwei: the second kind is hollow, so it can be told apart without colour
+  virus=(G,x,y,zwei,k=1)=>{const c=zwei?fb(VI,INK):fb(RO,INK);for(let i=0;i<8;i++){const a=i*Math.PI/4,u=Math.cos(a)*k,v=Math.sin(a)*k;G.ln(x+u*.2,y+v*.2,x+u*.34,y+v*.34,.055*k,c);G.ci(x+u*.35,y+v*.35,.042*k,{f:c})}G.ci(x,y,.22*k,{f:zwei?WHITE:c,s:c,w:.055*k});const d=zwei?c:WHITE;G.ci(x-.075*k,y-.05*k,.043*k,{f:d});G.ci(x+.08*k,y+.07*k,.043*k,{f:d})},
+  mauer=(G,x,y,o={})=>{const k=o.k||1,c=o.c||fb("#9a7416",INK);G.re(x-.36*k,y-.31*k,.72*k,.62*k,{f:o.f||fb(GOL,WHITE),s:c,w:.05*k,r:.06*k});for(const d of[-.105,.105])G.ln(x-.36*k,y+d*k,x+.36*k,y+d*k,.038*k,c);for(const[u,v]of[[0,-.31],[-.17,-.105],[.17,-.105],[0,.105]])G.ln(x+u*k,y+v*k,x+u*k,y+(v+.205)*k,.038*k,c);if(o.weg)for(const s of[-1,1])G.ln(x-.42*k,y-.4*k*s,x+.42*k,y+.4*k*s,.07*k,fb(RO,INK))};
+const DIMN={5:0,7:1,8:2,10:3},DIMR={3:0,4:1,5:2,6:3};
 const SPIELE={
 sudoku:{n:"Sudoku",c:8.4,
   sz:v=>v==="windoku"?{m:9}:v==="jigsaw"||v==="killer"?{k:6,m:9}:all4(6,9,12,16),foot:(v,s)=>[s,s],
@@ -355,6 +370,66 @@ suiso:{n:"Wasserstand",c:8,li:v=>v==="oel"?1.5:v==="waben"?.85:.94,
       if(l.hid)return G.tx(x,y,"?",.48,{b:1,c:"#777777"});
       if(two){G.ci(x,y,.28,{f:fb(BLL,WHITE),s:fb(BLL,MID),w:.025});G.tx(x,y,half(l.s&63),.42,{b:1});G.ci(x-.6*dx,y-.6*dy,.28,{f:fb(GOL,"#dcdcdc")});return G.tx(x-.6*dx,y-.6*dy,half(l.s>>6),.42,{b:1})}
       const t=half(l.lie?l.s0:l.s);G.tx(x,y,t,t.length>1&&t.endsWith("½")?t.length>2?.33:.38:t.length>2?.38:.48,{b:1})})}},
+fusen:{n:"Auftrieb",c:8,li:v=>v==="wind"?.12:.92,
+  sz:v=>all4(6,8,10,12),
+  foot:(v,s)=>v==="wind"?[s+1.04,s+1.56]:v==="summe"?[s+1.04,s+.98]:[s+1.84,s+.98],
+  // t: room of every cell; the examples leave out keys named g
+  gen(v,s,lv,r){const q=eng("fusen").gen(v,s,lv,r);if(!q)return null;const{g,...o}=q;return{...o,t:g}},
+  ziel:$t("Setze in jeden Raum einen Ballon und einen Stein."),
+  schritte:[[$t("Räume"),$t("Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.")],[$t("Steigen und fallen"),$t("Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.")],[$t("Zahlen"),$t("Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.")]],
+  tipp:$t("Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck."),
+  draw(G,q,sol){const p=eng("fusen").open({...q,g:q.t}),n=q.n,wd=q.mode==="wind",one=q.mode==="summe",flip=q.X&&q.X.flip||[],ox=wd?.12:.92,oy=wd?1.5:.92,xy=i=>[ox+i%n+.5,oy+(i/n|0)+.5];
+    for(const x of flip)G.re(ox+x,oy,1,n,{f:fb(BLL,"#e4e4e4")});
+    grid(G,ox,oy,n,n,{frame:0,c:"#b4b4b4"});
+    q.d.forEach((k,i)=>{const[x,y]=xy(i);if(k===1)balken(G,x,y);else if(k===2)netz(G,x,y)});
+    if(sol)q.z.forEach((v,i)=>{const[x,y]=xy(i),f=flip.includes(i%n);if(v===1)ballon(G,x,y,{a:wd?1:f?2:0});else if(v===2)brocken(G,x,y,{a:f?2:0})});
+    for(let i=0;i<n*n;i++){const[x,y]=xy(i);if(i%n<n-1&&q.t[i]!==q.t[i+1])G.ln(x+.5,y-.5,x+.5,y+.5,.075,INK);if(i+n<n*n&&q.t[i]!==q.t[i+n])G.ln(x-.5,y+.5,x+.5,y+.5,.075,INK)}
+    G.re(ox,oy,n,n,{s:INK,w:.085});
+    for(const x of flip)arrow(G,ox+x+.5,oy-.36,Math.PI/2,.22,fb(BL,"#444444"),.05);
+    if(wd){ballon(G,ox+.3,.42,{a:1,k:.62});G.ln(ox+.8,.42,ox+n-.55,.42,.045,fb(VI,"#444444"));arrow(G,ox+n-.5,.42,0,.22,fb(VI,"#444444"),.045);brocken(G,ox+n+.46,oy-.34,{k:.6})}
+    else if(one){ballon(G,ox-.68,oy-.38,{k:.5});brocken(G,ox-.24,oy-.36,{k:.46})}
+    else{ballon(G,ox-.46,oy-.42,{k:.64});brocken(G,ox+n+.46,oy-.36,{k:.6})}
+    p.L.forEach(l=>{const[x,y]=l.w===0&&wd?[ox+l.y+.5,oy-.42]:l.w===1?[ox+n+.46,oy+l.y+.5]:[ox-.46,oy+l.y+.5];l.hid?G.tx(x,y,"?",.48,{b:1,c:"#777777"}):G.tx(x,y,String(l.s),.5,{b:1,c:l.w===0?fb("#6b3f96",INK):INK})})}},
+naname:{n:"Schräglage",c:8.4,li:v=>.3,
+  sz:v=>v==="rauten"?all4([3,3],[4,5],[5,7],[6,9]):all4([5,5],[7,7],[8,10],[10,13]),
+  foot:(v,s)=>v==="rauten"?[(s[0]+.5)*1.36,((s[1]-1)*S3/2+1.1547+.5)*1.36]:[s[0]+.6,s[1]+.6],
+  gen:(v,s,lv,r)=>eng("naname").gen(v,(v==="rauten"?DIMR:DIMN)[s[0]],lv,r),
+  ziel:$t("Zeichne in jede Kachel einen schrägen Strich."),
+  schritte:[[$t("Striche"),$t("In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.")],[$t("Zahlen"),$t("Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.")],[$t("Keine Ringe"),$t("Die Striche dürfen nirgends einen geschlossenen Ring bilden.")]],
+  tipp:$t("Eine 0 oder eine 4 verrät sofort alle Striche ringsum."),
+  draw(G,p,sol){const e=eng("naname"),q=e.open(p),R=p.mode==="rauten",mitte=t=>[(t.q[0][0]+t.q[2][0])/2,(t.q[0][1]+t.q[2][1])/2],m=R?.25:.3,CO=[()=>fb("#9a7416",INK),()=>fb(VI,"#555555")],TI=[()=>fb(GOL,WHITE),()=>fb(VIL,"#d4d4d4")];
+    G.at(m*(R?1.36:1),m*(R?1.36:1),()=>{
+      q.T.forEach((t,i)=>G.po(t.q,{f:p.col?TI[p.col[i]]():0,s:"#a9a9a9",w:.025}));
+      if(p.mode==="rundum")for(const x of[0,p.w])G.ln(x,0,x,p.h,.05,"#555555",[.13,.1]);
+      q.T.forEach((t,i)=>{const g=p.giv[i]!=null,v=g?p.giv[i]:sol?p.sol[i]:null,[x,y]=mitte(t);if(v===2)G.ci(x,y,.085,{f:fb(BL,"#555555")});else if(v!=null){const a=t.q[v],b=t.q[v+2];G.ln(a[0],a[1],b[0],b[1],R?.075:.095,g?INK:fb(BL,"#7a7a7a"))}
+        if(p.grp){const j=p.grp.findIndex(z=>z.includes(i));if(j>=0){G.ci(x+.3,y,.15,{f:WHITE});G.tx(x+.3,y,LET[j],.27,{b:1,c:"#444444"})}}});
+      const r=R?.165:.235,z=R?.25:.35,C=[];q.V.forEach((v,i)=>{C.push([i,v.x,v.y]);if(p.mode==="rundum"&&!v.x)C.push([i,p.w,v.y])});
+      for(const[i,x,y]of C){if(q.sy&&q.sy.has(i)){const j=q.sy.get(i),f=[()=>fb("#c98a10",INK),()=>fb(BL,INK),()=>fb(GR,INK),()=>fb(VI,INK)][j]();G.ci(x,y,.27,{f:WHITE,s:f,w:.035});G.po(j===0?star(x,y,.2):j===1?[[x,y-.16],[x+.17,y+.12],[x-.17,y+.12]]:j===2?[[x-.125,y-.125],[x+.125,y-.125],[x+.125,y+.125],[x-.125,y+.125]]:[[x,y-.18],[x+.18,y],[x,y+.18],[x-.18,y]],j>1?{f:WHITE,s:f,w:.05}:{f});continue}
+        const N=q.N.get(i);if(!N){if(!sol)G.ci(x,y,.04,{f:"#8b8b8b"});continue}
+        if(N.k==="s"){const w=.36;G.po([[x,y-w],[x+w,y],[x,y+w],[x-w,y]],{f:fb(BLL,"#dedede"),s:INK,w:.04})}else G.ci(x,y,r,{f:N.c!=null?TI[N.c]():WHITE,s:N.c!=null?CO[N.c]():"#555555",w:N.c!=null?.045:.028});G.tx(x,y,String(N.n),z,{b:1})}},R?1.36:1)}},
+boheki:{n:"Virenschutz",c:8,li:v=>v==="rand"?.86:0,
+  sz:v=>v==="waben"?{k:3,m:4,g:5,x:6}:all4(6,8,10,12),
+  foot:(v,s)=>v==="waben"?[2*s-1,(2*s-2)*S3/2+1.1547+.8]:v==="rand"?[s+.86,s+1.6]:[s,s+.8],
+  // L: the firewalls of the solution; the examples leave out keys named S
+  gen(v,s,lv,r){const q=eng("boheki").gen(v,s,lv,r);if(!q)return null;const{S,...o}=q;return{...o,L:S}},
+  ziel:$t("Schütze alle Computer vor den Viren."),
+  schritte:[[$t("Firewalls"),$t("Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.")],[$t("Viren"),$t("Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.")],[$t("Verbindung"),$t("Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.")]],
+  tipp:$t("Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt."),
+  draw(G,p,sol){const e=eng("boheki"),q={...p,S:p.L},F=e.fr(p),n=p.n,hx=p.mode==="waben",lt=p.mode==="leitung",ra=p.mode==="rand",ox=ra?.86:0,oy=(p.pur?0:.8)+ra*.8,
+      P=F.C.map(c=>hx?[c.x/2+.5,oy+c.y*S3/2+1/S3]:lt?[c.x+.5+c.j[0],oy+c.y+.5+c.j[1]]:[ox+c.x+.5,oy+c.y+.5]),I=sol?e.sick(e.open(q),p.L):null,W=hx?2*n-1:n+ox;
+    if(!p.pur){const t=$n(p.k,"{n} Firewall","{n} Firewalls")+(p.W?", "+$n(p.mv,"{n} steht falsch","{n} stehen falsch"):""),z=Math.min(.42,(W-.6)/TW(t,1,"B"));mauer(G,.32,.34,{k:.72});G.tx(.72,.34,t,z,{a:"s",b:1})}
+    if(I)P.forEach(([x,y],i)=>{const k=I[i],f=k===2?fb(VIL,"#c4c4c4"):fb("#f6cfc8","#e2e2e2");if(!k)return;if(lt)G.ci(x,y,.37,{f});else if(hx)G.po(hexPts(x,y,1/S3),{f});else G.re(x-.5,y-.5,1.01,1.01,{f})});
+    if(hx)P.forEach(([x,y])=>G.po(hexPts(x,y,1/S3),{s:"#8b8b8b",w:.03}));
+    else if(lt)p.E.forEach(([a,b])=>p.K[a]===1||p.K[b]===1||G.ln(...P[a],...P[b],.05,"#777777"));
+    else grid(G,ox,oy,n,n);
+    P.forEach(([x,y],i)=>{const k=p.K[i],w=p.L.includes(i),a=p.W&&p.W.includes(i);
+      if(k===1){if(!lt)schrank(G,x,y);return}
+      if(lt)G.ci(x,y,k||(sol?w:a)?.41:.13,{f:k||(sol?w:a)?WHITE:"#ffffff",s:k||(sol?w:a)?0:"#555555",w:.045});
+      if(I&&lt&&k>2)G.ci(x,y,.41,{f:k===4?fb(VIL,"#c4c4c4"):fb("#f6cfc8","#e2e2e2")});
+      if(k===2)return rechner(G,x,y);if(k>2)return virus(G,x,y,k===4);
+      if(p.T&&p.T[i])for(const d of[-.5,-.25,0,.25,.5])G.ln(x+Math.max(-.4,d-.4),y+Math.min(.4,d+.4),x+Math.min(.4,d+.4),y+Math.max(-.4,d-.4),.03,"#8b8b8b");
+      if(sol&&w)mauer(G,x,y);else if(a)mauer(G,x,y,{weg:sol?1:0,...(sol?{f:WHITE,c:"#8b8b8b"}:{})})});
+    if(ra){const z=(c,d)=>p.L.filter(i=>F.C[i][d]===c).length;for(let i=0;i<n;i++){G.tx(ox-.42,oy+i+.5,String(z(i,"y")),.5,{b:1});G.tx(ox+i+.5,oy-.36,String(z(i,"x")),.5,{b:1})}}}},
 keiro:{n:"Rechenweg",c:7.8,
   sz:v=>v==="waben"?all4([4,4],[4,5],[5,6],[6,8]):all4([4,4],[5,5],[6,7],[8,10]),
   foot:(v,s)=>v==="waben"?[s[0]+.5,(s[1]-1)*S3/2+2/S3]:[s[0],s[1]+(v==="uebrig"?.75:0)],

@@ -639,5 +639,40 @@
  "Kraft der Farben": "색의 강도",
  "Muster##Farbe": "무늬",
  "Hintergrund##Farbe": "배경",
- "Schrift##Farbe": "글자"
+ "Schrift##Farbe": "글자",
+ "Setze in jeden Raum einen Ballon und einen Stein.": "모든 방에 풍선 하나와 돌 하나를 넣으세요.",
+ "Räume": "방",
+ "Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.": "굵은 선이 판을 방으로 나눕니다. 방마다 풍선과 돌이 정확히 하나씩 들어갑니다.",
+ "Steigen und fallen": "올라가고 떨어지기",
+ "Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.": "풍선은 가장자리나 회색 들보, 다른 풍선에 막힐 때까지 올라갑니다. 돌은 같은 방식으로 아래로 떨어집니다. 방의 선은 아무것도 막지 않습니다.",
+ "Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.": "왼쪽은 그 가로줄에 있는 풍선의 수, 오른쪽은 돌의 수입니다.",
+ "Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck.": "풍선은 동그라미로, 돌은 네모로 그리세요.",
+ "Zeichne in jede Kachel einen schrägen Strich.": "모든 타일에 비스듬한 선을 하나씩 그리세요.",
+ "Striche": "선",
+ "In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.": "타일마다 한 모서리에서 맞은편 모서리까지 선을 하나 그립니다. 몇몇 선은 이미 그려져 있습니다.",
+ "Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.": "숫자는 그 모서리에 모이는 선의 수입니다.",
+ "Keine Ringe": "고리 금지",
+ "Die Striche dürfen nirgends einen geschlossenen Ring bilden.": "선이 어디에서도 닫힌 고리를 만들면 안 됩니다.",
+ "Eine 0 oder eine 4 verrät sofort alle Striche ringsum.": "0이나 4가 있으면 주위의 선이 바로 모두 정해집니다.",
+ "Schütze alle Computer vor den Viren.": "모든 컴퓨터를 바이러스로부터 지키세요.",
+ "Firewalls": "방화벽",
+ "Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.": "판 위에 적힌 수만큼 빈칸에 방화벽을 그리세요.",
+ "Viren": "바이러스",
+ "Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.": "바이러스는 빈칸을 따라 가로와 세로로 퍼집니다. 방화벽과 회색 서버 랙이 막아 줍니다. 바이러스가 컴퓨터에 닿으면 안 됩니다.",
+ "Verbindung": "연결",
+ "Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.": "모든 컴퓨터는 서로 연결되어 있어야 합니다. 연결도 방화벽과 서버 랙을 지나갈 수 없습니다.",
+ "Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt.": "방화벽이 들어가지 않는 칸에는 ×표를 하세요.",
+ "{n} Firewalls": {
+  "other": "방화벽 {n}개"
+ },
+ "{n} stehen falsch": {
+  "other": "{n}개는 잘못됨"
+ },
+ "In grauen Spalten ist oben unten": "회색 열에서는 위아래가 반대",
+ "In den grauen Spalten mit dem Pfeil ist alles umgekehrt: Dort sinken die Ballons nach unten, und die Steine steigen nach oben.": "화살표가 있는 회색 열에서는 모든 것이 반대입니다. 풍선은 아래로 가라앉고 돌은 위로 올라갑니다.",
+ "In jeder Zeile bleibt genau eine Kachel ohne Strich. Setze dort einen Punkt.": "가로줄마다 정확히 한 타일에는 선이 없습니다. 그곳에 점을 찍으세요.",
+ "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "같은 글자가 있는 타일에서는 선의 방향이 항상 같습니다.",
+ "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "검은 바이러스와 흰 바이러스가 있습니다. 컴퓨터에 닿아서도 안 되고, 두 종류가 서로 만나서도 안 됩니다.",
+ "Volle und hohle Viren trennen": "검은 바이러스와 흰 바이러스 나누기",
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "방화벽은 이미 모두 놓여 있지만 몇 개는 잘못된 곳에 있습니다. 몇 개인지는 판 위에 있습니다. 줄을 그어 지우고 올바른 곳에 다시 그리세요. 나머지는 그대로 둡니다."
 }

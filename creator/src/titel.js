@@ -108,6 +108,26 @@ const BILD={
    for(const[c,S]of an)for(const[u,v]of D){const E=S.filter(s=>s!==c&&Math.sign(s%n-c%n)===u&&Math.sign((s/n|0)-(c/n|0))===v);if(E.length){const e=E[E.length-1];G.ln(X(c),Y(c),X(e)+u*qx*.4,Y(e)+v*qy*.4,q*.11,mi(C,C.hell?.5:.72),[1e4])}}
    for(let i=0;i<N;i++){if(B.has(i)){const z=D.filter(([u,v])=>i%n+u>=0&&i%n+u<n&&L.has(i+u+v*n)).length;if(z||r()<.4)G.tx(X(i),Y(i),String(z),q*.52,{f:"O",c:C.hell?"#ffffff":C.c})}
      if(L.has(i)){if(i===fehlt){G.ci(X(i),Y(i),q*.27,{s:C.c,w:q*.05,d:[q*.1,q*.09]});continue}G.ci(X(i),Y(i),q*.36,{f:C.c});const c=auf(C,C.c);G.ci(X(i),Y(i),q*.12,{f:c});for(let t=0;t<8;t++){const u=t*Math.PI/4;G.ln(X(i)+q*.18*Math.cos(u),Y(i)+q*.18*Math.sin(u),X(i)+q*.26*Math.cos(u),Y(i)+q*.26*Math.sin(u),q*.05,c)}}}},
+ // Balloons gather at the top, stones at the bottom; one balloon is still on its way
+ fusen(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[5,6]),T=toene(C);G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});for(let i=1;i<n;i++)G.ln(x+i*qx,y,x+i*qx,y+h,.2,mi(C,C.hell?.3:.4));for(let j=1;j<k;j++)G.ln(x,y+j*qy,x+w,y+j*qy,.2,mi(C,C.hell?.3:.4));
+   const auf1=n>>1;for(let i=0;i<n;i++){const X=x+(i+.5)*qx,b=1+Math.floor(r()*Math.max(1,k*.42)),s=1+Math.floor(r()*Math.max(1,k*.42)),B=(Y,f,o={})=>{G.po(gedreht(SCHNUR,0,X,Y,q),{s:o.s||C.c,w:q*.04,open:1,cap:1});G.po(gedreht(HUELLE,0,X,Y,q),f?{f}:{f:C.hell?C.a:C.b,s:C.c,w:q*.055});if(f)G.po(gedreht([[-.16,-.12],[-.14,-.23],[-.05,-.29]],0,X,Y,q),{s:auf(C,f),w:q*.04,open:1,cap:1})};
+     for(let j=0;j<b;j++)B(y+(j+.5)*qy,(i+j)%3===1?T[2]:C.c);for(let j=0;j<s;j++)G.po(gedreht(STEIN,0,X,y+(k-j-.5)*qy+q*.08,q),{f:(i+j)%2?T[1]:C.hell?mi(C,.45):mi(C,.5),s:C.t,w:q*.035});
+     if(i===auf1&&b+s<k-1){B(y+(k-s-1+.3)*qy,0);for(const d of[-.2,.2])G.ln(X+d*q,y+(k-s-1+.95)*qy,X+d*q,y+(k-s-1+1.12)*qy,q*.03,C.c)}}
+   G.re(x,y,w,h,{s:C.t,w:q*.085})},
+ // One stroke in every tile, never a ring; one tile is still open
+ naname(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,7]),T=toene(C),M=n+1,u=Array.from({length:M*(k+1)},(_,i)=>i),fi=a=>{while(u[a]!==a)a=u[a];return a},D=Array(M*(k+1)).fill(0),L=[],offen=Math.floor(k*.42)*n+(n>>1);
+   G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});for(let i=1;i<n;i++)G.ln(x+i*qx,y,x+i*qx,y+h,.2,mi(C,C.hell?.3:.4));for(let j=1;j<k;j++)G.ln(x,y+j*qy,x+w,y+j*qy,.2,mi(C,C.hell?.3:.4));
+   for(const i of misch(r,[...Array(n*k).keys()])){const a=i%n,b=i/n|0,E=[[b*M+a,(b+1)*M+a+1],[b*M+a+1,(b+1)*M+a]];let v=r()<.5?0:1;if(fi(E[v][0])===fi(E[v][1]))v=1-v;u[fi(E[v][0])]=fi(E[v][1]);if(i===offen)continue;for(const e of E[v])D[e]++;L.push(E[v])}
+   const P=e=>[x+e%M*qx,y+(e/M|0)*qy],Z=new Map();for(const[a]of L){const f=fi(a);if(!Z.has(f))Z.set(f,Z.size)}L.forEach(([a,b])=>G.ln(...P(a),...P(b),q*.12,[C.c,T[2],C.hell?mi(C,.75):C.t][Z.get(fi(a))%3]));
+   const oa=offen%n,ob=offen/n|0;G.re(x+(oa+.12)*qx,y+(ob+.12)*qy,qx*.76,qy*.76,{s:C.c,w:q*.045,d:[q*.1,q*.08],r:q*.1});
+   G.re(x,y,w,h,{s:C.t,w:q*.07});for(let b=1;b<k;b++)for(let a=1;a<n;a++)if(r()<.36){const e=b*M+a,[X,Y]=P(e);G.ci(X,Y,q*.25,{f:C.hell?C.a:C.b,s:C.t,w:q*.03});G.tx(X,Y,String(D[e]),q*.36,{f:"O",c:C.t})}},
+ // A line of firewalls and racks between the viruses and the computers
+ boheki(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,7]),B=[],g=q*.05;let b=Math.max(1,Math.floor(k*.4));for(let i=0;i<n;i++){B.push(b);b=Math.min(k-3,Math.max(2,b+Math.floor(r()*3)-1))}
+   const vor=[...Array(n).keys()],V=misch(r,vor).slice(0,2),R=misch(r,vor).slice(0,3),rack=misch(r,vor).slice(0,n>>1);
+   for(let j=0;j<k;j++)for(let i=0;i<n;i++){const X=x+(i+.5)*qx,Y=y+(j+.5)*qy,o=j<B[i];G.re(X-qx/2+g,Y-qy/2+g,qx-2*g,qy-2*g,{f:o?mi(C,C.hell?.24:.3):C.hell?mi(C,.05):C.b,r:q*.1});
+     if(j===B[i]){if(rack.includes(i)){G.re(X-q*.36,Y-q*.36,q*.72,q*.72,{f:mi(C,C.hell?.55:.5),r:q*.1});for(const d of[-.15,.03,.21])G.ln(X-q*.2,Y+q*d,X+q*.2,Y+q*d,q*.045,C.hell?C.a:C.b)}else{const c=auf(C,C.c);G.re(X-q*.38,Y-q*.33,q*.76,q*.66,{f:C.c,r:q*.07});for(const d of[-.11,.11])G.ln(X-q*.38,Y+q*d,X+q*.38,Y+q*d,q*.04,c);for(const[a,e]of[[0,-.31],[-.18,-.11],[.18,-.11],[0,.11]])G.ln(X+q*a,Y+q*e,X+q*a,Y+q*(e+.2),q*.04,c)}}
+     else if(o&&V.includes(i)&&j===Math.max(0,B[i]-1-(i%2))){for(let t=0;t<8;t++){const a=t*Math.PI/4;G.ln(X,Y,X+q*.33*Math.cos(a),Y+q*.33*Math.sin(a),q*.06,C.t);G.ci(X+q*.34*Math.cos(a),Y+q*.34*Math.sin(a),q*.05,{f:C.t})}G.ci(X,Y,q*.22,{f:C.t});G.ci(X-q*.07,Y-q*.05,q*.045,{f:C.hell?"#ffffff":C.a});G.ci(X+q*.08,Y+q*.06,q*.045,{f:C.hell?"#ffffff":C.a})}
+     else if(!o&&R.includes(i)&&j===Math.min(k-1,B[i]+1+(i+1)%2+(k>7?1:0))){G.re(X-q*.31,Y-q*.3,q*.62,q*.45,{s:C.t,w:q*.06,r:q*.06});G.ln(X,Y+q*.15,X,Y+q*.29,q*.06,C.t);G.ln(X-q*.16,Y+q*.3,X+q*.16,Y+q*.3,q*.06,C.t)}}},
  // Zeros and ones in balance, one cell still open
  takuzu(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,8]),T=toene(C),N=n*k,V=Array(N).fill(null),ok=(i,v)=>{const a=i%n,b=i/n|0,z=Array.from({length:a},(_,j)=>V[b*n+j]),s=Array.from({length:b},(_,j)=>V[j*n+a]);return!(a>1&&z[a-1]===v&&z[a-2]===v)&&!(b>1&&s[b-1]===v&&s[b-2]===v)&&z.filter(t=>t===v).length<n/2&&s.filter(t=>t===v).length<Math.ceil(k/2)};let bud=9000;
    const go=i=>{if(i===N)return true;if(--bud<0)return false;const f=r()<.5?1:0;for(const v of[f,1-f])if(ok(i,v)){V[i]=v;if(go(i+1))return true}V[i]=null;return false};for(let t=0;t<30&&!go(0);t++){V.fill(null);bud=9000}
