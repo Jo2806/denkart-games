@@ -1375,5 +1375,7 @@
  "Seitenwind": "横風",
  "Ballons treiben nach rechts statt nach oben": "風船は上ではなく右へ流れる",
  "Verkehrte Welt": "さかさまの世界",
- "In blauen Spalten ist oben unten": "青色の列では上下が逆"
+ "In blauen Spalten ist oben unten": "青色の列では上下が逆",
+ "Das Tageslimit des Servers ist erreicht. Ab {t} Uhr geht es wieder.": "サーバーが1日の上限に達しました。{t}から再び使えます。",
+ "Dein Ergebnis ist gespeichert und wird geschickt, sobald der Server wieder geht.": "結果は保存されました。サーバーが使えるようになったら送信します。"
 }

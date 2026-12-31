@@ -17,7 +17,7 @@ export function hit(env, ctx, kind) { const n = +env.SAMPLE || 20; if (Math.rand
 // The same bindings, but every call of an object is counted
 export function counted(env, ctx, kind, got) {
   const CH = env.CH;
-  return { ...env, CH: { idFromName: n => CH.idFromName(n), get: id => { if (!got) hit(env, ctx, kind); else { const n = +env.SAMPLE || 20; if (Math.random() * n < 1) got.n += n; } return CH.get(id); } } };
+  return { ...env, CH: { idFromName: n => CH.idFromName(n), get: id => { if (env.FAIL) throw Error(env.FAIL); /* only in the tests */ if (!got) hit(env, ctx, kind); else { const n = +env.SAMPLE || 20; if (Math.random() * n < 1) got.n += n; } return CH.get(id); } } };
 }
 
 // ---- In the object "stat": d = sums of a day, s = five-minute steps (q calls, c challenges made, m messages sent) ----
@@ -90,12 +90,14 @@ async function rows(env, set, dim, fields, from, to, by = "sum") {
 }
 const cloud = (env, now) => kept("days" + dayOf(now), 12e4, async () => {
   if (!env.CF_TOKEN) return null;
-  const [q, p, w, s] = await Promise.all([far(env, now, "durableObjectsInvocationsAdaptiveGroups", "date", "requests"), far(env, now, "durableObjectsPeriodicGroups", "date", "activeTime rowsRead rowsWritten"), far(env, now, "workersInvocationsAdaptive", "date", "requests"), far(env, now, "durableObjectsStorageGroups", "date", "storedBytes", "max")]);
+  const [q, p, w, s] = await Promise.all([far(env, now, "durableObjectsInvocationsAdaptiveGroups", "date", "requests"), far(env, now, "durableObjectsPeriodicGroups", "date", "activeTime rowsRead rowsWritten"), far(env, now, "workersInvocationsAdaptive", "date", "requests"), far(env, now, "durableObjectsSqlStorageGroups", "date", "storedBytes", "max")]); // the set without "Sql" knows only the old kind of objects
   if (!q) return null;
   const days = {}, put = (l, f) => { for (const r of l || []) { const o = days[r.d] ??= {}; for (const [k, v] of Object.entries(f(r))) o[k] = (o[k] || 0) + v; } };
   put(q, r => ({ req: r.requests })); put(p, r => ({ gbs: Math.round(r.activeTime / 1e6 * .128), rr: r.rowsRead, rw: r.rowsWritten })); put(w, r => ({ wrk: r.requests })); put(s, r => ({ store: r.storedBytes }));
   // A day without any call is missing in the answer. Before the first one nothing is known
   const first = Object.keys(days).sort()[0]; if (first) for (let t = Date.parse(first); t <= now; t += DAY) { const o = days[dayOf(t)] ??= {}; o.req ??= 0; }
+  // The size is not measured every day: until the next time it stays as it was
+  let size; for (const d of Object.keys(days).sort()) { if (days[d].store != null) size = days[d].store; else if (size != null) days[d].store = size; }
   return days;
 });
 const cloudSteps = (env, day, now) => kept("s" + day, day === dayOf(now) ? 12e4 : 36e5, async () => {

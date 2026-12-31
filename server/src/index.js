@@ -478,6 +478,10 @@ export default {
         }
       }
       return json({ error: "unknown" }, 404);
-    } catch (e) { return json({ error: "server" }, 500); } finally { flush(env0, ctx, kind, got, u); }
+    } catch (e) {
+      // The daily limit of the free plan is reached. Cloudflare names no fixed words for it, so several are known here; it starts again at 00:00 UTC
+      if (!/free tier|exceeded allowed|daily .{0,20}limit/i.test(String(e && e.message))) return json({ error: "server" }, 500);
+      const reset = (Math.floor(Date.now() / DAY) + 1) * DAY; return p[0] === "c" ? page(req, null, env.APP, reset) : json({ error: "limit", reset }, 503);
+    } finally { flush(env0, ctx, kind, got, u); }
   }
 };

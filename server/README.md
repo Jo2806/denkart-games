@@ -57,7 +57,7 @@ Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names
 ## "Server" in the settings (test phase, Jo, 2026-12-31)
 
 - `GET /v1/stat` (sums of 30 days), `/v1/stat/hours` (720 hours) and `/v1/stat/<day>` (five-minute steps `q` calls, `c` challenges, `m` messages; at most 34 days back). Code: `src/stat.js`. A day is a UTC day, like the limits of Cloudflare. Anybody may ask: there are only sums, never codes, names or addresses.
-- `cf`: the numbers of Cloudflare itself, exact and also for days before 2026-12-31. They need the secret `CF_TOKEN` (API token with only "Account Analytics: Read"; Worker > Settings > Variables and Secrets, a deploy keeps it). `CF_ACCOUNT` only if the token can't list its account.
+- `cf`: the numbers of Cloudflare itself, exact and also for days before 2026-12-31. They need the secret `CF_TOKEN` (API token with only "Account Analytics: Read"; Worker > Settings > "Runtime variables and secrets" > "Add variable", not the "Variables and secrets" of "Builds", which the running Worker does not see; a deploy keeps it). `CF_ACCOUNT` only if the token can't list its account.
 - `own`: counted by the object `stat`. Kept cheap: only every 20th call is written down, with the weight 20 (`r:<kind>`), so these are estimates. Exact: `new`, `live`, `flex`, `join`, `begin`, `play` (at least two have begun), `done`, `lost`, `up`, `off`, `ask` (players invited by ID), `g:<game>`, messages `m:inv`, `m:start`, `m:end`, `m:off`, `m:x` (not delivered).
 - `POST /v1/stat/users` {`id`, optional `day`}: the sums by player with the displayed name (Jo, 2026-12-31), only for players whose public ID stands in the secret `OWNER` (one or several, with commas); everybody else gets `owner`. The server checks the secret `id`, not the app. Kept for 35 days (tables `u`, `ud` of the object `stat`), the only place with names beside the challenges themselves. Not assigned to anybody: connected devices, invitation links, alarms, calls between objects, very old apps without an ID.
 - Leaves again before go-live: the row and the page in the app (`gemeinsam/challenge/auslastung.*`), then this.
@@ -66,3 +66,7 @@ Errors: `{error}` with `unknown`, `token`, `name`, `badname` (list in `src/names
 
 - `npm install`, `npm test` (plays whole challenges with short times, about 20 seconds).
 - Cloudflare deploys the folder `server` from `main` (Workers Builds, root directory `server`, command `npx wrangler deploy`). A merge to `main` is live.
+
+## Daily limit reached
+
+When Cloudflare refuses a call because a limit of the free plan is used up, the answer is `503 {error: "limit", reset}`, `reset` = the next 00:00 UTC, and the page of an invitation says so. The app shows it with the local time (`ERR("limit")` in `gemeinsam/challenge/challenge.js`). A result stays on the phone and is sent again. Cloudflare names no fixed words for this error: the server knows several (`fetch` in `src/index.js`); if another one turns up, add it there. The tests make it with the variable `FAIL`.
