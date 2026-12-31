@@ -639,5 +639,40 @@
  "Kraft der Farben": "色の強さ",
  "Muster##Farbe": "模様",
  "Hintergrund##Farbe": "背景",
- "Schrift##Farbe": "文字"
+ "Schrift##Farbe": "文字",
+ "Setze in jeden Raum einen Ballon und einen Stein.": "どの部屋にも風船1個と石1個を入れましょう。",
+ "Räume": "部屋",
+ "Dicke Linien teilen das Feld in Räume. In jeden Raum gehören genau ein Ballon und ein Stein.": "太い線で盤面が部屋に分かれています。どの部屋にも風船と石がちょうど1個ずつ入ります。",
+ "Steigen und fallen": "上がる、落ちる",
+ "Ein Ballon steigt nach oben, bis ihn der Rand, ein grauer Balken oder ein anderer Ballon aufhält. Ein Stein fällt genauso nach unten. Die Linien der Räume halten nichts auf.": "風船は、端、灰色の梁、ほかの風船のどれかに止められるまで上がります。石は同じように下へ落ちます。部屋の線では止まりません。",
+ "Links steht, wie viele Ballons in der Zeile sind, rechts, wie viele Steine.": "左の数字はその行の風船の数、右の数字は石の数です。",
+ "Zeichne für einen Ballon einen Kreis und für einen Stein ein Viereck.": "風船は丸、石は四角でかきましょう。",
+ "Zeichne in jede Kachel einen schrägen Strich.": "どのタイルにも斜めの線を1本かきましょう。",
+ "Striche": "線",
+ "In jede Kachel kommt ein Strich von einer Ecke zur Ecke gegenüber. Einige Striche stehen schon da.": "どのタイルにも、角から向かいの角まで線を1本かきます。いくつかの線は最初からかいてあります。",
+ "Eine Zahl sagt, wie viele Striche an ihrer Ecke ankommen.": "数字は、その角に集まる線の数です。",
+ "Keine Ringe": "輪は禁止",
+ "Die Striche dürfen nirgends einen geschlossenen Ring bilden.": "線が閉じた輪になってはいけません。",
+ "Eine 0 oder eine 4 verrät sofort alle Striche ringsum.": "0か4があれば、まわりの線がすぐに全部決まります。",
+ "Schütze alle Computer vor den Viren.": "すべてのコンピューターをウイルスから守りましょう。",
+ "Firewalls": "防火壁",
+ "Zeichne genau so viele Firewalls in leere Felder, wie über dem Feld steht.": "盤面の上に書かれた数だけ、空いたマスに防火壁をかきます。",
+ "Viren": "ウイルス",
+ "Viren breiten sich waagerecht und senkrecht über die leeren Felder aus. Firewalls und graue Schränke halten sie auf. Kein Virus darf einen Computer erreichen.": "ウイルスは空いたマスを縦と横に広がります。防火壁と灰色のラックで止まります。ウイルスをコンピューターに届かせてはいけません。",
+ "Verbindung": "つながり",
+ "Alle Computer müssen miteinander verbunden bleiben. Auch ihre Verbindung geht nicht durch Firewalls oder Schränke.": "すべてのコンピューターはつながったままにします。つながりも防火壁とラックは通れません。",
+ "Mach in ein Feld ein Kreuz, wenn dort keine Firewall hinkommt.": "防火壁が入らないマスには×をかきましょう。",
+ "{n} Firewalls": {
+  "other": "防火壁{n}個"
+ },
+ "{n} stehen falsch": {
+  "other": "間違い{n}個"
+ },
+ "In grauen Spalten ist oben unten": "灰色の列では上下が逆",
+ "In den grauen Spalten mit dem Pfeil ist alles umgekehrt: Dort sinken die Ballons nach unten, und die Steine steigen nach oben.": "矢印のある灰色の列では、すべてが逆になります。風船は下に沈み、石は上に上がります。",
+ "In jeder Zeile bleibt genau eine Kachel ohne Strich. Setze dort einen Punkt.": "どの行にも、線のないタイルがちょうど1枚あります。そこに点をかきます。",
+ "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "同じ文字のタイルでは、線はいつも同じ向きです。",
+ "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "黒いウイルスと白いウイルスがいます。コンピューターに届かせてはいけません。2種類のウイルスどうしも出会わせないようにします。",
+ "Volle und hohle Viren trennen": "黒と白のウイルスを分ける",
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "防火壁はすべて置いてありますが、いくつかは場所が間違っています。間違いの数は盤面の上にあります。線で消して、正しい場所にかき直しましょう。残りはそのままです。"
 }

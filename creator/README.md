@@ -33,3 +33,7 @@ Wizard that makes printable puzzle booklets from the games. Test version, not li
 ## Start page in the test version
 
 It also takes along "Entdecken" and the whole intro (played in a frame without storage, `testIntro()`), so run it again after a change there. `test/startseite.js` takes a copy of the app's start page with the choice "Rätsel spielen | Rätselbuch drucken" (`test/startseite.html`, only used by `bauen.py --test`). Playing and printing are ONE page there: class `dr` on `.hm` turns the pictures black and white, the stars into ticks and the two keys below into the bar, nothing may move (`startseite()` and `stMalen()` in `src/app.js`). Games that cannot be printed stay in their place, greyed out. Without the copy (`creator.html`) the old start screen `sSpiele()` is shown. Remove the folder once the choice is part of `index.html`. In the app the choice of the games is part of `index.html` (`PR`): it writes `lc-wahl` and opens `creator.html#format`; without a saved book or with step 0 the Creator sends the player back to the start page (`lc-zur` in `sessionStorage` opens the printing half there). `denkart-sw.js` keeps the newest `creator.html` for use without network.
+
+## Auftrieb, Schräglage, Virenschutz (Jo, 2026-12-31)
+
+`fusen`, `naname` and `boheki` are printable, `kanjo` (Datenring) is not, by Jo's choice. "Ausbruch" of Virenschutz stays out (`OHNE` in `src/regeln.js`): it is played day by day and has several solutions.
