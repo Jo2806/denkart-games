@@ -1743,7 +1743,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-31.30";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});
+const APP_VER="2026-12-31.31";if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("kazu-sw.js",{scope:"./kazu.html"}).catch(function(){})});
 // iPad portrait (wide and upright screen): scale the layout so it fills the screen; 1 on the iPhone and in landscape.
 // Rects and innerWidth/innerHeight are screen px, everything placed by script is layout px: divide by Z
 let Z=1;function setZ(){const w=innerWidth,h=innerHeight;Z=w>=700&&(h>w||h>=900)?Math.max(1,Math.min(w/520,h/820)):1;
@@ -3031,7 +3031,7 @@ var CHL=(()=>{const CUR="kazu",SRV="https://challenge.logitopia.workers.dev",MOD
   // Others can still come: also when everybody so far has finished or given up ("over" in a live challenge, Jo's report of 2026-12-29)
   // All who take part have finished or given up, and there are at least two
   const fin=s=>{const P=(s.players||[]).filter(p=>p.st!=="out");return P.length>1&&P.every(p=>/^(done|lost|up)$/.test(p.st))};
-  const alive=e=>e.s.state!=="off"&&(e.s.state!=="over"||now()<e.s.end);
+  const alive=e=>e.s.state!=="off"&&(e.s.state!=="over"||now()<(e.s.until||e.s.end)); // flexible: nobody can join after until, so nothing changes any more
   async function fresh(c,look){const e=find(c);if(!e)return null;const o=await api("c/"+c+"/get",Object.assign({token:e.k,id:myId(),av:myAv()},look?{look}:{}));if(o.error)return Object.assign({},e,{bad:o.error});const m=(o.players||[]).find(p=>p.id===e.me);return put(c,{s:o,z:e.z||!!(m&&m.st!=="in"&&m.st!=="open")})}
   // ---- What is shown ----
   // Players of the last round who are not in the list of friends, for a rematch: {ID: {n, v, t}}
