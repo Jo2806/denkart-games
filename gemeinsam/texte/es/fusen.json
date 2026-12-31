@@ -1,6 +1,5 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>Viga:</b> Frena globos y piedras. En esta casilla no va nada y no pertenece a ninguna sala.",
- "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>La regla más importante:</b> En cada sala hay solo un globo y una piedra, nunca dos globos ni dos piedras. Una sala es la zona dentro de las líneas gruesas.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>Resuelto:</b> Todos los globos y piedras están en su sitio. Para eso no necesitas cruces.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>Número verde:</b> Hay tantos en la fila. Aun así, pueden estar en el sitio equivocado.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Cruz:</b> Aquí queda vacío. Es solo una nota para ti y no cuenta para la solución.",
@@ -21,6 +20,7 @@
  "Der nächste Ballon in dieser Spalte stößt an ihn und bleibt darunter hängen.": "El siguiente globo de esta columna choca con él y se queda debajo.",
  "Der nächste hält am vorigen an": "El siguiente se detiene en el anterior",
  "Die Linien der Räume halten nichts auf. Nur die grauen Balken tun das.": "Las líneas de las salas no frenan nada. Solo lo hacen las vigas grises.",
+ "Die wichtigste Regel: Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "La regla más importante: En cada sala hay solo un globo y una piedra, nunca dos globos ni dos piedras. Una sala es la zona dentro de las líneas gruesas.",
  "Du musst öfter oder mehrere Schritte vorausdenken, bis ein Feld ausscheidet.": "Tienes que pensar con antelación más a menudo, o varios pasos, hasta descartar una casilla.",
  "Ein Ballon und ein Stein sind nie direkt nebeneinander oder übereinander, auch nicht über die Linie eines Raums hinweg. Über Eck dürfen sie sich berühren.": "Un globo y una piedra nunca están justo al lado ni uno encima del otro, tampoco a través de la línea de una sala. En diagonal sí pueden tocarse.",
  "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung.": "Un signo de interrogación no revela su número. Los demás números bastan para exactamente una solución.",
