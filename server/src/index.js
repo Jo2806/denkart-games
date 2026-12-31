@@ -222,7 +222,7 @@ export class Challenge extends DurableObject {
     const over = now >= this.end(c) || now >= (c.until || c.start) && P.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     if ((all || over) && P.length > 1 && fin.size > (c.fin || 0)) {
       c.fin = fin.size; this.put(c); this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
-      for (const x of rows) { const i = x.id % 1000, o = JSON.parse(x.v); if (i !== who && fin.has(i) && !(now - this.seen.get(i) < 10e3)) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", ENDS + x.id, now, JSON.stringify({ e: 1, sub: o.sub, title: all ? o.et : o.ut || o.et, body: o.eb })); }
+      for (const x of rows) { const i = x.id % 1000, o = JSON.parse(x.v); if (i !== who && fin.has(i) && !(now < this.seen.get(i))) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", ENDS + x.id, now, JSON.stringify({ e: 1, sub: o.sub, title: all ? o.et : o.ut || o.et, body: o.eb })); }
     }
     if (over && now >= (c.until || 0)) this.q("DELETE FROM f"); // nobody can join any more
   }
@@ -261,7 +261,7 @@ export class Challenge extends DurableObject {
     if (me && pid) this.know(me.id, pid);
     const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
     if (me && (what === "get" || what === "join")) this.face(me.id, b.av);
-    if (me && what === "get" && b.look) this.seen.set(me.id, now);
+    if (me && what === "get" && b.look) this.seen.set(me.id, now + (b.look === 2 ? 25e3 : 10e3)); // until when this player counts as looking; 2: asks only every 20 seconds
     if (what === "get") return ok();
     if (what === "join") {
       if (me && me.st !== "out") return ok({ token: me.tok });

@@ -1631,7 +1631,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2026-12-31.25";
+const APP_VER="2026-12-31.30";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2860,7 +2860,7 @@ var CHL=(()=>{const CUR="boheki",SRV="https://challenge.logitopia.workers.dev",M
   // All who take part have finished or given up, and there are at least two
   const fin=s=>{const P=(s.players||[]).filter(p=>p.st!=="out");return P.length>1&&P.every(p=>/^(done|lost|up)$/.test(p.st))};
   const alive=e=>e.s.state!=="off"&&(e.s.state!=="over"||now()<e.s.end);
-  async function fresh(c,look){const e=find(c);if(!e)return null;const o=await api("c/"+c+"/get",Object.assign({token:e.k,id:myId(),av:myAv()},look?{look:1}:{}));if(o.error)return Object.assign({},e,{bad:o.error});const m=(o.players||[]).find(p=>p.id===e.me);return put(c,{s:o,z:e.z||!!(m&&m.st!=="in"&&m.st!=="open")})}
+  async function fresh(c,look){const e=find(c);if(!e)return null;const o=await api("c/"+c+"/get",Object.assign({token:e.k,id:myId(),av:myAv()},look?{look}:{}));if(o.error)return Object.assign({},e,{bad:o.error});const m=(o.players||[]).find(p=>p.id===e.me);return put(c,{s:o,z:e.z||!!(m&&m.st!=="in"&&m.st!=="open")})}
   // ---- What is shown ----
   // Players of the last round who are not in the list of friends, for a rematch: {ID: {n, v, t}}
   let XP={};const mates=()=>[...Object.entries(XP).map(([i,f])=>({i,n:f.n,o:f.n,v:f.v,t:f.t})),...pals()],who=i=>XP[i]||frs()[i];
@@ -3186,7 +3186,8 @@ var CHL=(()=>{const CUR="boheki",SRV="https://challenge.logitopia.workers.dev",M
   const gone=e=>e.s.state==="off"&&!e.h&&!e.x&&!e.of&&now()<(e.s.until||e.s.start)+864e5,idleYet=e=>now()<e.s.start||!!e.s.until&&!beg(e);let asks=0;
   const vor=()=>(+ls.get("ch-vor")||1)*6e4;
   // ---- Result and settings ----
-  function poll(c,me,put2){const f=async()=>{if(!put2())return clearInterval(t);if(document.hidden)return;const e=await fresh(c,1);put2(e);if(e&&!alive(e))clearInterval(t)},t=setInterval(f,6000);f()}
+  // The ranking asks every 6 seconds in the first minute, then every 20 (Jo, 2026-12-31): the server is free up to 100,000 requests a day. look 2 tells it about the longer pause
+  function poll(c,me,put2){const t0=Date.now();let at=0;const f=async()=>{if(!put2())return clearInterval(t);const n=Date.now(),slow=n-t0>6e4;if(document.hidden||n-at<(slow?2e4:6e3)-500)return;at=n;const e=await fresh(c,n-t0>54e3?2:1);put2(e);if(e&&!alive(e))clearInterval(t)},t=setInterval(f,2000);f()}
   // Game and variant in both result windows, in the style of the list (Jo, 2026-12-29); x: what the game itself adds, like the tries
   const ttl=(s,x)=>'<p class="chnm"><span>'+gh(s)+" ·</span> <u>"+esc(vname(s))+'</u></p><p class="s sl">'+two2(s)+(x?"<span>"+esc(x)+"</span>":"")+"</p>";
   // Wordle and Kalkule: what was looked for, read from the own guesses (the first green row of each word)
