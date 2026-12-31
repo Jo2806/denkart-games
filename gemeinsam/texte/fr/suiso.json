@@ -68,5 +68,9 @@
  "Trocken markieren": "Marquer comme sec",
  "Ein Tipp auf die Oberfläche senkt das Wasser um eine Reihe.": "Un toucher sur la surface fait baisser l’eau d’une rangée.",
  "noch {n}": "encore {n}",
- "Leer": "Vide"
+ "Leer": "Vide",
+ "In den Becken mit den kleinen Pfeilen sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "Dans les bassins avec une petite flèche, la vapeur s’accumule de haut en bas. Les autres peuvent contenir de l’eau en bas et de l’huile au-dessus. Le nombre intérieur au bord compte l’eau et la vapeur ensemble, l’extérieur l’huile. Un point d’interrogation signifie que les deux nombres manquent.",
+ "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "Chaque bassin peut contenir de l’eau en bas et de l’huile au-dessus. Un tuyau relie deux bassins. L’eau et l’huile sont à la même hauteur dans les deux, dans la limite de leurs parois. Le nombre intérieur au bord vaut pour l’eau, l’extérieur pour l’huile. Un point d’interrogation signifie que les deux nombres manquent.",
+ "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "Les cases sont des hexagones avec des nombres dans trois directions. Les bassins avec une petite flèche contiennent de la vapeur, pas de l’eau. Elle remplit le bassin de haut en bas. Les nombres comptent l’eau et la vapeur ensemble. Un point d’interrogation signifie que le nombre manque.",
+ "Dampf, Öl, Wasser": "Vapeur, huile, eau"
 }
