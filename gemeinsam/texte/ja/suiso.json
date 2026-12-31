@@ -22,7 +22,7 @@
  "Ein Tipp füllt die ganze Reihe in diesem Becken.": "1回のタップで、この水槽のその段がすべて満たされます。",
  "Schräge ↗ {n}": "斜め↗ {n}",
  "Tippe auf ein Feld, und das Wasser steigt im ganzen Becken bis dorthin.": "マスをタップすると、水槽全体の水がその高さまで上がります。",
- "In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er sammelt sich oben und füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen.": "小さな矢印のある水槽には、水ではなく蒸気が入ります。蒸気は上にたまり、上から下へ満たします。数字は水と蒸気を合わせた数です。",
+ "In den Becken mit den kleinen Thermometern ist kein Wasser, sondern Dampf. Er sammelt sich oben und füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen.": "小さな温度計のある水槽には、水ではなく蒸気が入ります。蒸気は上にたまり、上から下へ満たします。数字は水と蒸気を合わせた数です。",
  "Tippst du in eines der beiden Becken, steigt das Wasser in beiden.": "どちらかの水槽をタップすると、両方の水が上がります。",
  "Füllen": "満たす",
  "Du vergleichst noch mehr Möglichkeiten, oder die Schritte bauen länger aufeinander auf.": "比べる組み合わせがさらに増えるか、手順が長くつながります。",
@@ -69,8 +69,8 @@
  "Ein Tipp auf die Oberfläche senkt das Wasser um eine Reihe.": "水面をタップすると、水が1段下がります。",
  "noch {n}": "あと{n}",
  "Leer": "空",
- "In den Becken mit den kleinen Pfeilen sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "小さな矢印のある水槽には、蒸気が上から下へたまります。ほかの水槽には、下に水、その上に油が入ることがあります。端の内側の数字は水と蒸気を合わせた数、外側の数字は油です。はてなは、両方の数字がないという意味です。",
+ "In den Becken mit den kleinen Thermometern sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "小さな温度計のある水槽には、蒸気が上から下へたまります。ほかの水槽には、下に水、その上に油が入ることがあります。端の内側の数字は水と蒸気を合わせた数、外側の数字は油です。はてなは、両方の数字がないという意味です。",
  "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "どの水槽にも、下に水、その上に油が入ることがあります。パイプは2つの水槽をつなぎます。壁の届く範囲で、両方の水と油は同じ高さになります。端の内側の数字が水、外側の数字が油です。はてなは、両方の数字がないという意味です。",
- "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "マスは六角形で、数字は3つの方向にあります。小さな矢印のある水槽には、水ではなく蒸気が入り、上から下へ満たします。数字は水と蒸気を合わせた数です。はてなは、数字がないという意味です。",
+ "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Thermometern ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "マスは六角形で、数字は3つの方向にあります。小さな温度計のある水槽には、水ではなく蒸気が入り、上から下へ満たします。数字は水と蒸気を合わせた数です。はてなは、数字がないという意味です。",
  "Dampf, Öl, Wasser": "蒸気・油・水"
 }
