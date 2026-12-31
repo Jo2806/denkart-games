@@ -1,5 +1,6 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>Beam:</b> It stops balloons and stones. Nothing goes into this cell, and it belongs to no room.",
+ "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>The most important rule:</b> Each room has only one balloon and one stone, never two balloons or two stones. A room is the area inside the thick lines.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>Done:</b> All balloons and stones are in the right place. You don’t need crosses for that.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>Green number:</b> That many are in the row. Even so, they may still be in the wrong place.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Cross:</b> This stays empty. It is only a note for you and doesn’t count for the solution.",
