@@ -68,5 +68,9 @@
  "Trocken markieren": "Mark as dry",
  "Ein Tipp auf die Oberfläche senkt das Wasser um eine Reihe.": "A tap on the surface lowers the water by one row.",
  "noch {n}": "{n} to go",
- "Leer": "Empty"
+ "Leer": "Empty",
+ "In den Becken mit den kleinen Pfeilen sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "In the tanks with the small arrows, steam collects from top to bottom. The other tanks can hold water at the bottom and oil above it. The inner number at the edge counts water and steam together, the outer one the oil. A question mark means both numbers are missing.",
+ "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "Every tank can hold water at the bottom and oil above it. A pipe joins two tanks. Water and oil stand equally high in both, as far as their walls reach. The inner number at the edge is for water, the outer one for oil. A question mark means both numbers are missing.",
+ "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "The cells are hexagons with numbers in three directions. The tanks with the small arrows hold steam instead of water. It fills the tank from top to bottom. The numbers count water and steam together. A question mark means the number is missing.",
+ "Dampf, Öl, Wasser": "Steam, Oil, Water"
 }
