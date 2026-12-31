@@ -1,0 +1,32 @@
+{
+  "id": "./boheki.html",
+  "name": "Virenschutz",
+  "short_name": "Virenschutz",
+  "lang": "de",
+  "start_url": "./boheki.html",
+  "scope": "./boheki.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1c1e",
+  "theme_color": "#1b1c1e",
+  "icons": [
+    {
+      "src": "boheki-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "boheki-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "boheki-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
