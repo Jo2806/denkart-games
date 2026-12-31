@@ -52,11 +52,10 @@ function boardSVG(p,st,opt){opt=opt||{};const m=opt.m,u=opt.u||40,F=VS.fr(p),N=p
   if(hx)for(let i=0;i<N;i++)s+=vG(...at(i),'<path d="'+hexP(.577)+'" fill="none" stroke="var(--vsg)" stroke-width="'+(m?.05:.035)+'"/>');
   else if(lt)s+='<path d="'+F.A.map((l,i)=>l.map(q=>q<i||p.K[i]===1||p.K[q]===1?"":way([i,q])).join("")).join("")+'" fill="none" stroke="var(--vsl)" stroke-width="'+(m?.07:.045)+'" stroke-linecap="round"/>';
   else{let d="";for(let a=1;a<n;a++)d+="M"+bf(h+a)+" "+h+"v"+n+"M"+h+" "+bf(h+a)+"h"+n;s+='<path d="'+d+'" stroke="var(--vsg)" stroke-width="'+(m?.05:.03)+'"/><rect x="'+h+'" y="'+h+'" width="'+n+'" height="'+n+'" rx=".12" fill="none" stroke="var(--vsl)" stroke-width="'+(m?.09:.055)+'"/>'}
-  if(m&&!lt)for(let i=0;i<N;i++)if(I[i])s+=vG(...at(i),(hx?'<path d="'+hexP(.577)+'"':'<rect x="-.5" y="-.5" width="1" height="1"')+' fill="'+col(i)+'" opacity=".26"/>');
-  // Threads from the viruses to every cell they reach (Jo, 2026-12-31: look A)
-  if(!m||lt){const D={1:"",2:""};for(const g of[1,2]){const seen=new Set(),q=[];p.K.forEach((x,i)=>{if(x===g+2){seen.add(i);q.push(i)}});
-      for(let z=0;z<q.length;z++)for(const b of F.A[q[z]])if(I[b]&g&&!seen.has(b)){seen.add(b);q.push(b);D[g]+=way([q[z],b])}}
-    for(const g of[1,2])if(D[g])s+='<path class="vsy" d="'+D[g]+'" fill="none" stroke="'+(g===2?"var(--vsb)":"var(--vsa)")+'" stroke-width="'+(m?.1:.05)+'" stroke-linecap="round"'+(m?"":' opacity=".75"')+(p.mode==="zwei"&&!m?' transform="translate('+(g===2?".032 .032":"-.032 -.032")+')"':"")+"/>"}
+  // Tint of every cell the viruses reach (Jo, 2026-12-31: look C "Zarte Tönung", instead of threads). Both kinds: one half each. Leitungen: the cables between infected nodes take the color too
+  if(lt)for(const g of[1,2]){let d="";F.A.forEach((l,i)=>l.forEach(q=>{if(q>i&&I[i]&g&&I[q]&g)d+=way([i,q])}));if(d)s+='<path class="vsy" d="'+d+'" fill="none" stroke="'+(g===2?"var(--vsb)":"var(--vsa)")+'" stroke-width="'+(m?.1:.05)+'" stroke-linecap="round" opacity="'+(m?1:.6)+'"/>'}
+  for(let i=0;i<N;i++)if(I[i]&&!(lt&&m)){const a=' opacity="'+(m?.26:lt?.24:"var(--vst1)")+'"',c=col(i),two=I[i]===3;
+    s+=vG(...at(i),'<g class="vsd">'+(lt?'<circle r=".36" fill="'+c+'"'+a+"/>":hx?'<path d="'+hexP(.577)+'" fill="'+c+'"'+a+"/>":two?'<path d="M-.5-.5H.5L-.5 .5z" fill="var(--vsa)"'+a+'/><path d="M.5-.5V.5H-.5z" fill="var(--vsb)"'+a+"/>":'<rect x="-.5" y="-.5" width="1" height="1" fill="'+c+'"'+a+"/>")+"</g>")}
   if(opt.net)s+='<path class="vsn" d="'+opt.net.map(way).join("")+'" fill="none" stroke="var(--okn)" stroke-width=".075" stroke-linecap="round" stroke-linejoin="round"/>';
   if(opt.road)s+='<path d="'+way(opt.road)+'" fill="none" stroke="var(--vsq)" stroke-width=".11" stroke-linecap="round" stroke-linejoin="round"/>';
   let no=0;const pop=(t,c)=>'<g class="'+c+(opt.anim?" lo":"")+'"'+(opt.anim?' style="--w:'+(.3+no++*.16).toFixed(2)+'s"':"")+">"+t+"</g>";
@@ -64,8 +63,7 @@ function boardSVG(p,st,opt){opt=opt||{};const m=opt.m,u=opt.u||40,F=VS.fr(p),N=p
     if(k===1)t=rackS(m);else if(k===2)t=bk(.4)+pop(pcS(opt.won?0:I[i]===2?2:I[i]?1:0,m),"vsp");else if(k>2)t=bk(.36)+pop(virusS(k===4,m),"vsv");
     else{if(p.T&&p.T[i])t=tabuS(m);
       if(isW(v))t+=bk(.4)+pop(wallS({m}),"vsw");else if(old.includes(i))t+=wallS({ghost:1,c:"var(--vsx)"});else if(v===2)t+=crossS;else if(sp.nxt&&sp.nxt.has(i)&&!opt.won)t+=ringS;
-      else if(I[i]===3&&!m)t+='<path d="M0-.17a.17 .17 0 0 0 0 .34z" fill="var(--vsa)"/><path d="M0-.17a.17 .17 0 0 1 0 .34z" fill="var(--vsb)"/>';
-      else if(I[i]&&!m)t+='<circle class="vsd" r=".085" fill="'+col(i)+'"/>';else if(lt)t+='<circle r="'+(m?.13:.1)+'" fill="'+(m&&I[i]?col(i):"var(--vsk)")+'" stroke="'+(I[i]?col(i):"var(--vsl)")+'" stroke-width=".05"/>'}
+      else if(lt)t+='<circle r="'+(m?.13:.1)+'" fill="'+(m&&I[i]?col(i):"var(--vsk)")+'" stroke="'+(I[i]?col(i):"var(--vsl)")+'" stroke-width=".05"/>'}
     if(opt.hin&&opt.hin.has(i))t+='<rect class="ahi" x="-.46" y="-.46" width=".92" height=".92" rx=".2" stroke-width=".05"/>';if(opt.err&&opt.err.has(i))t+='<rect class="aer" x="-.46" y="-.46" width=".92" height=".92" rx=".2" stroke-width=".06"/>';
     if(t)s+=vG(...at(i),t)}
   // Randzahlen: reached = bold green on a pale spot, as in Schiffe; too many = red. Every number stands in a group of its own, so stick() can keep it in view on the enlarged board
