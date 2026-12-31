@@ -68,5 +68,9 @@
  "Trocken markieren": "마른 칸 표시",
  "Ein Tipp auf die Oberfläche senkt das Wasser um eine Reihe.": "수면을 탭하면 물이 한 줄 내려갑니다.",
  "noch {n}": "{n} 남음",
- "Leer": "비움"
+ "Leer": "비움",
+ "In den Becken mit den kleinen Pfeilen sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "작은 화살표가 있는 수조에는 증기가 위에서 아래로 모입니다. 다른 수조에는 아래에 물, 그 위에 기름이 있을 수 있습니다. 가장자리의 안쪽 숫자는 물과 증기를 합친 것이고, 바깥쪽 숫자는 기름입니다. 물음표는 두 숫자가 모두 없다는 뜻입니다.",
+ "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "모든 수조에는 아래에 물, 그 위에 기름이 있을 수 있습니다. 파이프는 두 수조를 잇습니다. 벽이 닿는 한 양쪽의 물과 기름 높이가 같습니다. 가장자리의 안쪽 숫자는 물, 바깥쪽 숫자는 기름입니다. 물음표는 두 숫자가 모두 없다는 뜻입니다.",
+ "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "칸은 육각형이고 숫자는 세 방향에 있습니다. 작은 화살표가 있는 수조에는 물이 아니라 증기가 들어가 위에서 아래로 채웁니다. 숫자는 물과 증기를 합친 것입니다. 물음표는 숫자가 없다는 뜻입니다.",
+ "Dampf, Öl, Wasser": "증기·기름·물"
 }

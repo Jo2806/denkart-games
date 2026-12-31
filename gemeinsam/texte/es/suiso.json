@@ -68,5 +68,9 @@
  "Trocken markieren": "Marcar como seco",
  "Ein Tipp auf die Oberfläche senkt das Wasser um eine Reihe.": "Un toque en la superficie baja el agua una fila.",
  "noch {n}": "faltan {n}",
- "Leer": "Vacío"
+ "Leer": "Vacío",
+ "In den Becken mit den kleinen Pfeilen sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "En los tanques con flechas pequeñas se acumula vapor de arriba abajo. En los demás puede haber agua abajo y aceite encima. El número interior del borde cuenta agua y vapor juntos; el exterior, el aceite. Un signo de interrogación indica que faltan los dos números.",
+ "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "En cada tanque puede haber agua abajo y aceite encima. Una tubería une dos tanques. En ambos, el agua y el aceite están a la misma altura, hasta donde llegan sus paredes. El número interior del borde vale para el agua y el exterior para el aceite. Un signo de interrogación indica que faltan los dos números.",
+ "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Pfeilen ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "Las casillas son hexágonos con números en tres direcciones. Los tanques con flechas pequeñas no tienen agua, sino vapor, que llena el tanque de arriba abajo. Los números cuentan agua y vapor juntos. Un signo de interrogación indica que falta el número.",
+ "Dampf, Öl, Wasser": "Vapor, aceite, agua"
 }
