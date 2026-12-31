@@ -221,8 +221,9 @@ export class Challenge extends DurableObject {
     const now = Date.now(), bg = this.begun(), P = this.q("SELECT id,st FROM p WHERE st<>'out'"), fin = new Set(P.filter(p => p.st !== "in").map(p => p.id)), all = fin.size === P.length;
     const over = now >= this.end(c) || now >= (c.until || c.start) && P.every(p => p.st !== "in" || c.until && !bg.has(p.id));
     if ((all || over) && P.length > 1 && fin.size > (c.fin || 0)) {
+      const look = new Map(this.q("SELECT k,v FROM c WHERE k LIKE 'l%'").map(r => [+r.k.slice(1), +r.v]));
       c.fin = fin.size; this.put(c); this.q("CREATE TABLE IF NOT EXISTS s(id INTEGER PRIMARY KEY, at INTEGER, n INTEGER, v TEXT)");
-      for (const x of rows) { const i = x.id % 1000, o = JSON.parse(x.v); if (i !== who && fin.has(i) && !(now - this.seen.get(i) < 10e3)) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", ENDS + x.id, now, JSON.stringify({ e: 1, sub: o.sub, title: all ? o.et : o.ut || o.et, body: o.eb })); }
+      for (const x of rows) { const i = x.id % 1000, o = JSON.parse(x.v); if (i !== who && fin.has(i) && !(now < this.seen.get(i)) && !(now < look.get(i))) this.q("INSERT OR REPLACE INTO s VALUES(?,?,0,?)", ENDS + x.id, now, JSON.stringify({ e: 1, sub: o.sub, title: all ? o.et : o.ut || o.et, body: o.eb })); }
     }
     if (over && now >= (c.until || 0)) this.q("DELETE FROM f"); // nobody can join any more
   }
@@ -261,7 +262,9 @@ export class Challenge extends DurableObject {
     if (me && pid) this.know(me.id, pid);
     const ok = x => ({ s: 200, b: { ...this.view(c, me), ...x } });
     if (me && (what === "get" || what === "join")) this.face(me.id, b.av);
-    if (me && what === "get" && b.look) this.seen.set(me.id, now);
+    if (me && what === "get" && b.look) { // until when this player counts as looking. 2: asks only every 20 seconds, and Cloudflare forgets the memory after about 10 idle ones
+      if (b.look === 2) this.q("INSERT OR REPLACE INTO c VALUES(?,?)", "l" + me.id, String(now + 25e3)); else this.seen.set(me.id, now + 10e3);
+    }
     if (what === "get") return ok();
     if (what === "join") {
       if (me && me.st !== "out") return ok({ token: me.tok });
