@@ -3,6 +3,7 @@ import { badName } from "./names.js";
 import { DurableObject } from "cloudflare:workers";
 import { gameName, page } from "./page.js";
 import { newKeys, seal, subOk, vapid } from "./push.js";
+import { counted, flush, hit, hours, note, people, stat, steps, sums, tally, users } from "./stat.js";
 
 const ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // no 0 O 1 I L
 const SITE = "https://challenge.logitopia.workers.dev"; // names the server to the push services, no person
@@ -39,7 +40,7 @@ const err = (e, s = 400) => ({ s, b: { error: e } });
 
 export class Challenge extends DurableObject {
   constructor(ctx, env) {
-    super(ctx, env);
+    super(ctx, env); this.env0 = env; this.env = counted(env, ctx, "in"); // calls from one object to another
     this.q = (s, ...a) => ctx.storage.sql.exec(s, ...a).toArray();
     this.seen = new Map(); // who looks at the ranking right now, only in memory
   }
@@ -102,7 +103,7 @@ export class Challenge extends DurableObject {
     const { puzzle, pic, pid, av, ...r } = c; if (pic) r.pic = 1; this.put(r); if (pic) this.q("INSERT INTO c VALUES('i',?)", pic);
     this.q("INSERT INTO c VALUES('z',?)", JSON.stringify(puzzle));
     const me = this.add(c.host, Date.now()); if (pid) this.know(me.id, pid); this.face(me.id, av);
-    await this.plan(r);
+    await this.plan(r); this.tell({ new: 1, [c.until ? "flex" : "live"]: 1, ["g:" + c.game]: 1 }, me, { new: 1 });
     return { s: 200, b: { ...this.view(r, me), token: me.tok } };
   }
   picture() { const c = this.c, r = c && c.pic && !c.off ? this.q("SELECT v FROM c WHERE k='i'") : []; return r.length ? r[0].v : ""; }
@@ -148,11 +149,12 @@ export class Challenge extends DurableObject {
     l.push({ c: v.c, f: v.f, n: v.n, at: now, x: v.x }); await S.put("in", l.slice(-40));
     if (!await S.getAlarm()) await S.setAlarm(now + 180 * DAY);
     const to = [...(pl.sub ? [["", pl]] : []), ...Object.entries(pl.more || {})]; if (!to.length) return;
-    const keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys(), fill = (t, l) => t.replaceAll("{name}", () => v.n).replaceAll("{spiel}", () => gameName(v.game, v.mode, l) || v.label), sig = {};
+    const keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys(), fill = (t, l) => t.replaceAll("{name}", () => v.n).replaceAll("{spiel}", () => gameName(v.game, v.mode, l) || v.label), sig = {}; let good = 0;
     await Promise.all(to.map(async ([dev, q]) => {
-      const st = await this.post(q.sub, { code: v.c, inv: 1, from: v.f, name: v.n, title: fill(q.title, q.lang), body: fill(q.body, q.lang) }, Math.round((v.x - now) / 1000), v.c, keys, sig, now);
+      const st = await this.post(q.sub, { code: v.c, inv: 1, from: v.f, name: v.n, title: fill(q.title, q.lang), body: fill(q.body, q.lang) }, Math.round((v.x - now) / 1000), v.c, keys, sig, now); if (st >= 200 && st < 300) good++;
       if (st === 404 || st === 410) { const p = await S.get("pl"); if (p) { if (dev) delete (p.more || {})[dev]; else delete p.sub; await S.put("pl", p); } }
     }));
+    this.tell({ "m:inv": good, "m:x": to.length - good }, null, [{ p: v.p, to: 1, o: { m: good } }]);
   }
   // ---- Connected devices: an object "g:" + secret of the group. g: {rec, code, dv: [{i, tok, n name, t last sync, h}]}, "b:" + device: its data, packed by the app and never read here ----
   // Each device writes only its own data and gets that of the others, the apps do the joining. So nothing can be overwritten.
@@ -203,6 +205,14 @@ export class Challenge extends DurableObject {
   async kGet() { const k = await this.ctx.storage.get("k"); return k && (!k.x || k.x > Date.now()) ? k : null; }
   async kSet(g, x) { if (await this.kGet()) return false; await this.ctx.storage.put("k", { g, x }); if (x) await this.ctx.storage.setAlarm(x); return true; }
   async kDrop() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  // ---- Counting for "Server" in the settings, see stat.js ----
+  tell(o, me, u) { note(this.env0, this.ctx, o, me ? [{ ...this.whose(me), o: u || o }] : u); } // me: the player who did it
+  whose(me) { return { p: this.pids().get(me.id) || "", n: me.name }; }
+  tally(o, who) { tally(this.q, o, who); }
+  statUsers(day) { return users(this.q, day); }
+  statSums() { return sums(this.q); }
+  statHours() { return hours(this.q); }
+  statSteps(day) { return steps(this.q, day); }
   player(pid) { return this.env.CH.get(this.env.CH.idFromName("p:" + pid)); }
   subs() { return this.q("SELECT name FROM sqlite_master WHERE name='s'").length ? this.q("SELECT id,at,n,v FROM s ORDER BY at") : []; }
   // One alarm per object: the next reminder, or else the day when everything is deleted
@@ -228,11 +238,12 @@ export class Challenge extends DurableObject {
     if (over && now >= (c.until || 0)) this.q("DELETE FROM f"); // nobody can join any more
   }
   async alarm() {
+    hit(this.env0, this.ctx, "wake");
     const c = this.c, now = Date.now(), g = c ? null : await this.ctx.storage.get("g");
     if (g) await this.box("k:" + g.rec).kDrop(); // a group nobody used for a year
     if (!c || now >= this.gone(c)) return void await this.ctx.storage.deleteAll();
     this.finish(c);
-    const due = this.subs().filter(s => s.at <= now + 500), sig = {};
+    const due = this.subs().filter(s => s.at <= now + 500), sig = {}, sent = {}, got = {};
     if (due.length) {
       const bg = this.begun(), last = c.until || c.start + 5 * MIN, still = new Set(this.q("SELECT id FROM p WHERE st='in'").map(p => p.id).filter(i => !bg.has(i))), keys = await this.env.CH.get(this.env.CH.idFromName("vapid")).keys();
       const send = async s => {
@@ -240,7 +251,7 @@ export class Challenge extends DurableObject {
         // Called off: the words for that; the reminder was sent already: the address only waited for this
         if (o.e ? !off : off ? o.ot && who !== 1 && still.has(who) : !o.x && still.has(who) && now < last) {
           const x = await this.post(o.sub, { code: c.code, title: off ? o.ot : o.title, body: off ? o.ob : o.body, ...(o.e ? { k: "end" } : {}) }, off || o.e ? 86400 : Math.round((last - now) / 1000), c.code, keys, sig, now);
-          again = !x || x === 429 || x >= 500;
+          again = !x || x === 429 || x >= 500; const m = x < 200 || x > 299 ? again && s.n < 2 ? "" : "m:x" : o.e ? "m:end" : off ? "m:off" : "m:start"; if (m) sent[m] = (sent[m] || 0) + 1; if (m && m !== "m:x") got[who] = (got[who] || 0) + 1;
         }
         // After a fault two more tries. The address of the phone is kept until the start at most (flexible: until its end), in case the challenge is called off
         if (again && s.n < 2) this.q("UPDATE s SET n=n+1,at=? WHERE id=?", now + 15e3, s.id);
@@ -248,12 +259,14 @@ export class Challenge extends DurableObject {
         else if (this.c.off && !off) this.q("UPDATE s SET n=0,at=? WHERE id=?", now, s.id); // called off while the reminder was on its way
         else this.q("DELETE FROM s WHERE id=?", s.id);
       };
-      await Promise.all(due.map(send));
+      await Promise.all(due.map(send)); if (Object.keys(sent).length) { const P = this.pids(); this.tell(sent, null, Object.keys(got).map(i => ({ p: P.get(+i), to: 1, o: { m: got[i] } }))); }
     }
     await this.plan(c);
   }
 
-  async act(what, b) {
+  // u: who asked, only for the count, never part of the answer
+  async act(what, b) { const r = await this.act1(what, b), me = this.c && this.who(r.b.token || b.token); return me ? { ...r, u: this.whose(me) } : r; }
+  async act1(what, b) {
     const c = this.c; if (!c) return err("unknown", 404);
     const pid = await pidOf(b.id), now = Date.now(), L = this.lim(), end = this.end(c);
     let me = this.who(b.token);
@@ -272,8 +285,8 @@ export class Challenge extends DurableObject {
       if (now >= (c.until || end)) return err("over", 409);
       const name = text(b.name, 20); if (!name) return err("name"); if (badName(name)) return err("badname");
       if (this.q("SELECT COUNT(*) n FROM p WHERE st<>'out'")[0].n >= MAXP) return err("full", 409);
-      if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); return ok({ token: me.tok }); }
-      const p = this.add(name, now); if (pid) this.know(p.id, pid); this.face(p.id, b.av); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
+      if (me) { this.q("UPDATE p SET st='in' WHERE id=?", me.id); this.tell({ join: 1 }, me); return ok({ token: me.tok }); }
+      const p = this.add(name, now); if (pid) this.know(p.id, pid); this.face(p.id, b.av); this.tell({ join: 1 }, p); return { s: 200, b: { ...this.view(c, p), token: p.tok } };
     }
     if (!me) return err("token", 403);
     if (what === "invite") { // the host invites players the app knows, by their ID
@@ -285,7 +298,7 @@ export class Challenge extends DurableObject {
       if (to.length) {
         this.q("INSERT OR REPLACE INTO c VALUES('v',?)", JSON.stringify([...had, ...to]));
         const v = { c: c.code, f, n: c.host, x, game: c.game, mode: c.mode, label: [c.label.game, c.label.mode].filter(Boolean).join(", ") };
-        await Promise.allSettled(to.map(p => this.player(p).hear(v)));
+        await Promise.allSettled(to.map(p => this.player(p).hear({ ...v, p }))); this.tell({ ask: to.length }, me);
       }
       return ok({ invited: to.length });
     }
@@ -329,13 +342,16 @@ export class Challenge extends DurableObject {
       if (me.st === "out") return err("out", 409);
       const from = c.until ? c.start : c.start - L.open; if (now < from) return { s: 425, b: { error: "early", now, puzzleAt: from } };
       if (c.until && now >= c.until && !this.begun().has(me.id)) return err("over", 409);
+      const fresh = !this.begun().has(me.id);
       this.q("INSERT OR IGNORE INTO c VALUES(?,?)", "g" + me.id, String(now)); // whoever has seen the puzzle can only give up. In a flexible challenge the own time starts here, once
+      if (fresh) this.tell({ begin: 1, ...(this.begun().size === 2 ? { play: 1 } : {}) }, me, { begin: 1 }); // played = at least two have begun
       return ok({ puzzle: JSON.parse(this.q("SELECT v FROM c WHERE k='z'")[0].v) });
     }
     if (what === "cancel") { // only the host. After the start only a flexible challenge, and only until another player has begun (Jo, 2026-12-30)
       if (me.id !== 1) return err("host", 403);
       if (now >= c.start && (!c.until || [...this.begun().keys()].some(i => i !== me.id))) return err("started", 409);
       if (c.until && now >= c.until) return err("over", 409);
+      if (!c.off) this.tell({ off: 1 }, me);
       c.off = 1; this.put(c);
       if (this.subs().length) { this.q("DELETE FROM s WHERE id%1000=1"); this.q("UPDATE s SET n=0,at=?", now); await this.plan(c); } // tell the others at once
       return ok();
@@ -345,6 +361,7 @@ export class Challenge extends DurableObject {
       if (c.off) return err("off", 409);
       const from = c.until ? this.begun().get(me.id) : c.start; if (!from || now < from) return err("early", 409);
       if (me.st === "in" && now < end + MIN) { // the first answer counts, sending it again changes nothing
+        this.tell({ [what === "giveup" ? "up" : b.lost ? "lost" : "done"]: 1 }, me);
         if (what === "giveup") this.q("UPDATE p SET st='up' WHERE id=?", me.id);
         else {
           // The time of the phone counts, as long as it fits: never longer than since the start, at most 5 minutes shorter (a phone without network)
@@ -363,7 +380,7 @@ export class Challenge extends DurableObject {
   }
 }
 
-async function create(req, env, url) {
+async function create(req, env, url, by) {
   if (env.NEW && !(await env.NEW.limit({ key: req.headers.get("cf-connecting-ip") || "" })).success) return json({ error: "busy" }, 429);
   const b = await body(req, MAXB + 22e4); if (b.error) return json(b, b.error === "large" ? 413 : 400);
   if (JSON.stringify({ ...b, pic: 0 }).length > MAXB) return json({ error: "large" }, 413);
@@ -381,6 +398,7 @@ async function create(req, env, url) {
     c.code = rnd(6, ABC);
     const r = await env.CH.get(env.CH.idFromName(c.code)).create(c);
     if (r && r.s === 200 && c.pic) keepPic(c.code, c.pic);
+    if (r) by({ p: c.pid, n: host });
     if (r) return json({ ...r.b, link: url.origin + "/c/" + c.code });
   }
   return json({ error: "busy" }, 503);
@@ -415,8 +433,10 @@ const keepPic = (code, s) => { PICS.delete(code); PICS.set(code, { s, t: Date.no
 const freshPic = code => { const o = PICS.get(code); if (o && Date.now() - o.t < PICT) return o.s; PICS.delete(code); return ""; };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env0, ctx) {
     const url = new URL(req.url), p = url.pathname.split("/").filter(Boolean);
+    // What a call is for, only to count it: link, inv (invitations and friends), dev (devices), msg (key for messages), play, look (ranking or list)
+    const kind = p[0] === "c" ? "link" : p[1] === "me" || p[1] === "faces" ? "inv" : p[1] === "g" ? "dev" : p[1] === "key" || p[3] === "push" ? "msg" : p[1] === "c" && (!p[3] || p[3] === "get") ? "look" : "play", got = { n: 0 }, env = counted(env0, ctx, kind, got); let u = null;
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
       if (p[0] === "c" && p.length === 2 && (req.method === "GET" || req.method === "HEAD")) {
@@ -430,10 +450,12 @@ export default {
       }
       if (p[0] === "v1") {
         if (p[1] === "time") return json({ now: Date.now() });
+        if (p[1] === "stat" && p[2] === "users" && p.length === 3 && req.method === "POST") { const b = await body(req, 2e4), r = await people(env0, await pidOf(b.id), b.day); return json(r.b, r.s); }
+        if (p[1] === "stat" && p.length < 4 && req.method === "GET") { const r = await stat(env0, p[2]); return json(r.b, r.s); }
         if (p[1] === "key") return json({ key: (await env.CH.get(env.CH.idFromName("vapid")).keys()).pub });
         if (p[1] === "me" && p.length === 2 && req.method === "POST") {
           const b = await body(req, 2e4); if (b.error) return json(b, 400);
-          const pid = await pidOf(b.id); if (!pid) return json({ error: "id" }, 400);
+          const pid = await pidOf(b.id); if (!pid) return json({ error: "id" }, 400); u = { p: pid };
           const r = await env.CH.get(env.CH.idFromName("p:" + pid)).me(b); return json(r.s === 200 ? { ...r.b, me: pid } : r.b, r.s);
         }
         // Pictures of friends: whoever knows an ID may see the picture, nothing else
@@ -446,16 +468,16 @@ export default {
           const b = await body(req, MAXBLOB + 2e4); if (b.error) return json(b, b.error === "large" ? 413 : 400);
           const r = await devices(p[2], b, req, env); return json(r.b, r.s);
         }
-        if (p[1] === "new" && req.method === "POST") return await create(req, env, url);
+        if (p[1] === "new" && req.method === "POST") return await create(req, env, url, x => u = x);
         const code = (p[2] || "").toUpperCase();
         if (p[1] === "c" && /^[2-9A-Z]{6}$/.test(code) && p.length < 5) {
           if (!p[3] && req.method !== "GET" || p[3] && req.method !== "POST") return json({ error: "method" }, 405);
           const b = p[3] ? await body(req) : {}; if (b.error) return json(b, 400);
-          const r = await env.CH.get(env.CH.idFromName(code)).act(p[3] || "get", b);
+          const r = await env.CH.get(env.CH.idFromName(code)).act(p[3] || "get", b); u = r.u || null;
           return json(r.b, r.s);
         }
       }
       return json({ error: "unknown" }, 404);
-    } catch (e) { return json({ error: "server" }, 500); }
+    } catch (e) { return json({ error: "server" }, 500); } finally { flush(env0, ctx, kind, got, u); }
   }
 };
