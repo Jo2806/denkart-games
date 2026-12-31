@@ -1,5 +1,6 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>Poutre :</b> Elle arrête les ballons et les pierres. Rien ne va dans cette case, et elle n’appartient à aucune pièce.",
+ "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>La règle la plus importante :</b> Il n’y a qu’un ballon et qu’une pierre par pièce, jamais deux ballons ni deux pierres. Une pièce est la zone à l’intérieur des lignes épaisses.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>Réussi :</b> Tous les ballons et toutes les pierres sont à la bonne place. Les croix ne sont pas nécessaires.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>Nombre vert :</b> Il y en a autant dans la ligne. Ils peuvent pourtant être à la mauvaise place.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Croix :</b> Cette case reste vide. C’est juste une note pour toi, elle ne compte pas dans la solution.",

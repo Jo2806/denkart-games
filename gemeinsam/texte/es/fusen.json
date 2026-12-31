@@ -1,5 +1,6 @@
 {
  "<b>Balken:</b> Er hält Ballons und Steine auf. In dieses Feld kommt nichts, und es gehört zu keinem Raum.": "<b>Viga:</b> Frena globos y piedras. En esta casilla no va nada y no pertenece a ninguna sala.",
+ "<b>Die wichtigste Regel:</b> Pro Raum gibt es nur einen Ballon und einen Stein, nie zwei Ballons oder zwei Steine. Ein Raum ist die Fläche innerhalb der dicken Linien.": "<b>La regla más importante:</b> En cada sala hay solo un globo y una piedra, nunca dos globos ni dos piedras. Una sala es la zona dentro de las líneas gruesas.",
  "<b>Geschafft:</b> Alle Ballons und Steine sind am richtigen Platz. Kreuze brauchst du dafür nicht.": "<b>Resuelto:</b> Todos los globos y piedras están en su sitio. Para eso no necesitas cruces.",
  "<b>Grüne Zahl:</b> So viele sind in der Zeile. Trotzdem können sie noch am falschen Platz sein.": "<b>Número verde:</b> Hay tantos en la fila. Aun así, pueden estar en el sitio equivocado.",
  "<b>Kreuz:</b> Hier bleibt es leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Cruz:</b> Aquí queda vacío. Es solo una nota para ti y no cuenta para la solución.",
