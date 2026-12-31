@@ -2663,7 +2663,7 @@ var CHL=(()=>{const CUR="to",SRV="https://challenge.logitopia.workers.dev",MODES
   // Others can still come: also when everybody so far has finished or given up ("over" in a live challenge, Jo's report of 2026-12-29)
   // All who take part have finished or given up, and there are at least two
   const fin=s=>{const P=(s.players||[]).filter(p=>p.st!=="out");return P.length>1&&P.every(p=>/^(done|lost|up)$/.test(p.st))};
-  const alive=e=>e.s.state!=="off"&&(e.s.state!=="over"||now()<e.s.end);
+  const alive=e=>e.s.state!=="off"&&(e.s.state!=="over"||now()<(e.s.until||e.s.end)); // flexible: nobody can join after until, so nothing changes any more
   async function fresh(c,look){const e=find(c);if(!e)return null;const o=await api("c/"+c+"/get",Object.assign({token:e.k,id:myId(),av:myAv()},look?{look}:{}));if(o.error)return Object.assign({},e,{bad:o.error});const m=(o.players||[]).find(p=>p.id===e.me);return put(c,{s:o,z:e.z||!!(m&&m.st!=="in"&&m.st!=="open")})}
   // ---- What is shown ----
   // Players of the last round who are not in the list of friends, for a rematch: {ID: {n, v, t}}
