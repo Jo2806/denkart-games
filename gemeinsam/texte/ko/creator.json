@@ -674,5 +674,21 @@
  "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "같은 글자가 있는 타일에서는 선의 방향이 항상 같습니다.",
  "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "검은 바이러스와 흰 바이러스가 있습니다. 컴퓨터에 닿아서도 안 되고, 두 종류가 서로 만나서도 안 됩니다.",
  "Volle und hohle Viren trennen": "검은 바이러스와 흰 바이러스 나누기",
- "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "방화벽은 이미 모두 놓여 있지만 몇 개는 잘못된 곳에 있습니다. 몇 개인지는 판 위에 있습니다. 줄을 그어 지우고 올바른 곳에 다시 그리세요. 나머지는 그대로 둡니다."
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "방화벽은 이미 모두 놓여 있지만 몇 개는 잘못된 곳에 있습니다. 몇 개인지는 판 위에 있습니다. 줄을 그어 지우고 올바른 곳에 다시 그리세요. 나머지는 그대로 둡니다.",
+ "Steine": "돌",
+ "Regen": "비",
+ "Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.": "돌이 있는 칸을 칠하세요. 돌은 항상 바닥이나 다른 돌 위에 놓입니다.",
+ "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.": "왼쪽 숫자는 그 줄에 있는 돌 수, 오른쪽 숫자는 그 줄에서 물에 잠긴 칸 수입니다. 일부 열 아래에는 그곳의 물 깊이가 적혀 있습니다.",
+ "Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht.": "물이 확실히 있는 칸에는 작은 물결을 그려 두세요.",
+ "Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen.": "가장자리의 숫자가 모두 맞을 때까지 타일에 자석을 놓으세요.",
+ "Magnete": "자석",
+ "Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.": "타일마다 자석이 있거나 비어 있습니다. 자석의 한쪽 끝에는 플러스, 다른 쪽 끝에는 마이너스를 그리세요. 빈 타일에는 줄을 그어 지우세요.",
+ "Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.": "왼쪽과 위의 숫자는 그 가로줄이나 세로줄에 있는 플러스극의 개수입니다. 오른쪽과 아래의 숫자는 마이너스극의 개수입니다.",
+ "Gleiche Pole": "같은 극",
+ "Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "플러스의 바로 위, 아래, 옆에는 플러스가 올 수 없고 마이너스도 마찬가지입니다. 대각선은 괜찮습니다.",
+ "Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol.": "0은 바로 도움이 됩니다. 그 가로줄이나 세로줄에는 그 극이 하나도 없습니다.",
+ "Im Boden ist ein Gitter mit einem Abfluss, bei den größten Rätseln sind es zwei. Liegt kein Stein darauf, bleibt die Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden.": "바닥의 격자는 배수구입니다. 가장 큰 퍼즐에는 두 개가 있습니다. 그 위에 돌이 없으면 웅덩이는 비어 있습니다. 돌을 놓으면 막힙니다. 열려 있는지는 직접 알아내야 합니다.",
+ "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "모든 호수는 가장자리보다 정확히 한 줄 낮습니다. 깊이가 한 칸뿐인 웅덩이에는 물이 고이지 않습니다.",
+ "Staple Steine, bis alle Zahlen am Rand stimmen.": "가장자리의 숫자가 모두 맞을 때까지 돌을 쌓으세요.",
+ "Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.": "비가 모든 웅덩이를 낮은 쪽 가장자리 높이까지 채웁니다. 그보다 높은 물은 왼쪽이나 오른쪽으로 흘러나갑니다."
 }

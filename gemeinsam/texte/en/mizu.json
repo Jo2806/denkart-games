@@ -1,0 +1,112 @@
+{
+ "noch <b>{n}</b> Züge von {m}": {
+  "one": "<b>{n}</b> move left of {m}",
+  "other": "<b>{n}</b> moves left of {m}"
+ },
+ "<b>{n}</b> Züge, möglich in {m}": {
+  "one": "<b>{n}</b> move, possible in {m}",
+  "other": "<b>{n}</b> moves, possible in {m}"
+ },
+ "Zug {n}": "Move {n}",
+ "Hahn##Wasser": "Tap",
+ "Tippe auf den Krug, den du füllen möchtest": "Tap the jug you want to fill",
+ "Tippe auf den Krug, den du leeren möchtest": "Tap the jug you want to empty",
+ "Dieser Krug ist schon voll": "This jug is already full",
+ "Dieser Krug ist leer": "This jug is empty",
+ "Den letzten Liter hält der Schwamm fest": "The sponge holds on to the last litre",
+ "Von hier darfst du nicht in diesen Krug gießen": "You can’t pour into that jug from here",
+ "Öl und Wasser dürfen nicht in denselben Krug": "Oil and water can’t go in the same jug",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "You have no moves left. Undo one or tap “Restart”.",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "That was the last move, but the target hasn’t been reached yet.",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "Everything is back at the start. “Undo” brings your moves back.",
+ "Der Weg wird gesucht …": "Looking for a way …",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "one": "It couldn’t be solved from there, so {n} move was undone",
+  "other": "It couldn’t be solved from there, so {n} moves were undone"
+ },
+ "Danach sind es noch {n} Züge": {
+  "one": "After that, {n} more move",
+  "other": "After that, {n} more moves"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "one": "It can’t be solved from here. Tap “Undo” once.",
+  "other": "It can’t be solved from here. Tap “Undo” {n} times."
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "one": "You can do it in {n} move from here",
+  "other": "You can do it in {n} moves from here"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "one": "{n} move, the shortest way takes {m}.",
+  "other": "{n} moves, the shortest way takes {m}."
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "one": "{n} move, that is the shortest way.",
+  "other": "{n} moves, that is the shortest way."
+ },
+ "Gieße das Wasser so lange um, bis jede Zielmenge in einem Krug steht.": "Pour the water from jug to jug until every target amount stands in one of them.",
+ "Es wird immer gegossen, bis der eine Krug leer oder der andere voll ist. Aufhören kannst du vorher nicht.": "You always pour until one jug is empty or the other is full. You can’t stop earlier.",
+ "Oben stehen die Zielmengen. In welchem Krug sie am Ende sind, ist egal.": "The target amounts are at the top. It doesn’t matter which jug they end up in.",
+ "Bei mehreren Zielen müssen alle Mengen gleichzeitig dastehen.": "If there are several targets, all amounts must be there at the same time.",
+ "Oben rechts steht, in wie vielen Zügen es geht. Du darfst auch mehr brauchen.": "The top right shows how few moves are possible. You may use more.",
+ "<b>Geschafft:</b> Alle Ziele sind grün.": "<b>Done:</b> All targets are green.",
+ "Tippe auf „Hahn“.": "Tap “Tap”.",
+ "Tippe dann auf einen Krug. Er wird ganz voll.": "Then tap a jug. It fills right up.",
+ "Umgießen kannst du wie immer. Links stehen jetzt 2 Liter.": "You can pour as usual. There are now 2 litres on the left.",
+ "Mit „Abfluss“ leerst du einen Krug ganz.": "“Drain” empties a jug completely.",
+ "Das Wasser ist weg, und der Krug ist wieder frei.": "The water is gone and the jug is free again.",
+ "Tippe auf den Krug, aus dem du gießen möchtest, und dann auf den, in den das Wasser soll.": "Tap the jug you want to pour from, then the one the water should go into.",
+ "Umgießen": "Pouring",
+ "Erst der eine Krug, dann der andere": "First one jug, then the other",
+ "Im ersten Krug sind 8 Liter. Gesucht sind 2 Liter.": "The first jug holds 8 litres. You need 2 litres.",
+ "Tippe auf den Krug, aus dem du gießen möchtest. Er wird golden.": "Tap the jug you want to pour from. It turns gold.",
+ "Tippe auf den zweiten Krug. Er ist nach 5 Litern voll, 3 bleiben übrig.": "Tap the second jug. It is full after 5 litres, and 3 are left over.",
+ "Jetzt gießt du aus dem zweiten Krug weiter.": "Now you pour on from the second jug.",
+ "In den dritten passen 3 Liter. Im zweiten bleiben genau 2, das Ziel ist erreicht.": "The third holds 3 litres. Exactly 2 stay in the second, and the target is reached.",
+ "Ziehen": "Dragging",
+ "Das Glas mit dem Finger zum anderen bringen": "Move the glass to the other one with your finger",
+ "Lege den Finger auf einen Krug.": "Put your finger on a jug.",
+ "Ziehe ihn über einen anderen und lass los. Dann wird gegossen.": "Drag it over another one and let go. Then it pours.",
+ "Zu einem Zug zurück": "Back to a move",
+ "In der Zeile unter dem Spielfeld": "In the row below the board",
+ "Unten stehen deine Züge. Die Zahlen sind die Größen der Krüge.": "Your moves are at the bottom. The numbers are the sizes of the jugs.",
+ "Tippe auf einen früheren Zug. Dann steht alles wieder so wie nach diesem Zug.": "Tap an earlier move. Everything is then as it was after that move.",
+ "<b>Grünes Ziel:</b> Diese Menge steht gerade in einem Krug.": "<b>Green target:</b> This amount is in a jug right now.",
+ "<b>Goldener Krug:</b> Aus ihm gießt du als Nächstes. Tippst du ihn noch einmal an, ist er wieder frei.": "<b>Gold jug:</b> You pour from this one next. Tap it again to let it go.",
+ "<b>Zahl im Krug:</b> So viele Liter sind gerade darin. Jede Welle im Wasser ist 1 Liter.": "<b>Number in the jug:</b> This many litres are in it. Each wave in the water is 1 litre.",
+ "<b>Zahl unter dem Krug:</b> So viel passt hinein.": "<b>Number below the jug:</b> This is how much it holds.",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "takes back the last move. After a restart it brings your moves back.",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>Hint</b> makes the next move on a shortest way. It costs 30 seconds.",
+ "<b>Prüfen</b> sagt dir, ob du noch ans Ziel kommst und wie viele Züge es mindestens sind.": "<b>Check</b> tells you whether you can still reach the target and how many moves it takes at least.",
+ "<b>Neustart</b> stellt alle Krüge wieder auf den Anfang. Die Uhr läuft weiter.": "<b>Restart</b> puts all jugs back to the start. The clock keeps running.",
+ "Der kürzeste Weg hat nur wenige Züge.": "The shortest way takes only a few moves.",
+ "Der Weg ist länger, und du musst Mengen zwischendurch aufheben.": "The way is longer, and you have to keep amounts for later.",
+ "Lange Wege, bei denen du manches Glas mehrmals füllst und leerst.": "Long ways, where you fill and empty some glasses several times.",
+ "Jedes Rätsel lässt sich lösen. Oft führen mehrere Wege zum Ziel.": "Every puzzle can be solved. Often there are several ways.",
+ "{n} Züge": {
+  "one": "{n} move",
+  "other": "{n} moves"
+ },
+ "Umfüllen": "Pouring",
+ "Deine Züge": "Your moves",
+ "Neustart": "Restart",
+ "Die Zielmenge muss in dem Krug stehen, unter dem sie angegeben ist. In einem anderen Krug zählt sie nicht.": "The target amount must be in the jug it is written below. In any other jug it doesn’t count.",
+ "Unter jedem Krug steht, wie viel am Ende darin sein muss. Alle Krüge müssen gleichzeitig stimmen.": "Below each jug is the amount it must hold at the end. All jugs must be right at the same time.",
+ "Unter jedem Krug steht hinter dem Pfeil, in welche Krüge du ihn ausgießen darfst.": "Below each jug, the arrow shows which jugs you may pour it into.",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "You have exactly as many moves as the shortest way needs. Every detour is one too many.",
+ "Der Krug mit dem Riss verliert nach jedem Zug 1 Liter, auch wenn du andere Krüge benutzt.": "The cracked jug loses 1 litre after every move, even when you use other jugs.",
+ "Aus dem Krug mit dem Schwamm kannst du nie alles ausgießen. 1 Liter bleibt immer darin.": "You can never pour everything out of the jug with the sponge. 1 litre always stays inside.",
+ "Am Anfang sind alle Krüge leer. Mit „Hahn“ füllst du einen Krug bis zum Rand, mit „Abfluss“ leerst du ihn ganz. Beides zählt als Zug.": "All jugs are empty at the start. “Tap” fills a jug to the brim, “Drain” empties it completely. Both count as a move.",
+ "Öl und Wasser dürfen nie in denselben Krug. Ein leerer Krug nimmt beides. Die Farbe des Ziels zeigt, was gemeint ist.": "Oil and water must never share a jug. An empty jug takes either. The colour of the target shows which one is meant.",
+ "Andere Ziele": "Other targets",
+ "Weniger Freiheit": "Less freedom",
+ "Besondere Krüge": "Special jugs",
+ "Nicht nur Umgießen": "More than pouring",
+ "{n} Krüge": {
+  "one": "{n} jug",
+  "other": "{n} jugs"
+ },
+ "Ziel {n} L": "Target {n} L",
+ "Ziele": "Targets",
+ "Ziel {n}": "Target {n}"
+}

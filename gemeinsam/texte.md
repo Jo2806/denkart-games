@@ -39,7 +39,7 @@ A translation lies in `gemeinsam/texte/<language>/<game>.json`, what all games s
 
 ## State
 
-- Prepared (2026-12-27): all 32 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
+- Prepared (2026-12-27): all 38 games, the shared blocks for help, pointer, demo, band and names, the whole start page with settings and "Entdecken", and the intro (page `intro`: source `gemeinsam/intro/intro.html`; `einbauen.py` puts the block in its place, then run `gemeinsam/intro/einbauen.py`). The German texts are the same as before.
 - English (2026-12-27): and Spanish, French (same day): `en/`, `es/`, `fr/`, every page. Names of the games: one entry for each language in `gemeinsam/namen/namen.js`. Color words of the themes: `WO` in `farbwelt.js`, one entry for each language. Spanish and French words for colors agree with their noun (`ES`, `FR` there).
 - Creator (2026-12-28): all six languages, `<language>/creator.json`. It is no game: `einbauen.py creator` writes `creator/src/texte.js`, `creator/bauen.py` runs it. More in `creator/README.md`.
 - Still German in every language: the pictures `ueber/rv-wordle-*` in "In einem Rätsel ansehen".

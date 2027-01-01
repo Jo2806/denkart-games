@@ -1,0 +1,85 @@
+{
+ "<strong>{n}</strong> Züge": {
+  "one": "<strong>{n}</strong> coup",
+  "other": "<strong>{n}</strong> coups"
+ },
+ "Ziel {n}": "Objectif {n}",
+ "Dieses Auto hat kein Benzin mehr": "Cette voiture n’a plus d’essence",
+ "Hier ist gerade kein Platz zum Fahren": "Pas de place pour rouler ici pour l’instant",
+ "Kein Auto kann mehr fahren. Nimm mit „Zurück“ einen Zug zurück.": "Plus aucune voiture ne peut rouler. Reprends un coup avec « Retour ».",
+ "Alle Autos stehen wieder am Anfang. „Zurück“ holt deine Züge wieder.": "Toutes les voitures sont revenues au départ. « Retour » rétablit tes coups.",
+ "So geht es nicht mehr auf.": "Ce n’est plus possible ainsi.",
+ "Das ist hier gerade zu verzwickt. Nimm einen Zug zurück.": "Cette position est trop compliquée à calculer. Reprends un coup.",
+ "Es geht noch auf.": "C’est encore possible.",
+ "Es fehlen noch mindestens {n} Züge.": {
+  "one": "Il ne manque plus que {n} coup.",
+  "other": "Il manque encore au moins {n} coups."
+ },
+ "{n} Züge. Kürzer geht es nicht!": {
+  "one": "{n} coup. Impossible de faire mieux !",
+  "other": "{n} coups. Impossible de faire mieux !"
+ },
+ "{n} Züge.": {
+  "one": "{n} coup.",
+  "other": "{n} coups."
+ },
+ "Der kürzeste Weg hat {n} Züge.": {
+  "one": "Le chemin le plus court compte {n} coup.",
+  "other": "Le chemin le plus court compte {n} coups."
+ },
+ "{n} Züge": {
+  "one": "{n} coup",
+  "other": "{n} coups"
+ },
+ "Ziel anzeigen": "Afficher l’objectif",
+ "Oben steht, wie viele Züge der kürzeste Weg braucht. Ausgeschaltet erfährst du es erst am Ende.": "En haut, tu vois combien de coups compte le chemin le plus court. Désactivé, tu ne l’apprends qu’à la fin.",
+ "Lege den Finger auf ein Auto.": "Pose le doigt sur une voiture.",
+ "Jetzt ist der Weg frei.": "Maintenant, la voie est libre.",
+ "Mach weiter Platz.": "Continue à faire de la place.",
+ "Ziehe es vor oder zurück. Das ist ein Zug, egal wie weit.": "Fais-la glisser en avant ou en arrière. C’est un coup, quelle que soit la distance.",
+ "Ziehe das goldene Auto durch die Ausfahrt. Geschafft!": "Fais sortir la voiture dorée. C’est gagné !",
+ "Auch das war ein Zug.": "C’était aussi un coup.",
+ "Mach den Weg frei und fahr das goldene Auto durch die Ausfahrt.": "Dégage la voie et fais sortir la voiture dorée.",
+ "Jedes Auto fährt nur vor und zurück, nie zur Seite.": "Chaque voiture avance et recule, mais ne va jamais de côté.",
+ "Kein Auto fährt durch ein anderes oder durch die Wand.": "Aucune voiture ne traverse une autre voiture ni le mur.",
+ "Fährt ein Auto am Stück, ist das ein Zug, egal wie weit.": "Un trajet sans arrêt compte pour un coup, quelle que soit la distance.",
+ "Oben siehst du deine Züge und das Ziel. So viele Züge braucht der kürzeste Weg. Du darfst auch mehr machen.": "En haut, tu vois tes coups et l’objectif : le nombre de coups du chemin le plus court. Tu peux en faire plus.",
+ "<b>Geschafft:</b> Das goldene Auto ist draußen.": "<b>Gagné :</b> La voiture dorée est dehors.",
+ "Ziehe ein Auto mit dem Finger vor oder zurück.": "Fais glisser une voiture du doigt, en avant ou en arrière.",
+ "Ziehen": "Glisser",
+ "Vor oder zurück, so weit Platz ist": "En avant ou en arrière, tant qu’il y a de la place",
+ "Das goldene Auto soll hinaus, aber andere stehen im Weg.": "La voiture dorée veut sortir, mais d’autres lui barrent la route.",
+ "Antippen": "Toucher",
+ "Erst das Auto, dann das Feld": "D’abord la voiture, puis la case",
+ "Tippe auf ein Auto. Punkte und Pfeile zeigen, wohin es fahren kann.": "Touche une voiture. Des points et des flèches montrent où elle peut aller.",
+ "Tippe auf eines dieser Felder, und das Auto fährt hin.": "Touche l’une de ces cases et la voiture s’y rend.",
+ "<b>Goldenes Auto:</b> Nur dieses muss hinaus.": "<b>Voiture dorée :</b> Elle seule doit sortir.",
+ "<b>Pfeil am Rand:</b> Hier ist die Ausfahrt.": "<b>Flèche au bord :</b> C’est la sortie.",
+ "<b>Andere Autos:</b> Farbe und Form haben keine Bedeutung. Lange Laster und Busse brauchen mehr Platz.": "<b>Autres voitures :</b> La couleur et la forme n’ont pas d’importance. Les longs camions et les bus prennent plus de place.",
+ "<b>Lieber ohne Ziel?</b> In den Einstellungen dieses Spiels schaltest du „Ziel anzeigen“ aus.": "<b>Plutôt sans objectif ?</b> Désactive « Afficher l’objectif » dans les réglages de ce jeu.",
+ "<b>Von vorn</b> stellt alle Autos an den Anfang und zählt die Züge neu. Die Zeit läuft weiter.": "<b>Recommencer</b> remet toutes les voitures au départ et le compteur de coups à zéro. Le temps continue.",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>Indice</b> joue le prochain coup d’un chemin le plus court. Il coûte 30 secondes.",
+ "<b>Prüfen</b> sagt dir, wie viele Züge es mindestens noch sind und ob es überhaupt noch aufgeht.": "<b>Vérifier</b> te dit combien de coups il faut encore au minimum, et si c’est encore possible.",
+ "Ein paar Autos müssen Platz machen, meist siehst du sofort, welche.": "Quelques voitures doivent faire de la place, et tu vois souvent tout de suite lesquelles.",
+ "Manche Autos müssen erst weg, damit andere weg können.": "Certaines voitures doivent partir d’abord pour que d’autres puissent bouger.",
+ "Lange Ketten. Manche Autos musst du mehrmals bewegen.": "De longues chaînes. Certaines voitures doivent bouger plusieurs fois.",
+ "<b>So fängst du an:</b> Schau vom goldenen Auto zur Ausfahrt. Was steht im Weg, und wohin könnte es ausweichen? Dann fragst du dasselbe für das Auto, das dort stört.": "<b>Pour commencer :</b> Regarde de la voiture dorée vers la sortie. Qu’est-ce qui gêne, et où cela pourrait-il aller ? Pose-toi ensuite la même question pour la voiture qui gêne là-bas.",
+ "Jedes Rätsel geht auf. Meist gibt es mehrere Wege, und jeder zählt.": "Chaque casse-tête a une solution. Il y a souvent plusieurs chemins, et tous comptent.",
+ "Ausparken": "Sortie libre",
+ "Von vorn": "Recommencer",
+ "Es gibt zwei goldene Autos und zwei Ausfahrten. Jedes fährt geradeaus zu seiner eigenen Ausfahrt. Welches zuerst hinausfährt, ist egal.": "Il y a deux voitures dorées et deux sorties. Chacune roule tout droit vers sa propre sortie. Peu importe laquelle sort en premier.",
+ "Ein Roller braucht nur ein Feld und fährt in alle vier Richtungen. In einem Zug fährt er geradeaus, abbiegen kostet den nächsten Zug.": "Un scooter n’occupe qu’une case et roule dans les quatre directions. En un coup il va tout droit, tourner demande le coup suivant.",
+ "Auf manchen Feldern steht ein Pfeiler. Er bewegt sich nie, und kein Auto kommt an ihm vorbei.": "Certaines cases portent un pilier. Il ne bouge jamais et aucune voiture ne peut le franchir.",
+ "Der Parkplatz besteht aus Sechsecken. Die Autos stehen in drei Richtungen und fahren auch hier nur vor und zurück.": "Le parking est fait d’hexagones. Les voitures sont dans trois directions et, ici aussi, ne font qu’avancer et reculer.",
+ "Autos mit weißem Pfeil fahren nur in Pfeilrichtung. Überlege gut, denn sie kommen nicht zurück. Mit „Zurück“ nimmst du einen Zug wieder zurück.": "Les voitures à flèche blanche ne roulent que dans ce sens. Réfléchis bien, car elles ne reviennent pas. « Retour » annule un coup.",
+ "Jedes Auto trägt eine Zahl. So oft kann es noch fahren, egal wie weit. Bei 0 bleibt es stehen.": "Chaque voiture porte un nombre : elle peut encore rouler autant de fois, quelle que soit la distance. À 0, elle reste sur place.",
+ "Vor der Ausfahrt ist eine Schranke, und im Boden liegt ein Schalter mit einem Ring. Steht ein Auto auf dem Schalter, geht die Schranke auf. Du bist fertig, wenn sie offen ist und das goldene Auto direkt vor ihr steht.": "Il y a une barrière à la sortie et, au sol, un interrupteur avec un anneau. Si une voiture est dessus, la barrière s’ouvre. Tu as fini quand elle est ouverte et que la voiture dorée est juste devant.",
+ "Zwei Autos mit gleichem Buchstaben fahren immer gleich weit, beide vorwärts oder beide rückwärts. Ist eines blockiert, steht auch das andere.": "Deux voitures de même lettre roulent toujours sur la même distance, toutes deux en avant ou toutes deux en arrière. Si l’une est bloquée, l’autre aussi.",
+ "Andere Fahrzeuge": "Autres véhicules",
+ "Anderer Parkplatz": "Autre parking",
+ "Neue Fahrregeln": "Nouvelles règles",
+ "{n} Felder": {
+  "one": "{n} case",
+  "other": "{n} cases"
+ }
+}

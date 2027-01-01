@@ -37,3 +37,7 @@ It also takes along "Entdecken" and the whole intro (played in a frame without s
 ## Auftrieb, Schräglage, Virenschutz (Jo, 2026-12-31)
 
 `fusen`, `naname` and `boheki` are printable, `kanjo` (Datenring) is not, by Jo's choice. "Ausbruch" of Virenschutz stays out (`OHNE` in `src/regeln.js`): it is played day by day and has several solutions.
+
+## Stausee, Magnete (Jo, 2027-01-01)
+
+`damu` and `jishaku` are printable, in all variants but the daily puzzle. Ausparken, Schiebung, Wasserwerk (things to move and turn) and Umfüllen are not, by Jo's choice.

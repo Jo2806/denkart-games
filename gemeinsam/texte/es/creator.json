@@ -692,5 +692,21 @@
  "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "En las fichas con la misma letra, el trazo va siempre igual.",
  "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "Hay virus llenos y huecos. No deben llegar a ningún ordenador, y los dos tipos tampoco deben encontrarse en ningún sitio.",
  "Volle und hohle Viren trennen": "Separa los virus llenos y huecos",
- "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Todos los cortafuegos ya están ahí, pero algunos están mal puestos. Encima del tablero pone cuántos. Táchalos y dibújalos de nuevo en el lugar correcto. Los demás se quedan donde están."
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Todos los cortafuegos ya están ahí, pero algunos están mal puestos. Encima del tablero pone cuántos. Táchalos y dibújalos de nuevo en el lugar correcto. Los demás se quedan donde están.",
+ "Steine": "Piedras",
+ "Regen": "Lluvia",
+ "Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.": "Sombrea las casillas donde hay piedras. Una piedra siempre está en el suelo o sobre otra piedra.",
+ "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.": "A la izquierda ves cuántas piedras hay en la fila; a la derecha, cuántas de sus casillas están bajo el agua. Debajo de algunas columnas ves qué profundidad tiene el agua allí.",
+ "Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht.": "Dibuja una pequeña ola en cada casilla donde seguro que hay agua.",
+ "Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen.": "Coloca imanes en las fichas hasta que todos los números del borde cuadren.",
+ "Magnete": "Imanes",
+ "Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.": "En cada ficha hay un imán o queda vacía. Dibuja un más en un extremo del imán y un menos en el otro. Tacha las fichas vacías.",
+ "Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.": "A la izquierda y arriba se indica cuántos polos positivos hay en la fila o columna. A la derecha y abajo se indica cuántos polos negativos hay.",
+ "Gleiche Pole": "Polos iguales",
+ "Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "Un más nunca está justo al lado, encima o debajo de otro más, ni un menos de otro menos. En diagonal sí se permite.",
+ "Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol.": "Un 0 ayuda enseguida: en esa fila o columna no hay ningún polo de ese tipo.",
+ "Im Boden ist ein Gitter mit einem Abfluss, bei den größten Rätseln sind es zwei. Liegt kein Stein darauf, bleibt die Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden.": "La rejilla del suelo es un desagüe; los puzles más grandes tienen dos. Si no hay una piedra encima, su hueco queda vacío. Una piedra lo cierra. Tienes que averiguar si queda abierto.",
+ "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "Cada lago está exactamente una fila más abajo que su borde. Un hueco de una sola casilla de profundidad queda seco.",
+ "Staple Steine, bis alle Zahlen am Rand stimmen.": "Apila piedras hasta que todos los números del borde cuadren.",
+ "Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.": "La lluvia llena cada hueco hasta su borde más bajo. Lo que subiría más se escapa por la izquierda o la derecha."
 }

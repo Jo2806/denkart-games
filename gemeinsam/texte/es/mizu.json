@@ -1,0 +1,112 @@
+{
+ "noch <b>{n}</b> Züge von {m}": {
+  "one": "queda <b>{n}</b> movimiento de {m}",
+  "other": "quedan <b>{n}</b> movimientos de {m}"
+ },
+ "<b>{n}</b> Züge, möglich in {m}": {
+  "one": "<b>{n}</b> movimiento, posible en {m}",
+  "other": "<b>{n}</b> movimientos, posible en {m}"
+ },
+ "Zug {n}": "Movimiento {n}",
+ "Hahn##Wasser": "Grifo",
+ "Tippe auf den Krug, den du füllen möchtest": "Toca la jarra que quieres llenar",
+ "Tippe auf den Krug, den du leeren möchtest": "Toca la jarra que quieres vaciar",
+ "Dieser Krug ist schon voll": "Esta jarra ya está llena",
+ "Dieser Krug ist leer": "Esta jarra está vacía",
+ "Den letzten Liter hält der Schwamm fest": "La esponja retiene el último litro",
+ "Von hier darfst du nicht in diesen Krug gießen": "Desde aquí no puedes verter en esa jarra",
+ "Öl und Wasser dürfen nicht in denselben Krug": "El aceite y el agua no pueden ir en la misma jarra",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "No te quedan movimientos. Deshaz uno o toca «Reiniciar».",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "Ese era el último movimiento, pero aún no has llegado al objetivo.",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "Todo está como al principio. «Deshacer» recupera tus movimientos.",
+ "Der Weg wird gesucht …": "Buscando un camino…",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "one": "Desde ahí ya no tenía solución, así que se ha deshecho {n} movimiento",
+  "other": "Desde ahí ya no tenía solución, así que se han deshecho {n} movimientos"
+ },
+ "Danach sind es noch {n} Züge": {
+  "one": "Después queda {n} movimiento",
+  "other": "Después quedan {n} movimientos"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "one": "Desde aquí ya no tiene solución. Toca «Deshacer» una vez.",
+  "other": "Desde aquí ya no tiene solución. Toca «Deshacer» {n} veces."
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "one": "Desde aquí puedes lograrlo en {n} movimiento",
+  "other": "Desde aquí puedes lograrlo en {n} movimientos"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "one": "{n} movimiento, el camino más corto tiene {m}.",
+  "other": "{n} movimientos, el camino más corto tiene {m}."
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "one": "{n} movimiento, es el camino más corto.",
+  "other": "{n} movimientos, es el camino más corto."
+ },
+ "Gieße das Wasser so lange um, bis jede Zielmenge in einem Krug steht.": "Trasvasa el agua hasta que cada cantidad objetivo esté en una jarra.",
+ "Es wird immer gegossen, bis der eine Krug leer oder der andere voll ist. Aufhören kannst du vorher nicht.": "Siempre se vierte hasta que una jarra está vacía o la otra llena. No puedes parar antes.",
+ "Oben stehen die Zielmengen. In welchem Krug sie am Ende sind, ist egal.": "Arriba están las cantidades objetivo. Da igual en qué jarra acaben.",
+ "Bei mehreren Zielen müssen alle Mengen gleichzeitig dastehen.": "Si hay varios objetivos, todas las cantidades deben estar a la vez.",
+ "Oben rechts steht, in wie vielen Zügen es geht. Du darfst auch mehr brauchen.": "Arriba a la derecha pone en cuántos movimientos se puede. También puedes usar más.",
+ "<b>Geschafft:</b> Alle Ziele sind grün.": "<b>Conseguido:</b> todos los objetivos están en verde.",
+ "Tippe auf „Hahn“.": "Toca «Grifo».",
+ "Tippe dann auf einen Krug. Er wird ganz voll.": "Luego toca una jarra. Se llena del todo.",
+ "Umgießen kannst du wie immer. Links stehen jetzt 2 Liter.": "Puedes trasvasar como siempre. A la izquierda hay ahora 2 litros.",
+ "Mit „Abfluss“ leerst du einen Krug ganz.": "Con «Desagüe» vacías una jarra por completo.",
+ "Das Wasser ist weg, und der Krug ist wieder frei.": "El agua ha desaparecido y la jarra vuelve a estar libre.",
+ "Tippe auf den Krug, aus dem du gießen möchtest, und dann auf den, in den das Wasser soll.": "Toca la jarra desde la que quieres verter y luego la que debe recibir el agua.",
+ "Umgießen": "Trasvasar",
+ "Erst der eine Krug, dann der andere": "Primero una jarra, luego la otra",
+ "Im ersten Krug sind 8 Liter. Gesucht sind 2 Liter.": "En la primera jarra hay 8 litros. Se buscan 2 litros.",
+ "Tippe auf den Krug, aus dem du gießen möchtest. Er wird golden.": "Toca la jarra desde la que quieres verter. Se vuelve de color dorado.",
+ "Tippe auf den zweiten Krug. Er ist nach 5 Litern voll, 3 bleiben übrig.": "Toca la segunda jarra. Se llena con 5 litros y sobran 3.",
+ "Jetzt gießt du aus dem zweiten Krug weiter.": "Ahora sigues vertiendo desde la segunda jarra.",
+ "In den dritten passen 3 Liter. Im zweiten bleiben genau 2, das Ziel ist erreicht.": "En la tercera caben 3 litros. En la segunda quedan justo 2: objetivo alcanzado.",
+ "Ziehen": "Arrastrar",
+ "Das Glas mit dem Finger zum anderen bringen": "Lleva el vaso hasta el otro con el dedo",
+ "Lege den Finger auf einen Krug.": "Pon el dedo en una jarra.",
+ "Ziehe ihn über einen anderen und lass los. Dann wird gegossen.": "Arrástrala sobre otra y suelta. Entonces se vierte.",
+ "Zu einem Zug zurück": "Volver a un movimiento",
+ "In der Zeile unter dem Spielfeld": "En la fila bajo el tablero",
+ "Unten stehen deine Züge. Die Zahlen sind die Größen der Krüge.": "Abajo están tus movimientos. Los números son los tamaños de las jarras.",
+ "Tippe auf einen früheren Zug. Dann steht alles wieder so wie nach diesem Zug.": "Toca un movimiento anterior. Todo vuelve a estar como después de él.",
+ "<b>Grünes Ziel:</b> Diese Menge steht gerade in einem Krug.": "<b>Objetivo verde:</b> esta cantidad está ahora en una jarra.",
+ "<b>Goldener Krug:</b> Aus ihm gießt du als Nächstes. Tippst du ihn noch einmal an, ist er wieder frei.": "<b>Jarra de color dorado:</b> desde ella viertes ahora. Tócala otra vez para soltarla.",
+ "<b>Zahl im Krug:</b> So viele Liter sind gerade darin. Jede Welle im Wasser ist 1 Liter.": "<b>Número en la jarra:</b> los litros que hay ahora. Cada onda del agua es 1 litro.",
+ "<b>Zahl unter dem Krug:</b> So viel passt hinein.": "<b>Número bajo la jarra:</b> lo que cabe en ella.",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "deshace el último movimiento. Tras reiniciar, recupera tus movimientos.",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>Pista</b> hace el siguiente movimiento de un camino más corto. Cuesta 30 segundos.",
+ "<b>Prüfen</b> sagt dir, ob du noch ans Ziel kommst und wie viele Züge es mindestens sind.": "<b>Revisar</b> te dice si aún puedes llegar al objetivo y cuántos movimientos faltan como mínimo.",
+ "<b>Neustart</b> stellt alle Krüge wieder auf den Anfang. Die Uhr läuft weiter.": "<b>Reiniciar</b> deja todas las jarras como al principio. El reloj sigue corriendo.",
+ "Der kürzeste Weg hat nur wenige Züge.": "El camino más corto tiene pocos movimientos.",
+ "Der Weg ist länger, und du musst Mengen zwischendurch aufheben.": "El camino es más largo y tienes que guardar cantidades para después.",
+ "Lange Wege, bei denen du manches Glas mehrmals füllst und leerst.": "Caminos largos en los que llenas y vacías algunos vasos varias veces.",
+ "Jedes Rätsel lässt sich lösen. Oft führen mehrere Wege zum Ziel.": "Todos los puzles tienen solución. A menudo hay varios caminos.",
+ "{n} Züge": {
+  "one": "{n} movimiento",
+  "other": "{n} movimientos"
+ },
+ "Umfüllen": "Trasvase",
+ "Deine Züge": "Tus movimientos",
+ "Neustart": "Reiniciar",
+ "Die Zielmenge muss in dem Krug stehen, unter dem sie angegeben ist. In einem anderen Krug zählt sie nicht.": "La cantidad debe estar en la jarra bajo la que aparece. En otra jarra no cuenta.",
+ "Unter jedem Krug steht, wie viel am Ende darin sein muss. Alle Krüge müssen gleichzeitig stimmen.": "Bajo cada jarra pone cuánto debe contener al final. Todas deben coincidir a la vez.",
+ "Unter jedem Krug steht hinter dem Pfeil, in welche Krüge du ihn ausgießen darfst.": "Bajo cada jarra, la flecha indica en qué jarras puedes verterla.",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "Tienes justo los movimientos del camino más corto. Cualquier rodeo es demasiado.",
+ "Der Krug mit dem Riss verliert nach jedem Zug 1 Liter, auch wenn du andere Krüge benutzt.": "La jarra con la grieta pierde 1 litro tras cada movimiento, aunque uses otras jarras.",
+ "Aus dem Krug mit dem Schwamm kannst du nie alles ausgießen. 1 Liter bleibt immer darin.": "De la jarra con la esponja nunca puedes verterlo todo. Siempre queda 1 litro.",
+ "Am Anfang sind alle Krüge leer. Mit „Hahn“ füllst du einen Krug bis zum Rand, mit „Abfluss“ leerst du ihn ganz. Beides zählt als Zug.": "Al principio todas las jarras están vacías. «Grifo» llena una jarra hasta el borde y «Desagüe» la vacía. Ambos cuentan como movimiento.",
+ "Öl und Wasser dürfen nie in denselben Krug. Ein leerer Krug nimmt beides. Die Farbe des Ziels zeigt, was gemeint ist.": "El aceite y el agua nunca pueden compartir jarra. Una jarra vacía admite ambos. El color del objetivo indica cuál es.",
+ "Andere Ziele": "Otros objetivos",
+ "Weniger Freiheit": "Menos libertad",
+ "Besondere Krüge": "Jarras especiales",
+ "Nicht nur Umgießen": "No solo trasvasar",
+ "{n} Krüge": {
+  "one": "{n} jarra",
+  "other": "{n} jarras"
+ },
+ "Ziel {n} L": "Meta {n} L",
+ "Ziele": "Metas",
+ "Ziel {n}": "Meta {n}"
+}

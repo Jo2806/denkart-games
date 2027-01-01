@@ -1,0 +1,112 @@
+{
+ "noch <b>{n}</b> Züge von {m}": {
+  "one": "encore <b>{n}</b> coup sur {m}",
+  "other": "encore <b>{n}</b> coups sur {m}"
+ },
+ "<b>{n}</b> Züge, möglich in {m}": {
+  "one": "<b>{n}</b> coup, possible en {m}",
+  "other": "<b>{n}</b> coups, possible en {m}"
+ },
+ "Zug {n}": "Coup {n}",
+ "Hahn##Wasser": "Robinet",
+ "Tippe auf den Krug, den du füllen möchtest": "Touche la cruche que tu veux remplir",
+ "Tippe auf den Krug, den du leeren möchtest": "Touche la cruche que tu veux vider",
+ "Dieser Krug ist schon voll": "Cette cruche est déjà pleine",
+ "Dieser Krug ist leer": "Cette cruche est vide",
+ "Den letzten Liter hält der Schwamm fest": "L’éponge retient le dernier litre",
+ "Von hier darfst du nicht in diesen Krug gießen": "D’ici, tu ne peux pas verser dans cette cruche",
+ "Öl und Wasser dürfen nicht in denselben Krug": "L’huile et l’eau ne vont pas dans la même cruche",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "Tu n’as plus de coups. Annules-en un ou touche « Relancer ».",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "C’était le dernier coup, mais l’objectif n’est pas encore atteint.",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "Tout est comme au début. « Retour » rétablit tes coups.",
+ "Der Weg wird gesucht …": "Recherche d’un chemin…",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "one": "Ce n’était plus possible à partir de là, {n} coup a donc été annulé",
+  "other": "Ce n’était plus possible à partir de là, {n} coups ont donc été annulés"
+ },
+ "Danach sind es noch {n} Züge": {
+  "one": "Ensuite, encore {n} coup",
+  "other": "Ensuite, encore {n} coups"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "one": "Ce n’est plus possible à partir d’ici. Touche une fois « Retour ».",
+  "other": "Ce n’est plus possible à partir d’ici. Touche {n} fois « Retour »."
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "one": "D’ici, tu peux y arriver en {n} coup",
+  "other": "D’ici, tu peux y arriver en {n} coups"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "one": "{n} coup, le chemin le plus court en a {m}.",
+  "other": "{n} coups, le chemin le plus court en a {m}."
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "one": "{n} coup, c’est le chemin le plus court.",
+  "other": "{n} coups, c’est le chemin le plus court."
+ },
+ "Gieße das Wasser so lange um, bis jede Zielmenge in einem Krug steht.": "Transvase l’eau jusqu’à ce que chaque quantité visée se trouve dans une cruche.",
+ "Es wird immer gegossen, bis der eine Krug leer oder der andere voll ist. Aufhören kannst du vorher nicht.": "On verse toujours jusqu’à ce qu’une cruche soit vide ou l’autre pleine. Impossible de s’arrêter avant.",
+ "Oben stehen die Zielmengen. In welchem Krug sie am Ende sind, ist egal.": "Les quantités visées sont en haut. Peu importe la cruche où elles se trouvent à la fin.",
+ "Bei mehreren Zielen müssen alle Mengen gleichzeitig dastehen.": "S’il y a plusieurs objectifs, toutes les quantités doivent être là en même temps.",
+ "Oben rechts steht, in wie vielen Zügen es geht. Du darfst auch mehr brauchen.": "En haut à droite, tu vois en combien de coups c’est possible. Tu peux en utiliser plus.",
+ "<b>Geschafft:</b> Alle Ziele sind grün.": "<b>Réussi :</b> tous les objectifs sont verts.",
+ "Tippe auf „Hahn“.": "Touche « Robinet ».",
+ "Tippe dann auf einen Krug. Er wird ganz voll.": "Touche ensuite une cruche. Elle se remplit entièrement.",
+ "Umgießen kannst du wie immer. Links stehen jetzt 2 Liter.": "Tu peux transvaser comme toujours. À gauche, il y a maintenant 2 litres.",
+ "Mit „Abfluss“ leerst du einen Krug ganz.": "Avec « Évier », tu vides entièrement une cruche.",
+ "Das Wasser ist weg, und der Krug ist wieder frei.": "L’eau est partie et la cruche est de nouveau libre.",
+ "Tippe auf den Krug, aus dem du gießen möchtest, und dann auf den, in den das Wasser soll.": "Touche la cruche d’où tu veux verser, puis celle qui doit recevoir l’eau.",
+ "Umgießen": "Transvaser",
+ "Erst der eine Krug, dann der andere": "D’abord une cruche, puis l’autre",
+ "Im ersten Krug sind 8 Liter. Gesucht sind 2 Liter.": "La première cruche contient 8 litres. Il faut obtenir 2 litres.",
+ "Tippe auf den Krug, aus dem du gießen möchtest. Er wird golden.": "Touche la cruche d’où tu veux verser. Elle passe au doré.",
+ "Tippe auf den zweiten Krug. Er ist nach 5 Litern voll, 3 bleiben übrig.": "Touche la deuxième cruche. Elle est pleine après 5 litres, il en reste 3.",
+ "Jetzt gießt du aus dem zweiten Krug weiter.": "Maintenant, tu verses à partir de la deuxième cruche.",
+ "In den dritten passen 3 Liter. Im zweiten bleiben genau 2, das Ziel ist erreicht.": "La troisième contient 3 litres. Il en reste exactement 2 dans la deuxième, l’objectif est atteint.",
+ "Ziehen": "Glisser",
+ "Das Glas mit dem Finger zum anderen bringen": "Amène le verre jusqu’à l’autre avec le doigt",
+ "Lege den Finger auf einen Krug.": "Pose le doigt sur une cruche.",
+ "Ziehe ihn über einen anderen und lass los. Dann wird gegossen.": "Fais-la glisser sur une autre et relâche. L’eau est alors versée.",
+ "Zu einem Zug zurück": "Revenir à un coup",
+ "In der Zeile unter dem Spielfeld": "Dans la ligne sous le plateau",
+ "Unten stehen deine Züge. Die Zahlen sind die Größen der Krüge.": "Tes coups sont en bas. Les nombres sont les tailles des cruches.",
+ "Tippe auf einen früheren Zug. Dann steht alles wieder so wie nach diesem Zug.": "Touche un coup précédent. Tout redevient comme après ce coup.",
+ "<b>Grünes Ziel:</b> Diese Menge steht gerade in einem Krug.": "<b>Objectif vert :</b> cette quantité se trouve en ce moment dans une cruche.",
+ "<b>Goldener Krug:</b> Aus ihm gießt du als Nächstes. Tippst du ihn noch einmal an, ist er wieder frei.": "<b>Cruche en doré :</b> c’est d’elle que tu vas verser. Touche-la encore une fois pour la libérer.",
+ "<b>Zahl im Krug:</b> So viele Liter sind gerade darin. Jede Welle im Wasser ist 1 Liter.": "<b>Nombre dans la cruche :</b> le nombre de litres qu’elle contient. Chaque vague dans l’eau vaut 1 litre.",
+ "<b>Zahl unter dem Krug:</b> So viel passt hinein.": "<b>Nombre sous la cruche :</b> ce qu’elle peut contenir.",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "annule le dernier coup. Après avoir relancé, la touche rétablit tes coups.",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>Indice</b> joue le coup suivant sur un chemin le plus court. Il coûte 30 secondes.",
+ "<b>Prüfen</b> sagt dir, ob du noch ans Ziel kommst und wie viele Züge es mindestens sind.": "<b>Vérifier</b> te dit si tu peux encore atteindre l’objectif et combien de coups il faut au minimum.",
+ "<b>Neustart</b> stellt alle Krüge wieder auf den Anfang. Die Uhr läuft weiter.": "<b>Relancer</b> remet toutes les cruches comme au début. Le chrono continue.",
+ "Der kürzeste Weg hat nur wenige Züge.": "Le chemin le plus court n’a que quelques coups.",
+ "Der Weg ist länger, und du musst Mengen zwischendurch aufheben.": "Le chemin est plus long et tu dois garder des quantités pour plus tard.",
+ "Lange Wege, bei denen du manches Glas mehrmals füllst und leerst.": "De longs chemins où tu remplis et vides certains verres plusieurs fois.",
+ "Jedes Rätsel lässt sich lösen. Oft führen mehrere Wege zum Ziel.": "Chaque puzzle a une solution. Souvent, plusieurs chemins mènent au but.",
+ "{n} Züge": {
+  "one": "{n} coup",
+  "other": "{n} coups"
+ },
+ "Umfüllen": "Transvaser",
+ "Deine Züge": "Tes coups",
+ "Neustart": "Relancer",
+ "Die Zielmenge muss in dem Krug stehen, unter dem sie angegeben ist. In einem anderen Krug zählt sie nicht.": "La quantité doit être dans la cruche sous laquelle elle est indiquée. Dans une autre, elle ne compte pas.",
+ "Unter jedem Krug steht, wie viel am Ende darin sein muss. Alle Krüge müssen gleichzeitig stimmen.": "Sous chaque cruche est indiqué ce qu’elle doit contenir à la fin. Toutes doivent être justes en même temps.",
+ "Unter jedem Krug steht hinter dem Pfeil, in welche Krüge du ihn ausgießen darfst.": "Sous chaque cruche, la flèche indique dans quelles cruches tu peux la verser.",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "Tu as exactement autant de coups que le chemin le plus court. Chaque détour est de trop.",
+ "Der Krug mit dem Riss verliert nach jedem Zug 1 Liter, auch wenn du andere Krüge benutzt.": "La cruche fêlée perd 1 litre après chaque coup, même si tu utilises d’autres cruches.",
+ "Aus dem Krug mit dem Schwamm kannst du nie alles ausgießen. 1 Liter bleibt immer darin.": "Tu ne peux jamais vider entièrement la cruche avec l’éponge. Il y reste toujours 1 litre.",
+ "Am Anfang sind alle Krüge leer. Mit „Hahn“ füllst du einen Krug bis zum Rand, mit „Abfluss“ leerst du ihn ganz. Beides zählt als Zug.": "Au début, toutes les cruches sont vides. « Robinet » remplit une cruche à ras bord, « Évier » la vide. Les deux comptent comme un coup.",
+ "Öl und Wasser dürfen nie in denselben Krug. Ein leerer Krug nimmt beides. Die Farbe des Ziels zeigt, was gemeint ist.": "L’huile et l’eau ne doivent jamais partager une cruche. Une cruche vide accepte les deux. La couleur de l’objectif indique lequel est visé.",
+ "Andere Ziele": "Autres objectifs",
+ "Weniger Freiheit": "Moins de liberté",
+ "Besondere Krüge": "Cruches spéciales",
+ "Nicht nur Umgießen": "Pas seulement transvaser",
+ "{n} Krüge": {
+  "one": "{n} cruche",
+  "other": "{n} cruches"
+ },
+ "Ziel {n} L": "But {n} L",
+ "Ziele": "Buts",
+ "Ziel {n}": "But {n}"
+}
