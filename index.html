@@ -1300,7 +1300,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2027-01-01.32';
+const APP_VER='2027-01-01.33';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1647,11 +1647,8 @@ nam();hin();sw('clk',ls.get('dk-clk')!=='1');sw('zom',ls.get('dk-zoom')!=='0');
 // (see the Service Workers). The banner shows as soon as one of them is newer online; a tap stores all new pages at once.
 // Changes of the start page, newest first. Same form as in the games: h = title, t = one sentence.
 const WHATS_NEW={
-<<<<<<< HEAD
-  "2027-01-01.32":[{h:"Pokal auf den Startbildschirmen",t:"Hast du „Challenge“ gewählt, trägt der Startbildschirm jedes Spiels jetzt auch den Pokal und die Farbe der Kacheln.",g:"challenge"}],
-=======
+  "2027-01-01.33":[{h:"Pokal auf den Startbildschirmen",t:"Hast du „Challenge“ gewählt, trägt der Startbildschirm jedes Spiels jetzt auch den Pokal und die Farbe der Kacheln.",g:"challenge"}],
   "2027-01-01.32":[{h:"Magnete: leichter und mit neuer Taste",t:"Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist."}],
->>>>>>> origin/main
   "2027-01-01.31":[{h:"Eingeladene in „Meine Challenges“",t:"Neben den Teilnehmern zeigt ein Umschlag jetzt, wie viele insgesamt eingeladen sind. Wer einlädt, zählt mit.",g:"challenge"}],
   "2027-01-01.30":[{h:"Suche auch für Challenges und Rätselbücher",t:"Die Lupe oben links gibt es jetzt auch unter „Challenge“ und „Drucken“. Für ein Rätselbuch kannst du in der Suche gleich mehrere Spiele antippen."}],
   "2027-01-01.29":[{h:"Pause von selbst",t:"Hast du 10 Minuten nichts angetippt, hält das Spiel an. Die Zeit seit deiner letzten Eingabe zählt nicht mit."}],
