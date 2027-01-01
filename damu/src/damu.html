@@ -2215,7 +2215,7 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const WN_PIC={first:()=>wP(boardSVG(HEX,fillH(HEX,HEX.z),{u:38,won:1}))};
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"ws-",now:()=>P&&P.day?"daily":gMd,lab:[$t("Rätsel gelöst"),$t("Rätsel gelöst##eins"),$t("gelöste Rätsel"),$t("gelöste Rätsel je Woche")],szT:$t("Spielgröße"),szZ:$t("Zeit je Spielgröße"),sz:SZK.map(k=>[k,SZ[k].n]),lvT:$t("Schwierigkeit"),lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
+const SX={p:"dm-",now:()=>P&&P.day?"daily":gMd,lab:[$t("Rätsel gelöst"),$t("Rätsel gelöst##eins"),$t("gelöste Rätsel"),$t("gelöste Rätsel je Woche")],szT:$t("Spielgröße"),szZ:$t("Zeit je Spielgröße"),sz:SZK.map(k=>[k,SZ[k].n]),lvT:$t("Schwierigkeit"),lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
   lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>LVK.map(l=>({l,n:+ls.get("dm-n-"+l)||0,b:+ls.get("dm-b-"+l)||0}))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.

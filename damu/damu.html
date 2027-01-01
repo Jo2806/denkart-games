@@ -1609,7 +1609,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.1";
+const APP_VER="2027-01-01.2";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2390,7 +2390,7 @@ if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>nav
 const wP=h=>'<div class="wnpic">'+h+'</div>';
 const WN_PIC={first:()=>wP(boardSVG(HEX,fillH(HEX,HEX.z),{u:38,won:1}))};
 // What this game puts into the statistics: sizes, levels, the lists and counters that existed before
-const SX={p:"ws-",now:()=>P&&P.day?"daily":gMd,lab:[$t("Rätsel gelöst"),$t("Rätsel gelöst##eins"),$t("gelöste Rätsel"),$t("gelöste Rätsel je Woche")],szT:$t("Spielgröße"),szZ:$t("Zeit je Spielgröße"),sz:SZK.map(k=>[k,SZ[k].n]),lvT:$t("Schwierigkeit"),lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
+const SX={p:"dm-",now:()=>P&&P.day?"daily":gMd,lab:[$t("Rätsel gelöst"),$t("Rätsel gelöst##eins"),$t("gelöste Rätsel"),$t("gelöste Rätsel je Woche")],szT:$t("Spielgröße"),szZ:$t("Zeit je Spielgröße"),sz:SZK.map(k=>[k,SZ[k].n]),lvT:$t("Schwierigkeit"),lv:LVK.map(k=>[k,LV[k]]),icon:k=>mini(k),
   lists:()=>MDK.flatMap(m=>(m==="daily"?["mittel"]:SZK).map(z=>[m,z,hsLoad(hk(m,z))])),one:{daily:"mittel"},count:()=>LVK.map(l=>({l,n:+ls.get("dm-n-"+l)||0,b:+ls.get("dm-b-"+l)||0}))};
 // ---- Statistics (the same block in every game, what differs is in SX above; Jo, 2026-12-24) ----
 // Stored under <prefix>stat: d = start of counting, a = games since then, o = older games as far as the high scores still knew them, w = games per week.
@@ -2467,7 +2467,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2027-01-01.1":[{img:"first",h:"Das Spiel „Stausee“ ist da",t:"Staple Steine zu einem Tal, der Regen füllt jede Mulde. Zehn Spielvarianten, vier Größen, drei Stufen."}]
+  "2027-01-01.2":[{img:"first",h:"Das Spiel „Stausee“ ist da",t:"Staple Steine zu einem Tal, der Regen füllt jede Mulde. Zehn Spielvarianten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 // ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.
