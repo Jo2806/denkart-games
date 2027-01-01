@@ -15,5 +15,5 @@ if __name__=='__main__':
         for n in (4,5,6,7):
             if low(im,n)<15:break
             mx=n
-        if mx<7:out[os.path.basename(f)[:-5]]=mx
+        if mx<7:out[os.path.basename(f)[:-5].split('-')[0]]=mx
     print(out)
