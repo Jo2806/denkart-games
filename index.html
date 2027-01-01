@@ -1995,7 +1995,7 @@ const SU=(()=>{
     return R}
   // Schiffe takes its settings only complete (DEF there).
   // Opens a game with this variant chosen on its start screen, as if it had been chosen there. Not in the demo version, most variants are locked there
-  function preset(g,i){const m=(CHL.modes[g]||[])[i];if(!m||DM.on())return;const k=m.replace(/^-/,''),p=PRE[g]+'-';if(g==='wordle'||g==='shiki')ls.set(p+'md',k);else ls.set(p+'cfg',JSON.stringify(Object.assign({sz:'mittel',lv:'mittel'},g==='schiffe'?JSON.parse('{"cnt":{"6":0,"5":1,"4":1,"3":2,"2":2,"1":2},"size":8,"auto":true,"diff":"Mittel","ai":"Mittel","asst":true}'):{},read(p+'cfg'),{md:k})))}
+  function preset(g,i){const m=(CHL.modes[g]||[])[i];if(!m||DM.on())return;const k=m.replace(/^-/,''),p=PRE[g]+'-';if(g==='wordle'||g==='shiki')ls.set(p+'md',k);else ls.set(p+'cfg',JSON.stringify(Object.assign({sz:'mittel',lv:'mittel'},g==='schiffe'?(k=>({cnt:{6:0,5:1,4:1,3:2,2:2,1:2},size:8,auto:true,diff:k,ai:k,asst:true}))(Object.keys({Mittel:0})[0]):{},read(p+'cfg'),{md:k})))}
   const fit=()=>out.querySelectorAll('b>span').forEach(e=>{const s=e.style,z=()=>{const w=e.parentNode.clientWidth;return e.scrollWidth>w?w/e.scrollWidth*.98:1};s.fontSize=s.whiteSpace='';let k=z();if(k<.84&&/ /.test(e.textContent)){s.whiteSpace='normal';k=z()}if(k<1)s.fontSize=Math.max(.6,k)+'em'}); // a name too long for the tile gets smaller, or two lines
   const tile=(g,v)=>'<button data-g="'+g+(v>=0?'" data-v="'+v:'')+'"><span class="pc">'+picOf(g)+'</span>';
   function draw(){const all=KD.map(k=>k[1]),w=fold(q.value.trim()).s.replace(/\s+/g,' '),on=!w&&(tun||bei);$('ser').hidden=!!w;$('sec').hidden=!q.value;$('sez').hidden=!on;
