@@ -1679,11 +1679,13 @@ function newGame(){if(busy)return;closeM();const dly=cfg.md==="daily",sz=dly?"mi
   else{let sd=seed();if(hasPic(cfg.md)){const m=cfg.md,L=(ls.get("zu-pic")||"").split(",");for(let i=0;i<60&&L.includes(picOf(m,sz,sd));i++)sd=seed();ls.set("zu-pic",[picOf(m,sz,sd),...L].slice(0,6).join())}find([cfg.md,sz,lv,sd],done)}}
 // The tiles after the taps M, null: one of them is impossible
 const after=(p,M)=>{try{return ZU.after(p,M)}catch(e){return null}},movesN=M=>M.reduce((a,g)=>a+g.length,0);
+// Painter, title and year above the board
+function capUI(){const k=KUNST[P.pic];$("cap").hidden=!k;$("cap").innerHTML=k?"<b>"+k[0]+"</b><span>"+k[1]+", "+k[2]+"</span>":"";document.querySelector("#bd .gs-tile").style.top=k?$("cap").offsetHeight/2+"px":""}
 function setup(p,sz,lv,state,el,hn,pz){
   P=p;gSz=sz;gLv=lv;gMd=P.mode;old=null;WY=null;mv=[];s=P.s0.slice();
   if(state){const q=after(P,state);if(q){mv=state.slice();s=q}}
   tick++;won=false;endOff();fitK="";tEnd=0;t0=Date.now()-(el||0);pzAt=pz?Date.now():0;$("app").classList.toggle("pz",!!pzAt);$("pz").hidden=!pzAt;hints=hn||0;gid++;clearTimeout(finT);
-  $("vl").hidden=!P.pic;picGet(P.pic);{const k=KUNST[P.pic];$("cap").hidden=!k;$("cap").innerHTML=k?"<b>"+k[0]+"</b><span>"+k[1]+", "+k[2]+"</span>":""}peek(false);$("brd").innerHTML="";zOff();$("start").hidden=true;$("app").hidden=false;document.querySelector("#bd .gs-tile").style.top=$("cap").hidden?"":$("cap").offsetHeight/2+"px";if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
+  $("vl").hidden=!P.pic;picGet(P.pic).then(no=>{if(!no||P!==p||won)return;P.pic=no;capUI();render();save()});peek(false);$("brd").innerHTML="";zOff();$("start").hidden=true;$("app").hidden=false;capUI();if(ANDROID&&!(history.state&&history.state.bg))try{history.pushState({bg:1},"")}catch(e){}render();tickT();save()}
 // ---- Drawing and sliding ----
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function boardW(){const bd=$("bd"),W=Math.max(180,Math.min(bd.clientWidth-16,QU(440))),H=Math.max(150,bd.clientHeight-16-($("cap").hidden?0:$("cap").offsetHeight+4)),h=boardH(P,100)/100;return Math.floor(Math.min(W,H/h))}

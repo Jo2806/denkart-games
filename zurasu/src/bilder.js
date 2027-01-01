@@ -23,7 +23,10 @@ const PICN={pfau:$t("Pfau"),stadt:$t("Stadt bei Nacht"),schiff:$t("Ozeandampfer"
 const picNm=k=>KUNST[k]?$t("{n}: {t}, {j}",{n:KUNST[k][0],t:KUNST[k][1],j:KUNST[k][2]}):$t("Motiv: {n}",{n:PICN[k]});
 // A changed picture gets a new file name, because devices keep the old file
 const PNEU={schrei:2,seerosen:2,temeraire:2,karten:2},PU=k=>"bilder/"+k+(PNEU[k]?"-"+PNEU[k]:"")+".webp",PD=(()=>{const d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><defs>'+Object.keys(KL).map(k=>'<image id="pc-_'+k+'" width="100" height="100" href="'+KL[k]+'"/>').join("")+"</defs></svg>";document.body.prepend(d);return d.querySelector("defs")})();
-// Puts a picture into the page; the promise ends when it is there, at the latest after 5 s. If it can't be loaded, it gives the one to take in its place
-const picIn={},picGet=k=>!k||k[0]==="_"?Promise.resolve():picIn[k]=picIn[k]||new Promise(ok=>{const i=new Image();let e=document.getElementById("pc-"+k);
+// Puts a picture into the page; the promise ends when it is there, at the latest after 5 s. If it can't be loaded (second try after 0.8 s), it gives the one to take in its place.
+// Safari does not show a picture that comes after the board was drawn (Jo, 2027-01-01: picture gone after the update), so the board is then drawn again
+const picIn={},picGet=k=>!k||k[0]==="_"?Promise.resolve():picIn[k]=picIn[k]||new Promise(ok=>{const i=new Image();let e=document.getElementById("pc-"+k),n=0;
   if(!e){e=document.createElementNS("http://www.w3.org/2000/svg","image");e.id="pc-"+k;e.setAttribute("width",100);e.setAttribute("height",100);PD.append(e)}
-  i.onload=()=>{e.setAttribute("href",i.src);ok()};i.onerror=()=>{const n={classic:"pfau",kunst:"nacht",land:"see"}[artOf(k)];e.setAttribute("href",KL[n]);delete picIn[k];if(n===k)ok();else picGet(n).then(()=>ok(n))};setTimeout(ok,5000);i.src=PU(k)});
+  const da=h=>{e.setAttribute("href",h);if(P&&P.pic===k&&!won&&!$("app").hidden)render()};
+  i.onload=()=>{da(i.src);ok()};i.onerror=()=>{if(!n++){setTimeout(()=>{i.src=PU(k)+"?2"},800);return}
+    const r={classic:"pfau",kunst:"nacht",land:"see"}[artOf(k)];delete picIn[k];da(KL[r]);if(r===k)ok();else picGet(r).then(()=>ok(r))};setTimeout(ok,5000);i.src=PU(k)});
