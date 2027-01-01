@@ -2191,5 +2191,187 @@
     ]
    ]
   ]
+ },
+ "damu": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Steine stapeln, der Regen füllt jede Mulde",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "verdeckt": {
+    "n": "Verdeckte Zahlen",
+    "d": "Einige Zahlen am Rand fehlen",
+    "r": "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung."
+   },
+   "summe": {
+    "n": "Eine Summe",
+    "d": "Eine Zahl für Steine und Wasser zusammen",
+    "r": "Jede Reihe hat nur eine Zahl. Sie zählt Steine und Wasser zusammen. Die Zahlen unten gelten wie immer nur für das Wasser."
+   },
+   "boote": {
+    "n": "Boote",
+    "d": "Ein Boot schwimmt immer ganz oben auf dem Wasser",
+    "r": "In manchen Spalten schwimmt ein Boot statt einer Zahl. Das Feld mit dem Boot steht unter Wasser, das Feld darüber nicht mehr."
+   },
+   "nachbarn": {
+    "n": "Ungleiche Nachbarn",
+    "d": "Stapel nebeneinander sind nie gleich hoch",
+    "r": "Zwei Stapel nebeneinander sind nie gleich hoch. Auch zwei leere Spalten nebeneinander gibt es nicht."
+   },
+   "fels": {
+    "n": "Felsboden",
+    "d": "Der Boden ist uneben, Fels zählt nicht mit",
+    "r": "Der graue Fels ist schon da und lässt sich nicht verändern. Er hält das Wasser wie ein Stein, zählt bei den Zahlen aber nicht mit."
+   },
+   "mauer": {
+    "n": "Staumauern",
+    "d": "Links und rechts halten Mauern das Wasser",
+    "r": "Links und rechts steht eine Mauer. Bis zu ihrer Höhe läuft dort kein Wasser hinaus, erst darüber."
+   },
+   "abfluss": {
+    "n": "Abfluss",
+    "d": "Ohne Stein darauf läuft der ganze See leer",
+    "r": "Im Boden ist ein Abfluss. Solange kein Stein darauf liegt, bleibt seine Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden."
+   },
+   "trocken": {
+    "n": "Trockenzeit",
+    "d": "Jeder See steht eine Reihe tiefer",
+    "r": "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine gestrichelte Linie zeigt, wie hoch das Wasser vorher stand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Zahlen",
+    [
+     "verdeckt",
+     "summe"
+    ]
+   ],
+   [
+    "Neue Hinweise",
+    [
+     "boote",
+     "nachbarn"
+    ]
+   ],
+   [
+    "Anderes Gelände",
+    [
+     "fels",
+     "mauer"
+    ]
+   ],
+   [
+    "Anderes Wasser",
+    [
+     "abfluss",
+     "trocken"
+    ]
+   ]
+  ]
+ },
+ "jishaku": {
+  "v": {
+   "classic": {
+    "n": "Klassisch",
+    "d": "Gleiche Pole berühren sich nie",
+    "r": ""
+   },
+   "daily": {
+    "n": "Tagesrätsel",
+    "d": "Jeden Tag ein neues Rätsel",
+    "r": "Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie."
+   },
+   "verdeckt": {
+    "n": "Verdeckte Zahlen",
+    "d": "Einige Zahlen am Rand fehlen",
+    "r": "Ein Fragezeichen verrät seine Zahl nicht. Die übrigen Zahlen reichen für genau eine Lösung."
+   },
+   "ladung": {
+    "n": "Ladung",
+    "d": "Nur der Unterschied von Plus und Minus",
+    "r": "Jede Zeile und Spalte hat nur eine Zahl: die Pluspole minus die Minuspole. Bei +2 sind es zwei Pluspole mehr, bei 0 gleich viele. Einige Plättchen sind von Anfang an entschieden."
+   },
+   "lang": {
+    "n": "Lange Magnete",
+    "d": "Manche Magnete sind drei Felder lang",
+    "r": "Lange Plättchen gehen über drei Felder. Ihre Pole sitzen an den Enden, das Feld in der Mitte hat keinen Pol und zählt nicht mit."
+   },
+   "eisen": {
+    "n": "Eisen",
+    "d": "An jeder Mutter haftet genau ein Pol",
+    "r": "Jede Schraubenmutter wird von genau einem Pol berührt, oben, unten, links oder rechts. Plus oder Minus ist egal."
+   },
+   "schraeg": {
+    "n": "Auch schräg",
+    "d": "Gleiche Pole berühren sich auch schräg nie",
+    "r": "Gleiche Pole dürfen sich auch über Eck nicht berühren."
+   },
+   "kette": {
+    "n": "Kette",
+    "d": "Alle Magnete hängen zusammen",
+    "r": "Alle Magnete bilden eine zusammenhängende Gruppe. Jeder berührt mit einer Seite mindestens einen anderen, und keiner liegt abseits."
+   },
+   "randlos": {
+    "n": "Randlos",
+    "d": "Am Rand geht es gegenüber weiter",
+    "r": "Das Spielfeld hat keinen Rand: Was links hinausgeht, kommt rechts wieder herein, oben und unten ebenso. Auch dort dürfen sich gleiche Pole nicht berühren."
+   },
+   "waben": {
+    "n": "Waben",
+    "d": "Jedes Feld hat sechs Nachbarn",
+    "r": "Jedes Feld berührt bis zu sechs andere. Die Spalten laufen im Zickzack von oben nach unten, zarte Streifen zeigen sie."
+   }
+  },
+  "g": [
+   [
+    "Original",
+    [
+     "classic",
+     "daily"
+    ]
+   ],
+   [
+    "Andere Zahlen",
+    [
+     "verdeckt",
+     "ladung"
+    ]
+   ],
+   [
+    "Andere Teile",
+    [
+     "lang",
+     "eisen"
+    ]
+   ],
+   [
+    "Neue Regeln",
+    [
+     "schraeg",
+     "kette"
+    ]
+   ],
+   [
+    "Ganz anders",
+    [
+     "randlos",
+     "waben"
+    ]
+   ]
+  ]
  }
 }

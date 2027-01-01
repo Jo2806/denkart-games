@@ -692,5 +692,21 @@
  "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "In tiles with the same letter the line always goes the same way.",
  "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "There are solid and hollow viruses. They must not reach any computer, and the two kinds must not meet anywhere either.",
  "Volle und hohle Viren trennen": "Separate solid and hollow viruses",
- "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "All firewalls are already there, but some are in the wrong place. How many is shown above the grid. Cross them out and draw them again in the right place. The others stay where they are."
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "All firewalls are already there, but some are in the wrong place. How many is shown above the grid. Cross them out and draw them again in the right place. The others stay where they are.",
+ "Steine": "Stones",
+ "Regen": "Rain",
+ "Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.": "Shade the cells that hold stones. A stone always lies on the ground or on another stone.",
+ "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.": "The number on the left says how many stones are in the row, the one on the right how many cells of it are under water. Below some columns you see how deep the water is there.",
+ "Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht.": "Draw a small wave in every cell that is surely under water.",
+ "Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen.": "Place magnets on the tiles until all numbers at the edge are right.",
+ "Magnete": "Magnets",
+ "Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.": "Every tile holds a magnet or stays empty. Draw a plus at one end of a magnet and a minus at the other. Cross out empty tiles.",
+ "Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.": "The numbers on the left and at the top say how many plus poles are in the row or column. The numbers on the right and at the bottom say how many minus poles there are.",
+ "Gleiche Pole": "Equal poles",
+ "Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "Plus is never directly next to, above or below plus, and minus never next to, above or below minus. At a corner it is allowed.",
+ "Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol.": "A 0 helps at once: there is no such pole in this row or column.",
+ "Im Boden ist ein Gitter mit einem Abfluss, bei den größten Rätseln sind es zwei. Liegt kein Stein darauf, bleibt die Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden.": "The grate in the ground is a drain; the largest puzzles have two. If no stone lies on it, its hollow stays empty. A stone closes it. You have to find out whether it stays open.",
+ "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "Every lake is exactly one row lower than its rim. A hollow that is only one cell deep stays dry.",
+ "Staple Steine, bis alle Zahlen am Rand stimmen.": "Stack stones until all numbers at the edge are right.",
+ "Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.": "The rain fills every hollow up to its lower rim. Anything higher runs off to the left or right."
 }

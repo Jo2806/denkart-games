@@ -27,6 +27,19 @@ const hexPts=(x,y,r)=>[0,1,2,3,4,5].map(k=>[x+r*Math.sin(k*Math.PI/3),y-r*Math.c
 const star=(x,y,r)=>Array.from({length:10},(_,k)=>{const q=k%2?r*.45:r,a=k*Math.PI/5;return[x+q*Math.sin(a),y-q*Math.cos(a)]});
 const moon=(G,x,y,r,c)=>{const P=[];for(let k=0;k<=16;k++){const a=-.9+k*(2*Math.PI-1.4)/16+.6;P.push([x+r*Math.cos(a),y+r*Math.sin(a)])}for(let k=0;k<=12;k++){const a=(-.3+2*Math.PI-.5)-k*(2*Math.PI-1.7)/12;P.push([x+r*.42+r*.78*Math.cos(a),y-r*.12+r*.78*Math.sin(a)])}G.po(P,{f:c})};
 const arrow=(G,x,y,a,l,c,w)=>{const u=Math.cos(a),v=Math.sin(a);G.ln(x-u*l,y-v*l,x+u*l*.6,y+v*l*.6,w||.06,c);const t=[x+u*l,y+v*l];G.po([t,[x+u*l*.3-v*l*.5,y+v*l*.3+u*l*.5],[x+u*l*.3+v*l*.5,y+v*l*.3-u*l*.5]],{f:c})};
+// Stausee: a dressed stone, a drop, a boat with its water line at y
+const mauerstein=(G,x,y,v=0,k=1)=>{G.re(x-.45*k,y-.45*k,.9*k,.9*k,{f:fb("#dccbb0","#bdbdbd"),s:INK,w:.05*k,r:.1*k});const a=v%3;G.ln(x-.24*k,y+(a-1)*.18*k,x+(a===1?.02:.2)*k,y+(a-1)*.18*k,.045*k,fb("#a98f68","#7d7d7d"))};
+const tropf=(G,x,y,k=1)=>{const P=[[x,y-.25*k]];for(let i=0;i<=16;i++){const a=-.35+i*(Math.PI+.7)/16;P.push([x+.165*k*Math.cos(a),y+.06*k+.165*k*Math.sin(a)])}G.po(P,{f:fb("#8fbbe6","#d4d4d4"),s:fb(BL,INK),w:.045*k})};
+const kahn=(G,x,y,k=1)=>{G.po([[x-.36*k,y],[x+.36*k,y],[x+.22*k,y+.26*k],[x-.22*k,y+.26*k]],{f:fb("#8a5a2b","#444444")});G.ln(x,y,x,y-.62*k,.05*k,INK);G.po([[x+.05*k,y-.6*k],[x+.33*k,y-.1*k],[x+.05*k,y-.1*k]],{f:WHITE,s:INK,w:.04*k})};
+// Magnete: a pole with its sign, a tile from the middle of one cell to the middle of another (v: null open, 0 empty, 1 or 2 the pole at x, y), a nut of iron
+const pol=(G,x,y,v,k=1)=>{G.ci(x,y,.33*k,{f:v===1?fb("#f2c75c",WHITE):fb("#a9c9ea","#c9c9c9"),s:fb(v===1?"#a8780f":"#2b62a0",INK),w:.035*k});G.ln(x-.17*k,y,x+.17*k,y,.085*k,INK);if(v===1)G.ln(x,y-.17*k,x,y+.17*k,.085*k,INK)};
+const magnet=(G,x,y,dx,dy,v,o={})=>{const l=Math.hypot(dx,dy)||1e-6,a=dx/l,b=dy/l,f=v===0?"#dedede":!o.hx||v!=null?WHITE:0,s={f,s:INK,w:o.fest?.075:.045},q=(u,w)=>[x+u*a-w*b,y+u*b+w*a];
+  // no G.mat here: a turned drawing has no finer lines than 0.07 of a cell
+  if(o.hx){const t=.39,P=[];for(let k=0;k<=12;k++){const c=Math.PI/2+k*Math.PI/12;P.push(q(t*Math.cos(c),t*Math.sin(c)))}for(let k=0;k<=12;k++){const c=-Math.PI/2+k*Math.PI/12;P.push(q(l+t*Math.cos(c),t*Math.sin(c)))}G.po(P,s)}
+  else G.re(Math.min(x,x+dx)-.44,Math.min(y,y+dy)-.44,Math.abs(dx)+.88,Math.abs(dy)+.88,{...s,r:.14});
+  const t=o.hx?.39:.44;for(let i=1;i<=(l>1.5?2:1);i++){const u=l>1.5?i-.5:l/2;G.ln(...q(u,-t),...q(u,t),.022,"#9a9a9a")}
+  if(v===0){const u=o.hx?.22:.28,w=o.hx?.15:.28;G.ln(...q(-u,w),...q(l+u,-w),.05,"#777777")}if(v){pol(G,x,y,v);pol(G,x+dx,y+dy,3-v)}};
+const mutterE=(G,x,y,k=1)=>{G.po(hexPts(x,y,.37*k),{f:"#9a9a9a",s:INK,w:.045*k});G.ci(x,y,.16*k,{f:WHITE,s:INK,w:.045*k})};
 const all4=(a,b,c,d)=>({k:a,m:b,g:c,x:d});
 // Wasserstand: a wavy line from x on, b wide, and the unpacked puzzles
 const welle=(x,y,b,a,n=1)=>Array.from({length:8*n+1},(_,i)=>[x+b*i/(8*n),y-a*Math.sin(i*Math.PI/4)]),WASSER=new WeakMap();
@@ -390,6 +403,47 @@ fusen:{n:"Auftrieb",c:8,li:v=>v==="wind"?.12:.92,
     else if(one){ballon(G,ox-.68,oy-.38,{k:.5});brocken(G,ox-.24,oy-.36,{k:.46})}
     else{ballon(G,ox-.46,oy-.42,{k:.64});brocken(G,ox+n+.46,oy-.36,{k:.6})}
     p.L.forEach(l=>{const[x,y]=l.w===0&&wd?[ox+l.y+.5,oy-.42]:l.w===1?[ox+n+.46,oy+l.y+.5]:[ox-.46,oy+l.y+.5];l.hid?G.tx(x,y,"?",.48,{b:1,c:"#777777"}):G.tx(x,y,String(l.s),.5,{b:1,c:l.w===0?fb("#6b3f96",INK):INK})})}},
+damu:{n:"Stausee",c:8,li:v=>v==="mauer"?1.2:.9,
+  sz:v=>all4(6,8,10,12),
+  foot:(v,s)=>[s+(v==="summe"?1:1.8)+(v==="mauer"?.6:0),s+1.66],
+  gen(v,s,lv,r){const q=eng("damu").gen(v,s,lv,r);if(!q)return null;const{g,...o}=q;return o},
+  ziel:$t("Staple Steine, bis alle Zahlen am Rand stimmen."),
+  schritte:[[$t("Steine"),$t("Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.")],[$t("Regen"),$t("Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.")],[$t("Zahlen"),$t("Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.")]],
+  tipp:$t("Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht."),
+  // p.pur: only the valley, for the small pictures
+  draw(G,p,sol){const q=eng("damu").open(p),{n,h}=p,m=p.mode==="mauer"?.3:0,ox=(p.pur?0:.9)+m,oy=p.pur?0:.7,B=oy+h,Y=k=>B-k,BLAU=fb("#b9d6f0","#dedede");
+    if(sol){q.V.forEach((v,i)=>{for(let k=p.z[i];k<v;k++)G.re(ox+i-.005,Y(k+1)-.005,1.01,1.01,{f:BLAU})})}
+    grid(G,ox,oy,n,h,{frame:.03,c:sol?"#a9a9a9":MID});
+    if(sol)q.V.forEach((v,i)=>{if(v>p.z[i])G.po(welle(ox+i,Y(v),1,.06),{s:fb(BL,"#555555"),w:.055,open:1});if(p.mode==="trocken"&&p.z[i]<=v){let a=i,b=i;while(a>=0&&p.z[a]<=v)a--;while(b<n&&p.z[b]<=v)b++;if(a>=0&&b<n&&Math.min(p.z[a],p.z[b])===v+1)G.ln(ox+i+.08,Y(v+1),ox+i+.92,Y(v+1),.045,fb(BL,"#777777"),[.14,.12])}});
+    p.b.forEach((b,i)=>{for(let k=0;k<b;k++){const x=ox+i,y=Y(k+1);G.re(x-.005,y-.005,1.01,1.01,{f:"#a6a6a6"});for(const[a,c,d]of[[.12,.45,.3],[.15,.88,.66],[.6,.9,.3]])G.ln(x+a,y+c,x+a+d,y+c-d*.9,.035,"#7d7d7d")}if(b)G.ln(ox+i,Y(b),ox+i+1,Y(b),.06,"#555555");if(i&&p.b[i-1]!==b)G.ln(ox+i,Y(b),ox+i,Y(p.b[i-1]),.06,"#555555")});
+    if(sol)p.z.forEach((z,i)=>{for(let k=p.b[i];k<z;k++)mauerstein(G,ox+i+.5,Y(k)-.5,i+k)});
+    if(m)p.w.forEach((w,j)=>{const x=j?ox+n:ox-m;G.re(x,Y(w),m,w,{f:"#8f8f8f",s:INK,w:.05});for(let k=1;k<w;k++)G.ln(x,Y(k),x+m,Y(k),.03,INK)});
+    p.bo.forEach((k,i)=>k!=null&&kahn(G,ox+i+.5,Y(k+1)+.1));
+    G.ln(ox-m-.02,B,ox+n+m+.02,B,.11,INK);
+    for(const i of p.d){G.re(ox+i+.2,B-.07,.6,.26,{f:WHITE,s:INK,w:.05});for(const d of[.35,.5,.65])G.ln(ox+i+d,B-.03,ox+i+d,B+.15,.045,INK)}
+    if(p.pur)return;
+    const c1=fb("#7a5a30",INK),c2=fb("#2b62a0",INK),z=(x,y,v,c)=>G.tx(x,y,v==null?"?":String(v),.5,{b:1,c:v==null?"#777777":c}),xl=.44,xr=ox+n+m+.46;
+    mauerstein(G,xl,.34,0,.5);if(p.su)tropf(G,xl+.52,.36,.9);else tropf(G,xr,.36,1.1);
+    for(let k=0;k<h;k++){const y=Y(k)-.5;if(p.su)z(xl,y,p.su[k],INK);else{z(xl,y,p.st[k],c1);z(xr,y,p.wa[k],c2)}}
+    p.co.forEach((v,i)=>v!=null&&z(ox+i+.5,B+.6,v,c2))}},
+jishaku:{n:"Magnete",c:8,li:v=>.86,
+  sz:v=>all4(6,8,10,12),
+  foot:(v,s)=>v==="ladung"?[s+.96,s+.92]:[s+1.72+(v==="waben"?.5:0),(v==="waben"?(s-1)*.866+1:s)+1.64],
+  // t: the other end of every tile; the examples leave out keys named g
+  gen(v,s,lv,r){const q=eng("jishaku").gen(v,s,lv,r);if(!q)return null;const{g,k,...o}=q;return{...o,t:g}},
+  ziel:$t("Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen."),
+  schritte:[[$t("Magnete"),$t("Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.")],[$t("Zahlen"),$t("Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.")],[$t("Gleiche Pole"),$t("Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.")]],
+  tipp:$t("Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol."),
+  draw(G,p,sol){const q=eng("jishaku").open({...p,g:p.t}),n=p.n,hx=p.mode==="waben",rl=p.mode==="randlos",one=p.mode==="ladung",ox=.86,oy=.82,W=n+(hx?.5:0),H=hx?(n-1)*.866+1:n,mi=c=>{const x=c%n,y=c/n|0;return hx?[ox+x+.5+(y%2?.5:0),oy+y*.866+.5]:[ox+x+.5,oy+y+.5]};
+    if(hx)for(let x=0;x<n;x+=2)G.po([...Array.from({length:n},(_,y)=>[mi(y*n+x)[0]-.5,mi(y*n+x)[1]]),...Array.from({length:n},(_,i)=>{const y=n-1-i;return[mi(y*n+x)[0]+.5,mi(y*n+x)[1]]})],{f:fb("#e6edf5","#e6e6e6")});
+    else G.re(ox,oy,n,n,{s:"#8b8b8b",w:.035,d:rl?[.16,.12]:0});
+    const T=[];p.t.forEach((e,c)=>{if(e<c)return;const[a,b]=mi(c),[x,y]=mi(e);let dx=x-a,dy=y-b;if(rl){if(dx>2)dx=-1;if(dy>2)dy=-1}T.push([c,e,a,b,dx,dy])});
+    const alle=()=>{for(const[c,e,a,b,dx,dy]of T){const v=sol||q.fix.has(c)?p.z[c]:null,f={fest:q.fix.has(c),hx};magnet(G,a,b,dx,dy,v,f);if(rl&&(dx<0||dy<0))magnet(G,a-dx*n,b-dy*n,dx,dy,v,f)}};
+    rl?G.clip(ox,oy,n,n,alle):alle();
+    p.t.forEach((e,c)=>{if(e===-1)mutterE(G,...mi(c))});
+    const z=(x,y,t,hid,b)=>G.tx(x,y,hid?"?":t,one?.44:.5,{b:1,c:hid?"#777777":b===1?fb("#8a5f08",INK):b===2?fb("#2b62a0",INK):INK});
+    q.L.forEach(l=>{const[x0,y0]=mi(l.c[0]),[x1,y1]=mi(l.c[n-1]),r=l.k==="r";if(one)z(r?ox-.46:x0,r?y0:oy-.42,(l.d>0?"+":l.d<0?"−":"")+Math.abs(l.d),0,0);else{z(r?ox-.44:x0,r?y0:oy-.42,String(l.p),l.hp,1);z(r?ox+W+.44:x1,r?y0:oy+H+.42,String(l.m),l.hm,2)}});
+    if(!one){pol(G,ox-.44,oy-.42,1,.62);pol(G,ox+W+.44,oy+H+.42,2,.62)}}},
 naname:{n:"Schräglage",c:8.4,li:v=>.3,
   sz:v=>v==="rauten"?all4([3,3],[4,5],[5,7],[6,9]):all4([5,5],[7,7],[8,10],[10,13]),
   foot:(v,s)=>v==="rauten"?[(s[0]+.5)*1.36,((s[1]-1)*S3/2+1.1547+.5)*1.36]:[s[0]+.6,s[1]+.6],
