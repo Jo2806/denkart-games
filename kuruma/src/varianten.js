@@ -63,9 +63,11 @@ function scooter(c,o){let s="";const H=hc();if(!o.mini)s+=EL(.04*o.sx,.04*o.sy,.
  s+=P_("M-.35 0Q-.34 -.145 -.18 -.15L.02 -.125Q.1 -.115 .16 -.18Q.31 -.15 .34 0Q.31 .15 .16 .18Q.1 .115 .02 .125L-.18 .15Q-.34 .145 -.35 0Z",'fill="'+c+'" '+(H?'stroke="#000" stroke-width=".03"':""));
  s+=RR(-.27,-.085,.27,.17,.085,'fill="#2a2320"')+P_("M.16 -.25Q.2 -.1 .2 0Q.2 .1 .16 .25",'fill="none" stroke="'+(H?"#000":lt()?"#6d7078":"#c9cbd0")+'" stroke-width=".04" stroke-linecap="round"')+EL(.3,0,.035,.05,'fill="'+(H?"#000":"#fff1c4")+'"');
  return s}
-// Exit, to the right of a cell with its middle at 0,0: golden glow in the opening and an arrow. gid: gradient (GLOW), hh: half height, shut: barrier down
-const GLOW=id=>'<linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--gold)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient>';
-const gate=(gid,hh,m,shut)=>RR(.08,-hh,m?.84:.98,2*hh,.1,'fill="url(#'+gid+')"'+(shut?' opacity=".4"':""))+(shut?"":P_(m?"M.6 -.17L.77 0L.6 .17":"M.7 -.15L.85 0L.7 .15",'fill="none" stroke="var(--gold)" stroke-width="'+(m?.09:.06)+'" stroke-linecap="round" stroke-linejoin="round"'));
+// Exit, to the right of a cell with its middle at 0,0: a road through the pavement with a golden glow, a golden centre line and an arrow.
+// gid: gradient (GLOW), hh: half width of the road, shut: barrier down
+const GLOW=id=>'<linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--gold)" stop-opacity=".5"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient>';
+const gate=(gid,hh,m,shut)=>{const e=m?.86:.9,G=(d,w)=>P_(d,'fill="none" stroke="var(--gold)" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"');
+  return RR(.42,-hh,e-.42,2*hh,0,'fill="var(--flo)"')+P_(`M.56 ${-hh}H${e}M.56 ${hh}H${e}`,'stroke="var(--wal)" stroke-width="'+(m?.06:.03)+'" stroke-linecap="round"')+RR(.08,-hh+.06,m?.84:.98,2*hh-.12,.08,'fill="url(#'+gid+')"'+(shut?' opacity=".4"':""))+(shut?"":m?G("M.58 -.17L.75 0L.58 .17",.09):G("M.19 0H.32M.47 0H.6",.05)+G("M.75 -.14L.89 0L.75 .14",.06))};
 const TONE=[0,2,1,4,3,5,6].map(i=>"var(--k"+i+")"),PADB=.56,PADM=.42;
 const wOf=(p,pd=PADB)=>view(p).x1-view(p).x0+2*pd,hOf=(p,pd=PADB)=>view(p).y1-view(p).y0+2*pd;
 let svgN=0;
@@ -76,25 +78,34 @@ function boardSVG(p,st,opt){opt=opt||{};const w=view(p),g=w.g,hex=p.hex,K=g.K,m=
   const S=AP.spots(p,w.T,st),Q=opt.X||posOf(p,st),op=opt.open!==undefined?opt.open:AP.open(g,p,w.T,st);let s="";
   s+='<defs>'+GLOW(id)+'</defs>';
   // Ground with marks between the places, wall around it, open at the exits
-  const ex=w.ex.filter(Boolean),isEx=(c,d)=>ex.some(([a,b])=>a===c&&b===d);let wall="";
+  const ex=w.ex.filter(Boolean),isEx=(c,d)=>ex.some(([a,b])=>a===c&&b===d);let rim,seams="";
   if(hex){const hx=(c,r)=>"M"+[0,1,2,3,4,5].map(k=>{const q=Math.PI/3*k+Math.PI/6;return f3(X(c)+r*Math.cos(q))+" "+f3(Y(c)+r*Math.sin(q))}).join("L")+"Z",r=1/Math.sqrt(3);let a="",b="";
-    for(let c=0;c<g.n;c++){a+=hx(c,r+.01);b+=hx(c,r*.93);for(let d=0;d<6;d++)if(g.nb[c][d]<0&&!isEx(c,d)){const q=Math.PI/3*d-Math.PI/6,q2=q+Math.PI/3,e=r+.06;const A1=[X(c)+e*Math.cos(q),Y(c)+e*Math.sin(q)],B1=[X(c)+e*Math.cos(q2),Y(c)+e*Math.sin(q2)],u=[(B1[0]-A1[0])/e*.06,(B1[1]-A1[1])/e*.06],i1=g.nb[c][(d+5)%6]>=0?1:0,i2=g.nb[c][(d+1)%6]>=0?1:0; // inner corners: a bit shorter, so that the lines don't cross
-      wall+=`M${f3(A1[0]+i1*u[0])} ${f3(A1[1]+i1*u[1])}L${f3(B1[0]-i2*u[0])} ${f3(B1[1]-i2*u[1])}`}}
+    for(let c=0;c<g.n;c++){a+=hx(c,r+.05);b+=hx(c,r*.93)}
+    // Once round the outline from wall to wall: next wall of the same cell (outer corner) or of the neighbour (inner corner). o: distance from the cells
+    const isW=(c,d)=>g.nb[c][d]<0,nx=(c,d)=>{const e=(d+1)%6;return isW(c,e)?[c,e,0]:[g.nb[c][e],(d+5)%6,1]},L=[];let c0=0;while(!g.nb[c0].some(x=>x<0))c0++;let cd=[c0,g.nb[c0].findIndex(x=>x<0)];const k0=cd.join();do{const n=nx(...cd);L.push([...cd,n[2]]);cd=[n[0],n[1]]}while(cd.join()!==k0);
+    const f=L.findIndex(q=>isEx(q[0],q[1])),R=L.slice(f+1).concat(L.slice(0,f+1)),pt=([c,d,inn],o)=>{const q=Math.PI/3*d+Math.PI/6,e=r+o/.866,q0=q-Math.PI/3,k=inn?2*o*.57735/e:0,B=[X(c)+e*Math.cos(q),Y(c)+e*Math.sin(q)],A=[X(c)+e*Math.cos(q0),Y(c)+e*Math.sin(q0)];return[B[0]+(A[0]-B[0])*k,B[1]+(A[1]-B[1])*k]};
+    rim=o=>{let d="",z=pt(R[R.length-1],o),on=0;for(const q of R){const e=pt(q,o);if(isEx(q[0],q[1]))on=0;else{d+=(on?"L":"M"+z.map(f3).join(" ")+"L")+e.map(f3).join(" ");on=1}z=e}return d};
+    seams=L.map(([c,d])=>{if(isEx(c,d))return"";const[ux,uy]=A(d),x=X(c)+ux*.5,y=Y(c)+uy*.5;return`M${f3(x+ux*.05)} ${f3(y+uy*.05)}L${f3(x+ux*.35)} ${f3(y+uy*.35)}`}).join("")+L.map((q,i)=>{const n=L[(i+1)%L.length];if(isEx(q[0],q[1])||isEx(n[0],n[1]))return"";const a=pt(q,.05),b=pt(q,.35);return`M${a.map(f3).join(" ")}L${b.map(f3).join(" ")}`}).join("");
     s+=P_(a,'fill="'+flo+'"')+P_(b,'fill="none" stroke="var(--mrk)" stroke-width="'+(m?.03:.018)+'" stroke-linejoin="round" opacity=".75"')}
-  else{ // Frame with slanted corners; next to an exit the corner is nearly square, so that the opening keeps its width
-    const a=-.61,b=p.W-.39,e=p.H-.39,near=(d,k)=>ex.some(q=>q[1]===d&&g.xy[q[0]][d&1?0:1]===k),cu=(d1,k1,d2,k2)=>near(d1,k1)||near(d2,k2)?.08:.26,X1=p.W-1,Y1=p.H-1,tl=cu(3,0,2,0),tr=cu(3,X1,0,0),br=cu(1,X1,0,Y1),bl=cu(1,0,2,Y1);
-    s+=P_(`M${f3(a+tl)} ${a}H${f3(b-tr)}L${f3(b)} ${f3(a+tr)}V${f3(e-br)}L${f3(b-br)} ${f3(e)}H${f3(a+bl)}L${a} ${f3(e-bl)}V${f3(a+tl)}Z`,'fill="'+flo+'"');
+  else{s+=RR(-.56,-.56,p.W+.12,p.H+.12,.16,'fill="'+flo+'"');
     let q="";for(let y=1;y<p.H;y++)for(let x=1;x<p.W;x++)q+=`M${x-.57} ${y-.5}h.14M${x-.5} ${y-.57}v.14`;for(let y=1;y<p.H;y++)q+=`M-.5 ${y-.5}h.1M${p.W-.5} ${y-.5}h-.1`;for(let x=1;x<p.W;x++)q+=`M${x-.5} -.5v.1M${x-.5} ${p.H-.5}v-.1`;s+=P_(q,'fill="none" stroke="var(--mrk)" stroke-width="'+(m?.04:.026)+'" stroke-linecap="round"');
-    const G=(d,lo,hi,mk)=>{const cs=ex.filter(q=>q[1]===d).map(q=>g.xy[q[0]][d&1?0:1]).sort((x,y)=>x-y);let p0=lo;for(const k of cs){wall+=mk(p0,k-.5);p0=k+.5}wall+=mk(p0,hi)};
-    G(3,a+tl,b-tr,(x,y)=>x<y?`M${f3(x)} ${a}H${f3(y)}`:"");G(1,a+bl,b-br,(x,y)=>x<y?`M${f3(x)} ${f3(e)}H${f3(y)}`:"");G(2,a+tl,e-bl,(x,y)=>x<y?`M${a} ${f3(x)}V${f3(y)}`:"");G(0,a+tr,e-br,(x,y)=>x<y?`M${f3(b)} ${f3(x)}V${f3(y)}`:"");
-    wall+=`M${a} ${f3(a+tl)}L${f3(a+tl)} ${a}M${f3(b-tr)} ${a}L${f3(b)} ${f3(a+tr)}M${f3(b)} ${f3(e-br)}L${f3(b-br)} ${f3(e)}M${f3(a+bl)} ${f3(e)}L${a} ${f3(e-bl)}`}
+    // Outline at the distance o from the cells, open at the exits. The corner next to an exit is tighter, so that the road keeps its width
+    const exs=d=>ex.filter(q=>q[1]===d).map(q=>g.xy[q[0]][d&1?0:1]).sort((x,y)=>x-y),near=(d,k)=>exs(d).includes(k),X1=p.W-1,Y1=p.H-1,cn=[near(3,0)||near(2,0),near(3,X1)||near(0,0),near(1,X1)||near(0,Y1),near(1,0)||near(2,Y1)];
+    rim=o=>{const a=-.5-o,b=p.W-.5+o,e=p.H-.5+o,R=cn.map(k=>k?Math.max(.03,o-.06):o+.16);let w="";
+      const side=(d,lo,hi,mk)=>{let p0=lo;for(const k of exs(d)){if(k-.5>p0)w+=mk(p0,k-.5);p0=k+.5}if(hi>p0)w+=mk(p0,hi)};
+      side(3,a+R[0],b-R[1],(x,y)=>`M${f3(x)} ${f3(a)}H${f3(y)}`);side(0,a+R[1],e-R[2],(x,y)=>`M${f3(b)} ${f3(x)}V${f3(y)}`);side(1,a+R[3],b-R[2],(x,y)=>`M${f3(x)} ${f3(e)}H${f3(y)}`);side(2,a+R[0],e-R[3],(x,y)=>`M${f3(a)} ${f3(x)}V${f3(y)}`);
+      return w+`M${f3(a)} ${f3(a+R[0]+.01)}V${f3(a+R[0])}Q${f3(a)} ${f3(a)} ${f3(a+R[0])} ${f3(a)}h.01M${f3(b-R[1]-.01)} ${f3(a)}h.01Q${f3(b)} ${f3(a)} ${f3(b)} ${f3(a+R[1])}v.01M${f3(b)} ${f3(e-R[2]-.01)}v.01Q${f3(b)} ${f3(e)} ${f3(b-R[2])} ${f3(e)}h-.01M${f3(a+R[3]+.01)} ${f3(e)}h-.01Q${f3(a)} ${f3(e)} ${f3(a)} ${f3(e-R[3])}v-.01`};
+    const sm=(d,n,mk)=>{for(let i=0;i<=2*n;i++){const x=i/2-.5;if(!exs(d).some(k=>Math.abs(x-k)<.51))seams+=mk(x)}},b=p.W-.5,e=p.H-.5;
+    sm(3,p.W,x=>`M${x} -.55V-.85`);sm(1,p.W,x=>`M${x} ${e+.05}V${e+.35}`);sm(2,p.H,x=>`M-.55 ${x}H-.85`);sm(0,p.H,x=>`M${b+.05} ${x}H${b+.35}`)}
+  // Pavement of light slabs around the car park, a fine line along its inner edge
+  const pave=P_(rim(.2),'fill="none" stroke="'+(hc()?"#8d8d8d":mixC("var(--wal)",45,flo))+'" stroke-width=".26" stroke-linejoin="round"')+(m?"":P_(seams,'stroke="'+flo+'" stroke-width=".03"'))+P_(rim(.06),'fill="none" stroke="var(--wal)" stroke-width="'+(m?.06:.03)+'" stroke-linejoin="round"');
   const at=([c,d],h)=>'<g transform="translate('+f3(X(c))+" "+f3(Y(c))+") rotate("+ang(d)+')">'+h+"</g>";
-  for(const e of ex)s+=at(e,gate(id,hex?.27:.42,m,p.plate&&!op));
+  s+=pave;for(const e of ex)s+=at(e,gate(id,hex?.27:.5,m,p.plate&&!op));
   // Switch in the floor, pillars
   if(p.plate)for(const c of p.plate){const k=op?"var(--swg)":"var(--sw)",sw=m?.07:.04;s+=RR(X(c)-.4,Y(c)-.4,.8,.8,.14,'fill="'+mixC(k,12,flo)+'" stroke="'+k+'" stroke-width="'+sw+'"')+EL(X(c),Y(c),.2,.2,'fill="none" stroke="'+k+'" stroke-width="'+sw+'"')+EL(X(c),Y(c),.08,.08,'fill="'+k+'"')}
   const ps=hc()?"#000":lt()?"#8b8e97":"#73757d";
   for(const c of p.pil||[])s+=RR(X(c)-.37,Y(c)-.37,.74,.74,.1,'fill="'+(hc()?"#bbb":lt()?"#c9cbd2":"#3c3e44")+'" stroke="'+ps+'" stroke-width=".03"')+P_([0,1,2,3,4].map(i=>{const k=.13*i+.05;return`M${f3(X(c)-.3)} ${f3(Y(c)-.3+k)}L${f3(X(c)-.3+k)} ${f3(Y(c)-.3)}`}).join("")+[1,2,3,4].map(i=>{const k=.13*i-.08;return`M${f3(X(c)+.3)} ${f3(Y(c)-.3+k)}L${f3(X(c)-.3+k)} ${f3(Y(c)+.3)}`}).join(""),'stroke="'+ps+'" stroke-width=".022" opacity=".6"');
-  s+=P_(wall,'fill="none" stroke="var(--wal)" stroke-width="'+(m?.1:.06)+'" stroke-linecap="round"');
+
   // Vehicles. The outer group is moved while dragging (see shift())
   const pk=opt.pick!=null&&opt.pick>=0?w.T[opt.pick].v:[],hi=opt.hin!=null&&opt.hin>=0?w.T[opt.hin].v:[];
   const chv=(c,a)=>P_("M-.3 -.16L-.14 0L-.3 .16M-.07 -.16L.09 0L-.07 .16",'fill="none" stroke="'+c+'" stroke-width="'+a+'" stroke-linecap="round" stroke-linejoin="round"'),one=m=>chv("#0c0d0e",m?.17:.13)+chv("#fff",m?.1:.065);
