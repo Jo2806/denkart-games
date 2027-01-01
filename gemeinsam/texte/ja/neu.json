@@ -943,5 +943,7 @@
  "Drei neue Spiele zum Drucken": "印刷できる新しいゲーム3つ",
  "Auftrieb, Schräglage und Virenschutz kommen jetzt auch in deine Rätselbücher. Damit hast du 23 Spiele zur Auswahl.": "風船、ななめ、ウイルス対策もパズルブックに入れられるようになりました。全部で23種類のゲームから選べます。",
  "Spiele suchen": "ゲームを探す",
- "Die Lupe oben links findet Spiele und Spielvarianten nach Namen. Oder du tippst an, worauf du Lust hast, zum Beispiel Drehen oder Nie gespielt.": "左上の虫めがねで、ゲームやルールを名前で探せます。「回す」や「まだ遊んでいない」など、気分に合わせて選ぶこともできます。"
+ "Die Lupe oben links findet Spiele und Spielvarianten nach Namen. Oder du tippst an, worauf du Lust hast, zum Beispiel Drehen oder Nie gespielt.": "左上の虫めがねで、ゲームやルールを名前で探せます。「回す」や「まだ遊んでいない」など、気分に合わせて選ぶこともできます。",
+ "Eigene Statistik für Auftrieb": "風船だけの統計",
+ "Auftrieb und Wasserstand haben sich bisher eine Statistik geteilt. Jetzt zählt jedes Spiel für sich, und die bisherigen Zahlen sind aufgeteilt.": "これまで「風船」と「水槽」は同じ統計を使っていました。これからはゲームごとに数え、これまでの数字も分けました。"
 }

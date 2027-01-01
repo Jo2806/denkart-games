@@ -48,6 +48,8 @@ sc, pj = sc + (H / 'profil.css').read_text() + (H / 'auslastung.css').read_text(
 # "Meine Statistik" over all games: the letters before the keys of every game, read out of its SX
 pj = (H / 'gesamt.js').read_text().replace('/*__SX__*/{}', json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':'))) + '  ' + (H / 'geraete.js').read_text() + '  ' + pj
 # The part of "Meine Geräte" that a game needs to send a solved puzzle at once
+_p = [re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES]
+assert len(set(_p)) == len(_p), ('two games share their keys', [x for x in _p if _p.count(x) > 1])  # as Auftrieb and Wasserstand did until 2027-01-01
 SXS = 'const SXP=' + json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':')) + ';\n'
 gj = re.sub(r'    // <only the start page>\n.*?(?:    // </only the start page>\n|\Z)', '', (H / 'geraete.js').read_text(), flags=re.S)
 gj = '  ' + SXS + '  ' + gj.replace('const GV=(()=>', '(()=>', 1) + (H / 'geraete-spiel.js').read_text()
