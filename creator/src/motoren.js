@@ -2607,7 +2607,7 @@ function extra(p,D){let ch=0;for(const f of p.fe){let a=0;const o=[];for(const q
 function cnt(p,D,l){let ch=0;
  if(p.m==="ladung"){let lo=0,hi=0;const u=l.un.filter(a=>a.length===1&&p.pt[a[0]]>=0).map(a=>a[0]);const f=c=>[D[c]&2?-1:D[c]&4?0:1,D[c]&1?1:D[c]&4?0:-1];for(const c of u){const[a,b]=f(c);lo+=a;hi+=b}if(lo>l.d||hi<l.d)return-1;if(lo===hi)return 0;const B=v=>v<0?2:v?1:4;if(lo===l.d||hi===l.d)for(const c of u){const[a,b]=f(c),t=B(lo===l.d?a:b);if(D[c]!==t){if(!rs(p,D,c,t))return-1;ch=1}}return ch}
  for(const[b,s,h]of[[1,l.p,l.hp],[2,l.m,l.hm]]){if(h)continue;let a=0;const o=[];for(const u of l.un){const can=u.some(c=>D[c]&b),sure=u.length===2?!(D[u[0]]&4):D[u[0]]===b;if(sure)a++;else if(can)o.push(u)}if(a>s||a+o.length<s)return-1;if(!o.length)continue;if(a===s){for(const u of o)if(!rs(p,D,u[0],u.length===2?4:7^b))return-1;ch=1}else if(a+o.length===s){for(const u of o)if(!rs(p,D,u[0],u.length===2?3:b))return-1;ch=1}}
- if(!ch&&!l.hp&&!l.hm){const s=p.n-l.p-l.m;let a=0;const o=[];for(const c of l.c){if(D[c]===4)a++;else if(D[c]&4)o.push(c)}if(a>s||a+o.length<s)return-1;if(o.length&&(a===s||a+o.length===s)){for(const c of o)if(D[c]&4&&D[c]!==4)if(!rs(p,D,c,a===s?3:4))return-1;ch=1}}
+ if(!ch&&!p.soft&&!l.hp&&!l.hm){const s=p.n-l.p-l.m;let a=0;const o=[];for(const c of l.c){if(D[c]===4)a++;else if(D[c]&4)o.push(c)}if(a>s||a+o.length<s)return-1;if(o.length&&(a===s||a+o.length===s)){for(const c of o)if(D[c]&4&&D[c]!==4)if(!rs(p,D,c,a===s?3:4))return-1;ch=1}}
  return ch}
 // All fillings of one line at once. State: the last two cells (0 plus, 1 minus, 2 empty each), pluses, minuses, as one number; in Ladung only their difference
 const BIT=[1,2,4],SWI=[1,0,2],S0=9*169,LA=Array.from({length:13},()=>new Uint8Array(S0));
@@ -2630,8 +2630,8 @@ function solve(p,max=3,mx=1e9,st,stop,dq=[0,1]){const D=start(p),h=[0,0,0,0];for
   if(max>1)for(const l of p.L){ops++;const r=scan(p,D,l);if(r<0)return null;if(r){h[2]++;continue a}}
   if(max>2&&left(p,D)<=mx)for(const dp of dq)for(let c=0;c<p.N;c++){if(p.pt[c]<0||p.pt[c]<c)continue;for(const v of[1,2,4])if(D[c]&v&&D[c]!==v){const E=D.slice();ops++;if(rs(p,E,c,v)&&prop(p,E,dp))continue;if(!rs(p,D,c,7^v))return null;h[3]++;continue a}}break}
  return{D,h,left:left(p,D)}}
-// How long the thread of a puzzle is that only needs counting: in every round all lines are read at once. Few rounds = much to do at the same time. 99: counting is not enough
-function rounds(p){const D=start(p);for(let c=0;c<p.N;c++)if(D[c]!==7&&!flush(p,D,[c]))return 99;for(let k=0;k<99;k++){if(!left(p,D))return k;const E=D.slice(),F=D.slice();if(extra(p,F)>0)F.forEach((v,i)=>E[i]&=v);for(const l of p.L){const G=D.slice();if(cnt(p,G,l)>0)G.forEach((v,i)=>E[i]&=v)}if(E.every((v,i)=>v===D[i]))return 99;D.set(E);for(let c=0;c<p.N;c++)if((D[c]===1||D[c]===2)&&!flush(p,D,[c]))return 99}return 99}
+// How long the thread of a puzzle is that only needs counting: in every round all lines are read at once. Few rounds = much to do at the same time. Every round with less than two places to go on counts twice. 99: counting is not enough
+function rounds(p){const D=start(p);let w=0;for(let c=0;c<p.N;c++)if(D[c]!==7&&!flush(p,D,[c]))return 99;for(let k=0;k<99;k++){const o=left(p,D);if(!o)return k+w;const E=D.slice(),F=D.slice();let m=0;if(extra(p,F)>0){F.forEach((v,i)=>E[i]&=v);m++}for(const l of p.L){const G=D.slice();if(cnt(p,G,l)>0){G.forEach((v,i)=>E[i]&=v);m++}}if(!m)return 99;if(m<2&&o>6)w++;D.set(E);for(let c=0;c<p.N;c++)if((D[c]===1||D[c]===2)&&!flush(p,D,[c]))return 99}return 99}
 function pairing(m,n,R,X){const N=n*n,pt=Array(N).fill(null),free=Array(N).fill(true);for(const c of X.iron||[]){pt[c]=-1;free[c]=false}
  if(m==="lang")for(let g=0,k=0;k<2*Math.round(N/16)&&g<900;g++){const c=R()*N|0,h=R()<.5,d=h?1:n;if(h?c%n>n-3:c>=N-2*n)continue;const q=[c,c+d,c+2*d];if(q.some(x=>!free[x]))continue;q.forEach(x=>free[x]=false);pt[c]=q[2];pt[q[2]]=c;pt[q[1]]=-2;k++}
  // random matching with augmenting paths (every board can be 2-coloured except waben: there simple random trying)
@@ -2643,21 +2643,21 @@ function pairing(m,n,R,X){const N=n*n,pt=Array(N).fill(null),free=Array(N).fill(
 function turn(p,c){const{pt,n}=p,x=c%n;if(x===n-1||c>=n*n-n)return null;const a=c,b=c+1,d=c+n,e=d+1;if(pt[a]===b&&pt[d]===e){pt[a]=d;pt[d]=a;pt[b]=e;pt[e]=b;return[a,b,d,e]}if(pt[a]===d&&pt[b]===e){pt[a]=b;pt[b]=a;pt[d]=e;pt[e]=d;return[a,b,d,e]}return null}
 const fits=(p,s,c,v)=>v===4||p.ad[c].every(q=>s[q]!==v||q===p.pt[c])&&p.ad[p.pt[c]].every(q=>s[q]!==sw(v)||q===c);
 const good=(p,s)=>{for(const f of p.fe)if(p.nb[f].filter(q=>s[q]<4).length!==1)return false;if(p.m==="kette"){const a=[];s.forEach((v,i)=>v<4&&a.push(i));const S=new Set([a[0]]),Q=[a[0]];while(Q.length)for(const q of p.nb[Q.pop()])if(s[q]<4&&!S.has(q)){S.add(q);Q.push(q)}if(S.size!==a.length)return false}return true};
-// Ladung: magnets that are there from the start, by size and level. WG, WO: work for one attempt
-const MX={6:1,8:1,10:1,12:.8},GIV={6:[2,2,1],8:[3,3,2],10:[5,5,4],12:[9,9,8]},WG={6:600,8:1200,10:2000,12:2600},WO={6:2e4,8:4e4,10:8e4,12:12e4};
+// Magnets that are there from the start, by size and level (Jo, 2027-01-01: much easier in Leicht); GIL: in Ladung. WG, WO: work for one attempt
+const MX={6:1,8:1,10:1,12:.8},GIV={6:[4,2,1],8:[8,4,2],10:[12,6,3],12:[18,9,5]},GIL={6:[4,2,1],8:[7,4,3],10:[11,6,5],12:[16,10,9]},WG={6:600,8:1200,10:2000,12:2600},WO={6:2e4,8:4e4,10:8e4,12:12e4};
 // Ladung, hard: trying and failing hardly ever settles anything there, so hard means few magnets given and this many steps with all fillings of a line
 const WL=3,HL={6:3,8:4,10:4,12:4};
-// How hard a level may be at most (Jo, 2027-01-01: a bit easier). RD: rounds of counting in Leicht, LM: steps with a whole line in Mittel and Schwer, TR: tries in Schwer
-const RD={6:3,8:5,10:6,12:7},LM={6:[2,3],8:[3,6],10:[4,8],12:[5,11]},TR={6:1,8:2,10:2,12:3};
+// How hard a level may be at most (Jo, 2027-01-01). RD: rounds of counting in Leicht, where only the two plain ways of counting are needed (p.soft), LM: steps with a whole line in Mittel and Schwer, TR: tries in Schwer
+const RD={6:3,8:4,10:5,12:6},LM={6:[1,2],8:[2,4],10:[3,6],12:[4,8]},TR={6:1,8:1,10:2,12:2};
 const DEN={classic:.62,verdeckt:.62,ladung:.6,lang:.6,eisen:.55,schraeg:.45,kette:.6,randlos:.62,waben:.5};
 function fill(p,R,dn){const T=p.pt.map((q,i)=>q>i?i:-1).filter(i=>i>=0);for(let t=0;t<60;t++){const s=Array(p.N).fill(4);if(p.m==="kette"){const c0=pick(T,R);s[c0]=1;s[p.pt[c0]]=2;for(let g=0,k=1;g<4000&&k<T.length*dn;g++){const c=pick(T,R);if(s[c]<4)continue;if(!p.nb[c].concat(p.nb[p.pt[c]]).some(q=>s[q]<4))continue;const v=R()<.5?1:2;if(fits(p,s,c,v)){s[c]=v;s[p.pt[c]]=sw(v);k++}}}
   else{for(const c of shuf(T.slice(),R)){if(R()>dn*1.25)continue;for(const v of R()<.5?[1,2]:[2,1])if(fits(p,s,c,v)){const iron=q=>p.nb[q].some(f=>p.pt[f]===-1&&p.nb[f].some(z=>s[z]<4));if(p.fe.length&&(iron(c)||iron(p.pt[c])||p.nb[c].some(f=>p.pt[f]===-1&&p.nb[p.pt[c]].includes(f))))continue;s[c]=v;s[p.pt[c]]=sw(v);break}}}
   if(good(p,s))return s}return null}
 function attempt(m,n,R,o={}){const N=n*n,X={},lv=o.lv||1;if(m==="eisen"){const k=2*Math.round(N/24),A=[0,0];X.iron=[];for(let g=0;g<999&&X.iron.length<k;g++){const c=R()*N|0,q=(c%n+(c/n|0))%2;if(A[q]>=k/2||X.iron.includes(c)||X.iron.some(d=>Math.abs(d%n-c%n)+Math.abs((d/n|0)-(c/n|0))<3))continue;A[q]++;X.iron.push(c)}if(X.iron.length<k)return null}
- const pt=pairing(m,n,R,X);if(!pt)return null;let p=mk(m,n,pt,X);const dn=(o.dn||DEN[m])*(.92+R()*.16);let s=fill(p,R,dn);if(!s)return null;if(m==="ladung")X.fix=shuf(pt.map((q,i)=>q>i&&s[i]<4?i:-1).filter(i=>i>=0),R).slice(0,GIV[n][lv-1]);const held=new Set((X.fix||[]).flatMap(c=>[c,pt[c]]));lines(p,s);
+ const pt=pairing(m,n,R,X);if(!pt)return null;let p=mk(m,n,pt,X);p.soft=lv===1;const dn=(o.dn||DEN[m])*(.92+R()*.16);let s=fill(p,R,dn);if(!s)return null;const mg=shuf(pt.map((q,i)=>q>i&&s[i]<4?i:-1).filter(i=>i>=0),R);/* never more than 45 % of the magnets */X.fix=mg.slice(0,Math.min(m==="ladung"?99:mg.length*.45|0,m==="eisen"&&n===6&&lv===3?0:Math.round((m==="ladung"?GIL:GIV)[n][lv-1]*(m==="lang"&&n>8&&lv<3?1.35:1))));const held=new Set((X.fix||[]).flatMap(c=>[c,pt[c]]));lines(p,s);
  if(m==="verdeckt")for(const l of p.L){const r=R();if(r<.3)l.hp=1;else if(r<.6)l.hm=1}
  const hid=p.L.map(l=>[l.hp,l.hm]),re=(q,s)=>{lines(q,s);q.L.forEach((l,i)=>[l.hp,l.hm]=hid[i])};
- /* few: where good puzzles are rare, a little more is allowed */const few=m==="lang"&&n>8||m==="eisen"&&(n===6||n===12)?1+(n>8):0,want=lv===2?{6:1,8:2,10:2,12:3}[n]:1,val=()=>{const L3=m==="ladung"&&lv===3,r=solve(p,L3?2:lv,N*(m==="ladung"?.5:n>6&&m==="verdeckt"?.3:MX[n]),null,null,[0]);over=0;if(!r)return 1e9;h3=r.h[L3?2:lv];if(r.left)return 100+r.left;if(m==="ladung"&&lv>1)return L3?Math.max(0,HL[n]-h3):Math.max(0,want-h3);over=lv===1?Math.max(0,rounds(p)-RD[n]-(m==="verdeckt"?2:m==="lang"?(n-6)/2:0)):Math.max(0,r.h[2]-LM[n][lv-2]-few)+(lv===3?2*Math.max(0,h3-TR[n]-few):0);return over+(lv===1?0:Math.max(0,want-h3))};let h3=0,over=0;
+ /* few: where good puzzles are rare, a little more is allowed */const few=m==="lang"&&(n>8||lv===3)||m==="eisen"&&(n===6||n===12)?1+(n>8):0,want=lv===2?{6:1,8:1,10:2,12:2}[n]:1,val=()=>{const L3=m==="ladung"&&lv===3,r=solve(p,L3?2:lv,N*(m==="ladung"?.5:n>6&&m==="verdeckt"?.3:MX[n]),null,null,[0]);over=0;if(!r)return 1e9;h3=r.h[L3?2:lv];if(r.left)return 100+r.left;if(m==="ladung"&&lv>1)return L3?Math.max(0,HL[n]-h3):Math.max(0,want-h3);over=lv===1?Math.max(0,rounds(p)-RD[n]-(m==="verdeckt"?1:m==="lang"?(n-6)/2:0)):Math.max(0,r.h[2]-LM[n][lv-2]-few)+(lv===3?2*Math.max(0,h3-TR[n]-few):0);return over+(lv===1?0:Math.max(0,want-h3))};let h3=0,over=0;
  let e=val(),T=pt.map((q,i)=>q>i?i:-1).filter(i=>i>=0),last=null;const dens=()=>s.filter(v=>v<4).length/(2*T.length);
  const o0=ops;let g=0;for(;e>0&&g<WG[n];g++){if(ops-o0>(m==="ladung"?WO[n]/[0,20,6,WL][lv]:WO[n]))break;const s0=s,pt0=p.pt.slice(),ov0=over;s=s.slice();let t;if(R()<.35&&m!=="waben"){{const c=R()*N|0;if(held.size&&[c,c+1,c+n,c+n+1].some(q=>held.has(q)))continue;t=turn(p,c)}if(!t)continue;t=[...new Set(t.map(c=>Math.min(c,p.pt[c])))]}else{const c=pick(T,R);t=[c];for(const q of shuf(p.nb[c].concat(p.nb[p.pt[c]]),R).slice(0,1+R()*2|0))if(p.pt[q]>=0)t.push(Math.min(q,p.pt[q]))}
   t=[...new Set(t)].filter(c=>!held.has(c));for(const c of t)s[c]=s[p.pt[c]]=4;for(const c of shuf(t,R)){if(R()<.3)continue;for(const v of R()<.5?[1,2]:[2,1])if(fits(p,s,c,v)){s[c]=v;s[p.pt[c]]=sw(v);break}}
@@ -2667,13 +2667,13 @@ function attempt(m,n,R,o={}){const N=n*n,X={},lv=o.lv||1;if(m==="eisen"){const k
   // hard: take away every given magnet that is not needed
   if(lv===3)for(const q of shuf(X.fix.slice(),R)){const f=X.fix;X.fix=f.filter(c=>c!==q);const r=solve(p,2);if(!r||r.left)X.fix=f}e=0}
  if(e>=100||over||e>=want)return null;const r=solve(p,lv,1e9,null,null,[0]);if(!r||r.left||(m==="ladung"&&lv===3?r.h[3]*3+r.h[2]<HL[n]:lv>1&&!r.h[lv]))return null;p.h=r.h;p.lv=lv;return p}
-// What the player enters in a cell: null open, 0 empty, 1 plus, 2 minus
+// What the player enters in a cell: null open, 0 empty, 1 plus, 2 minus, 3 a magnet whose direction is still open
 const pack=p=>({mode:p.m,n:p.n,g:p.pt,X:p.X,z:p.sol.map(v=>v===4?0:v),h:p.L.flatMap((l,i)=>l.hp?[2*i]:l.hm?[2*i+1]:[]),k:p.h});
 function build(q){const p=mk(q.mode,q.n,q.g,q.X||{});p.mode=q.mode;lines(p,q.z.map(v=>v||4));(q.h||[]).forEach(i=>p.L[i>>1][i&1?"hm":"hp"]=1);p.val=q.z.slice();p.fix=new Set((p.X.fix||[]).flatMap(c=>[c,p.pt[c]]));p.day=q.day;p.raw=q;return p}
 // Same seed, same puzzle: the search is limited by its work, not by a clock
 function gen(mode,n,lv,seed){const R=rng(seed),k={leicht:1,mittel:2,schwer:3}[lv];for(let t=0;t<6000;t++){const p=attempt(mode,n,R,{lv:k});if(p)return pack(p)}return null}
 // A pole of the next magnet that follows from the entries st. null: nothing found
-function next(p,st){let c=-1;solve(p,3,1e9,st,D=>(c=D.findIndex((v,i)=>v<3&&!(st[i]>0)))>=0);return c<0?null:c}
+function next(p,st){let c=-1;solve(p,3,1e9,st,D=>(c=D.findIndex((v,i)=>v<3&&st[i]!==1&&st[i]!==2))>=0);return c<0?null:c}
 return{rng,mk,lines,start,solve,rounds,attempt,good,shuf,pack,open:build,gen,next,get ops(){return ops}}},MG=MGF();
 return MG},
 bruecken:()=>{const ROOT={};const $t=(s,o)=>{s=s.replace(/##.*$/,'');for(const k in o||{})s=s.split('{'+k+'}').join(o[k]);return s};

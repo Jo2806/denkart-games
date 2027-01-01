@@ -17,15 +17,16 @@ const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const SZ={klein:{n:$t("Klein"),w:6},mittel:{n:$t("Mittel##Größe"),w:8},gross:{n:$t("Groß"),w:10},mega:{n:$t("Mega"),w:12}},SZK=["klein","mittel","gross","mega"];
 const szN=(m,z)=>SZ[z].w,szTx=(m,z)=>SZ[z].w+"×"+SZ[z].w,dimTx=p=>p.n+"×"+p.n;
 // ---- State ----
-// One value per cell: null open, 0 empty, 1 plus, 2 minus. Nuts and the middle of a long magnet are always null. p.val is the solution in the same form, there with 0
+// One value per cell: null open, 0 empty, 1 plus, 2 minus, 3 a magnet whose direction is still open (Jo, 2027-01-01), then at both ends. Nuts and the middle of a long magnet are always null. p.val is the solution in the same form, there with 0
 const st0=p=>{const s=Array(p.N).fill(null);p.fix.forEach(c=>s[c]=p.val[c]);return s};
 // The other end gets the other pole. v null: the tile is open again
 function put(p,s,c,v){s[c]=v;s[p.pt[c]]=v===1?2:v===2?1:v}
 // The end that stands for a cell in the middle of a long magnet
 const endOf=(p,c)=>p.pt[c]!==-2?c:p.pt[c-1]===c+1?c-1:c-p.n;
-// The numbers at the edge. i: number, l: line, b: 1 plus, 2 minus, 0 the difference (Ladung), s: side, g: shown, ok: reached, ov: too many, h: hidden
-function nums(p,val){const R=[],C=(l,b)=>l.c.reduce((a,c)=>a+(val[c]===b?1:0),0);p.L.forEach((l,i)=>{const r=l.k==="r";
-  if(p.m==="ladung"){const d=C(l,1)-C(l,2),all=l.c.every(c=>p.pt[c]<0||val[c]!=null);R.push({i:2*i,l,b:0,s:r?"l":"t",g:(l.d>0?"+":l.d<0?"−":"")+Math.abs(l.d),ok:all&&d===l.d,ov:all&&d!==l.d})}
+// The numbers at the edge. A magnet whose direction is open counts once where both its ends lie in the line.
+// i: number, l: line, b: 1 plus, 2 minus, 0 the difference (Ladung), s: side, g: shown, ok: reached, ov: too many, h: hidden
+function nums(p,val){const R=[],C=(l,b)=>l.c.reduce((a,c)=>a+(val[c]===b||val[c]===3&&c<p.pt[c]&&l.c.includes(p.pt[c])?1:0),0);p.L.forEach((l,i)=>{const r=l.k==="r";
+  if(p.m==="ladung"){const d=C(l,1)-C(l,2),all=l.c.every(c=>p.pt[c]<0||val[c]!=null&&(val[c]!==3||l.c.includes(p.pt[c])));R.push({i:2*i,l,b:0,s:r?"l":"t",g:(l.d>0?"+":l.d<0?"−":"")+Math.abs(l.d),ok:all&&d===l.d,ov:all&&d!==l.d})}
   else for(const b of[1,2]){const h=b===1?l.hp:l.hm,g=b===1?l.p:l.m,k=C(l,b);R.push({i:2*i+b-1,l,b,s:b===1?r?"l":"t":r?"r":"b",g,h:!!h,ok:!h&&k===g,ov:!h&&k>g})}});return R}
 // Equal poles that touch
 const clash=(p,val)=>{const S=new Set();for(let c=0;c<p.N;c++)if(val[c]===1||val[c]===2)for(const q of p.ad[c])if(val[q]===val[c]&&q!==c)S.add(c);return S};
@@ -44,17 +45,20 @@ function edgeOf(p,o){const g=p.g0||(p.g0=geo(p)),c=o.l.c,[x0,y0]=mid(p,c[0],g),[
 // The tiles: c and q = both ends, c plus-side first in reading order, a b middle of c, dx dy way to q, d its length
 function tilesOf(p){if(p.T)return p.T;const g={ox:0,oy:0},T=[];for(let c=0;c<p.N;c++){const q=p.pt[c];if(q<c)continue;const[a,b]=mid(p,c,g),[x,y]=mid(p,q,g);let dx=x-a,dy=y-b;if(p.m==="randlos"){if(Math.abs(dx)>2)dx=-1;if(Math.abs(dy)>2)dy=-1}T.push({c,q,a,b,dx,dy,d:Math.round(Math.hypot(dx,dy)*1000)/1000,two:Math.abs(x-a-dx)>.1||Math.abs(y-b-dy)>.1,x2:x-dx,y2:y-dy})}return p.T=T}
 const sign=(x,y,v,c,k=1,w=.085)=>'<path d="M'+wf(x-.15*k)+" "+wf(y)+"h"+wf(.3*k)+(v===1?"M"+wf(x)+" "+wf(y-.15*k)+"v"+wf(.3*k):"")+'" stroke="'+c+'" stroke-width="'+wf(w*k)+'" stroke-linecap="round" fill="none"/>';
-// Gradients: the light always comes from above left, whatever the direction of the magnet
+// Gradients run only across the magnet, from the side nearer to above left. So both halves are equally light where they meet and look like one piece of metal (Jo, 2027-01-01)
 const GC={p:"p",m:"m",i:"i"},ang=(dx,dy)=>Math.round(Math.atan2(dy,dx)*180/Math.PI);
 let uidN=0;
-function defs(id,A){let s="";for(const a of A){const r=-a*Math.PI/180,x=-.16*Math.cos(r)+.42*Math.sin(r),y=-.16*Math.sin(r)-.42*Math.cos(r);for(const k in GC)s+='<linearGradient id="'+id+k+a+'" gradientUnits="userSpaceOnUse" x1="'+wf(x)+'" y1="'+wf(y)+'" x2="'+wf(-x)+'" y2="'+wf(-y)+'"><stop offset="0" stop-color="var(--c-'+k+'a)"/><stop offset=".42" stop-color="var(--c-'+k+'b)"/><stop offset="1" stop-color="var(--c-'+k+'c)"/></linearGradient>'}return s}
+function defs(id,A){let s="";for(const a of A){const r=a*Math.PI/180,x=0,y=.42*(Math.cos(r)*.9-Math.sin(r)*.44>0?-1:1);for(const k in GC)s+='<linearGradient id="'+id+k+a+'" gradientUnits="userSpaceOnUse" x1="'+wf(x)+'" y1="'+wf(y)+'" x2="'+wf(-x)+'" y2="'+wf(-y)+'"><stop offset="0" stop-color="var(--c-'+k+'a)"/><stop offset=".42" stop-color="var(--c-'+k+'b)"/><stop offset="1" stop-color="var(--c-'+k+'c)"/></linearGradient>'}return s}
 // A magnet in its own direction: plus at 0 0, minus at d 0. a: this direction in degrees
 function mag(id,a,d,o={}){const t=o.t||.39,r=o.r||.17,e=.41,L=d+2*e,c=d>1.5?.5:d/2,G=k=>'fill="url(#'+id+k+a+')"';
   const half=(f,x0,x1,l,q)=>'<path d="M'+wf(x0+(l?r:0))+" "+-t+"H"+wf(x1-(q?r:0))+(q?"a"+r+" "+r+" 0 0 1 "+r+" "+r+"V"+wf(t-r)+"a"+r+" "+r+" 0 0 1 "+-r+" "+r:"V"+t)+"H"+wf(x0+(l?r:0))+(l?"a"+r+" "+r+" 0 0 1 "+-r+" "+-r+"V"+wf(r-t)+"a"+r+" "+r+" 0 0 1 "+r+" "+-r:"V"+-t)+'Z" '+f+"/>";
   const box=(x,ex)=>'<rect x="'+wf(x-e)+'" y="'+wf(x-t)+'" width="'+wf(L-2*x)+'" height="'+wf(2*t-2*x)+'" rx="'+wf(Math.max(.05,r-x))+'" '+ex+"/>";
   // Shadow: three soft layers instead of a blur, which is slow with many magnets
   const sh=o.mini?"":'<g transform="rotate('+-a+')"><g transform="translate(.02 .055) rotate('+a+')">'+box(-.045,'fill="var(--mg-sh)" opacity=".28"')+box(-.02,'fill="var(--mg-sh)" opacity=".4"')+box(.01,'fill="var(--mg-sh)" opacity=".5"')+"</g></g>";
-  return sh+half(G("p"),-e,c,1,0)+(d>1.5?'<g transform="translate(1 0)">'+half(G("i"),-.5,.5,0,0)+"</g>":"")+'<g transform="translate('+wf(d)+' 0)">'+half(G("m"),c-d+(d>1.5?1:0),e,0,1)+"</g>"+'<path d="M'+wf(c)+" "+-t+"V"+t+(d>1.5?"M1.5 "+-t+"V"+t:"")+'" stroke="#000" stroke-width=".03" opacity=".45"/>'+(o.mini?"":box(.045,'fill="none" stroke="#fff" stroke-width=".022" opacity=".3"'))+box(0,'class="mrm"')}
+  return sh+half(G("p"),-e,c,1,0)+(d>1.5?'<g transform="translate(1 0)">'+half(G("i"),-.5,.5,0,0)+"</g>":"")+'<g transform="translate('+wf(d)+' 0)">'+half(G("m"),c-d+(d>1.5?1:0),e,0,1)+"</g>"+(o.mini?"":box(.045,'fill="none" stroke="#fff" stroke-width=".022" opacity=".3"'))+box(0,'class="mrm"')}
+// A magnet whose direction is still open: plain steel, plus and minus at both ends
+const magU=(id,a,d,hx)=>'<rect x="-.38" y="-.36" width="'+wf(d+.76)+'" height=".72" rx="'+(hx?.34:.17)+'" fill="url(#'+id+"i"+a+')" stroke="var(--c-ia)" stroke-width=".045"/>',
+  pmS=(x,y)=>'<path d="M'+wf(x-.12)+" "+wf(y-.06)+"h.24M"+wf(x)+" "+wf(y-.18)+"v.24M"+wf(x-.12)+" "+wf(y+.17)+'h.24" stroke="var(--c-us)" stroke-width=".07" stroke-linecap="round" fill="none"/>';
 function nut(id,x,y,k){let d="";for(let i=0;i<6;i++)d+=(i?"L":"M")+wf(.36*Math.cos(i*Math.PI/3))+" "+wf(.36*Math.sin(i*Math.PI/3));return'<g transform="translate('+wf(x)+" "+wf(y)+')"><path d="'+d+'Z" fill="url(#'+id+'i0)" stroke="'+(k===1?"var(--okn)":k>1?"var(--mg-e)":"var(--c-ic)")+'" stroke-width="'+(k?.075:.05)+'" stroke-linejoin="round"/><circle r=".16" fill="var(--mg-k)" stroke="var(--c-ic)" stroke-width=".05"/></g>'}
 // ---- Iron filings ----
 // They lie on every tile marked as empty and turn along the field of all magnets on the board. Their places are fixed, so the same filing turns when a magnet is set
@@ -73,9 +77,10 @@ function boardSVG(p,val,opt={}){const mini=opt.mini,bare=mini||opt.bare,g=bare?g
   // The empty places of the magnets
   for(const z of T){const a=ang(z.dx,z.dy),em=val[z.c]===0;B+=both(z,(x,y)=>'<g transform="translate('+wf(x)+" "+wf(y)+") rotate("+a+')"><rect x="-.43" y="'+wf(-t-.02)+'" width="'+wf(z.d+.86)+'" height="'+wf(2*t+.04)+'" rx="'+(hx?.38:.22)+'" class="slt'+(em?" em":"")+'" stroke-width="'+(mini?.06:.032)+'"/>'+(z.d>1.5?'<rect x=".62" y="'+wf(-t+.12)+'" width=".76" height="'+wf(2*t-.24)+'" rx=".12" stroke="var(--c-ic)" stroke-width=".03" fill="url(#'+id+"i"+a+')" opacity="'+(em?.3:.5)+'"/>':mini||em?"":'<path d="M'+wf(z.d/2)+" "+wf(-t+.1)+"v.1M"+wf(z.d/2)+" "+wf(t-.1)+'v-.1" stroke="var(--mg-sr)" stroke-width=".032" stroke-linecap="round"/>')+"</g>")}
   if(!mini)B+=filG(opt.F||field(p,val),g.ox,g.oy);
-  for(const z of T){const w=val[z.c];if(w!==1&&w!==2)continue;const a=ang(z.dx,z.dy),b=ang(-z.dx,-z.dy),S=opt.sn&&opt.sn[z.c],C=k=>k===1?"var(--c-ps)":"var(--c-ms)",q=mini?1.25:1,cls=S!=null?' class="snp" style="--w:'+-Math.round(S)+'ms"':opt.an?' class="snp" style="--w:'+Math.round(150+k++*130)+'ms"':"";
+  for(const z of T){const w=val[z.c];if(!w)continue;const a=ang(z.dx,z.dy),b=ang(-z.dx,-z.dy),S=opt.sn&&opt.sn[z.c],C=k=>k===1?"var(--c-ps)":"var(--c-ms)",q=mini?1.25:1,cls=S!=null?' class="snp" style="--w:'+-Math.round(S)+'ms"':opt.an?' class="snp" style="--w:'+Math.round(150+k++*130)+'ms"':"";
+    if(w===3){B+=both(z,(x,y)=>'<g class="mgu"><g'+cls+'><g transform="translate('+wf(x)+" "+wf(y)+") rotate("+a+')">'+magU(id,a,z.d,hx)+"</g>"+[0,1].map(i=>pmS(x+i*z.dx,y+i*z.dy)).join("")+"</g></g>");continue}
     B+=both(z,(x,y)=>'<g class="mgt" data-c="'+z.c+'"><g'+cls+'><g transform="translate('+wf(w===1?x:x+z.dx)+" "+wf(w===1?y:y+z.dy)+") rotate("+(w===1?a:b)+')">'+mag(id,w===1?a:b,z.d,{t:hx?.37:.39,r:hx?.34:0,mini})+"</g>"+sign(x,y,w,C(w),q)+sign(x+z.dx,y+z.dy,3-w,C(3-w),q)+(p.fix.has(z.c)&&!mini?'<circle cx="'+wf(x+z.dx/2)+'" cy="'+wf(y+z.dy/2)+'" r=".075" fill="#1b1c1e" stroke="#fff" stroke-opacity=".5" stroke-width=".025"/>':"")+"</g></g>")}
-  for(const c of p.fe){const[x,y]=at(c);B+=nut(id,x,y,mini?0:p.nb[c].filter(q=>val[q]===1||val[q]===2).length)}
+  for(const c of p.fe){const[x,y]=at(c);B+=nut(id,x,y,mini?0:p.nb[c].filter(q=>val[q]>0).length)}
   const rg=(c,cl,w)=>{const[x,y]=at(c);return hx?'<circle class="'+cl+'" cx="'+wf(x)+'" cy="'+wf(y)+'" r=".4" stroke-width="'+w+'"/>':'<rect class="'+cl+'" x="'+wf(x-.41)+'" y="'+wf(y-.41)+'" width=".82" height=".82" rx=".18" stroke-width="'+w+'"/>'};
   if(!mini&&!done)for(const c of clash(p,val)){const[x,y]=at(c);over+='<circle class="aer" cx="'+wf(x)+'" cy="'+wf(y)+'" r=".3" stroke-width=".06"/>'}
   for(const c of opt.hin||[])over+=rg(c,"ahi",.05);for(const c of opt.err||[])over+=rg(c,"aer",.07);

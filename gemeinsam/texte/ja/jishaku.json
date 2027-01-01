@@ -2,7 +2,6 @@
  "<b>Eisenspäne:</b> Dieses Plättchen bleibt leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>砂鉄：</b>このタイルは空です。自分用のメモなので、答えには関係ありません。",
  "<b>Geschafft:</b> Alle Magnete liegen richtig. Leere Plättchen musst du dafür nicht markieren.": "<b>完成：</b>すべての磁石が正しく置かれたら完成です。空のタイルに印をつける必要はありません。",
  "<b>Grüne Zahl:</b> So viele Pole sind in der Zeile oder Spalte. Trotzdem können sie noch am falschen Platz sein.": "<b>緑の数字：</b>その行や列の極の数がそろいました。ただし、場所が間違っていることもあります。",
- "<b>Prüfen</b> umrahmt rot, was nicht stimmt. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>チェック</b>は、間違っているところを赤い枠で示します。すべての数字がそろっていてもまだ合わないところがあると、キーが{gold}になります。",
  "<b>Rote Zahl:</b> Sie stimmt nicht, meist sind es zu viele Pole.": "<b>赤い数字：</b>数が合っていません。たいていは極が多すぎます。",
  "<b>Roter Kreis:</b> Hier berühren sich zwei gleiche Pole.": "<b>赤い丸：</b>ここで同じ極どうしが触れています。",
  "<b>Schraubenmutter:</b> Es gibt sie nur in „Eisen“. Sie wird grün, wenn genau ein Pol sie berührt, und rot bei mehreren.": "<b>ナット：</b>「鉄」だけに出てきます。触れている極がちょうど1つなら緑、2つ以上なら赤になります。",
@@ -27,7 +26,6 @@
  "Gleiche Pole berühren sich nie: Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "同じ極どうしは触れません。プラスのすぐ上下左右にプラスは来ません。マイナスも同じです。斜めに並ぶのはかまいません。",
  "Gleiche Pole dürfen sich auch über Eck nicht berühren.": "同じ極どうしは、角で触れることもできません。",
  "In der Mitte sitzt kein Pol, tippe auf ein Ende": "真ん中に極はありません。端をタップしてください",
- "In „Ladung“ heißt schwer: Es sind weniger Plättchen von Anfang an entschieden.": "「電荷」の「難しい」では、最初から決まっているタイルが少なくなります。",
  "Jede Schraubenmutter wird von genau einem Pol berührt, oben, unten, links oder rechts. Plus oder Minus ist egal.": "どのナットにも、上下左右のうちちょうど1か所で極が触れています。プラスでもマイナスでもかまいません。",
  "Jede Zeile und Spalte hat nur eine Zahl: die Pluspole minus die Minuspole. Bei +2 sind es zwei Pluspole mehr, bei 0 gleich viele. Einige Plättchen sind von Anfang an entschieden.": "行と列の数字は1つだけで、プラス極の数からマイナス極の数を引いたものです。+2ならプラス極が2つ多く、0なら同じ数です。最初から決まっているタイルもあります。",
  "Jeder Magnet hat einen Pluspol und einen Minuspol, je einen an jedem Ende.": "磁石にはプラス極とマイナス極があり、両端に1つずつあります。",
@@ -52,5 +50,15 @@
  "Wähle unten „Leer“, um dir Plättchen zu merken, die leer bleiben.": "下で「空」を選ぶと、空のままのタイルに印をつけられます。",
  "{n} Plättchen stimmen nicht": {
   "other": "{n}枚のタイルが間違っています"
- }
+ },
+ "Magnet": "磁石",
+ "Magnet merken": "磁石をメモする",
+ "Wenn noch offen ist, wo Plus und Minus sitzen": "プラスとマイナスの位置がまだわからないとき",
+ "Wähle unten „Magnet“, wenn du nur weißt, dass auf einem Plättchen ein Magnet liegt.": "タイルに磁石があることだけわかっているときは、下で「磁石」を選びます。",
+ "Ein Tipp legt einen grauen Magneten darauf. Seine Richtung ist noch offen.": "1回タップすると灰色の磁石が置かれます。向きはまだ決まっていません。",
+ "Weißt du später, wo Plus sitzt, wähle „Plus“ und tippe auf dieses Ende.": "プラスの位置がわかったら、「プラス」を選んでその端をタップします。",
+ "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>灰色の磁石：</b>ここに磁石がありますが、向きはまだ決まっていません。解くには、プラスかマイナスで向きを決めます。",
+ "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>中央の点：</b>この磁石は最初から正しく置かれていて、変えられません。",
+ "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>チェック</b>は、間違っているところを赤い枠で示します。空のままのタイルに置いた灰色の磁石も示します。すべての数字がそろっていてもまだ合わないところがあると、キーが{gold}になります。",
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "レベルがやさしいほど、最初から正しく置かれている磁石が多くなります。"
 }

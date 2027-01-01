@@ -2,7 +2,6 @@
  "<b>Eisenspäne:</b> Dieses Plättchen bleibt leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Limaduras de hierro:</b> Esta ficha queda vacía. Es solo una nota para ti y no cuenta para la solución.",
  "<b>Geschafft:</b> Alle Magnete liegen richtig. Leere Plättchen musst du dafür nicht markieren.": "<b>Conseguido:</b> Todos los imanes están bien colocados. Para eso no hace falta marcar las fichas vacías.",
  "<b>Grüne Zahl:</b> So viele Pole sind in der Zeile oder Spalte. Trotzdem können sie noch am falschen Platz sein.": "<b>Número verde:</b> Hay tantos polos en la fila o columna. Aun así, pueden estar en el sitio equivocado.",
- "<b>Prüfen</b> umrahmt rot, was nicht stimmt. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Revisar</b> enmarca en rojo lo que está mal. La tecla se pone de color {gold} cuando se alcanzan todos los números, pero algo aún no encaja.",
  "<b>Rote Zahl:</b> Sie stimmt nicht, meist sind es zu viele Pole.": "<b>Número rojo:</b> No coincide, casi siempre porque hay demasiados polos.",
  "<b>Roter Kreis:</b> Hier berühren sich zwei gleiche Pole.": "<b>Círculo rojo:</b> Aquí se tocan dos polos iguales.",
  "<b>Schraubenmutter:</b> Es gibt sie nur in „Eisen“. Sie wird grün, wenn genau ein Pol sie berührt, und rot bei mehreren.": "<b>Tuerca:</b> Solo aparece en «Hierro». Se pone verde cuando la toca exactamente un polo, y roja si son más.",
@@ -27,7 +26,6 @@
  "Gleiche Pole berühren sich nie: Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "Los polos iguales nunca se tocan: un más nunca está justo al lado, encima o debajo de otro más, ni un menos de otro menos. En diagonal sí se permite.",
  "Gleiche Pole dürfen sich auch über Eck nicht berühren.": "Los polos iguales tampoco pueden tocarse en las esquinas.",
  "In der Mitte sitzt kein Pol, tippe auf ein Ende": "En el centro no hay polo, toca un extremo",
- "In „Ladung“ heißt schwer: Es sind weniger Plättchen von Anfang an entschieden.": "En «Carga», difícil significa que hay menos fichas decididas desde el principio.",
  "Jede Schraubenmutter wird von genau einem Pol berührt, oben, unten, links oder rechts. Plus oder Minus ist egal.": "A cada tuerca la toca exactamente un polo, arriba, abajo, a la izquierda o a la derecha. Da igual si es más o menos.",
  "Jede Zeile und Spalte hat nur eine Zahl: die Pluspole minus die Minuspole. Bei +2 sind es zwei Pluspole mehr, bei 0 gleich viele. Einige Plättchen sind von Anfang an entschieden.": "Cada fila y columna tiene un solo número: los polos positivos menos los negativos. Con +2 hay dos polos positivos más; con 0, los mismos. Algunas fichas están decididas desde el principio.",
  "Jeder Magnet hat einen Pluspol und einen Minuspol, je einen an jedem Ende.": "Cada imán tiene un polo positivo y un polo negativo, uno en cada extremo.",
@@ -53,5 +51,15 @@
  "{n} Plättchen stimmen nicht": {
   "one": "{n} ficha no es correcta",
   "other": "{n} fichas no son correctas"
- }
+ },
+ "Magnet": "Imán",
+ "Magnet merken": "Anotar un imán",
+ "Wenn noch offen ist, wo Plus und Minus sitzen": "Cuando aún no se sabe dónde van más y menos",
+ "Wähle unten „Magnet“, wenn du nur weißt, dass auf einem Plättchen ein Magnet liegt.": "Elige abajo «Imán» cuando solo sepas que en una ficha hay un imán.",
+ "Ein Tipp legt einen grauen Magneten darauf. Seine Richtung ist noch offen.": "Un toque pone un imán gris encima. Su dirección aún está abierta.",
+ "Weißt du später, wo Plus sitzt, wähle „Plus“ und tippe auf dieses Ende.": "Cuando sepas dónde va el más, elige «Más» y toca ese extremo.",
+ "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>Imán gris:</b> Aquí hay un imán, pero su dirección aún está abierta. Para resolver el puzle, fíjala con más o menos.",
+ "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>Punto en el centro:</b> Este imán está bien desde el principio y no se puede cambiar.",
+ "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Revisar</b> enmarca en rojo lo que está mal, también los imanes grises en fichas que quedan vacías. La tecla se pone de color {gold} cuando se alcanzan todos los números, pero algo aún no encaja.",
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "Cuanto más fácil es el nivel, más imanes están bien colocados desde el principio."
 }
