@@ -48,13 +48,11 @@
  },
  "Motiv: {n}": "그림: {n}",
  "Richtige Kacheln zeigen": "맞는 타일 표시",
- "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "제자리에 있는 숫자는 금색이 되고, 맞는 그림 조각은 이어져요. 끄면 마지막에야 맞았는지 알 수 있어요.",
  "Zahlen auf den Bildern": "그림에 번호 표시",
  "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "그림 조각마다 작은 번호가 붙어요. 어디에 들어가는지 찾기 쉬워져요.",
  "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "그림이 원래대로 될 때까지 타일을 미세요.",
  "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "한 칸이 비어 있어요. 타일은 그곳으로만 움직일 수 있어요.",
  "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "마지막에는 오른쪽 아래가 빈칸이 되고, 그곳에 마지막 조각이 나타나요.",
- "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "서로 맞는 조각은 틈 없이 이어져요. 맞는 숫자는 금색이 돼요.",
  "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>완성:</b> 모든 타일이 제자리에 있어요.",
  "Hier gibt es zwei Lücken.": "여기에는 빈칸이 두 개 있어요.",
  "Tippe auf ein Teil, und es rutscht um ein Feld.": "조각을 탭하면 한 칸 움직여요.",
@@ -177,5 +175,13 @@
  "Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.": "유명한 그림을 다시 맞추세요. 판 아래에 화가, 제목, 연도가 나옵니다.",
  "Setze die Landschaft wieder zusammen.": "풍경을 다시 맞추세요.",
  "Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.": "매일 중간 크기의 새 퍼즐이 나옵니다. 아르데코, 명화, 풍경, 숫자 중 하나가 무작위로 나옵니다. 그날의 첫 풀이가 기록되고, 매일 이어 가면 연속 기록이 늘어납니다.",
- "Bilder": "그림"
+ "Bilder": "그림",
+ "Paul Klee": "파울 클레",
+ "Senecio": "세네시오",
+ "August Macke": "아우구스트 마케",
+ "Dame in grüner Jacke": "초록 재킷을 입은 여인",
+ "Sonnenblumen": "해바라기",
+ "Adele Bloch-Bauer I": "아델레 블로흐바우어의 초상 I",
+ "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "제자리에 있는 숫자는 금색이 되고, 그림 조각에는 금색 테두리가 생깁니다. 끄면 마지막에야 맞았는지 알 수 있습니다.",
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "이미 제자리에 있는 것은 금색으로 빛납니다. 숫자는 전체가, 그림 조각은 테두리가 빛납니다."
 }

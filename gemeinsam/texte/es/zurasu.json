@@ -60,13 +60,11 @@
  },
  "Motiv: {n}": "Imagen: {n}",
  "Richtige Kacheln zeigen": "Mostrar fichas correctas",
- "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Los números bien colocados se vuelven dorados y las partes de la imagen que encajan se unen. Desactivado, solo verás al final lo que es correcto.",
  "Zahlen auf den Bildern": "Números en las imágenes",
  "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "Cada parte de la imagen lleva un número pequeño. Así es más fácil saber dónde va.",
  "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "Desliza las fichas hasta que la imagen vuelva a estar bien.",
  "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "Un sitio está vacío. Solo ahí puede deslizarse una ficha.",
  "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "Al final el hueco queda abajo a la derecha. Ahí aparece la última parte.",
- "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "Las partes que van juntas se unen sin junta. Los números correctos se vuelven dorados.",
  "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>Resuelto:</b> todas las fichas están en su sitio.",
  "Hier gibt es zwei Lücken.": "Aquí hay dos huecos.",
  "Tippe auf ein Teil, und es rutscht um ein Feld.": "Toca una parte y se desliza una casilla.",
@@ -190,5 +188,13 @@
  "Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.": "Recompón un cuadro famoso. Debajo del tablero aparecen el pintor, el título y el año.",
  "Setze die Landschaft wieder zusammen.": "Recompón el paisaje.",
  "Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.": "Cada día un puzle nuevo de tamaño mediano: al azar art déco, cuadro, paisaje o números. Cuenta la primera solución del día, y cada día seguido alarga tu racha.",
- "Bilder": "Imágenes"
+ "Bilder": "Imágenes",
+ "Paul Klee": "Paul Klee",
+ "Senecio": "Senecio",
+ "August Macke": "August Macke",
+ "Dame in grüner Jacke": "Mujer con chaqueta verde",
+ "Sonnenblumen": "Los girasoles",
+ "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
+ "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Los números en su sitio se vuelven dorados y las piezas de imagen reciben un borde dorado. Si lo desactivas, solo ves al final qué es correcto.",
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Lo que ya está en su sitio brilla en dorado: los números enteros, las piezas de imagen en el borde."
 }

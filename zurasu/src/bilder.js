@@ -2,7 +2,7 @@
 // Loaded from bilder/ when a puzzle needs them, all tiles point to the one picture. Five small ones are inside the page: for the examples, and in place of a picture that can't be loaded.
 // Where they come from: src/motive/LIESMICH.md
 const KL=/*__KLEIN__*/{},ART={classic:["pfau","stadt","schiff","eule","kraniche","falter","lok","oase","koi","lotus","brunnen","flug"],
-  kunst:["mona","nacht","perle","kuss","schrei","wache","wanderer","jatte","meninas","babel","hase","galette","kandinsky","gothic","milch","jaeger","seerosen","pferde","terrasse","bar","temeraire","welle","tanz","karten"],
+  kunst:["mona","nacht","perle","kuss","schrei","wache","wanderer","jatte","meninas","babel","hase","galette","kandinsky","gothic","milch","jaeger","seerosen","pferde","terrasse","bar","temeraire","welle","tanz","karten","sonnen","adele","senecio","macke"],
   land:["see","duenen","canyon","polar","inseln","vulkan","herbst","toskana","eis","kueste","mond","lavendel"]};
 // The most columns with which no two tiles of a picture look alike (measured, motive/gleich.py); not in the list: every size
 const PMAX={canyon:5,duenen:5,eis:5,gothic:6,hase:3,herbst:4,inseln:5,kueste:6,lavendel:6,mona:6,perle:6,see:6,tanz:6,temeraire:6,toskana:6,vulkan:6};
@@ -16,7 +16,8 @@ const KUNST={mona:[$t("Leonardo da Vinci"),$t("Mona Lisa"),ca("1503–1506")],na
   galette:[$t("Pierre-Auguste Renoir"),$t("Bal du moulin de la Galette"),"1876"],kandinsky:[$t("Wassily Kandinsky"),$t("Komposition VIII"),"1923"],gothic:[$t("Grant Wood"),$t("American Gothic"),"1930"],
   milch:[$t("Jan Vermeer"),$t("Dienstmagd mit Milchkrug"),ca("1660")],jaeger:[$t("Pieter Bruegel der Ältere"),$t("Die Jäger im Schnee"),"1565"],seerosen:[$t("Claude Monet"),$t("Seerosen"),"1906"],
   pferde:[$t("Franz Marc"),$t("Die großen blauen Pferde"),"1911"],terrasse:[$t("Vincent van Gogh"),$t("Caféterrasse am Abend"),"1888"],bar:[$t("Édouard Manet"),$t("Bar in den Folies-Bergère"),"1882"],
-  temeraire:[$t("William Turner"),$t("Die letzte Fahrt der Temeraire"),"1839"],welle:[$t("Katsushika Hokusai"),$t("Die große Welle vor Kanagawa"),ca("1831")],tanz:[$t("Edgar Degas"),$t("Die Tanzklasse"),"1874"],karten:[$t("Paul Cézanne"),$t("Die Kartenspieler"),"1890–1892"]};
+  temeraire:[$t("William Turner"),$t("Die letzte Fahrt der Temeraire"),"1839"],welle:[$t("Katsushika Hokusai"),$t("Die große Welle vor Kanagawa"),ca("1831")],tanz:[$t("Edgar Degas"),$t("Die Tanzklasse"),"1874"],karten:[$t("Paul Cézanne"),$t("Die Kartenspieler"),"1890–1892"],
+  sonnen:[$t("Vincent van Gogh"),$t("Sonnenblumen"),"1888"],adele:[$t("Gustav Klimt"),$t("Adele Bloch-Bauer I"),"1907"],senecio:[$t("Paul Klee"),$t("Senecio"),"1922"],macke:[$t("August Macke"),$t("Dame in grüner Jacke"),"1913"]};
 const PICN={pfau:$t("Pfau"),stadt:$t("Stadt bei Nacht"),schiff:$t("Ozeandampfer"),eule:$t("Eule"),kraniche:$t("Zwei Kraniche"),falter:$t("Schmetterling"),lok:$t("Dampflok"),oase:$t("Oase"),koi:$t("Zwei Kois"),lotus:$t("Lotusblüte"),brunnen:$t("Springbrunnen"),flug:$t("Flug über die Stadt"),
   see:$t("Bergsee"),duenen:$t("Karawane in den Dünen"),canyon:$t("Canyon"),polar:$t("Nordlicht"),inseln:$t("Inseln im Meer"),vulkan:$t("Vulkan"),herbst:$t("Herbst am Fluss"),toskana:$t("Hügel in der Toskana"),eis:$t("Pinguine im Eis"),kueste:$t("Steilküste mit Leuchtturm"),mond:$t("Mondnacht am See"),lavendel:$t("Lavendelfeld")};
 const picNm=k=>KUNST[k]?$t("{n}: {t}, {j}",{n:KUNST[k][0],t:KUNST[k][1],j:KUNST[k][2]}):$t("Motiv: {n}",{n:PICN[k]});
