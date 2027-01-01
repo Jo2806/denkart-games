@@ -78,10 +78,15 @@ export class Challenge extends DurableObject {
     const pid = me ? this.pids() : new Map(); // only for those who take part
     const list = all.map(p => ({ id: p.id, name: p.name, ...(pid.has(p.id) ? { pid: pid.get(p.id) } : {}), ...(fc.has(p.id) ? { av: fc.get(p.id) } : {}), st: none(p) ? "none" : p.st === "in" && over ? "open" : p.st, ...(p.t == null ? {} : { t: p.t }), ...(nt.has(p.id) ? { n: nt.get(p.id) } : {}), ...(wy.has(p.id) ? { w: wy.get(p.id) } : {}), ...(bg.has(p.id) ? { begin: bg.get(p.id) } : {}), _: none(p) ? 4 : rk[p.st] + (p.st === "in" && c.until && !bg.has(p.id) ? .5 : 0) }))
       .sort((a, b) => a._ - b._ || (c.tries && a.st === "done" ? (a.n || 99) - (b.n || 99) : 0) || (a.t ?? 0) - (b.t ?? 0) || a.id - b.id);
-    let n = 0, last = "";
+    let n = 0, last = ""; const inv = this.asked();
     list.forEach((p, i) => { delete p._; if (p.st === "done") { const w = (c.tries ? p.n || 99 : 0) + "/" + p.t; if (w !== last) n = i + 1; last = w; p.rank = n; } });
     return { v: 1, code: c.code, now, start: c.start, ...(c.until ? { until: c.until } : {}), end, puzzleAt: c.until ? c.start : c.start - L.open, state: c.off ? "off" : over ? "over" : now >= c.start ? "run" : "wait",
-      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, players: list, ...(me ? { me: me.id, ...(this.re() ? { re: this.re() } : {}) } : {}) };
+      host: c.host, game: c.game, mode: c.mode, size: c.size, level: c.level, lang: c.lang, fmt: c.fmt, ...(c.tips ? { tips: 1 } : {}), ...(c.nock ? { nock: 1 } : {}), ...(c.tries ? { tries: 1 } : {}), label: c.label, ...(c.pic ? { pic: 1 } : {}), count: list.length, ...(inv ? { inv } : {}), players: list, ...(me ? { me: me.id, ...(this.re() ? { re: this.re() } : {}) } : {}) };
+  }
+  // How many were invited, the host counts too (Jo, 2027-01-01): by ID, and whoever came with the code or link, also who left again. 0 = nobody yet. Only the number, never who
+  asked() {
+    const r = this.q("SELECT v FROM c WHERE k='v'"), v = r.length ? JSON.parse(r[0].v) : [], pid = this.pids();
+    const n = v.length + this.q("SELECT id FROM p WHERE id<>1").filter(p => !v.includes(pid.get(p.id))).length; return n && n + 1;
   }
   // One rematch per challenge, however many ask for it (Jo, 2026-12-30): c its code, by the player who invites
   re() { const r = this.q("SELECT v FROM c WHERE k='r'"); return r.length ? JSON.parse(r[0].v) : null; }

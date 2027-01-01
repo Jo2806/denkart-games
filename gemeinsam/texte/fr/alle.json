@@ -1503,5 +1503,10 @@
  "Krüge ganz füllen oder wegschütten": "Remplis les cruches ou vide-les",
  "Zwei Flüssigkeiten, die sich nie mischen": "Deux liquides qui ne se mélangent jamais",
  "Zuerst die Anleitung lesen": "Lire d’abord le mode d’emploi",
- "Der Countdown hält so lange an": "Le compte à rebours t’attend"
+ "Der Countdown hält so lange an": "Le compte à rebours t’attend",
+ "{n} eingeladen": {
+  "one": "{n} invité",
+  "other": "{n} invités"
+ },
+ "eingeladen": "invitation envoyée"
 }

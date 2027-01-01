@@ -23,6 +23,11 @@ try {
   ok("many at once: all get the same one", () => { assert.ok([n1, n2, n3].some(q => q.code === won.c)); for (const r of all) { assert.equal(r.s, 200); assert.deepEqual(r.b.re, won); } });
   const seen = await go(c, "get"), pub = await get(C);
   ok("players see it, others do not", () => { assert.deepEqual(seen.b.re, won); assert.equal(pub.b.re, undefined); });
+  // How many were invited: by ID and with the code, each once, and the host
+  const ids = ["a", "b", "c"].map(x => x.repeat(40)), h = await make({ id: ids[0] }), H = "/v1/c/" + h.code, me = async i => (await post("/v1/me", { id: ids[i] })).b.me, one = await get(H);
+  await post(H + "/invite", { token: h.token, id: ids[0], to: [await me(1), await me(2)] }); const two = await get(H);
+  await post(H + "/join", { name: "Ben", id: ids[1] }); const same = await get(H); await post(H + "/join", { name: "Udo" }); const three = await get(H);
+  ok("the number of the invited", () => { assert.equal(one.b.inv, undefined); assert.deepEqual([two, same, three].map(r => [r.b.count, r.b.inv]), [[1, 3], [2, 3], [3, 4]]); });
   const q = [n1, n2, n3].find(q => q.code === won.c), o = [n1, n2, n3].find(q => q.code !== won.c); await post("/v1/c/" + q.code + "/cancel", { token: q.token }); const nx = await go(c, "again", { code: o.code });
   ok("a rematch that was called off may be replaced", () => { assert.equal(nx.b.re.c, o.code); });
   console.log(n + " checks passed");

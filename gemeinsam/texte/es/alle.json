@@ -1503,5 +1503,10 @@
  "Krüge ganz füllen oder wegschütten": "Llena jarras del todo o vacíalas",
  "Zwei Flüssigkeiten, die sich nie mischen": "Dos líquidos que nunca se mezclan",
  "Zuerst die Anleitung lesen": "Ver las instrucciones",
- "Der Countdown hält so lange an": "La cuenta atrás te espera"
+ "Der Countdown hält so lange an": "La cuenta atrás te espera",
+ "{n} eingeladen": {
+  "one": "{n} invitado",
+  "other": "{n} invitados"
+ },
+ "eingeladen": "invitación enviada"
 }

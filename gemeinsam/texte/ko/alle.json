@@ -1478,5 +1478,9 @@
  "Krüge ganz füllen oder wegschütten": "가득 채우거나 모두 버려요",
  "Zwei Flüssigkeiten, die sich nie mischen": "절대 섞이지 않는 두 액체",
  "Zuerst die Anleitung lesen": "게임 방법 먼저 읽기",
- "Der Countdown hält so lange an": "그동안 카운트다운이 멈춰요"
+ "Der Countdown hält so lange an": "그동안 카운트다운이 멈춰요",
+ "{n} eingeladen": {
+  "other": "{n}명 초대"
+ },
+ "eingeladen": "초대함"
 }

@@ -1503,5 +1503,10 @@
  "Krüge ganz füllen oder wegschütten": "Fill jugs completely or pour them away",
  "Zwei Flüssigkeiten, die sich nie mischen": "Two liquids that never mix",
  "Zuerst die Anleitung lesen": "Read how to play first",
- "Der Countdown hält so lange an": "The countdown waits for you"
+ "Der Countdown hält so lange an": "The countdown waits for you",
+ "{n} eingeladen": {
+  "one": "{n} invited",
+  "other": "{n} invited"
+ },
+ "eingeladen": "invited"
 }
