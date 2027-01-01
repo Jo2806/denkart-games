@@ -62,8 +62,8 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}.n{margin:8px 0 0;font-size
 /* update banner and "Was ist neu", same look and rules as in the games (gemeinsam/update-hinweis.md) */
 /* Upper edge for everything shown on top of the page: safe area + 20px; a Safari tab on iOS may report 0, so it gets a minimum */
 :root{--st:calc(env(safe-area-inset-top,0px) + 20px)}html.iostab{--st:max(calc(env(safe-area-inset-top,0px) + 20px),72px)}
-/* Update banner (Jo, 2027-01-01): it takes the place of the wordmark, which is hidden meanwhile. At the upper edge it lay in the zone that iOS darkens and softens (until about 38px below the status bar) and touched the wordmark. --ut comes from updPos(). Pages opened from the start page (z-index 8) cover it */
-#upd{position:fixed;left:50%;top:var(--ut,calc(var(--st) + 14px));z-index:7;transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* Update banner (Jo, 2027-01-01): at the top, but just below the zone that iOS darkens and softens (until about 34px below the status bar), as in the games. It reaches into the wordmark there, so that is hidden meanwhile. Pages opened from the start page (z-index 8) cover it */
+#upd{position:fixed;left:50%;top:calc(var(--st) + 14px);z-index:7;transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:14px;background:#3a6fd0;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:600;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .hm .logo>span{transition:opacity .25s}html.upd .hm .logo>span{opacity:0}#upd.up{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}#upd span{white-space:nowrap}#upd small{display:block;color:#fff;opacity:.9;font-size:12px}.hc #upd{border:2px solid #000;background:#0b3d91}
 #wn,#hz,#nb,#prefs{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(10,10,11,.72)}#wn::after,#hz::after,#nb::after,#prefs::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}.lt #wn,.hc #wn,.lt #hz,.hc #hz,.lt #nb,.hc #nb,.lt #prefs,.hc #prefs{background:rgba(20,22,30,.5)}
 .wbx{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:var(--panel);border:var(--bw) solid var(--ln)}.wbx .hd{justify-content:space-between}.wbx>.n{margin:2px 0 12px}
@@ -145,7 +145,7 @@ svg g,svg .dr{transform-box:fill-box;transform-origin:center}
 .play .isl{animation:isl .28s calc(.04s + var(--i)*.118s) ease-out}@keyframes isl{50%{transform:scale(1.18)}}
 .play .flip{animation:flip .28s calc(.04s + var(--i)*.056s) ease-out both}@keyframes flip{from{opacity:.15;transform:scaleY(0)}}
 .play .ship{animation:sail .38s calc(.04s + var(--i)*.1s) cubic-bezier(.2,.8,.3,1) both}@keyframes sail{from{opacity:0;transform:translateX(-26px)}}.play .ship.v{animation-name:sink}@keyframes sink{from{opacity:0;transform:translateY(-22px)}}
-@media(min-width:700px) and (min-height:900px) and (orientation:portrait){.w{zoom:1.5}.hm{min-height:calc(var(--vh,1vh)*66.6);max-width:none}.hm .g{grid-template-rows:repeat(3,auto);gap:12px}.grp{width:420px;margin:12px auto 0}.hm{padding:24px 12px 20px}.hm .logo{font-size:48px;margin-bottom:22px}.gw{padding-bottom:16px}.hm .ft{justify-content:center}.wbx,#upd{zoom:1.4}.wbx{max-height:calc(var(--vh,1vh)*64)}}
+@media(min-width:700px) and (min-height:900px) and (orientation:portrait){.w{zoom:1.5}.hm{min-height:calc(var(--vh,1vh)*66.6);max-width:none}.hm .g{grid-template-rows:repeat(3,auto);gap:12px}.grp{width:420px;margin:12px auto 0}.hm{padding:24px 12px 20px}.hm .logo{font-size:48px;margin-bottom:22px}.gw{padding-bottom:16px}.hm .ft{justify-content:center}.wbx,#upd{zoom:1.4}#upd{top:calc((var(--st) + 14px)/1.4)}.wbx{max-height:calc(var(--vh,1vh)*64)}}
 /* Lower tablets in portrait (iPad with home button) */
 @media(min-width:700px) and (min-height:900px) and (max-height:1120px) and (orientation:portrait){.hm{padding:14px 12px}.hm .logo{font-size:38px;margin-bottom:14px}.hm .gw{padding-bottom:8px}.hm .g{gap:9px}.grp{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.tile.sel,.play g,.play .dr{animation:none!important}.tile.dn{transform:none}}
@@ -1290,7 +1290,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2027-01-01.20';
+const APP_VER='2027-01-01.21';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1813,12 +1813,7 @@ async function pending(){
     return num(verOf(await(await online(p,'no-cache')).text()))>num(v)?p:null}catch(e){return null}}));
   return a.filter(Boolean);
 }
-// The banner sits in the middle of the wordmark, but never in the softened zone at the top. Its own zoom (tablet) counts
-function updPos(){const u=$('upd'),l=document.querySelector('#home .logo').getBoundingClientRect(),z=u.getBoundingClientRect().width/u.offsetWidth||1;
-  const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;height:calc(var(--st) + 14px)';document.body.append(p);const m=p.offsetHeight;p.remove();
-  u.style.setProperty('--ut',Math.round(Math.max(m,l.top+scrollY+(l.height-u.offsetHeight*z)/2)/z)+'px')}
-function updShow(on){if(on)updPos();$('upd').classList.toggle('up',on);document.documentElement.classList.toggle('upd',on)}
-addEventListener('resize',()=>{if($('upd').classList.contains('up'))updPos()});
+function updShow(on){$('upd').classList.toggle('up',on);document.documentElement.classList.toggle('upd',on)}
 async function check(force){
   if(busy||!window.caches||!navigator.onLine||(!force&&Date.now()-last<3e4))return;last=Date.now();
   const n=(await pending()).length;if(!busy)updShow(n>0);
