@@ -1070,6 +1070,8 @@
  "Wie lange läuft die Challenge?": "챌린지는 얼마 동안 진행되나요?",
  "Wer lädt ein?": "누가 초대하나요?",
  "Ende: {zeit}": "종료: {zeit}",
+ "Live-Start: {zeit}. Lade das Update rechtzeitig, sonst verpasst du den Anfang.": "라이브 시작: {zeit}. 늦지 않게 업데이트하세요. 늦으면 시작을 놓칩니다.",
+ "Die Live-Challenge läuft schon. Lade das Update jetzt, dann kannst du noch einsteigen.": "라이브 챌린지가 이미 시작되었습니다. 지금 업데이트하면 아직 참여할 수 있습니다.",
  "Zuerst das Update laden": "먼저 업데이트하세요",
  "Update laden": "업데이트",
  "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "이 챌린지에는 Logitopia 최신 버전이 필요합니다. 업데이트 후 초대가 자동으로 열립니다.",
