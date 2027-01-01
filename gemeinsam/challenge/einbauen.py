@@ -76,6 +76,9 @@ for g in ['', *MODES]:
         f = R / g / f'{g}.html'
     s = f.read_text()
     code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
+    if not g:  # the search of the start page needs the keys of the variants, in the order of GI
+        code = code.replace('return{game:gameOn,', 'return{modes:MODES,game:gameOn,')
+        assert 'modes:MODES' in code
     code = code.replace('/*__CHEER__*/', 'const cheer=o=>DLG.cheer(o);' if g else CHEER)
     code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', gj if g else '  ' + pj)
     s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))

@@ -414,5 +414,32 @@
  "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "棒をタップするか、2本指で広げて拡大します。",
  "Alle Nutzer": "すべてのユーザー",
  "Verlauf zeigen": "推移を見る",
- "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "日別は{a}から、時刻別は{b}から集計しています。"
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "日別は{a}から、時刻別は{b}から集計しています。",
+ "Spiel suchen": "ゲームを探す",
+ "Name oder Spielvariante": "名前またはルール",
+ "Name oder Variante": "名前・ルール",
+ "Eingabe löschen": "入力を消す",
+ "Fertig": "完了",
+ "Zurücksetzen": "リセット",
+ "Drehen##Suche": "回す",
+ "Verbinden##Suche": "つなぐ",
+ "Rechnen##Suche": "計算する",
+ "Schieben##Suche": "動かす",
+ "Setzen##Suche": "置く",
+ "Eintragen##Suche": "書き込む",
+ "Steuern##Suche": "操作する",
+ "Erraten##Suche": "当てる",
+ "Angefangen##Suche": "途中",
+ "Nie gespielt##Suche": "まだ遊んでいない",
+ "Länger her##Suche": "しばらく前",
+ "Was du tust##Suche": "遊び方",
+ "Bei dir##Suche": "プレイ状況",
+ "Heißt auch {name}": "別名：{name}",
+ "Spielvariante {name}": "ルール：{name}",
+ "Alle {n} Spiele": "全{n}ゲーム",
+ "Kein Spiel gefunden. Versuche es mit einem kürzeren Wort.": "ゲームが見つかりません。短い言葉で試してください。",
+ "Dazu passt gerade kein Spiel.": "当てはまるゲームは今ありません。",
+ "{n} Treffer": {
+  "other": "{n}件"
+ }
 }
