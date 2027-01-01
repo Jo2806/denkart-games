@@ -1,0 +1,131 @@
+{
+ "<b>{n}</b> Züge": {
+  "other": "<b>{n}</b>手"
+ },
+ "noch <b>{n}</b> Züge von {m}": {
+  "other": "残り<b>{n}</b>手(全{m}手)"
+ },
+ "<b>{a}</b> von {b}": "<b>{a}</b>/{b}",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "もう手が残っていません。1手戻すか「最初から」をタップしてください。",
+ "So viele Züge hast du nicht mehr.": "残りの手数が足りません。",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "最後の手でしたが、まだ目標に届いていません。",
+ "Hier ist nicht genug Platz": "ここには十分な空きがありません",
+ "Diese Kachel liegt nicht in einer Reihe mit der Lücke": "このタイルは空きマスと同じ列にありません",
+ "Dazwischen steht eine Mauer": "間に壁があります",
+ "Eine Kachel mit Pfeilen fährt nicht in diese Richtung": "矢印つきのタイルはこの向きには動けません",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "最初の状態に戻りました。「戻す」で手順を復元できます。",
+ "Halte die Taste gedrückt, solange du das Bild sehen möchtest": "ボタンを押している間、絵が見えます",
+ "Der Weg wird gesucht …": "手順を探しています…",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "other": "そこからは解けないため、{n}手戻しました"
+ },
+ "Danach sind es noch {n} Züge": {
+  "other": "このあと残り{n}手です"
+ },
+ "Von hier geht es in {n} Zügen": {
+  "other": "ここから{n}手で完成できます"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "other": "ここからは解けません。「戻す」を{n}回タップしてください。"
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "other": "ここから{n}手で解けます"
+ },
+ "Von hier geht es in {n} Zügen, vielleicht auch in weniger": {
+  "other": "ここから{n}手で完成できます。もっと短いかもしれません"
+ },
+ "{n} Züge.": {
+  "other": "{n}手。"
+ },
+ "Mindestens {n} sind nötig.": {
+  "other": "最低でも{n}手必要です。"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "other": "{n}手でした。最短は{m}手です。"
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "other": "{n}手、最短の手順です。"
+ },
+ "Motiv: {n}": "絵：{n}",
+ "Richtige Kacheln zeigen": "正しいタイルを表示",
+ "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "正しい位置の数字は金色になり、合う絵のタイルはつながります。オフにすると、最後まで正しいかどうかわかりません。",
+ "Zahlen auf den Bildern": "絵に番号をつける",
+ "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "絵のタイルに小さな番号がつきます。どこに入るかがわかりやすくなります。",
+ "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "絵が元どおりになるまでタイルを動かします。",
+ "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "1か所だけ空いています。タイルはそこにしか動けません。",
+ "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "最後は右下が空きマスになり、そこに最後の1枚が現れます。",
+ "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "合うタイルどうしはすき間なくつながります。正しい数字は金色になります。",
+ "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>完成：</b>すべてのタイルが正しい位置にあります。",
+ "Hier gibt es zwei Lücken.": "ここには空きマスが2つあります。",
+ "Tippe auf ein Teil, und es rutscht um ein Feld.": "タイルをタップすると1マス動きます。",
+ "Liegen die Lücken nebeneinander, passt auch ein großes Teil hinein.": "空きマスが並ぶと、大きなタイルも入ります。",
+ "Kann ein Teil in zwei Richtungen, wische es dorthin.": "2方向に動けるときは、動かしたい向きにスワイプします。",
+ "Tippe auf eine Kachel neben der Lücke, und sie rutscht hinein.": "空きマスの隣のタイルをタップすると、そこに動きます。",
+ "Eine Kachel schieben": "タイルを1枚動かす",
+ "Auf die Kachel tippen": "タイルをタップ",
+ "In der Mitte ist die Lücke.": "真ん中が空きマスです。",
+ "Tippe auf die Kachel rechts daneben. Sie rutscht in die Lücke.": "右隣のタイルをタップすると、空きマスに動きます。",
+ "Jetzt noch die Kachel darunter, und das Bild ist fertig.": "あとは下のタイルを動かせば絵の完成です。",
+ "Eine ganze Reihe schieben": "1列まとめて動かす",
+ "Auf eine Kachel weiter hinten tippen": "離れたタイルをタップ",
+ "Die Lücke ist ganz links in der mittleren Reihe.": "真ん中の行の左端が空きマスです。",
+ "Tippe auf die Kachel ganz rechts. Alle dazwischen rutschen mit.": "右端のタイルをタップすると、間のタイルも一緒に動きます。",
+ "Die Kachel mit dem Finger schieben": "指でタイルを動かす",
+ "Lege den Finger auf eine Kachel.": "タイルに指を置きます。",
+ "Wische zur Lücke, und die Kachel rutscht hinein.": "空きマスの方へスワイプすると、タイルが動きます。",
+ "<b>Golden:</b> Diese Zahl steht schon am richtigen Platz. In den Einstellungen kannst du das abschalten.": "<b>金色：</b>この数字はもう正しい位置にあります。設定でオフにできます。",
+ "<b>Mauer:</b> Hier kommt keine Kachel durch.": "<b>壁：</b>ここはタイルが通れません。",
+ "<b>Pfeile:</b> Diese Kachel fährt nur in Pfeilrichtung.": "<b>矢印：</b>このタイルは矢印の向きにだけ動きます。",
+ "<b>Zahl am Rand:</b> So viel muss die Zeile oder Spalte ergeben. Grün stimmt.": "<b>端の数字：</b>行や列の合計です。緑なら正解です。",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "直前の手を取り消します。最初からにしたあとは、手順を復元します。",
+ "<b>Vorlage</b> zeigt das fertige Bild, solange du die Taste hältst.": "<b>見本</b>を押している間、完成した絵が見えます。",
+ "<b>Tipp</b> macht die nächsten Züge auf einem Weg zum Ziel. Er kostet 30 Sekunden.": "<b>ヒント</b>は完成への次の数手を進めます。30秒加算されます。",
+ "<b>Prüfen</b> sagt dir, in wie vielen Zügen es von hier aus geht.": "<b>チェック</b>は、ここから何手で完成できるかを教えます。",
+ "<b>Neustart</b> stellt alle Kacheln wieder auf den Anfang. Die Uhr läuft weiter.": "<b>最初から</b>は、すべてのタイルを最初の位置に戻します。時計は進み続けます。",
+ "Vieles liegt schon nah am Ziel.": "多くのタイルがもう目的地の近くにあります。",
+ "Etwa die Hälfte des Weges liegt vor dir.": "道のりのおよそ半分が残っています。",
+ "Alles ist gut durchgemischt.": "すべてがよく混ざっています。",
+ "Gemischt wird nur mit echten Zügen. Darum lässt sich jedes Rätsel lösen.": "実際の動かし方だけで混ぜているので、どの問題も必ず解けます。",
+ "{n} Züge": {
+  "other": "{n}手"
+ },
+ "Schiebung": "スライドパズル",
+ "Vorlage": "見本",
+ "Neustart": "最初から",
+ "Setze das Bild wieder zusammen": "絵を元どおりにする",
+ "Schiebe die Zahlen der Reihe nach": "数字を順番に並べる",
+ "Schiebe die Zahlen in die richtige Reihenfolge: oben links die 1, unten rechts die Lücke.": "数字を正しい順に並べます。左上が1、右下が空きマスです。",
+ "Rollbild": "ころがる絵",
+ "Jede Kachel dreht sich beim Schieben": "動かすとタイルが回る",
+ "Jede Kachel rollt beim Schieben um eine Vierteldrehung weiter. Am richtigen Platz steht sie immer gerade.": "動かすたびにタイルが90度回ります。正しい位置では必ずまっすぐになります。",
+ "Schiebe die Leitungen zu einem Ring": "ケーブルで1つの輪を作る",
+ "Alle Leitungen zusammen müssen einen einzigen geschlossenen Ring bilden. Wo er liegt und welche Form er hat, ist egal.": "すべてのケーブルで、閉じた輪を1つ作ります。場所や形は自由です。",
+ "Summen": "合計",
+ "Jede Zeile und Spalte braucht ihre Summe": "行と列の合計を合わせる",
+ "Am Rand steht groß, wie viel jede Zeile und jede Spalte zusammen ergeben muss. Klein darunter steht, wie viel es gerade ist. Die Lücke zählt als 0.": "端の大きな数字は、その行や列の合計の目標です。下の小さな数字は今の合計です。空きマスは0と数えます。",
+ "Durch eine Mauer passt keine Kachel": "壁はタイルが通れない",
+ "Durch eine Mauer kannst du nicht schieben. Die Zahlen müssen trotzdem in die richtige Reihenfolge.": "壁ごしには動かせません。それでも数字を正しい順に並べます。",
+ "Schienen": "レール",
+ "Kacheln mit Pfeilen fahren nur in zwei Richtungen": "矢印のタイルは2方向だけ",
+ "Kacheln mit Pfeilen fahren nur in Pfeilrichtung. Sie bleiben also immer in ihrer Zeile oder in ihrer Spalte.": "矢印つきのタイルは矢印の向きにだけ動きます。つまり、いつも同じ行か同じ列にとどまります。",
+ "Große Kacheln": "大きなタイル",
+ "Ein Bild aus großen und kleinen Teilen": "大小のタイルでできた絵",
+ "Das Bild besteht aus verschieden großen Teilen, und es gibt zwei Lücken. Ein großes Teil braucht Platz auf seiner ganzen Seite.": "大きさの違うタイルでできた絵で、空きマスは2つあります。大きなタイルは、その辺全体に空きが必要です。",
+ "Finde den kürzesten Weg": "最短の手順を見つける",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "最短の手順と同じ手数しかありません。寄り道はできません。",
+ "Zahlen und Bilder": "数字と絵",
+ "Andere Ziele": "ほかの目標",
+ "Zum Tüfteln": "じっくり考える",
+ "Hafen bei Nacht": "夜の港",
+ "Korallenriff": "サンゴ礁",
+ "Papagei im Dschungel": "ジャングルのオウム",
+ "Schloss am Berg": "山のお城",
+ "Reise ins Weltall": "宇宙の旅",
+ "Fuchs im Herbstwald": "秋の森のキツネ",
+ "Safari": "サファリ",
+ "Am Nordpol": "北極にて",
+ "Zeit der Dinosaurier": "恐竜の時代",
+ "Auf dem Rummel": "遊園地",
+ "Auf dem Bauernhof": "牧場にて",
+ "Kirschblüte in Japan": "日本の桜"
+}
