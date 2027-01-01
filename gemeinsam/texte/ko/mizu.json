@@ -1,0 +1,119 @@
+{
+ "noch <b>{n}</b> Züge von {m}": {
+  "other": "남은 이동 <b>{n}</b>/{m}"
+ },
+ "<b>{n}</b> Züge, möglich in {m}": {
+  "other": "<b>{n}</b>번 이동, 최소 {m}번"
+ },
+ "Zug {n}": "{n}번째 이동",
+ "Hahn##Wasser": "수도꼭지",
+ "Abfluss": "배수구",
+ "Tippe auf den Krug, den du füllen möchtest": "채울 물병을 탭하세요",
+ "Tippe auf den Krug, den du leeren möchtest": "비울 물병을 탭하세요",
+ "Dieser Krug ist schon voll": "이 물병은 이미 가득 찼어요",
+ "Dieser Krug ist leer": "이 물병은 비어 있어요",
+ "Den letzten Liter hält der Schwamm fest": "마지막 1리터는 스펀지가 머금고 있어요",
+ "Von hier darfst du nicht in diesen Krug gießen": "여기서는 그 물병에 부을 수 없어요",
+ "Öl und Wasser dürfen nicht in denselben Krug": "기름과 물은 같은 물병에 담을 수 없어요",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "남은 이동이 없어요. 한 번 되돌리거나 ‘다시 시작’을 탭하세요.",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "마지막 이동이었지만 아직 목표에 이르지 못했어요.",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "처음 상태로 돌아갔어요. ‘되돌리기’로 이동을 복구할 수 있어요.",
+ "Der Weg wird gesucht …": "방법을 찾는 중…",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "other": "거기서는 풀 수 없어서 {n}번 되돌렸어요"
+ },
+ "Danach sind es noch {n} Züge": {
+  "other": "이제 {n}번 남았어요"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "other": "여기서는 풀 수 없어요. ‘되돌리기’를 {n}번 탭하세요."
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "other": "여기서 {n}번 만에 풀 수 있어요"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "other": "{n}번 이동했어요. 최소는 {m}번이에요."
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "other": "{n}번 이동, 최소 횟수예요."
+ },
+ "Gieße das Wasser so lange um, bis jede Zielmenge in einem Krug steht.": "목표한 양이 모두 물병에 담길 때까지 물을 옮겨 부으세요.",
+ "Es wird immer gegossen, bis der eine Krug leer oder der andere voll ist. Aufhören kannst du vorher nicht.": "한쪽이 비거나 다른 쪽이 가득 찰 때까지 항상 부어요. 중간에 멈출 수 없어요.",
+ "Oben stehen die Zielmengen. In welchem Krug sie am Ende sind, ist egal.": "위에 목표 양이 있어요. 마지막에 어느 물병에 담겨 있어도 괜찮아요.",
+ "Bei mehreren Zielen müssen alle Mengen gleichzeitig dastehen.": "목표가 여러 개면 모든 양이 동시에 있어야 해요.",
+ "Oben rechts steht, in wie vielen Zügen es geht. Du darfst auch mehr brauchen.": "오른쪽 위에 최소 이동 횟수가 나와요. 더 많이 써도 돼요.",
+ "<b>Geschafft:</b> Alle Ziele sind grün.": "<b>완성:</b> 모든 목표가 초록색이에요.",
+ "Tippe auf „Hahn“.": "‘수도꼭지’를 탭하세요.",
+ "Tippe dann auf einen Krug. Er wird ganz voll.": "그런 다음 물병을 탭하면 가득 차요.",
+ "Umgießen kannst du wie immer. Links stehen jetzt 2 Liter.": "붓는 방법은 똑같아요. 이제 왼쪽에 2리터가 있어요.",
+ "Mit „Abfluss“ leerst du einen Krug ganz.": "‘배수구’로 물병을 완전히 비울 수 있어요.",
+ "Das Wasser ist weg, und der Krug ist wieder frei.": "물이 사라지고 물병을 다시 쓸 수 있어요.",
+ "Tippe auf den Krug, aus dem du gießen möchtest, und dann auf den, in den das Wasser soll.": "물을 따를 물병을 탭한 다음, 물을 받을 물병을 탭하세요.",
+ "Umgießen": "옮겨 붓기",
+ "Erst der eine Krug, dann der andere": "먼저 한 물병, 다음에 다른 물병",
+ "Im ersten Krug sind 8 Liter. Gesucht sind 2 Liter.": "첫 번째 물병에 8리터가 있어요. 2리터를 만들어야 해요.",
+ "Tippe auf den Krug, aus dem du gießen möchtest. Er wird golden.": "물을 따를 물병을 탭하세요. 금색으로 바뀌어요.",
+ "Tippe auf den zweiten Krug. Er ist nach 5 Litern voll, 3 bleiben übrig.": "두 번째 물병을 탭하세요. 5리터가 차고 3리터가 남아요.",
+ "Jetzt gießt du aus dem zweiten Krug weiter.": "이제 두 번째 물병에서 이어서 부어요.",
+ "In den dritten passen 3 Liter. Im zweiten bleiben genau 2, das Ziel ist erreicht.": "세 번째 물병에는 3리터가 들어가요. 두 번째에 딱 2리터가 남아 목표를 이뤘어요.",
+ "Ziehen": "끌기",
+ "Das Glas mit dem Finger zum anderen bringen": "손가락으로 잔을 다른 잔까지 옮겨요",
+ "Lege den Finger auf einen Krug.": "물병에 손가락을 올리세요.",
+ "Ziehe ihn über einen anderen und lass los. Dann wird gegossen.": "다른 물병 위로 끌어다 놓으면 물이 부어져요.",
+ "Zu einem Zug zurück": "이전 이동으로 돌아가기",
+ "In der Zeile unter dem Spielfeld": "보드 아래 줄에서",
+ "Unten stehen deine Züge. Die Zahlen sind die Größen der Krüge.": "아래에 지금까지의 이동이 있어요. 숫자는 물병의 크기예요.",
+ "Tippe auf einen früheren Zug. Dann steht alles wieder so wie nach diesem Zug.": "이전 이동을 탭하면 그 이동 직후의 상태로 돌아가요.",
+ "<b>Grünes Ziel:</b> Diese Menge steht gerade in einem Krug.": "<b>초록색 목표:</b> 이 양이 지금 어느 물병에 담겨 있어요.",
+ "<b>Goldener Krug:</b> Aus ihm gießt du als Nächstes. Tippst du ihn noch einmal an, ist er wieder frei.": "<b>금색 물병:</b> 다음에 이 물병에서 부어요. 다시 탭하면 선택이 풀려요.",
+ "<b>Zahl im Krug:</b> So viele Liter sind gerade darin. Jede Welle im Wasser ist 1 Liter.": "<b>물병 안의 숫자:</b> 지금 담긴 리터 수예요. 물결 하나가 1리터예요.",
+ "<b>Zahl unter dem Krug:</b> So viel passt hinein.": "<b>물병 아래의 숫자:</b> 담을 수 있는 양이에요.",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "마지막 이동을 취소해요. 다시 시작한 뒤에는 이동을 복구해요.",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>힌트</b>는 가장 짧은 방법의 다음 이동을 해 줘요. 30초가 더해져요.",
+ "<b>Prüfen</b> sagt dir, ob du noch ans Ziel kommst und wie viele Züge es mindestens sind.": "<b>검사</b>는 아직 목표에 이를 수 있는지, 최소 몇 번 남았는지 알려 줘요.",
+ "<b>Neustart</b> stellt alle Krüge wieder auf den Anfang. Die Uhr läuft weiter.": "<b>다시 시작</b>은 모든 물병을 처음 상태로 되돌려요. 시간은 계속 흘러요.",
+ "Der kürzeste Weg hat nur wenige Züge.": "가장 짧은 방법이 몇 번이면 끝나요.",
+ "Der Weg ist länger, und du musst Mengen zwischendurch aufheben.": "방법이 더 길고, 중간에 나온 양을 남겨 두어야 해요.",
+ "Lange Wege, bei denen du manches Glas mehrmals füllst und leerst.": "어떤 잔은 여러 번 채우고 비워야 하는 긴 방법이에요.",
+ "Jedes Rätsel lässt sich lösen. Oft führen mehrere Wege zum Ziel.": "모든 퍼즐은 풀 수 있어요. 방법이 여러 가지일 때도 많아요.",
+ "{n} Züge": {
+  "other": "이동 {n}번"
+ },
+ "Umfüllen": "물붓기",
+ "Deine Züge": "내 이동",
+ "Hahn und Abfluss": "수도꼭지와 배수구",
+ "Neustart": "다시 시작",
+ "Umgießen, bis jede Zielmenge da ist": "목표한 양이 될 때까지 옮겨 부어요",
+ "Zielkrug": "목표 물병",
+ "Jede Menge hat ihren festen Krug": "양마다 물병이 정해져 있어요",
+ "Die Zielmenge muss in dem Krug stehen, unter dem sie angegeben ist. In einem anderen Krug zählt sie nicht.": "목표 양은 그 숫자가 적힌 물병에 있어야 해요. 다른 물병에서는 인정되지 않아요.",
+ "Endstand": "마지막 상태",
+ "Für jeden Krug ist die Menge vorgegeben": "모든 물병의 양이 정해져 있어요",
+ "Unter jedem Krug steht, wie viel am Ende darin sein muss. Alle Krüge müssen gleichzeitig stimmen.": "물병 아래에 마지막에 담겨야 할 양이 있어요. 모든 물병이 동시에 맞아야 해요.",
+ "Feste Wege": "정해진 길",
+ "Jeder Krug gießt nur in bestimmte andere": "부을 수 있는 물병이 정해져 있어요",
+ "Unter jedem Krug steht hinter dem Pfeil, in welche Krüge du ihn ausgießen darfst.": "물병 아래 화살표 뒤에 부을 수 있는 물병이 나와요.",
+ "Knappe Züge": "빠듯한 이동",
+ "Du hast nur so viele Züge wie nötig": "꼭 필요한 만큼만 이동할 수 있어요",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "가장 짧은 방법과 똑같은 횟수만 이동할 수 있어요. 돌아갈 여유가 없어요.",
+ "Leck": "새는 물병",
+ "Ein Krug verliert bei jedem Zug 1 Liter": "물병 하나가 이동마다 1리터씩 새요",
+ "Der Krug mit dem Riss verliert nach jedem Zug 1 Liter, auch wenn du andere Krüge benutzt.": "금이 간 물병은 다른 물병을 써도 이동할 때마다 1리터씩 줄어요.",
+ "Schwamm": "스펀지",
+ "In einem Krug bleibt immer 1 Liter zurück": "물병 하나에는 항상 1리터가 남아요",
+ "Aus dem Krug mit dem Schwamm kannst du nie alles ausgießen. 1 Liter bleibt immer darin.": "스펀지가 든 물병은 다 비울 수 없어요. 항상 1리터가 남아요.",
+ "Krüge ganz füllen oder wegschütten": "가득 채우거나 모두 버려요",
+ "Am Anfang sind alle Krüge leer. Mit „Hahn“ füllst du einen Krug bis zum Rand, mit „Abfluss“ leerst du ihn ganz. Beides zählt als Zug.": "처음에는 모든 물병이 비어 있어요. ‘수도꼭지’는 가득 채우고 ‘배수구’는 완전히 비워요. 둘 다 이동 1번이에요.",
+ "Zwei Flüssigkeiten, die sich nie mischen": "절대 섞이지 않는 두 액체",
+ "Öl und Wasser dürfen nie in denselben Krug. Ein leerer Krug nimmt beides. Die Farbe des Ziels zeigt, was gemeint ist.": "기름과 물은 같은 물병에 담을 수 없어요. 빈 물병에는 둘 다 담을 수 있어요. 목표의 색이 어느 쪽인지 알려 줘요.",
+ "Andere Ziele": "다른 목표",
+ "Weniger Freiheit": "적은 자유",
+ "Besondere Krüge": "특별한 물병",
+ "Nicht nur Umgießen": "붓기만이 아니에요",
+ "{n} Krüge": {
+  "other": "물병 {n}개"
+ },
+ "Ziel {n} L": "목표 {n} L",
+ "Ziele": "목표",
+ "Ziel {n}": "목표 {n}"
+}
