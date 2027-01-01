@@ -34,47 +34,38 @@ const fuelAt=(p,k)=>p.v.map((v,i)=>v.fuel-p.sol.slice(0,k).filter(([t])=>view(p)
 const hc=()=>document.documentElement.classList.contains("hc"),lt=()=>document.documentElement.classList.contains("lt"),f3=x=>+x.toFixed(3);
 const P_=(d,a)=>'<path d="'+d+'" '+a+"/>",RR=(x,y,w,h,r,a)=>'<rect x="'+f3(x)+'" y="'+f3(y)+'" width="'+f3(w)+'" height="'+f3(h)+'" rx="'+f3(r)+'" '+a+"/>",EL=(x,y,a,b,s)=>'<ellipse cx="'+f3(x)+'" cy="'+f3(y)+'" rx="'+f3(a)+'" ry="'+f3(b)+'" '+s+"/>";
 const mixC=(a,n,b)=>"color-mix(in srgb,"+a+" "+n+"%,"+b+")";
-// outline of a car of half length h and half width w, front on the right
-const hull=(h,w)=>`M${f3(-h+.07)} ${f3(-w+.02)}C${f3(-h+.3)} ${f3(-w-.015)} ${f3(h-.55)} ${f3(-w-.015)} ${f3(h-.28)} ${f3(-w+.015)}Q${f3(h-.02)} ${f3(-w+.05)} ${f3(h)} -.12V.12Q${f3(h-.02)} ${f3(w-.05)} ${f3(h-.28)} ${f3(w-.015)}C${f3(h-.55)} ${f3(w+.015)} ${f3(-h+.3)} ${f3(w+.015)} ${f3(-h+.07)} ${f3(w-.02)}Q${f3(-h)} ${f3(w-.05)} ${f3(-h)} ${f3(w-.14)}V${f3(-w+.14)}Q${f3(-h)} ${f3(-w+.05)} ${f3(-h+.07)} ${f3(-w+.02)}Z`;
+// Look "Rundlich" (Jo, 2027-01-01): flat colours, soft round shapes, no seams. Outline of a car of half length h and half width w, front on the right
+const hull=(h,w)=>`M${f3(-h+.2)} ${-w}H${f3(h-.3)}Q${f3(h)} ${f3(-w+.01)} ${f3(h)} -.08V.08Q${f3(h)} ${f3(w-.01)} ${f3(h-.3)} ${w}H${f3(-h+.2)}Q${f3(-h)} ${w} ${f3(-h)} ${f3(w-.2)}V${f3(-w+.2)}Q${f3(-h)} ${-w} ${f3(-h+.2)} ${-w}Z`;
 // One car, front to the right, its middle at 0,0. v.k: kind (limousine, cabriolet, pick-up; longer ones are lorries and buses)
-function car(v,c,o){const h=v.L/2-.09,w=.355,g=v.gold,m=o.mini,C=g?"var(--gk)":c,id=o.id;let s="";
- const dark=hc()?"#000":mixC(C,38,"#0b0c0e"),B=C;
- const sw=m?.05:.018,st='stroke="'+(g&&!hc()?"var(--gk2)":dark)+'" stroke-width="'+(hc()?.03:sw)+'"',gl='fill="var(--gla)"',ln='fill="none" stroke="'+dark+'" stroke-width=".016" stroke-linecap="round" opacity=".7"';
- const big=v.L>2,shine='fill="url(#'+id+')"';
- // shadow and wheels
- if(!m)s+=P_(hull(h+.02,w+.035),'fill="var(--shd)" opacity="'+(lt()?.22:.42)+'" transform="translate('+f3(o.sx*.045)+" "+f3(o.sy*.045)+')"');
- if(!m)for(const x of big?[-h+.42,-h+.74,h-.4]:[-h+.36,h-.42])for(const y of[-1,1])s+=RR(x-.13,y*w-.045,.26,.09,.035,'fill="var(--tyr)"');
- if(!m&&!v.roll)for(const y of[-1,1])s+=RR(h-(big?.5:.78),y*(w+.035)-.028,.09,.056,.02,'fill="'+B+'" '+st);
- const lamps=()=>{if(m)return"";let q="";for(const y of[-1,1]){q+=EL(h-.075,y*.225,.045,.075,'fill="#fff1c4"');q+=RR(-h+.015,y*.225-.07,.045,.14,.02,'fill="#d4544a"')}return q};
- if(big){if(v.k%2){ // bus
-   s+=P_(hull(h,w+.01),'fill="'+B+'" '+st)+P_(hull(h,w+.01),shine);
-   s+=P_(`M${f3(h-.19)} -.26Q${f3(h-.07)} -.2 ${f3(h-.07)} 0Q${f3(h-.07)} .2 ${f3(h-.19)} .26Q${f3(h-.15)} 0 ${f3(h-.19)} -.26Z`,gl);
-   const n=Math.round((2*h-.5)/.34),d=(2*h-.5)/n;for(let i=0;i<n;i++)for(const y of[-1,1])s+=RR(-h+.14+i*d,y*.3-.027,d-.07,.054,.02,gl);
-   s+=RR(-h+.34,-.15,.42,.3,.05,ln)+RR(h-.95,-.13,.3,.26,.05,ln);if(!m)for(let i=1;i<4;i++)s+=P_(`M${f3(-h+.34+i*.105)} -.09V.09`,ln);if(v.L>3)s+=RR(-.2,-.12,.4,.24,.05,ln);s+=lamps()}
-  else{ // lorry: cab and box
-   s+=RR(h-.66,-.13,.2,.26,.03,'fill="#0c0d0e" '+st);
-   s+=P_(`M${f3(h-.54)} -.33H${f3(h-.14)}Q${f3(h)} -.31 ${f3(h)} -.17V.17Q${f3(h)} .31 ${f3(h-.14)} .33H${f3(h-.54)}Q${f3(h-.58)} .33 ${f3(h-.58)} .28V-.28Q${f3(h-.58)} -.33 ${f3(h-.54)} -.33Z`,'fill="'+B+'" '+st);
-   s+=P_(`M${f3(h-.24)} -.27Q${f3(h-.1)} -.2 ${f3(h-.1)} 0Q${f3(h-.1)} .2 ${f3(h-.24)} .27Q${f3(h-.2)} 0 ${f3(h-.24)} -.27Z`,gl);if(!m)s+=P_(`M${f3(h-.34)} -.2V.2`,ln);
-   const bx=-h,bw=2*h-.66,BX=hc()?mixC(C,60,"#fff"):mixC(C,72,lt()?"#fff":"#d9d7d1");s+=RR(bx,-w-.015,bw,2*w+.03,.05,'fill="'+BX+'" '+st);s+=RR(bx,-w-.015,bw,2*w+.03,.05,shine);
-   s+=RR(bx+.06,-w+.045,bw-.12,2*w-.09,.03,ln);const n=Math.round(bw/.24);if(!m)for(let i=1;i<n;i++)s+=P_(`M${f3(bx+.02+i*(bw-.04)/n)} ${f3(-w+.06)}V${f3(w-.06)}`,ln);s+=lamps()}
- }else{s+=P_(hull(h,w),'fill="'+B+'" '+st)+P_(hull(h,w),shine);const k=g?0:v.k%3;
-  if(!m){s+=P_(`M${f3(h-.5)} -.235L${f3(h-.14)} -.17M${f3(h-.5)} .235L${f3(h-.14)} .17`,ln)}
-  const glass=(a,b)=>`M${a} -.18Q${a+.02} -.285 ${a+.17} -.29L${b-.2} -.29Q${b-.03} -.27 ${b} -.17Q${b+.035} 0 ${b} .17Q${b-.03} .27 ${b-.2} .29L${a+.17} .29Q${a+.02} .285 ${a} .18Q${a-.02} 0 ${a} -.18Z`;
+function car(v,c,o){const h=v.L/2-.09,w=.355,m=o.mini,C=v.gold?"var(--gk)":c,big=v.L>2,H=hc(),ink=H?"#111":"#14161a",gl='fill="'+ink+'"',st=H?'stroke="#000" stroke-width="'+(m?.05:.03)+'"':"";let s="";
+ if(!m)s+=P_(hull(h+.01,.37),'fill="var(--shd)" opacity="'+(lt()?.2:.38)+'" transform="translate('+f3(o.sx*.035)+" "+f3(o.sy*.035)+')"');
+ const body=d=>P_(d,'fill="'+C+'" '+st),shade=mixC(C,82,"#000");
+ if(big&&v.k%2){ // bus
+  s+=body(hull(h,w+.005))+P_(`M${f3(h-.2)} -.27Q${f3(h-.07)} -.2 ${f3(h-.07)} 0Q${f3(h-.07)} .2 ${f3(h-.2)} .27Q${f3(h-.16)} 0 ${f3(h-.2)} -.27Z`,gl);
+  const n=v.L*2-1,z=(2*h-.52)/n;for(let i=0;i<n;i++)for(const y of[-1,1])s+=RR(-h+.14+i*z,y*.295-.03,z-.08,.06,.025,gl);
+  s+=RR(-h+.36,-.13,.36,.26,.06,'fill="'+shade+'"')
+ }else if(big){ // lorry: cab and box
+  const a=h-.56,bw=2*h-.66;s+=RR(a-.14,-.12,.2,.24,0,'fill="'+(H?"#000":"#0c0d0e")+'"');
+  s+=body(`M${f3(a)} -.32H${f3(h-.22)}Q${f3(h)} -.31 ${f3(h)} -.15V.15Q${f3(h)} .31 ${f3(h-.22)} .32H${f3(a)}Q${f3(a-.04)} .32 ${f3(a-.04)} .28V-.28Q${f3(a-.04)} -.32 ${f3(a)} -.32Z`);
+  s+=P_(`M${f3(h-.25)} -.26Q${f3(h-.1)} -.2 ${f3(h-.1)} 0Q${f3(h-.1)} .2 ${f3(h-.25)} .26Q${f3(h-.2)} 0 ${f3(h-.25)} -.26Z`,gl);
+  s+=RR(-h,-w-.01,bw,2*w+.02,.1,'fill="'+(H?mixC(C,60,"#fff"):mixC(C,76,lt()?"#fff":"#d9d7d1"))+'" '+st);
+  if(!m)s+=RR(-h+.08,-w+.07,bw-.16,2*w-.14,.05,'fill="none" stroke="'+mixC(C,38,"#0b0c0e")+'" stroke-width=".02" opacity=".4"')
+ }else{s+=body(hull(h,w));const k=v.gold?0:v.k%3,glass=(a,b)=>`M${f3(a+.16)} -.285H${f3(b-.17)}Q${f3(b+.02)} -.27 ${f3(b+.03)} 0Q${f3(b+.02)} .27 ${f3(b-.17)} .285H${f3(a+.16)}Q${f3(a)} .28 ${f3(a-.01)} 0Q${f3(a)} -.28 ${f3(a+.16)} -.285Z`;
   if(k===1){ // cabriolet
-   s+=P_(glass(-.5,.34),'fill="'+mixC("#3b2a22",lt()?60:90,"#000")+'" '+st)+P_("M.17 -.265Q.3 -.22 .325 -.14Q.345 0 .325 .14Q.3 .22 .17 .265Q.235 0 .17 -.265Z",gl);
-   for(const y of[-1,1]){s+=RR(-.2,y*.13-.095,.22,.19,.06,'fill="#a98c6c"');s+=RR(-.235,y*.13-.095,.075,.19,.035,'fill="#c7ab88"')}if(!m)s+=RR(-.47,-.22,.12,.44,.05,ln)}
-  else if(k===2){ // pick-up
-   s+=P_(glass(-.17,.36),gl)+RR(-.03,-.235,.2,.47,.05,'fill="'+B+'" '+st);s+=RR(-h+.08,-.27,.62,.54,.04,'fill="'+mixC(C,30,"#0b0c0e")+'" '+st);if(!m)for(let i=0;i<4;i++)s+=P_(`M${f3(-h+.13)} ${f3(-.18+i*.12)}H${f3(-h+.65)}`,ln)}
-  else{s+=P_(glass(-.6,.34),gl)+RR(-.42,-.24,.5,.48,.09,'fill="'+B+'" stroke="'+B+'" stroke-width=".01"');s+=RR(-.42,-.24,.5,.48,.09,shine);if(!m)s+=P_("M.07 -.2L.2 -.275M.07 .2L.2 .275M-.4 -.2L-.5 -.27M-.4 .2L-.5 .27",'stroke="'+B+'" stroke-width=".03"');
-   if(g)for(const y of[-.075,.075])s+=P_(`M${f3(-h+.05)} ${y}H-.6M-.42 ${y}H.08M.37 ${y}H${f3(h-.03)}`,'stroke="'+(hc()?"#000":"#3a2e12")+'" stroke-width=".05" opacity=".85"')}
-  s+=lamps()}
+   s+=P_(glass(-.5,.34),'fill="'+(H?"#3a302a":"#33261f")+'"')+P_("M.17 -.265Q.3 -.22 .325 -.14Q.345 0 .325 .14Q.3 .22 .17 .265Q.235 0 .17 -.265Z",gl);
+   for(const y of[-1,1])s+=RR(-.22,y*.13-.095,.24,.19,.065,'fill="#b3977a"')+RR(-.24,y*.13-.095,.075,.19,.035,'fill="#c9b49e"')}
+  else if(k===2)s+=P_(glass(-.17,.36),gl)+RR(-.03,-.215,.2,.43,.06,'fill="'+C+'"')+RR(-h+.09,-.26,.6,.52,.09,'fill="'+mixC(C,H?45:34,"#0b0c0e")+'"'); // pick-up
+  else s+=P_(glass(-.6,.34),gl)+RR(-.42,-.215,.5,.43,.14,'fill="'+C+'"')}
+ if(!m)for(const y of[-1,1])s+=EL(h-.08,y*.225,.042,.07,'fill="'+(H?"#000":"#fff1c4")+'"')+RR(-h+.02,y*.225-.065,.045,.13,.02,'fill="'+(H?"#000":"#cf5b50")+'"');
  return s}
-function scooter(c,o){const C=c;let s="";if(!o.mini)s+=EL(.04*o.sx,.04*o.sy,.37,.17,'fill="var(--shd)" opacity=".4"');
- const st='stroke="'+mixC(C,45,"#0b0c0e")+'" stroke-width=".02"';
- s+=RR(-.42,-.045,.22,.09,.04,'fill="var(--tyr)"')+RR(.24,-.04,.2,.08,.04,'fill="var(--tyr)"');
- s+=P_("M-.34 0Q-.33 -.13 -.18 -.135L.02 -.11Q.1 -.1 .16 -.17Q.3 -.14 .33 0Q.3 .14 .16 .17Q.1 .1 .02 .11L-.18 .135Q-.33 .13 -.34 0Z",'fill="'+C+'" '+st);
- s+=RR(-.27,-.085,.27,.17,.07,'fill="#2a2320"');s+=P_("M.16 -.25Q.2 -.1 .2 0Q.2 .1 .16 .25",'fill="none" stroke="#c9cbd0" stroke-width=".035" stroke-linecap="round"')+EL(.3,0,.035,.05,'fill="#fff1c4"');
+function scooter(c,o){let s="";const H=hc();if(!o.mini)s+=EL(.04*o.sx,.04*o.sy,.37,.17,'fill="var(--shd)" opacity=".35"');
+ s+=RR(-.42,-.05,.22,.1,.045,'fill="var(--tyr)"')+RR(.24,-.045,.2,.09,.045,'fill="var(--tyr)"');
+ s+=P_("M-.35 0Q-.34 -.145 -.18 -.15L.02 -.125Q.1 -.115 .16 -.18Q.31 -.15 .34 0Q.31 .15 .16 .18Q.1 .115 .02 .125L-.18 .15Q-.34 .145 -.35 0Z",'fill="'+c+'" '+(H?'stroke="#000" stroke-width=".03"':""));
+ s+=RR(-.27,-.085,.27,.17,.085,'fill="#2a2320"')+P_("M.16 -.25Q.2 -.1 .2 0Q.2 .1 .16 .25",'fill="none" stroke="'+(H?"#000":lt()?"#6d7078":"#c9cbd0")+'" stroke-width=".04" stroke-linecap="round"')+EL(.3,0,.035,.05,'fill="'+(H?"#000":"#fff1c4")+'"');
  return s}
+// Exit, to the right of a cell with its middle at 0,0: golden glow in the opening and an arrow. gid: gradient (GLOW), hh: half height, shut: barrier down
+const GLOW=id=>'<linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--gold)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient>';
+const gate=(gid,hh,m,shut)=>RR(.08,-hh,m?.84:.98,2*hh,.1,'fill="url(#'+gid+')"'+(shut?' opacity=".4"':""))+(shut?"":P_(m?"M.6 -.17L.77 0L.6 .17":"M.7 -.15L.85 0L.7 .15",'fill="none" stroke="var(--gold)" stroke-width="'+(m?.09:.06)+'" stroke-linecap="round" stroke-linejoin="round"'));
 const TONE=[0,2,1,4,3,5,6].map(i=>"var(--k"+i+")"),PADB=.56,PADM=.42;
 const wOf=(p,pd=PADB)=>view(p).x1-view(p).x0+2*pd,hOf=(p,pd=PADB)=>view(p).y1-view(p).y0+2*pd;
 let svgN=0;
@@ -83,25 +74,27 @@ let svgN=0;
 // open: barrier, fuel: moves left per vehicle, pick: chosen track, reach: [[direction, [cells]]] where it can go, hin: track that shines up after a hint
 function boardSVG(p,st,opt){opt=opt||{};const w=view(p),g=w.g,hex=p.hex,K=g.K,m=opt.mini,pad=m?PADM:PADB,id="ku"+(++svgN),x0=w.x0-pad,x1=w.x1+pad,y0=w.y0-pad,y1=w.y1+pad,X=c=>w.xy[c][0],Y=c=>w.xy[c][1],ang=d=>d*360/K,A=w.dir,flo="var(--flo)";
   const S=AP.spots(p,w.T,st),Q=opt.X||posOf(p,st),op=opt.open!==undefined?opt.open:AP.open(g,p,w.T,st);let s="";
-  s+='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>';
+  s+='<defs>'+GLOW(id)+'</defs>';
   // Ground with marks between the places, wall around it, open at the exits
   const ex=w.ex.filter(Boolean),isEx=(c,d)=>ex.some(([a,b])=>a===c&&b===d);let wall="";
   if(hex){const hx=(c,r)=>"M"+[0,1,2,3,4,5].map(k=>{const q=Math.PI/3*k+Math.PI/6;return f3(X(c)+r*Math.cos(q))+" "+f3(Y(c)+r*Math.sin(q))}).join("L")+"Z",r=1/Math.sqrt(3);let a="",b="";
-    for(let c=0;c<g.n;c++){a+=hx(c,r+.01);b+=hx(c,r*.93);for(let d=0;d<6;d++)if(g.nb[c][d]<0&&!isEx(c,d)){const q=Math.PI/3*d-Math.PI/6,q2=q+Math.PI/3,e=r+.06;wall+=`M${f3(X(c)+e*Math.cos(q))} ${f3(Y(c)+e*Math.sin(q))}L${f3(X(c)+e*Math.cos(q2))} ${f3(Y(c)+e*Math.sin(q2))}`}}
+    for(let c=0;c<g.n;c++){a+=hx(c,r+.01);b+=hx(c,r*.93);for(let d=0;d<6;d++)if(g.nb[c][d]<0&&!isEx(c,d)){const q=Math.PI/3*d-Math.PI/6,q2=q+Math.PI/3,e=r+.06;const A1=[X(c)+e*Math.cos(q),Y(c)+e*Math.sin(q)],B1=[X(c)+e*Math.cos(q2),Y(c)+e*Math.sin(q2)],u=[(B1[0]-A1[0])/e*.06,(B1[1]-A1[1])/e*.06],i1=g.nb[c][(d+5)%6]>=0?1:0,i2=g.nb[c][(d+1)%6]>=0?1:0; // inner corners: a bit shorter, so that the lines don't cross
+      wall+=`M${f3(A1[0]+i1*u[0])} ${f3(A1[1]+i1*u[1])}L${f3(B1[0]-i2*u[0])} ${f3(B1[1]-i2*u[1])}`}}
     s+=P_(a,'fill="'+flo+'"')+P_(b,'fill="none" stroke="var(--mrk)" stroke-width="'+(m?.03:.018)+'" stroke-linejoin="round" opacity=".75"')}
-  else{s+=RR(-.56,-.56,p.W+.12,p.H+.12,.16,'fill="'+flo+'"');
+  else{ // Frame with slanted corners; next to an exit the corner is nearly square, so that the opening keeps its width
+    const a=-.61,b=p.W-.39,e=p.H-.39,near=(d,k)=>ex.some(q=>q[1]===d&&g.xy[q[0]][d&1?0:1]===k),cu=(d1,k1,d2,k2)=>near(d1,k1)||near(d2,k2)?.08:.26,X1=p.W-1,Y1=p.H-1,tl=cu(3,0,2,0),tr=cu(3,X1,0,0),br=cu(1,X1,0,Y1),bl=cu(1,0,2,Y1);
+    s+=P_(`M${f3(a+tl)} ${a}H${f3(b-tr)}L${f3(b)} ${f3(a+tr)}V${f3(e-br)}L${f3(b-br)} ${f3(e)}H${f3(a+bl)}L${a} ${f3(e-bl)}V${f3(a+tl)}Z`,'fill="'+flo+'"');
     let q="";for(let y=1;y<p.H;y++)for(let x=1;x<p.W;x++)q+=`M${x-.57} ${y-.5}h.14M${x-.5} ${y-.57}v.14`;for(let y=1;y<p.H;y++)q+=`M-.5 ${y-.5}h.1M${p.W-.5} ${y-.5}h-.1`;for(let x=1;x<p.W;x++)q+=`M${x-.5} -.5v.1M${x-.5} ${p.H-.5}v-.1`;s+=P_(q,'fill="none" stroke="var(--mrk)" stroke-width="'+(m?.04:.026)+'" stroke-linecap="round"');
-    const a=-.59,b=p.W-.41,e=p.H-.41,r=.18,G=(d,lo,hi,mk)=>{const cs=ex.filter(q=>q[1]===d).map(q=>g.xy[q[0]][d&1?0:1]).sort((x,y)=>x-y);let p0=lo;for(const k of cs){wall+=mk(p0,k-.47);p0=k+.47}wall+=mk(p0,hi)};
-    G(3,a+r,b-r,(x,y)=>x<y?`M${f3(x)} ${a}H${f3(y)}`:"");G(1,a+r,b-r,(x,y)=>x<y?`M${f3(x)} ${f3(e)}H${f3(y)}`:"");G(2,a+r,e-r,(x,y)=>x<y?`M${a} ${f3(x)}V${f3(y)}`:"");G(0,a+r,e-r,(x,y)=>x<y?`M${f3(b)} ${f3(x)}V${f3(y)}`:"");
-    wall+=`M${a} ${a+r}Q${a} ${a} ${a+r} ${a}M${f3(b-r)} ${a}Q${f3(b)} ${a} ${f3(b)} ${a+r}M${f3(b)} ${f3(e-r)}Q${f3(b)} ${f3(e)} ${f3(b-r)} ${f3(e)}M${a+r} ${f3(e)}Q${a} ${f3(e)} ${a} ${f3(e-r)}`}
+    const G=(d,lo,hi,mk)=>{const cs=ex.filter(q=>q[1]===d).map(q=>g.xy[q[0]][d&1?0:1]).sort((x,y)=>x-y);let p0=lo;for(const k of cs){wall+=mk(p0,k-.5);p0=k+.5}wall+=mk(p0,hi)};
+    G(3,a+tl,b-tr,(x,y)=>x<y?`M${f3(x)} ${a}H${f3(y)}`:"");G(1,a+bl,b-br,(x,y)=>x<y?`M${f3(x)} ${f3(e)}H${f3(y)}`:"");G(2,a+tl,e-bl,(x,y)=>x<y?`M${a} ${f3(x)}V${f3(y)}`:"");G(0,a+tr,e-br,(x,y)=>x<y?`M${f3(b)} ${f3(x)}V${f3(y)}`:"");
+    wall+=`M${a} ${f3(a+tl)}L${f3(a+tl)} ${a}M${f3(b-tr)} ${a}L${f3(b)} ${f3(a+tr)}M${f3(b)} ${f3(e-br)}L${f3(b-br)} ${f3(e)}M${f3(a+bl)} ${f3(e)}L${a} ${f3(e-bl)}`}
   const at=([c,d],h)=>'<g transform="translate('+f3(X(c))+" "+f3(Y(c))+") rotate("+ang(d)+')">'+h+"</g>";
-  // Golden arrows at the exits
-  if(!p.plate||op)for(const e of ex)s+=at(e,(m?[.7]:[.68,.84]).map(k=>P_(`M${f3(k-.07)} -.15L${f3(k+.05)} 0L${f3(k-.07)} .15`,'fill="none" stroke="var(--gold)" stroke-width="'+(m?.09:.055)+'" stroke-linecap="round" stroke-linejoin="round"'+(k>.7&&!m?' opacity=".55"':""))).join(""));
+  for(const e of ex)s+=at(e,gate(id,hex?.27:.42,m,p.plate&&!op));
   // Switch in the floor, pillars
   if(p.plate)for(const c of p.plate){const k=op?"var(--swg)":"var(--sw)",sw=m?.07:.04;s+=RR(X(c)-.4,Y(c)-.4,.8,.8,.14,'fill="'+mixC(k,12,flo)+'" stroke="'+k+'" stroke-width="'+sw+'"')+EL(X(c),Y(c),.2,.2,'fill="none" stroke="'+k+'" stroke-width="'+sw+'"')+EL(X(c),Y(c),.08,.08,'fill="'+k+'"')}
   const ps=hc()?"#000":lt()?"#8b8e97":"#73757d";
   for(const c of p.pil||[])s+=RR(X(c)-.37,Y(c)-.37,.74,.74,.1,'fill="'+(hc()?"#bbb":lt()?"#c9cbd2":"#3c3e44")+'" stroke="'+ps+'" stroke-width=".03"')+P_([0,1,2,3,4].map(i=>{const k=.13*i+.05;return`M${f3(X(c)-.3)} ${f3(Y(c)-.3+k)}L${f3(X(c)-.3+k)} ${f3(Y(c)-.3)}`}).join("")+[1,2,3,4].map(i=>{const k=.13*i-.08;return`M${f3(X(c)+.3)} ${f3(Y(c)-.3+k)}L${f3(X(c)-.3+k)} ${f3(Y(c)+.3)}`}).join(""),'stroke="'+ps+'" stroke-width=".022" opacity=".6"');
-  s+=P_(wall,'fill="none" stroke="var(--wal)" stroke-width="'+(m?.1:.065)+'" stroke-linecap="round"');
+  s+=P_(wall,'fill="none" stroke="var(--wal)" stroke-width="'+(m?.1:.06)+'" stroke-linecap="round"');
   // Vehicles. The outer group is moved while dragging (see shift())
   const pk=opt.pick!=null&&opt.pick>=0?w.T[opt.pick].v:[],hi=opt.hin!=null&&opt.hin>=0?w.T[opt.hin].v:[];
   const chv=(c,a)=>P_("M-.3 -.16L-.14 0L-.3 .16M-.07 -.16L.09 0L-.07 .16",'fill="none" stroke="'+c+'" stroke-width="'+a+'" stroke-linecap="round" stroke-linejoin="round"'),one=m=>chv("#0c0d0e",m?.17:.13)+chv("#fff",m?.1:.065);

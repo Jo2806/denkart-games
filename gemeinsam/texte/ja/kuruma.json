@@ -48,7 +48,7 @@
  "Tippe auf ein Auto. Punkte und Pfeile zeigen, wohin es fahren kann.": "車をタップします。点と矢印が行ける場所を示します。",
  "Tippe auf eines dieser Felder, und das Auto fährt hin.": "そのマスをタップすると、車がそこへ動きます。",
  "<b>Goldenes Auto:</b> Nur dieses muss hinaus.": "<b>金色の車：</b>外に出すのはこの車だけです。",
- "<b>Zwei Pfeile am Rand:</b> Hier ist die Ausfahrt.": "<b>端の二つの矢印：</b>ここが出口です。",
+ "<b>Pfeil am Rand:</b> Hier ist die Ausfahrt.": "<b>端の矢印：</b>ここが出口です。",
  "<b>Andere Autos:</b> Farbe und Form haben keine Bedeutung. Lange Laster und Busse brauchen mehr Platz.": "<b>ほかの車：</b>色や形に意味はありません。長いトラックやバスは広い場所が必要です。",
  "<b>Lieber ohne Ziel?</b> In den Einstellungen dieses Spiels schaltest du „Ziel anzeigen“ aus.": "<b>目標がいらないときは：</b>このゲームの設定で「目標を表示」をオフにできます。",
  "<b>Von vorn</b> stellt alle Autos an den Anfang und zählt die Züge neu. Die Zeit läuft weiter.": "<b>最初から</b>はすべての車を元の位置に戻し、手数も数え直します。時間は止まりません。",
