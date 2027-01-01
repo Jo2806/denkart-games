@@ -411,5 +411,8 @@
  "Zeitraum davor": "이전 기간",
  "Zeitraum danach": "다음 기간",
  "In diesem Zeitraum nichts gezählt": "이 기간에 집계된 것이 없어요",
- "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "막대를 탭하거나 두 손가락으로 벌려 확대하세요."
+ "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "막대를 탭하거나 두 손가락으로 벌려 확대하세요.",
+ "Alle Nutzer": "모든 사용자",
+ "Verlauf zeigen": "추이 보기",
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "날짜별은 {a}부터, 시간별은 {b}부터 집계했어요."
 }

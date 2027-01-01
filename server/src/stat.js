@@ -1,51 +1,86 @@
 // "Server" in the settings of the app, for the test phase (Jo, 2026-12-31): how much of the free plan a day uses and what happens. Only sums, no codes, names or addresses.
 // A day is a day of Cloudflare: it begins at 00:00 UTC, in Germany at 1:00 (summer 2:00), then the limits start again.
-// Two sources: Cloudflare itself (exact, needs the secret CF_TOKEN) and an own count in the object "stat". The own one must cost next to nothing:
-// of the calls only every 20th is written down, with the weight 20; what happens to a challenge is counted exactly
+// Two sources: Cloudflare itself (exact, needs the secret CF_TOKEN) and an own count. The own one must cost next to nothing, also with thousands of players (Jo, 2027-01-01):
+// it goes to Workers Analytics Engine (binding AE), which is no call of an object. One data point per request, written along the way; read only when somebody opens the page.
+// A data point: blobs [what, player ID, name, first 8 characters of the ID], double [how many]. What = "r:<kind>" calls of objects, "m" a message received, else what happened, several with commas.
+// Until 2027-01-01 an object "stat" counted (tables d, s, u, ud); it is only read, for the days before, and can go 30 days later
 export const DAYS = 30, FREE = { req: 1e5, wrk: 1e5, gbs: 13e3, rr: 5e6, rw: 1e5, store: 5e9 };
 const DAY = 864e5, STEP = 3e5, SLOTS = 288;
 export const dayOf = t => new Date(t).toISOString().slice(0, 10);
 const slotOf = t => Math.floor(t % DAY / STEP), isDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d));
 
-const send = (env, ctx, o, who) => ctx.waitUntil((async () => { try { await env.CH.get(env.CH.idFromName("stat")).tally(o, who); } catch { /* the limit is reached: the game must not suffer from the count */ } })());
-// who: [{p player ID, n name, o what counts for this player}], see users()
-export const note = (env, ctx, o, who) => send(env, ctx, o, who);
-// The calls of one request to the Worker are sent together at its end, then it is known who asked
-export const flush = (env, ctx, kind, got, u) => { if (got.n) send(env, ctx, { ["r:" + kind]: got.n }, u && u.p ? [{ ...u, o: { r: got.n } }] : null); };
-// One call of an object: kind = what for
-export function hit(env, ctx, kind) { const n = +env.SAMPLE || 20; if (Math.random() * n < 1) send(env, ctx, { ["r:" + kind]: n }); }
+const SET = "logitopia_challenge";
+const log = (env, ctx, k, n, p = "", name = "") => {
+  const o = { indexes: [p || "-"], blobs: [k, p, name, p.slice(0, 8)], doubles: [n] };
+  try { if (env.AETEST) ctx.waitUntil(fetch(env.AETEST, { method: "POST", body: JSON.stringify(o) })); else if (env.AE) env.AE.writeDataPoint(o); } catch { /* the game must not suffer from the count */ }
+};
+// o: what happened and how often; me {p player ID, n name}: who did it; to [[player ID, number]]: who received messages
+export function note(env, ctx, o, me, to) {
+  const by = {}; for (const [k, n] of Object.entries(o)) if (n > 0) (by[n] ??= []).push(k);
+  for (const n in by) log(env, ctx, by[n].join(","), +n, me && me.p || "", me && me.n || "");
+  for (const [p, n] of to || []) if (p && n > 0) log(env, ctx, "m", n, p);
+}
+// The calls of one request to the Worker together at its end, then it is known who asked
+export const flush = (env, ctx, kind, got, u) => { if (got.n) log(env, ctx, "r:" + kind, got.n, u && u.p || "", u && u.n || ""); };
+// Alarms and calls between objects: only every 20th is written down, with the weight 20
+export function hit(env, ctx, kind) { const n = +env.SAMPLE || 20; if (Math.random() * n < 1) log(env, ctx, "r:" + kind, n); }
 // The same bindings, but every call of an object is counted
 export function counted(env, ctx, kind, got) {
   const CH = env.CH;
-  return { ...env, CH: { idFromName: n => CH.idFromName(n), get: id => { if (env.FAIL) throw Error(env.FAIL); /* only in the tests */ if (!got) hit(env, ctx, kind); else { const n = +env.SAMPLE || 20; if (Math.random() * n < 1) got.n += n; } return CH.get(id); } } };
+  return { ...env, CH: { idFromName: n => CH.idFromName(n), get: id => { if (env.FAIL) throw Error(env.FAIL); /* only in the tests */ if (got) got.n++; else hit(env, ctx, kind); return CH.get(id); } } };
 }
 
-// ---- In the object "stat": d = sums of a day, s = five-minute steps (q calls, c challenges made, m messages sent) ----
-export function tally(q, o, who, now = Date.now()) {
-  q("CREATE TABLE IF NOT EXISTS d(day TEXT, k TEXT, n INTEGER, PRIMARY KEY(day,k)) WITHOUT ROWID"); q("CREATE TABLE IF NOT EXISTS s(day TEXT, k TEXT, i INTEGER, n INTEGER, PRIMARY KEY(day,k,i)) WITHOUT ROWID");
-  const day = dayOf(now), i = slotOf(now), S = {};
-  if (!q("SELECT 1 FROM d WHERE day=? LIMIT 1", day).length) { q("DELETE FROM d WHERE day<?", dayOf(now - 400 * DAY)); q("DELETE FROM s WHERE day<?", dayOf(now - 35 * DAY)); if (peopled(q)) { q("DELETE FROM ud WHERE day<?", dayOf(now - 35 * DAY)); q("DELETE FROM u WHERE seen<?", now - 35 * DAY); } }
-  for (const [k, n] of Object.entries({ ...o, "r:stat": 1 })) {
-    if (!(n > 0)) continue;
-    q("INSERT INTO d VALUES(?,?,?) ON CONFLICT(day,k) DO UPDATE SET n=n+excluded.n", day, k, n);
-    const t = k[0] === "r" ? "q" : k === "new" ? "c" : k[0] === "m" && k !== "m:x" ? "m" : ""; if (t) S[t] = (S[t] || 0) + n;
-  }
-  for (const t in S) q("INSERT INTO s VALUES(?,?,?,?) ON CONFLICT(day,k,i) DO UPDATE SET n=n+excluded.n", day, t, i, S[t]);
-  if (!Array.isArray(who) || !who.length) return;
-  q("CREATE TABLE IF NOT EXISTS u(pid TEXT PRIMARY KEY, name TEXT, seen INTEGER) WITHOUT ROWID"); q("CREATE TABLE IF NOT EXISTS ud(day TEXT, pid TEXT, k TEXT, n INTEGER, PRIMARY KEY(day,pid,k)) WITHOUT ROWID");
-  for (const w of who) {
-    if (!w.p) continue;
-    if (!w.to) q("INSERT INTO u VALUES(?,?,?) ON CONFLICT(pid) DO UPDATE SET name=CASE WHEN excluded.name='' THEN name ELSE excluded.name END,seen=excluded.seen", w.p, w.n || "", now);
-    for (const [k, n] of Object.entries(w.o)) if (n > 0) q("INSERT INTO ud VALUES(?,?,?,?) ON CONFLICT(day,pid,k) DO UPDATE SET n=n+excluded.n", day, w.p, k, n);
-  }
+// ---- Reading the own count. Times are seconds, _sample_interval: how many points one stands for, should Cloudflare thin them out ----
+const MINE = new Set(["new", "join", "begin", "done", "lost", "up", "off", "ask"]), PK = { r: "q", begin: "c", m: "m" };
+const line = k => k.startsWith("r:") ? "q" : k === "new" ? "c" : k.startsWith("m:") && k !== "m:x" ? "m" : "";
+async function ask(env, sec, from, to, more = "", by = "") {
+  if (!env.CF_TOKEN) return null; const acc = await account(env); if (!acc) return null;
+  const q = `SELECT intDiv(toUInt32(timestamp), ${sec}) * ${sec} AS t, blob1 AS k${by && ", blob2 AS p, blob3 AS name, MAX(toUInt32(timestamp)) AS seen"}, SUM(_sample_interval * double1) AS n FROM ${SET} WHERE timestamp >= toDateTime(${from / 1e3}) AND timestamp < toDateTime(${to / 1e3})${more} GROUP BY t, k${by && ", p, name"} FORMAT JSON`;
+  const r = await fetch(`${api(env)}/accounts/${acc}/analytics_engine/sql`, { method: "POST", headers: { authorization: "Bearer " + env.CF_TOKEN }, body: q, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) return null; const j = await r.json(); return Array.isArray(j.data) ? j.data.map(x => ({ ...x, t: +x.t * 1e3, n: Math.round(+x.n), seen: 1e3 * (+x.seen || 0) })) : null;
 }
+const first = now => Date.parse(dayOf(now - (DAYS - 1) * DAY));
+const newSums = (env, now) => kept("asums", 6e4, async () => {
+  const l = await ask(env, 86400, first(now), now + DAY); if (!l) return null; const days = {};
+  for (const r of l) for (const k of r.k.split(",")) if (k !== "m") { const o = days[dayOf(r.t)] ??= {}; o[k] = (o[k] || 0) + r.n; }
+  return { days, since: Object.keys(days).sort()[0] || null };
+});
+// Numbers by step or hour, into the three lines o
+const newLines = (env, k, sec, from, to) => kept("a" + k, 6e4, async () => { const l = await ask(env, sec, from, to); return l && l.flatMap(r => r.k.split(",").map(k => [(r.t - from) / 1e3 / sec, line(k), r.n])); });
+const into = (o, l) => { for (const [i, k, n] of l || []) if (o[k] && i >= 0 && i < o[k].length) o[k][i] += n; return o; };
+async function newUsers(env, day, now) {
+  const from = day ? Date.parse(day) : first(now), l = await ask(env, 864e5, from, day ? from + DAY : now + DAY, " AND blob2 != ''", true), M = new Map(); // one step for all days
+  for (const r of (l || []).sort((a, b) => a.seen - b.seen)) {
+    const o = M.get(r.p) || { u: r.p.slice(0, 8), name: "", seen: 0 }; M.set(r.p, o);
+    if (r.k !== "m") { o.seen = r.seen; if (r.name) o.name = r.name; }
+    for (const k of r.k.split(",")) { const x = k.startsWith("r:") ? "r" : k === "m" || MINE.has(k) ? k : ""; if (x) o[x] = (o[x] || 0) + r.n; }
+  }
+  return [...M.values()];
+}
+async function newPerson(env, u, now) {
+  const from = first(now), l = await ask(env, STEP / 1e3, from, now + DAY, ` AND blob4 = '${u}'`) || [], days = {}, S = new Map();
+  for (const r of l) for (const k of r.k.split(",")) { const x = PK[k.startsWith("r:") ? "r" : k]; if (!x) continue; const d = days[dayOf(r.t)] ??= {}, i = (r.t - from) / STEP + " " + x; d[x] = (d[x] || 0) + r.n; S.set(i, (S.get(i) || 0) + r.n); }
+  return { from, days, l: [...S].map(([i, n]) => { const [a, x] = i.split(" "); return [+a, x, n]; }) };
+}
+// Old and new numbers of the same thing
+export const plus = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b || {})) o[k] = typeof v === "number" && k !== "seen" ? (o[k] || 0) + v : k === "seen" ? Math.max(o[k] || 0, v) : v || o[k] || ""; return o; };
+export const plusDays = (a, b) => { const o = { ...a }; for (const d in b || {}) o[d] = plus(o[d] || {}, b[d]); return o; };
+export const plusUsers = (a, b) => { const M = new Map((a || []).map(x => [x.u, x])); for (const x of b || []) M.set(x.u, plus(M.get(x.u) || {}, x)); return [...M.values()].sort((x, y) => (y.r || 0) - (x.r || 0)).slice(0, 300); };
+
+// ---- The object "stat", days until 2027-01-01 ----
 const peopled = q => q("SELECT 1 FROM sqlite_master WHERE name='ud'").length > 0;
 // By player (Jo, 2026-12-31), only for those named in OWNER: a day or, without one, all 30. No IDs in the answer
 export function users(q, day, now = Date.now()) {
   if (!peopled(q)) return [];
   const M = new Map(); for (const r of q("SELECT pid,k,SUM(n) n FROM ud WHERE day>=? AND day<=? GROUP BY pid,k", day || dayOf(now - (DAYS - 1) * DAY), day || dayOf(now))) { if (!M.has(r.pid)) M.set(r.pid, {}); M.get(r.pid)[r.k] = r.n; }
   const N = new Map(q("SELECT pid,name,seen FROM u").map(r => [r.pid, r]));
-  return [...M].map(([p, o]) => ({ name: N.get(p)?.name || "", seen: N.get(p)?.seen || 0, ...o }));
+  return [...M].map(([p, o]) => ({ u: p.slice(0, 8), name: N.get(p)?.name || "", seen: N.get(p)?.seen || 0, ...o }));
+}
+// The days of one player (the first 8 characters of the ID)
+export function person(q, u, now = Date.now()) {
+  const days = {}; if (!peopled(q)) return days; const p = q("SELECT pid FROM u WHERE substr(pid,1,8)=?", u)[0]; if (!p) return days;
+  for (const r of q("SELECT day,k,n FROM ud WHERE day>=? AND pid=?", dayOf(first(now)), p.pid)) if (PK[r.k]) (days[r.day] ??= {})[PK[r.k]] = r.n;
+  return days;
 }
 const there = q => q("SELECT 1 FROM sqlite_master WHERE name='d'").length > 0;
 export function sums(q, now = Date.now()) {
@@ -116,23 +151,32 @@ const cloudHours = (env, now) => kept("hours" + dayOf(now), 3e5, async () => {
 const own = (env, k, f) => kept("o" + k, 6e4, async () => { try { return await f(env.CH.get(env.CH.idFromName("stat"))); } catch { return null; } });
 
 // POST /v1/stat/users {id, day}: the secret ID of the app must belong to a player named in the secret OWNER (one or several, with commas)
-export async function people(env, pid, day) {
+export async function people(env, pid, day, u) {
   if (!pid || !String(env.OWNER || "").split(/[\s,]+/).includes(pid)) return { s: 403, b: { error: "owner" } };
   if (day && !isDay(day)) return { s: 404, b: { error: "unknown" } };
-  try { return { s: 200, b: { now: Date.now(), users: await env.CH.get(env.CH.idFromName("stat")).statUsers(day || "") } }; } catch { return { s: 503, b: { error: "server" } }; }
+  const now = Date.now(), old = async f => { try { return await f(env.CH.get(env.CH.idFromName("stat"))); } catch { return null; } };
+  try {
+    const fine = (await newSums(env, now))?.since || null; // from the day after on every number is exact
+    if (typeof u === "string") {
+      if (!/^[\w-]{8}$/.test(u)) return { s: 404, b: { error: "unknown" } };
+      const [o, n] = await Promise.all([old(s => s.statUser(u)), newPerson(env, u, now)]); return { s: 200, b: { now, ...n, days: plusDays(o || {}, n.days), since: fine } };
+    }
+    const [o, n] = await Promise.all([old(s => s.statUsers(day || "")), newUsers(env, day, now)]); return { s: 200, b: { now, fine, users: plusUsers(o, n) } };
+  } catch { return { s: 503, b: { error: "server" } }; }
 }
+const copy = (o, n) => Object.fromEntries(["q", "c", "m"].map(k => [k, o ? [...o[k]] : Array(n).fill(0)]));
 // GET /v1/stat, /v1/stat/2026-12-31 (five-minute steps) and /v1/stat/hours (all days, for the time line). Without an answer of the object (limit reached) the numbers of Cloudflare still come
 export async function stat(env, day) {
   const now = Date.now();
   if (day === "hours") {
-    const [o, c] = await Promise.all([own(env, "h", s => s.statHours()), cloudHours(env, now)]);
-    return { s: 200, b: { now, from: Date.parse(dayOf(now - (DAYS - 1) * DAY)), ...(o || {}), ...(c ? { q: c } : {}), exact: !!c, down: !o } };
+    const [o, c, n] = await Promise.all([own(env, "h", s => s.statHours()), cloudHours(env, now), newLines(env, "h", 3600, first(now), now + DAY)]);
+    return { s: 200, b: { now, from: Date.parse(dayOf(now - (DAYS - 1) * DAY)), ...into(copy(o, 24 * DAYS), n), ...(c ? { q: c } : {}), exact: !!c, down: !o } };
   }
   if (day) {
     if (!isDay(day) || day > dayOf(now) || day < dayOf(now - 34 * DAY)) return { s: 404, b: { error: "unknown" } };
-    const [o, c] = await Promise.all([own(env, day, s => s.statSteps(day)), cloudSteps(env, day, now)]);
-    return { s: 200, b: { now, day, ...(o || {}), ...(c ? { q: c } : {}), exact: !!c, down: !o } };
+    const t = Date.parse(day), [o, c, n] = await Promise.all([own(env, day, s => s.statSteps(day)), cloudSteps(env, day, now), newLines(env, day, STEP / 1e3, t, t + DAY)]);
+    return { s: 200, b: { now, day, ...into(copy(o, SLOTS), n), ...(c ? { q: c } : {}), exact: !!c, down: !o } };
   }
-  const [o, c] = await Promise.all([own(env, "", s => s.statSums()), cloud(env, now)]);
-  return { s: 200, b: { now, day: dayOf(now), reset: Date.parse(dayOf(now)) + DAY, free: FREE, since: o ? o.since : null, own: o ? o.days : {}, cf: c, token: !!env.CF_TOKEN, owner: !!env.OWNER, down: !o } };
+  const [o, c, n] = await Promise.all([own(env, "", s => s.statSums()), cloud(env, now), newSums(env, now)]);
+  return { s: 200, b: { now, day: dayOf(now), reset: Date.parse(dayOf(now)) + DAY, free: FREE, since: o && o.since || n && n.since || null, fine: n && n.since || null, own: plusDays(o ? o.days : {}, n ? n.days : {}), cf: c, token: !!env.CF_TOKEN, owner: !!env.OWNER, down: !o } };
 }

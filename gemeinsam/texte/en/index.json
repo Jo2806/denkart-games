@@ -425,5 +425,8 @@
  "Zeitraum davor": "Previous period",
  "Zeitraum danach": "Next period",
  "In diesem Zeitraum nichts gezählt": "Nothing counted in this period",
- "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Tap a bar, or spread two fingers to zoom in."
+ "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Tap a bar, or spread two fingers to zoom in.",
+ "Alle Nutzer": "All users",
+ "Verlauf zeigen": "Show over time",
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "Counted by day since {a}, by time since {b}"
 }
