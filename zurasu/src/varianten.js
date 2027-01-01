@@ -1,8 +1,10 @@
 // ---- Game types and drawing of the board ----
 // n: name, d: short line in the list, r: rule at the top of the help
 const MD={
-  classic:{n:$t("Klassisch"),d:$t("Setze das Bild wieder zusammen"),r:""},
-  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel, die Spielvariante wechselt täglich. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
+  classic:{n:$t("Art déco"),d:$t("Goldene Motive im Stil der 1920er"),r:$t("Setze das goldene Bild wieder zusammen.")},
+  kunst:{n:$t("Gemälde"),d:$t("Weltberühmte Bilder großer Maler"),r:$t("Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.")},
+  land:{n:$t("Landschaften"),d:$t("Berge, Meer und Wüste"),r:$t("Setze die Landschaft wieder zusammen.")},
+  daily:{n:$t("Tagesrätsel"),d:$t("Jeden Tag ein neues Rätsel"),r:$t("Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.")},
   zahlen:{n:$t("Zahlen"),d:$t("Schiebe die Zahlen der Reihe nach"),r:$t("Schiebe die Zahlen in die richtige Reihenfolge: oben links die 1, unten rechts die Lücke.")},
   roll:{n:$t("Rollbild"),d:$t("Jede Kachel dreht sich beim Schieben"),r:$t("Jede Kachel rollt beim Schieben um eine Vierteldrehung weiter. Am richtigen Platz steht sie immer gerade.")},
   ring:{n:$t("Ring"),d:$t("Schiebe die Leitungen zu einem Ring"),r:$t("Alle Leitungen zusammen müssen einen einzigen geschlossenen Ring bilden. Wo er liegt und welche Form er hat, ist egal.")},
@@ -12,15 +14,13 @@ const MD={
   gross:{n:$t("Große Kacheln"),d:$t("Ein Bild aus großen und kleinen Teilen"),r:$t("Das Bild besteht aus verschieden großen Teilen, und es gibt zwei Lücken. Ein großes Teil braucht Platz auf seiner ganzen Seite.")},
   zuege:{n:$t("Wenige Züge"),d:$t("Finde den kürzesten Weg"),r:$t("Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.")}};
 // Order in the list and in the high scores: similar types together, from classic to exotic. [heading, types]
-const GRP=[[$t("Original"),["classic","daily"]],[$t("Zahlen und Bilder"),["zahlen","roll"]],[$t("Andere Ziele"),["ring","summen"]],[$t("Hindernisse"),["mauern","schienen"]],[$t("Zum Tüfteln"),["gross","zuege"]]],MDK=GRP.flatMap(g=>g[1]);
-const hk=(m,z)=>m==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
+const GRP=[[$t("Klassisch"),["classic","kunst","land","zahlen","daily"]],[$t("Bilder"),["roll","gross"]],[$t("Andere Ziele"),["ring","summen"]],[$t("Hindernisse"),["mauern","schienen","zuege"]]],MDK=GRP.flatMap(g=>g[1]);
+// The four classic ones share their high scores and their statistics (Jo, 2027-01-01)
+const baseM=m=>m==="kunst"||m==="land"||m==="zahlen"?"classic":m,HMK=MDK.filter(m=>baseM(m)===m),mdHn=m=>m==="classic"?$t("Klassisch"):MD[m].n;
+const hk=(m,z)=>(m=baseM(m))==="daily"?"daily":m&&m!=="classic"?m+"-"+z:z;
 const SZ={klein:{n:$t("Klein")},mittel:{n:$t("Mittel##Größe")},gross:{n:$t("Groß")},mega:{n:$t("Mega")}},SZK=["klein","mittel","gross","mega"];
 const szN=(m,z)=>z,szTx=(m,z)=>{const q=m==="gross"?[ZU.BIG[z].W,ZU.BIG[z].H]:ZU.SZ[z];return q[0]+"×"+q[1]},dimTx=p=>p.W+"×"+p.H;
-// ---- Pictures ----
-// Painted for this game, with motifs of the Fluent Emoji (Microsoft, MIT licence, see src/bilder/LIESMICH.md). Every picture is in the page once, all tiles point to it
-const PIC=/*__BILDER__*/{},PICN={hafen:$t("Hafen bei Nacht"),riff:$t("Korallenriff"),dschungel:$t("Papagei im Dschungel"),schloss:$t("Schloss am Berg"),weltraum:$t("Reise ins Weltall"),wald:$t("Fuchs im Herbstwald"),
-  safari:$t("Safari"),polar:$t("Am Nordpol"),dino:$t("Zeit der Dinosaurier"),rummel:$t("Auf dem Rummel"),hof:$t("Auf dem Bauernhof"),japan:$t("Kirschblüte in Japan")},PICK=Object.keys(PIC),hasPic=m=>m==="classic"||m==="roll"||m==="gross";
-{const d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><defs>'+PICK.map(k=>'<image id="pc-'+k+'" width="100" height="100" href="'+PIC[k]+'"/>').join("")+"</defs></svg>";document.body.prepend(d)}
+/*__PICS__*/
 // ---- Drawing ----
 const wf=x=>+(+x).toFixed(2);let CI=0;
 // The tiles of a state: k key, x y w h where it is, gx gy where it belongs, t what stands on it
@@ -63,19 +63,19 @@ function boardSVG(p,s,o={}){const ps=tiles(p,s),sm=p.mode==="summen",m=o.mini?.1
   if(o.arrow){const[x,y,d]=o.arrow,cx=X(x+.5),cy=X(y+.5),l=u*.24,a='transform="rotate('+d*90+" "+wf(cx)+" "+wf(cy)+')" d="M'+wf(cx-l)+" "+wf(cy)+"h"+wf(2*l)+"m"+wf(-l*.8)+" "+wf(-l*.8)+"l"+wf(l*.8)+" "+wf(l*.8)+"l"+wf(-l*.8)+" "+wf(l*.8)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';top+="<path "+a+' stroke="var(--zu-k)" stroke-width="'+wf(u*.13)+'"/><path '+a+' stroke="var(--gold)" stroke-width="'+wf(u*.065)+'"/>'}
   return'<svg xmlns="http://www.w3.org/2000/svg" class="sb'+(o.mini?" mini":"")+'" viewBox="0 0 '+wf(W)+" "+wf(H)+'" width="'+wf(W)+'" height="'+wf(H)+'" data-w="'+p.W+'" data-h="'+p.H+'" data-ox="'+wf(X(0))+'" data-oy="'+wf(X(0))+'" data-u="'+wf(u)+'"><defs>'+df+"</defs>"+b+top+"</svg>"}
 // Small puzzles for the pictures of the types and for the help: made by hand, so that they always look the same
-const hand=(mode,rows,X={})=>{const s=rows.flat(),H=rows.length,W=rows[0].length;return Object.assign({mode,W,H,goal:[...Array(W*H-1).keys()].map(i=>i+1).concat(0),s0:s,pic:"hafen"},X)};
+const hand=(mode,rows,X={})=>{const s=rows.flat(),H=rows.length,W=rows[0].length;return Object.assign({mode,W,H,goal:[...Array(W*H-1).keys()].map(i=>i+1).concat(0),s0:s,pic:"_pfau"},X)};
 const HB=(pic)=>{const{W,H,P}=ZU.BIG.klein,M={};P.forEach((r,y)=>[...r].forEach((k,x)=>{if(k===".")return;const q=M[k]||(M[k]={k,gx:x,gy:y,w:1,h:1});q.w=Math.max(q.w,x-q.gx+1);q.h=Math.max(q.h,y-q.gy+1)}));const ps=Object.values(M);return{mode:"gross",W,H,ps,goal:ps.map(q=>q.gy*W+q.gx),s0:[0,5,8,6,7,11,9],pic}};
 const sumP=(goal,s0)=>{const p={mode:"summen",W:3,H:3,goal,s0};p.row=[0,1,2].map(y=>ZU.rowS(p,goal,y));p.col=[0,1,2].map(x=>ZU.colS(p,goal,x));return p};
-const MINI={classic:()=>hand("classic",[[1,2,3],[4,5,0],[7,8,6]]),zahlen:()=>hand("zahlen",[[1,2,3],[4,8,5],[7,0,6]]),roll:()=>hand("roll",[[1,2,3],[5,0,6],[4,7,8]],{pic:"wald"}),
+const MINI={classic:()=>hand("classic",[[1,2,3],[4,5,0],[7,8,6]]),kunst:()=>hand("kunst",[[1,2,3],[4,5,0],[7,8,6]],{pic:"_nacht"}),land:()=>hand("land",[[1,2,3],[4,5,6],[7,0,8]],{pic:"_see"}),zahlen:()=>hand("zahlen",[[1,2,3],[4,8,5],[7,0,6]]),roll:()=>hand("roll",[[1,2,3],[5,0,6],[4,7,8]],{pic:"_eule"}),
   ring:()=>hand("ring",[["01","02","12"],["13","o",0],["03","02","23"]],{goal:["01","02","12","13","o","13","03","02","23"],n:8}),summen:()=>sumP([4,1,7,2,9,3,5,6,0],[4,1,7,2,0,3,5,9,6]),
-  mauern:()=>hand("mauern",[[1,2,3],[4,0,6],[7,5,8]],{walls:["1-4","5-8","3-4"]}),schienen:()=>hand("schienen",[[1,2,3],[4,0,5],[7,8,6]],{dir:{5:"h",2:"v",6:"v",7:"h"}}),gross:()=>HB("schloss"),zuege:()=>hand("zuege",[[1,2,3],[4,5,6],[0,7,8]])};
+  mauern:()=>hand("mauern",[[1,2,3],[4,0,6],[7,5,8]],{walls:["1-4","5-8","3-4"]}),schienen:()=>hand("schienen",[[1,2,3],[4,0,5],[7,8,6]],{dir:{5:"h",2:"v",6:"v",7:"h"}}),gross:()=>HB("_kuss"),zuege:()=>hand("zuege",[[1,2,3],[4,5,6],[0,7,8]])};
 // Small pictures of the types for the list, the start screen and the high scores
 function miniSVG(k){if(k==="daily")k=dType(dKey());const p=MINI[k]();let s=boardSVG(p,p.s0,{W:100,mini:1});
   if(k==="zuege")s=s.replace(/<\/svg>$/,'<circle cx="79" cy="79" r="18" fill="var(--gold)" stroke="var(--zu-k)" stroke-width="3"/><text x="79" y="86.500" font-size="22" style="fill:#1b1c1e">2</text></svg>');return s}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----
 // The order is fixed and separate from GRP, so new types don't change earlier days
-const DTYPES=["classic","ring","mauern","roll","summen","zahlen","gross","schienen","zuege"];
+const DTYPES=["classic","kunst","land","zahlen"];
 const dKey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const dType=k=>DTYPES[Math.round(new Date(k+"T12:00:00").getTime()/864e5)%DTYPES.length];
+const dHash=t=>{let h=1779033703;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;h^=h>>>16;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0},dType=k=>DTYPES[(dHash("zu-art-"+k)>>>7)%4];
 const dTxt=k=>new Date(k+"T12:00:00").toLocaleDateString(TXT.loc,{day:"numeric",month:"long"});
-const dArg=k=>{let h=1779033703;for(const ch of"zu-daily-"+k)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;return[dType(k),"mittel","mittel",h>>>0]};
+const dArg=k=>[dType(k),"mittel","mittel",dHash("zu-daily-"+k)];
