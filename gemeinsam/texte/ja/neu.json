@@ -1,4 +1,6 @@
 {
+ "Sechs neue Spiele": "6つの新しいゲーム",
+ "Stausee, Magnete, Ausparken, Schiebung, Wasserwerk und Umfüllen sind da, jedes mit zehn Spielvarianten.": "「貯水池」「磁石」「出庫パズル」「スライド」「水道パズル」「水うつし」が加わりました。それぞれ10種類あります。",
  "Leichtere Rätsel": "パズルがやさしく",
  "In Leicht und Mittel kommst du jetzt ganz ohne Notizen aus, und auch Schwer ist leichter als bisher.": "「やさしい」と「ふつう」はメモなしで解けるようになりました。「むずかしい」も以前よりやさしくなっています。",
  "Aus Zahlen wird eine Stadt": "数字が街に変わる",
@@ -119,7 +121,6 @@
  "Die Bilder zu Roboter in „Über Denkart“ zeigen die neue Taste „Prüfen“.": "「Denkartについて」の「ロボット」の絵に、新しい「チェック」ボタンが入りました。",
  "Bitmuster mit Einsen und Nullen": "「ビット模様」が1と0に",
  "Auf den Feldern von Bitmuster stehen jetzt 1 und 0, auch auf der Kachel und in „Über Denkart“.": "「ビット模様」のマスに1と0が表示されるようになりました。タイルと「Denkartについて」も同じです。",
- "Sechs neue Spiele": "6つの新しいゲーム",
  "Galaxien, Verschmelzen, Gewichte, Zehnerpaare, Datenpakete und Bitmuster: Damit sind es zweiundzwanzig Spiele, jedes mit eigenen Spielvarianten, vier Größen und Tagesrätsel.": "「銀河」「合体」「おもり」「10のペア」「パケット」「ビット模様」が加わり、全部で22ゲームになりました。どれにも独自のルール、4つのサイズ、デイリーパズルがあります。",
  "Neu sortiert": "並び順を変更",
  "Skyline steht jetzt bei den Logikrätseln, und die Spalten haben eine neue Reihenfolge.": "「摩天楼」が論理パズルの仲間に移り、列の並びも新しくなりました。",
@@ -948,7 +949,7 @@
  "Auftrieb und Wasserstand haben sich bisher eine Statistik geteilt. Jetzt zählt jedes Spiel für sich, und die bisherigen Zahlen sind aufgeteilt.": "これまで「風船」と「水槽」は同じ統計を使っていました。これからはゲームごとに数え、これまでの数字も分けました。",
  "Das Spiel „Stausee“ ist da": "ゲーム「貯水池」が登場",
  "Staple Steine zu einem Tal, der Regen füllt jede Mulde. Zehn Spielvarianten, vier Größen, drei Stufen.": "石を積んで谷を作ると、雨がくぼみを満たします。10のバリエーション、4つのサイズ、3つのレベル。",
- "Das Spiel „Schiebung“ ist da": "新しいゲーム「スライドパズル」が登場",
+ "Das Spiel „Schiebung“ ist da": "新しいゲーム「スライド」が登場",
  "Schiebe die Kacheln in die Lücke, bis das Bild wieder stimmt. Zehn Spielvarianten, vier Größen, drei Stufen.": "絵が元どおりになるまで、タイルを空きマスへ動かします。10種類、4つの大きさ、3段階の難しさ。",
  "Ausparken ist da": "出庫パズルが登場",
  "Mach den Weg frei und fahr das goldene Auto hinaus. Zehn Spielvarianten, vier Größen, drei Stufen.": "道を空けて金色の車を外へ出しましょう。10種類の遊び方、4つの大きさ、3つの難しさ。",

@@ -41,7 +41,13 @@ MODES = {'sudoku': ['classic', 'daily', 'diag', 'windoku', 'king', 'knight', 'ab
          'boheki': ['classic', 'daily', 'rand', 'tabu', 'zwei', 'ecke', 'ausbruch', 'umbau', 'waben', 'leitung'],
          'kanjo': ['classic', 'daily', 'takt', 'zwei', 'einbahn', 'schlaufen', 'randlos', 'hex', 'verdeckt', 'paar'],
          'naname': ['classic', 'daily', 'farben', 'daneben', 'laenge', 'ziele', 'luecken', 'koppeln', 'rundum', 'rauten'],
-         'fusen': ['classic', 'daily', 'verdeckt', 'summe', 'oder', 'doppelt', 'netz', 'abstand', 'wind', 'welt']}
+         'fusen': ['classic', 'daily', 'verdeckt', 'summe', 'oder', 'doppelt', 'netz', 'abstand', 'wind', 'welt'],
+         'damu': ['classic', 'daily', 'verdeckt', 'summe', 'boote', 'nachbarn', 'fels', 'mauer', 'abfluss', 'trocken'],
+         'jishaku': ['classic', 'daily', 'verdeckt', 'ladung', 'lang', 'eisen', 'schraeg', 'kette', 'randlos', 'waben'],
+         'kuruma': ['classic', 'daily', 'zwei', 'roller', 'pfeiler', 'hex', 'einbahn', 'tank', 'schranke', 'paar'],
+         'zurasu': ['classic', 'daily', 'zahlen', 'roll', 'ring', 'summen', 'mauern', 'schienen', 'gross', 'zuege'],
+         'suido': ['classic', 'daily', 'halb', 'zaehler', 'verdeckt', 'warm', 'ventil', 'doppel', 'randlos', 'hex'],
+         'mizu': ['classic', 'daily', 'ziel', 'end', 'rohre', 'knapp', 'leck', 'schwamm', 'hahn', 'oel']}
 css, js = ((H / f'challenge.{e}').read_text() for e in ('css', 'js'))
 sc, sj = ((H / f'statistik.{e}').read_text() for e in ('css', 'js'))  # the statistics and "Mein Profil", only on the start page
 sc, pj = sc + (H / 'profil.css').read_text() + (H / 'auslastung.css').read_text(), (H / 'profil.js').read_text() + (H / 'auslastung.js').read_text()

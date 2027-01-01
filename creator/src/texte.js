@@ -45,7 +45,13 @@ const DKN=(()=>{const CUR="",L={
   suiso:["Sui|sō","Wasser|stand","Water |Level","Nivel |de agua","Niveau |d’eau","水|槽","수|조"],kaiten:["Kai|ten","Dreh|summen","Spin |Sums","Gira |y suma","Tourne |et somme","回転|たし算","회전 |덧셈"],
   karamari:["Kara|mari","Kabel|salat","Un|tangle","Enre|dos","Méli|-mélo","から|まり","엉킨 |선"],takuzu:["Taku|zu","Bi|när","Bi|nary","Bi|nario","Bi|naire","バイ|ナリ","이|진수"],
   boheki:["Bō|heki","Viren|schutz","Fire|wall","Anti|virus","Anti|virus","ウイルス|対策","바이러스 |차단"],kanjo:["Kan|jō","Daten|ring","Data |Ring","Anillo |de datos","Anneau |de données","データ|リング","데이터 |링"],
-  naname:["Nana|me","Schräg|lage","Slan|ted","Diago|nales","Diago|nales","なな|め","빗|금"],fusen:["Fū|sen","Auf|trieb","Up|draft","Glo|bos","Bal|lons","風|船","풍|선"]
+  naname:["Nana|me","Schräg|lage","Slan|ted","Diago|nales","Diago|nales","なな|め","빗|금"],fusen:["Fū|sen","Auf|trieb","Up|draft","Glo|bos","Bal|lons","風|船","풍|선"],
+  damu:["Da|mu","Stau|see","Reser|voir","Em|balse","Réser|voir","貯水|池","저수|지"],
+  jishaku:["Ji|shaku","Mag|nete","Mag|nets","Ima|nes","Ai|mants","磁|石","자|석"],
+  kuruma:["Kuru|ma","Aus|parken","Un|park","Desa|parcar","Sortie |libre","出庫|パズル","차 |빼기"],
+  zurasu:["Zu|rasu","Schieb|ung","Slid|ing","Desli|zar","Glis|ser","スライ|ド","밀어|맞추기"],
+  suido:["Sui|dō","Wasser|werk","Water|works","Red |de agua","Château |d’eau","水道|パズル","수도|국"],
+  mizu:["Mi|zu","Um|füllen","Pour|ing","Tras|vase","Trans|vaser","水|うつし","물|붓기"]
 };
 const LI=["de","en","es","fr","ja","ko"].indexOf(TXT.lang)+1||1;
 // An app in Japanese has only its own names, there is no second choice
