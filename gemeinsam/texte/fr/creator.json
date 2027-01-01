@@ -692,5 +692,21 @@
  "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "Dans les tuiles portant la même lettre, le trait va toujours dans le même sens.",
  "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "Il y a des virus pleins et creux. Ils ne doivent atteindre aucun ordinateur, et les deux sortes ne doivent se rencontrer nulle part.",
  "Volle und hohle Viren trennen": "Séparer les virus pleins et creux",
- "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Tous les pare-feu sont déjà là, mais certains sont mal placés. Leur nombre est indiqué au-dessus de la grille. Barre-les et redessine-les au bon endroit. Les autres restent où ils sont."
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "Tous les pare-feu sont déjà là, mais certains sont mal placés. Leur nombre est indiqué au-dessus de la grille. Barre-les et redessine-les au bon endroit. Les autres restent où ils sont.",
+ "Steine": "Pierres",
+ "Regen": "Pluie",
+ "Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.": "Colorie les cases où se trouvent des pierres. Une pierre repose toujours sur le sol ou sur une autre pierre.",
+ "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.": "À gauche se trouve le nombre de pierres de la ligne, à droite le nombre de ses cases sous l’eau. Sous certaines colonnes est indiquée la profondeur de l’eau.",
+ "Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht.": "Dessine une petite vague dans chaque case qui est sûrement sous l’eau.",
+ "Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen.": "Place des aimants sur les tuiles jusqu’à ce que tous les nombres au bord soient justes.",
+ "Magnete": "Aimants",
+ "Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.": "Chaque tuile porte un aimant ou reste vide. Dessine un plus à une extrémité de l’aimant et un moins à l’autre. Barre les tuiles vides.",
+ "Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.": "À gauche et en haut, tu vois combien de pôles plus il y a dans la ligne ou la colonne. À droite et en bas, tu vois combien il y a de pôles moins.",
+ "Gleiche Pole": "Pôles identiques",
+ "Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "Un plus n’est jamais juste à côté, au-dessus ou au-dessous d’un plus, ni un moins d’un moins. En diagonale, c’est permis.",
+ "Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol.": "Un 0 aide tout de suite : il n’y a aucun pôle de ce type dans cette ligne ou colonne.",
+ "Im Boden ist ein Gitter mit einem Abfluss, bei den größten Rätseln sind es zwei. Liegt kein Stein darauf, bleibt die Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden.": "La grille dans le sol est une évacuation ; les plus grands puzzles en ont deux. Si aucune pierre n’est posée dessus, son creux reste vide. Une pierre la ferme. À toi de trouver si elle reste ouverte.",
+ "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "Chaque lac est exactement une ligne plus bas que son bord. Un creux d’une seule case de profondeur reste sec.",
+ "Staple Steine, bis alle Zahlen am Rand stimmen.": "Empile des pierres jusqu’à ce que tous les nombres au bord soient justes.",
+ "Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.": "La pluie remplit chaque creux jusqu’à son bord le plus bas. Ce qui monterait plus haut s’écoule à gauche ou à droite."
 }

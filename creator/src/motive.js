@@ -279,7 +279,27 @@ const boheki={
  umbau(G){netzwerk(G,"umbau",["V.F","#F.","..P"],{W:[2,7],mv:1})},
  waben(G){netzwerk(G,"waben",["",""],{K:[3,0,1,0,1,0,2],L:[3,5]})},
  leitung(G){netzwerk(G,"leitung",["","",""],{K:[3,0,2,0,0,0,0,0,2],L:[4],J:[[.05,.1],[-.1,-.05],[0,.1],[.1,0],[0,.05],[-.05,-.1],[0,-.1],[.1,.05],[0,0]],E:[[0,1],[0,3],[1,4],[3,4],[4,5],[4,7],[2,5],[5,8],[7,8],[3,6]]})}};
-return{fusen,naname,boheki,takuzu,bitto,suiso,keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
+// Stausee: a valley z without numbers. Magnete: tiles [x, y, dx, dy, pole]
+const tal=(G,mode,z,o={})=>{const n=z.length,h=o.h||Math.max(...z),p={mode,n,h,z,b:o.b||z.map(()=>0),w:o.w||[0,0],d:o.d||[],bo:z.map((_,i)=>(o.bo||{})[i]??null),st:Array(h).fill(0),wa:Array(h).fill(0),co:z.map(()=>null),su:null,pur:1};feld(G,n+(o.w?.6:0),h+.2,()=>SPIELE.damu.draw(G,p,1))};
+const damu={
+ verdeckt(G){G.at(.84,.42,()=>tal(G,"classic",[3,1,2]),.7);["1","?","3"].forEach((t,y)=>G.tx(.44,y*.656+.75,t,.56,{b:1,c:t==="?"?"#777777":INK}))},
+ summe(G){G.at(.84,.42,()=>tal(G,"classic",[3,1,2]),.7);["1","3","3"].forEach((t,y)=>G.tx(.44,y*.656+.75,t,.56,{b:1}))},
+ boote(G){tal(G,"boote",[2,0,2],{bo:{1:1},h:3})},
+ nachbarn(G){tal(G,"nachbarn",[3,1,2])},
+ fels(G){tal(G,"fels",[3,1,3],{b:[2,1,1]})},
+ mauer(G){tal(G,"mauer",[0,1,0],{w:[3,2],h:3})},
+ abfluss(G){tal(G,"abfluss",[3,0,2],{d:[1]})},
+ trocken(G){tal(G,"trocken",[2,0,2],{h:3})}};
+const jishaku={
+ verdeckt(G){G.at(.9,0,()=>{magnet(G,.5,.5,1,0,1);magnet(G,.5,1.5,1,0,2);magnet(G,.5,2.5,1,0,0)});["1","?","0"].forEach((t,y)=>G.tx(.44,y+.5,t,.6,{b:1,c:t==="?"?"#777777":INK}))},
+ ladung(G){G.at(.9,0,()=>{magnet(G,.5,.5,0,1,1);magnet(G,1.5,.5,1,0,0);magnet(G,1.5,1.5,0,1,1)});G.re(0,0,.88,3,{f:WHITE});G.re(2.92,-.1,1,3.2,{f:WHITE});["+1","0","−1"].forEach((t,y)=>G.tx(.42,y+.5,t,.56,{b:1}))},
+ lang(G){magnet(G,.5,.5,2,0,1);magnet(G,.5,1.5,2,0,0);magnet(G,.5,2.5,2,0,2)},
+ eisen(G){mutterE(G,1.5,1.5,1.15);magnet(G,.5,.5,0,1,2);magnet(G,1.5,.5,1,0,0);magnet(G,2.5,1.5,0,1,0);magnet(G,.5,2.5,1,0,0)},
+ schraeg(G){magnet(G,.5,.5,1,0,1);magnet(G,2.5,1.5,0,1,2);magnet(G,.5,2.5,1,0,0);G.ln(1.5,.5,2.5,1.5,.11,fb(RO,DARK))},
+ kette(G){magnet(G,.5,.5,1,0,1);magnet(G,1.5,1.5,1,0,1);magnet(G,.5,2.5,1,0,0);G.ln(1.5,.84,1.5,1.16,.16,INK)},
+ randlos(G){G.clip(0,.5,3,2,()=>{magnet(G,.5,1,-1,0,1);magnet(G,3.5,1,-1,0,1);magnet(G,1.5,1,0,1,0);magnet(G,.5,2,-1,0,2);magnet(G,3.5,2,-1,0,2)});for(const x of[.03,2.97])G.ln(x,.4,x,2.6,.05,"#8b8b8b",[.16,.12])},
+ waben(G){const d=.866;const o={hx:1};magnet(G,.5,.6,1,0,1,o);magnet(G,1,.6+d,-.5,d,0,o);magnet(G,2,.6+d,-.5,d,1,o)}};
+return{damu,jishaku,fusen,naname,boheki,takuzu,bitto,suiso,keiro,sudoku,kakuro,skyline,michi,kakurasu,bruecken,slitherlink,senro,schiffe,hanjie,akari,tentai,kagami,denki,to,kazu}})();
 // In colour the greys of a picture become the colours that the puzzle itself has. "*": the whole game
 const MF={sudoku:{"*":{"#c9c9c9":GOL,"#e0e0e0":GOL,"#e6e6e6":GOL}},skyline:{sonne:{"#777777":VI},platz:{"#e0e0e0":GOL},diag:{"#e0e0e0":GOL}},michi:{"*":{"#c4c4c4":"#f2c45a"},wegweiser:{"#4a4a4a":BL}},
   kakurasu:{schwer:{"#e0e0e0":GOL},abstand:{"#e0e0e0":GOL}},bruecken:{bojen:{"#8b8b8b":RO},maut:{"#dcdcdc":"#f8d67c"},schiffe:{"#4a4a4a":BL}},slitherlink:{bau:{"#777777":RO},gross:{"#e0e0e0":GOL}},schiffe:{flow:{"#4a4a4a":BL}},

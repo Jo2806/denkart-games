@@ -674,5 +674,21 @@
  "In Kacheln mit demselben Buchstaben liegt der Strich immer gleich.": "同じ文字のタイルでは、線はいつも同じ向きです。",
  "Es gibt volle und hohle Viren. Sie dürfen keinen Computer erreichen, und auch die beiden Arten dürfen sich nirgends treffen.": "黒いウイルスと白いウイルスがいます。コンピューターに届かせてはいけません。2種類のウイルスどうしも出会わせないようにします。",
  "Volle und hohle Viren trennen": "黒と白のウイルスを分ける",
- "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "防火壁はすべて置いてありますが、いくつかは場所が間違っています。間違いの数は盤面の上にあります。線で消して、正しい場所にかき直しましょう。残りはそのままです。"
+ "Alle Firewalls stehen schon da, aber einige davon falsch. Wie viele, steht über dem Feld. Streiche sie durch und zeichne sie an der richtigen Stelle neu. Die anderen bleiben, wo sie sind.": "防火壁はすべて置いてありますが、いくつかは場所が間違っています。間違いの数は盤面の上にあります。線で消して、正しい場所にかき直しましょう。残りはそのままです。",
+ "Steine": "石",
+ "Regen": "雨",
+ "Male die Felder aus, in denen Steine liegen. Ein Stein liegt immer auf dem Boden oder auf einem anderen Stein.": "石があるマスをぬりつぶします。石は必ず地面か、ほかの石の上にあります。",
+ "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind. Unten steht bei manchen Spalten, wie tief das Wasser dort ist.": "左の数字はその行にある石の数、右の数字はその行で水の中にあるマスの数です。一部の列の下には、そこの水の深さが書いてあります。",
+ "Zeichne eine kleine Welle in jedes Feld, in dem sicher Wasser steht.": "確実に水があるマスには、小さな波を描いておきます。",
+ "Lege Magnete auf die Plättchen, bis alle Zahlen am Rand stimmen.": "端の数字がすべて合うように、タイルに磁石を置きます。",
+ "Magnete": "磁石",
+ "Auf jedem Plättchen liegt ein Magnet, oder es bleibt leer. Zeichne an das eine Ende eines Magneten ein Plus und an das andere ein Minus. Leere Plättchen streichst du durch.": "それぞれのタイルには磁石があるか、空のままです。磁石の片方の端にプラス、もう片方にマイナスを書きます。空のタイルには線を引いて消します。",
+ "Links und oben steht, wie viele Pluspole in der Zeile oder Spalte sind. Rechts und unten steht, wie viele Minuspole es sind.": "左と上の数字は、その行や列にあるプラス極の数です。右と下の数字は、マイナス極の数です。",
+ "Gleiche Pole": "同じ極",
+ "Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "プラスのすぐ上下左右にプラスは来ません。マイナスも同じです。斜めに並ぶのはかまいません。",
+ "Eine 0 hilft sofort: In dieser Zeile oder Spalte gibt es keinen solchen Pol.": "0はすぐに役立ちます。その行や列には、その極が1つもありません。",
+ "Im Boden ist ein Gitter mit einem Abfluss, bei den größten Rätseln sind es zwei. Liegt kein Stein darauf, bleibt die Mulde leer. Ein Stein verschließt ihn. Ob er offen bleibt, musst du herausfinden.": "地面の格子は排水口です。いちばん大きいパズルには2つあります。上に石がなければ、そのくぼみは空のままです。石を置くとふさがります。開いたままかどうかを見つけてください。",
+ "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "どの湖も、縁よりちょうど1段低くなります。深さが1マスだけのくぼみには水がたまりません。",
+ "Staple Steine, bis alle Zahlen am Rand stimmen.": "端の数字がすべて合うように石を積みます。",
+ "Der Regen füllt jede Mulde bis zu ihrem niedrigeren Rand. Was höher steigen würde, läuft links oder rechts hinaus.": "雨がすべてのくぼみを、低いほうの縁の高さまで満たします。それより上の水は左か右へ流れ出ます。"
 }

@@ -114,6 +114,22 @@ const BILD={
      for(let j=0;j<b;j++)B(y+(j+.5)*qy,(i+j)%3===1?T[2]:C.c);for(let j=0;j<s;j++)G.po(gedreht(STEIN,0,X,y+(k-j-.5)*qy+q*.08,q),{f:(i+j)%2?T[1]:C.hell?mi(C,.45):mi(C,.5),s:C.t,w:q*.035});
      if(i===auf1&&b+s<k-1){B(y+(k-s-1+.3)*qy,0);for(const d of[-.2,.2])G.ln(X+d*q,y+(k-s-1+.95)*qy,X+d*q,y+(k-s-1+1.12)*qy,q*.03,C.c)}}
    G.re(x,y,w,h,{s:C.t,w:q*.085})},
+ // A valley with stones and two lakes, a boat on the larger one, rain above
+ damu(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[8,9]),T=toene(C),st=C.hell?mi(C,.45):mi(C,.5);G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});
+   const H=Array.from({length:n},(_,i)=>Math.max(1,Math.round(k*[.5,.22,.1,.1,.3,.62,.3,.16,.45][i%9]))),mx=(a,b)=>Math.max(...H.slice(a,b)),V=H.map((v,i)=>Math.max(v,Math.min(mx(0,i+1),mx(i,n)))),Y=j=>y+h-j*qy;
+   for(let i=0;i<w/q*5;i++){const X=x+q*.2+r()*(w-q*.4),a=Math.min(n-1,Math.floor((X-x)/qx)),b=y+q*.2+r()*Math.max(0,Y(V[a])-y-q*.9);G.ln(X,b,X-q*.07,b+q*.3,q*.035,mi(C,C.hell?.5:.6))}
+   V.forEach((v,i)=>{if(v>H[i])G.re(x+i*qx-.05,Y(v),qx+.1,(v-H[i])*qy,{f:T[1]})});V.forEach((v,i)=>{if(v>H[i])G.po(welle(x+i*qx,Y(v),qx,q*.07),{s:C.c,w:q*.06,open:1,cap:1})});
+   H.forEach((v,i)=>{for(let j=0;j<v;j++){const X=x+i*qx,Z=Y(j+1),f=(i*2+j)%5===1?C.c:st;G.re(X+qx*.05,Z+qy*.05,qx*.9,qy*.9,{f,s:C.t,w:q*.035,r:q*.1});G.ln(X+qx*.25,Z+qy*(.3+.2*((i+j)%3)),X+qx*.6,Z+qy*(.3+.2*((i+j)%3)),q*.04,auf(C,f))}});
+   const X=x+2.9*qx,Z=Y(V[2])+q*.02,e=q*1.5;G.po([[X-e*.5,Z-e*.12],[X+e*.5,Z-e*.12],[X+e*.32,Z+e*.2],[X-e*.32,Z+e*.2]],{f:C.c,s:C.t,w:q*.04});G.ln(X,Z-e*.12,X,Z-e*.95,q*.06,C.t);G.po([[X+e*.06,Z-e*.92],[X+e*.44,Z-e*.22],[X+e*.06,Z-e*.22]],{f:C.hell?C.a:C.t});G.po([[X-e*.06,Z-e*.74],[X-e*.32,Z-e*.22],[X-e*.06,Z-e*.22]],{f:T[2]})},
+ // Tiles of two cells, most of them magnets; equal poles never touch
+ jishaku(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,7]),T=toene(C),P=Array(n*k).fill(-1);G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});
+   // rows of tiles lying and standing; a single cell left over stays free
+   for(let j=0;j<k;j++)for(let i=0;i<n;i++){const c=j*n+i;if(P[c]>=0)continue;const a=i+1<n&&P[c+1]<0,b=j+1<k;const e=a&&(!b||r()<.5)?c+1:b?c+n:a?c+1:-1;if(e<0)continue;P[c]=e;P[e]=c}
+   P.forEach((e,c)=>{const i=c%n,j=c/n|0;if(e<c)return;const X=x+i*qx,Y=y+j*qy,lg=e===c+1,b=lg?2*qx:qx,t=lg?qy:2*qy,m=q*.06,leer=(i*3+j*5)%7===3;
+     if(leer){G.re(X+m,Y+m,b-2*m,t-2*m,{s:mi(C,C.hell?.35:.45),w:q*.03,r:q*.16,d:[q*.14,q*.1]});return}
+     const v=(i+j)%2;[[0,v],[1,1-v]].forEach(([s,g])=>{const A=X+(lg?s*qx:0),B=Y+(lg?0:s*qy),f=g?C.c:T[1],R=q*.18;G.re(A+m,B+m,qx-2*m,qy-2*m,{f,r:R});lg?G.re(A+(s?-.05:qx/2),B+m,qx/2+.05,qy-2*m,{f}):G.re(A+m,B+(s?-.05:qy/2),qx-2*m,qy/2+.05,{f});const cx=A+qx/2,cy=B+qy/2,u=auf(C,f);G.ln(cx-q*.19,cy,cx+q*.19,cy,q*.09,u);if(g)G.ln(cx,cy-q*.19,cx,cy+q*.19,q*.09,u)});
+     G.re(X+m,Y+m,b-2*m,t-2*m,{s:C.t,w:q*.035,r:q*.18})});
+   G.re(x,y,w,h,{s:C.t,w:q*.085})},
  // One stroke in every tile, never a ring; one tile is still open
  naname(G,C,x,y,w,h,r){const{n,k,qx,qy,q}=zellen(w,h,[6,7]),T=toene(C),M=n+1,u=Array.from({length:M*(k+1)},(_,i)=>i),fi=a=>{while(u[a]!==a)a=u[a];return a},D=Array(M*(k+1)).fill(0),L=[],offen=Math.floor(k*.42)*n+(n>>1);
    G.re(x,y,w,h,{f:C.hell?mi(C,.06):C.b});for(let i=1;i<n;i++)G.ln(x+i*qx,y,x+i*qx,y+h,.2,mi(C,C.hell?.3:.4));for(let j=1;j<k;j++)G.ln(x,y+j*qy,x+w,y+j*qy,.2,mi(C,C.hell?.3:.4));
