@@ -67,6 +67,6 @@ In the installed app on the iPhone the start page, and what is opened from it, b
 
 ## "Server" in the settings (test phase, Jo, 2026-12-31)
 
-- Last row of the settings of the start page, `auslastung.js` and `auslastung.css`, only there. "Übersicht" shows one day by category (usage, course, challenges, games, users, notifications, limits), "Experte" the time line (two fingers zoom from 30 days to one hour, steps from a day to five minutes) and the list of days. The server side: `server/README.md`.
+- Last row of the settings of the start page, `auslastung.js` and `auslastung.css`, only there. "Übersicht" shows one day by category (usage, course, challenges, games, users, notifications, limits), "Experte" the time line (two fingers zoom from 30 days to one hour, steps from a day to five minutes) and the list of days; the owner can choose one player there (`A.u`, a select over the row), then line, sums and days are those of this player. The server side: `server/README.md`.
 - "Nutzer" only shows for the owner; the server decides that. Everybody else sees sums only.
 - To take it out before go-live: the block `<!-- Server (Testphase` in `index.html`, the two files, their names in `einbauen.py`, the texts in `gemeinsam/texte/*/index.json` that `--pruefen` then reports, and the server part.

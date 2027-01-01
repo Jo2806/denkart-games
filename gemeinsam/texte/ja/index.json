@@ -411,5 +411,8 @@
  "Zeitraum davor": "前の期間",
  "Zeitraum danach": "次の期間",
  "In diesem Zeitraum nichts gezählt": "この期間の記録はありません",
- "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "棒をタップするか、2本指で広げて拡大します。"
+ "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "棒をタップするか、2本指で広げて拡大します。",
+ "Alle Nutzer": "すべてのユーザー",
+ "Verlauf zeigen": "推移を見る",
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "日別は{a}から、時刻別は{b}から集計しています。"
 }

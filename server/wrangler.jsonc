@@ -12,5 +12,7 @@
   },
   "durable_objects": { "bindings": [{ "name": "CH", "class_name": "Challenge" }] },
   "exports": { "Challenge": { "type": "durable-object", "storage": "sqlite" } },
+  // the count for "Server" in the settings, see src/stat.js
+  "analytics_engine_datasets": [{ "binding": "AE", "dataset": "logitopia_challenge" }],
   "ratelimits": [{ "name": "NEW", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
 }

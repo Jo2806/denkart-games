@@ -425,5 +425,8 @@
  "Zeitraum davor": "Période précédente",
  "Zeitraum danach": "Période suivante",
  "In diesem Zeitraum nichts gezählt": "Rien de compté sur cette période",
- "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Touche une barre ou écarte deux doigts pour zoomer."
+ "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Touche une barre ou écarte deux doigts pour zoomer.",
+ "Alle Nutzer": "Tous les utilisateurs",
+ "Verlauf zeigen": "Voir l’évolution",
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "Compté par jour depuis le {a}, par heure depuis le {b}"
 }

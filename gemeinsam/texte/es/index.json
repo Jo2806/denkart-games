@@ -425,5 +425,8 @@
  "Zeitraum davor": "Período anterior",
  "Zeitraum danach": "Período siguiente",
  "In diesem Zeitraum nichts gezählt": "Nada contado en este período",
- "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Toca una barra o separa dos dedos para ampliar."
+ "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "Toca una barra o separa dos dedos para ampliar.",
+ "Alle Nutzer": "Todos los usuarios",
+ "Verlauf zeigen": "Ver evolución",
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "Contado por día desde el {a}, por hora desde el {b}"
 }
