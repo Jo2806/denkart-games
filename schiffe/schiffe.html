@@ -657,6 +657,8 @@ html.hc #start #ct small,html.hc .len small{opacity:1}
 #start .bbd{padding-left:22px;padding-right:22px}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}#start .fcd{animation:none}}
+/* Update banner in the installed app on iPhone and iPad (Jo, 2027-01-01): below the zone that iOS darkens and softens, on the bar of the game screen; otherwise its upper edge looks faded */
+html.gt #upd{top:calc(var(--sat) + 34px)}html.gt .zm #upd{top:calc(var(--sat) + 24px)}
 /* ---- End of the start screen ---- */
 /* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
 :is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
@@ -1844,7 +1846,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.3";
+const APP_VER="2027-01-01.5";
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}

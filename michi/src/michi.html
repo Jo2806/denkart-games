@@ -470,6 +470,8 @@ html.hc #start #ct small,html.hc .len small{opacity:1}
 #start .bbd{padding-left:22px;padding-right:22px}
 }
 @media(prefers-reduced-motion:reduce){#start .chv,#start #two .main::before{transition:none}#start .fcd{animation:none}}
+/* Update banner in the installed app on iPhone and iPad (Jo, 2027-01-01): below the zone that iOS darkens and softens, on the bar of the game screen; otherwise its upper edge looks faded */
+html.gt #upd{top:calc(var(--sat) + 34px)}html.gt .zm #upd{top:calc(var(--sat) + 24px)}
 /* ---- End of the start screen ---- */
 /* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
 :is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
