@@ -89,7 +89,8 @@ for g in ['', *MODES]:
         assert 'modes:MODES' in code
     code = code.replace('/*__CHEER__*/', 'const cheer=o=>DLG.cheer(o);' if g else CHEER)
     code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', gj if g else '  ' + pj)
-    s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
+    # The search of the start page shows the tiles small, its pictures take the same gold
+    s = put(s, CA, CB, css if g else css.replace('.ch #home .pic{', '.ch :is(#home .pic,#se .pc){').replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
     # Behind everything else of the page, inside the block of the start page, in a game before the lines with CHL.game()
     s = put(s, JA, JB, code, lambda s: s.index(GAME) if g else s.rindex('}\n</script>'))
     f.write_text(s)
