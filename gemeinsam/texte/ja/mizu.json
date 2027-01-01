@@ -1,0 +1,119 @@
+{
+ "noch <b>{n}</b> Züge von {m}": {
+  "other": "残り<b>{n}</b>手(全{m}手)"
+ },
+ "<b>{n}</b> Züge, möglich in {m}": {
+  "other": "<b>{n}</b>手(最短{m}手)"
+ },
+ "Zug {n}": "{n}手目",
+ "Hahn##Wasser": "蛇口",
+ "Abfluss": "排水",
+ "Tippe auf den Krug, den du füllen möchtest": "満たしたい水差しをタップ",
+ "Tippe auf den Krug, den du leeren möchtest": "空にしたい水差しをタップ",
+ "Dieser Krug ist schon voll": "この水差しはもう満杯です",
+ "Dieser Krug ist leer": "この水差しは空です",
+ "Den letzten Liter hält der Schwamm fest": "最後の1リットルはスポンジが離しません",
+ "Von hier darfst du nicht in diesen Krug gießen": "ここからその水差しには注げません",
+ "Öl und Wasser dürfen nicht in denselben Krug": "油と水は同じ水差しに入れられません",
+ "Du hast keine Züge mehr. Nimm einen zurück oder tippe auf „Neustart“.": "もう手が残っていません。1手戻すか「最初から」をタップしてください。",
+ "Das war der letzte Zug, aber das Ziel ist noch nicht erreicht.": "最後の手でしたが、まだ目標に届いていません。",
+ "Alles wie am Anfang. „Zurück“ holt deine Züge wieder.": "最初の状態に戻りました。「戻す」で手順を復元できます。",
+ "Der Weg wird gesucht …": "手順を探しています…",
+ "Von dort ging es nicht mehr auf, darum sind {n} Züge zurückgenommen": {
+  "other": "そこからは解けないため、{n}手戻しました"
+ },
+ "Danach sind es noch {n} Züge": {
+  "other": "このあと残り{n}手です"
+ },
+ "Von hier geht es nicht mehr auf. Tippe {n}-mal auf „Zurück“.": {
+  "other": "ここからは解けません。「戻す」を{n}回タップしてください。"
+ },
+ "Von hier schaffst du es in {n} Zügen": {
+  "other": "ここから{n}手で解けます"
+ },
+ "{n} Züge, der kürzeste Weg hat {m}.": {
+  "other": "{n}手でした。最短は{m}手です。"
+ },
+ "{n} Züge, das ist der kürzeste Weg.": {
+  "other": "{n}手、最短の手順です。"
+ },
+ "Gieße das Wasser so lange um, bis jede Zielmenge in einem Krug steht.": "目標の量がすべて水差しにそろうまで、水を移し替えましょう。",
+ "Es wird immer gegossen, bis der eine Krug leer oder der andere voll ist. Aufhören kannst du vorher nicht.": "注ぐと必ず、片方が空になるかもう片方が満杯になるまで続きます。途中では止められません。",
+ "Oben stehen die Zielmengen. In welchem Krug sie am Ende sind, ist egal.": "上に目標の量があります。最後にどの水差しに入っていてもかまいません。",
+ "Bei mehreren Zielen müssen alle Mengen gleichzeitig dastehen.": "目標が複数あるときは、すべての量が同時にそろう必要があります。",
+ "Oben rechts steht, in wie vielen Zügen es geht. Du darfst auch mehr brauchen.": "右上に最短の手数が出ます。それより多くかかってもかまいません。",
+ "<b>Geschafft:</b> Alle Ziele sind grün.": "<b>完成:</b> すべての目標が緑になればクリアです。",
+ "Tippe auf „Hahn“.": "「蛇口」をタップします。",
+ "Tippe dann auf einen Krug. Er wird ganz voll.": "次に水差しをタップすると、満杯になります。",
+ "Umgießen kannst du wie immer. Links stehen jetzt 2 Liter.": "移し替えはいつもと同じです。左には2リットル残りました。",
+ "Mit „Abfluss“ leerst du einen Krug ganz.": "「排水」で水差しを空にできます。",
+ "Das Wasser ist weg, und der Krug ist wieder frei.": "水がなくなり、水差しがまた使えます。",
+ "Tippe auf den Krug, aus dem du gießen möchtest, und dann auf den, in den das Wasser soll.": "注ぎたい水差しをタップし、次に水を入れる水差しをタップします。",
+ "Umgießen": "移し替える",
+ "Erst der eine Krug, dann der andere": "まず片方、次にもう片方",
+ "Im ersten Krug sind 8 Liter. Gesucht sind 2 Liter.": "最初の水差しに8リットルあります。目標は2リットルです。",
+ "Tippe auf den Krug, aus dem du gießen möchtest. Er wird golden.": "注ぎたい水差しをタップすると、金色になります。",
+ "Tippe auf den zweiten Krug. Er ist nach 5 Litern voll, 3 bleiben übrig.": "2番目の水差しをタップします。5リットルで満杯になり、3リットル残ります。",
+ "Jetzt gießt du aus dem zweiten Krug weiter.": "今度は2番目の水差しから注ぎます。",
+ "In den dritten passen 3 Liter. Im zweiten bleiben genau 2, das Ziel ist erreicht.": "3番目には3リットル入ります。2番目にちょうど2リットル残り、目標達成です。",
+ "Ziehen": "ドラッグ",
+ "Das Glas mit dem Finger zum anderen bringen": "指でグラスをもう片方へ運びます",
+ "Lege den Finger auf einen Krug.": "水差しに指を置きます。",
+ "Ziehe ihn über einen anderen und lass los. Dann wird gegossen.": "別の水差しの上で離すと、水が注がれます。",
+ "Zu einem Zug zurück": "前の手に戻る",
+ "In der Zeile unter dem Spielfeld": "盤の下の列で",
+ "Unten stehen deine Züge. Die Zahlen sind die Größen der Krüge.": "下に手順が並びます。数字は水差しの大きさです。",
+ "Tippe auf einen früheren Zug. Dann steht alles wieder so wie nach diesem Zug.": "前の手をタップすると、その直後の状態に戻ります。",
+ "<b>Grünes Ziel:</b> Diese Menge steht gerade in einem Krug.": "<b>緑の目標:</b> この量が今どれかの水差しに入っています。",
+ "<b>Goldener Krug:</b> Aus ihm gießt du als Nächstes. Tippst du ihn noch einmal an, ist er wieder frei.": "<b>金色の水差し:</b> 次にここから注ぎます。もう一度タップすると解除されます。",
+ "<b>Zahl im Krug:</b> So viele Liter sind gerade darin. Jede Welle im Wasser ist 1 Liter.": "<b>水差しの中の数字:</b> 今入っているリットル数です。水の波1本が1リットルです。",
+ "<b>Zahl unter dem Krug:</b> So viel passt hinein.": "<b>水差しの下の数字:</b> 入る量です。",
+ "nimmt den letzten Zug zurück. Nach einem Neustart holt die Taste deine Züge wieder.": "直前の手を取り消します。最初からにしたあとは、手順を復元します。",
+ "<b>Tipp</b> macht den nächsten Zug auf einem kürzesten Weg. Er kostet 30 Sekunden.": "<b>ヒント</b>は最短の手順の次の1手を進めます。30秒加算されます。",
+ "<b>Prüfen</b> sagt dir, ob du noch ans Ziel kommst und wie viele Züge es mindestens sind.": "<b>チェック</b>は、まだ目標に届くか、最短であと何手かを教えます。",
+ "<b>Neustart</b> stellt alle Krüge wieder auf den Anfang. Die Uhr läuft weiter.": "<b>最初から</b>は、すべての水差しを最初の状態に戻します。時計は進み続けます。",
+ "Der kürzeste Weg hat nur wenige Züge.": "最短の手順はほんの数手です。",
+ "Der Weg ist länger, und du musst Mengen zwischendurch aufheben.": "手順が長くなり、途中の量を取っておく必要があります。",
+ "Lange Wege, bei denen du manches Glas mehrmals füllst und leerst.": "同じグラスを何度も満たしたり空けたりする、長い手順です。",
+ "Jedes Rätsel lässt sich lösen. Oft führen mehrere Wege zum Ziel.": "どの問題も必ず解けます。解き方がいくつもあることもあります。",
+ "{n} Züge": {
+  "other": "{n}手"
+ },
+ "Umfüllen": "水うつし",
+ "Deine Züge": "手順",
+ "Hahn und Abfluss": "蛇口と排水",
+ "Neustart": "最初から",
+ "Umgießen, bis jede Zielmenge da ist": "目標の量がそろうまで移し替える",
+ "Zielkrug": "目標の水差し",
+ "Jede Menge hat ihren festen Krug": "量ごとに水差しが決まっています",
+ "Die Zielmenge muss in dem Krug stehen, unter dem sie angegeben ist. In einem anderen Krug zählt sie nicht.": "目標の量は、その数字が下に書かれた水差しに入れます。ほかの水差しでは数えません。",
+ "Endstand": "最後の形",
+ "Für jeden Krug ist die Menge vorgegeben": "すべての水差しの量が決まっています",
+ "Unter jedem Krug steht, wie viel am Ende darin sein muss. Alle Krüge müssen gleichzeitig stimmen.": "水差しの下に、最後に入っているべき量があります。全部が同時に合う必要があります。",
+ "Feste Wege": "決まった道",
+ "Jeder Krug gießt nur in bestimmte andere": "注げる相手が決まっています",
+ "Unter jedem Krug steht hinter dem Pfeil, in welche Krüge du ihn ausgießen darfst.": "水差しの下の矢印が、注いでよい水差しを示します。",
+ "Knappe Züge": "ぎりぎりの手数",
+ "Du hast nur so viele Züge wie nötig": "必要な手数しかありません",
+ "Du hast genau so viele Züge, wie der kürzeste Weg braucht. Jeder Umweg ist einer zu viel.": "最短の手順と同じ手数しかありません。寄り道はできません。",
+ "Leck": "水もれ",
+ "Ein Krug verliert bei jedem Zug 1 Liter": "1手ごとに1リットルもれます",
+ "Der Krug mit dem Riss verliert nach jedem Zug 1 Liter, auch wenn du andere Krüge benutzt.": "ひびのある水差しは、ほかの水差しを使っても1手ごとに1リットル減ります。",
+ "Schwamm": "スポンジ",
+ "In einem Krug bleibt immer 1 Liter zurück": "1つの水差しに必ず1リットル残ります",
+ "Aus dem Krug mit dem Schwamm kannst du nie alles ausgießen. 1 Liter bleibt immer darin.": "スポンジのある水差しは空にできません。必ず1リットル残ります。",
+ "Krüge ganz füllen oder wegschütten": "満杯にするか、捨てるか",
+ "Am Anfang sind alle Krüge leer. Mit „Hahn“ füllst du einen Krug bis zum Rand, mit „Abfluss“ leerst du ihn ganz. Beides zählt als Zug.": "最初はすべて空です。「蛇口」で満杯に、「排水」で空にします。どちらも1手に数えます。",
+ "Zwei Flüssigkeiten, die sich nie mischen": "決して混ざらない2つの液体",
+ "Öl und Wasser dürfen nie in denselben Krug. Ein leerer Krug nimmt beides. Die Farbe des Ziels zeigt, was gemeint ist.": "油と水を同じ水差しに入れてはいけません。空の水差しにはどちらも入ります。目標の色がどちらかを示します。",
+ "Andere Ziele": "ほかの目標",
+ "Weniger Freiheit": "自由が少ない",
+ "Besondere Krüge": "特別な水差し",
+ "Nicht nur Umgießen": "移すだけではない",
+ "{n} Krüge": {
+  "other": "水差し{n}個"
+ },
+ "Ziel {n} L": "目標{n} L",
+ "Ziele": "目標",
+ "Ziel {n}": "目標{n}"
+}
