@@ -20,6 +20,8 @@ for d in sorted(p for p in R.iterdir() if (p / f'{p.name}.html').exists()):
     if not f.exists():
         f = d / f'{d.name}.html'
     s = f.read_text()
+    if '/* ---- Help (Jo' not in s:  # the Creator is no game
+        continue
     s = put(s, (H / 'hilfe.css').read_text(), '/* ---- Help (Jo, 2026-12-26)', '/* ---- End of the help ---- */\n')
     s = put(s, (H / 'hilfe.js').read_text(), '// ---- Help (Jo, 2026-12-26)', '// ---- End of the help ----\n')
     f.write_text(s)

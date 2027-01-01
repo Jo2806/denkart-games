@@ -46,7 +46,7 @@ const HELP=(()=>{
   const END=$t("Jedes Rätsel hat genau eine Lösung. Du findest sie immer ohne Raten."),safe=f=>{try{return f()||""}catch(e){console.error(e);return""}};
   function open(d){const mo=$("mo")||$("hm"),m=$("mb")||mo.firstElementChild,all=MDK,nl=$t("Hier gelten nur die Grundregeln."),{cur,day}=d.now||now();stop();mo.hidden=false;
     if(d.zb)d.ops.push({ic:zic,n:$t("Vergrößern"),s:$t("Mit zwei Fingern, in Groß und Mega"),film:zoom(d.zb)});
-    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>"+$t("Zurück##Taste")+"</b> "+(d.undo||$t("nimmt den letzten Zug zurück."))]]),...d.keys,[IC("pause",24),$t("<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen.")]];m.className="hbox hf";m.scrollTop=0;
+    const keys=[...(d.undo===0?[]:[[IC("undo",24),"<b>"+$t("Zurück##Taste")+"</b> "+(d.undo||$t("nimmt den letzten Zug zurück."))]]),...d.keys,[IC("pause",24),$t("<b>Pause:</b> Tippe oben rechts auf die Uhr. Die Zeit hält an. Dort kannst du das Spiel auch abbrechen. Nach 10 Minuten ohne Eingabe pausiert das Spiel von selbst.")]];m.className="hbox hf";m.scrollTop=0;
     const head=(n,s,ic,at,p)=>'<button class="hf-hd" aria-expanded="false" '+at+'>'+(ic?'<div class="ic'+(p?" p":"")+'">'+ic+"</div>":"")+"<span><b>"+n+"</b>"+s+"</span>"+chev+'</button><div class="hf-bd" hidden></div>',
       // What a variant has beyond its rule: larger example, text, moving picture
       more=(k,b)=>{const x=k==="classic"||b&&d.same?"":safe(()=>d.vx(k)),e=d.vm&&d.vm[k]||{};return(x?'<div class="hf-ex">'+x+"</div>":"")+(e.t?"<p>"+e.t+"</p>":"")+(e.film?'<div class="hf-fl"></div>':"")},
