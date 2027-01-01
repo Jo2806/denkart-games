@@ -5,7 +5,7 @@ const KL=/*__KLEIN__*/{},ART={classic:["pfau","stadt","schiff","eule","kraniche"
   kunst:["mona","nacht","perle","kuss","schrei","wache","wanderer","jatte","meninas","babel","hase","galette","kandinsky","gothic","milch","jaeger","seerosen","pferde","terrasse","bar","temeraire","welle","tanz","karten","sonnen","adele","senecio","macke"],
   land:["see","duenen","canyon","polar","inseln","vulkan","herbst","toskana","eis","kueste","mond","lavendel"]};
 // The most columns with which no two tiles of a picture look alike (measured, motive/gleich.py); not in the list: every size
-const PMAX={canyon:5,duenen:5,eis:5,gothic:6,hase:3,herbst:4,inseln:5,kueste:6,lavendel:6,mona:6,perle:6,see:6,tanz:6,temeraire:6,toskana:6,vulkan:6};
+const PMAX={canyon:5,duenen:5,eis:5,gothic:6,hase:3,herbst:4,inseln:5,kueste:6,lavendel:6,mona:6,perle:6,see:6,tanz:6,toskana:6,vulkan:6};
 const PICK=Object.values(ART).flat(),hasPic=m=>!!ART[m]||m==="roll"||m==="gross",artOf=k=>Object.keys(ART).find(a=>ART[a].includes(k));
 const ca=y=>$t("um {n}",{n:y});
 // Paintings: painter, title, year
@@ -21,7 +21,8 @@ const KUNST={mona:[$t("Leonardo da Vinci"),$t("Mona Lisa"),ca("1503–1506")],na
 const PICN={pfau:$t("Pfau"),stadt:$t("Stadt bei Nacht"),schiff:$t("Ozeandampfer"),eule:$t("Eule"),kraniche:$t("Zwei Kraniche"),falter:$t("Schmetterling"),lok:$t("Dampflok"),oase:$t("Oase"),koi:$t("Zwei Kois"),lotus:$t("Lotusblüte"),brunnen:$t("Springbrunnen"),flug:$t("Flug über die Stadt"),
   see:$t("Bergsee"),duenen:$t("Karawane in den Dünen"),canyon:$t("Canyon"),polar:$t("Nordlicht"),inseln:$t("Inseln im Meer"),vulkan:$t("Vulkan"),herbst:$t("Herbst am Fluss"),toskana:$t("Hügel in der Toskana"),eis:$t("Pinguine im Eis"),kueste:$t("Steilküste mit Leuchtturm"),mond:$t("Mondnacht am See"),lavendel:$t("Lavendelfeld")};
 const picNm=k=>KUNST[k]?$t("{n}: {t}, {j}",{n:KUNST[k][0],t:KUNST[k][1],j:KUNST[k][2]}):$t("Motiv: {n}",{n:PICN[k]});
-const PU=k=>"bilder/"+k+".webp",PD=(()=>{const d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><defs>'+Object.keys(KL).map(k=>'<image id="pc-_'+k+'" width="100" height="100" href="'+KL[k]+'"/>').join("")+"</defs></svg>";document.body.prepend(d);return d.querySelector("defs")})();
+// A changed picture gets a new file name, because devices keep the old file
+const PNEU={schrei:2,seerosen:2,temeraire:2,karten:2},PU=k=>"bilder/"+k+(PNEU[k]?"-"+PNEU[k]:"")+".webp",PD=(()=>{const d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><defs>'+Object.keys(KL).map(k=>'<image id="pc-_'+k+'" width="100" height="100" href="'+KL[k]+'"/>').join("")+"</defs></svg>";document.body.prepend(d);return d.querySelector("defs")})();
 // Puts a picture into the page; the promise ends when it is there, at the latest after 5 s. If it can't be loaded, it gives the one to take in its place
 const picIn={},picGet=k=>!k||k[0]==="_"?Promise.resolve():picIn[k]=picIn[k]||new Promise(ok=>{const i=new Image();let e=document.getElementById("pc-"+k);
   if(!e){e=document.createElementNS("http://www.w3.org/2000/svg","image");e.id="pc-"+k;e.setAttribute("width",100);e.setAttribute("height",100);PD.append(e)}
