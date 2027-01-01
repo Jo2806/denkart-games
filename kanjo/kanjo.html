@@ -981,6 +981,13 @@ html.hc .chr :is(i,b,u,small){color:#000}
 .chc{position:absolute;z-index:2;right:7px;top:7px;display:none;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--main);color:var(--mt);box-shadow:0 0 0 3px var(--chg);pointer-events:none}.ch #home .chc{display:grid}.chc svg{width:20px;height:20px}@media(min-width:700px) and (orientation:portrait){.chc{width:22px;height:22px;right:3px;top:3px;box-shadow:0 0 0 2px var(--chg)}.chc svg{width:14px;height:14px}}
 .ch #home .tile.chn{opacity:.42}
 /* In a game: inviting instead of playing, waiting for the start, no pause and no hints */
+/* The start screen of a game in the Challenge half (Jo, 2027-01-01): the card on the ground of the tiles, no frame, the cup on its upper edge, at the right, a little in from the corner and never beyond the side (Jo's choice 2).
+   The cup stands in a line without height before the card, because the card cuts off what reaches beyond it and the fan on the iPad must not get a new frame of reference.
+   Nothing on the start screen may stand elsewhere than in "Spielen" (Jo, 2027-01-01): only colors change, and the cup ends above the first line of text */
+html.ch-i #start{--chg:color-mix(in srgb,var(--s-m) 18%,var(--bg));--s-cd:var(--chg);--s-ed:transparent;--s-sub:color-mix(in srgb,var(--tx) 30%,var(--dim))}html.ch-i.lt #start{--chg:color-mix(in srgb,var(--s-m) 26%,var(--bg))}html.ch-i.hc #start{--chg:color-mix(in srgb,var(--s-m) 30%,var(--bg))}html.ch-i #start .blk{box-shadow:none}
+#start .chbl{--cb:32px;--cy:-20px;position:relative;z-index:3;height:0;margin:0 var(--s-in);pointer-events:none}#start.f2 .chbl{--cb:28px;--cy:-19px}#start.f3 .chbl{--cb:26px;--cy:-18px}#start.f4 .chbl{--cb:24px;--cy:-17px}
+#start .chbl i{position:absolute;right:14px;top:var(--cy);display:grid;place-items:center;width:var(--cb);height:var(--cb);border-radius:50%;background:var(--s-m);color:var(--s-mx);box-shadow:0 0 0 3px var(--bg)}#start .chbl svg{width:64%;height:64%}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){#start .chbl.chbl{--cb:46px;--cy:-22px;width:clamp(440px,45%,520px);margin-left:auto}}
 html.ch-i #ct,html.ch-p :is(#stb,#hsb),html.ch-p :is(#tm,#clock)>svg{display:none!important}html.ch-i #start #two #go{--s-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8.5' r='3.6'/%3E%3Cpath d='M2.500 19.500c.6-3.600 3.200-5.400 6.500-5.400s5.900 1.800 6.500 5.400M18.500 7v7M15 10.500h7'/%3E%3C/svg%3E");flex-basis:230px}
 html.ch-p :is(#tm,#clock){pointer-events:none}html.ch-w .gs-keys{pointer-events:none;opacity:.55}.gs-tile:has(>.chw){position:relative;width:100%;min-height:min(340px,100%);box-sizing:border-box}
 .chw{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;padding:16px 14px 12px;border-radius:inherit;background:var(--bg);text-align:center;overflow:hidden}.chw p{margin:0;font-size:15px;font-weight:600;color:var(--md)}.chw .cdb{font-size:clamp(44px,18vw,72px)}.chw small{margin:10px 0 6px;font-size:15px;font-weight:600;color:var(--g)}
@@ -1681,7 +1688,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.31";
+const APP_VER="2027-01-01.35";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -3440,7 +3447,7 @@ var CHL=(()=>{const CUR="kanjo",SRV="https://challenge.logitopia.workers.dev",MO
   function gameOn(a){A=a;
     // Opened from "Meine Statistik" (gesamt.js): show the statistics of this game, closing them leads back there
     if(ss.get("dk-sx")){ss.set("dk-sx",null);setTimeout(()=>{$("st0").click();const x=$("stx");if(x)new MutationObserver((_,o)=>{if(!x.hidden)return;o.disconnect();ss.set("dk-sx","back");go("../index.html")}).observe(x,{attributes:true,attributeFilter:["hidden"]})},0)}
-    play=ss.get("ch-play")||"";E=play&&find(play);if(!E||!SRV||!INST){play="";ss.set("ch-play",null);if(ss.get("ch-mode")==="1"&&SRV&&INST){H.classList.add("ch-i");sorts();const rv=ss.get("ch-rev"),re=rv&&find(rv);ss.set("ch-rev",null);if(re&&re.s.game===CUR)setTimeout(()=>{const s=re.s;if(typeof DM!=="undefined"&&DM.on()&&(s.mode!=="classic"||SZN[s.size]&&s.size!=="klein"||CUR==="wordle"&&+s.size>4||CUR==="shiki"&&+s.size>6))return void DM.v.click();invite(re)},60)}return}
+    play=ss.get("ch-play")||"";E=play&&find(play);if(!E||!SRV||!INST){play="";ss.set("ch-play",null);if(ss.get("ch-mode")==="1"&&SRV&&INST){H.classList.add("ch-i");$("start").querySelector(".blk").insertAdjacentHTML("beforebegin",'<div class="chbl" aria-hidden="true"><i>'+S(CUPS,24,2.1)+"</i></div>");sorts();const rv=ss.get("ch-rev"),re=rv&&find(rv);ss.set("ch-rev",null);if(re&&re.s.game===CUR)setTimeout(()=>{const s=re.s;if(typeof DM!=="undefined"&&DM.on()&&(s.mode!=="classic"||SZN[s.size]&&s.size!=="klein"||CUR==="wordle"&&+s.size>4||CUR==="shiki"&&+s.size>6))return void DM.v.click();invite(re)},60)}return}
     // Finished before the page was loaded again, for example by an update with the result open: never play it twice, show the result on the start page
     const m=mine(E);if(E.z||m&&m.st!=="in"){ss.set("ch-res",play);H.style.visibility="hidden";return home()}
     H.classList.add("ch-p");lock();wait();if(ss.get("ch-inv"))setTimeout(()=>say($t("Die Einladung wartet, bis du fertig bist.")),900)}
