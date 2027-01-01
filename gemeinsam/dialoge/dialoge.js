@@ -38,6 +38,7 @@ const DLG=(()=>{const CUR="/*__SPIEL__*/",$=i=>document.getElementById(i),G="var
   const hush=()=>{const t=$("toast");if(t)t.classList.remove("on")};
   function draw(){const z=$("pz");if(z.hidden)return;z.classList.remove("wait");const p=part(),c=$("tm")||$("clock"),t=c.querySelector("span"),w=how(),h=$t("Wieder {was}",{was:head()}),d=daily();
     $("pzhi").innerHTML=ring(p);$("pzpi").innerHTML=clock(t?t.textContent:"",p);$("pzhd").innerHTML=$("pzpd").innerHTML=w;
+    if(own)$("pzpd").innerHTML=w+"<br>"+$t("{n} Minuten ohne Eingabe",{n:IDLE/6e4});
     for(const b of[$("pzw"),$("pzhw")]){b.hidden=d;b.querySelector("small").textContent=h}
     place()}
   // The board can be small or low: the window always stays whole on the screen
@@ -54,6 +55,15 @@ const DLG=(()=>{const CUR="/*__SPIEL__*/",$=i=>document.getElementById(i),G="var
   $("pzs").onclick=()=>$("pzhp").click();
   $("pzw").onclick=$("pzhw").onclick=anew;$("pzhn").innerHTML=X;document.querySelectorAll("#pz [data-dp]").forEach(e=>{e.innerHTML=PIC[e.dataset.dp]});
   new MutationObserver(()=>{hush();draw()}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(place).observe($("pzh"),{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",()=>{if(!$("pz").hidden)place()});draw();
+  // Nothing touched for 10 minutes: the game pauses by itself and the window "Pause" stays (Jo, 2027-01-01). The clock goes back to the last touch, so the idle minutes do not count.
+  // Also when the app was in the background or the phone locked: then it is checked on coming back, before anything else reacts (capture on window). Never in a Challenge (pzSet refuses, the clock is the same for everybody) nor in a Zeitrennen (its time just runs out)
+  const IDLE=6e5;let la=Date.now(),own=false,mx="";
+  function idle(){const n=Date.now();if(!pzRun()||pzAt||$(CUR==="wordle"||CUR==="shiki"?"game":"app").hidden||inCh()||mode()==="zeit"){la=n;return}
+    if(n-la<IDLE)return;own=true;pzSet(true);if(!pzAt){own=false;return}pzAt=Math.max(la,t0);pzqT=n;(typeof tickT==="function"?tickT:tick)();save()}
+  const inCh=()=>typeof CHL!=="undefined"&&!!CHL&&CHL.on,touch=e=>{if(e.type==="pointermove"){const k=e.clientX+","+e.clientY;if(k===mx)return;mx=k}idle();la=Date.now()};
+  for(const k of["pointerdown","pointermove","pointerup","touchmove","keydown","wheel"])addEventListener(k,touch,{capture:true,passive:true});
+  addEventListener("visibilitychange",idle,true);addEventListener("pageshow",idle,true);setInterval(idle,1000);
+  new MutationObserver(()=>{if($("pz").hidden)own=false}).observe($("pz"),{attributes:true,attributeFilter:["hidden"]});
   const btn=(k,p,t,s)=>'<button data-dl="'+k+'"><i>'+PIC[p]+"</i><span><b>"+t+"</b><small>"+s+"</small></span></button>";
   // The high scores: airy rows with hair lines below the heading, the bar at the right shows that there is more (Jo, 2026-12-30)
   function list(m,z,r){const a=HL.list(m,z);return'<div class="dlb"><h4>'+$t("Deine Bestenliste")+'</h4><div class="dls"'+(HL.mid?' style="--wl:'+(m==="zeit"?"8;--wn:11":z)+'"':"")+'>'
