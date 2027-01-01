@@ -1091,6 +1091,8 @@
  "Wie lange läuft die Challenge?": "¿Cuánto dura el reto?",
  "Wer lädt ein?": "¿Quién invita?",
  "Ende: {zeit}": "Fin: {zeit}",
+ "Live-Start: {zeit}. Lade das Update rechtzeitig, sonst verpasst du den Anfang.": "Inicio en vivo: {zeit}. Carga la actualización a tiempo o te perderás el comienzo.",
+ "Die Live-Challenge läuft schon. Lade das Update jetzt, dann kannst du noch einsteigen.": "El reto en vivo ya ha empezado. Carga la actualización ahora y todavía podrás unirte.",
  "Zuerst das Update laden": "Primero carga la actualización",
  "Update laden": "Actualizar",
  "Für diese Challenge brauchst du die neueste Version von Logitopia. Danach öffnet sich die Einladung von selbst.": "Este reto necesita la última versión de Logitopia. Después, la invitación se abre sola.",
