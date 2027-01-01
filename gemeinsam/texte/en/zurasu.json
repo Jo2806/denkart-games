@@ -60,13 +60,11 @@
  },
  "Motiv: {n}": "Picture: {n}",
  "Richtige Kacheln zeigen": "Show correct tiles",
- "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Numbers in the right place turn gold, and picture parts that fit join up. When off, you only see at the end what is right.",
  "Zahlen auf den Bildern": "Numbers on the pictures",
  "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "Every part of the picture gets a small number. That makes it easier to see where it belongs.",
  "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "Slide the tiles until the picture is right again.",
  "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "One place is empty. A tile can only slide there.",
  "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "At the end the gap is at the bottom right. The last part then appears there.",
- "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "Parts that belong together join without a seam. Correct numbers turn gold.",
  "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>Solved:</b> All tiles are in their place.",
  "Hier gibt es zwei Lücken.": "There are two gaps here.",
  "Tippe auf ein Teil, und es rutscht um ein Feld.": "Tap a part and it slides by one cell.",
@@ -190,5 +188,13 @@
  "Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.": "Put a famous painting back together. The painter, title and year are shown below the board.",
  "Setze die Landschaft wieder zusammen.": "Put the landscape back together.",
  "Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.": "A new medium-size puzzle every day: art deco, a painting, a landscape or numbers, at random. The first solution of the day counts, and every day in a row extends your streak.",
- "Bilder": "Pictures"
+ "Bilder": "Pictures",
+ "Paul Klee": "Paul Klee",
+ "Senecio": "Senecio",
+ "August Macke": "August Macke",
+ "Dame in grüner Jacke": "Lady in a Green Jacket",
+ "Sonnenblumen": "Sunflowers",
+ "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
+ "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Numbers in the right place turn gold, picture tiles get a golden edge there. When off, you only see at the end what is right.",
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Whatever is already in the right place shines gold: numbers completely, picture tiles at the edge."
 }

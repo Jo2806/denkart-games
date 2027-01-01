@@ -60,13 +60,11 @@
  },
  "Motiv: {n}": "Image : {n}",
  "Richtige Kacheln zeigen": "Montrer les tuiles justes",
- "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Les nombres bien placés passent au doré et les morceaux d’image qui vont ensemble se rejoignent. Désactivé, tu ne vois qu’à la fin ce qui est juste.",
  "Zahlen auf den Bildern": "Numéros sur les images",
  "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "Chaque morceau de l’image porte un petit numéro. Tu trouves plus facilement sa place.",
  "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "Fais glisser les tuiles jusqu’à ce que l’image soit de nouveau juste.",
  "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "Une place est vide. Une tuile ne peut glisser que là.",
  "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "À la fin, le trou est en bas à droite. Le dernier morceau y apparaît alors.",
- "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "Les morceaux qui vont ensemble se rejoignent sans joint. Les nombres justes passent au doré.",
  "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>Réussi :</b> toutes les tuiles sont à leur place.",
  "Hier gibt es zwei Lücken.": "Ici, il y a deux trous.",
  "Tippe auf ein Teil, und es rutscht um ein Feld.": "Touche un morceau et il glisse d’une case.",
@@ -190,5 +188,13 @@
  "Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.": "Reconstitue un tableau célèbre. Le peintre, le titre et l’année figurent sous le plateau.",
  "Setze die Landschaft wieder zusammen.": "Reconstitue le paysage.",
  "Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.": "Chaque jour, un nouveau puzzle de taille moyenne : au hasard art déco, tableau, paysage ou nombres. La première solution du jour compte, et chaque jour d’affilée prolonge ta série.",
- "Bilder": "Images"
+ "Bilder": "Images",
+ "Paul Klee": "Paul Klee",
+ "Senecio": "Senecio",
+ "August Macke": "August Macke",
+ "Dame in grüner Jacke": "Femme à la veste verte",
+ "Sonnenblumen": "Les Tournesols",
+ "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
+ "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Les nombres bien placés deviennent dorés, les morceaux d’image reçoivent un bord doré. Si c’est désactivé, tu ne vois qu’à la fin ce qui est juste.",
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Ce qui est déjà bien placé brille en doré : les nombres en entier, les morceaux d’image au bord."
 }

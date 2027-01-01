@@ -10,7 +10,7 @@ def low(im,n):
     return m
 if __name__=='__main__':
     out={}
-    for f in sorted(glob.glob('../../bilder/*.webp')):
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../bilder/*.webp'))):
         im=Image.open(f);mx=3
         for n in (4,5,6,7):
             if low(im,n)<15:break

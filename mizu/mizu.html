@@ -1592,7 +1592,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.22";
+const APP_VER="2027-01-01.23";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2510,7 +2510,7 @@ const STAT=(()=>{const KEY=SX.p+"stat",NT=/^\d+$/;let D,box,flt="",all=false,top
   $("st0").onclick=()=>open();$("stb").onclick=()=>open(SX.now());return{add,open,on:()=>!!box&&!box.hidden}})();
 // Neueste Version oben. Wer Versionen übersprungen hat, sieht alles seit der zuletzt gesehenen als „Neu“.
 const WHATS_NEW={
-  "2027-01-01.22":[{img:"first",h:"Das Spiel „Umfüllen“ ist da",t:"Gieße Wasser von Glas zu Glas, bis die Zielmengen dastehen. Zehn Spielvarianten, vier Größen, drei Stufen."}]
+  "2027-01-01.20":[{img:"first",h:"Das Spiel „Umfüllen“ ist da",t:"Gieße Wasser von Glas zu Glas, bis die Zielmengen dastehen. Zehn Spielvarianten, vier Größen, drei Stufen."}]
 };
 function verNum(v){const m=/^(\d{4})-(\d\d)-(\d\d)\.(\d+)$/.exec(v||"");return m?((+m[1]*100+ +m[2])*100+ +m[3])*1000+ +m[4]:0}
 // ---- Update for everything (Jo, 2026-12-24): the same block in every game, only UPD_ID and updKeep() differ.

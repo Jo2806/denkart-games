@@ -48,13 +48,11 @@
  },
  "Motiv: {n}": "絵：{n}",
  "Richtige Kacheln zeigen": "正しいタイルを表示",
- "Zahlen am richtigen Platz werden golden, passende Bildteile wachsen zusammen. Ausgeschaltet siehst du erst am Ende, was stimmt.": "正しい位置の数字は金色になり、合う絵のタイルはつながります。オフにすると、最後まで正しいかどうかわかりません。",
  "Zahlen auf den Bildern": "絵に番号をつける",
  "Jedes Bildteil bekommt eine kleine Nummer. So findest du leichter heraus, wohin es gehört.": "絵のタイルに小さな番号がつきます。どこに入るかがわかりやすくなります。",
  "Schiebe die Kacheln so lange, bis das Bild wieder stimmt.": "絵が元どおりになるまでタイルを動かします。",
  "Eine Stelle ist leer. Nur dorthin kann eine Kachel rutschen.": "1か所だけ空いています。タイルはそこにしか動けません。",
  "Am Ende ist die Lücke unten rechts. Dort erscheint dann das letzte Teil.": "最後は右下が空きマスになり、そこに最後の1枚が現れます。",
- "Teile, die zusammengehören, wachsen ohne Fuge zusammen. Richtige Zahlen werden golden.": "合うタイルどうしはすき間なくつながります。正しい数字は金色になります。",
  "<b>Geschafft:</b> Alle Kacheln liegen an ihrem Platz.": "<b>完成：</b>すべてのタイルが正しい位置にあります。",
  "Hier gibt es zwei Lücken.": "ここには空きマスが2つあります。",
  "Tippe auf ein Teil, und es rutscht um ein Feld.": "タイルをタップすると1マス動きます。",
@@ -177,5 +175,13 @@
  "Setze ein berühmtes Gemälde wieder zusammen. Unter dem Spielfeld stehen Maler, Titel und Jahr.": "有名な絵を元どおりにします。盤の下に画家、題名、年が出ます。",
  "Setze die Landschaft wieder zusammen.": "風景を元どおりにします。",
  "Jeden Tag ein neues Rätsel in Größe Mittel: zufällig Art déco, Gemälde, Landschaft oder Zahlen. Es zählt die erste Lösung des Tages, und jeder Tag in Folge verlängert deine Serie.": "毎日新しいパズルが一つ、大きさは「中」です。アール・デコ、名画、風景、数字のどれかがランダムに出ます。その日の最初の解答が記録され、毎日続けると連続記録がのびます。",
- "Bilder": "絵"
+ "Bilder": "絵",
+ "Paul Klee": "パウル・クレー",
+ "Senecio": "セネシオ",
+ "August Macke": "アウグスト・マッケ",
+ "Dame in grüner Jacke": "緑の上着の婦人",
+ "Sonnenblumen": "ひまわり",
+ "Adele Bloch-Bauer I": "アデーレ・ブロッホ＝バウアーの肖像 I",
+ "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "正しい位置の数字は金色になり、絵のタイルは金色の縁がつきます。オフにすると、最後まで正しいかどうか分かりません。",
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "正しい位置にあるものは金色に光ります。数字は全体、絵のタイルは縁が光ります。"
 }
