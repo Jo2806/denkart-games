@@ -2,13 +2,14 @@
 """Puts the demo version (demo.css, demo.js) into the start page and every game, and keeps the numbers right: games, variants, sizes.
 
 The numbers are counted in the games themselves (GRP = list of types, SZK = sizes) and written into index.html (KD for "Entdecken",
-NUM for "Vollversion freischalten" and the purchase window). The games get them from the start page (dk-num).
+NUM for "Vollversion freischalten" and the purchase window), with the variants the Creator can't print (NOP, for the search under "Drucken"). The games get them from the start page (dk-num).
 
 Run it after changing demo.css or demo.js, and whenever a game, a variant or a size is added or removed. Then raise the version of every
 page that changed; those with a build.sh have to be built again (before counting, since the numbers come from the built pages). After a new variant that is only index.html. A new game needs an entry in
 KD, the markers of both blocks.
 
 einbauen.py --pruefen changes nothing and fails if a number or a block is out of date."""
+import json
 import re
 import subprocess
 import sys
@@ -60,6 +61,22 @@ rows = dict(re.findall(r"^(\w+):\[\$t\('(.*)", idx, re.M))
 wrong = [f'{g}: {n} variants in GI, the game has {count[g]}'
          for g in games if (n := rows[g].count("[$t('")) != count[g]]
 
+
+
+def unprintable():
+    """Variants a game has and the Creator does not offer: not in VAR there, or in OHNE (only work on a screen)"""
+    c = (R / 'creator/creator.html').read_text()
+    var = json.JSONDecoder().raw_decode(c, c.index('const VAR={') + 10)[0]
+    without = json.loads(re.sub(r'([{,])(\w+):', r'\1"\2":', re.search(r'^const OHNE=(\{.*?\});', c, re.M)[1]))
+    modes = json.JSONDecoder().raw_decode(idx, re.search(r'\bMODES=\{', idx).end() - 1)[0]
+    no = {}
+    for g in games:
+        if g in var:
+            bad = without['*'] + without.get(g, [])
+            no[g] = [k for m in modes[g] if (k := m.lstrip('-')) not in var[g]['v'] or k in bad]
+    return json.dumps(no, separators=(',', ':'))
+
+
 old = []
 for g in ['start', *games]:
     f = source(g)
@@ -69,6 +86,7 @@ for g in ['start', *games]:
             '// ---- Demo version (Jo', '// ---- End of the demo version ----\n')
     if g == 'start':
         s = s.replace(line, re.sub(KD, lambda m: f'{m[1]}{count[m[2]]}]', line))
+        s = re.sub(r'(const NOP=/\*DRUCK\*/)\{.*?\};', lambda m: m[1] + unprintable() + ';', s)
     if s != before:
         old.append(str(f.relative_to(R)))
         if not CHECK:
