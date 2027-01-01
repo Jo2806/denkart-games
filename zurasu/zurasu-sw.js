@@ -24,6 +24,6 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
   // Die anderen Seiten von Denkart Games (Versionsprüfung für alle) gehen immer direkt ins Netz
   if(!font&&/(\/|\.html)$/.test(u.pathname))return;
   // Die Bilder der Rätsel ändern sich nie unter demselben Namen: einmal geladen, reicht der Cache
-  if(/\/zurasu\/bilder\/[a-z]+\.webp$/.test(u.pathname)){e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const k=res.clone();caches.open(C).then(c=>c.put(r,k))}return res})));return}
+  if(/\/zurasu\/bilder\/[a-z]+(-\d+)?\.webp$/.test(u.pathname)){e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const k=res.clone();caches.open(C).then(c=>c.put(r,k))}return res})));return}
   // Schriften und Bilder: Cache zuerst, im Hintergrund erneuern
   e.respondWith(caches.match(r).then(hit=>{const net=fetch(r).then(res=>{if(res.ok||res.type==="opaque"){const k=res.clone();caches.open(C).then(c=>c.put(r,k))}return res}).catch(()=>hit);return hit||net}))});
