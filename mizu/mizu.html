@@ -2246,17 +2246,47 @@ const cells=s=>q(s).map(e=>({e,...box(e)})),by=(L,f)=>[...L].sort((a,b)=>f(a)-f(
 // A wave: every part hops once, w(part) from 0 to 1 says when. both: two animations at the same time
 const wave=(I,w,o)=>{const D=o.span||1200,L=o.len||520;return{d:D+L+(o.rest||250),f(t){for(const i of I){const u=(t-w(i)*D)/L;o.f(i,cl(u),u)}}}};
 const both=(...M)=>s=>{const L=M.map(m=>m(s));return{d:Math.max(...L.map(a=>a.d)),f(t){L.forEach(a=>t<a.d&&a.f(t))}}};
-// Umfüllen: the glasses clink together twice, golden drops leap out, then every one comes back to its place and a light runs along the rims
-const make=()=>{const M=map(q("#brd svg")[0]),J=q("#brd .jg").map(e=>{const k=GG.J[+e.dataset.j],g=W(e),[x,y]=M(k.x,k.top),[x1,y1]=M(k.x+k.w,k.b);g._b={x:k.x,y:k.top,width:k.w,height:k.b-k.top};return{g,x,y,w:x1-x,h:y1-y}}),rows=[];if(J.length<2)return{d:0,f(){}};
-  for(const j of J){const r=rows.find(r=>Math.abs(r[0].y+r[0].h-j.y-j.h)<40);r?r.push(j):rows.push([j])}
-  // Partners: neighbours in a row, a single one left over goes with the pair beside it
-  const P=[];for(const r of rows){r.sort((a,b)=>a.x-b.x);for(let i=0;i+1<r.length;i+=2)P.push({L:r.length-i===3?[r[i],r[i+1],r[i+2]]:[r[i],r[i+1]]});if(r.length===1)P.push({L:[r[0]]})}
-  for(const[i,p]of P.entries()){p.x=p.L.reduce((a,j)=>a+j.x+j.w/2,0)/p.L.length;p.y=Math.min(...p.L.map(j=>j.y))+14;p.t=i*130;p.m=Math.min(...p.L.map(j=>j.h));p.s=[...Array(16)].map(()=>({a:-Math.PI*(.12+.76*rnd()),v:90+120*rnd(),r:2+2.4*rnd(),c:rnd()<.35}))}
-  const D=2900,hit=[520,1180];return{d:D,f(t){for(const p of P){const u=t-p.t,n=p.L.length,near=Math.max(bump(cl(u/1040)),bump(cl((u-660)/1040)));
-      p.L.forEach((j,i)=>{const d=n>1?i-(n-1)/2:0,go=out(cl(u/360))*(1-io(cl((u-1750)/560))),r=n>1?(n>2?7:11)*Math.sign(d)*near*go:0,gap=p.x-(j.x+j.w/2)+d*(j.w+14)+p.m*Math.sin(r*Math.PI/180);mv(j.g,{x:gap*go*(.55+.45*near),y:-go*14-near*10,r:-r,oy:1})});
-      hit.forEach((h,q)=>{const k=(u-h)/900;if(k<=0||k>=1)return;glow(p.x,p.y,46*(1-k)+10,(1-k)*.9);star(p.x,p.y,24*(1-k),1-k,K.h,k*1.2);
-        p.s.forEach((s,i)=>{if(i%2!==q)return;const z=k*.9,X=p.x+Math.cos(s.a)*s.v*z,Y=p.y+Math.sin(s.a)*s.v*z+210*z*z;dot(X,Y,s.r*(1-k*.5),1-k,s.c?WH:K.g)})})}
-    const w=(t-2150)/620;if(w>0&&w<1)for(const j of J){const X=j.x+j.w/2,a=bump(cl((w*1.5-X/E.B.offsetWidth*.5)));star(X,j.y+10,15*a,a)}}}};
+// Umfüllen (Jo, 2027-01-01: "badeente"): the water leaps in jets from glass to glass, then a golden rubber duck hops from one glass into the next
+const S=()=>{const sv=q("#brd svg")[0],M=map(sv),s=M(1,0)[0]-M(0,0)[0],c=v=>getComputedStyle(sv).getPropertyValue(v).trim(),C={w:c("--c-mw"),o:c("--c-mo"),k:c("--mz-k"),x:c("--mz-x"),h:c("--mz-h")},hide=[];
+  const J=GG.J.map((k,j)=>{const e=q('#brd .jg[data-j="'+j+'"]')[0],[x,b]=M(k.x,k.b),a=sh[j],A=Math.abs(a),w=k.w*s,T=e.querySelector("text"),t=box(T),n=e.querySelector("g[clip-path]>g[transform]");if(A){hide.push(n,T.parentNode)}
+    return{j,x,b,w,cx:x+w/2,y:b-(P.cap[j]*GG.u+12)*s,u:GG.u*s,c:P.cap[j],A,oil:a<0,col:a<0?C.o:C.w,R:Math.min(w*.42,30*s),s,nx:t.cx,ny:b+(+T.getAttribute("y")-T.getAttribute("font-size")*.355)*s,fs:T.getAttribute("font-size")*s}}),L=J.filter(o=>o.A),rows=[];
+  for(const o of L){const r=rows.find(r=>Math.abs(r[0].b-o.b)<9);r?r.push(o):rows.push([o])}rows.sort((a,b)=>a[0].b-b[0].b);rows.forEach((r,i)=>r.sort((a,b)=>(a.x-b.x)*(i%2?-1:1)));
+  const Z={J,L,C,s,w:L.length?Math.min(...L.map(o=>o.w)):0,O:rows.flat(),rows,W:GG.W*s,H:GG.H*s,hide(){hide.forEach(e=>op(e,0))},top:(o,A=o.A)=>o.b-A*o.u,
+  // The inside of a glass, for cutting
+  clip(o){const c=E.x,g=o.R*.4477;c.beginPath();c.moveTo(o.x,o.y-5);c.lineTo(o.x,o.b-o.R);c.bezierCurveTo(o.x,o.b-g,o.x+g,o.b,o.x+o.R,o.b);c.lineTo(o.x+o.w-o.R,o.b);c.bezierCurveTo(o.x+o.w-g,o.b,o.x+o.w,o.b-g,o.x+o.w,o.b-o.R);c.lineTo(o.x+o.w,o.y-5);c.closePath();c.clip()},
+  // Water in one glass: A litres, f(x): how far the surface is lifted there (px, up is minus), gl: light on the surface
+  water(o,A,f=()=>0,gl=0){if(A<.03)return;const c=E.x,k=Math.max(2,Math.round(o.w/17/s)),am=Math.min(2.8*s,o.u*.25),N=k*8,at=(y,x0,w,m,d)=>{const r=[];for(let i=0;i<=N;i++)r.push([x0+w*i/N,y-m*.5*Math.sin(i/N*k*PI2)+d*f(x0+w*i/N)]);return r},y=Z.top(o,A),sf=at(y,o.x,o.w,am,1);
+    c.save();Z.clip(o);c.beginPath();sf.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.lineTo(o.x+o.w,o.b+2);c.lineTo(o.x,o.b+2);c.closePath();c.globalAlpha=.24+.14*gl;c.fillStyle=o.col;c.fill();c.globalAlpha=1;
+    for(let i=1;i<A-.25;i++){const yy=o.b-i*o.u,d=i*o.u,e=(d>=o.R?0:o.R-Math.sqrt(o.R*o.R-(o.R-d)**2))+5*s,w=o.w-2*e;if(w<12*s)continue;if(o.oil){const m=Math.max(2,Math.round(o.w/20/s));for(let j=0;j<m;j++)ring(o.x+o.w*(j+(i%2?.35:.7))/m,yy,1.9*s,1.1*s,.65,o.col)}else line(at(yy,o.x+e,w,am*.8,.35*Math.max(0,1-(A-i)*.3)),1.2*s,.45,o.col)}
+    line(sf,2.8*s*(1+.35*gl),1,o.col);if(gl>.02)line(sf,1.5*s,gl*.85,K.l?"#fff":"#eef7ff");c.restore()},
+  num(o,A){const n=Math.round(A),w=(n>9?1.32:.8)*o.fs+5*s;if(n)rr(o.nx-w/2,o.ny-o.fs/2,w,o.fs,6*s,.74,C.k);text(n+"",o.nx,o.ny,o.fs,1,n?C.x:C.h,600)},
+  // Everything at once: lv(o) litres, f(o,x) surface, gl(o)
+  all(lv=o=>o.A,f=()=>0,gl=()=>0,nn=1){for(const o of L){const a=lv(o);Z.water(o,a,x=>f(o,x),cl(gl(o)));if(nn)Z.num(o,a)}}};return Z};
+const GO=()=>K.l?["#e0ac28","#a26d00"]:["#ffe9b0","#d99a2e"],NIX={d:0,f(){}};
+const gold=(X,Y,s,r,m,f)=>{if(s<=0)return;const c=E.x,[a,b]=GO();c.save();c.translate(X,Y);c.rotate(r);c.scale(s*(m||1),s);const g=c.createLinearGradient(0,-.5,0,.5);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=c.strokeStyle=g;c.lineCap=c.lineJoin="round";f(c,a,b);c.restore();c.globalAlpha=1};
+const eye=(c,x,y,r=.05)=>{c.fillStyle="#1b1c1e";c.beginPath();c.arc(x,y,r,0,PI2);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(x+r*.3,y-r*.35,r*.35,0,PI2);c.fill()};
+// Water that was hit in the middle dt ms ago: the ripple runs to the walls and calms down
+const rip=(o,x,dt,A=7)=>{if(dt<=0||dt>1500)return 0;const r=Math.abs(x-o.cx)/o.w;return A*o.s*Math.exp(-dt/380)*Math.cos(dt/62-r*7)*Math.min(1,dt/50)*(1-r*.4)};
+const drops=(o,X,Y,dt,n=8,p=1)=>{const t=dt/680;if(t<=0||t>=1)return;const u=o.w*.5*p;for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*1.9,r=.7+.55*((i*37%10)/10);dot(X+Math.sin(a)*u*1.5*r*t,Y-Math.cos(a)*u*2.4*r*t+u*3.1*t*t,o.s*3.1*(1.15-t*.6),(1-t)*1.3,o.col)}};
+const burst=(X,Y,r,z,n=8)=>{if(z<=0||z>=1)return;glow(X,Y,r*1.1,.7*(1-z));for(let a=0;a<n;a++){const w=a*PI2/n+.2;star(X+Math.cos(w)*r*out(z),Y+Math.sin(w)*r*out(z)+r*.3*z*z,r*.24*(1-z),1,K.h,z*2)}};
+// A jet of water from a to b over the top, part k0 to k1 of its way is there
+const arc=(a,b,y0,y1,top,k0,k1,w,col)=>{if(k1<=k0)return;const p=Math.sqrt(Math.max(1,y0-top)),q2=Math.sqrt(Math.max(1,y1-top)),z=p/(p+q2),at=k=>[mix(a,b,k),k<z?top+(y0-top)*(1-k/z)**2:top+(y1-top)*((k-z)/(1-z))**2],R=[];for(let i=0;i<=30;i++)R.push(at(mix(k0,k1,i/30)));line(R,w*1.5,.25,col);line(R,w,.95,col);line(R.map(p=>[p[0]-w*.16,p[1]-w*.16]),w*.28,.6,K.l?"#fff":"#eef7ff");return at};
+// The round dance (oil only to oil, water only to water): every glass sends a jet to the next one and gets one from the glass before. Ends with the true amounts
+const reigen=(Z,t0)=>{const O=Z.O,n=O.length,D=1500,F=O.map((a,i)=>{const G=O.filter(o=>o.oil===a.oil);return{a,b:G[(G.indexOf(a)+1)%G.length],t:t0+i*110}}),vor=o=>F.find(f=>f.b===o);return{end:t0+D+(n-1)*110,
+  lv(o,t){const me=F[O.indexOf(o)],pr=vor(o);let v=0;if(pr!==me){v=-io((t-me.t)/520)+io((t-pr.t-620)/560)}else v=-io((t-me.t)/480)+io((t-me.t-700)/500);return Math.max(0,o.A*(1+.62*v))},
+  sf:(o,x,t)=>{const z=t-vor(o).t-430;return rip(o,x,z,4)+(z>0&&z<760?2.6*o.s*Math.sin(x/5/o.s+t/50)*bump(z/760):0)},
+  f(t){for(const{a,b,t:s}of F){const k=(t-s)/1180;if(k<=0||k>=1)continue;const y0=Z.top(a,this.lv(a,t)),y1=Z.top(b,this.lv(b,t)),far=Math.abs(a.b-b.b)>9,top=Math.max(8*a.s,Math.min(a.y,b.y)-(26+Math.abs(a.cx-b.cx)*.1)*a.s),self=a===b;arc(a.cx+(self?-a.w*.2:0),b.cx+(self?a.w*.2:0),y0,y1,top,cl((k-.52)/.48),cl(k/.4),5.4*a.s*(far?.9:1),a.col);if(k>.4)drops(b,b.cx,y1,(k*1180-470)%340*1.8,5,.45)}}}};
+// Leaps over the rims from place to place
+const leaps=(Z,A,t0,h,wait)=>{const H=[];for(let i=0;i+1<A.length;i++){const a=A[i],b=A[i+1],top=Math.max(h*.5,Math.min(a.o?a.o.y:1e9,b.o?b.o.y:1e9,a.Y,b.Y)-h*.62),p=Math.sqrt(Math.max(4,a.Y-top)),q2=Math.sqrt(Math.max(4,b.Y-top)),d=(p+q2)*29/Math.sqrt(Z.s)+80;H.push({a,b,t:t0,d,top,z:p/(p+q2)});t0+=d+wait}
+  return{H,end:t0-wait,pos:(j,k)=>[mix(j.a.X,j.b.X,k),k<j.z?j.top+(j.a.Y-j.top)*(1-k/j.z)**2:j.top+(j.b.Y-j.top)*((k-j.z)/(1-j.z))**2]}};
+const stops=(Z,m)=>{const O=Z.O;if(O.length<=m)return O;return[...Array(m).keys()].map(i=>O[Math.round(i*(O.length-1)/(m-1))])};
+const make=()=>{const Z=S();if(!Z.L.length)return NIX;Z.hide();const R=reigen(Z,150),B=stops(Z,4),sz=Math.min(Z.w*.86,62*Z.s),y=o=>Z.top(o)-sz*.2;let A=B.map(o=>({X:o.cx,Y:y(o),o}));if(B.length<2)A.push({...A[0]});const go=A[0].X<Z.W/2?-1:1;A.unshift({X:A[0].X+go*sz*.9,Y:-sz*.9});
+  const H=leaps(Z,A,R.end-420,sz,150);H.H[0].top=-sz*1;H.H[0].z=0;H.H[0].d=430;let t=H.H[0].t;for(const h of H.H){h.t=t;t+=h.d+150}const end=t-150,hit=o=>H.H.filter(h=>h.b.o===o).map(h=>h.t+h.d),off=o=>H.H.filter(h=>h.a.o===o).map(h=>h.t),D=end+1350;
+  return{d:D,f(t){const bob=o=>{let v=0;for(const h of hit(o)){const z=t-h;if(z>0)v+=sz*.3*Math.exp(-z/260)*Math.sin(z/85)}return v};
+    Z.all(o=>R.lv(o,t),(o,x)=>R.sf(o,x,t)+hit(o).reduce((a,h)=>a+rip(o,x,t-h,8),0)+off(o).reduce((a,h)=>a+rip(o,x,t-h,4),0),o=>hit(o).reduce((a,h)=>Math.max(a,t>h?1-(t-h)/800:0),0));R.f(t);
+    let X=0,Y=0,r=0,al=0,dir=1;for(const[i,h]of H.H.entries()){const k=(t-h.t)/h.d,nx=H.H[i+1];if(k>=0&&k<1){[X,Y]=H.pos(h,k);const[a,b]=H.pos(h,k+.02);dir=h.b.X>=h.a.X?1:-1;r=cl(Math.atan2(b-Y,Math.abs(a-X)+sz*.03),-.7,.7)*.6*dir;al=1;for(let q=1;q<6;q++)if(k-q*.05>0){const[x,y]=H.pos(h,k-q*.05);dot(x,y+sz*.2,sz*.05*(1-q*.14),.7-q*.11,h.a.o?h.a.o.col:K.h)}}else if(k>=1&&(!nx||t<nx.t)){X=h.b.X;Y=h.b.Y+bob(h.b.o);r=Math.sin((t-h.t-h.d)/150)*.1;al=1;dir=(nx?nx.b.X>=nx.a.X:h.b.X>=h.a.X)?1:-1}}
+    for(const h of H.H)if(h.b.o)for(const m of[-1,1])drops(h.b.o,h.b.X+m*sz*.3,Z.top(h.b.o)-3,t-h.t-h.d,6,.85);const e=cl((t-end-820)/180);if(al){glow(X,Y,sz*.95,.34*(1-e));gold(X,Y,sz*(1-e)*(1+.15*bump(e)),r,dir,(c,l,dk)=>{c.beginPath();c.moveTo(-.5,-.16);c.bezierCurveTo(-.5,.16,-.34,.36,.02,.36);c.bezierCurveTo(.34,.36,.48,.16,.4,-.06);c.bezierCurveTo(.36,-.14,.28,-.16,.2,-.14);c.bezierCurveTo(.02,-.1,-.3,.04,-.5,-.16);c.fill();c.beginPath();c.arc(.2,-.27,.23,0,PI2);c.fill();c.fillStyle=K.l?"#c2410c":"#f08a3c";c.beginPath();c.moveTo(.38,-.32);c.quadraticCurveTo(.52,-.34,.6,-.26);c.quadraticCurveTo(.5,-.16,.38,-.19);c.fill();c.strokeStyle=dk;c.lineWidth=.035;c.beginPath();c.moveTo(-.24,.06);c.bezierCurveTo(-.16,.26,.12,.24,.16,.04);c.stroke();c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.ellipse(.1,-.38,.07,.04,-.6,0,PI2);c.fill();eye(c,.27,-.31,.04)})}
+    burst(X||A[A.length-1].X,A[A.length-1].Y,sz*.95,(t-end-900)/440)}}};
 return{make,root:typeof root==="function"?root:()=>$("brd"),here:typeof here==="function"?here:null}})(EA);
 // Fireworks after 60 % of the animation, never before 1.1 s. mid: called when the animation ends (Wordle)
 function cheer(done,mid){const my=WIN.here?0:gid,here=WIN.here?WIN.here():()=>gid===my&&!$("app").hidden,go=()=>{if(here())fireworks(done)};let d=0;
