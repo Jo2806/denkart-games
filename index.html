@@ -112,7 +112,9 @@ html:not(.sr) #home{animation:h-rdy 1ms 2.5s both}@keyframes h-rdy{0%,99%{visibi
 .seg b{display:block;margin:7px 2px 0;font-size:.92em;font-weight:700;letter-spacing:-.04em;line-height:1.25;white-space:nowrap}#se b i{font-style:normal;color:var(--gold)}.seg b>span,.sew b>span{display:inline-block}
 .sew button{display:flex;align-items:center;gap:13px;width:100%;min-height:72px;padding:8px 0;border:0;border-top:1px solid var(--ln);background:none;text-align:left}.sew .pc{flex:none;width:72px;background:var(--panel)}.sew button>.pc+span{flex:1}.sew b{display:block;font-size:1.12em;font-weight:700;letter-spacing:-.04em;line-height:1.2}.sew small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:2px;font-size:.84em!important}.sew mark{background:none;color:var(--gold);font-weight:600}
 /* Under "Drucken" a tap ticks the game, so several can be chosen (Jo, 2027-01-01) */
-#se .sew .hk{position:static;flex:none}.seg button{position:relative}#se .seg .hk{top:10px;right:10px;bottom:auto;opacity:0}#se .seg .ja .hk{opacity:1}#se.dr .seg .ja{border-color:var(--gold)}
+#se .sew .hk{position:static;flex:none}.seg button{position:relative}#se .seg .hk{top:10px;right:10px;bottom:auto;width:20px;height:20px;border-radius:6px}#se .seg .hk svg{width:13px;height:13px}#se.dr .seg .ja{border-color:var(--gold)}
+/* Under "Challenge" the games look like the tiles of that half: gold ground, no frame, cup (Jo, 2027-01-01). Their pictures take the gold in the block "Challenge" */
+#se .pc{position:relative}.ch #se .seg button{background:var(--chg);border-color:transparent}.ch #se .sew .pc{background:var(--bg);border:5px solid var(--chg);border-radius:13px;width:80px}#se .chc{right:-3px;top:-3px;width:20px;height:20px;box-shadow:0 0 0 2px var(--chg)}#se .chc svg{width:13px;height:13px}.ch #se .chc{display:grid}#se .sew .chc{right:-6px;top:-6px;width:18px;height:18px}#se .sew .chc svg{width:11px;height:11px}
 .se0{padding:34px 10px;text-align:center;color:var(--dim)}
 @media(min-width:700px) and (min-height:600px){#se{font-size:19px;--px:max(28px,calc((100vw - 50em)/2));--n:5}.seg{gap:14px}.sek{gap:28px}}
 @media(max-width:359px){#se{--px:14px}#seg{margin-left:.6em;font-size:.8em!important}#sez{font-size:.9em}.sek{gap:16px}}
@@ -344,7 +346,7 @@ html:not(.ch-i) #dmr #dmv{padding:0 6px 0 14px}html:not(.ch-i) #dmr .dmn{font-si
 @media(max-width:340px){.wa button{font-size:15px!important}.wa s{margin:0 11px}.kopf #dmv{padding:0 16px;gap:6px}.kopf #dmv small{font-size:11px}}
 /* Printing */
 #home .pic,#home .tile{transition:transform .12s ease-out,opacity .3s,border-color .3s,filter .3s}.drag #home .g .tile{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
-.dr :is(.pic,.pc){filter:invert(1) grayscale(1) contrast(1.12) brightness(1.04)}.lt .dr :is(.pic,.pc),.dr.hell .pic{filter:grayscale(1) contrast(1.12)}
+.dr :is(.pic,.pc){filter:invert(1) grayscale(1) contrast(1.12) brightness(1.04)}.lt .dr :is(.pic,.pc),.dr.hell :is(.pic,.pc){filter:grayscale(1) contrast(1.12)}
 .dr .tile.ja{border-color:var(--gold)!important}.dr .nu>:is(.pic,b,label,button){opacity:.34}
 /* games that can't be printed say so on their picture (Jo, 2026-12-28) */
 #home .nus{position:absolute;inset:10px 6px 48px;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}.nus i{font-style:normal;padding:6px 11px 7px;border-radius:99px;background:color-mix(in srgb,var(--tile) 71%,var(--tx));border:1px solid #4b4c50;color:var(--tx);transform:rotate(-6deg);font-size:13px;font-weight:500;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}.lt .nus i{background:color-mix(in srgb,var(--tile) 87%,var(--tx));border-color:#a3a5aa}.dr .nu .nus{opacity:1!important}@media(max-width:350px){.nus i{padding:4px 7px 5px;font-size:11px}}
@@ -526,7 +528,7 @@ html.hc .chr :is(i,b,u,small){color:#000}
 /* The tiles in the Challenge half (Jo's choice 5, 2026-12-29): ground in a dark tone of the main color, no frame, drawing only in the main color, cup at the top right, the star stays. The drawings use the colors of the theme by name, so they are only given other values here; no filter needed */
 .r{--chg:color-mix(in srgb,var(--main) 18%,var(--bg))}.r.lt{--chg:color-mix(in srgb,var(--main) 26%,var(--bg))}.r.hc{--chg:color-mix(in srgb,var(--main) 30%,var(--bg))}
 .ch #home .tile{position:relative;background:var(--chg)!important;border-color:transparent!important}.ch #home .rib{display:none}
-.ch #home .pic{--tx:var(--gold);--br:var(--gold);--not:var(--gold);--ok:var(--gold);--dim:color-mix(in srgb,var(--gold) 72%,var(--bg));--wa:color-mix(in srgb,var(--gold) 62%,var(--bg));--oc:color-mix(in srgb,var(--gold) 62%,var(--bg));--nox:color-mix(in srgb,var(--gold) 52%,var(--bg));--noc:color-mix(in srgb,var(--gold) 52%,var(--bg));--ln2:color-mix(in srgb,var(--gold) 50%,var(--bg));--ln:color-mix(in srgb,var(--gold) 24%,var(--bg));--no:color-mix(in srgb,var(--gold) 22%,var(--bg));--gd:color-mix(in srgb,var(--gold) 14%,var(--bg));--tile:color-mix(in srgb,var(--gold) 9%,var(--bg));--cell:color-mix(in srgb,var(--gold) 5%,var(--bg));--okt:var(--bg);--oct:var(--bg)}
+.ch :is(#home .pic,#se .pc){--tx:var(--gold);--br:var(--gold);--not:var(--gold);--ok:var(--gold);--dim:color-mix(in srgb,var(--gold) 72%,var(--bg));--wa:color-mix(in srgb,var(--gold) 62%,var(--bg));--oc:color-mix(in srgb,var(--gold) 62%,var(--bg));--nox:color-mix(in srgb,var(--gold) 52%,var(--bg));--noc:color-mix(in srgb,var(--gold) 52%,var(--bg));--ln2:color-mix(in srgb,var(--gold) 50%,var(--bg));--ln:color-mix(in srgb,var(--gold) 24%,var(--bg));--no:color-mix(in srgb,var(--gold) 22%,var(--bg));--gd:color-mix(in srgb,var(--gold) 14%,var(--bg));--tile:color-mix(in srgb,var(--gold) 9%,var(--bg));--cell:color-mix(in srgb,var(--gold) 5%,var(--bg));--okt:var(--bg);--oct:var(--bg)}
 .chc{position:absolute;z-index:2;right:7px;top:7px;display:none;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--main);color:var(--mt);box-shadow:0 0 0 3px var(--chg);pointer-events:none}.ch #home .chc{display:grid}.chc svg{width:20px;height:20px}@media(min-width:700px) and (orientation:portrait){.chc{width:22px;height:22px;right:3px;top:3px;box-shadow:0 0 0 2px var(--chg)}.chc svg{width:14px;height:14px}}
 .ch #home .tile.chn{opacity:.42}
 /* In a game: inviting instead of playing, waiting for the start, no pause and no hints */
@@ -1293,7 +1295,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2027-01-01.32';
+const APP_VER='2027-01-01.34';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -2051,7 +2053,7 @@ const SU=(()=>{
   // Opens a game with this variant chosen on its start screen, as if it had been chosen there. Not in the demo version, most variants are locked there
   function preset(g,i){const m=(CHL.modes[g]||[])[i];if(!m||DM.on())return;const k=m.replace(/^-/,''),p=PRE[g]+'-';if(g==='wordle'||g==='shiki')ls.set(p+'md',k);else ls.set(p+'cfg',JSON.stringify(Object.assign({sz:'mittel',lv:'mittel'},g==='schiffe'?(k=>({cnt:{6:0,5:1,4:1,3:2,2:2,1:2},size:8,auto:true,diff:k,ai:k,asst:true}))(Object.keys({Mittel:0})[0]):{},read(p+'cfg'),{md:k})))}
   const fit=()=>out.querySelectorAll('b>span').forEach(e=>{const s=e.style,z=()=>{const w=e.parentNode.clientWidth;return e.scrollWidth>w?w/e.scrollWidth*.98:1};s.fontSize=s.whiteSpace='';let k=z();if(k<.84&&/ /.test(e.textContent)){s.whiteSpace='normal';k=z()}if(k<1)s.fontSize=Math.max(.6,k)+'em'}); // a name too long for the tile gets smaller, or two lines
-  const tile=(g,v)=>'<button data-g="'+g+(v>=0?'" data-v="'+v:'')+'"><span class="pc">'+picOf(g)+'</span>';
+  const tile=(g,v)=>'<button data-g="'+g+(v>=0?'" data-v="'+v:'')+'"><span class="pc">'+picOf(g)+(!PR.on&&chal()?'<i class="chc">'+document.querySelector('.tile .chc').innerHTML+'</i>':'')+'</span>';
   function draw(){const all=KD.map(k=>k[1]).filter(has),w=fold(q.value.trim()).s.replace(/\s+/g,' '),on=!w&&(tun||bei);$('ser').hidden=!!w;$('sec').hidden=!q.value;$('sez').hidden=!on;
     box.querySelectorAll('.sek button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(b.dataset.r==='t'?tun:bei)));
     let L=all,h='';
@@ -2067,7 +2069,7 @@ const SU=(()=>{
   // A game that is known but not for printing is not simply "not found"
   const only=w=>{const g=PR.on&&KD.map(k=>k[1]).find(g=>!PR.can(g)&&hits(g,w).some(x=>x[0]<3));return g?$t('{name} gibt es nur zum Spielen.',{name:DKN.n(g)}):''};
   const edge=e=>e.classList.toggle('mr',e.scrollWidth-e.clientWidth-e.scrollLeft>6);
-  function open(){S=state();PR.say('');box.classList.toggle('dr',PR.on);$('seg').textContent='';tun=bei='';q.value='';$('ser').innerHTML=[['t',$t('Was du tust##Suche'),TUN],['b',$t('Bei dir##Suche'),BEI]].map(([r,t,L])=>'<div role="group" aria-label="'+t+'"><p>'+t+'</p><div class="sek">'+L.map(([v,n])=>'<button data-r="'+r+'" data-v="'+v+'" data-t="'+n+'">'+n+'</button>').join('')+'</div></div>').join('');
+  function open(){S=state();PR.say('');box.classList.toggle('dr',PR.on);box.classList.toggle('hell',$('home').classList.contains('hell'));$('seg').textContent='';tun=bei='';q.value='';$('ser').innerHTML=[['t',$t('Was du tust##Suche'),TUN],['b',$t('Bei dir##Suche'),BEI]].map(([r,t,L])=>'<div role="group" aria-label="'+t+'"><p>'+t+'</p><div class="sek">'+L.map(([v,n])=>'<button data-r="'+r+'" data-v="'+v+'" data-t="'+n+'">'+n+'</button>').join('')+'</div></div>').join('');
     box.hidden=false;$('home').inert=true;draw();box.querySelectorAll('.sek').forEach(e=>{edge(e);e.addEventListener('scroll',()=>edge(e),{passive:true})});out.focus({preventScroll:true});if(AND)history.pushState({dlg:1,se:1},'')}
   function close(key){if(box.hidden)return;q.blur();box.hidden=true;$('home').inert=false;if(!key&&history.state&&history.state.se)history.back();$('such').focus({preventScroll:true})}
   $('such').onclick=open;$('sex').onclick=()=>close();q.oninput=draw;
