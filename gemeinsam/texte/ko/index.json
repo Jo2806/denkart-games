@@ -414,5 +414,32 @@
  "Tippe auf einen Balken oder zieh die Zeit mit zwei Fingern auf.": "막대를 탭하거나 두 손가락으로 벌려 확대하세요.",
  "Alle Nutzer": "모든 사용자",
  "Verlauf zeigen": "추이 보기",
- "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "날짜별은 {a}부터, 시간별은 {b}부터 집계했어요."
+ "Je Tag gezählt seit {a}, nach Uhrzeit seit {b}": "날짜별은 {a}부터, 시간별은 {b}부터 집계했어요.",
+ "Spiel suchen": "게임 찾기",
+ "Name oder Spielvariante": "이름 또는 변형",
+ "Name oder Variante": "이름 또는 변형",
+ "Eingabe löschen": "입력 지우기",
+ "Fertig": "완료",
+ "Zurücksetzen": "초기화",
+ "Drehen##Suche": "돌리기",
+ "Verbinden##Suche": "잇기",
+ "Rechnen##Suche": "계산하기",
+ "Schieben##Suche": "옮기기",
+ "Setzen##Suche": "놓기",
+ "Eintragen##Suche": "채워 넣기",
+ "Steuern##Suche": "조종하기",
+ "Erraten##Suche": "알아맞히기",
+ "Angefangen##Suche": "진행 중",
+ "Nie gespielt##Suche": "안 해 본 게임",
+ "Länger her##Suche": "오래전",
+ "Was du tust##Suche": "놀이 방식",
+ "Bei dir##Suche": "내 기록",
+ "Heißt auch {name}": "다른 이름: {name}",
+ "Spielvariante {name}": "변형: {name}",
+ "Alle {n} Spiele": "게임 {n}개 전체",
+ "Kein Spiel gefunden. Versuche es mit einem kürzeren Wort.": "게임을 찾지 못했습니다. 더 짧은 단어로 찾아보세요.",
+ "Dazu passt gerade kein Spiel.": "지금은 맞는 게임이 없습니다.",
+ "{n} Treffer": {
+  "other": "결과 {n}개"
+ }
 }

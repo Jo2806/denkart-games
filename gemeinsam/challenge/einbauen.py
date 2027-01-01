@@ -48,6 +48,8 @@ sc, pj = sc + (H / 'profil.css').read_text() + (H / 'auslastung.css').read_text(
 # "Meine Statistik" over all games: the letters before the keys of every game, read out of its SX
 pj = (H / 'gesamt.js').read_text().replace('/*__SX__*/{}', json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':'))) + '  ' + (H / 'geraete.js').read_text() + '  ' + pj
 # The part of "Meine Geräte" that a game needs to send a solved puzzle at once
+_p = [re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES]
+assert len(set(_p)) == len(_p), ('two games share their keys', [x for x in _p if _p.count(x) > 1])  # as Auftrieb and Wasserstand did until 2027-01-01
 SXS = 'const SXP=' + json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':')) + ';\n'
 gj = re.sub(r'    // <only the start page>\n.*?(?:    // </only the start page>\n|\Z)', '', (H / 'geraete.js').read_text(), flags=re.S)
 gj = '  ' + SXS + '  ' + gj.replace('const GV=(()=>', '(()=>', 1) + (H / 'geraete-spiel.js').read_text()
@@ -76,6 +78,9 @@ for g in ['', *MODES]:
         f = R / g / f'{g}.html'
     s = f.read_text()
     code = js.replace('/*__SPIEL__*/', g).replace('/*__SERVER__*/', SERVER).replace('/*__MODI__*/{}', json.dumps(MODES, separators=(',', ':'))).replace('/*__NAMEN__*/{}', json.dumps(NAMES, ensure_ascii=False, separators=(',', ':')))
+    if not g:  # the search of the start page needs the keys of the variants, in the order of GI
+        code = code.replace('return{game:gameOn,', 'return{modes:MODES,game:gameOn,')
+        assert 'modes:MODES' in code
     code = code.replace('/*__CHEER__*/', 'const cheer=o=>DLG.cheer(o);' if g else CHEER)
     code = code.replace('  /*__STATISTIK__*/\n', '' if g else '  ' + sj).replace('  /*__PROFIL__*/\n', gj if g else '  ' + pj)
     s = put(s, CA, CB, css if g else css.replace(CB, sc + CB), lambda s: s.rindex('</style>', 0, s.index('<section id="start"') if g else s.index('<div class="wa"')))
