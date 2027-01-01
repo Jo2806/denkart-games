@@ -1478,5 +1478,9 @@
  "Krüge ganz füllen oder wegschütten": "満杯にするか、捨てるか",
  "Zwei Flüssigkeiten, die sich nie mischen": "決して混ざらない2つの液体",
  "Zuerst die Anleitung lesen": "先に遊び方を読む",
- "Der Countdown hält so lange an": "カウントダウンは止まります"
+ "Der Countdown hält so lange an": "カウントダウンは止まります",
+ "{n} eingeladen": {
+  "other": "招待{n}人"
+ },
+ "eingeladen": "招待済み"
 }
