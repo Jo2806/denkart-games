@@ -1258,7 +1258,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.outerHTML=IC(e.dataset.ic,+e
 </script>
 <script>
 {
-const APP_VER='2027-01-01.1';
+const APP_VER='2027-01-01.2';
 const $=i=>document.getElementById(i),root=$('r');
 // Shared settings, read by the games: dk-thm, dk-th and dk-hcd = theme and Dunkel or Hell, see gemeinsam/farbwelt/, dk-clk = "1" hides the clock, dk-zoom = "0" turns off the zoom in Groß and Mega, dk-lang = "en" English (missing: German), dk-nam = "ja" Japanese names of the games, dk-demo = "1" demo version, dk-hin = in how many games of each kind the "?" lights up ("0" = off, missing = 5), dk-hn-<prefix> = count of a game, see gemeinsam/hinweis/
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -2628,7 +2628,7 @@ var CHL=(()=>{const CUR="",SRV="https://challenge.logitopia.workers.dev",MODES={
   const xfit=k=>k.querySelectorAll(".x3t small,.x3t b,.x3t u,.xt span,.xq small,.xq b,.xp span,.xd span,.xl span,.xg b,.xo5 b,.xo5>span,.xh1 h1").forEach(b=>{b.style.fontSize="";for(let z=parseFloat(getComputedStyle(b).fontSize);b.scrollWidth>b.clientWidth&&z>9;)b.style.fontSize=(z-=.5)+"px"});
   // ---- "Meine Statistik" (Jo, 2026-12-30): all games together, opened from "Mein Profil"; leads on to the statistics of a game and of the challenges. From gemeinsam/challenge/gesamt.js ----
   // SXP = letters of every game before its keys, einbauen.py reads them out of SX in the games
-  const SXP={"sudoku":"sd-","bruecken":"hb-","tsunagi":"ts-","akari":"ar-","bitto":"bt-","denki":"sk-","gattai":"gt-","hanjie":"hj-","kagami":"kg-","kakurasu":"gw-","kakuro":"kk-","kazu":"zl-","keiro":"ke-","meirei":"mr-","michi":"mi-","paketto":"pk-","senro":"sn-","skyline":"sl-","schiffe":"sv-","wordle":"wq-","shiki":"sh-","slitherlink":"rw-","tentai":"tn-","to":"to-","suiso":"ws-","kaiten":"kt-","karamari":"km-","takuzu":"tk-","boheki":"vs-","kanjo":"dr-","naname":"nn-","fusen":"ws-"};
+  const SXP={"sudoku":"sd-","bruecken":"hb-","tsunagi":"ts-","akari":"ar-","bitto":"bt-","denki":"sk-","gattai":"gt-","hanjie":"hj-","kagami":"kg-","kakurasu":"gw-","kakuro":"kk-","kazu":"zl-","keiro":"ke-","meirei":"mr-","michi":"mi-","paketto":"pk-","senro":"sn-","skyline":"sl-","schiffe":"sv-","wordle":"wq-","shiki":"sh-","slitherlink":"rw-","tentai":"tn-","to":"to-","suiso":"ws-","kaiten":"kt-","karamari":"km-","takuzu":"tk-","boheki":"vs-","kanjo":"dr-","naname":"nn-","fusen":"fu-"};
   // Counts like view() in the games (STAT): records in <letters>stat (o = older, a = since then), and the counters <letters>n-..., the larger number counts. W = the last eight weeks
   // g, K0: reads other values than those of this device (preview of geraete.js)
   function played(g0,K0){const G=g0||(k=>ls.get(k)),ob=k=>{try{const o=JSON.parse(G(k));return o&&typeof o==="object"?o:{}}catch(e){return{}}},R={n:0,p:0,G:[],W:[]},wk=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)},w0=wk(Date.now()),wks={};let K=K0||[];if(!K0)try{K=Object.keys(localStorage)}catch(e){}

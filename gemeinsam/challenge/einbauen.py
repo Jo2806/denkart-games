@@ -50,6 +50,8 @@ pj = (H / 'gesamt.js').read_text().replace('/*__SX__*/{}', json.dumps({g: re.sea
 # The part of "Meine Geräte" that a game needs to send a solved puzzle at once
 SXS = 'const SXP=' + json.dumps({g: re.search(r'\bSX=\{p:"([a-z]+-)"', (R / g / f'{g}.html').read_text())[1] for g in MODES}, separators=(',', ':')) + ';\n'
 gj = re.sub(r'    // <only the start page>\n.*?(?:    // </only the start page>\n|\Z)', '', (H / 'geraete.js').read_text(), flags=re.S)
+_p = list(json.loads(SXS[SXS.index('{'):SXS.rindex('}') + 1]).values())
+assert len(set(_p)) == len(_p), 'two games keep their statistics under the same letters (p in SX): ' + str(sorted(x for x in _p if _p.count(x) > 1))
 gj = '  ' + SXS + '  ' + gj.replace('const GV=(()=>', '(()=>', 1) + (H / 'geraete-spiel.js').read_text()
 js = js.replace('/*__BILDER__*/\n', (H / 'bilder.js').read_text())
 # The picture with the fireworks: the games have it in their dialogs, the start page takes the same lines
