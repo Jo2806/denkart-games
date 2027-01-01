@@ -32,8 +32,8 @@ const rollN=(p,q)=>p.mode==="roll"?(((q.x-q.gx)+(q.y-q.gy))%4+4)%4:0;
 const MRG=.1,boardU=(p,W,m)=>W/(p.W+2*(m||MRG)+(p.mode==="summen"?.8:0)),boardH=(p,W,m)=>boardU(p,W,m)*(p.H+2*(m||MRG)+(p.mode==="summen"?.8:0));
 // The board. s: state, o: W width in px, done: solved, mini: small picture, gold: 0 = don't mark what is right, nr: numbers on the picture, hi: [cells] golden frame, arrow [x, y, direction]
 function boardSVG(p,s,o={}){const ps=tiles(p,s),sm=p.mode==="summen",m=o.mini?.14:MRG,W=o.W||260,u=boardU(p,W,m),H=boardH(p,W,m),X=x=>(x+m)*u,pic=hasPic(p.mode)?p.pic:"",id="zc"+(++CI),L=p.mode==="ring"?ZU.lines(p,s):0,mark=o.gold!==0||o.done;
-  const at=(x,y)=>ps.find(q=>x>=q.x&&x<q.x+q.w&&y>=q.y&&y<q.y+q.h),
-    fit=(q,x,y)=>{if(!mark)return false;const r=at(x,y);return o.done&&x>=0&&y>=0&&x<p.W&&y<p.H||!!r&&!rollN(p,r)&&!rollN(p,q)&&r.x-r.gx===q.x-q.gx&&r.y-r.gy===q.y-q.gy},
+  const // The tiles grow together only when the picture is done; before, that looked like a broken grid (Jo, 2027-01-01)
+    fit=(q,x,y)=>!!o.done&&x>=0&&y>=0&&x<p.W&&y<p.H,
     // a long side that fits only in part: close the joint cell by cell
     patch=(q,x0,y0,x1,y1,J)=>{let r="";const R=(x,y,w,h)=>r+='<rect x="'+wf(x)+'" y="'+wf(y)+'" width="'+wf(w)+'" height="'+wf(h)+'"/>',g=.03*u,a=.16*u;if(q.h>1)for(let i=0;i<q.h;i++){const y=X(q.y+i)+(i?-.3:g),h=u-(i&&i<q.h-1?0:g)+.3;if(!J[0]&&fit(q,q.x+q.w,q.y+i))R(x1-a,y,a+g+.3,h);if(!J[2]&&fit(q,q.x-1,q.y+i))R(x0-g-.3,y,a+g,h)}
       if(q.w>1)for(let i=0;i<q.w;i++){const x=X(q.x+i)+(i?-.3:g),w=u-(i&&i<q.w-1?0:g)+.3;if(!J[1]&&fit(q,q.x+i,q.y+q.h))R(x,y1-a,w,a+g+.3);if(!J[3]&&fit(q,q.x+i,q.y-1))R(x,y0-g-.3,w,a+g)}return r};
@@ -44,7 +44,7 @@ function boardSVG(p,s,o={}){const ps=tiles(p,s),sm=p.mode==="summen",m=o.mini?.1
     const x0=X(q.x)+(J[2]?-.3:g),y0=X(q.y)+(J[3]?-.3:g),x1=X(q.x+q.w)-(J[0]?-.3:g),y1=X(q.y+q.h)-(J[1]?-.3:g),c=(a,d)=>J[a]||J[d]?0:r,tr=c(0,3),br=c(0,1),bl=c(2,1),tl=c(2,3),
       D="M"+wf(x0+tl)+" "+wf(y0)+"H"+wf(x1-tr)+"Q"+wf(x1)+" "+wf(y0)+" "+wf(x1)+" "+wf(y0+tr)+"V"+wf(y1-br)+"Q"+wf(x1)+" "+wf(y1)+" "+wf(x1-br)+" "+wf(y1)+"H"+wf(x0+bl)+"Q"+wf(x0)+" "+wf(y1)+" "+wf(x0)+" "+wf(y1-bl)+"V"+wf(y0+tl)+"Q"+wf(x0)+" "+wf(y0)+" "+wf(x0+tl)+" "+wf(y0)+"Z",cx=X(q.x+q.w/2),cy=X(q.y+q.h/2);
     let h="";
-    if(pic){df+='<clipPath id="'+id+"c"+q.k+'"><path d="'+D+'"/>'+patch(q,x0,y0,x1,y1,J)+"</clipPath>";const n=rollN(p,q);h='<g clip-path="url(#'+id+"c"+q.k+')">'+use(X(q.x-q.gx),X(q.y-q.gy),n?"rotate("+n*90+" "+wf(cx)+" "+wf(cy)+") ":"")+"</g>";
+    if(pic){df+='<clipPath id="'+id+"c"+q.k+'"><path d="'+D+'"/>'+patch(q,x0,y0,x1,y1,J)+"</clipPath>";const n=rollN(p,q);h='<g clip-path="url(#'+id+"c"+q.k+')">'+use(X(q.x-q.gx),X(q.y-q.gy),n?"rotate("+n*90+" "+wf(cx)+" "+wf(cy)+") ":"")+"</g>";if(mark&&!o.done&&!n&&q.x===q.gx&&q.y===q.gy)h+='<path d="'+D+'" fill="none" stroke="var(--gold)" stroke-width="'+wf(u*(o.mini?.045:.026))+'"/>';
       if(o.nr&&!o.done&&!x){const n=p.ps?q.k+1:q.t,f=u*.25,w=f*(n>9?1.5:1.05);h+='<rect x="'+wf(X(q.x)+u*.08)+'" y="'+wf(X(q.y)+u*.08)+'" width="'+wf(w)+'" height="'+wf(f*1.14)+'" rx="'+wf(u*.07)+'" fill="#1b1c1e" opacity=".78"/><text data-fix x="'+wf(X(q.x)+u*.08+w/2)+'" y="'+wf(X(q.y)+u*.08+f*.93)+'" font-size="'+wf(f)+'" fill="#fff">'+n+"</text>"}}
     else{const gold=mark&&(q.gx>=0?q.x===q.gx&&q.y===q.gy:o.done);h='<path d="'+D+'" fill="var(--zu-'+(gold?"g":"f")+')" stroke="var(--'+(gold?"gold":"zu-s")+')" stroke-width="'+wf(u*(o.mini?.035:.022))+'"/>';
       if(p.mode==="ring"){if(q.t!=="o"){const C=L.C[L.id[q.c]],col=!mark?"zu-w":C.loop&&!L.done?"zu-m":C.w.length>1?"gold":"zu-w",A=d=>[[1,0],[0,1],[-1,0],[0,-1]][d],[a,d]=[...q.t].map(Number),[ax,ay]=A(a),[bx,by]=A(d),e=.5*u;
