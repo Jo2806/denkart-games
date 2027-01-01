@@ -2,7 +2,6 @@
  "<b>Eisenspäne:</b> Dieses Plättchen bleibt leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>쇳가루:</b> 이 타일은 비어 있습니다. 나를 위한 메모일 뿐 정답에는 상관없습니다.",
  "<b>Geschafft:</b> Alle Magnete liegen richtig. Leere Plättchen musst du dafür nicht markieren.": "<b>완성:</b> 모든 자석이 제자리에 놓이면 끝입니다. 빈 타일은 표시하지 않아도 됩니다.",
  "<b>Grüne Zahl:</b> So viele Pole sind in der Zeile oder Spalte. Trotzdem können sie noch am falschen Platz sein.": "<b>초록색 숫자:</b> 그 줄의 극 개수가 맞습니다. 그래도 자리가 틀렸을 수 있습니다.",
- "<b>Prüfen</b> umrahmt rot, was nicht stimmt. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>검사</b>는 틀린 곳에 빨간 테두리를 두릅니다. 모든 숫자가 맞는데 아직 맞지 않는 곳이 있으면 버튼이 {gold}으로 바뀝니다.",
  "<b>Rote Zahl:</b> Sie stimmt nicht, meist sind es zu viele Pole.": "<b>빨간 숫자:</b> 수가 맞지 않습니다. 대개 극이 너무 많은 경우입니다.",
  "<b>Roter Kreis:</b> Hier berühren sich zwei gleiche Pole.": "<b>빨간 원:</b> 여기서 같은 극끼리 맞닿아 있습니다.",
  "<b>Schraubenmutter:</b> Es gibt sie nur in „Eisen“. Sie wird grün, wenn genau ein Pol sie berührt, und rot bei mehreren.": "<b>너트:</b> ‘쇠’에만 나옵니다. 정확히 한 극이 닿으면 초록색, 여러 극이 닿으면 빨간색이 됩니다.",
@@ -27,7 +26,6 @@
  "Gleiche Pole berühren sich nie: Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "같은 극은 절대 맞닿지 않습니다. 플러스의 바로 위, 아래, 옆에는 플러스가 올 수 없고 마이너스도 마찬가지입니다. 대각선은 괜찮습니다.",
  "Gleiche Pole dürfen sich auch über Eck nicht berühren.": "같은 극은 모서리로도 맞닿을 수 없습니다.",
  "In der Mitte sitzt kein Pol, tippe auf ein Ende": "가운데에는 극이 없습니다. 한쪽 끝을 누르세요",
- "In „Ladung“ heißt schwer: Es sind weniger Plättchen von Anfang an entschieden.": "‘전하’에서 어려움은 처음부터 정해진 타일이 더 적다는 뜻입니다.",
  "Jede Schraubenmutter wird von genau einem Pol berührt, oben, unten, links oder rechts. Plus oder Minus ist egal.": "너트마다 위, 아래, 왼쪽, 오른쪽 가운데 정확히 한 극이 닿습니다. 플러스든 마이너스든 상관없습니다.",
  "Jede Zeile und Spalte hat nur eine Zahl: die Pluspole minus die Minuspole. Bei +2 sind es zwei Pluspole mehr, bei 0 gleich viele. Einige Plättchen sind von Anfang an entschieden.": "가로줄과 세로줄마다 숫자가 하나뿐입니다. 플러스극의 수에서 마이너스극의 수를 뺀 값입니다. +2이면 플러스극이 두 개 더 많고, 0이면 개수가 같습니다. 일부 타일은 처음부터 정해져 있습니다.",
  "Jeder Magnet hat einen Pluspol und einen Minuspol, je einen an jedem Ende.": "모든 자석에는 양 끝에 플러스극과 마이너스극이 하나씩 있습니다.",
@@ -52,5 +50,15 @@
  "Wähle unten „Leer“, um dir Plättchen zu merken, die leer bleiben.": "아래에서 ‘비움’을 고르면 비워 둘 타일을 표시할 수 있습니다.",
  "{n} Plättchen stimmen nicht": {
   "other": "타일 {n}개가 틀렸습니다"
- }
+ },
+ "Magnet": "자석",
+ "Magnet merken": "자석 표시하기",
+ "Wenn noch offen ist, wo Plus und Minus sitzen": "플러스와 마이너스의 자리를 아직 모를 때",
+ "Wähle unten „Magnet“, wenn du nur weißt, dass auf einem Plättchen ein Magnet liegt.": "타일에 자석이 있다는 것만 알 때는 아래에서 ‘자석’을 고르세요.",
+ "Ein Tipp legt einen grauen Magneten darauf. Seine Richtung ist noch offen.": "한 번 누르면 회색 자석이 놓입니다. 방향은 아직 정해지지 않았습니다.",
+ "Weißt du später, wo Plus sitzt, wähle „Plus“ und tippe auf dieses Ende.": "나중에 플러스의 자리를 알게 되면 ‘플러스’를 고르고 그쪽 끝을 누르세요.",
+ "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>회색 자석:</b> 여기에 자석이 있지만 방향은 아직 정해지지 않았습니다. 퍼즐을 풀려면 플러스나 마이너스로 방향을 정하세요.",
+ "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>가운데 점:</b> 이 자석은 처음부터 올바르게 놓여 있으며 바꿀 수 없습니다.",
+ "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>검사</b>는 틀린 곳에 빨간 테두리를 두릅니다. 비워 둘 타일에 놓은 회색 자석도 표시합니다. 모든 숫자가 맞는데 아직 맞지 않는 곳이 있으면 버튼이 {gold}으로 바뀝니다.",
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "단계가 쉬울수록 처음부터 올바르게 놓인 자석이 많습니다."
 }

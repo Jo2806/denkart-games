@@ -2,7 +2,6 @@
  "<b>Eisenspäne:</b> Dieses Plättchen bleibt leer. Das merkst du dir nur, für die Lösung zählt es nicht.": "<b>Limaille de fer :</b> Cette tuile reste vide. C’est juste une note pour toi, elle ne compte pas dans la solution.",
  "<b>Geschafft:</b> Alle Magnete liegen richtig. Leere Plättchen musst du dafür nicht markieren.": "<b>Réussi :</b> Tous les aimants sont bien placés. Tu n’as pas besoin de marquer les tuiles vides.",
  "<b>Grüne Zahl:</b> So viele Pole sind in der Zeile oder Spalte. Trotzdem können sie noch am falschen Platz sein.": "<b>Nombre vert :</b> Il y a autant de pôles dans la ligne ou la colonne. Ils peuvent pourtant être à la mauvaise place.",
- "<b>Prüfen</b> umrahmt rot, was nicht stimmt. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Vérifier</b> encadre en rouge ce qui est faux. La touche passe en {gold} quand tous les nombres sont atteints mais que quelque chose ne va pas encore.",
  "<b>Rote Zahl:</b> Sie stimmt nicht, meist sind es zu viele Pole.": "<b>Nombre rouge :</b> Il ne correspond pas, le plus souvent parce qu’il y a trop de pôles.",
  "<b>Roter Kreis:</b> Hier berühren sich zwei gleiche Pole.": "<b>Cercle rouge :</b> Deux pôles identiques se touchent ici.",
  "<b>Schraubenmutter:</b> Es gibt sie nur in „Eisen“. Sie wird grün, wenn genau ein Pol sie berührt, und rot bei mehreren.": "<b>Écrou :</b> Il n’existe que dans « Fer ». Il devient vert quand un seul pôle le touche, et rouge s’il y en a plusieurs.",
@@ -27,7 +26,6 @@
  "Gleiche Pole berühren sich nie: Plus liegt nie direkt neben, über oder unter Plus, Minus nie neben, über oder unter Minus. Über Eck ist es erlaubt.": "Les pôles identiques ne se touchent jamais : un plus n’est jamais juste à côté, au-dessus ou au-dessous d’un plus, ni un moins d’un moins. En diagonale, c’est permis.",
  "Gleiche Pole dürfen sich auch über Eck nicht berühren.": "Les pôles identiques ne peuvent pas non plus se toucher par un coin.",
  "In der Mitte sitzt kein Pol, tippe auf ein Ende": "Il n’y a pas de pôle au milieu, touche une extrémité",
- "In „Ladung“ heißt schwer: Es sind weniger Plättchen von Anfang an entschieden.": "Dans « Charge », difficile veut dire que moins de tuiles sont décidées dès le départ.",
  "Jede Schraubenmutter wird von genau einem Pol berührt, oben, unten, links oder rechts. Plus oder Minus ist egal.": "Chaque écrou est touché par un seul pôle, en haut, en bas, à gauche ou à droite. Plus ou moins, peu importe.",
  "Jede Zeile und Spalte hat nur eine Zahl: die Pluspole minus die Minuspole. Bei +2 sind es zwei Pluspole mehr, bei 0 gleich viele. Einige Plättchen sind von Anfang an entschieden.": "Chaque ligne et chaque colonne n’a qu’un nombre : les pôles plus moins les pôles moins. Avec +2, il y a deux pôles plus de plus ; avec 0, autant des deux. Certaines tuiles sont décidées dès le départ.",
  "Jeder Magnet hat einen Pluspol und einen Minuspol, je einen an jedem Ende.": "Chaque aimant a un pôle plus et un pôle moins, un à chaque extrémité.",
@@ -53,5 +51,15 @@
  "{n} Plättchen stimmen nicht": {
   "one": "{n} tuile est fausse",
   "other": "{n} tuiles sont fausses"
- }
+ },
+ "Magnet": "Aimant",
+ "Magnet merken": "Noter un aimant",
+ "Wenn noch offen ist, wo Plus und Minus sitzen": "Quand la place du plus et du moins est encore ouverte",
+ "Wähle unten „Magnet“, wenn du nur weißt, dass auf einem Plättchen ein Magnet liegt.": "Choisis « Aimant » en bas quand tu sais seulement qu’une tuile porte un aimant.",
+ "Ein Tipp legt einen grauen Magneten darauf. Seine Richtung ist noch offen.": "Un appui y pose un aimant gris. Son sens est encore ouvert.",
+ "Weißt du später, wo Plus sitzt, wähle „Plus“ und tippe auf dieses Ende.": "Quand tu sais où va le plus, choisis « Plus » et touche cette extrémité.",
+ "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>Aimant gris :</b> Il y a un aimant ici, mais son sens est encore ouvert. Pour résoudre la grille, fixe-le avec plus ou moins.",
+ "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>Point au milieu :</b> Cet aimant est juste dès le départ et ne peut pas être modifié.",
+ "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Vérifier</b> encadre en rouge ce qui est faux, y compris les aimants gris sur des tuiles qui restent vides. La touche passe en {gold} quand tous les nombres sont atteints mais que quelque chose ne va pas encore.",
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "Plus le niveau est facile, plus il y a d’aimants déjà bien placés dès le départ."
 }
