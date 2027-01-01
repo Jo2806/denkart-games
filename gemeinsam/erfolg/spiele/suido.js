@@ -9,7 +9,7 @@ const duck=(X,Y,s,lean,a)=>{const x=E.x;if(s<=0)return;x.save();x.globalAlpha=a;
   x.fillStyle="#1b1c1e";x.beginPath();x.arc(.33,-.74,.052,0,PI2);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(.35,-.76,.019,0,PI2);x.fill();
   x.fillStyle="rgba(255,255,255,.5)";x.beginPath();x.ellipse(.1,-.82,.09,.045,-.6,0,PI2);x.fill();x.restore()};
 const make=()=>{const x=E.x,u=CS,f=map(E.B.querySelector("svg")),B0=box(E.B.querySelector("svg")),pd=padOf(P),X=c=>f((G.P[c][0]+pd)*CS,(G.P[c][1]+pd)*CS),{D}=WW.order(P,G),far=Math.max(...D.values()),ms=Math.max(45,Math.min(130,2300/far)),T0=260,at=c=>T0+D.get(c)*ms,T=at([...D].find(([,d])=>d===far)[0])+350,L=WW.look(P,G,rotOf(st)),wa=[E.css("--c-wa"),E.css("--c-wb")];
-  const S=q("svg.kt .tl").map(e=>{const c=+e.dataset.c,all=s=>[...e.querySelectorAll(s)];return{c,t:at(c),w:all(".wa,.wf"),l:all(".wl"),b:all(".bw").map(e=>W(e)),n:all(".ba text").map(e=>W(e)),p:X(c)}});
+  const S=q("svg.kt .tl").map(e=>{const c=+e.dataset.c,all=s=>[...e.querySelectorAll(s)];return{c,t:at(c),w:all(".wa,.wf,.ou"),l:all(".wl"),b:all(".bw").map(e=>W(e)),n:all(".ba text,.tt").map(e=>W(e)),p:X(c)}});
   // The largest basin that is not right at the upper edge, so the duck has room
   let big=-1,bv=-1;P.num.forEach((n,c)=>{if(!n)return;const v=L.v[c+"/0"]+(G.P[c][1]>1?1000:0)-Math.abs(G.P[c][0]-G.W/2);if(v>bv){bv=v;big=c}});
   const[dx,dy]=X(big),s=Math.min(B0.w*.34,Math.max(u*1.35,64)),cx=Math.max(B0.x+s*.72,Math.min(B0.x+B0.w-s*.85,dx)),col=wa[P.src.length>1?P.bc[big]:0];
