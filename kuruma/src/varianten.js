@@ -36,6 +36,8 @@ const P_=(d,a)=>'<path d="'+d+'" '+a+"/>",RR=(x,y,w,h,r,a)=>'<rect x="'+f3(x)+'"
 const mixC=(a,n,b)=>"color-mix(in srgb,"+a+" "+n+"%,"+b+")";
 // Look "Rundlich" (Jo, 2027-01-01): flat colours, soft round shapes, no seams. Outline of a car of half length h and half width w, front on the right
 const hull=(h,w)=>`M${f3(-h+.2)} ${-w}H${f3(h-.3)}Q${f3(h)} ${f3(-w+.01)} ${f3(h)} -.08V.08Q${f3(h)} ${f3(w-.01)} ${f3(h-.3)} ${w}H${f3(-h+.2)}Q${f3(-h)} ${w} ${f3(-h)} ${f3(w-.2)}V${f3(-w+.2)}Q${f3(-h)} ${-w} ${f3(-h+.2)} ${-w}Z`;
+// Golden glow on the ground around the car that has to get out (Jo, 2027-01-01). Stacked outlines instead of a blur filter: sharp and quick on the iPhone
+const SHINE=v=>{const h=v.L/2-.09,c=hc()?"#ffc400":lt()?"#e8a800":"#ffcf5e";return[.33,.29,.25,.21,.17,.13,.09,.05,.015].map((d,i)=>RR(-h-d,-.355-d,2*h+2*d,.71+2*d,.2+d,'fill="'+c+'" opacity="'+[.033,.038,.066,.105,.152,.204,.257,.303,.299][i]+'"')).join("")};
 // One car, front to the right, its middle at 0,0. v.k: kind (limousine, cabriolet, pick-up; longer ones are lorries and buses)
 function car(v,c,o){const h=v.L/2-.09,w=.355,m=o.mini,C=v.gold?"var(--gk)":c,big=v.L>2,H=hc(),ink=H?"#111":"#14161a",gl='fill="'+ink+'"',st=H?'stroke="#000" stroke-width="'+(m?.05:.03)+'"':"";let s="";
  if(!m)s+=P_(hull(h+.01,.37),'fill="var(--shd)" opacity="'+(lt()?.2:.38)+'" transform="translate('+f3(o.sx*.035)+" "+f3(o.sy*.035)+')"');
@@ -109,12 +111,12 @@ function boardSVG(p,st,opt){opt=opt||{};const w=view(p),g=w.g,hex=p.hex,K=g.K,m=
   // Vehicles. The outer group is moved while dragging (see shift())
   const pk=opt.pick!=null&&opt.pick>=0?w.T[opt.pick].v:[],hi=opt.hin!=null&&opt.hin>=0?w.T[opt.hin].v:[];
   const chv=(c,a)=>P_("M-.3 -.16L-.14 0L-.3 .16M-.07 -.16L.09 0L-.07 .16",'fill="none" stroke="'+c+'" stroke-width="'+a+'" stroke-linecap="round" stroke-linejoin="round"'),one=m=>chv("#0c0d0e",m?.17:.13)+chv("#fff",m?.1:.065);
-  let cars="",marks="";p.v.forEach((v,i)=>{if(!S[i].length&&opt.show!==i&&(!opt.won||S.some(C=>C.includes(w.ex[i][0]))))return;const[x,y]=Q[i],a=ang(v.d),rad=a*Math.PI/180,c=TONE[v.t],a0=A(v.d),o={mini:m,id,sx:Math.cos(rad)+Math.sin(rad),sy:Math.cos(rad)-Math.sin(rad)};let e='<g class="cr'+(v.gold?" au":"")+'" data-i="'+i+'" transform="translate('+f3(x)+" "+f3(y)+')"><g transform="rotate('+f3(a)+')">'+(v.roll?scooter(c,o):car(v,c,o))+(v.one?one(m):"");
+  let cars="",golds="",marks="";p.v.forEach((v,i)=>{if(!S[i].length&&opt.show!==i&&(!opt.won||S.some(C=>C.includes(w.ex[i][0]))))return;const[x,y]=Q[i],a=ang(v.d),rad=a*Math.PI/180,c=TONE[v.t],a0=A(v.d),o={mini:m,id,sx:Math.cos(rad)+Math.sin(rad),sy:Math.cos(rad)-Math.sin(rad)};let e='<g class="cr'+(v.gold?" au":"")+'" data-i="'+i+'" transform="translate('+f3(x)+" "+f3(y)+')"><g transform="rotate('+f3(a)+')">'+(v.gold?SHINE(v):"")+(v.roll?scooter(c,o):car(v,c,o))+(v.one?one(m):"");
     if(pk.includes(i)||hi.includes(i)){const lx=v.L/2,ly=.47;e+='<rect class="'+(pk.includes(i)?"pk":"hnt")+'" x="'+(-lx+.02)+'" y="'+(-ly+.02)+'" width="'+(2*lx-.04)+'" height="'+(2*ly-.04)+'" rx=".16"/>'}e+="</g>";
     const fu=opt.fuel?opt.fuel[i]:v.fuel,tx=v.pair!=null?"AB"[v.pair]:fu!=null?fu:null;
     if(tx!=null){const b=v.L>2?.3:.17,bx=-a0[0]*b,by=-a0[1]*b,z=fu===0;e+=EL(bx,by,.215,.215,'fill="'+(hc()?"#fff":"#17181b")+'" stroke="'+(v.gold?"var(--gk)":z?"#8d8b86":c)+'" stroke-width="'+(m?.06:.035)+'"')+'<text x="'+f3(bx)+'" y="'+f3(by+(m?.13:.097))+'" font-size="'+(m?.36:.27)+'" fill="'+(hc()?"#000":z?"#8d8b86":"#f1ede4")+'">'+tx+"</text>"}
     if(v.roll&&!m)for(let d=0;d<4;d++){const[dx,dy]=A(d);e+=P_(`M${f3(dx*.42-dy*.055)} ${f3(dy*.42+dx*.055)}L${f3(dx*.475)} ${f3(dy*.475)}L${f3(dx*.42+dy*.055)} ${f3(dy*.42-dx*.055)}`,'fill="none" stroke="'+c+'" stroke-width=".03" stroke-linecap="round" stroke-linejoin="round"')}
-    cars+=e+"</g>"});
+    v.gold?golds+=e+"</g>":cars+=e+"</g>"});cars=golds+cars; // the golden cars first: their glow lies below the others
   // Barrier: red and white, opened by 68 degrees
   if(p.plate)for(const e of ex)cars+=at(e,(op?'<g transform="rotate(-68 .6 -.5)">':"<g>")+RR(.555,-.5,.1,1,.04,'fill="#e9e6df" stroke="#14161a" stroke-width=".015"')+[0,1,2].map(i=>RR(.555,-.42+i*.34,.1,.17,0,'fill="#c9564b"')).join("")+"</g>"+EL(.605,-.52,.1,.1,'fill="#5b5d64" stroke="#14161a" stroke-width=".02"'));
   // Where the chosen vehicle can go: a dot in every free cell, an arrow in the last one
