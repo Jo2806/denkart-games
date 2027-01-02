@@ -290,7 +290,8 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 #start #demo{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) scale(var(--ds,1))}
 #start .mdt{flex:1;min-width:0}
 #start #mdn{display:block;font-size:min(22px,5.2vw);font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--gold)}
-#start #mdd{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--s-sub)}
+/* A short description keeps the room of two lines and stands in the middle of it, so the card is as high as with the others (Jo, 2027-01-02) */
+#start #mdd{display:block;min-height:2.6em;align-content:center;-webkit-box-pack:center;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--s-sub)}
 #start .chg{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:7px 7px 7px 12px;border:1px solid var(--s-m);border-radius:99px;background:var(--s-m);color:var(--s-mx);font-size:14px;letter-spacing:-.01em;font-weight:600;line-height:1.2;white-space:nowrap}
 #start .chv{flex:none;width:16px;height:16px;transition:transform .2s}#start #md.open .chv{transform:rotate(180deg)}#start .mdt .chg.chg::before{background-color:currentColor}
 #start .bbd{padding:0 20px var(--s-pb)}
@@ -303,6 +304,10 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 #start .len::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--gold);opacity:.6}#start .len:first-child::after{left:50%}#start .len:last-child::after{right:50%}
 #start .len::before{content:"";position:absolute;z-index:1;left:50%;top:6px;width:10px;height:10px;margin-left:-5px;box-sizing:border-box;border-radius:50%;background:var(--s-cd);border:2px solid var(--gold)}
 #start .len.on::before{top:0;width:22px;height:22px;margin-left:-11px;background:var(--s-m);box-shadow:0 0 0 4px var(--s-cd)}
+/* Tagesrätsel: its box lies over the options, which stay there unseen and keep their room, so title, card and buttons stand where they stand with the other
+   game types (Jo, 2027-01-02). In Schiffe the options are two parts instead of #opt */
+#start .bbd{position:relative}#start #dly:not([hidden]){position:absolute;left:0;right:0;top:0;bottom:var(--s-pb);display:flex;flex-direction:column;justify-content:center;margin:0;padding:0;padding-left:inherit;padding-right:inherit}
+#start #dly:not([hidden])~[hidden]{display:block!important;visibility:hidden}
 /* Round buttons on the edge of the card. "Neues Spiel" and "Weiterspielen" share one row (Jo, 2026-12-24), the line below "Weiterspielen"
    always keeps its place, so nothing moves with and without a saved game */
 #start #two{position:relative;z-index:2;flex:.5 0 calc(var(--s-rd) + 43px);display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:calc(var(--s-rd)/-2)}#start #ct{order:2}
@@ -319,7 +324,7 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 #start.f2{--s-tt:50px;--s-tg:14px;--s-bw:78px;--s-lg:9px;--s-lp:7px;--s-pt:26px;--s-rd:56px;--s-pb:40px}#start.f2 #md{padding-top:12px}
 #start.f3::before,#start.f4::before{flex-basis:calc(6px + var(--s-dn))}/* where even f4 is too high (Schiffe on 320 x 568) the shift gives way first, so the band stays in sight */#start.f4::before{flex-shrink:1;min-height:6px}
 #start.f3{--s-tt:40px;--s-tg:10px;--s-bw:64px;--s-lg:7px;--s-lp:5px;--s-lb:12px;--s-pt:25px;--s-rd:50px;--s-pb:34px}#start.f3 h1{padding-top:10px}#start.f3 #md{padding-top:10px}#start.f3 .chg{margin-top:6px;padding:4px 6px 4px 11px;font-size:13.5px}#start.f3 #mdn{font-size:min(20px,5.3vw)}#start.f3 #mdd{margin-top:2px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start.f3 #two{flex-basis:calc(var(--s-rd) + 40px)}#start.f3 #two .main::before{margin-bottom:5px}
-#start.f4{--s-tg:8px;--s-bw:54px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
+#start.f4{--s-tg:8px;--s-bw:54px;--s-lg:4px;--s-lp:3px;--s-pt:23px;--s-rd:44px;--s-pb:29px}#start.f4 h1 .l2{display:none}#start.f4 #md{padding-top:8px}#start.f4 #mdd{min-height:0;-webkit-line-clamp:1}#start.f4 .len{font-size:14px}#start.f4 #two{flex-basis:calc(var(--s-rd) + 38px)}#start.f4 #two .main{font-size:14.5px}#start.f4 #two .main::before{margin-bottom:4px;box-shadow:0 0 0 5px var(--bg)}
 /* The gold button and the gap beside the fan both need their room on narrow phones */
 @media(max-width:400px){#start .chg,#start.f3 .chg{padding-left:10px;padding-right:6px;font-size:13px}}
 @media(max-width:389px) and (min-width:375px){#start{--s-gp:15px;--s-in:23px}#start .chg,#start.f3 .chg{padding-left:9px;padding-right:5px;gap:3px}#start #mdn{letter-spacing:-.03em}}
@@ -1689,7 +1694,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-02.5";
+const APP_VER="2027-01-02.6";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
