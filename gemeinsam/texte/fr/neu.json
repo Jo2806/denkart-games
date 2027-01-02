@@ -1,6 +1,8 @@
 {
  "Tagesrätsel springt nicht mehr": "L’énigme du jour ne saute plus",
  "Wählst du das Tagesrätsel, bleiben Überschrift, Auswahl und Knöpfe jetzt an ihrem Platz, wie bei den anderen Spielvarianten.": "Quand tu choisis l’énigme du jour, le titre, la sélection et les boutons restent à leur place, comme pour les autres variantes.",
+ "Zurück mit einem Tipp": "Retour en un geste",
+ "Auf dem Startbildschirm jedes Spiels steht oben links jetzt ein Pfeil. Er führt zurück ins Hauptmenü, zu „Spiele“ oder „Challenge“, je nachdem, woher du kommst.": "L’écran d’accueil de chaque jeu a maintenant une flèche en haut à gauche. Elle te ramène au menu principal, à « Jeux » ou « Défi », selon l’endroit d’où tu viens.",
  "Hinweis auf die Anleitung pulsiert": "Le rappel du mode d’emploi pulse",
  "Klappt neben dem Fragezeichen das Wort „Anleitung“ auf, pulsiert es jetzt ein paarmal und bleibt länger stehen. So fällt es besser auf.": "Quand les mots « Mode d’emploi » se déplient à côté du point d’interrogation, ils pulsent maintenant quelques fois et restent plus longtemps. On les remarque mieux.",
  "Hier ist die Anleitung": "Le mode d’emploi est ici",
@@ -994,5 +996,7 @@
  "Neue Taste „Magnet“": "Nouvelle touche « Aimant »",
  "Damit merkst du dir, dass auf einem Plättchen ein Magnet liegt, auch wenn seine Richtung noch offen ist. „Prüfen“ prüft das mit.": "Elle sert à noter qu’une tuile porte un aimant, même si son sens est encore ouvert. « Vérifier » en tient compte aussi.",
  "Magnete: leichter und mit neuer Taste": "Aimants : plus facile et avec une nouvelle touche",
- "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "Quelques aimants sont maintenant bien placés dès le départ, surtout en « Facile ». Avec la touche « Aimant », tu notes les tuiles qui portent un aimant dont le sens est encore ouvert."
+ "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "Quelques aimants sont maintenant bien placés dès le départ, surtout en « Facile ». Avec la touche « Aimant », tu notes les tuiles qui portent un aimant dont le sens est encore ouvert.",
+ "Rechenregel bleibt sichtbar": "La règle reste visible",
+ "Fließt Wasser durch eine Gabel, steht ÷2 oder ÷3 jetzt klein daneben. So siehst du die Liter und die Regel zugleich.": "Quand l’eau traverse une fourche, ÷2 ou ÷3 reste maintenant affiché à côté, en petit. Tu vois ainsi les litres et la règle en même temps."
 }

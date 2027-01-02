@@ -1,6 +1,8 @@
 {
  "Tagesrätsel springt nicht mehr": "Daily puzzle no longer jumps",
  "Wählst du das Tagesrätsel, bleiben Überschrift, Auswahl und Knöpfe jetzt an ihrem Platz, wie bei den anderen Spielvarianten.": "When you choose the daily puzzle, the title, the selection and the buttons now stay in place, as with the other variants.",
+ "Zurück mit einem Tipp": "Back with one tap",
+ "Auf dem Startbildschirm jedes Spiels steht oben links jetzt ein Pfeil. Er führt zurück ins Hauptmenü, zu „Spiele“ oder „Challenge“, je nachdem, woher du kommst.": "The start screen of every game now has an arrow at the top left. It takes you back to the main menu, to “Games” or “Challenge”, depending on where you came from.",
  "Hinweis auf die Anleitung pulsiert": "The pointer to the instructions pulses",
  "Klappt neben dem Fragezeichen das Wort „Anleitung“ auf, pulsiert es jetzt ein paarmal und bleibt länger stehen. So fällt es besser auf.": "When the words “How to play” unfold next to the question mark, they now pulse a few times and stay longer, so they are easier to notice.",
  "Hier ist die Anleitung": "Here is how to play",
@@ -994,5 +996,7 @@
  "Neue Taste „Magnet“": "New key “Magnet”",
  "Damit merkst du dir, dass auf einem Plättchen ein Magnet liegt, auch wenn seine Richtung noch offen ist. „Prüfen“ prüft das mit.": "Use it to note that a tile holds a magnet, even if its direction is still open. “Check” checks these too.",
  "Magnete: leichter und mit neuer Taste": "Magnets: easier and with a new key",
- "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "Some magnets are now right from the start, especially many in “Easy”. With the key “Magnet” you note tiles that hold a magnet whose direction is still open."
+ "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "Some magnets are now right from the start, especially many in “Easy”. With the key “Magnet” you note tiles that hold a magnet whose direction is still open.",
+ "Rechenregel bleibt sichtbar": "The rule stays in view",
+ "Fließt Wasser durch eine Gabel, steht ÷2 oder ÷3 jetzt klein daneben. So siehst du die Liter und die Regel zugleich.": "When water flows through a fork, ÷2 or ÷3 now stays beside it in small type. So you see the liters and the rule at the same time."
 }
