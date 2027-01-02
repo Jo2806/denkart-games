@@ -1820,6 +1820,8 @@ function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6
 let cfg={md:"classic",sz:"mittel",lv:"mittel",au:true};try{const c=JSON.parse(ls.get("zl-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}
 if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
 const saveCfg=()=>ls.set("zl-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!ZL_SEEN){cfg.sz="klein";cfg.lv="leicht";saveCfg()}
 const fmt=ms=>{const t=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day ----

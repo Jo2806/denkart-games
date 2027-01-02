@@ -2491,6 +2491,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports={has,MIX,mixOk,see
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("hb-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("hb-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!HB_SEEN){cfg.sz="klein";cfg.lv="leicht";saveCfg()}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day; same block as in Slitherlink ----
 // The order is fixed and separate from GRP, so new types don't change earlier days
 const DTYPES=["classic","felsen","ring","frage","drei","schiffe","diag","nebel","netze","gross","bojen","kreuz","etagen","maut","baum"];

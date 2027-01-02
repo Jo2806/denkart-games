@@ -2015,6 +2015,8 @@ function dia(l,s,col){s=s||12;col=col||"currentColor";const p="6,1 11,6 6,11 1,6
 let cfg={md:"classic",sz:"mittel",lv:"mittel",cf:true,an:true,ha:true,hz:true,au:false,lp:true};try{const c=JSON.parse(ls.get("sd-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}
 if(!MD[cfg.md])cfg.md="classic";if(!szOk(cfg.md,cfg.sz))cfg.sz="mittel";
 const saveCfg=()=>ls.set("sd-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!SD_SEEN){cfg.sz="klein";cfg.lv="leicht";saveCfg()}
 // ---- Tagesrätsel: one puzzle per day (the same for everyone), the game type changes every day; same block as in Slitherlink ----
 // The order is fixed and separate from GRP, so new types don't change earlier days
 const DTYPES=["classic","killer","diag","jigsaw","windoku"];

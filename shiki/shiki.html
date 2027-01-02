@@ -1738,6 +1738,8 @@ const MIX={doppelflunker:["zwei","flunker"],hinterhalt:["hinter","ultra"]},has=(
 const GRP=[[$t("Original"),["classic","tag"]],[$t("Streng"),["streng","ultra"]],[$t("Mehr und schneller"),["zwei","vier","zeit"]],[$t("Andere Hinweise"),["groesser","nebel","zaehlen"]],[$t("Andere Gleichungen"),["beide","klammer","quadrat"]],[$t("Mit Tricks"),["flunker","hinter"]],[$t("Ganz anders"),["letzte","rueck"]],[$t("Extrem"),["doppelflunker","hinterhalt"]]],MDK=GRP.flatMap(g=>g[1]);
 // Kind of equation of a type, and the shortest length it needs
 const LEN=[5,6,7,8,9,10],kind=(m=gMd)=>["beide","klammer","quadrat"].includes(m)?m:"std",minLen=m=>({beide:7,klammer:9,quadrat:6})[m]||5,cfgN=()=>{const n=+ls.get("sh-len");return Math.max(LEN.includes(n)?n:8,minLen(cfgMd))};
+// The very first visit starts with Klassisch and Klein (Jo, 2027-01-02), later the last choice counts. 6 characters are the upper end of Klein, as in the demo version
+if(!SH_SEEN)ls.set("sh-len",6);
 let N=8,cfgMd=MD[ls.get("sh-md")]?ls.get("sh-md"):"classic";MAX=+ls.get("sh-max")||6;N=cfgN();
 let gMd="classic",secret="",secs=[],rows,cur,pos,over,t0,tEnd,pzAt=0,dead=new Set(),cands=null,tg=null,zs=null,xk=new Set(),hints=0,day="",lh=[];
 const K=()=>has("zwei")?2:gMd==="vier"?4:1;

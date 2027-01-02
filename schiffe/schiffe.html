@@ -2382,6 +2382,8 @@ function loadCfg(){try{const c=JSON.parse(ls.get("sv-cfg"));
   return JSON.parse(JSON.stringify(DEF))}
 let cfg=loadCfg();
 const saveCfg=()=>ls.set("sv-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!SV_SEEN){cfg.sz="klein";cfg.cnt=Object.assign({},SZ.klein.cnt);cfg.diff=cfg.ai=AIS[0];saveCfg()}
 const fleetOf=cnt=>SIZES.flatMap(L=>Array(cnt[L]).fill(L));
 // Field size for a fleet: the smallest field that fits the longest ship and is at most about one third filled with ships
 // Unbekannte Flotte: the ships are drawn at random, only their number of cells and the longest length come from the game size

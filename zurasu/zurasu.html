@@ -1837,6 +1837,8 @@ const dArg=k=>[dType(k),"mittel","mittel",dHash("zu-daily-"+k)];
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel"};try{const c=JSON.parse(ls.get("zu-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("zu-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!ZU_SEEN){cfg.sz="klein";cfg.lv="leicht";saveCfg()}
 // Kurztext (d) bzw. Regel (r) einer Spielvariante
 const mdTx=(k,f)=>MD[k][f];
 $("mdc").textContent=$t("{n} Spielvarianten",{n:GRP.reduce((n,g)=>n+g[1].length,0)});
