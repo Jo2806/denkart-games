@@ -297,6 +297,8 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 #start::before{content:"";flex:1.8 0 calc(10px + var(--s-dn))}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
+/* Back to the start page (Jo, 2027-01-02): a round button at the top left, as high and as low as the bar on the right. start.js puts it in and keeps it clear of the title */
+#start .zb0{position:absolute;left:20px;top:14px;z-index:2;display:flex;align-items:center;justify-content:center;box-sizing:content-box;width:var(--s-ih,44px);height:var(--s-ih,44px);border-radius:50%;background:var(--panel);border:1px solid var(--gold);color:var(--gold);-webkit-tap-highlight-color:transparent}#start .zb0::before{content:"";position:absolute;inset:-5px}#start .zb0:active{transform:scale(.92)}#start .zb0 svg{width:11px;height:18px;margin-right:3px}
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1{width:max-content}#start h1 .l1{display:block;white-space:nowrap}
 /* nowrap: under a short name (Tō) the wordmark fits exactly, some Android browsers then broke it after the drawn o (Jo, 2026-12-27) */
@@ -352,20 +354,22 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 /* The gold button and the gap beside the fan both need their room on narrow phones */
 @media(max-width:400px){#start .chg,#start.f3 .chg{padding-left:10px;padding-right:6px;font-size:13px}}
 @media(max-width:389px) and (min-width:375px){#start{--s-gp:15px;--s-in:23px}#start .chg,#start.f3 .chg{padding-left:9px;padding-right:5px;gap:3px}#start #mdn{letter-spacing:-.03em}}
-@media(max-width:374px){#start{--s-in:4px;--s-fx:78px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:14px;padding-left:12px;padding-right:8px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
+@media(max-width:374px){#start{--s-in:4px;--s-fx:78px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start .zb0{left:14px}#start #md{gap:14px;padding-left:12px;padding-right:8px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
+/* On the narrowest phones the unfolded pointer to the help needs the place of the arrow for a few seconds */
+#start .zb0{transition:opacity .3s}@media(max-width:350px){#start:has(#hp0.hn-o) .zb0{opacity:0;pointer-events:none}}
 /* Hell and Kontrast */
 html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
 html.lt #start .fan{--s-fl:#c9cad1}html.lt #start .sbx,html.lt #start .fcd{box-shadow:0 0 0 1px var(--s-fl),.03em 0 .1em rgba(20,22,30,.16)}html.lt #start .fcd>*,html.hc #start .fcd>*{filter:none}html.lt #start .len{box-shadow:none}
-html.lt #start .blk,html.lt #start .stt{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.lt #start .blk,html.lt #start .stt,html.lt #start .zb0{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff;--s-cd:#fff;--s-ed:#000;--s-bo:2px;--s-rb:2px solid}
-html.hc #start .stt,html.hc #start .chg{border:2px solid #000}html.hc #start .sbx,html.hc #start .fcd{box-shadow:0 0 0 2px #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
+html.hc #start .stt,html.hc #start .zb0,html.hc #start .chg{border:2px solid #000}html.hc #start .sbx,html.hc #start .fcd{box-shadow:0 0 0 2px #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
 html.hc #start #ct:not([hidden])+#go::before{border:2px solid #000}html.hc #start #two .main{border:0}
 html.hc #start #ct small,html.hc .len small{opacity:1}
 /* Tablet in landscape (Jo, 2026-12-30): title at the top left, below it the fan large and free, on the right the card and the buttons, the band across the
    full width. The fan stays inside #md, so a tap on it opens the list; it is only drawn on the left. Its size comes from the room beside the card and
    between title and band (cqw, cqh: the page can be zoomed, so vw and vh, the first line, are only for browsers without them) */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
-#start{--s-in:0px;container-type:size;max-width:1280px;padding:88px 40px var(--s-end)}#start .stt{right:40px;top:20px}
+#start{--s-in:0px;container-type:size;max-width:1280px;padding:88px 40px var(--s-end)}#start .stt{right:40px;top:20px}#start .zb0{left:40px;top:20px}
 #start::before,#start #two{flex-grow:1}#start .blk,#start #two{box-sizing:border-box;width:clamp(440px,45%,520px);margin-left:auto}
 #start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1,#start.f4 h1{position:absolute;left:40px;top:calc(16px + var(--s-dn));margin:0;padding:0;font-size:min(104px,9.4vw)}#start.f4 h1 .l2{display:flex}
 #start .fan{position:absolute;left:40px;top:calc(130px + var(--s-dn));bottom:calc(var(--bd-c) + var(--bd-n)*1.25 + var(--bd-m)*1.5 + 58px - var(--s-dn));margin:auto 0;font-size:min(320px,23vw,calc((100vh - 364px)/1.42));font-size:min(320px,calc((100cqw - clamp(440px,45cqw,520px) - 32px)/2),calc((100cqh - 224px)/1.42))}
@@ -1661,7 +1665,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-02.5";
+const APP_VER="2027-01-02.7";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -2762,13 +2766,25 @@ const draw=()=>{const P=typeof pvSvg==="function"?pvSvg:typeof kPv==="function"?
   const n=[...A.slice(i+1),...A.slice(0,i)].filter(k=>k!=="daily"&&k!=="tag").slice(0,2);
   f.querySelectorAll(".fcd").forEach(c=>c.remove());b.insertAdjacentHTML("beforebegin",'<span class="fcd c2">'+P(n[1])+'</span><span class="fcd c1">'+P(n[0])+"</span>")};
 new MutationObserver(draw).observe($("mdn"),{childList:true});Promise.resolve().then(draw)}
+// The round arrow at the top left (Jo, 2027-01-02): back to the start page, which shows the half one came from by itself (Spiele or Challenge, ch-mode).
+// A link like the pearl "Hauptmenü", so the band takes care of the installed app
+{const a=document.createElement("a");a.className="zb0";a.id="zb0";a.href="../";a.draggable=false;a.setAttribute("aria-label",$t("Zur Startseite"));
+a.innerHTML='<svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8 2 9l7.2 7.2"/></svg>';$("start").prepend(a)}
 // In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
 // as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
-function barLow(){if(!document.documentElement.classList.contains("gt"))return;
-  const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
+function barLow(){const a=$("zb0");if(a)zbFit();if(document.documentElement.classList.contains("gt"))barDown();if(a)a.style.top=$("start").querySelector(".stt").style.top}
+// Where the title stands beside the bar (low screens), it would lie under the arrow: then bar and arrow get smaller and move up, and the title goes down
+// into the gap above the card as far as it has to. The card never moves
+function zbFit(){const s=$("start"),q=s.querySelector(".stt"),a=$("zb0"),h1=s.querySelector("h1"),r=document.createRange();h1.style.translate=a.style.visibility="";r.selectNodeContents(h1.querySelector(".l1"));
+  const over=()=>{a.style.top=q.style.top;const t=r.getBoundingClientRect(),b=a.getBoundingClientRect(),z=b.width/a.offsetWidth||1;return(b.bottom-t.top-t.height*.13)/z+5};
+  let o=over();for(const[w,h,i,y]of[[42,42,26,6],[40,40,25,4],[38,38,24,2]]){if(o<=0)return;if(s.style.getPropertyValue("--s-ih")>h+"px"){s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px")}q.style.top=y+"px";o=over()}
+  if(o>0){const c=s.querySelector(".blk").getBoundingClientRect(),l=[...h1.children].filter(e=>e.offsetWidth).pop().getBoundingClientRect(),z=c.width/s.querySelector(".blk").offsetWidth||1;h1.style.translate="0 "+Math.max(0,Math.min(o,(c.top-l.bottom)/z-4)).toFixed(1)+"px";
+  // no room at all (320 x 454, where the page scrolls): then only the pearl leads back
+  if(over()>4)a.style.visibility="hidden"}}
+function barDown(){const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
     r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=q.getBoundingClientRect(),
     // the page begins 12px below the status bar; .13: free room above the capitals in the line
-    free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
+    free=(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
 // Shows the start screen (html.sr) when the page is read, the fonts are there (0.6 s at most) and everything has its place.
 // In the installed app on iPhone and iPad a game uses the screen down to its lower edge (viewport-fit=cover), the start page doesn't. iOS makes that
