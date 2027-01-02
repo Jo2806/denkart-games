@@ -19,6 +19,10 @@ new MutationObserver(draw).observe($("mdn"),{childList:true});Promise.resolve().
 // A link like the pearl "Hauptmenü", so the band takes care of the installed app
 {const a=document.createElement("a");a.className="zb0";a.id="zb0";a.href="../";a.draggable=false;a.setAttribute("aria-label",$t("Zur Startseite"));
 a.innerHTML='<svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8 2 9l7.2 7.2"/></svg>';$("start").prepend(a)}
+// Where the buttons at the top right end, always as if the word "Anleitung" were folded (gemeinsam/hinweis/). Otherwise a type chosen while the word is there made the
+// title small for no reason (Jo, 2027-01-02). "?" is as wide as its neighbour; offsetTop knows nothing of the shift upwards
+function sttBox(){const s=$("start"),q=s.querySelector(".stt"),b=q.getBoundingClientRect(),z=b.width/q.offsetWidth||1;
+  return{left:b.left+$("hp0").getBoundingClientRect().width-$("st0").getBoundingClientRect().width,bottom:s.getBoundingClientRect().top+(q.offsetTop+q.offsetHeight)*z}}
 // In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
 // as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
 function barLow(){const a=$("zb0");if(a)zbFit();if(document.documentElement.classList.contains("gt"))barDown();if(a)a.style.top=$("start").querySelector(".stt").style.top}
@@ -31,7 +35,7 @@ function zbFit(){const s=$("start"),q=s.querySelector(".stt"),a=$("zb0"),h1=s.qu
   // no room at all (320 x 454, where the page scrolls): then only the pearl leads back
   if(over()>4)a.style.visibility="hidden"}}
 function barDown(){const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
-    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=q.getBoundingClientRect(),
+    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=sttBox(),
     // the page begins 12px below the status bar; .13: free room above the capitals in the line
     free=(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
