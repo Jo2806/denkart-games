@@ -1666,8 +1666,8 @@ function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelecto
   y=t.top+t.height*.13-(parseFloat(getComputedStyle(s).scrollPaddingTop)||0)*q.getBoundingClientRect().height/q.offsetHeight;
   for(const[w,h,i,o]of[[44,44,26,0],[42,42,26,6],[40,40,25,2],[38,38,24,2]]){
     s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px");q.style.top=o?o+"px":"";
-    const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return ttSize(1)}
-  ttSize((q.getBoundingClientRect().left-8-t.left)/t.width)}
+    const b=sttBox();if(b.bottom+4<=y||b.left-6>=t.right)return ttSize(1)}
+  ttSize((sttBox().left-8-t.left)/t.width)}
 // The title is laid out large and only drawn smaller, in the size of the wordmark on the start page (.logo there), so neither the buttons nor the card move (Jo, 2026-12-27).
 // On a tablet in landscape it stands alone on the left half and gets 60 % of its layout size, always well clear of the card.
 function ttSize(max){const h1=$("start").querySelector("h1"),wide=matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches,W=innerWidth,H=innerHeight,
@@ -2479,11 +2479,15 @@ const draw=()=>{const P=typeof pvSvg==="function"?pvSvg:typeof kPv==="function"?
   const n=[...A.slice(i+1),...A.slice(0,i)].filter(k=>k!=="daily"&&k!=="tag").slice(0,2);
   f.querySelectorAll(".fcd").forEach(c=>c.remove());b.insertAdjacentHTML("beforebegin",'<span class="fcd c2">'+P(n[1])+'</span><span class="fcd c1">'+P(n[0])+"</span>")};
 new MutationObserver(draw).observe($("mdn"),{childList:true});Promise.resolve().then(draw)}
+// Where the buttons at the top right end, always as if the word "Anleitung" were folded (gemeinsam/hinweis/). Otherwise a type chosen while the word is there made the
+// title small for no reason (Jo, 2027-01-02). "?" is as wide as its neighbour; offsetTop knows nothing of the shift upwards
+function sttBox(){const s=$("start"),q=s.querySelector(".stt"),b=q.getBoundingClientRect(),z=b.width/q.offsetWidth||1;
+  return{left:b.left+$("hp0").getBoundingClientRect().width-$("st0").getBoundingClientRect().width,bottom:s.getBoundingClientRect().top+(q.offsetTop+q.offsetHeight)*z}}
 // In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
 // as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
 function barLow(){if(!document.documentElement.classList.contains("gt"))return;
   const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
-    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=q.getBoundingClientRect(),
+    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=sttBox(),
     // the page begins 12px below the status bar; .13: free room above the capitals in the line
     free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}

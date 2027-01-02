@@ -468,6 +468,8 @@ html.hc #start #ct small,html.hc .len small{opacity:1}
 /* Update banner in the installed app on iPhone and iPad (Jo, 2027-01-01): below the zone that iOS darkens and softens, on the bar of the game screen; otherwise its upper edge looks faded */
 html.gt #upd{top:calc(var(--sat) + 34px)}html.gt .zm #upd{top:calc(var(--sat) + 24px)}
 /* ---- End of the start screen ---- */
+/* The long name of the daily puzzle keeps to one line, so the card does not move (Jo, 2027-01-02) */
+#start #mdn span{font-size:.72em;letter-spacing:-.03em;white-space:nowrap}
 /* ---- Help (Jo, 2026-12-26): from gemeinsam/hilfe/, put in by einbauen.py. Do not change it here ---- */
 :is(#mb,#hm .hbox).hf{display:flex;flex-direction:column;height:100%;max-height:820px;padding:0;overflow:hidden;text-align:left}
 :is(#mb,#hm .hbox).hf .hh{flex:none;margin:0;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}:is(#mb,#hm .hbox).hf .hh h2{font-size:22px;font-weight:700;letter-spacing:-.01em}:is(#mb,#hm .hbox).hf .hx{flex:none;width:44px;height:44px}
@@ -1795,7 +1797,7 @@ function showStart(){if(inC())return CHL.home();$("modal").hidden=true;$("game")
 function updCont(){const s=loadSt(),b=$("ct");b.hidden=!s;$("go").className=s?"main ghost":"main";$("go").textContent=typeof CHL!=="undefined"&&CHL.mode?$t("Zur Challenge einladen"):$t("Neues Spiel");
   if(s)b.innerHTML=$t("Weiterspielen")+"<small>"+(s.md&&s.md!=="classic"?MD[s.md].n+" · ":"")+$t("{n} Zeichen",{n:s.N})+" · "+(s.md==="zeit"?$t("{t} übrig",{t:fmt(Math.max(0,ZT+s.zs.bon-(s.hb-s.t0)))}):(s.md&&s.md!=="classic"?"":$t("Versuch {n}/{MAX}",{n:(s.rows.length+1),MAX:s.MAX})+" · ")+fmt(s.hb-s.t0))+"</small>"}
 $("mdc").textContent=$t("{n} Spielvarianten",{n:GRP.reduce((n,g)=>n+g[1].length,0)});
-function mdUI(){$("mdn").textContent=MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";N=cfgN();[...lens.children].forEach(c=>{const n=+c.textContent;c.disabled=n<minLen(cfgMd);c.classList.toggle("on",n===N)});$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?$t("Versuche: {LAST} vorgegeben, 1 frei",{LAST}):$t("Versuche")}
+function mdUI(){$("mdn").innerHTML=cfgMd==="tag"?"<span>"+MD[cfgMd].n+"</span>":MD[cfgMd].n;$("mdd").textContent=MD[cfgMd].d;const f=cfgMd==="letzte";N=cfgN();[...lens.children].forEach(c=>{const n=+c.textContent;c.disabled=n<minLen(cfgMd);c.classList.toggle("on",n===N)});$("tries").classList.toggle("off",f);[...$("tries").children].forEach(b=>b.disabled=f);$("trl").textContent=f?$t("Versuche: {LAST} vorgegeben, 1 frei",{LAST}):$t("Versuche")}
 // Auswahlliste: öffnet über dem Feld, rechts je Spielvariante ein kleines Beispiel. Breite wie der unterste Knopf (volle Breite), nicht wie das schmalere Feld
 function mdOpen(){const f=$("md"),q=f.getBoundingClientRect(),q2=$("two").getBoundingClientRect(),r={left:q2.left/Z,top:q.top/Z,width:q2.width/Z},l=$("mdl"),b=$("mdb"),u=$("mdu");
   u.innerHTML=GRP.map(([t,ks])=>'<div class="mdg" role="group" aria-label="'+t+'"><div class="mgh" aria-hidden="true">'+t+'</div><div class="mgc">'+ks.map(k=>'<button class="mo'+(k===cfgMd?" on":"")+'" role="option" aria-selected="'+(k===cfgMd)+'" data-m="'+k+'"><span class="tx"><b>'+MD[k].n+"</b><small>"+MD[k].d+"</small></span>"+miniSVG(k)+"</button>").join("")+"</div></div>").join("");
@@ -1991,8 +1993,8 @@ function fitTop(){const s=$("start"),q=s.querySelector(".stt"),h1=s.querySelecto
   y=t.top+t.height*.13-(parseFloat(getComputedStyle(s).scrollPaddingTop)||0)*q.getBoundingClientRect().height/q.offsetHeight;
   for(const[w,h,i,o]of[[44,44,26,0],[42,42,26,6],[40,40,25,2],[38,38,24,2]]){
     s.style.setProperty("--s-ib",w+"px");s.style.setProperty("--s-ih",h+"px");s.style.setProperty("--s-ii",i+"px");q.style.top=o?o+"px":"";
-    const b=q.getBoundingClientRect();if(b.bottom+4<=y||b.left-6>=t.right)return ttSize(1)}
-  ttSize((q.getBoundingClientRect().left-8-t.left)/t.width)}
+    const b=sttBox();if(b.bottom+4<=y||b.left-6>=t.right)return ttSize(1)}
+  ttSize((sttBox().left-8-t.left)/t.width)}
 // The title is laid out large and only drawn smaller, in the size of the wordmark on the start page (.logo there), so neither the buttons nor the card move (Jo, 2026-12-27).
 // On a tablet in landscape it stands alone on the left half and gets 60 % of its layout size, always well clear of the card.
 function ttSize(max){const h1=$("start").querySelector("h1"),wide=matchMedia("(orientation:landscape) and (min-width:900px) and (min-height:600px)").matches,W=innerWidth,H=innerHeight,
@@ -2869,11 +2871,15 @@ const draw=()=>{const P=typeof pvSvg==="function"?pvSvg:typeof kPv==="function"?
   const n=[...A.slice(i+1),...A.slice(0,i)].filter(k=>k!=="daily"&&k!=="tag").slice(0,2);
   f.querySelectorAll(".fcd").forEach(c=>c.remove());b.insertAdjacentHTML("beforebegin",'<span class="fcd c2">'+P(n[1])+'</span><span class="fcd c1">'+P(n[0])+"</span>")};
 new MutationObserver(draw).observe($("mdn"),{childList:true});Promise.resolve().then(draw)}
+// Where the buttons at the top right end, always as if the word "Anleitung" were folded (gemeinsam/hinweis/). Otherwise a type chosen while the word is there made the
+// title small for no reason (Jo, 2027-01-02). "?" is as wide as its neighbour; offsetTop knows nothing of the shift upwards
+function sttBox(){const s=$("start"),q=s.querySelector(".stt"),b=q.getBoundingClientRect(),z=b.width/q.offsetWidth||1;
+  return{left:b.left+$("hp0").getBoundingClientRect().width-$("st0").getBoundingClientRect().width,bottom:s.getBoundingClientRect().top+(q.offsetTop+q.offsetHeight)*z}}
 // In the installed app on iPhone and iPad (html.gt) iOS softens everything up to about 30px below the status bar, so the buttons start as low there
 // as the bar on the game screen (Jo, 2026-12-27). Nothing else moves: they only use the free room above the title as it is drawn, and never go up.
 function barLow(){if(!document.documentElement.classList.contains("gt"))return;
   const s=$("start"),q=s.querySelector(".stt"),z=q.getBoundingClientRect().width/q.offsetWidth||1,low=document.body.classList.contains("zm")?24:innerHeight<=700?22:32,
-    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=q.getBoundingClientRect(),
+    r=document.createRange();r.selectNodeContents(s.querySelector("h1 .l1"));const t=r.getBoundingClientRect(),b=sttBox(),
     // the page begins 12px below the status bar; .13: free room above the capitals in the line
     free=b.left-6*z>=t.right?1e4:(t.top+t.height*.13-b.bottom)/z-6;
   const y=q.offsetTop,n=Math.min(low-12,y+Math.floor(free));if(n>y)q.style.top=n+"px"}
