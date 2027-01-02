@@ -81,7 +81,7 @@
  "Kommt Wasser an, zeigt die Gabel, wie viele Liter in jeden Arm fließen.": "물이 오면 갈림길에 각 방향으로 몇 리터가 흐르는지 나옵니다.",
  "<b>÷2, Gabel:</b> Das Wasser teilt sich in zwei gleiche Teile.": "<b>÷2, 갈림길:</b> 물이 똑같이 둘로 나뉩니다.",
  "<b>÷3, Kreuzung:</b> Das Wasser teilt sich in drei gleiche Teile.": "<b>÷3, 교차로:</b> 물이 똑같이 셋으로 나뉩니다.",
- "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin.": "<b>갈림길의 숫자:</b> 각 방향으로 이만큼의 리터가 흐릅니다. 작은 화살표가 어디로 가는지 보여 줍니다.",
+ "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin. Die Regel steht klein daneben.": "<b>갈림길의 숫자:</b> 각 방향으로 이만큼의 리터가 흐릅니다. 작은 화살표가 어디로 가는지 보여 줍니다. 규칙은 옆에 작게 남아 있습니다.",
  "<b>×2, Pumpe:</b> Sie verdoppelt das Wasser.": "<b>×2, 펌프:</b> 물을 두 배로 만듭니다.",
  "Schon hier entscheiden die Zahlen, aber nur etwa bei jedem dritten Rohr. Den Rest verraten der Rand und die Nachbarn.": "여기서도 숫자가 결정하지만 세 개 중 하나 정도뿐입니다. 나머지는 가장자리와 이웃을 보면 알 수 있습니다.",
  "Bei fast der Hälfte der Rohre musst du rechnen: Welche Menge kann hier überhaupt ankommen?": "관의 거의 절반은 계산해야 합니다. 여기에 얼마만큼의 물이 올 수 있을까요?",
