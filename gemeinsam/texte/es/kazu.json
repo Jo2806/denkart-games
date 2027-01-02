@@ -108,5 +108,8 @@
  "Zielzahl": "Objetivo",
  "Weiter": "Siguiente",
  "{n} Z.": "{n} obj.",
- "Ziel##Zahl": "Objetivo"
+ "Ziel##Zahl": "Objetivo",
+ "<b>Nah herankommen:</b> Suche zwei Zahlen, die malgenommen fast das Ziel ergeben. Den Rest schaffst du mit Plus oder Minus.": "<b>Acércate:</b> Busca dos números que multiplicados den casi el objetivo. El resto lo consigues con más o menos.",
+ "<b>Vom Ziel zurückrechnen:</b> Ist das Ziel 84 und hast du eine 7, brauchst du aus den anderen Zahlen nur noch eine 12.": "<b>Calcula desde el objetivo:</b> Si el objetivo es 84 y tienes un 7, solo necesitas un 12 con los demás números.",
+ "<b>Kleine Helfer bauen:</b> Fehlt dir nur 1 oder 2? 9 − 8 ergibt 1, und 6 : 3 ergibt 2.": "<b>Crea pequeñas ayudas:</b> ¿Te falta solo 1 o 2? 9 − 8 da 1 y 6 : 3 da 2."
 }

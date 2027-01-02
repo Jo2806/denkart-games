@@ -63,5 +63,8 @@
  "/18 fertige Zahlen": "/18 完成した数字",
  "Die Zeit läuft trotzdem.": "時間はそのまま進みます。",
  "Mittel · 9×9 ·": "中・9×9・",
- "Uhr anzeigen": "時計を表示"
+ "Uhr anzeigen": "時計を表示",
+ "<b>Volle Inseln zuerst:</b> Eine 8 hat in alle vier Richtungen doppelte Brücken. Genauso eine 6 mit drei Nachbarn und eine 4 mit zwei.": "<b>いっぱいの島から：</b>8は4方向すべてに二重の橋がかかります。隣の島が3つの6や、2つの4も同じです。",
+ "<b>Fast volle Inseln:</b> Eine 7 mit vier Nachbarn hat in jede Richtung mindestens eine Brücke. Genauso eine 5 mit drei Nachbarn und eine 3 mit zwei.": "<b>ほぼいっぱいの島：</b>隣の島が4つの7は、どの方向にも少なくとも1本の橋があります。隣が3つの5や、2つの3も同じです。",
+ "<b>Nichts abschneiden:</b> Verbinde zwei Einser nie miteinander und zwei Zweier nie doppelt. Sonst kommst du von dort nicht mehr weg.": "<b>切り離さない：</b>1どうしをつないだり、2どうしを二重の橋でつないだりしてはいけません。ほかの島へ行けなくなります。"
 }

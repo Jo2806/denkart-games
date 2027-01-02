@@ -75,5 +75,8 @@
  "In Bewegung": "動きがある",
  "Andere Netze": "ネットワークが違う",
  "Kreuz setzen": "バツ印をつける",
- "{n} Waben": "{n}マス"
+ "{n} Waben": "{n}マス",
+ "<b>Nur ein Feld dazwischen:</b> Liegt zwischen einem Virus und einem Computer nur ein einziges freies Feld, muss dort eine Firewall stehen.": "<b>間が1マスだけ：</b>ウイルスとコンピューターの間に空きマスが1つしかなければ、そこに必ず防火壁を置きます。",
+ "<b>Engstellen suchen:</b> Zwischen Schränken und am Rand gibt es schmale Durchgänge. Dort hält eine Firewall oft mehrere Wege auf einmal auf.": "<b>狭い通り道を探す：</b>ラックの間や端には狭い通り道があります。そこに防火壁を1つ置くと、いくつもの道を一度にふさげることがよくあります。",
+ "<b>Verbindung prüfen:</b> Gibt es zwischen zwei Computern nur noch einen Weg, darf dort keine Firewall stehen.": "<b>つながりを確かめる：</b>2台のコンピューターの間に道が1本しか残っていなければ、そこに防火壁は置けません。"
 }

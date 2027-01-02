@@ -76,5 +76,8 @@
  "In Bewegung": "In motion",
  "Andere Netze": "Other networks",
  "Kreuz setzen": "Place a cross",
- "{n} Waben": "{n} hexagons"
+ "{n} Waben": "{n} hexagons",
+ "<b>Nur ein Feld dazwischen:</b> Liegt zwischen einem Virus und einem Computer nur ein einziges freies Feld, muss dort eine Firewall stehen.": "<b>Only one cell between:</b> If there is just a single free cell between a virus and a computer, a firewall must go there.",
+ "<b>Engstellen suchen:</b> Zwischen Schränken und am Rand gibt es schmale Durchgänge. Dort hält eine Firewall oft mehrere Wege auf einmal auf.": "<b>Look for bottlenecks:</b> There are narrow passages between racks and along the edge. One firewall there often blocks several ways at once.",
+ "<b>Verbindung prüfen:</b> Gibt es zwischen zwei Computern nur noch einen Weg, darf dort keine Firewall stehen.": "<b>Check the connection:</b> If there is only one way left between two computers, no firewall may go there."
 }

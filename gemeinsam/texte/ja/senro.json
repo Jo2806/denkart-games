@@ -68,5 +68,8 @@
  "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.": "はてなの場所は数字がわかりません。線路がいくつあっても、1つもなくてもかまいません。",
  "Mit Halt": "停車あり",
  "Durchs Gelände": "地形をこえて",
- "Mehr Ziele": "増える行き先"
+ "Mehr Ziele": "増える行き先",
+ "<b>Leer oder voll:</b> Steht am Rand eine 0, bleibt die Reihe leer. Sind nur noch so viele Felder möglich, wie die Zahl verlangt, liegt auf allen Gleis.": "<b>空かいっぱいか：</b>端が0なら、その列は空です。線路を置けるマスが数字と同じ数しかなければ、すべてに線路があります。",
+ "<b>Enden verfolgen:</b> Zeigt ein Stück Gleis auf ein leeres Feld, liegt dort auch Gleis. Am Rand und neben leeren Reihen bleibt dafür oft nur eine Form.": "<b>端をたどる：</b>線路が空きマスに向かっていれば、そこにも線路があります。盤面の端や空の列の隣では、形が1つに決まることがよくあります。",
+ "<b>Kein Kreis, kein früher Schluss:</b> Schließe nie einen Kreis. Verbinde A und B erst, wenn kein anderes Stück mehr übrig bleibt.": "<b>輪にしない、早く終わらせない：</b>線路を輪にしてはいけません。AとBをつなぐのは、ほかの線路が残らなくなってからです。"
 }

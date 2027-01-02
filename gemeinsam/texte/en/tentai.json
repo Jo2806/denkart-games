@@ -50,5 +50,8 @@
  "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.": "The board is made of hexagons. Here too, every galaxy looks the same when turned upside down.",
  "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.": "Here nothing is rotated, it is mirrored: the blue line in the star is the mirror. The galaxy looks the same on both sides of it.",
  "Im Weltall": "In space",
- "Andere Formen": "Different shapes"
+ "Andere Formen": "Different shapes",
+ "<b>Direkt am Stern beginnen:</b> Liegt ein Stern auf einer Linie oder einer Ecke, gehören alle Felder, die er berührt, zu seiner Galaxie.": "<b>Start right at the star:</b> If a star lies on a line or a corner, all cells it touches belong to its galaxy.",
+ "<b>Gegenüber prüfen:</b> Liegt das Feld gegenüber vom Stern außerhalb oder gehört es schon zu einer anderen Galaxie, passt auch dieses Feld nicht.": "<b>Check the opposite side:</b> If the cell opposite the star is off the board or already belongs to another galaxy, this cell doesn’t fit either.",
+ "<b>Vom Feld aus fragen:</b> Welche Sterne können dieses Feld überhaupt erreichen? In Ecken und am Rand ist es oft nur einer.": "<b>Ask from the cell:</b> Which stars can reach this cell at all? In corners and at the edge, it is often only one."
 }

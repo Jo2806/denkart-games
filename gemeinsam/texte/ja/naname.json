@@ -61,5 +61,8 @@
  "Der linke und der rechte Rand gehören zusammen, dort laufen die Striche weiter. Auch ein Ring ganz herum ist verboten. Die Zahlen am Rand stehen deshalb auf beiden Seiten.": "左端と右端はつながっていて、線はそこで続きます。ぐるりと一周する輪も禁止です。そのため、端の数字は両側に書かれています。",
  "Die Kacheln sind Rauten, der Strich liegt längs oder quer. An manchen Ecken treffen sich sechs Rauten, an anderen nur drei.": "タイルはひし形で、線は縦長か横向きに置きます。6枚が集まる角もあれば、3枚だけの角もあります。",
  "Lange Wege": "長い道",
- "Besondere Kacheln": "特別なタイル"
+ "Besondere Kacheln": "特別なタイル",
+ "<b>Volle und leere Zahlen:</b> Bei 4 zeigen alle Striche ringsum zur Zahl, bei 0 keiner. Am Rand gilt das schon für die 2, in der Ecke für die 1.": "<b>いっぱいの数字と空の数字：</b>4ならまわりの線はすべて数字に向かい、0ならどれも向かいません。端なら2、角なら1で、もうすべて向かいます。",
+ "<b>Fertige Zahlen:</b> Hat eine Zahl schon alle ihre Striche, laufen die übrigen Striche ringsum an ihr vorbei.": "<b>完成した数字：</b>数字に必要な線がそろったら、まわりの残りの線はその角を通りません。",
+ "<b>Ringe verhindern:</b> Fehlt zu einem geschlossenen Ring nur noch ein Strich, liegt er andersherum.": "<b>輪を防ぐ：</b>あと1本で輪が閉じてしまうなら、その線は逆向きです。"
 }

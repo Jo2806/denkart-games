@@ -72,5 +72,8 @@
  "In den Becken mit den kleinen Thermometern sammelt sich Dampf von oben nach unten. In den anderen Becken kann unten Wasser und darüber Öl stehen. Die innere Zahl am Rand zählt Wasser und Dampf zusammen, die äußere das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "小さな温度計のある水槽には、蒸気が上から下へたまります。ほかの水槽には、下に水、その上に油が入ることがあります。端の内側の数字は水と蒸気を合わせた数、外側の数字は油です。はてなは、両方の数字がないという意味です。",
  "In jedem Becken kann unten Wasser und darüber Öl stehen. Ein Rohr verbindet zwei Becken. In beiden stehen Wasser und Öl gleich hoch, soweit ihre Wände reichen. Die innere Zahl am Rand gilt für das Wasser, die äußere für das Öl. Bei einem Fragezeichen fehlen beide Zahlen.": "どの水槽にも、下に水、その上に油が入ることがあります。パイプは2つの水槽をつなぎます。壁の届く範囲で、両方の水と油は同じ高さになります。端の内側の数字が水、外側の数字が油です。はてなは、両方の数字がないという意味です。",
  "Die Felder sind Sechsecke mit Zahlen in drei Richtungen. In den Becken mit den kleinen Thermometern ist kein Wasser, sondern Dampf. Er füllt das Becken von oben nach unten. Die Zahlen zählen Wasser und Dampf zusammen. Bei einem Fragezeichen fehlt die Zahl.": "マスは六角形で、数字は3つの方向にあります。小さな温度計のある水槽には、水ではなく蒸気が入り、上から下へ満たします。数字は水と蒸気を合わせた数です。はてなは、数字がないという意味です。",
- "Dampf, Öl, Wasser": "蒸気・油・水"
+ "Dampf, Öl, Wasser": "蒸気・油・水",
+ "<b>Alles oder nichts:</b> Bei einer 0 ist die ganze Zeile oder Spalte trocken. Ist die Zahl so groß wie ihre Länge, ist alles nass.": "<b>全部か、なしか：</b>0なら、その行や列はすべて乾いています。数字が長さと同じなら、すべて水です。",
+ "<b>Im Becken weiterdenken:</b> Ist ein Feld nass, sind im selben Becken auch alle Felder auf gleicher Höhe und darunter nass. Ist es trocken, sind auch alle darüber trocken.": "<b>水槽の中で考える：</b>1マスが水なら、同じ水槽の同じ高さと下のマスもすべて水です。乾いていれば、上のマスもすべて乾いています。",
+ "<b>Breite Becken vergleichen:</b> Ist ein Becken in einer Zeile breiter als ihre Zahl, bleibt es dort trocken. Reichen die anderen Becken ohne es nicht aus, ist es nass.": "<b>幅の広い水槽を比べる：</b>ある行で水槽の幅が数字より大きければ、そこは乾いています。ほかの水槽だけでは足りなければ、そこは水です。"
 }

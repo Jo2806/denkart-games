@@ -90,5 +90,9 @@
  "bis zur richtigen Gleichung": "hasta la ecuación correcta",
  "Kalkule": "Cuenta oculta",
  "Länge der Gleichung": "Longitud de la ecuación",
- "G.##Gleichungen": "ec."
+ "G.##Gleichungen": "ec.",
+ "<b>Vielfältig beginnen:</b> Nimm am Anfang eine Gleichung mit vielen verschiedenen Zeichen. Bei acht Zeichen zum Beispiel 12+35=47.": "<b>Empieza con variedad:</b> Comienza con una ecuación con muchos caracteres distintos. Con ocho caracteres, por ejemplo 12+35=47.",
+ "<b>Das = zuerst finden:</b> Steht sein Platz fest, weißt du, wie viele Stellen das Ergebnis hat.": "<b>Encuentra primero el =:</b> Cuando sepas su sitio, sabrás cuántas cifras tiene el resultado.",
+ "<b>Letzte Ziffern prüfen:</b> Enden zwei Zahlen auf 7 und 5, endet ihre Summe auf 2. So passen oft nur wenige Ziffern.": "<b>Mira las últimas cifras:</b> Si dos números acaban en 7 y 5, su suma acaba en 2. Así suelen encajar pocas cifras.",
+ "<b>Doppelte Zeichen:</b> Ein Zeichen kann mehrmals vorkommen, auch wenn du es schon an einem Platz gefunden hast.": "<b>Caracteres repetidos:</b> Un carácter puede aparecer varias veces, aunque ya lo hayas encontrado en un sitio."
 }

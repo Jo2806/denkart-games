@@ -100,5 +100,8 @@
  "Anderes Ziel": "Autre but",
  "Andere Befehle": "Autres commandes",
  "Lücke": "Trou",
- "{f}, bei Hindernis {f2}": "{f}, devant un obstacle {f2}"
+ "{f}, bei Hindernis {f2}": "{f}, devant un obstacle {f2}",
+ "<b>Erst den Weg ansehen:</b> Fahre mit den Augen vom Start zur Fahne. Achte auf Stücke, die sich wiederholen, zum Beispiel Treppen.": "<b>D’abord regarder le chemin :</b> Suis des yeux le chemin du départ au drapeau. Repère les morceaux qui se répètent, par exemple des escaliers.",
+ "<b>Schritte aufteilen:</b> Sechsmal rechts und dreimal runter ist dreimal dasselbe: rechts, rechts, runter.": "<b>Répartir les pas :</b> Six fois à droite et trois fois en bas, c’est trois fois la même chose : droite, droite, bas.",
+ "<b>Ausprobieren und zusehen:</b> Lass das Programm laufen. Wo der Roboter falsch abbiegt oder anstößt, liegt meist der Fehler.": "<b>Essayer et regarder :</b> Lance le programme. L’erreur se trouve le plus souvent là où le robot tourne mal ou se cogne."
 }

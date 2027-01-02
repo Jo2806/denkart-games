@@ -61,5 +61,8 @@
  "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>Imán gris:</b> Aquí hay un imán, pero su dirección aún está abierta. Para resolver el puzle, fíjala con más o menos.",
  "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>Punto en el centro:</b> Este imán está bien desde el principio y no se puede cambiar.",
  "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Revisar</b> enmarca en rojo lo que está mal, también los imanes grises en fichas que quedan vacías. La tecla se pone de color {gold} cuando se alcanzan todos los números, pero algo aún no encaja.",
- "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "Cuanto más fácil es el nivel, más imanes están bien colocados desde el principio."
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "Cuanto más fácil es el nivel, más imanes están bien colocados desde el principio.",
+ "<b>Die 0 nutzen:</b> Steht bei Plus oder bei Minus eine 0, bleibt jedes Plättchen leer, das ganz in dieser Zeile oder Spalte liegt.": "<b>Aprovecha el 0:</b> Si en el más o en el menos hay un 0, queda vacía toda ficha que esté entera en esa fila o columna.",
+ "<b>Volle Reihen:</b> Ergeben Plus und Minus zusammen die Zahl der Felder, bleibt dort nichts leer. Die Pole wechseln sich dann ab.": "<b>Líneas llenas:</b> Si el más y el menos suman el número de casillas, ahí no queda nada vacío. Entonces los polos se alternan.",
+ "<b>Nachbarn ansehen:</b> Neben einem Pluspol kann nur ein Minuspol liegen, oder das Feld bleibt leer. Umgekehrt genauso.": "<b>Mira a los vecinos:</b> Junto a un polo positivo solo puede haber uno negativo, o la casilla queda vacía. Al revés, lo mismo."
 }

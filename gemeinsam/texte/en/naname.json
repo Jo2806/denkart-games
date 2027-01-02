@@ -62,5 +62,8 @@
  "Der linke und der rechte Rand gehören zusammen, dort laufen die Striche weiter. Auch ein Ring ganz herum ist verboten. Die Zahlen am Rand stehen deshalb auf beiden Seiten.": "The left and right edges belong together, and the lines continue there. A loop all the way around is not allowed either. That is why the numbers at the edge stand on both sides.",
  "Die Kacheln sind Rauten, der Strich liegt längs oder quer. An manchen Ecken treffen sich sechs Rauten, an anderen nur drei.": "The tiles are rhombi, and the line runs lengthwise or crosswise. At some corners six rhombi meet, at others only three.",
  "Lange Wege": "Long Paths",
- "Besondere Kacheln": "Special Tiles"
+ "Besondere Kacheln": "Special Tiles",
+ "<b>Volle und leere Zahlen:</b> Bei 4 zeigen alle Striche ringsum zur Zahl, bei 0 keiner. Am Rand gilt das schon für die 2, in der Ecke für die 1.": "<b>Full and empty numbers:</b> With a 4, all lines around it point to the number, with a 0 none. At the edge this is already true for a 2, in the corner for a 1.",
+ "<b>Fertige Zahlen:</b> Hat eine Zahl schon alle ihre Striche, laufen die übrigen Striche ringsum an ihr vorbei.": "<b>Finished numbers:</b> Once a number has all its lines, the remaining lines around it pass it by.",
+ "<b>Ringe verhindern:</b> Fehlt zu einem geschlossenen Ring nur noch ein Strich, liegt er andersherum.": "<b>Prevent loops:</b> If only one line is missing to close a loop, it goes the other way."
 }

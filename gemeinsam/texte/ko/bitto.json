@@ -52,7 +52,6 @@
  "Kurzer Weg, zwei Befehle mehr als nötig.": "짧은 길, 필요한 것보다 명령 두 개 더.",
  "Längerer Weg, ein Befehl mehr als nötig.": "조금 긴 길, 필요한 것보다 명령 하나 더.",
  "Langer Weg, und kein Befehl bleibt übrig.": "긴 길, 남는 명령은 없습니다.",
- "Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "찬 칸을 세어 보세요. 밀기와 좌우 바꾸기로는 수가 바뀌지 않습니다. 수가 바뀌어야 한다면 뒤집기, 절반, 더하기 1이 필요합니다.",
  "Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt.": "모든 퍼즐은 풀 수 있습니다. 답이 여러 개일 때가 많고 모두 인정됩니다.",
  "Bitmuster": "비트 패턴",
  "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.": "명령 하나에 줄이 그어져 쓸 수 없습니다. 그것이 있으면 더 빠르겠지만, 돌아가는 길을 찾아야 합니다.",
@@ -79,5 +78,8 @@
  "entweder oder": "XOR",
  "erste Zeile umkehren": "첫 줄 뒤집기",
  "Zwischen": "중간",
- "Ziel##Muster": "목표"
+ "Ziel##Muster": "목표",
+ "<b>Volle Felder zählen:</b> Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "<b>찬 칸 세기:</b> 밀기와 좌우 바꾸기로는 수가 바뀌지 않습니다. 수가 바뀌어야 한다면 뒤집기, 절반, 더하기 1이 필요합니다.",
+ "<b>Gruppen vergleichen:</b> Liegt eine Gruppe im Ziel genauso da, nur an anderer Stelle, reicht oft Schieben. Liegt sie seitenverkehrt, hilft Spiegeln.": "<b>묶음 비교하기:</b> 목표에 같은 묶음이 자리만 바뀌어 있으면 밀기만으로 되는 경우가 많습니다. 좌우가 바뀌어 있으면 좌우 바꾸기가 도움이 됩니다.",
+ "<b>Rückwärts denken:</b> Überlege, welches Muster einen Befehl vor dem Ziel stehen müsste. Dann ist der Rest des Weges kürzer.": "<b>거꾸로 생각하기:</b> 목표 바로 한 명령 전에 어떤 패턴이어야 하는지 생각해 보세요. 그러면 남은 길이 짧아집니다."
 }

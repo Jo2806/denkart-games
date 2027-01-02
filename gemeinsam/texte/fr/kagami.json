@@ -52,7 +52,6 @@
  "Der Weg ist kurz, oder es gibt viele Hinweise.": "Le chemin est court, ou il y a beaucoup d’indications.",
  "Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.": "Le chemin est plus long. Tu dois anticiper jusqu’à deux miroirs plus loin.",
  "Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise.": "La lumière traverse presque toute la grille, et il y a peu d’indications.",
- "Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "Si tu es bloqué, suis la lumière à rebours depuis le but. Si elle sort de la grille, le miroir doit être dans l’autre sens.",
  "Jedes Rätsel hat genau eine Lösung.": "Chaque énigme a exactement une solution.",
  "Schwarz und Violett, jeder hat eigene Brillanten": "Noir et violet, chacun a ses propres diamants",
  "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.": "Il y a deux lampes de couleurs différentes. Chaque rayon doit toucher tous les diamants de sa couleur et arriver à son propre but. Un miroir peut dévier les deux rayons, un de chaque côté.",
@@ -67,5 +66,8 @@
  "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.": "Des lignes épaisses partagent la grille en salles. Pose exactement un miroir dans chaque salle. La lumière qui entre par une lettre doit ressortir par la même lettre. S’il y a deux miroirs dans une salle, ils deviennent rouges.",
  "Mehr Licht": "Plus de lumière",
  "Strengere Regeln": "Règles plus strictes",
- "Selbst setzen": "À poser soi-même"
+ "Selbst setzen": "À poser soi-même",
+ "<b>Auch rückwärts schauen:</b> Verfolge das Licht vom Ziel aus zurück. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "<b>Regarder aussi à rebours :</b> Remonte la lumière depuis l’arrivée. Si elle sortait de la grille, le miroir doit être tourné autrement.",
+ "<b>Brillanten prüfen:</b> Das Licht läuft gerade hindurch. Also muss es auf beiden Seiten weitergehen, oft ist das nur waagrecht oder nur senkrecht möglich.": "<b>Vérifier les diamants :</b> La lumière les traverse tout droit. Elle doit donc continuer des deux côtés, et souvent ce n’est possible qu’à l’horizontale ou qu’à la verticale.",
+ "<b>Zwei Enden verbinden:</b> Gehe ein Stück von der Lampe und ein Stück vom Ziel aus. In der Mitte bleiben dann nur wenige Spiegel offen.": "<b>Relier les deux bouts :</b> Avance un peu depuis la lampe et un peu depuis l’arrivée. Il ne reste alors que quelques miroirs à régler au milieu."
 }

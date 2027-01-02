@@ -269,5 +269,8 @@
   "one": "{n} shot, {q}% hits",
   "other": "{n} shots, {q}% hits"
  },
- "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Where you see “?”, the numbers of both fleets are missing."
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Where you see “?”, the numbers of both fleets are missing.",
+ "<b>Wasser eintragen:</b> Hat eine Zeile oder Spalte schon alle Schiffsfelder oder eine 0, ist der Rest Wasser.": "<b>Fill in the water:</b> If a row or column already has all its ship cells or a 0, the rest is water.",
+ "<b>Alle Plätze gebraucht:</b> Sind in einer Zeile oder Spalte nur noch so viele Felder frei, wie Schiffsfelder fehlen, gehören alle zu Schiffen.": "<b>Every place needed:</b> If a row or column has only as many free cells as ship cells are missing, they all belong to ships.",
+ "<b>Große Schiffe zuerst:</b> Für das längste Schiff gibt es nur wenige Plätze. Suche Zeilen und Spalten, deren Zahl dafür groß genug ist.": "<b>Large ships first:</b> There are only a few places for the longest ship. Look for rows and columns with a number large enough for it."
 }

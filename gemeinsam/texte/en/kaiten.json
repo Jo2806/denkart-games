@@ -79,5 +79,7 @@
  "Andere Paare": "Other pairs",
  "Berührende Zahlen ergeben zusammen <b>{n}</b>": "Touching numbers add up to <b>{n}</b>",
  "Berührende Zahlen malgenommen ergeben <b>{n}</b>": "Touching numbers multiply to <b>{n}</b>",
- "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "Blue places <b class=\"bl\">13</b>, all others <b>10</b>"
+ "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "Blue places <b class=\"bl\">13</b>, all others <b>10</b>",
+ "<b>Nachbar für Nachbar:</b> Steht eine Kachel fest, kennst du die Zahl, die ihr gegenüberliegen muss. Hat der Nachbar sie nur einmal, steht auch er fest.": "<b>Neighbor by neighbor:</b> Once a tile is fixed, you know which number must be opposite it. If the neighbor has it only once, it is fixed too.",
+ "<b>Stellungen ausschließen:</b> Jede Kachel hat nur vier Stellungen. Streiche in Gedanken alle, bei denen eine Seite zu keiner Zahl des Nachbarn passt.": "<b>Rule out positions:</b> Every tile has only four positions. In your mind, drop all those where one side fits none of the neighbor’s numbers."
 }

@@ -54,5 +54,8 @@
  "Versionsverlauf": "更新履歴",
  "Ziffer lange drücken": "数字を長押し",
  "auch ohne Internet": "インターネットなしでも",
- "Uhr anzeigen": "時計を表示"
+ "Uhr anzeigen": "時計を表示",
+ "<b>Volle Reihen zuerst:</b> Beginne mit Zeilen, Spalten und Boxen, in denen nur noch wenige Ziffern fehlen.": "<b>埋まっている列から：</b>あと少しの数字で埋まる行、列、ブロックから始めます。",
+ "<b>Ziffer für Ziffer:</b> Nimm eine Ziffer, die schon oft dasteht. Suche für jede Box, in der sie fehlt, die Felder, die noch möglich sind. Oft ist es nur eines.": "<b>数字ごとに見る：</b>すでに何度も出ている数字を選びます。その数字がないブロックごとに、入れられるマスを探します。1つだけのことがよくあります。",
+ "<b>Paare finden:</b> Passen in zwei Felder einer Zeile, Spalte oder Box nur dieselben zwei Ziffern, scheiden sie in deren anderen Feldern aus.": "<b>ペアを見つける：</b>行、列、ブロックの2つのマスに同じ2つの数字しか入らないなら、その数字はほかのマスには入りません。"
 }

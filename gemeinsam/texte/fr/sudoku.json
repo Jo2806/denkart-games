@@ -54,5 +54,8 @@
  "Versionsverlauf": "Historique des versions",
  "Ziffer lange drücken": "Appui long sur un chiffre",
  "auch ohne Internet": "même sans internet",
- "Uhr anzeigen": "Afficher l’horloge"
+ "Uhr anzeigen": "Afficher l’horloge",
+ "<b>Volle Reihen zuerst:</b> Beginne mit Zeilen, Spalten und Boxen, in denen nur noch wenige Ziffern fehlen.": "<b>D’abord les rangées remplies :</b> Commence par les lignes, les colonnes et les blocs où il ne manque que peu de chiffres.",
+ "<b>Ziffer für Ziffer:</b> Nimm eine Ziffer, die schon oft dasteht. Suche für jede Box, in der sie fehlt, die Felder, die noch möglich sind. Oft ist es nur eines.": "<b>Chiffre par chiffre :</b> Prends un chiffre déjà souvent présent. Pour chaque bloc où il manque, cherche les cases encore possibles. Souvent, il n’y en a qu’une.",
+ "<b>Paare finden:</b> Passen in zwei Felder einer Zeile, Spalte oder Box nur dieselben zwei Ziffern, scheiden sie in deren anderen Feldern aus.": "<b>Trouver des paires :</b> Si deux cases d’une ligne, d’une colonne ou d’un bloc n’acceptent que les deux mêmes chiffres, ils sont exclus des autres cases."
 }

@@ -63,5 +63,8 @@
  "/18 fertige Zahlen": "/18 nombres terminés",
  "Die Zeit läuft trotzdem.": "Le temps continue quand même.",
  "Mittel · 9×9 ·": "Moyen · 9×9 ·",
- "Uhr anzeigen": "Afficher l’horloge"
+ "Uhr anzeigen": "Afficher l’horloge",
+ "<b>Volle Inseln zuerst:</b> Eine 8 hat in alle vier Richtungen doppelte Brücken. Genauso eine 6 mit drei Nachbarn und eine 4 mit zwei.": "<b>D’abord les îles pleines :</b> Un 8 a des ponts doubles dans les quatre directions. De même un 6 avec trois voisines et un 4 avec deux.",
+ "<b>Fast volle Inseln:</b> Eine 7 mit vier Nachbarn hat in jede Richtung mindestens eine Brücke. Genauso eine 5 mit drei Nachbarn und eine 3 mit zwei.": "<b>Îles presque pleines :</b> Un 7 avec quatre voisines a au moins un pont dans chaque direction. De même un 5 avec trois voisines et un 3 avec deux.",
+ "<b>Nichts abschneiden:</b> Verbinde zwei Einser nie miteinander und zwei Zweier nie doppelt. Sonst kommst du von dort nicht mehr weg.": "<b>Ne rien isoler :</b> Ne relie jamais deux 1 entre eux, ni deux 2 par un pont double. Sinon, on ne peut plus repartir de là."
 }

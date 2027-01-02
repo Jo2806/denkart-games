@@ -52,5 +52,8 @@
  "Störungen": "Averías",
  "Andere Pakete": "Otros paquetes",
  "Andere Aufgabe": "Otra tarea",
- "{n} Linien": "{n} líneas"
+ "{n} Linien": "{n} líneas",
+ "<b>Von zwei Seiten:</b> Verfolge die Pakete von oben nach unten und die Ziele von unten nach oben. In der Mitte treffen sie sich.": "<b>Desde dos lados:</b> Sigue los paquetes de arriba abajo y los destinos de abajo arriba. Se encuentran en el centro.",
+ "<b>Hinweise vergleichen:</b> Steht über und unter einer Weiche derselbe Buchstabe auf derselben Linie, ist sie gerade. Steht er danach auf der anderen Linie, ist sie gekreuzt.": "<b>Compara las pistas:</b> Si encima y debajo de un desvío está la misma letra en la misma línea, está recto. Si después está en la otra línea, está cruzado.",
+ "<b>Weite Wege zuerst:</b> Pakete, die weit zur Seite müssen, brauchen viele gekreuzte Weichen. Für sie gibt es oft nur wenige Wege.": "<b>Primero los trayectos largos:</b> Los paquetes que tienen que ir muy a un lado necesitan muchos desvíos cruzados. A menudo solo tienen unos pocos caminos."
 }

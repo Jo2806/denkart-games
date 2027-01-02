@@ -56,5 +56,8 @@
  "Andere Rechnung": "別の計算",
  "Andere Sicht": "別の見え方",
  "Anderes Ende": "別の終わり方",
- "Immer zwei Zahlen mit {x}": "いつも2つの数字で{x}"
+ "Immer zwei Zahlen mit {x}": "いつも2つの数字で{x}",
+ "<b>Seltene Zahlen zuerst:</b> Gibt es nur eine 2 und eine 8, gehören sie sicher zusammen. Suche, was noch zwischen ihnen liegt.": "<b>少ない数字から：</b>2と8が1つずつしかなければ、必ずその2つが組です。間に何があるか調べましょう。",
+ "<b>Mögliche Partner zählen:</b> Kann eine Zahl nur mit einer einzigen anderen ein Paar bilden, ist das Paar sicher. Nur Zahlen in derselben Zeile oder Spalte kommen infrage.": "<b>相手を数える：</b>組になれる相手が1つしかない数字なら、その組は確実です。相手は同じ行か列の数字だけです。",
+ "<b>Sichere Paare gleich wegnehmen:</b> Das verstellt nie etwas, es macht immer nur neue Wege frei.": "<b>確実な組はすぐ取る：</b>取り除いて何かをふさぐことはありません。新しい道が開くだけです。"
 }

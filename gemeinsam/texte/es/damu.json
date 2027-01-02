@@ -10,7 +10,6 @@
  "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind.": "A la izquierda ves cuántas piedras hay en la fila; a la derecha, cuántas de sus casillas están bajo el agua.",
  "Unten steht bei manchen Spalten, wie tief das Wasser dort ist. 0 heißt: Hier steht kein Wasser.": "Debajo de algunas columnas ves qué profundidad tiene el agua allí. 0 significa: aquí no hay agua.",
  "Steine liegen immer auf dem Boden oder auf einem anderen Stein.": "Las piedras siempre están en el suelo o sobre otra piedra.",
- "Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "Las piedras y el agua de una fila suman la distancia desde la primera hasta la última piedra. A menudo es un buen comienzo.",
  "<b>Geschafft:</b> Alle Steine liegen richtig. Kreuze und Tropfen brauchst du dafür nicht.": "<b>Conseguido:</b> Todas las piedras están bien puestas. Para eso no necesitas cruces ni gotas.",
  "Mauern setzt du nicht, sie stehen schon da. Steine stapelst du wie immer.": "Los muros no los pones tú, ya están ahí. Las piedras se apilan como siempre.",
  "Ziehe in einer Spalte nach oben, und der Stapel wächst mit dem Finger. Oder tippe auf ein Feld, dann stapelst du bis dorthin.": "Arrastra hacia arriba en una columna y la pila crece con el dedo. O toca una casilla para apilar hasta allí.",
@@ -59,5 +58,8 @@
  "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine gestrichelte Linie zeigt, wie hoch das Wasser vorher stand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "Cada lago está exactamente una fila más abajo que su borde. Una línea discontinua muestra hasta dónde llegaba el agua antes. Un hueco de una sola casilla de profundidad queda seco.",
  "Neue Hinweise": "Nuevas pistas",
  "Anderes Gelände": "Otro terreno",
- "Anderes Wasser": "Otra agua"
+ "Anderes Wasser": "Otra agua",
+ "<b>Abstand nutzen:</b> Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "<b>Usa la distancia:</b> Las piedras y el agua de una fila suman la distancia desde la primera hasta la última piedra. A menudo es un buen comienzo.",
+ "<b>Keine Lücken bei 0:</b> Steht rechts eine 0, liegen alle Steine dieser Reihe direkt nebeneinander.": "<b>Sin huecos con un 0:</b> Si a la derecha hay un 0, todas las piedras de esa fila están justo una al lado de otra.",
+ "<b>Nach unten und oben schließen:</b> Unter einem Stein liegen immer weitere bis zum Boden. Bleibt ein Feld ohne Stein, liegt auch darüber keiner.": "<b>Deduce hacia abajo y hacia arriba:</b> Debajo de una piedra siempre hay más, hasta el suelo. Si una casilla no tiene piedra, encima tampoco hay ninguna."
 }

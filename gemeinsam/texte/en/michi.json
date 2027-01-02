@@ -72,5 +72,8 @@
  "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.": "The next number is a knight’s move away: two cells in one direction and one to the side.",
  "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.": "Every arrow points in the direction of the next number. It can be any distance away.",
  "Andere Nachbarn": "Different neighbors",
- "Anderer Weg": "Different path"
+ "Anderer Weg": "Different path",
+ "<b>Kurze Lücken zuerst:</b> Zwischen 12 und 14 fehlt nur die 13. Sie liegt neben beiden, oft gibt es dafür nur ein Feld.": "<b>Short gaps first:</b> Between 12 and 14 only the 13 is missing. It is next to both, and often there is only one cell for it.",
+ "<b>Abstand zählen:</b> Von der 5 zur 11 sind es sechs Schritte. Liegen sie genau sechs Felder auseinander, macht der Weg keinen Umweg.": "<b>Count the distance:</b> From 5 to 11 it is six steps. If they are exactly six cells apart, the path makes no detour.",
+ "<b>Ecken nicht vergessen:</b> In eine Ecke geht der Weg hinein und gleich wieder hinaus. Lass kein freies Feld ohne zwei offene Nachbarn zurück, außer am Anfang oder Ende des Weges.": "<b>Don’t forget corners:</b> The path goes into a corner and straight out again. Leave no free cell without two open neighbors, except at the start or end of the path."
 }

@@ -75,5 +75,8 @@
  "In Bewegung": "움직임",
  "Andere Netze": "다른 네트워크",
  "Kreuz setzen": "가위표 넣기",
- "{n} Waben": "{n}칸"
+ "{n} Waben": "{n}칸",
+ "<b>Nur ein Feld dazwischen:</b> Liegt zwischen einem Virus und einem Computer nur ein einziges freies Feld, muss dort eine Firewall stehen.": "<b>사이에 한 칸뿐:</b> 바이러스와 컴퓨터 사이에 빈칸이 하나뿐이면 그곳에 반드시 방화벽을 놓아야 합니다.",
+ "<b>Engstellen suchen:</b> Zwischen Schränken und am Rand gibt es schmale Durchgänge. Dort hält eine Firewall oft mehrere Wege auf einmal auf.": "<b>좁은 길 찾기:</b> 서버 랙 사이와 가장자리에는 좁은 길이 있습니다. 그곳의 방화벽 하나가 여러 길을 한꺼번에 막을 때가 많습니다.",
+ "<b>Verbindung prüfen:</b> Gibt es zwischen zwei Computern nur noch einen Weg, darf dort keine Firewall stehen.": "<b>연결 확인하기:</b> 두 컴퓨터 사이에 길이 하나만 남았으면 그 길에는 방화벽을 놓을 수 없습니다."
 }

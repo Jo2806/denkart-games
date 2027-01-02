@@ -107,5 +107,8 @@
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "Tu ciudad del {d}<br>Toca para cerrar",
  "Antippen zeigt die fertige Stadt": "Toca para ver la ciudad terminada",
  "Zahl antippen: Blick in die Straße": "Tocar un número: mirar la calle",
- "Tippe auf die Stadt, um die Zahlen zu sehen.": "Toca la ciudad para ver los números."
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "Toca la ciudad para ver los números.",
+ "<b>1 und die größte Zahl:</b> Bei einer 1 steht das höchste Haus direkt am Rand. Ist die Zahl so groß wie das höchste Haus, steigen die Häuser der Reihe nach an.": "<b>El 1 y el número más alto:</b> Con un 1, el edificio más alto está justo en el borde. Si el número es igual al edificio más alto, los edificios suben uno a uno.",
+ "<b>Hohe Häuser brauchen Abstand:</b> Bei einer 3 steht das höchste Haus frühestens im dritten Feld, bei einer 4 frühestens im vierten.": "<b>Los altos necesitan distancia:</b> Con un 3, el edificio más alto está como pronto en la tercera casilla; con un 4, en la cuarta.",
+ "<b>Das höchste Haus verfolgen:</b> Es steht in jeder Zeile und jeder Spalte genau einmal. Hast du es ein paarmal gefunden, bleiben für die übrigen oft nur einzelne Felder.": "<b>Sigue el edificio más alto:</b> Está una sola vez en cada fila y en cada columna. Cuando lo hayas encontrado varias veces, para los demás suelen quedar casillas sueltas."
 }

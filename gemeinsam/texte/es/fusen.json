@@ -60,5 +60,8 @@
  "Tippst du noch einmal darauf, ist er wieder weg.": "Si lo tocas otra vez, desaparece.",
  "Wischst du zur Seite, bekommen alle freien Felder auf dem Weg ein Kreuz.": "Si deslizas hacia un lado, todas las casillas libres del camino reciben una cruz.",
  "Wähle unten „Leer“, um dir Felder zu merken, in die nichts kommt.": "Elige abajo «Vacío» para marcar casillas donde no va nada.",
- "Wähle unten, was du setzen möchtest.": "Elige abajo lo que quieres poner."
+ "Wähle unten, was du setzen möchtest.": "Elige abajo lo que quieres poner.",
+ "<b>Nichts schwebt frei:</b> Über einem Ballon ist immer der Rand, ein Balken oder ein anderer Ballon. Unter einem Stein ist der Boden, ein Balken oder ein anderer Stein.": "<b>Nada flota libre:</b> Encima de un globo siempre está el borde, una viga u otro globo. Debajo de una piedra está el suelo, una viga u otra piedra.",
+ "<b>Die 0 nutzen:</b> Steht links eine 0, scheidet die Zeile für alle Ballons aus. Steht rechts eine 0, gilt das für die Steine.": "<b>Aprovecha el 0:</b> Si a la izquierda hay un 0, en esa fila no hay globos. Si hay un 0 a la derecha, no hay piedras.",
+ "<b>Kleine Räume zuerst:</b> In einem Raum mit zwei Feldern ist eines der Ballon und das andere der Stein. Auch bei drei Feldern bleibt oft nur wenig übrig.": "<b>Primero las salas pequeñas:</b> En una sala de dos casillas, una tiene el globo y la otra la piedra. Con tres casillas también suelen quedar pocas opciones."
 }

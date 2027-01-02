@@ -269,5 +269,8 @@
   "one": "{n} tiro, {q} % de aciertos",
   "other": "{n} tiros, {q} % de aciertos"
  },
- "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Donde aparece «?», faltan los números de ambas flotas."
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Donde aparece «?», faltan los números de ambas flotas.",
+ "<b>Wasser eintragen:</b> Hat eine Zeile oder Spalte schon alle Schiffsfelder oder eine 0, ist der Rest Wasser.": "<b>Marca el agua:</b> Si una fila o columna ya tiene todas sus casillas de barco o un 0, el resto es agua.",
+ "<b>Alle Plätze gebraucht:</b> Sind in einer Zeile oder Spalte nur noch so viele Felder frei, wie Schiffsfelder fehlen, gehören alle zu Schiffen.": "<b>Hacen falta todas:</b> Si en una fila o columna quedan solo tantas casillas libres como casillas de barco faltan, todas son de barcos.",
+ "<b>Große Schiffe zuerst:</b> Für das längste Schiff gibt es nur wenige Plätze. Suche Zeilen und Spalten, deren Zahl dafür groß genug ist.": "<b>Primero los barcos grandes:</b> Para el barco más largo hay pocos sitios. Busca filas y columnas con un número lo bastante grande."
 }

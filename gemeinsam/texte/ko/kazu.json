@@ -105,5 +105,8 @@
  "Zielzahl": "목표 숫자",
  "Weiter": "다음",
  "{n} Z.": "목표 {n}",
- "Ziel##Zahl": "목표"
+ "Ziel##Zahl": "목표",
+ "<b>Nah herankommen:</b> Suche zwei Zahlen, die malgenommen fast das Ziel ergeben. Den Rest schaffst du mit Plus oder Minus.": "<b>가까이 가기:</b> 곱하면 목표에 가까워지는 두 숫자를 찾으세요. 나머지는 더하기나 빼기로 맞춥니다.",
+ "<b>Vom Ziel zurückrechnen:</b> Ist das Ziel 84 und hast du eine 7, brauchst du aus den anderen Zahlen nur noch eine 12.": "<b>목표에서 거꾸로 계산하기:</b> 목표가 84이고 7이 있으면 나머지 숫자로 12만 만들면 됩니다.",
+ "<b>Kleine Helfer bauen:</b> Fehlt dir nur 1 oder 2? 9 − 8 ergibt 1, und 6 : 3 ergibt 2.": "<b>작은 수 만들기:</b> 1이나 2만 모자라나요? 9 − 8은 1이고 6 ÷ 3은 2입니다."
 }

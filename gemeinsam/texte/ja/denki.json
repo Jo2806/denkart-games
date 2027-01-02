@@ -63,5 +63,8 @@
  "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung.": "空の部品があります。タップしてANDかORを選びます。ここでも答えは1つだけです。",
  "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt.": "部品が1つだけ故障しています。通してはいけないときに電流を通すか、その逆です。それを見つけてスイッチを合わせ、「!」がつくまでタップします。",
  "Andere Bausteine": "別の部品",
- "NUR 1": "1だけ"
+ "NUR 1": "1だけ",
+ "<b>Oben anfangen:</b> Leuchtet eine Lampe über einem UND, führen beide Leitungen darunter Strom. Bleibt sie über einem ODER aus, führt keine Strom.": "<b>上から始める：</b>ANDの上のランプが点くなら、下の線は両方とも電流が流れています。ORの上のランプが消えたままなら、どちらにも流れていません。",
+ "<b>Die zweite Leitung:</b> Ein ODER gibt Strom, aber eine Leitung führt keinen? Dann führt die andere Strom. Ein UND bleibt aus, aber eine führt Strom? Dann führt die andere keinen.": "<b>もう1本の線：</b>ORが電流を通すのに片方の線に流れていなければ、もう片方に流れています。ANDが通さないのに片方に流れていれば、もう片方には流れていません。",
+ "<b>Mehrfach prüfen:</b> Viele Schalter wirken auf mehrere Lampen. Weißt du, wie einer steht, folge seinen Leitungen nach oben zu allen Lampen.": "<b>ほかのランプも確かめる：</b>多くのスイッチは、いくつものランプに関わります。1つ決まったら、その線を上へたどってすべてのランプを確かめます。"
 }

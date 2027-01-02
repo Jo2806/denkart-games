@@ -10,7 +10,6 @@
  "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind.": "À gauche se trouve le nombre de pierres de la ligne, à droite le nombre de ses cases sous l’eau.",
  "Unten steht bei manchen Spalten, wie tief das Wasser dort ist. 0 heißt: Hier steht kein Wasser.": "Sous certaines colonnes est indiquée la profondeur de l’eau. 0 veut dire : pas d’eau ici.",
  "Steine liegen immer auf dem Boden oder auf einem anderen Stein.": "Les pierres reposent toujours sur le sol ou sur une autre pierre.",
- "Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "Les pierres et l’eau d’une ligne donnent ensemble la distance de la première à la dernière pierre. C’est souvent un bon début.",
  "<b>Geschafft:</b> Alle Steine liegen richtig. Kreuze und Tropfen brauchst du dafür nicht.": "<b>Réussi :</b> Toutes les pierres sont bien placées. Les croix et les gouttes ne sont pas nécessaires.",
  "Mauern setzt du nicht, sie stehen schon da. Steine stapelst du wie immer.": "Tu ne places pas les murs, ils sont déjà là. Tu empiles les pierres comme d’habitude.",
  "Ziehe in einer Spalte nach oben, und der Stapel wächst mit dem Finger. Oder tippe auf ein Feld, dann stapelst du bis dorthin.": "Glisse vers le haut dans une colonne et la pile grandit avec ton doigt. Ou touche une case pour empiler jusque-là.",
@@ -59,5 +58,8 @@
  "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine gestrichelte Linie zeigt, wie hoch das Wasser vorher stand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "Chaque lac est exactement une ligne plus bas que son bord. Une ligne en pointillés montre la hauteur de l’eau avant. Un creux d’une seule case de profondeur reste sec.",
  "Neue Hinweise": "Nouveaux indices",
  "Anderes Gelände": "Autre terrain",
- "Anderes Wasser": "Autre eau"
+ "Anderes Wasser": "Autre eau",
+ "<b>Abstand nutzen:</b> Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "<b>Utiliser la distance :</b> Les pierres et l’eau d’une ligne donnent ensemble la distance de la première à la dernière pierre. C’est souvent un bon début.",
+ "<b>Keine Lücken bei 0:</b> Steht rechts eine 0, liegen alle Steine dieser Reihe direkt nebeneinander.": "<b>Pas de trou avec un 0 :</b> S’il y a un 0 à droite, toutes les pierres de cette ligne sont côte à côte.",
+ "<b>Nach unten und oben schließen:</b> Unter einem Stein liegen immer weitere bis zum Boden. Bleibt ein Feld ohne Stein, liegt auch darüber keiner.": "<b>Déduire vers le bas et le haut :</b> Sous une pierre, il y en a toujours d’autres jusqu’au sol. Si une case n’a pas de pierre, il n’y en a pas non plus au-dessus."
 }

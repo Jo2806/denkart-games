@@ -83,7 +83,6 @@
  "Wenige Zahlen je Ziel.": "Peu de nombres par cible.",
  "Mehr Zahlen je Ziel.": "Plus de nombres par cible.",
  "Viele Zahlen je Ziel oder größere Zielzahlen.": "Beaucoup de nombres par cible ou des cibles plus grandes.",
- "Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "Réfléchis d’abord aux nombres qui vont avec chaque cible. Cela aide plus que d’essayer au hasard.",
  "Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder.": "Chaque énigme a une solution. S’il y a plusieurs chemins, tous comptent.",
  "Verschmelzen": "Fusion",
  "Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen.": "L’un des quatre signes est barré et bloqué. Tu dois te débrouiller avec les trois autres.",
@@ -99,5 +98,8 @@
  "Andere Ziele": "Autres cibles",
  "{x} Felder": "{x} cases",
  "geteilt": "divisé par",
- "Alle Goldfelder gleich": "Toutes les cases dorées égales"
+ "Alle Goldfelder gleich": "Toutes les cases dorées égales",
+ "<b>Erst zuordnen:</b> Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "<b>D’abord répartir :</b> Réfléchis d’abord aux nombres qui vont avec chaque cible. Cela aide plus que d’essayer au hasard.",
+ "<b>Vom Ziel zurückrechnen:</b> Soll 24 herauskommen und liegt eine 6 bereit, fehlt dir eine 4 zum Malnehmen oder eine 18 zum Dazuzählen.": "<b>Calculer à partir de la cible :</b> S’il faut obtenir 24 et que tu as un 6, il te manque un 4 à multiplier ou un 18 à ajouter.",
+ "<b>Außen anfangen:</b> Schiebe Zahlen in Ecken und am Rand früh los. Später versperren ihnen Lücken leicht den Weg.": "<b>Commencer par l’extérieur :</b> Déplace tôt les nombres dans les coins et au bord. Plus tard, des trous leur barrent facilement la route."
 }

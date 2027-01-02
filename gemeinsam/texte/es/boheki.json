@@ -76,5 +76,8 @@
  "In Bewegung": "En movimiento",
  "Andere Netze": "Otras redes",
  "Kreuz setzen": "Poner una cruz",
- "{n} Waben": "{n} hexágonos"
+ "{n} Waben": "{n} hexágonos",
+ "<b>Nur ein Feld dazwischen:</b> Liegt zwischen einem Virus und einem Computer nur ein einziges freies Feld, muss dort eine Firewall stehen.": "<b>Solo una casilla en medio:</b> Si entre un virus y un ordenador hay una única casilla libre, ahí tiene que ir un cortafuegos.",
+ "<b>Engstellen suchen:</b> Zwischen Schränken und am Rand gibt es schmale Durchgänge. Dort hält eine Firewall oft mehrere Wege auf einmal auf.": "<b>Busca pasos estrechos:</b> Entre los armarios y junto al borde hay pasos estrechos. Ahí, un cortafuegos suele cerrar varios caminos a la vez.",
+ "<b>Verbindung prüfen:</b> Gibt es zwischen zwei Computern nur noch einen Weg, darf dort keine Firewall stehen.": "<b>Comprueba la conexión:</b> Si entre dos ordenadores solo queda un camino, ahí no puede ir ningún cortafuegos."
 }

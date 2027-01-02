@@ -53,7 +53,6 @@
  "Kurzer Weg, zwei Befehle mehr als nötig.": "Short way, two commands more than needed.",
  "Längerer Weg, ein Befehl mehr als nötig.": "Longer way, one command more than needed.",
  "Langer Weg, und kein Befehl bleibt übrig.": "Long way, and no command to spare.",
- "Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "Count the full cells: shifting and mirroring never change their number. If it has to change, you need Invert, Half or Plus one.",
  "Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt.": "Every puzzle can be solved. There are often several solutions, and each one counts.",
  "Bitmuster": "Bit Pattern",
  "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.": "One of the commands is crossed out and blocked. It would be faster with it, so you have to find a way around.",
@@ -80,5 +79,8 @@
  "entweder oder": "either or",
  "erste Zeile umkehren": "invert first row",
  "Zwischen": "Halfway",
- "Ziel##Muster": "Target"
+ "Ziel##Muster": "Target",
+ "<b>Volle Felder zählen:</b> Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "<b>Count the full cells:</b> Shifting and mirroring never change their number. If it has to change, you need Invert, Half or Plus one.",
+ "<b>Gruppen vergleichen:</b> Liegt eine Gruppe im Ziel genauso da, nur an anderer Stelle, reicht oft Schieben. Liegt sie seitenverkehrt, hilft Spiegeln.": "<b>Compare groups:</b> If a group looks the same in the target, only in another place, shifting is often enough. If it is the other way round, mirroring helps.",
+ "<b>Rückwärts denken:</b> Überlege, welches Muster einen Befehl vor dem Ziel stehen müsste. Dann ist der Rest des Weges kürzer.": "<b>Think backwards:</b> Work out which pattern would have to be there one command before the target. Then the rest of the way is shorter."
 }

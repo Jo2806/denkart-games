@@ -87,5 +87,9 @@
  "Spiel fortsetzen": "Seguir la partida",
  "Strenger Modus · 5 Buchstaben": "Modo estricto · 5 letras",
  "noch 14 Wörter": "quedan 14 palabras",
- "noch 3 Wörter": "quedan 3 palabras"
+ "noch 3 Wörter": "quedan 3 palabras",
+ "<b>Mit häufigen Buchstaben beginnen:</b> E, N, R, S, T und A stecken in vielen Wörtern. Nimm zuerst ein Wort mit möglichst vielen davon, ohne doppelte Buchstaben.": "<b>Empieza con letras frecuentes:</b> A, E, O, R, S y N están en muchas palabras. Elige primero una palabra con el mayor número posible de ellas y sin letras repetidas.",
+ "<b>Neues ausprobieren:</b> Sind noch kaum Buchstaben bekannt, teste im zweiten Versuch lauter neue.": "<b>Prueba letras nuevas:</b> Si aún conoces muy pocas letras, prueba en el segundo intento solo letras nuevas.",
+ "<b>Platz wechseln:</b> Ein Buchstabe kommt vor, aber woanders? Setze ihn beim nächsten Versuch an einen neuen Platz, nie wieder an denselben.": "<b>Cambia de sitio:</b> ¿Una letra aparece, pero en otro lugar? Ponla en un sitio nuevo en el siguiente intento, nunca en el mismo.",
+ "<b>An die Endung denken:</b> Viele Hauptwörter enden auf E, EN, ER oder UNG. Und ein Buchstabe kann auch doppelt vorkommen.": "<b>Piensa en la terminación:</b> Muchas palabras acaban en A, O, ÓN o DOR. Y una letra también puede aparecer dos veces."
 }

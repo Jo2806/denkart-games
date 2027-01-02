@@ -72,5 +72,8 @@
  "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.": "El número siguiente está a un salto de caballo: dos casillas en una dirección y una hacia el lado.",
  "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.": "Cada flecha señala la dirección del número siguiente. Puede estar a cualquier distancia.",
  "Andere Nachbarn": "Otras vecinas",
- "Anderer Weg": "Otro camino"
+ "Anderer Weg": "Otro camino",
+ "<b>Kurze Lücken zuerst:</b> Zwischen 12 und 14 fehlt nur die 13. Sie liegt neben beiden, oft gibt es dafür nur ein Feld.": "<b>Primero los huecos cortos:</b> Entre 12 y 14 solo falta el 13. Está junto a los dos, y a menudo solo hay una casilla posible.",
+ "<b>Abstand zählen:</b> Von der 5 zur 11 sind es sechs Schritte. Liegen sie genau sechs Felder auseinander, macht der Weg keinen Umweg.": "<b>Cuenta la distancia:</b> Del 5 al 11 hay seis pasos. Si están justo a seis casillas, el camino no da ningún rodeo.",
+ "<b>Ecken nicht vergessen:</b> In eine Ecke geht der Weg hinein und gleich wieder hinaus. Lass kein freies Feld ohne zwei offene Nachbarn zurück, außer am Anfang oder Ende des Weges.": "<b>No olvides las esquinas:</b> El camino entra en una esquina y sale enseguida. No dejes ninguna casilla libre sin dos vecinas abiertas, salvo al principio o al final del camino."
 }

@@ -1508,5 +1508,7 @@
   "one": "{n} invité",
   "other": "{n} invités"
  },
- "eingeladen": "invitation envoyée"
+ "eingeladen": "invitation envoyée",
+ "Tipps zum Lösen": "Astuces",
+ "Die Tipps gehen von den Grundregeln aus. In manchen Spielvarianten gilt etwas anderes.": "Ces astuces partent des règles de base. Dans certaines variantes, c’est différent."
 }

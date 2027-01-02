@@ -81,5 +81,7 @@
  "{n} Felder": {
   "one": "{n} cell",
   "other": "{n} cells"
- }
+ },
+ "<b>Lange Autos im Blick:</b> Sie brauchen viele freie Felder am Stück. Überlege früh, wo sie hinkönnen, und mach dort Platz.": "<b>Watch the long cars:</b> They need many free cells in a row. Work out early where they can go and make room there.",
+ "<b>Ganz zur Seite:</b> Fahre Autos, die du nicht mehr brauchst, bis an den Rand. So bleiben die freien Felder in der Mitte zusammen.": "<b>All the way aside:</b> Drive cars you no longer need right up to the edge. That keeps the free cells together in the middle."
 }

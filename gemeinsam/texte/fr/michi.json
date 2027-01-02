@@ -72,5 +72,8 @@
  "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.": "Le nombre suivant est à un saut de cavalier : deux cases dans une direction et une sur le côté.",
  "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.": "Chaque flèche montre la direction du nombre suivant. Il peut être à n’importe quelle distance.",
  "Andere Nachbarn": "Autres voisines",
- "Anderer Weg": "Autre chemin"
+ "Anderer Weg": "Autre chemin",
+ "<b>Kurze Lücken zuerst:</b> Zwischen 12 und 14 fehlt nur die 13. Sie liegt neben beiden, oft gibt es dafür nur ein Feld.": "<b>D’abord les petits écarts :</b> Entre 12 et 14, il ne manque que le 13. Il touche les deux, et souvent une seule case convient.",
+ "<b>Abstand zählen:</b> Von der 5 zur 11 sind es sechs Schritte. Liegen sie genau sechs Felder auseinander, macht der Weg keinen Umweg.": "<b>Compter la distance :</b> De 5 à 11, il y a six pas. S’ils sont exactement à six cases l’un de l’autre, le chemin ne fait aucun détour.",
+ "<b>Ecken nicht vergessen:</b> In eine Ecke geht der Weg hinein und gleich wieder hinaus. Lass kein freies Feld ohne zwei offene Nachbarn zurück, außer am Anfang oder Ende des Weges.": "<b>Ne pas oublier les coins :</b> Le chemin entre dans un coin et en ressort aussitôt. Ne laisse aucune case libre sans deux voisines ouvertes, sauf au début ou à la fin du chemin."
 }

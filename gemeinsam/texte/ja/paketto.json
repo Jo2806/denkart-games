@@ -52,5 +52,8 @@
  "Störungen": "障害",
  "Andere Pakete": "別のパケット",
  "Andere Aufgabe": "別の課題",
- "{n} Linien": "線{n}本"
+ "{n} Linien": "線{n}本",
+ "<b>Von zwei Seiten:</b> Verfolge die Pakete von oben nach unten und die Ziele von unten nach oben. In der Mitte treffen sie sich.": "<b>両側から：</b>パケットは上から下へ、行き先は下から上へたどります。真ん中で出会います。",
+ "<b>Hinweise vergleichen:</b> Steht über und unter einer Weiche derselbe Buchstabe auf derselben Linie, ist sie gerade. Steht er danach auf der anderen Linie, ist sie gekreuzt.": "<b>ヒントを比べる：</b>スイッチの上と下で同じ文字が同じ線にあれば、直進です。下で別の線に移っていれば、交差です。",
+ "<b>Weite Wege zuerst:</b> Pakete, die weit zur Seite müssen, brauchen viele gekreuzte Weichen. Für sie gibt es oft nur wenige Wege.": "<b>遠い行き先から：</b>横に遠くまで進むパケットには、交差したスイッチがたくさん必要です。通れる道は少ないことがよくあります。"
 }

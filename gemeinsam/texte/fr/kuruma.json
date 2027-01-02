@@ -81,5 +81,7 @@
  "{n} Felder": {
   "one": "{n} case",
   "other": "{n} cases"
- }
+ },
+ "<b>Lange Autos im Blick:</b> Sie brauchen viele freie Felder am Stück. Überlege früh, wo sie hinkönnen, und mach dort Platz.": "<b>Surveiller les longues voitures :</b> Elles ont besoin de plusieurs cases libres à la suite. Réfléchis tôt où elles peuvent aller et fais-y de la place.",
+ "<b>Ganz zur Seite:</b> Fahre Autos, die du nicht mehr brauchst, bis an den Rand. So bleiben die freien Felder in der Mitte zusammen.": "<b>Bien sur le côté :</b> Conduis jusqu’au bord les voitures dont tu n’as plus besoin. Les cases libres restent ainsi ensemble au milieu."
 }

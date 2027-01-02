@@ -52,5 +52,8 @@
  "Störungen": "Disruptions",
  "Andere Pakete": "Different packets",
  "Andere Aufgabe": "Different task",
- "{n} Linien": "{n} lines"
+ "{n} Linien": "{n} lines",
+ "<b>Von zwei Seiten:</b> Verfolge die Pakete von oben nach unten und die Ziele von unten nach oben. In der Mitte treffen sie sich.": "<b>From two sides:</b> Follow the packets from top to bottom and the destinations from bottom to top. They meet in the middle.",
+ "<b>Hinweise vergleichen:</b> Steht über und unter einer Weiche derselbe Buchstabe auf derselben Linie, ist sie gerade. Steht er danach auf der anderen Linie, ist sie gekreuzt.": "<b>Compare the clues:</b> If the same letter is on the same line above and below a switch, it is straight. If it is on the other line afterwards, it is crossed.",
+ "<b>Weite Wege zuerst:</b> Pakete, die weit zur Seite müssen, brauchen viele gekreuzte Weichen. Für sie gibt es oft nur wenige Wege.": "<b>Long ways first:</b> Packets that have to go far to the side need many crossed switches. There are often only a few ways for them."
 }

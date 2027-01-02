@@ -65,5 +65,8 @@
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Un fil peut passer par le bord et rentre du côté opposé, dans la même ligne ou colonne. Si un mur rouge se dresse entre deux cases, aucun fil ne le traverse.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Les cases sont des hexagones. Un fil continue dans l’une des six cases autour. Si un mur rouge se dresse entre deux cases, aucun fil ne le traverse.",
  "Andere Rechnungen": "Autres calculs",
- "Andere Nachbarn": "Autres voisines"
+ "Andere Nachbarn": "Autres voisines",
+ "<b>In der Ecke anfangen:</b> Ein Eckfeld hat nur zwei Nachbarn. Deshalb kommen dort nur wenige Rechnungen infrage.": "<b>Commencer dans un coin :</b> Une case de coin n’a que deux voisines. Peu de calculs y sont donc possibles.",
+ "<b>Gleichheitszeichen zählen:</b> Jeder Weg hat genau eines. So viele Gleichheitszeichen du siehst, so viele Wege gibt es.": "<b>Compter les signes égal :</b> Chaque fil en a exactement un. Il y a autant de fils que de signes égal.",
+ "<b>Reste vermeiden:</b> Trennt ein Weg weniger als 5 Felder vom Rest ab, passt dort keine Rechnung mehr hinein. Dann ist er ein Köder.": "<b>Éviter les restes :</b> Si un fil sépare moins de 5 cases du reste, aucun calcul n’y entre plus. C’est alors un leurre."
 }

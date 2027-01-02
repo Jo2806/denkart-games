@@ -108,5 +108,8 @@
  },
  "Ziel {n} L": "But {n} L",
  "Ziele": "Buts",
- "Ziel {n}": "But {n}"
+ "Ziel {n}": "But {n}",
+ "<b>Unterschiede nutzen:</b> Gießt du aus einem vollen 8-Liter-Krug einen leeren 5-Liter-Krug voll, bleiben 3 Liter übrig.": "<b>Utiliser les différences :</b> Si tu remplis une cruche vide de 5 litres avec une cruche pleine de 8 litres, il reste 3 litres.",
+ "<b>Vom Ende her denken:</b> Nach jedem Guss ist ein Krug leer oder einer voll. Überlege, wie dabei im anderen die Zielmenge entstehen kann.": "<b>Partir de la fin :</b> Après chaque versement, une cruche est vide ou une autre est pleine. Cherche comment la quantité visée peut alors se trouver dans l’autre.",
+ "<b>Nicht im Kreis gießen:</b> Stehen in allen Krügen wieder dieselben Mengen wie vorhin, bringt dich dieser Weg nicht weiter. Nimm die Züge zurück.": "<b>Ne pas tourner en rond :</b> Si toutes les cruches contiennent de nouveau les mêmes quantités qu’avant, ce chemin ne mène à rien. Annule ces coups."
 }

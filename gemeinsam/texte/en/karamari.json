@@ -69,5 +69,8 @@
  "Ganz ohne Kreuzung geht dieses Rätsel nicht auf. Du bist fertig, wenn nur noch eine einzige übrig ist.": "This puzzle can’t be solved without any crossing. You’re done when only a single one is left.",
  "Weniger Freiheit": "Less Freedom",
  "Andere Kabel": "Other Cables",
- "Anderer Raum": "Other Space"
+ "Anderer Raum": "Other Space",
+ "<b>Die größten Störer zuerst:</b> Verschiebe zuerst den Ring, dessen Kabel am häufigsten andere kreuzen.": "<b>The worst ones first:</b> First move the ring whose cables cross others most often.",
+ "<b>Innen und außen:</b> Ringe mit vielen Kabeln liegen meist gut in der Mitte. Ringe mit einem oder zwei Kabeln finden leicht am Rand Platz.": "<b>Inside and outside:</b> Rings with many cables usually do well in the middle. Rings with one or two cables easily find a place at the edge.",
+ "<b>Kurze Kabel:</b> Rücke Ringe, die verbunden sind, nah zusammen. Kurze Kabel kreuzen seltener.": "<b>Short cables:</b> Move connected rings close together. Short cables cross less often."
 }

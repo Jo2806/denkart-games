@@ -61,5 +61,8 @@
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "길은 가장자리를 넘어갈 수 있고, 같은 가로줄이나 세로줄의 반대편으로 다시 들어옵니다. 두 칸 사이에 빨간 벽이 있으면 길이 지나갈 수 없습니다.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "칸은 육각형입니다. 길은 주변 여섯 칸 중 하나로 이어집니다. 두 칸 사이에 빨간 벽이 있으면 길이 지나갈 수 없습니다.",
  "Andere Rechnungen": "다른 계산",
- "Andere Nachbarn": "다른 이웃"
+ "Andere Nachbarn": "다른 이웃",
+ "<b>In der Ecke anfangen:</b> Ein Eckfeld hat nur zwei Nachbarn. Deshalb kommen dort nur wenige Rechnungen infrage.": "<b>모서리부터:</b> 모서리 칸은 이웃이 둘뿐입니다. 그래서 거기서 가능한 계산은 몇 개 없습니다.",
+ "<b>Gleichheitszeichen zählen:</b> Jeder Weg hat genau eines. So viele Gleichheitszeichen du siehst, so viele Wege gibt es.": "<b>등호 세기:</b> 길마다 등호가 정확히 하나 있습니다. 등호의 수만큼 길이 있습니다.",
+ "<b>Reste vermeiden:</b> Trennt ein Weg weniger als 5 Felder vom Rest ab, passt dort keine Rechnung mehr hinein. Dann ist er ein Köder.": "<b>자투리 피하기:</b> 어떤 길이 5칸보다 적은 칸을 따로 떼어 놓으면 거기에는 계산이 들어갈 수 없습니다. 그러면 그 길은 미끼입니다."
 }

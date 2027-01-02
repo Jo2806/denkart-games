@@ -88,5 +88,7 @@
  "Bei den meisten Rohren musst du rechnen, oft über mehrere Gabeln hinweg.": "ほとんどの管で、いくつもの分岐にわたる計算が必要です。",
  "Hier gibt es nur Gabeln mit zwei Wegen. Das Wasser wird also immer nur halbiert, und die Becken brauchen 1, 2, 4, 8 oder mehr Liter.": "ここには2方向の分岐しかありません。水はいつも半分になるだけで、水槽に必要なのは1、2、4、8リットルかそれ以上です。",
  "In manchen Rohren sitzt ein Wasserzähler. Seine Zahl sagt, wie viele Liter durch dieses Rohr fließen müssen. Stimmt die Menge, wird sie grün.": "一部の管には水量計があります。数字は、その管を流れる必要があるリットル数です。量が合うと緑になります。",
- "Die Kacheln sind Sechsecke. Rohre können in sechs Richtungen zeigen, eng oder weit abbiegen oder geradeaus laufen. Auch hier teilt jede Gabel das Wasser in gleiche Teile.": "タイルは六角形です。管は6方向に向き、急に曲がることも、ゆるく曲がることも、まっすぐ進むこともあります。ここでも分岐で水は等分されます。"
+ "Die Kacheln sind Sechsecke. Rohre können in sechs Richtungen zeigen, eng oder weit abbiegen oder geradeaus laufen. Auch hier teilt jede Gabel das Wasser in gleiche Teile.": "タイルは六角形です。管は6方向に向き、急に曲がることも、ゆるく曲がることも、まっすぐ進むこともあります。ここでも分岐で水は等分されます。",
+ "<b>Rückwärts rechnen:</b> Braucht ein Becken hinter einer Gabel ÷2 genau 3 Liter, müssen dort 6 ankommen. So gehst du Stück für Stück zur Quelle zurück.": "<b>逆に計算する：</b>÷2の分岐の先の水槽にちょうど3リットル必要なら、分岐には6リットル届かなければなりません。こうして少しずつ水源まで戻ります。",
+ "<b>Kein Kreis:</b> Würde ein Rohr zwei Stellen verbinden, die schon zusammenhängen, steht es falsch.": "<b>輪を作らない：</b>すでにつながっている2か所をさらにつなぐ管は、向きが違います。"
 }

@@ -183,5 +183,8 @@
  "Sonnenblumen": "ひまわり",
  "Adele Bloch-Bauer I": "アデーレ・ブロッホ＝バウアーの肖像 I",
  "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "正しい位置の数字は金色になり、絵のタイルは金色の縁がつきます。オフにすると、最後まで正しいかどうか分かりません。",
- "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "正しい位置にあるものは金色に光ります。数字は全体、絵のタイルは縁が光ります。"
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "正しい位置にあるものは金色に光ります。数字は全体、絵のタイルは縁が光ります。",
+ "<b>Zeile für Zeile:</b> Lege zuerst die oberste Zeile, dann die nächste. Was fertig ist, lässt du möglichst liegen.": "<b>1行ずつ：</b>まずいちばん上の行、次にその下の行をそろえます。できあがった行は、なるべく動かしません。",
+ "<b>Die letzten zwei einer Zeile:</b> Schiebe die vorletzte Kachel in die Ecke und die letzte direkt darunter. Dann rutschen beide nacheinander an ihren Platz.": "<b>行の最後の2枚：</b>最後から2枚目を角へ、最後の1枚をそのすぐ下へ動かします。すると2枚が順に正しい場所へ入ります。",
+ "<b>Der Schluss:</b> Die unteren zwei Zeilen löst du spaltenweise von links nach rechts.": "<b>仕上げ：</b>下の2行は、左から右へ1列ずつそろえます。"
 }

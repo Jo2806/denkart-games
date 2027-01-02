@@ -59,5 +59,8 @@
  "Du vergleichst die Kombinationen von Zeile und Spalte und machst dir Notizen.": "Tu compares les combinaisons de la ligne et de la colonne et prends des notes.",
  "Zusätzlich suchst du Paare und rechnest mit dem kleinsten und größten möglichen Rest.": "En plus, tu cherches des paires et calcules avec le plus petit et le plus grand reste possibles.",
  "Summen": "Kakuro",
- "Feld antippen: passende Kombinationen": "Toucher une case : combinaisons possibles"
+ "Feld antippen: passende Kombinationen": "Toucher une case : combinaisons possibles",
+ "<b>Eindeutige Summen:</b> In zwei Feldern ist 3 immer 1 + 2, 4 ist 1 + 3, 16 ist 7 + 9 und 17 ist 8 + 9. In drei Feldern ist 6 immer 1 + 2 + 3 und 24 ist 7 + 8 + 9.": "<b>Sommes uniques :</b> En deux cases, 3 est toujours 1 + 2, 4 est 1 + 3, 16 est 7 + 9 et 17 est 8 + 9. En trois cases, 6 est toujours 1 + 2 + 3 et 24 est 7 + 8 + 9.",
+ "<b>Kreuzungen ansehen:</b> In ein Feld passt nur, was in seiner Zeile und in seiner Spalte möglich ist. Oft bleibt genau eine Ziffer übrig.": "<b>Regarder les croisements :</b> Une case n’accepte que ce qui est possible dans sa ligne et dans sa colonne. Souvent, il reste un seul chiffre.",
+ "<b>Das letzte Feld ausrechnen:</b> Fehlt in einer Reihe nur noch ein Feld, zieh die anderen Ziffern von der Summe ab.": "<b>Calculer la dernière case :</b> S’il ne manque qu’une case dans une rangée, retire les autres chiffres de la somme."
 }

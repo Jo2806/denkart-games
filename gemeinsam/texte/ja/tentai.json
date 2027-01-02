@@ -50,5 +50,8 @@
  "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.": "盤面は六角形でできています。ここでも、どの銀河も逆さにして同じ形になります。",
  "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.": "ここでは回転ではなく鏡写しです。星の中の青い線が鏡で、その両側で銀河は同じ形になります。",
  "Im Weltall": "宇宙で",
- "Andere Formen": "別の形"
+ "Andere Formen": "別の形",
+ "<b>Direkt am Stern beginnen:</b> Liegt ein Stern auf einer Linie oder einer Ecke, gehören alle Felder, die er berührt, zu seiner Galaxie.": "<b>星のすぐそばから：</b>星が線や角の上にあれば、星が触れているマスはすべてその銀河に入ります。",
+ "<b>Gegenüber prüfen:</b> Liegt das Feld gegenüber vom Stern außerhalb oder gehört es schon zu einer anderen Galaxie, passt auch dieses Feld nicht.": "<b>向かい側を確かめる：</b>星をはさんだ向かい側が盤面の外か、ほかの銀河のマスなら、このマスも入りません。",
+ "<b>Vom Feld aus fragen:</b> Welche Sterne können dieses Feld überhaupt erreichen? In Ecken und am Rand ist es oft nur einer.": "<b>マスから考える：</b>このマスに届く星はどれでしょう。角や端では、1つだけのことがよくあります。"
 }

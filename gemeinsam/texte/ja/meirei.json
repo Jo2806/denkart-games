@@ -98,5 +98,8 @@
  "Anderes Ziel": "別の目標",
  "Andere Befehle": "別の命令",
  "Lücke": "空き",
- "{f}, bei Hindernis {f2}": "{f}、障害物があれば{f2}"
+ "{f}, bei Hindernis {f2}": "{f}、障害物があれば{f2}",
+ "<b>Erst den Weg ansehen:</b> Fahre mit den Augen vom Start zur Fahne. Achte auf Stücke, die sich wiederholen, zum Beispiel Treppen.": "<b>まず道を見る：</b>スタートから旗まで目でたどります。階段のように、くり返す部分を探しましょう。",
+ "<b>Schritte aufteilen:</b> Sechsmal rechts und dreimal runter ist dreimal dasselbe: rechts, rechts, runter.": "<b>歩数を分ける：</b>右へ6回と下へ3回は、「右、右、下」を3回くり返すのと同じです。",
+ "<b>Ausprobieren und zusehen:</b> Lass das Programm laufen. Wo der Roboter falsch abbiegt oder anstößt, liegt meist der Fehler.": "<b>動かして見る：</b>プログラムを動かしてみます。ロボットが曲がりまちがえたり、ぶつかったりするところに、たいてい間違いがあります。"
 }

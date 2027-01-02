@@ -86,5 +86,7 @@
   "other": "컴퓨터 사이는 항상 <b>{n}</b>칸"
  },
  "Jeder Ring zählt für sich: 1, 2, 3 …": "링마다 따로 셉니다: 1, 2, 3 …",
- "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "화살표 방향으로 1, 2, 3 … 순서"
+ "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "화살표 방향으로 1, 2, 3 … 순서",
+ "<b>Rand und Ecken:</b> In eine Ecke passt eine Kurve nur in einer Stellung. Eine gerade Leitung am Rand läuft immer am Rand entlang.": "<b>가장자리와 모서리:</b> 모서리의 곡선은 한 방향으로만 맞습니다. 가장자리의 곧은 케이블은 항상 가장자리를 따라갑니다.",
+ "<b>Den Zahlen folgen:</b> Verfolge die Leitung von einem Rechner zum nächsten. Folgt auf die 2 nicht die 1 oder die 3, steht unterwegs eine Doppelkachel falsch.": "<b>숫자 따라가기:</b> 한 컴퓨터에서 다음 컴퓨터까지 케이블을 따라가 보세요. 2 다음이 1도 3도 아니면 가는 길의 이중 타일 하나가 잘못된 것입니다."
 }

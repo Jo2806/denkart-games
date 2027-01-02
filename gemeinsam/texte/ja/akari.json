@@ -44,5 +44,8 @@
  "Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn.": "盤面は六角形でできています。ランプは6方向を照らし、数字は6つの隣をすべて数えます。",
  "Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg.": "盤面に端はありません。右に出た光は左から戻り、上下も同じです。数字も端を越えて数えます。",
  "Besondere Felder": "特別なマス",
- "Andere Lampen": "別のランプ"
+ "Andere Lampen": "別のランプ",
+ "<b>Sichere Zahlen:</b> Hat eine Mauer nur so viele freie Nachbarfelder, wie ihre Zahl sagt, kommt auf jedes eine Lampe.": "<b>確実な数字：</b>壁のまわりの空きマスが数字と同じ数しかなければ、そのすべてにランプを置きます。",
+ "<b>Felder ausschließen:</b> Neben einer 0 steht keine Lampe, in beleuchteten Feldern auch nicht. Schräg neben einer 3 steht ebenfalls nie eine.": "<b>置けないマスを探す：</b>0の隣と、すでに明るいマスにはランプを置けません。3の斜め隣にも決して置けません。",
+ "<b>Dunkle Felder:</b> Frage dich bei einem dunklen Feld, von wo es noch Licht bekommen kann. Bleibt nur eine Stelle, steht dort eine Lampe.": "<b>暗いマス：</b>暗いマスに、どこから光を届けられるか考えます。1か所しかなければ、そこにランプを置きます。"
 }

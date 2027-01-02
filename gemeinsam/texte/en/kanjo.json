@@ -90,5 +90,7 @@
   "other": "Always <b>{n}</b> spaces between two computers"
  },
  "Jeder Ring zählt für sich: 1, 2, 3 …": "Each ring counts for itself: 1, 2, 3 …",
- "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Order 1, 2, 3 … along the arrows"
+ "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Order 1, 2, 3 … along the arrows",
+ "<b>Rand und Ecken:</b> In eine Ecke passt eine Kurve nur in einer Stellung. Eine gerade Leitung am Rand läuft immer am Rand entlang.": "<b>Edge and corners:</b> In a corner, a curve fits in only one position. A straight cable at the edge always runs along the edge.",
+ "<b>Den Zahlen folgen:</b> Verfolge die Leitung von einem Rechner zum nächsten. Folgt auf die 2 nicht die 1 oder die 3, steht unterwegs eine Doppelkachel falsch.": "<b>Follow the numbers:</b> Follow the cable from one computer to the next. If the 2 is not followed by the 1 or the 3, a double tile on the way is wrong."
 }

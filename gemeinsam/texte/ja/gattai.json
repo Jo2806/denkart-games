@@ -76,7 +76,6 @@
  "Wenige Zahlen je Ziel.": "目標ごとの数字は少しだけです。",
  "Mehr Zahlen je Ziel.": "目標ごとの数字が増えます。",
  "Viele Zahlen je Ziel oder größere Zielzahlen.": "目標ごとの数字が多いか、目標の数が大きくなります。",
- "Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "まず、どの数字がどの目標のものかを考えます。やみくもに試すより役立ちます。",
  "Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder.": "どのパズルも必ず解けます。やり方がいくつあっても、どれでも正解です。",
  "Verschmelzen": "合体",
  "Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen.": "4つの計算記号のうち1つが消されていて使えません。残りの3つで解きます。",
@@ -92,5 +91,8 @@
  "Andere Ziele": "別の目標",
  "{x} Felder": "{x}マス",
  "geteilt": "割り算",
- "Alle Goldfelder gleich": "金色のマスが全部同じ"
+ "Alle Goldfelder gleich": "金色のマスが全部同じ",
+ "<b>Erst zuordnen:</b> Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "<b>まず分ける：</b>まず、どの数字がどの目標のものかを考えます。やみくもに試すより役立ちます。",
+ "<b>Vom Ziel zurückrechnen:</b> Soll 24 herauskommen und liegt eine 6 bereit, fehlt dir eine 4 zum Malnehmen oder eine 18 zum Dazuzählen.": "<b>目標から逆算する：</b>24を作りたくて6があるなら、足りないのは、かける4か、足す18です。",
+ "<b>Außen anfangen:</b> Schiebe Zahlen in Ecken und am Rand früh los. Später versperren ihnen Lücken leicht den Weg.": "<b>外側から始める：</b>角や端の数字は早めに動かします。あとになると、空きに道をふさがれやすくなります。"
 }

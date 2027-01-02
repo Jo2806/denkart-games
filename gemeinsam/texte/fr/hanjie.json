@@ -479,5 +479,8 @@
  "Garnrolle": "Bobine de fil",
  "Korb": "Panier",
  "Bagel": "Bagel",
- "Auto": "Voiture"
+ "Auto": "Voiture",
+ "<b>Große Blöcke zuerst:</b> In einer Reihe mit 10 Feldern deckt ein Block von 8 die 6 mittleren Felder immer ab, egal wo er liegt.": "<b>D’abord les grands blocs :</b> Dans une rangée de 10 cases, un bloc de 8 couvre toujours les 6 cases du milieu, où qu’il soit.",
+ "<b>Zusammenzählen:</b> Zähle alle Blöcke einer Reihe und je eine Lücke dazwischen zusammen. Kommt genau ihre Länge heraus, steht die ganze Reihe fest.": "<b>Additionner :</b> Additionne tous les blocs d’une rangée et un trou entre chacun. Si tu obtiens exactement sa longueur, toute la rangée est fixée.",
+ "<b>Vom Rand aus:</b> Ist das erste Feld einer Reihe ausgemalt, beginnt dort der erste Block. Ist ein Block fertig, kommt an beide Enden ein Kreuz.": "<b>À partir du bord :</b> Si la première case d’une rangée est coloriée, le premier bloc commence là. Quand un bloc est complet, mets une croix à ses deux bouts."
 }

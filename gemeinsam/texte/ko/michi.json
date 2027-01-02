@@ -71,5 +71,8 @@
  "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.": "다음 숫자는 나이트가 움직이는 자리에 있습니다. 한 방향으로 두 칸, 옆으로 한 칸입니다.",
  "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.": "화살표마다 다음 숫자의 방향을 가리킵니다. 거리는 얼마든지 멀 수 있습니다.",
  "Andere Nachbarn": "다른 이웃",
- "Anderer Weg": "다른 길"
+ "Anderer Weg": "다른 길",
+ "<b>Kurze Lücken zuerst:</b> Zwischen 12 und 14 fehlt nur die 13. Sie liegt neben beiden, oft gibt es dafür nur ein Feld.": "<b>짧은 빈 구간부터:</b> 12와 14 사이에는 13만 빠져 있습니다. 둘 다의 옆이어야 하므로 들어갈 칸이 하나뿐일 때가 많습니다.",
+ "<b>Abstand zählen:</b> Von der 5 zur 11 sind es sechs Schritte. Liegen sie genau sechs Felder auseinander, macht der Weg keinen Umweg.": "<b>거리 세기:</b> 5에서 11까지는 여섯 걸음입니다. 정확히 여섯 칸 떨어져 있으면 길은 돌아가지 않습니다.",
+ "<b>Ecken nicht vergessen:</b> In eine Ecke geht der Weg hinein und gleich wieder hinaus. Lass kein freies Feld ohne zwei offene Nachbarn zurück, außer am Anfang oder Ende des Weges.": "<b>모서리 잊지 않기:</b> 길은 모서리로 들어갔다가 바로 나옵니다. 길의 시작과 끝이 아니라면 열린 이웃이 둘이 안 되는 빈칸을 남기지 마세요."
 }

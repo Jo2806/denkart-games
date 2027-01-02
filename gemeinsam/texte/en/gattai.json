@@ -83,7 +83,6 @@
  "Wenige Zahlen je Ziel.": "Few numbers per target.",
  "Mehr Zahlen je Ziel.": "More numbers per target.",
  "Viele Zahlen je Ziel oder größere Zielzahlen.": "Many numbers per target or larger target numbers.",
- "Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "First think about which numbers belong to which target. That helps more than trial and error.",
  "Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder.": "Every puzzle can be solved. If there are several ways, each one counts.",
  "Verschmelzen": "Merge",
  "Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen.": "One of the four signs is crossed out and blocked. You have to manage with the other three.",
@@ -99,5 +98,8 @@
  "Andere Ziele": "Different targets",
  "{x} Felder": "{x} cells",
  "geteilt": "divided by",
- "Alle Goldfelder gleich": "All golden cells equal"
+ "Alle Goldfelder gleich": "All golden cells equal",
+ "<b>Erst zuordnen:</b> Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "<b>Assign first:</b> First think about which numbers belong to which target. That helps more than trial and error.",
+ "<b>Vom Ziel zurückrechnen:</b> Soll 24 herauskommen und liegt eine 6 bereit, fehlt dir eine 4 zum Malnehmen oder eine 18 zum Dazuzählen.": "<b>Calculate back from the target:</b> If you need 24 and have a 6, you are missing a 4 to multiply or an 18 to add.",
+ "<b>Außen anfangen:</b> Schiebe Zahlen in Ecken und am Rand früh los. Später versperren ihnen Lücken leicht den Weg.": "<b>Start on the outside:</b> Move numbers in corners and at the edge early. Later, gaps can easily block their way."
 }

@@ -62,5 +62,8 @@
  "Der linke und der rechte Rand gehören zusammen, dort laufen die Striche weiter. Auch ein Ring ganz herum ist verboten. Die Zahlen am Rand stehen deshalb auf beiden Seiten.": "Les bords gauche et droit vont ensemble, et les traits y continuent. Une boucle qui fait tout le tour est interdite aussi. C’est pourquoi les nombres du bord figurent des deux côtés.",
  "Die Kacheln sind Rauten, der Strich liegt längs oder quer. An manchen Ecken treffen sich sechs Rauten, an anderen nur drei.": "Les tuiles sont des losanges et le trait va en long ou en travers. À certains coins se rejoignent six losanges, à d’autres seulement trois.",
  "Lange Wege": "Longs chemins",
- "Besondere Kacheln": "Tuiles spéciales"
+ "Besondere Kacheln": "Tuiles spéciales",
+ "<b>Volle und leere Zahlen:</b> Bei 4 zeigen alle Striche ringsum zur Zahl, bei 0 keiner. Am Rand gilt das schon für die 2, in der Ecke für die 1.": "<b>Nombres pleins et vides :</b> Autour d’un 4, tous les traits vont vers le nombre, autour d’un 0 aucun. Au bord, c’est déjà vrai pour le 2, dans un coin pour le 1.",
+ "<b>Fertige Zahlen:</b> Hat eine Zahl schon alle ihre Striche, laufen die übrigen Striche ringsum an ihr vorbei.": "<b>Nombres terminés :</b> Quand un nombre a déjà tous ses traits, les autres traits autour passent à côté.",
+ "<b>Ringe verhindern:</b> Fehlt zu einem geschlossenen Ring nur noch ein Strich, liegt er andersherum.": "<b>Empêcher les boucles :</b> S’il ne manque qu’un trait pour fermer une boucle, il va dans l’autre sens."
 }

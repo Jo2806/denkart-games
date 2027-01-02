@@ -196,5 +196,8 @@
  "Sonnenblumen": "Los girasoles",
  "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
  "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Los números en su sitio se vuelven dorados y las piezas de imagen reciben un borde dorado. Si lo desactivas, solo ves al final qué es correcto.",
- "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Lo que ya está en su sitio brilla en dorado: los números enteros, las piezas de imagen en el borde."
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Lo que ya está en su sitio brilla en dorado: los números enteros, las piezas de imagen en el borde.",
+ "<b>Zeile für Zeile:</b> Lege zuerst die oberste Zeile, dann die nächste. Was fertig ist, lässt du möglichst liegen.": "<b>Fila a fila:</b> Coloca primero la fila de arriba y luego la siguiente. Lo que ya está listo, déjalo quieto si puedes.",
+ "<b>Die letzten zwei einer Zeile:</b> Schiebe die vorletzte Kachel in die Ecke und die letzte direkt darunter. Dann rutschen beide nacheinander an ihren Platz.": "<b>Las dos últimas de una fila:</b> Lleva la penúltima ficha a la esquina y la última justo debajo. Después, las dos entran en su sitio una tras otra.",
+ "<b>Der Schluss:</b> Die unteren zwei Zeilen löst du spaltenweise von links nach rechts.": "<b>El final:</b> Las dos filas de abajo se resuelven por columnas, de izquierda a derecha."
 }

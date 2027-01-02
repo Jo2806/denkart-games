@@ -100,5 +100,8 @@
  "Anderes Ziel": "Otra meta",
  "Andere Befehle": "Otros comandos",
  "Lücke": "Hueco",
- "{f}, bei Hindernis {f2}": "{f}, ante un obstáculo {f2}"
+ "{f}, bei Hindernis {f2}": "{f}, ante un obstáculo {f2}",
+ "<b>Erst den Weg ansehen:</b> Fahre mit den Augen vom Start zur Fahne. Achte auf Stücke, die sich wiederholen, zum Beispiel Treppen.": "<b>Mira primero el camino:</b> Recorre con la vista el camino de la salida a la bandera. Fíjate en los tramos que se repiten, por ejemplo escaleras.",
+ "<b>Schritte aufteilen:</b> Sechsmal rechts und dreimal runter ist dreimal dasselbe: rechts, rechts, runter.": "<b>Reparte los pasos:</b> Seis veces a la derecha y tres hacia abajo es tres veces lo mismo: derecha, derecha, abajo.",
+ "<b>Ausprobieren und zusehen:</b> Lass das Programm laufen. Wo der Roboter falsch abbiegt oder anstößt, liegt meist der Fehler.": "<b>Prueba y observa:</b> Pon en marcha el programa. El error suele estar donde el robot gira mal o choca."
 }

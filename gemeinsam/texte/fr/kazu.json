@@ -108,5 +108,8 @@
  "Zielzahl": "Cible",
  "Weiter": "Suivant",
  "{n} Z.": "{n} c.",
- "Ziel##Zahl": "Cible"
+ "Ziel##Zahl": "Cible",
+ "<b>Nah herankommen:</b> Suche zwei Zahlen, die malgenommen fast das Ziel ergeben. Den Rest schaffst du mit Plus oder Minus.": "<b>S’approcher :</b> Cherche deux nombres qui, multipliés, donnent presque la cible. Tu obtiens le reste avec plus ou moins.",
+ "<b>Vom Ziel zurückrechnen:</b> Ist das Ziel 84 und hast du eine 7, brauchst du aus den anderen Zahlen nur noch eine 12.": "<b>Calculer à partir de la cible :</b> Si la cible est 84 et que tu as un 7, il te suffit d’obtenir 12 avec les autres nombres.",
+ "<b>Kleine Helfer bauen:</b> Fehlt dir nur 1 oder 2? 9 − 8 ergibt 1, und 6 : 3 ergibt 2.": "<b>Fabriquer de petits coups de pouce :</b> Il te manque seulement 1 ou 2 ? 9 − 8 donne 1, et 6 : 3 donne 2."
 }

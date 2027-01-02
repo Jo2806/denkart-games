@@ -57,5 +57,8 @@
  "Andere Rechnung": "Otro cálculo",
  "Andere Sicht": "Otra vista",
  "Anderes Ende": "Otro final",
- "Immer zwei Zahlen mit {x}": "Siempre dos números con {x}"
+ "Immer zwei Zahlen mit {x}": "Siempre dos números con {x}",
+ "<b>Seltene Zahlen zuerst:</b> Gibt es nur eine 2 und eine 8, gehören sie sicher zusammen. Suche, was noch zwischen ihnen liegt.": "<b>Primero los números raros:</b> Si solo hay un 2 y un 8, seguro que van juntos. Busca qué hay todavía entre ellos.",
+ "<b>Mögliche Partner zählen:</b> Kann eine Zahl nur mit einer einzigen anderen ein Paar bilden, ist das Paar sicher. Nur Zahlen in derselben Zeile oder Spalte kommen infrage.": "<b>Cuenta las parejas posibles:</b> Si un número solo puede formar pareja con uno, esa pareja es segura. Solo valen números de la misma fila o columna.",
+ "<b>Sichere Paare gleich wegnehmen:</b> Das verstellt nie etwas, es macht immer nur neue Wege frei.": "<b>Quita enseguida las parejas seguras:</b> Eso nunca bloquea nada, solo abre nuevos caminos."
 }

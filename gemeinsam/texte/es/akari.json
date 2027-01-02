@@ -44,5 +44,8 @@
  "Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn.": "El tablero está hecho de hexágonos. Cada lámpara alumbra en seis direcciones, y los números cuentan las seis vecinas.",
  "Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg.": "El tablero no tiene bordes: la luz que sale por la derecha vuelve a entrar por la izquierda, y lo mismo arriba y abajo. Los números también cuentan más allá del borde.",
  "Besondere Felder": "Casillas especiales",
- "Andere Lampen": "Otras lámparas"
+ "Andere Lampen": "Otras lámparas",
+ "<b>Sichere Zahlen:</b> Hat eine Mauer nur so viele freie Nachbarfelder, wie ihre Zahl sagt, kommt auf jedes eine Lampe.": "<b>Números seguros:</b> Si un muro tiene solo tantas casillas vecinas libres como dice su número, en cada una va una lámpara.",
+ "<b>Felder ausschließen:</b> Neben einer 0 steht keine Lampe, in beleuchteten Feldern auch nicht. Schräg neben einer 3 steht ebenfalls nie eine.": "<b>Descarta casillas:</b> Junto a un 0 no hay lámparas, y en las casillas iluminadas tampoco. En diagonal junto a un 3 tampoco hay nunca una.",
+ "<b>Dunkle Felder:</b> Frage dich bei einem dunklen Feld, von wo es noch Licht bekommen kann. Bleibt nur eine Stelle, steht dort eine Lampe.": "<b>Casillas oscuras:</b> Pregúntate desde dónde puede recibir luz todavía una casilla oscura. Si solo queda un sitio, ahí va una lámpara."
 }

@@ -79,5 +79,7 @@
  "Andere Paare": "Autres paires",
  "Berührende Zahlen ergeben zusammen <b>{n}</b>": "Les nombres qui se touchent font <b>{n}</b>",
  "Berührende Zahlen malgenommen ergeben <b>{n}</b>": "Les nombres qui se touchent, multipliés, font <b>{n}</b>",
- "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "En bleu <b class=\"bl\">13</b>, ailleurs <b>10</b>"
+ "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "En bleu <b class=\"bl\">13</b>, ailleurs <b>10</b>",
+ "<b>Nachbar für Nachbar:</b> Steht eine Kachel fest, kennst du die Zahl, die ihr gegenüberliegen muss. Hat der Nachbar sie nur einmal, steht auch er fest.": "<b>De voisine en voisine :</b> Quand une tuile est fixée, tu connais le nombre qui doit lui faire face. Si la voisine ne l’a qu’une fois, elle est fixée aussi.",
+ "<b>Stellungen ausschließen:</b> Jede Kachel hat nur vier Stellungen. Streiche in Gedanken alle, bei denen eine Seite zu keiner Zahl des Nachbarn passt.": "<b>Exclure des positions :</b> Chaque tuile n’a que quatre positions. Élimine en pensée celles où un côté ne va avec aucun nombre de la voisine."
 }

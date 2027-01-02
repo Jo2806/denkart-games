@@ -105,5 +105,8 @@
  "Zielzahl": "ターゲット",
  "Weiter": "次へ",
  "{n} Z.": "目標{n}",
- "Ziel##Zahl": "目標"
+ "Ziel##Zahl": "目標",
+ "<b>Nah herankommen:</b> Suche zwei Zahlen, die malgenommen fast das Ziel ergeben. Den Rest schaffst du mit Plus oder Minus.": "<b>近づける：</b>かけると目標に近くなる2つの数字を探します。残りは足し算か引き算で合わせます。",
+ "<b>Vom Ziel zurückrechnen:</b> Ist das Ziel 84 und hast du eine 7, brauchst du aus den anderen Zahlen nur noch eine 12.": "<b>目標から逆算する：</b>目標が84で7があるなら、ほかの数字で12を作ればよいだけです。",
+ "<b>Kleine Helfer bauen:</b> Fehlt dir nur 1 oder 2? 9 − 8 ergibt 1, und 6 : 3 ergibt 2.": "<b>小さい数を作る：</b>あと1か2だけ足りないときは、9 − 8で1、6 ÷ 3で2が作れます。"
 }

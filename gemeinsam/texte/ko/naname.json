@@ -61,5 +61,8 @@
  "Der linke und der rechte Rand gehören zusammen, dort laufen die Striche weiter. Auch ein Ring ganz herum ist verboten. Die Zahlen am Rand stehen deshalb auf beiden Seiten.": "왼쪽 끝과 오른쪽 끝은 이어져 있어 선이 계속됩니다. 한 바퀴를 도는 고리도 안 됩니다. 그래서 가장자리의 숫자는 양쪽에 있습니다.",
  "Die Kacheln sind Rauten, der Strich liegt längs oder quer. An manchen Ecken treffen sich sechs Rauten, an anderen nur drei.": "타일은 마름모이고 선은 길게 또는 가로질러 놓입니다. 마름모 여섯 개가 만나는 모서리도 있고 세 개만 만나는 모서리도 있습니다.",
  "Lange Wege": "긴 길",
- "Besondere Kacheln": "특별한 타일"
+ "Besondere Kacheln": "특별한 타일",
+ "<b>Volle und leere Zahlen:</b> Bei 4 zeigen alle Striche ringsum zur Zahl, bei 0 keiner. Am Rand gilt das schon für die 2, in der Ecke für die 1.": "<b>꽉 찬 숫자와 빈 숫자:</b> 4는 주위의 모든 선이 숫자로 향하고, 0은 하나도 향하지 않습니다. 가장자리에서는 2, 모서리에서는 1이 이미 꽉 찬 숫자입니다.",
+ "<b>Fertige Zahlen:</b> Hat eine Zahl schon alle ihre Striche, laufen die übrigen Striche ringsum an ihr vorbei.": "<b>완성된 숫자:</b> 숫자에 필요한 선이 다 모였으면 주위의 나머지 선은 그 모서리를 비켜 갑니다.",
+ "<b>Ringe verhindern:</b> Fehlt zu einem geschlossenen Ring nur noch ein Strich, liegt er andersherum.": "<b>고리 막기:</b> 선 하나만 더 있으면 고리가 닫히는 곳이라면 그 선은 반대 방향입니다."
 }

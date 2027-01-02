@@ -63,5 +63,8 @@
  "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung.": "어떤 소자는 비어 있습니다. 탭해서 AND나 OR를 고르세요. 이것도 답은 하나뿐입니다.",
  "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt.": "정확히 한 소자가 고장 났습니다. 전류를 보내면 안 될 때 보내거나 그 반대입니다. 찾아내서 스위치를 거기에 맞추고, 느낌표가 붙을 때까지 탭하세요.",
  "Andere Bausteine": "다른 소자",
- "NUR 1": "하나만"
+ "NUR 1": "하나만",
+ "<b>Oben anfangen:</b> Leuchtet eine Lampe über einem UND, führen beide Leitungen darunter Strom. Bleibt sie über einem ODER aus, führt keine Strom.": "<b>위에서 시작하기:</b> AND 위의 램프가 켜지면 아래 선 두 개에 모두 전류가 흐릅니다. OR 위의 램프가 꺼져 있으면 어느 쪽에도 흐르지 않습니다.",
+ "<b>Die zweite Leitung:</b> Ein ODER gibt Strom, aber eine Leitung führt keinen? Dann führt die andere Strom. Ein UND bleibt aus, aber eine führt Strom? Dann führt die andere keinen.": "<b>다른 쪽 선:</b> OR가 전류를 보내는데 한쪽 선에 흐르지 않으면 다른 쪽에 흐릅니다. AND가 보내지 않는데 한쪽에 흐르면 다른 쪽에는 흐르지 않습니다.",
+ "<b>Mehrfach prüfen:</b> Viele Schalter wirken auf mehrere Lampen. Weißt du, wie einer steht, folge seinen Leitungen nach oben zu allen Lampen.": "<b>여러 번 확인하기:</b> 많은 스위치가 여러 램프에 영향을 줍니다. 하나가 정해지면 그 선을 따라 위로 모든 램프까지 확인하세요."
 }
