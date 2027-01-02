@@ -992,5 +992,7 @@
  "Neue Taste „Magnet“": "新しいキー「磁石」",
  "Damit merkst du dir, dass auf einem Plättchen ein Magnet liegt, auch wenn seine Richtung noch offen ist. „Prüfen“ prüft das mit.": "向きがまだわからなくても、タイルに磁石があることをメモできます。「チェック」で一緒に確かめられます。",
  "Magnete: leichter und mit neuer Taste": "磁石：やさしくなり、新しいキーも追加",
- "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "いくつかの磁石が最初から正しく置かれています。「やさしい」では特に多くなります。キー「磁石」を使うと、向きがまだわからない磁石のあるタイルをメモできます。"
+ "Einige Magnete liegen jetzt von Anfang an richtig, in „Leicht“ besonders viele. Mit der Taste „Magnet“ merkst du dir Plättchen, auf denen ein Magnet liegt, dessen Richtung noch offen ist.": "いくつかの磁石が最初から正しく置かれています。「やさしい」では特に多くなります。キー「磁石」を使うと、向きがまだわからない磁石のあるタイルをメモできます。",
+ "Rechenregel bleibt sichtbar": "計算ルールが見えたままに",
+ "Fließt Wasser durch eine Gabel, steht ÷2 oder ÷3 jetzt klein daneben. So siehst du die Liter und die Regel zugleich.": "分岐に水が流れても、÷2や÷3が横に小さく表示されます。リットル数とルールを同時に確認できます。"
 }

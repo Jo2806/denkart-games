@@ -81,7 +81,7 @@
  "Kommt Wasser an, zeigt die Gabel, wie viele Liter in jeden Arm fließen.": "水が届くと、それぞれの先へ何リットル流れるかが分岐に表示されます。",
  "<b>÷2, Gabel:</b> Das Wasser teilt sich in zwei gleiche Teile.": "<b>÷2、分岐：</b>水が2等分されます。",
  "<b>÷3, Kreuzung:</b> Das Wasser teilt sich in drei gleiche Teile.": "<b>÷3、十字路：</b>水が3等分されます。",
- "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin.": "<b>分岐の数字：</b>それぞれの先へ流れるリットル数です。小さな矢印が行き先を示します。",
+ "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin. Die Regel steht klein daneben.": "<b>分岐の数字：</b>それぞれの先へ流れるリットル数です。小さな矢印が行き先を示します。ルールは横に小さく残ります。",
  "<b>×2, Pumpe:</b> Sie verdoppelt das Wasser.": "<b>×2、ポンプ：</b>水を2倍にします。",
  "Schon hier entscheiden die Zahlen, aber nur etwa bei jedem dritten Rohr. Den Rest verraten der Rand und die Nachbarn.": "ここでも数字が決め手ですが、およそ3本に1本だけです。残りは端や隣のタイルからわかります。",
  "Bei fast der Hälfte der Rohre musst du rechnen: Welche Menge kann hier überhaupt ankommen?": "半分近くの管で計算が必要です。ここにはどれだけの水が届きうるでしょうか？",
