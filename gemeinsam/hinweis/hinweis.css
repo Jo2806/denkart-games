@@ -1,10 +1,8 @@
-/* ---- Pointer to the help (Jo, 2026-12-26): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
-.hn-p{animation:hnp 1.2s ease-out 3;border-radius:50%!important;color:var(--gold)!important}
-@keyframes hnp{0%{box-shadow:0 0 0 0 var(--gold)}70%{box-shadow:0 0 0 13px transparent}100%{box-shadow:0 0 0 0 transparent}}
-/* A speech bubble in a soft warm grey (white was too hard, Jo), without a frame and with a tip to the "?", so that it does not look like a button (Jo, 2026-12-26) */
-#toast.hn-t{--hb:#4c4a45;--hf:var(--tx);--hi:#dcc58e}html.lt #toast.hn-t{--hb:#e3dac5;--hf:#2b2a27;--hi:#7a5c14}html.hc #toast.hn-t{--hb:#000;--hf:#fff;--hi:#ffd60a}
-#toast.hn-t,html.hc #toast.hn-t{max-width:none;white-space:nowrap;padding:12px 18px 13px;border:0;border-radius:22px;background:var(--hb);color:var(--hf);box-shadow:0 8px 24px rgba(0,0,0,.28)}
-#toast.hn-t::before{content:"";position:absolute;left:var(--hx);top:-13px;width:26px;height:14px;margin-left:-13px;background:var(--hb);clip-path:path("M0 14C7 14 10 8 13 0C16 8 19 14 26 14Z")}
-#toast.hn-t b{display:block;margin-bottom:1px;font-size:16px;font-weight:650}#toast.hn-t span{color:var(--hi);display:inline-flex;vertical-align:-4px}
-@media(prefers-reduced-motion:reduce){.hn-p{animation:none;box-shadow:0 0 0 2.5px var(--gold)}}
+/* ---- Pointer to the help (Jo, 2027-01-02): from gemeinsam/hinweis/, put in by einbauen.py. Do not change it here ---- */
+/* The word unfolds inside the button, so a tap on it opens the help too. .hn-i: the word is there, .hn-o: unfolded */
+#start .stt{transition:translate .5s cubic-bezier(.65,0,.35,1)}
+#start .stt #hp0.hn-i{justify-content:flex-start;padding-left:calc((var(--s-ib,44px) - var(--s-ii,26px))/2);overflow:hidden;transition:width .5s cubic-bezier(.65,0,.35,1)}#start .stt #hp0.hn-o{width:calc(var(--s-ib,44px) + var(--hw,0px))}
+#start #hp0>:not(.hn-w){flex:none}
+.hn-w{flex:none;margin-left:7px;font:600 16px/1.3 Geist,-apple-system,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;opacity:0;transition:opacity .25s}.hn-o .hn-w{opacity:1;transition:opacity .35s .2s}
+@media(prefers-reduced-motion:reduce){#start .stt,#start .stt #hp0.hn-i,.hn-w,.hn-o .hn-w{transition:none}}
 /* ---- End of the pointer to the help ---- */
