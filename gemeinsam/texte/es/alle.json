@@ -525,8 +525,6 @@
  "Schwierigkeit": "Dificultad",
  "gewählt": "elegida",
  "heute": "hoy",
- "Neu hier? Mit dem Fragezeichen erhältst du eine Anleitung und Bedienhilfen": "¿Es tu primera vez? El signo de interrogación te da instrucciones y ayuda",
- "<b>Neu hier?</b>Mit dem {zeichen} erhältst du eine<br>Anleitung und Bedienhilfen": "<b>¿Es tu primera vez?</b>El {zeichen} te da<br>instrucciones y ayuda",
  "Kreuze setzen": "Poner cruces",
  "Wähle unten das Kreuz.": "Elige abajo la cruz.",
  "Wischst du von einem Kreuz aus, verschwinden sie wieder.": "Si deslizas desde una cruz, vuelven a desaparecer.",
