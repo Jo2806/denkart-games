@@ -1006,8 +1006,8 @@
  "{n} Teilnehmer": {
   "other": "참가자 {n}명"
  },
- "{n} Spieler sind dabei": {
-  "other": "{n}명 참가"
+ "{n} noch nicht dabei": {
+  "other": "미참가 {n}명"
  },
  "Sollen wir dich erinnern?": "알려 드릴까요?",
  "Nicht jetzt": "나중에",

@@ -1024,9 +1024,9 @@
   "one": "{n} participant",
   "other": "{n} participants"
  },
- "{n} Spieler sind dabei": {
-  "one": "{n} joueur participe",
-  "other": "{n} joueurs participent"
+ "{n} noch nicht dabei": {
+  "one": "{n} pas encore inscrit",
+  "other": "{n} pas encore inscrits"
  },
  "Sollen wir dich erinnern?": "On te prévient ?",
  "Nicht jetzt": "Pas maintenant",

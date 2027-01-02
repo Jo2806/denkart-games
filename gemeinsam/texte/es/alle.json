@@ -1024,9 +1024,9 @@
   "one": "{n} participante",
   "other": "{n} participantes"
  },
- "{n} Spieler sind dabei": {
-  "one": "Participa {n} jugador",
-  "other": "Participan {n} jugadores"
+ "{n} noch nicht dabei": {
+  "one": "{n} aún no participa",
+  "other": "{n} aún no participan"
  },
  "Sollen wir dich erinnern?": "¿Te avisamos?",
  "Nicht jetzt": "Ahora no",

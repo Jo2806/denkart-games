@@ -1024,9 +1024,9 @@
   "one": "{n} player",
   "other": "{n} players"
  },
- "{n} Spieler sind dabei": {
-  "one": "{n} player is in",
-  "other": "{n} players are in"
+ "{n} noch nicht dabei": {
+  "one": "{n} not in yet",
+  "other": "{n} not in yet"
  },
  "Sollen wir dich erinnern?": "Shall we remind you?",
  "Nicht jetzt": "Not now",
