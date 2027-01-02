@@ -1006,8 +1006,8 @@
  "{n} Teilnehmer": {
   "other": "参加者{n}人"
  },
- "{n} Spieler sind dabei": {
-  "other": "{n}人が参加"
+ "{n} noch nicht dabei": {
+  "other": "未参加{n}人"
  },
  "Sollen wir dich erinnern?": "お知らせしましょうか？",
  "Nicht jetzt": "今はしない",
