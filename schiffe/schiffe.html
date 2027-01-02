@@ -1860,7 +1860,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.35";
+const APP_VER="2027-01-02.1";
 // Only if the page starts at the very top (top inset > 0): opened from the Denkart start page it begins below the status bar,
 // and then the missing height is that bar, not a gap at the bottom
 function topIn(){const p=document.createElement("div");p.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.documentElement.appendChild(p);const h=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();return h}
@@ -2382,6 +2382,8 @@ function loadCfg(){try{const c=JSON.parse(ls.get("sv-cfg"));
   return JSON.parse(JSON.stringify(DEF))}
 let cfg=loadCfg();
 const saveCfg=()=>ls.set("sv-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!SV_SEEN){cfg.sz="klein";cfg.cnt=Object.assign({},SZ.klein.cnt);cfg.diff=cfg.ai=AIS[0];saveCfg()}
 const fleetOf=cnt=>SIZES.flatMap(L=>Array(cnt[L]).fill(L));
 // Field size for a fleet: the smallest field that fits the longest ship and is at most about one third filled with ships
 // Unbekannte Flotte: the ships are drawn at random, only their number of cells and the longest length come from the game size

@@ -1660,7 +1660,7 @@ function gsHead(t,s,c,p){const m=document.getElementById("gsm"),h=(t?"<b>"+t+"</
   new MutationObserver(f).observe(A,{attributes:true,attributeFilter:["hidden"]});if(!A.hidden)f()}
 </script>
 <script>
-const APP_VER="2027-01-01.35";
+const APP_VER="2027-01-02.1";
 // iPad im Hochformat: Faktor, mit dem das Layout die Fläche füllt; 1 auf dem iPhone und im Querformat.
 // getBoundingClientRect() und innerWidth/innerHeight liefern Bildschirm-px, darum für Layoutmaße durch Z teilen (VW, VH)
 let Z=1;const VW=()=>innerWidth/Z,VH=()=>innerHeight/Z;
@@ -1815,6 +1815,8 @@ function waysOf(p,i,k,st){const seen=new Map(),[w,h]=p.size,row=i<h,o=w*h+(row?0
 
 let cfg={md:"classic",sz:"mittel",lv:"mittel",df:true};try{const c=JSON.parse(ls.get("gw-cfg"));if(c&&SZ[c.sz]&&LV[c.lv])cfg=Object.assign(cfg,c)}catch(e){}if(!MD[cfg.md])cfg.md="classic";
 const saveCfg=()=>ls.set("gw-cfg",JSON.stringify(cfg));
+// The very first visit starts with Klassisch, Klein, Leicht (Jo, 2027-01-02), later the last choice counts
+if(!GW_SEEN){cfg.sz="klein";cfg.lv="leicht";saveCfg()}
 // Kurztext (d) bzw. Regel (r) einer Spielvariante; im Kontrast-Modus gibt es kein Gold
 const mdTx=(k,f)=>document.documentElement.classList.contains("hc")?MD[k][f].replaceAll("{g}",$t("Schwarz")):MD[k][f].replaceAll("{g}",$t("Gold"));
 $("mdc").textContent=$t("{n} Spielvarianten",{n:GRP.reduce((n,g)=>n+g[1].length,0)});
