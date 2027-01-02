@@ -69,5 +69,8 @@
  "Ganz ohne Kreuzung geht dieses Rätsel nicht auf. Du bist fertig, wenn nur noch eine einzige übrig ist.": "Ce puzzle ne peut pas être résolu sans aucun croisement. Tu as fini quand il n’en reste qu’un seul.",
  "Weniger Freiheit": "Moins de liberté",
  "Andere Kabel": "Autres câbles",
- "Anderer Raum": "Autre espace"
+ "Anderer Raum": "Autre espace",
+ "<b>Die größten Störer zuerst:</b> Verschiebe zuerst den Ring, dessen Kabel am häufigsten andere kreuzen.": "<b>D’abord les plus gênants :</b> Déplace d’abord l’anneau dont les câbles en croisent le plus d’autres.",
+ "<b>Innen und außen:</b> Ringe mit vielen Kabeln liegen meist gut in der Mitte. Ringe mit einem oder zwei Kabeln finden leicht am Rand Platz.": "<b>Dedans et dehors :</b> Les anneaux avec beaucoup de câbles sont en général bien au milieu. Ceux qui en ont un ou deux trouvent facilement une place au bord.",
+ "<b>Kurze Kabel:</b> Rücke Ringe, die verbunden sind, nah zusammen. Kurze Kabel kreuzen seltener.": "<b>Câbles courts :</b> Rapproche les anneaux reliés entre eux. Les câbles courts se croisent moins souvent."
 }

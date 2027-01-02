@@ -86,5 +86,9 @@
  "Spiel fortsetzen": "Continue game",
  "Strenger Modus · 5 Buchstaben": "Hard Mode · 5 letters",
  "noch 14 Wörter": "14 words left",
- "noch 3 Wörter": "3 words left"
+ "noch 3 Wörter": "3 words left",
+ "<b>Mit häufigen Buchstaben beginnen:</b> E, N, R, S, T und A stecken in vielen Wörtern. Nimm zuerst ein Wort mit möglichst vielen davon, ohne doppelte Buchstaben.": "<b>Start with common letters:</b> E, A, R, T, O and S are in many words. First take a word with as many of them as possible and no repeated letters.",
+ "<b>Neues ausprobieren:</b> Sind noch kaum Buchstaben bekannt, teste im zweiten Versuch lauter neue.": "<b>Try new ones:</b> If hardly any letters are known yet, test only new ones in your second guess.",
+ "<b>Platz wechseln:</b> Ein Buchstabe kommt vor, aber woanders? Setze ihn beim nächsten Versuch an einen neuen Platz, nie wieder an denselben.": "<b>Change the place:</b> A letter appears, but somewhere else? Put it in a new place in your next guess, never in the same one again.",
+ "<b>An die Endung denken:</b> Viele Hauptwörter enden auf E, EN, ER oder UNG. Und ein Buchstabe kann auch doppelt vorkommen.": "<b>Think of the ending:</b> Many words end in E, Y, ER or T. And a letter can also appear twice."
 }

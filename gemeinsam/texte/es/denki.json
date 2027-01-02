@@ -63,5 +63,8 @@
  "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung.": "Algunas piezas están vacías. Tócalas y elige Y u O. También para eso hay una única solución.",
  "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt.": "Exactamente una pieza está defectuosa: da corriente donde no debería, o al revés. Encuéntrala, ajusta los interruptores según ello y tócala hasta que tenga un signo de exclamación.",
  "Andere Bausteine": "Otras piezas",
- "NUR 1": "SOLO 1"
+ "NUR 1": "SOLO 1",
+ "<b>Oben anfangen:</b> Leuchtet eine Lampe über einem UND, führen beide Leitungen darunter Strom. Bleibt sie über einem ODER aus, führt keine Strom.": "<b>Empieza por arriba:</b> Si una lámpara encima de una Y se enciende, los dos cables de debajo llevan corriente. Si queda apagada encima de una O, no la lleva ninguno.",
+ "<b>Die zweite Leitung:</b> Ein ODER gibt Strom, aber eine Leitung führt keinen? Dann führt die andere Strom. Ein UND bleibt aus, aber eine führt Strom? Dann führt die andere keinen.": "<b>El segundo cable:</b> ¿Una O da corriente, pero un cable no la lleva? Entonces la lleva el otro. ¿Una Y no da, pero un cable la lleva? Entonces el otro no.",
+ "<b>Mehrfach prüfen:</b> Viele Schalter wirken auf mehrere Lampen. Weißt du, wie einer steht, folge seinen Leitungen nach oben zu allen Lampen.": "<b>Comprueba varias veces:</b> Muchos interruptores influyen en varias lámparas. Cuando sepas cómo está uno, sigue sus cables hacia arriba hasta todas ellas."
 }

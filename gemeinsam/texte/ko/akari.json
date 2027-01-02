@@ -44,5 +44,8 @@
  "Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn.": "판은 육각형으로 되어 있습니다. 램프는 여섯 방향을 비추고 숫자는 여섯 이웃을 모두 셉니다.",
  "Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg.": "판에는 끝이 없습니다. 오른쪽으로 나간 빛은 왼쪽으로 다시 들어오고 위아래도 마찬가지입니다. 숫자도 가장자리를 넘어 셉니다.",
  "Besondere Felder": "특별한 칸",
- "Andere Lampen": "다른 램프"
+ "Andere Lampen": "다른 램프",
+ "<b>Sichere Zahlen:</b> Hat eine Mauer nur so viele freie Nachbarfelder, wie ihre Zahl sagt, kommt auf jedes eine Lampe.": "<b>확실한 숫자:</b> 벽 옆의 빈칸이 숫자만큼만 있으면 그 칸마다 램프를 놓습니다.",
+ "<b>Felder ausschließen:</b> Neben einer 0 steht keine Lampe, in beleuchteten Feldern auch nicht. Schräg neben einer 3 steht ebenfalls nie eine.": "<b>제외하기:</b> 0 옆에는 램프가 없고, 이미 밝은 칸에도 없습니다. 3의 대각선 옆 칸에도 절대 없습니다.",
+ "<b>Dunkle Felder:</b> Frage dich bei einem dunklen Feld, von wo es noch Licht bekommen kann. Bleibt nur eine Stelle, steht dort eine Lampe.": "<b>어두운 칸:</b> 어두운 칸이 어디에서 빛을 받을 수 있는지 생각해 보세요. 한 곳만 남으면 거기에 램프를 놓습니다."
 }

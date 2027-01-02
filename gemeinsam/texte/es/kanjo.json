@@ -90,5 +90,7 @@
   "other": "Siempre <b>{n}</b> casillas entre dos ordenadores"
  },
  "Jeder Ring zählt für sich: 1, 2, 3 …": "Cada anillo cuenta por su lado: 1, 2, 3 …",
- "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Orden 1, 2, 3 … en el sentido de las flechas"
+ "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Orden 1, 2, 3 … en el sentido de las flechas",
+ "<b>Rand und Ecken:</b> In eine Ecke passt eine Kurve nur in einer Stellung. Eine gerade Leitung am Rand läuft immer am Rand entlang.": "<b>Borde y esquinas:</b> En una esquina, una curva solo encaja de una manera. Un cable recto en el borde siempre va a lo largo del borde.",
+ "<b>Den Zahlen folgen:</b> Verfolge die Leitung von einem Rechner zum nächsten. Folgt auf die 2 nicht die 1 oder die 3, steht unterwegs eine Doppelkachel falsch.": "<b>Sigue los números:</b> Sigue el cable de un ordenador al siguiente. Si al 2 no le sigue el 1 o el 3, alguna ficha doble del camino está mal."
 }

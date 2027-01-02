@@ -61,5 +61,8 @@
  "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>Gray magnet:</b> There is a magnet here, but its direction is still open. To solve the puzzle, set it with plus or minus.",
  "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>Dot in the middle:</b> This magnet is right from the start and can’t be changed.",
  "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>Check</b> puts a red frame around what is wrong, including gray magnets on tiles that stay empty. The key turns {gold} when all numbers are reached but something is still wrong.",
- "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "The easier the level, the more magnets are already right from the start."
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "The easier the level, the more magnets are already right from the start.",
+ "<b>Die 0 nutzen:</b> Steht bei Plus oder bei Minus eine 0, bleibt jedes Plättchen leer, das ganz in dieser Zeile oder Spalte liegt.": "<b>Use the 0:</b> If plus or minus has a 0, every tile that lies entirely in this row or column stays empty.",
+ "<b>Volle Reihen:</b> Ergeben Plus und Minus zusammen die Zahl der Felder, bleibt dort nichts leer. Die Pole wechseln sich dann ab.": "<b>Full lines:</b> If plus and minus together make the number of cells, nothing stays empty there. The poles then alternate.",
+ "<b>Nachbarn ansehen:</b> Neben einem Pluspol kann nur ein Minuspol liegen, oder das Feld bleibt leer. Umgekehrt genauso.": "<b>Look at the neighbors:</b> Next to a plus pole there can only be a minus pole, or the cell stays empty. The same goes the other way round."
 }

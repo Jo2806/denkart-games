@@ -71,5 +71,8 @@
  "Die nächste Zahl liegt einen Springerzug entfernt: zwei Felder in eine Richtung und eines zur Seite.": "次の数字は、ナイトの動きの先にあります。ある方向へ2マス、そこから横へ1マスです。",
  "Jeder Pfeil zeigt in die Richtung der nächsten Zahl. Sie kann beliebig weit entfernt liegen.": "矢印は次の数字の方向を指します。距離はどれだけ離れていてもかまいません。",
  "Andere Nachbarn": "別の隣",
- "Anderer Weg": "別の道"
+ "Anderer Weg": "別の道",
+ "<b>Kurze Lücken zuerst:</b> Zwischen 12 und 14 fehlt nur die 13. Sie liegt neben beiden, oft gibt es dafür nur ein Feld.": "<b>短い空きから：</b>12と14の間に足りないのは13だけです。両方の隣にあるので、入るマスが1つしかないことがよくあります。",
+ "<b>Abstand zählen:</b> Von der 5 zur 11 sind es sechs Schritte. Liegen sie genau sechs Felder auseinander, macht der Weg keinen Umweg.": "<b>距離を数える：</b>5から11までは6歩です。ちょうど6マス離れていれば、道は遠回りしません。",
+ "<b>Ecken nicht vergessen:</b> In eine Ecke geht der Weg hinein und gleich wieder hinaus. Lass kein freies Feld ohne zwei offene Nachbarn zurück, außer am Anfang oder Ende des Weges.": "<b>角を忘れない：</b>道は角に入ったら、すぐに出ます。道の始まりと終わりを除いて、開いた隣が2つない空きマスを残さないようにします。"
 }

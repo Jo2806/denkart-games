@@ -50,5 +50,8 @@
  "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.": "판은 육각형으로 되어 있습니다. 여기서도 모든 은하는 거꾸로 뒤집어도 똑같이 보입니다.",
  "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.": "여기서는 돌리지 않고 거울처럼 비춥니다. 별 속의 파란 선이 거울이며, 그 양쪽에서 은하가 똑같이 보입니다.",
  "Im Weltall": "우주에서",
- "Andere Formen": "다른 모양"
+ "Andere Formen": "다른 모양",
+ "<b>Direkt am Stern beginnen:</b> Liegt ein Stern auf einer Linie oder einer Ecke, gehören alle Felder, die er berührt, zu seiner Galaxie.": "<b>별 바로 옆부터:</b> 별이 선이나 모서리 위에 있으면 별이 닿는 칸은 모두 그 은하에 속합니다.",
+ "<b>Gegenüber prüfen:</b> Liegt das Feld gegenüber vom Stern außerhalb oder gehört es schon zu einer anderen Galaxie, passt auch dieses Feld nicht.": "<b>맞은편 확인하기:</b> 별 맞은편 칸이 판 밖이거나 이미 다른 은하에 속하면 이 칸도 맞지 않습니다.",
+ "<b>Vom Feld aus fragen:</b> Welche Sterne können dieses Feld überhaupt erreichen? In Ecken und am Rand ist es oft nur einer.": "<b>칸에서 생각하기:</b> 이 칸에 닿을 수 있는 별은 어느 것일까요? 모서리와 가장자리에서는 하나뿐일 때가 많습니다."
 }

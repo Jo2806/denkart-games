@@ -60,5 +60,8 @@
  "Tippst du noch einmal darauf, ist er wieder weg.": "もう一度タップすると消えます。",
  "Wischst du zur Seite, bekommen alle freien Felder auf dem Weg ein Kreuz.": "横にスワイプすると、通った空いているマスすべてに×印がつきます。",
  "Wähle unten „Leer“, um dir Felder zu merken, in die nichts kommt.": "下で「空」を選ぶと、何も入らないマスに印をつけられます。",
- "Wähle unten, was du setzen möchtest.": "置きたいものを下で選びます。"
+ "Wähle unten, was du setzen möchtest.": "置きたいものを下で選びます。",
+ "<b>Nichts schwebt frei:</b> Über einem Ballon ist immer der Rand, ein Balken oder ein anderer Ballon. Unter einem Stein ist der Boden, ein Balken oder ein anderer Stein.": "<b>途中で浮かない：</b>風船の上には必ず、端か梁かほかの風船があります。石の下には、床か梁かほかの石があります。",
+ "<b>Die 0 nutzen:</b> Steht links eine 0, scheidet die Zeile für alle Ballons aus. Steht rechts eine 0, gilt das für die Steine.": "<b>0を使う：</b>左が0なら、その行に風船はありません。右が0なら、石がありません。",
+ "<b>Kleine Räume zuerst:</b> In einem Raum mit zwei Feldern ist eines der Ballon und das andere der Stein. Auch bei drei Feldern bleibt oft nur wenig übrig.": "<b>小さい部屋から：</b>2マスの部屋では、片方が風船、もう片方が石です。3マスの部屋も、選べる場所は少ないことがよくあります。"
 }

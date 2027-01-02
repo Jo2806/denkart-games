@@ -269,5 +269,8 @@
   "one": "{n} tir, {q} % de réussite",
   "other": "{n} tirs, {q} % de réussite"
  },
- "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Là où il y a « ? », les nombres des deux flottes manquent."
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "Là où il y a « ? », les nombres des deux flottes manquent.",
+ "<b>Wasser eintragen:</b> Hat eine Zeile oder Spalte schon alle Schiffsfelder oder eine 0, ist der Rest Wasser.": "<b>Noter l’eau :</b> Si une ligne ou une colonne a déjà toutes ses cases de bateau ou un 0, le reste est de l’eau.",
+ "<b>Alle Plätze gebraucht:</b> Sind in einer Zeile oder Spalte nur noch so viele Felder frei, wie Schiffsfelder fehlen, gehören alle zu Schiffen.": "<b>Toutes les places comptent :</b> S’il ne reste dans une ligne ou une colonne que le nombre de cases de bateau manquantes, elles font toutes partie de bateaux.",
+ "<b>Große Schiffe zuerst:</b> Für das längste Schiff gibt es nur wenige Plätze. Suche Zeilen und Spalten, deren Zahl dafür groß genug ist.": "<b>D’abord les grands bateaux :</b> Il n’y a que peu de places pour le bateau le plus long. Cherche les lignes et les colonnes dont le nombre est assez grand."
 }

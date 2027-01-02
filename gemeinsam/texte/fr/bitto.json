@@ -53,7 +53,6 @@
  "Kurzer Weg, zwei Befehle mehr als nötig.": "Chemin court, deux commandes de plus que nécessaire.",
  "Längerer Weg, ein Befehl mehr als nötig.": "Chemin plus long, une commande de plus que nécessaire.",
  "Langer Weg, und kein Befehl bleibt übrig.": "Chemin long, et aucune commande de trop.",
- "Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "Compte les cases pleines : décaler et refléter ne changent jamais leur nombre. S’il doit changer, il te faut Inverser, Moitié ou Plus un.",
  "Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt.": "Chaque énigme a une solution. Il y en a souvent plusieurs, et toutes comptent.",
  "Bitmuster": "Motif de bits",
  "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.": "L’une des commandes est barrée et bloquée. Avec elle, ce serait plus rapide : tu dois donc trouver un détour.",
@@ -80,5 +79,8 @@
  "entweder oder": "ou bien",
  "erste Zeile umkehren": "inverser la première ligne",
  "Zwischen": "Étape",
- "Ziel##Muster": "Cible"
+ "Ziel##Muster": "Cible",
+ "<b>Volle Felder zählen:</b> Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "<b>Compter les cases pleines :</b> Décaler et refléter ne changent jamais leur nombre. S’il doit changer, il te faut Inverser, Moitié ou Plus un.",
+ "<b>Gruppen vergleichen:</b> Liegt eine Gruppe im Ziel genauso da, nur an anderer Stelle, reicht oft Schieben. Liegt sie seitenverkehrt, hilft Spiegeln.": "<b>Comparer les groupes :</b> Si un groupe est le même dans la cible, mais ailleurs, décaler suffit souvent. S’il est à l’envers, refléter aide.",
+ "<b>Rückwärts denken:</b> Überlege, welches Muster einen Befehl vor dem Ziel stehen müsste. Dann ist der Rest des Weges kürzer.": "<b>Penser à rebours :</b> Cherche quel motif il faudrait avoir une commande avant la cible. Le reste du chemin est alors plus court."
 }

@@ -52,7 +52,6 @@
  "Der Weg ist kurz, oder es gibt viele Hinweise.": "道が短いか、手がかりが多いパズルです。",
  "Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.": "道が長くなります。2枚先の鏡まで考える必要があります。",
  "Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise.": "光が盤面のほとんどを通り、手がかりは少しだけです。",
- "Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "行き詰まったら、ゴールから光を逆にたどります。盤面の外に出てしまうなら、鏡の向きが違います。",
  "Jedes Rätsel hat genau eine Lösung.": "どのパズルも答えは1つだけです。",
  "Schwarz und Violett, jeder hat eigene Brillanten": "黒色と紫色、それぞれのダイヤへ",
  "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.": "色の違うランプが2つあります。どちらの光も自分の色のダイヤすべてに当たり、自分のゴールに届く必要があります。1枚の鏡が、表と裏で両方の光を曲げることもあります。",
@@ -67,5 +66,8 @@
  "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.": "太い線が盤面を部屋に分けています。どの部屋にも鏡をちょうど1枚置きます。ある文字から入った光は、同じ文字から出なければなりません。1部屋に鏡が2枚あると赤くなります。",
  "Mehr Licht": "光を増やす",
  "Strengere Regeln": "厳しいルール",
- "Selbst setzen": "自分で置く"
+ "Selbst setzen": "自分で置く",
+ "<b>Auch rückwärts schauen:</b> Verfolge das Licht vom Ziel aus zurück. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "<b>逆からも見る：</b>光をゴールから逆にたどります。盤面の外に出てしまうなら、鏡の向きは逆です。",
+ "<b>Brillanten prüfen:</b> Das Licht läuft gerade hindurch. Also muss es auf beiden Seiten weitergehen, oft ist das nur waagrecht oder nur senkrecht möglich.": "<b>ダイヤを確かめる：</b>光はまっすぐ通り抜けます。両側に道が必要なので、横だけ、または縦だけに決まることがよくあります。",
+ "<b>Zwei Enden verbinden:</b> Gehe ein Stück von der Lampe und ein Stück vom Ziel aus. In der Mitte bleiben dann nur wenige Spiegel offen.": "<b>両端からつなぐ：</b>ランプからとゴールからを、それぞれ少しずつ進めます。すると、決まっていない鏡は真ん中に少し残るだけです。"
 }

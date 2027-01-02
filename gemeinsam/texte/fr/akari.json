@@ -44,5 +44,8 @@
  "Das Spielfeld besteht aus Sechsecken. Jede Lampe leuchtet in sechs Richtungen, und Zahlen zählen alle sechs Nachbarn.": "La grille est faite d’hexagones. Chaque lampe éclaire dans six directions, et les nombres comptent les six voisines.",
  "Das Spielfeld hat keinen Rand: Licht, das rechts hinausläuft, kommt links wieder herein, und oben und unten genauso. Auch die Zahlen zählen über den Rand hinweg.": "La grille n’a pas de bord : la lumière qui sort à droite rentre à gauche, et de même en haut et en bas. Les nombres comptent eux aussi par-delà le bord.",
  "Besondere Felder": "Cases spéciales",
- "Andere Lampen": "Autres lampes"
+ "Andere Lampen": "Autres lampes",
+ "<b>Sichere Zahlen:</b> Hat eine Mauer nur so viele freie Nachbarfelder, wie ihre Zahl sagt, kommt auf jedes eine Lampe.": "<b>Nombres sûrs :</b> Si un mur n’a pas plus de cases voisines libres que son nombre, chacune reçoit une lampe.",
+ "<b>Felder ausschließen:</b> Neben einer 0 steht keine Lampe, in beleuchteten Feldern auch nicht. Schräg neben einer 3 steht ebenfalls nie eine.": "<b>Exclure des cases :</b> À côté d’un 0, il n’y a pas de lampe, dans les cases éclairées non plus. En diagonale d’un 3, il n’y en a jamais non plus.",
+ "<b>Dunkle Felder:</b> Frage dich bei einem dunklen Feld, von wo es noch Licht bekommen kann. Bleibt nur eine Stelle, steht dort eine Lampe.": "<b>Cases sombres :</b> Demande-toi d’où une case sombre peut encore recevoir de la lumière. S’il ne reste qu’un endroit, une lampe va là."
 }

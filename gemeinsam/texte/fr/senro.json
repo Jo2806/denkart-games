@@ -68,5 +68,8 @@
  "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.": "Là où il y a un point d’interrogation, le nombre est inconnu. Il peut y avoir autant de voie que l’on veut, ou aucune.",
  "Mit Halt": "Avec arrêts",
  "Durchs Gelände": "À travers le terrain",
- "Mehr Ziele": "Plus de destinations"
+ "Mehr Ziele": "Plus de destinations",
+ "<b>Leer oder voll:</b> Steht am Rand eine 0, bleibt die Reihe leer. Sind nur noch so viele Felder möglich, wie die Zahl verlangt, liegt auf allen Gleis.": "<b>Vide ou plein :</b> S’il y a un 0 au bord, la rangée reste vide. S’il n’y a plus que le nombre de cases demandé, toutes contiennent une voie.",
+ "<b>Enden verfolgen:</b> Zeigt ein Stück Gleis auf ein leeres Feld, liegt dort auch Gleis. Am Rand und neben leeren Reihen bleibt dafür oft nur eine Form.": "<b>Suivre les bouts :</b> Si un morceau de voie mène à une case vide, il y a aussi une voie là. Au bord et à côté de rangées vides, il ne reste souvent qu’une forme.",
+ "<b>Kein Kreis, kein früher Schluss:</b> Schließe nie einen Kreis. Verbinde A und B erst, wenn kein anderes Stück mehr übrig bleibt.": "<b>Ni cercle, ni fin trop tôt :</b> Ne ferme jamais un cercle. Relie A et B seulement quand il ne reste aucun autre morceau."
 }

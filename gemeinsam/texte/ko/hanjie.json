@@ -479,5 +479,8 @@
  "Garnrolle": "실패",
  "Korb": "바구니",
  "Bagel": "베이글",
- "Auto": "자동차"
+ "Auto": "자동차",
+ "<b>Große Blöcke zuerst:</b> In einer Reihe mit 10 Feldern deckt ein Block von 8 die 6 mittleren Felder immer ab, egal wo er liegt.": "<b>큰 덩어리부터:</b> 10칸짜리 줄에서 8칸 덩어리는 어디에 있든 가운데 6칸을 항상 덮습니다.",
+ "<b>Zusammenzählen:</b> Zähle alle Blöcke einer Reihe und je eine Lücke dazwischen zusammen. Kommt genau ihre Länge heraus, steht die ganze Reihe fest.": "<b>더해 보기:</b> 한 줄의 덩어리와 그 사이 빈틈을 하나씩 모두 더하세요. 줄의 길이와 똑같으면 그 줄은 전부 정해집니다.",
+ "<b>Vom Rand aus:</b> Ist das erste Feld einer Reihe ausgemalt, beginnt dort der erste Block. Ist ein Block fertig, kommt an beide Enden ein Kreuz.": "<b>가장자리부터:</b> 줄의 첫 칸이 칠해져 있으면 거기서 첫 덩어리가 시작됩니다. 덩어리가 완성되면 양 끝에 ×를 표시하세요."
 }

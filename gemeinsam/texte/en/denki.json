@@ -63,5 +63,8 @@
  "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung.": "Some gates are empty. Tap them and choose AND or OR. There is only one solution for these too.",
  "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt.": "Exactly one gate is faulty: it gives current where it shouldn’t, or the other way round. Find it, set the switches to match and tap it until it gets an exclamation mark.",
  "Andere Bausteine": "Different gates",
- "NUR 1": "ONLY 1"
+ "NUR 1": "ONLY 1",
+ "<b>Oben anfangen:</b> Leuchtet eine Lampe über einem UND, führen beide Leitungen darunter Strom. Bleibt sie über einem ODER aus, führt keine Strom.": "<b>Start at the top:</b> If a lamp above an AND is lit, both wires below it are live. If it stays off above an OR, neither is live.",
+ "<b>Die zweite Leitung:</b> Ein ODER gibt Strom, aber eine Leitung führt keinen? Dann führt die andere Strom. Ein UND bleibt aus, aber eine führt Strom? Dann führt die andere keinen.": "<b>The second wire:</b> An OR passes current on, but one wire isn’t live? Then the other one is. An AND stays off, but one wire is live? Then the other one isn’t.",
+ "<b>Mehrfach prüfen:</b> Viele Schalter wirken auf mehrere Lampen. Weißt du, wie einer steht, folge seinen Leitungen nach oben zu allen Lampen.": "<b>Check several times:</b> Many switches affect several lamps. Once you know how one is set, follow its wires up to all its lamps."
 }

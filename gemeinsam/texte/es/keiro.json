@@ -65,5 +65,8 @@
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Una ruta puede pasar por el borde y vuelve a entrar por el lado opuesto, en la misma fila o columna. Si entre dos casillas hay un muro rojo, ninguna ruta lo atraviesa.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "Las casillas son hexágonos. Una ruta sigue por una de las seis casillas de alrededor. Si entre dos casillas hay un muro rojo, ninguna ruta lo atraviesa.",
  "Andere Rechnungen": "Otros cálculos",
- "Andere Nachbarn": "Otras vecinas"
+ "Andere Nachbarn": "Otras vecinas",
+ "<b>In der Ecke anfangen:</b> Ein Eckfeld hat nur zwei Nachbarn. Deshalb kommen dort nur wenige Rechnungen infrage.": "<b>Empieza por la esquina:</b> Una casilla de esquina tiene solo dos vecinas. Por eso ahí solo caben unos pocos cálculos.",
+ "<b>Gleichheitszeichen zählen:</b> Jeder Weg hat genau eines. So viele Gleichheitszeichen du siehst, so viele Wege gibt es.": "<b>Cuenta los signos igual:</b> Cada ruta tiene exactamente uno. Hay tantas rutas como signos igual veas.",
+ "<b>Reste vermeiden:</b> Trennt ein Weg weniger als 5 Felder vom Rest ab, passt dort keine Rechnung mehr hinein. Dann ist er ein Köder.": "<b>Evita restos:</b> Si una ruta separa menos de 5 casillas del resto, ahí ya no cabe ningún cálculo. Entonces es un señuelo."
 }

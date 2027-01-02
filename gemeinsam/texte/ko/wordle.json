@@ -85,5 +85,9 @@
  "Spiel fortsetzen": "게임 이어 하기",
  "Strenger Modus · 5 Buchstaben": "어려운 모드 · 5글자",
  "noch 14 Wörter": "남은 단어 14개",
- "noch 3 Wörter": "남은 단어 3개"
+ "noch 3 Wörter": "남은 단어 3개",
+ "<b>Mit häufigen Buchstaben beginnen:</b> E, N, R, S, T und A stecken in vielen Wörtern. Nimm zuerst ein Wort mit möglichst vielen davon, ohne doppelte Buchstaben.": "<b>자주 쓰는 글자로 시작하기:</b> ㅇ, ㅣ, ㅏ, ㄱ, ㅅ, ㄴ은 많은 단어에 들어 있습니다. 먼저 이 글자가 되도록 많고 겹치는 글자가 없는 단어를 고르세요.",
+ "<b>Neues ausprobieren:</b> Sind noch kaum Buchstaben bekannt, teste im zweiten Versuch lauter neue.": "<b>새 글자 시험하기:</b> 아직 아는 글자가 거의 없으면 두 번째 시도에서는 새 글자만 넣어 보세요.",
+ "<b>Platz wechseln:</b> Ein Buchstabe kommt vor, aber woanders? Setze ihn beim nächsten Versuch an einen neuen Platz, nie wieder an denselben.": "<b>자리 바꾸기:</b> 글자는 있는데 자리가 다르면 다음 시도에서는 새 자리에 넣으세요. 같은 자리에는 다시 넣지 마세요.",
+ "<b>An die Endung denken:</b> Viele Hauptwörter enden auf E, EN, ER oder UNG. Und ein Buchstabe kann auch doppelt vorkommen.": "<b>끝 글자 생각하기:</b> ㅇ, ㄴ, ㅣ로 끝나는 단어가 많습니다. 같은 글자가 두 번 나올 수도 있습니다."
 }

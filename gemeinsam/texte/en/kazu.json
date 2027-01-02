@@ -108,5 +108,8 @@
  "Zielzahl": "Target",
  "Weiter": "Next",
  "{n} Z.": "{n} t.",
- "Ziel##Zahl": "Target"
+ "Ziel##Zahl": "Target",
+ "<b>Nah herankommen:</b> Suche zwei Zahlen, die malgenommen fast das Ziel ergeben. Den Rest schaffst du mit Plus oder Minus.": "<b>Get close:</b> Look for two numbers that almost make the target when multiplied. You get the rest with plus or minus.",
+ "<b>Vom Ziel zurückrechnen:</b> Ist das Ziel 84 und hast du eine 7, brauchst du aus den anderen Zahlen nur noch eine 12.": "<b>Calculate back from the target:</b> If the target is 84 and you have a 7, you only need a 12 from the other numbers.",
+ "<b>Kleine Helfer bauen:</b> Fehlt dir nur 1 oder 2? 9 − 8 ergibt 1, und 6 : 3 ergibt 2.": "<b>Build small helpers:</b> Are you only 1 or 2 short? 9 − 8 makes 1, and 6 ÷ 3 makes 2."
 }

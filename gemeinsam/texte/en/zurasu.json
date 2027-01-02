@@ -196,5 +196,8 @@
  "Sonnenblumen": "Sunflowers",
  "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
  "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Numbers in the right place turn gold, picture tiles get a golden edge there. When off, you only see at the end what is right.",
- "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Whatever is already in the right place shines gold: numbers completely, picture tiles at the edge."
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Whatever is already in the right place shines gold: numbers completely, picture tiles at the edge.",
+ "<b>Zeile für Zeile:</b> Lege zuerst die oberste Zeile, dann die nächste. Was fertig ist, lässt du möglichst liegen.": "<b>Row by row:</b> First place the top row, then the next one. Leave finished rows alone where you can.",
+ "<b>Die letzten zwei einer Zeile:</b> Schiebe die vorletzte Kachel in die Ecke und die letzte direkt darunter. Dann rutschen beide nacheinander an ihren Platz.": "<b>The last two of a row:</b> Slide the second-to-last tile into the corner and the last one directly below it. Then both slide into place one after the other.",
+ "<b>Der Schluss:</b> Die unteren zwei Zeilen löst du spaltenweise von links nach rechts.": "<b>The finish:</b> Solve the bottom two rows column by column, from left to right."
 }

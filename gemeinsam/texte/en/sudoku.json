@@ -54,5 +54,8 @@
  "Versionsverlauf": "Version history",
  "Ziffer lange drücken": "Press and hold a digit",
  "auch ohne Internet": "even without internet",
- "Uhr anzeigen": "Show clock"
+ "Uhr anzeigen": "Show clock",
+ "<b>Volle Reihen zuerst:</b> Beginne mit Zeilen, Spalten und Boxen, in denen nur noch wenige Ziffern fehlen.": "<b>Full lines first:</b> Start with rows, columns and boxes that are missing only a few digits.",
+ "<b>Ziffer für Ziffer:</b> Nimm eine Ziffer, die schon oft dasteht. Suche für jede Box, in der sie fehlt, die Felder, die noch möglich sind. Oft ist es nur eines.": "<b>Digit by digit:</b> Take a digit that already appears often. For each box without it, look for the cells that are still possible. Often there is only one.",
+ "<b>Paare finden:</b> Passen in zwei Felder einer Zeile, Spalte oder Box nur dieselben zwei Ziffern, scheiden sie in deren anderen Feldern aus.": "<b>Find pairs:</b> If only the same two digits fit in two cells of a row, column or box, they can’t be in its other cells."
 }

@@ -90,5 +90,9 @@
  "bis zur richtigen Gleichung": "jusqu’à la bonne équation",
  "Kalkule": "Calcul caché",
  "Länge der Gleichung": "Longueur de l’équation",
- "G.##Gleichungen": "éq."
+ "G.##Gleichungen": "éq.",
+ "<b>Vielfältig beginnen:</b> Nimm am Anfang eine Gleichung mit vielen verschiedenen Zeichen. Bei acht Zeichen zum Beispiel 12+35=47.": "<b>Commencer varié :</b> Prends au début une équation avec beaucoup de caractères différents. Avec huit caractères, par exemple 12+35=47.",
+ "<b>Das = zuerst finden:</b> Steht sein Platz fest, weißt du, wie viele Stellen das Ergebnis hat.": "<b>Trouver d’abord le = :</b> Quand sa place est connue, tu sais combien de chiffres a le résultat.",
+ "<b>Letzte Ziffern prüfen:</b> Enden zwei Zahlen auf 7 und 5, endet ihre Summe auf 2. So passen oft nur wenige Ziffern.": "<b>Vérifier les derniers chiffres :</b> Si deux nombres finissent par 7 et 5, leur somme finit par 2. Souvent, peu de chiffres conviennent.",
+ "<b>Doppelte Zeichen:</b> Ein Zeichen kann mehrmals vorkommen, auch wenn du es schon an einem Platz gefunden hast.": "<b>Caractères en double :</b> Un caractère peut apparaître plusieurs fois, même si tu l’as déjà trouvé à une place."
 }

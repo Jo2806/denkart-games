@@ -52,7 +52,6 @@
  "Der Weg ist kurz, oder es gibt viele Hinweise.": "The path is short, or there are many clues.",
  "Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.": "The path is longer. You have to think two mirrors ahead.",
  "Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise.": "The light runs across almost the whole board, and there are few clues.",
- "Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "If you are stuck, follow the light backwards from the target. If it would leave the board, the mirror must be set differently.",
  "Jedes Rätsel hat genau eine Lösung.": "Every puzzle has exactly one solution.",
  "Schwarz und Violett, jeder hat eigene Brillanten": "Black and purple, each has its own gems",
  "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.": "There are two lamps with different colors. Each beam must hit all gems of its color and arrive at its own target. One mirror can guide both beams, one on each side.",
@@ -67,5 +66,8 @@
  "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.": "Thick lines divide the board into rooms. Place exactly one mirror in each room. Light that enters at a letter must come out at the same letter. If there are two mirrors in one room, they turn red.",
  "Mehr Licht": "More light",
  "Strengere Regeln": "Stricter rules",
- "Selbst setzen": "Place them yourself"
+ "Selbst setzen": "Place them yourself",
+ "<b>Auch rückwärts schauen:</b> Verfolge das Licht vom Ziel aus zurück. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "<b>Look backwards too:</b> Follow the light back from the goal. If it would leave the board, the mirror must be turned the other way.",
+ "<b>Brillanten prüfen:</b> Das Licht läuft gerade hindurch. Also muss es auf beiden Seiten weitergehen, oft ist das nur waagrecht oder nur senkrecht möglich.": "<b>Check the gems:</b> The light passes straight through. So it must go on at both sides, and often that is only possible horizontally or only vertically.",
+ "<b>Zwei Enden verbinden:</b> Gehe ein Stück von der Lampe und ein Stück vom Ziel aus. In der Mitte bleiben dann nur wenige Spiegel offen.": "<b>Join two ends:</b> Go part of the way from the lamp and part from the goal. Then only a few mirrors are left open in the middle."
 }

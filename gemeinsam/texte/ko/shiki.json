@@ -89,5 +89,9 @@
  "bis zur richtigen Gleichung": "정답을 맞힐 때까지",
  "Kalkule": "등식 맞히기",
  "Länge der Gleichung": "등식의 길이",
- "G.##Gleichungen": "개"
+ "G.##Gleichungen": "개",
+ "<b>Vielfältig beginnen:</b> Nimm am Anfang eine Gleichung mit vielen verschiedenen Zeichen. Bei acht Zeichen zum Beispiel 12+35=47.": "<b>다양하게 시작하기:</b> 처음에는 서로 다른 글자가 많은 등식을 넣으세요. 여덟 글자라면 예를 들어 12+35=47입니다.",
+ "<b>Das = zuerst finden:</b> Steht sein Platz fest, weißt du, wie viele Stellen das Ergebnis hat.": "<b>먼저 = 찾기:</b> 자리가 정해지면 답이 몇 자리인지 알 수 있습니다.",
+ "<b>Letzte Ziffern prüfen:</b> Enden zwei Zahlen auf 7 und 5, endet ihre Summe auf 2. So passen oft nur wenige Ziffern.": "<b>끝자리 확인하기:</b> 두 수가 7과 5로 끝나면 합은 2로 끝납니다. 그래서 맞는 숫자가 몇 개뿐일 때가 많습니다.",
+ "<b>Doppelte Zeichen:</b> Ein Zeichen kann mehrmals vorkommen, auch wenn du es schon an einem Platz gefunden hast.": "<b>반복되는 글자:</b> 이미 한 자리에서 찾은 글자도 여러 번 나올 수 있습니다."
 }

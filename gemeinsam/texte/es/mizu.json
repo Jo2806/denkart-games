@@ -108,5 +108,8 @@
  },
  "Ziel {n} L": "Meta {n} L",
  "Ziele": "Metas",
- "Ziel {n}": "Meta {n}"
+ "Ziel {n}": "Meta {n}",
+ "<b>Unterschiede nutzen:</b> Gießt du aus einem vollen 8-Liter-Krug einen leeren 5-Liter-Krug voll, bleiben 3 Liter übrig.": "<b>Aprovecha las diferencias:</b> Si llenas una jarra vacía de 5 litros con una llena de 8, sobran 3 litros.",
+ "<b>Vom Ende her denken:</b> Nach jedem Guss ist ein Krug leer oder einer voll. Überlege, wie dabei im anderen die Zielmenge entstehen kann.": "<b>Piensa desde el final:</b> Tras cada trasvase hay una jarra vacía o una llena. Piensa cómo puede quedar así la cantidad objetivo en la otra.",
+ "<b>Nicht im Kreis gießen:</b> Stehen in allen Krügen wieder dieselben Mengen wie vorhin, bringt dich dieser Weg nicht weiter. Nimm die Züge zurück.": "<b>No des vueltas:</b> Si todas las jarras vuelven a tener las mismas cantidades que antes, ese camino no lleva a nada. Deshaz las jugadas."
 }

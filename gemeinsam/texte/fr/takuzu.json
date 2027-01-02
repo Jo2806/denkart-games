@@ -87,5 +87,8 @@
  "Mit Zeichen": "Avec signes",
  "Mit Zahlen": "Avec nombres",
  "{n} Waben": "{n} cases",
- "XOR": "XOR"
+ "XOR": "XOR",
+ "<b>Paare und Lücken:</b> Neben zwei gleichen Zahlen steht auf beiden Seiten die andere. Auch zwischen zwei gleiche Zahlen mit einem Feld dazwischen kommt die andere.": "<b>Paires et trous :</b> De chaque côté de deux nombres égaux se trouve l’autre. Entre deux nombres égaux séparés par une case, c’est aussi l’autre.",
+ "<b>Mitzählen:</b> Sind in einer Zeile oder Spalte schon alle Einsen vergeben, kommen in die restlichen Felder Nullen. Umgekehrt genauso.": "<b>Compter :</b> Si une ligne ou une colonne a déjà tous ses uns, les cases restantes sont des zéros. Et inversement.",
+ "<b>Reihen vergleichen:</b> Fehlen in einer Zeile noch zwei Zahlen und gleicht sie sonst einer fertigen, setzt du die beiden umgekehrt ein. Bei Spalten genauso.": "<b>Comparer les rangées :</b> S’il manque deux nombres à une ligne et qu’elle est sinon identique à une ligne terminée, place ces deux-là à l’inverse. De même pour les colonnes."
 }

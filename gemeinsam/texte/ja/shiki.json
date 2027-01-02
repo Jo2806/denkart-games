@@ -89,5 +89,9 @@
  "bis zur richtigen Gleichung": "正解までの回数",
  "Kalkule": "数式当て",
  "Länge der Gleichung": "数式の長さ",
- "G.##Gleichungen": "問"
+ "G.##Gleichungen": "問",
+ "<b>Vielfältig beginnen:</b> Nimm am Anfang eine Gleichung mit vielen verschiedenen Zeichen. Bei acht Zeichen zum Beispiel 12+35=47.": "<b>いろいろな文字で始める：</b>最初は、違う文字がたくさん入った数式にします。8文字なら、たとえば12+35=47です。",
+ "<b>Das = zuerst finden:</b> Steht sein Platz fest, weißt du, wie viele Stellen das Ergebnis hat.": "<b>まず=を見つける：</b>場所がわかれば、答えが何桁かもわかります。",
+ "<b>Letzte Ziffern prüfen:</b> Enden zwei Zahlen auf 7 und 5, endet ihre Summe auf 2. So passen oft nur wenige Ziffern.": "<b>最後の数字を確かめる：</b>7と5で終わる2つの数を足すと、答えは2で終わります。合う数字は少ししかないことがよくあります。",
+ "<b>Doppelte Zeichen:</b> Ein Zeichen kann mehrmals vorkommen, auch wenn du es schon an einem Platz gefunden hast.": "<b>同じ文字：</b>1か所で見つけた文字も、ほかの場所でもう一度使われていることがあります。"
 }

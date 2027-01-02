@@ -98,5 +98,8 @@
  },
  "Ziel {n} L": "목표 {n} L",
  "Ziele": "목표",
- "Ziel {n}": "목표 {n}"
+ "Ziel {n}": "목표 {n}",
+ "<b>Unterschiede nutzen:</b> Gießt du aus einem vollen 8-Liter-Krug einen leeren 5-Liter-Krug voll, bleiben 3 Liter übrig.": "<b>차이 활용하기:</b> 가득 찬 8리터 물병으로 빈 5리터 물병을 채우면 3리터가 남아요.",
+ "<b>Vom Ende her denken:</b> Nach jedem Guss ist ein Krug leer oder einer voll. Überlege, wie dabei im anderen die Zielmenge entstehen kann.": "<b>끝에서부터 생각하기:</b> 한 번 부을 때마다 한쪽이 비거나 다른 쪽이 가득 차요. 그때 나머지 물병에 목표한 양이 남는 방법을 생각해 보세요.",
+ "<b>Nicht im Kreis gießen:</b> Stehen in allen Krügen wieder dieselben Mengen wie vorhin, bringt dich dieser Weg nicht weiter. Nimm die Züge zurück.": "<b>제자리에서 맴돌지 않기:</b> 모든 물병의 양이 아까와 똑같아졌다면 그 길로는 나아갈 수 없어요. 그 수들을 되돌리세요."
 }

@@ -479,5 +479,8 @@
  "Garnrolle": "Spool of thread",
  "Korb": "Basket",
  "Bagel": "Bagel",
- "Auto": "Car"
+ "Auto": "Car",
+ "<b>Große Blöcke zuerst:</b> In einer Reihe mit 10 Feldern deckt ein Block von 8 die 6 mittleren Felder immer ab, egal wo er liegt.": "<b>Large blocks first:</b> In a line of 10 cells, a block of 8 always covers the 6 cells in the middle, wherever it lies.",
+ "<b>Zusammenzählen:</b> Zähle alle Blöcke einer Reihe und je eine Lücke dazwischen zusammen. Kommt genau ihre Länge heraus, steht die ganze Reihe fest.": "<b>Add up:</b> Add all blocks of a line plus one gap between each of them. If that is exactly its length, the whole line is certain.",
+ "<b>Vom Rand aus:</b> Ist das erste Feld einer Reihe ausgemalt, beginnt dort der erste Block. Ist ein Block fertig, kommt an beide Enden ein Kreuz.": "<b>From the edge:</b> If the first cell of a line is filled in, the first block starts there. Once a block is complete, put a cross at both ends."
 }

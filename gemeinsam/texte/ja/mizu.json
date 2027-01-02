@@ -98,5 +98,8 @@
  },
  "Ziel {n} L": "目標{n} L",
  "Ziele": "目標",
- "Ziel {n}": "目標{n}"
+ "Ziel {n}": "目標{n}",
+ "<b>Unterschiede nutzen:</b> Gießt du aus einem vollen 8-Liter-Krug einen leeren 5-Liter-Krug voll, bleiben 3 Liter übrig.": "<b>差を使う：</b>満杯の8リットルの水差しから空の5リットルの水差しをいっぱいにすると、3リットル残ります。",
+ "<b>Vom Ende her denken:</b> Nach jedem Guss ist ein Krug leer oder einer voll. Überlege, wie dabei im anderen die Zielmenge entstehen kann.": "<b>終わりから考える：</b>注ぐたびに、どちらかが空か満杯になります。そのとき、もう一方に目標の量が残る方法を考えましょう。",
+ "<b>Nicht im Kreis gießen:</b> Stehen in allen Krügen wieder dieselben Mengen wie vorhin, bringt dich dieser Weg nicht weiter. Nimm die Züge zurück.": "<b>堂々めぐりをしない：</b>すべての水差しが前と同じ量に戻ったら、その道では進みません。手を戻しましょう。"
 }

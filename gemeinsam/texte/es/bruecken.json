@@ -63,5 +63,8 @@
  "/18 fertige Zahlen": "/18 números terminados",
  "Die Zeit läuft trotzdem.": "El tiempo sigue corriendo.",
  "Mittel · 9×9 ·": "Mediano · 9×9 ·",
- "Uhr anzeigen": "Mostrar el reloj"
+ "Uhr anzeigen": "Mostrar el reloj",
+ "<b>Volle Inseln zuerst:</b> Eine 8 hat in alle vier Richtungen doppelte Brücken. Genauso eine 6 mit drei Nachbarn und eine 4 mit zwei.": "<b>Primero las islas llenas:</b> Un 8 tiene puentes dobles en las cuatro direcciones. Igual que un 6 con tres vecinas y un 4 con dos.",
+ "<b>Fast volle Inseln:</b> Eine 7 mit vier Nachbarn hat in jede Richtung mindestens eine Brücke. Genauso eine 5 mit drei Nachbarn und eine 3 mit zwei.": "<b>Islas casi llenas:</b> Un 7 con cuatro vecinas tiene al menos un puente en cada dirección. Igual que un 5 con tres vecinas y un 3 con dos.",
+ "<b>Nichts abschneiden:</b> Verbinde zwei Einser nie miteinander und zwei Zweier nie doppelt. Sonst kommst du von dort nicht mehr weg.": "<b>No aísles nada:</b> Nunca unas dos unos entre sí ni dos doses con un puente doble. Si no, ya no puedes salir de ahí."
 }

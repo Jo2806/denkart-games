@@ -52,7 +52,6 @@
  "Der Weg ist kurz, oder es gibt viele Hinweise.": "길이 짧거나 단서가 많습니다.",
  "Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.": "길이 더 깁니다. 두 번째 뒤의 거울까지 내다봐야 합니다.",
  "Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise.": "빛이 판을 거의 다 지나가고 단서가 적습니다.",
- "Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "막히면 목표에서부터 빛을 거꾸로 따라가 보세요. 판 밖으로 나간다면 거울 방향이 달라야 합니다.",
  "Jedes Rätsel hat genau eine Lösung.": "모든 퍼즐의 정답은 하나뿐입니다.",
  "Schwarz und Violett, jeder hat eigene Brillanten": "검은색과 보라색, 각자의 다이아몬드로",
  "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.": "색이 다른 램프가 두 개 있습니다. 각 빛은 자기 색의 다이아몬드를 모두 지나 자기 목표에 닿아야 합니다. 거울 하나가 양쪽 면으로 두 빛을 모두 꺾을 수 있습니다.",
@@ -67,5 +66,8 @@
  "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.": "굵은 선이 판을 방으로 나눕니다. 방마다 거울을 정확히 하나씩 놓으세요. 한 글자에서 들어간 빛은 같은 글자로 나와야 합니다. 한 방에 거울이 두 개면 빨갛게 됩니다.",
  "Mehr Licht": "더 많은 빛",
  "Strengere Regeln": "더 엄격한 규칙",
- "Selbst setzen": "직접 놓기"
+ "Selbst setzen": "직접 놓기",
+ "<b>Auch rückwärts schauen:</b> Verfolge das Licht vom Ziel aus zurück. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "<b>거꾸로도 보기:</b> 목표에서부터 빛을 거꾸로 따라가 보세요. 판 밖으로 나가게 된다면 거울은 반대 방향이어야 합니다.",
+ "<b>Brillanten prüfen:</b> Das Licht läuft gerade hindurch. Also muss es auf beiden Seiten weitergehen, oft ist das nur waagrecht oder nur senkrecht möglich.": "<b>다이아몬드 확인하기:</b> 빛은 곧게 지나갑니다. 그래서 양쪽으로 길이 이어져야 하고, 가로나 세로 한쪽만 가능할 때가 많습니다.",
+ "<b>Zwei Enden verbinden:</b> Gehe ein Stück von der Lampe und ein Stück vom Ziel aus. In der Mitte bleiben dann nur wenige Spiegel offen.": "<b>양 끝 잇기:</b> 램프에서 조금, 목표에서 조금씩 나아가세요. 그러면 가운데에 정하지 않은 거울이 몇 개만 남습니다."
 }

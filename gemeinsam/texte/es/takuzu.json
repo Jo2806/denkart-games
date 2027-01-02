@@ -87,5 +87,8 @@
  "Mit Zeichen": "Con signos",
  "Mit Zahlen": "Con números",
  "{n} Waben": "{n} celdas",
- "XOR": "XOR"
+ "XOR": "XOR",
+ "<b>Paare und Lücken:</b> Neben zwei gleichen Zahlen steht auf beiden Seiten die andere. Auch zwischen zwei gleiche Zahlen mit einem Feld dazwischen kommt die andere.": "<b>Parejas y huecos:</b> Junto a dos números iguales va el otro a ambos lados. Entre dos números iguales con una casilla en medio también va el otro.",
+ "<b>Mitzählen:</b> Sind in einer Zeile oder Spalte schon alle Einsen vergeben, kommen in die restlichen Felder Nullen. Umgekehrt genauso.": "<b>Lleva la cuenta:</b> Si una fila o columna ya tiene todos sus unos, en las demás casillas van ceros. Al revés, lo mismo.",
+ "<b>Reihen vergleichen:</b> Fehlen in einer Zeile noch zwei Zahlen und gleicht sie sonst einer fertigen, setzt du die beiden umgekehrt ein. Bei Spalten genauso.": "<b>Compara las líneas:</b> Si a una fila le faltan dos números y por lo demás es igual a una completa, pon esos dos al revés. Con las columnas, lo mismo."
 }

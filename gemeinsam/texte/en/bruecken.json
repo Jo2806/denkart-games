@@ -63,5 +63,8 @@
  "/18 fertige Zahlen": "/18 finished numbers",
  "Die Zeit läuft trotzdem.": "The time keeps running.",
  "Mittel · 9×9 ·": "Medium · 9×9 ·",
- "Uhr anzeigen": "Show clock"
+ "Uhr anzeigen": "Show clock",
+ "<b>Volle Inseln zuerst:</b> Eine 8 hat in alle vier Richtungen doppelte Brücken. Genauso eine 6 mit drei Nachbarn und eine 4 mit zwei.": "<b>Full islands first:</b> An 8 has double bridges in all four directions. So does a 6 with three neighbors and a 4 with two.",
+ "<b>Fast volle Inseln:</b> Eine 7 mit vier Nachbarn hat in jede Richtung mindestens eine Brücke. Genauso eine 5 mit drei Nachbarn und eine 3 mit zwei.": "<b>Almost full islands:</b> A 7 with four neighbors has at least one bridge in every direction. So does a 5 with three neighbors and a 3 with two.",
+ "<b>Nichts abschneiden:</b> Verbinde zwei Einser nie miteinander und zwei Zweier nie doppelt. Sonst kommst du von dort nicht mehr weg.": "<b>Cut nothing off:</b> Never connect two 1s with each other, and never two 2s with a double bridge. Otherwise you can’t get away from there."
 }

@@ -1508,5 +1508,7 @@
   "one": "{n} invited",
   "other": "{n} invited"
  },
- "eingeladen": "invited"
+ "eingeladen": "invited",
+ "Tipps zum Lösen": "Solving tips",
+ "Die Tipps gehen von den Grundregeln aus. In manchen Spielvarianten gilt etwas anderes.": "The tips are based on the basic rules. Some variants work differently."
 }

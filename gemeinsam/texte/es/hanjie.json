@@ -479,5 +479,8 @@
  "Garnrolle": "Carrete de hilo",
  "Korb": "Cesta",
  "Bagel": "Bagel",
- "Auto": "Coche"
+ "Auto": "Coche",
+ "<b>Große Blöcke zuerst:</b> In einer Reihe mit 10 Feldern deckt ein Block von 8 die 6 mittleren Felder immer ab, egal wo er liegt.": "<b>Primero los bloques grandes:</b> En una línea de 10 casillas, un bloque de 8 cubre siempre las 6 del centro, esté donde esté.",
+ "<b>Zusammenzählen:</b> Zähle alle Blöcke einer Reihe und je eine Lücke dazwischen zusammen. Kommt genau ihre Länge heraus, steht die ganze Reihe fest.": "<b>Suma:</b> Suma todos los bloques de una línea y un hueco entre cada dos. Si da justo su longitud, toda la línea está decidida.",
+ "<b>Vom Rand aus:</b> Ist das erste Feld einer Reihe ausgemalt, beginnt dort der erste Block. Ist ein Block fertig, kommt an beide Enden ein Kreuz.": "<b>Desde el borde:</b> Si la primera casilla de una línea está pintada, ahí empieza el primer bloque. Cuando un bloque está completo, pon una cruz en ambos extremos."
 }

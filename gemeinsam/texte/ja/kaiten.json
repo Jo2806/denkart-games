@@ -77,5 +77,7 @@
  "Andere Paare": "別のペア",
  "Berührende Zahlen ergeben zusammen <b>{n}</b>": "隣り合う数字の合計は<b>{n}</b>",
  "Berührende Zahlen malgenommen ergeben <b>{n}</b>": "隣り合う数字を掛けると<b>{n}</b>",
- "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "青い場所は<b class=\"bl\">13</b>、ほかは<b>10</b>"
+ "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "青い場所は<b class=\"bl\">13</b>、ほかは<b>10</b>",
+ "<b>Nachbar für Nachbar:</b> Steht eine Kachel fest, kennst du die Zahl, die ihr gegenüberliegen muss. Hat der Nachbar sie nur einmal, steht auch er fest.": "<b>隣へ進む：</b>タイルが1枚決まると、向かい側の数字もわかります。隣のタイルにその数字が1つだけなら、それも決まります。",
+ "<b>Stellungen ausschließen:</b> Jede Kachel hat nur vier Stellungen. Streiche in Gedanken alle, bei denen eine Seite zu keiner Zahl des Nachbarn passt.": "<b>向きをしぼる：</b>タイルの向きは4通りだけです。隣のどの数字とも合わない辺がある向きは、頭の中で消していきます。"
 }

@@ -1508,5 +1508,7 @@
   "one": "{n} invitado",
   "other": "{n} invitados"
  },
- "eingeladen": "invitación enviada"
+ "eingeladen": "invitación enviada",
+ "Tipps zum Lösen": "Consejos",
+ "Die Tipps gehen von den Grundregeln aus. In manchen Spielvarianten gilt etwas anderes.": "Los consejos parten de las reglas básicas. En algunas variantes algo es distinto."
 }

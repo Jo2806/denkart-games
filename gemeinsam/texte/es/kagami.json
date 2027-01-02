@@ -52,7 +52,6 @@
  "Der Weg ist kurz, oder es gibt viele Hinweise.": "El camino es corto o hay muchas indicaciones.",
  "Der Weg ist länger. Du musst bis zum übernächsten Spiegel vorausdenken.": "El camino es más largo. Tienes que pensar hasta dos espejos por adelantado.",
  "Das Licht läuft über fast das ganze Feld, und es gibt wenige Hinweise.": "La luz recorre casi todo el tablero y hay pocas indicaciones.",
- "Kommst du nicht weiter, verfolge das Licht rückwärts vom Ziel aus. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "Si no avanzas, sigue la luz hacia atrás desde la meta. Si saliera del tablero, el espejo tiene que estar al revés.",
  "Jedes Rätsel hat genau eine Lösung.": "Cada puzle tiene exactamente una solución.",
  "Schwarz und Violett, jeder hat eigene Brillanten": "Negro y morado, cada uno con sus brillantes",
  "Es gibt zwei Lampen mit verschiedenen Farben. Jeder Strahl muss alle Brillanten seiner Farbe treffen und in seinem eigenen Ziel ankommen. Ein Spiegel kann beide Strahlen lenken, einen auf jeder Seite.": "Hay dos lámparas de colores distintos. Cada rayo debe tocar todos los brillantes de su color y llegar a su propia meta. Un espejo puede desviar los dos rayos, uno en cada lado.",
@@ -67,5 +66,8 @@
  "Dicke Linien teilen das Spielfeld in Räume. Setze in jeden Raum genau einen Spiegel. Das Licht, das bei einem Buchstaben hineinläuft, muss beim gleichen Buchstaben wieder herauskommen. Stehen zwei Spiegel in einem Raum, werden sie rot.": "Unas líneas gruesas dividen el tablero en salas. Pon en cada sala exactamente un espejo. La luz que entra por una letra debe salir por la misma letra. Si hay dos espejos en una sala, se ponen rojos.",
  "Mehr Licht": "Más luz",
  "Strengere Regeln": "Reglas más estrictas",
- "Selbst setzen": "Colocar tú mismo"
+ "Selbst setzen": "Colocar tú mismo",
+ "<b>Auch rückwärts schauen:</b> Verfolge das Licht vom Ziel aus zurück. Liefe es aus dem Spielfeld, muss der Spiegel anders stehen.": "<b>Mira también hacia atrás:</b> Sigue la luz desde la meta hacia atrás. Si se saliera del tablero, el espejo tiene que estar al revés.",
+ "<b>Brillanten prüfen:</b> Das Licht läuft gerade hindurch. Also muss es auf beiden Seiten weitergehen, oft ist das nur waagrecht oder nur senkrecht möglich.": "<b>Comprueba los brillantes:</b> La luz los cruza en línea recta. Tiene que seguir por ambos lados, y a menudo eso solo es posible en horizontal o solo en vertical.",
+ "<b>Zwei Enden verbinden:</b> Gehe ein Stück von der Lampe und ein Stück vom Ziel aus. In der Mitte bleiben dann nur wenige Spiegel offen.": "<b>Une los dos extremos:</b> Avanza un trozo desde la lámpara y otro desde la meta. En el centro quedan entonces pocos espejos por decidir."
 }

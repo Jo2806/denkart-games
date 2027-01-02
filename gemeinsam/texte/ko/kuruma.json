@@ -74,5 +74,7 @@
  "Neue Fahrregeln": "새로운 주행 규칙",
  "{n} Felder": {
   "other": "{n}칸"
- }
+ },
+ "<b>Lange Autos im Blick:</b> Sie brauchen viele freie Felder am Stück. Überlege früh, wo sie hinkönnen, und mach dort Platz.": "<b>긴 차 살피기:</b> 긴 차는 이어진 빈칸이 많이 필요합니다. 어디로 갈 수 있는지 일찍 생각하고 자리를 만드세요.",
+ "<b>Ganz zur Seite:</b> Fahre Autos, die du nicht mehr brauchst, bis an den Rand. So bleiben die freien Felder in der Mitte zusammen.": "<b>끝까지 비켜 두기:</b> 더 필요 없는 차는 가장자리까지 보내세요. 그러면 빈칸이 가운데에 모입니다."
 }

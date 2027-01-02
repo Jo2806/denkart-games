@@ -76,5 +76,8 @@
  "In Bewegung": "En mouvement",
  "Andere Netze": "Autres réseaux",
  "Kreuz setzen": "Poser une croix",
- "{n} Waben": "{n} hexagones"
+ "{n} Waben": "{n} hexagones",
+ "<b>Nur ein Feld dazwischen:</b> Liegt zwischen einem Virus und einem Computer nur ein einziges freies Feld, muss dort eine Firewall stehen.": "<b>Une seule case entre les deux :</b> S’il n’y a qu’une case libre entre un virus et un ordinateur, il faut un pare-feu à cet endroit.",
+ "<b>Engstellen suchen:</b> Zwischen Schränken und am Rand gibt es schmale Durchgänge. Dort hält eine Firewall oft mehrere Wege auf einmal auf.": "<b>Chercher les passages étroits :</b> Entre les armoires et au bord, il y a des passages étroits. Un pare-feu y bloque souvent plusieurs chemins à la fois.",
+ "<b>Verbindung prüfen:</b> Gibt es zwischen zwei Computern nur noch einen Weg, darf dort keine Firewall stehen.": "<b>Vérifier la liaison :</b> S’il ne reste qu’un chemin entre deux ordinateurs, aucun pare-feu ne doit s’y trouver."
 }

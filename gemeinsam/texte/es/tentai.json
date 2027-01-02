@@ -50,5 +50,8 @@
  "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.": "El tablero está hecho de hexágonos. También aquí cada galaxia se ve igual al ponerla boca abajo.",
  "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.": "Aquí no se gira, se refleja: la línea azul de la estrella es el espejo. A ambos lados, la galaxia se ve igual.",
  "Im Weltall": "En el espacio",
- "Andere Formen": "Otras formas"
+ "Andere Formen": "Otras formas",
+ "<b>Direkt am Stern beginnen:</b> Liegt ein Stern auf einer Linie oder einer Ecke, gehören alle Felder, die er berührt, zu seiner Galaxie.": "<b>Empieza junto a la estrella:</b> Si una estrella está sobre una línea o una esquina, todas las casillas que toca pertenecen a su galaxia.",
+ "<b>Gegenüber prüfen:</b> Liegt das Feld gegenüber vom Stern außerhalb oder gehört es schon zu einer anderen Galaxie, passt auch dieses Feld nicht.": "<b>Comprueba el lado opuesto:</b> Si la casilla de enfrente respecto a la estrella queda fuera o ya es de otra galaxia, esta casilla tampoco encaja.",
+ "<b>Vom Feld aus fragen:</b> Welche Sterne können dieses Feld überhaupt erreichen? In Ecken und am Rand ist es oft nur einer.": "<b>Pregunta desde la casilla:</b> ¿Qué estrellas pueden llegar a esta casilla? En las esquinas y en el borde suele ser solo una."
 }

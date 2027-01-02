@@ -61,5 +61,8 @@
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "道は端を越えることができ、同じ行か列の反対側から戻ってきます。マスの間に赤い壁があるところは、道が通れません。",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "マスは六角形です。道はまわりの6マスのどれかへ進みます。マスの間に赤い壁があるところは、道が通れません。",
  "Andere Rechnungen": "別の計算",
- "Andere Nachbarn": "別の隣"
+ "Andere Nachbarn": "別の隣",
+ "<b>In der Ecke anfangen:</b> Ein Eckfeld hat nur zwei Nachbarn. Deshalb kommen dort nur wenige Rechnungen infrage.": "<b>角から始める：</b>角のマスには隣が2つしかありません。だから、そこで作れる計算は少しだけです。",
+ "<b>Gleichheitszeichen zählen:</b> Jeder Weg hat genau eines. So viele Gleichheitszeichen du siehst, so viele Wege gibt es.": "<b>等号を数える：</b>どの道にも等号はちょうど1つです。等号の数だけ道があります。",
+ "<b>Reste vermeiden:</b> Trennt ein Weg weniger als 5 Felder vom Rest ab, passt dort keine Rechnung mehr hinein. Dann ist er ein Köder.": "<b>残りを作らない：</b>道を引いて5マス未満が切り離されると、そこにはもう計算が入りません。その道はおとりです。"
 }

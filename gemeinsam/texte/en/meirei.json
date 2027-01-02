@@ -100,5 +100,8 @@
  "Anderes Ziel": "Different target",
  "Andere Befehle": "Different commands",
  "Lücke": "Gap",
- "{f}, bei Hindernis {f2}": "{f}, at an obstacle {f2}"
+ "{f}, bei Hindernis {f2}": "{f}, at an obstacle {f2}",
+ "<b>Erst den Weg ansehen:</b> Fahre mit den Augen vom Start zur Fahne. Achte auf Stücke, die sich wiederholen, zum Beispiel Treppen.": "<b>Look at the way first:</b> Follow the way from start to flag with your eyes. Watch for parts that repeat, stairs for example.",
+ "<b>Schritte aufteilen:</b> Sechsmal rechts und dreimal runter ist dreimal dasselbe: rechts, rechts, runter.": "<b>Divide the steps:</b> Six times right and three times down is the same thing three times: right, right, down.",
+ "<b>Ausprobieren und zusehen:</b> Lass das Programm laufen. Wo der Roboter falsch abbiegt oder anstößt, liegt meist der Fehler.": "<b>Try it and watch:</b> Let the program run. The mistake is usually where the robot turns the wrong way or bumps into something."
 }

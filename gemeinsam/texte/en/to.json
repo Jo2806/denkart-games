@@ -57,5 +57,8 @@
  "Andere Rechnung": "Different target",
  "Andere Sicht": "Different view",
  "Anderes Ende": "Different ending",
- "Immer zwei Zahlen mit {x}": "Two numbers with {x}"
+ "Immer zwei Zahlen mit {x}": "Two numbers with {x}",
+ "<b>Seltene Zahlen zuerst:</b> Gibt es nur eine 2 und eine 8, gehören sie sicher zusammen. Suche, was noch zwischen ihnen liegt.": "<b>Rare numbers first:</b> If there is only one 2 and one 8, they surely belong together. Look for what still lies between them.",
+ "<b>Mögliche Partner zählen:</b> Kann eine Zahl nur mit einer einzigen anderen ein Paar bilden, ist das Paar sicher. Nur Zahlen in derselben Zeile oder Spalte kommen infrage.": "<b>Count possible partners:</b> If a number can form a pair with only one other, that pair is certain. Only numbers in the same row or column can match.",
+ "<b>Sichere Paare gleich wegnehmen:</b> Das verstellt nie etwas, es macht immer nur neue Wege frei.": "<b>Remove certain pairs at once:</b> That never blocks anything, it only opens new ways."
 }

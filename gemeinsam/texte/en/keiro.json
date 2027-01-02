@@ -65,5 +65,8 @@
  "Ein Weg darf über den Rand laufen und kommt auf der gegenüberliegenden Seite wieder herein, in derselben Zeile oder Spalte. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "A trail may run across the edge and comes back in on the opposite side, in the same row or column. If there is a red wall between two cells, no trail goes through it.",
  "Die Felder sind Sechsecke. Ein Weg geht in eines der sechs Felder ringsum weiter. Steht zwischen zwei Feldern eine rote Mauer, geht dort kein Weg hindurch.": "The cells are hexagons. A trail goes on into one of the six cells around it. If there is a red wall between two cells, no trail goes through it.",
  "Andere Rechnungen": "Different calculations",
- "Andere Nachbarn": "Different neighbors"
+ "Andere Nachbarn": "Different neighbors",
+ "<b>In der Ecke anfangen:</b> Ein Eckfeld hat nur zwei Nachbarn. Deshalb kommen dort nur wenige Rechnungen infrage.": "<b>Start in the corner:</b> A corner cell has only two neighbors. So only a few calculations are possible there.",
+ "<b>Gleichheitszeichen zählen:</b> Jeder Weg hat genau eines. So viele Gleichheitszeichen du siehst, so viele Wege gibt es.": "<b>Count the equals signs:</b> Every trail has exactly one. There are as many trails as there are equals signs.",
+ "<b>Reste vermeiden:</b> Trennt ein Weg weniger als 5 Felder vom Rest ab, passt dort keine Rechnung mehr hinein. Dann ist er ein Köder.": "<b>Avoid leftovers:</b> If a trail cuts off fewer than 5 cells from the rest, no calculation fits in there any more. Then it is a decoy."
 }

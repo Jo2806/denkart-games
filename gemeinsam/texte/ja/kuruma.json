@@ -74,5 +74,7 @@
  "Neue Fahrregeln": "新しい走行ルール",
  "{n} Felder": {
   "other": "{n}マス"
- }
+ },
+ "<b>Lange Autos im Blick:</b> Sie brauchen viele freie Felder am Stück. Überlege früh, wo sie hinkönnen, und mach dort Platz.": "<b>長い車に注意：</b>長い車には、続いた空きマスがたくさん必要です。どこへ動かせるかを早めに考えて、場所を空けましょう。",
+ "<b>Ganz zur Seite:</b> Fahre Autos, die du nicht mehr brauchst, bis an den Rand. So bleiben die freien Felder in der Mitte zusammen.": "<b>端まで寄せる：</b>もう動かさない車は端まで寄せます。空きマスが真ん中にまとまります。"
 }

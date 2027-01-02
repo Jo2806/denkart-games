@@ -90,5 +90,9 @@
  "bis zur richtigen Gleichung": "to the right equation",
  "Kalkule": "Math Guess",
  "Länge der Gleichung": "Length of the equation",
- "G.##Gleichungen": "eq."
+ "G.##Gleichungen": "eq.",
+ "<b>Vielfältig beginnen:</b> Nimm am Anfang eine Gleichung mit vielen verschiedenen Zeichen. Bei acht Zeichen zum Beispiel 12+35=47.": "<b>Start with variety:</b> Begin with an equation that has many different characters. With eight characters, for example 12+35=47.",
+ "<b>Das = zuerst finden:</b> Steht sein Platz fest, weißt du, wie viele Stellen das Ergebnis hat.": "<b>Find the = first:</b> Once its place is known, you know how many digits the result has.",
+ "<b>Letzte Ziffern prüfen:</b> Enden zwei Zahlen auf 7 und 5, endet ihre Summe auf 2. So passen oft nur wenige Ziffern.": "<b>Check the last digits:</b> If two numbers end in 7 and 5, their sum ends in 2. So often only a few digits fit.",
+ "<b>Doppelte Zeichen:</b> Ein Zeichen kann mehrmals vorkommen, auch wenn du es schon an einem Platz gefunden hast.": "<b>Repeated characters:</b> A character can appear several times, even if you have already found it in one place."
 }

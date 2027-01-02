@@ -60,5 +60,8 @@
  "Tippst du noch einmal darauf, ist er wieder weg.": "Touche encore une fois et elle disparaît.",
  "Wischst du zur Seite, bekommen alle freien Felder auf dem Weg ein Kreuz.": "Si tu glisses sur le côté, toutes les cases libres du chemin reçoivent une croix.",
  "Wähle unten „Leer“, um dir Felder zu merken, in die nichts kommt.": "Choisis « Vide » en bas pour marquer les cases où rien ne va.",
- "Wähle unten, was du setzen möchtest.": "Choisis en bas ce que tu veux placer."
+ "Wähle unten, was du setzen möchtest.": "Choisis en bas ce que tu veux placer.",
+ "<b>Nichts schwebt frei:</b> Über einem Ballon ist immer der Rand, ein Balken oder ein anderer Ballon. Unter einem Stein ist der Boden, ein Balken oder ein anderer Stein.": "<b>Rien ne flotte librement :</b> Au-dessus d’un ballon, il y a toujours le bord, une poutre ou un autre ballon. Sous une pierre, il y a le sol, une poutre ou une autre pierre.",
+ "<b>Die 0 nutzen:</b> Steht links eine 0, scheidet die Zeile für alle Ballons aus. Steht rechts eine 0, gilt das für die Steine.": "<b>Utiliser le 0 :</b> S’il y a un 0 à gauche, aucun ballon ne va dans cette ligne. S’il y a un 0 à droite, c’est vrai pour les pierres.",
+ "<b>Kleine Räume zuerst:</b> In einem Raum mit zwei Feldern ist eines der Ballon und das andere der Stein. Auch bei drei Feldern bleibt oft nur wenig übrig.": "<b>D’abord les petites pièces :</b> Dans une pièce de deux cases, l’une contient le ballon et l’autre la pierre. Avec trois cases, il reste souvent peu de choix aussi."
 }

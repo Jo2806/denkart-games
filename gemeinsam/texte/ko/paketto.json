@@ -52,5 +52,8 @@
  "Störungen": "방해 요소",
  "Andere Pakete": "다른 패킷",
  "Andere Aufgabe": "다른 과제",
- "{n} Linien": "선 {n}개"
+ "{n} Linien": "선 {n}개",
+ "<b>Von zwei Seiten:</b> Verfolge die Pakete von oben nach unten und die Ziele von unten nach oben. In der Mitte treffen sie sich.": "<b>양쪽에서:</b> 패킷은 위에서 아래로, 도착지는 아래에서 위로 따라가세요. 가운데에서 만납니다.",
+ "<b>Hinweise vergleichen:</b> Steht über und unter einer Weiche derselbe Buchstabe auf derselben Linie, ist sie gerade. Steht er danach auf der anderen Linie, ist sie gekreuzt.": "<b>단서 비교하기:</b> 스위치 위와 아래에서 같은 글자가 같은 선에 있으면 직진입니다. 아래에서 다른 선에 있으면 교차입니다.",
+ "<b>Weite Wege zuerst:</b> Pakete, die weit zur Seite müssen, brauchen viele gekreuzte Weichen. Für sie gibt es oft nur wenige Wege.": "<b>먼 길부터:</b> 옆으로 멀리 가야 하는 패킷은 교차된 스위치가 많이 필요합니다. 그런 패킷은 갈 수 있는 길이 몇 개 없을 때가 많습니다."
 }

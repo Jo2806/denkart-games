@@ -60,5 +60,8 @@
  "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>회색 자석:</b> 여기에 자석이 있지만 방향은 아직 정해지지 않았습니다. 퍼즐을 풀려면 플러스나 마이너스로 방향을 정하세요.",
  "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>가운데 점:</b> 이 자석은 처음부터 올바르게 놓여 있으며 바꿀 수 없습니다.",
  "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>검사</b>는 틀린 곳에 빨간 테두리를 두릅니다. 비워 둘 타일에 놓은 회색 자석도 표시합니다. 모든 숫자가 맞는데 아직 맞지 않는 곳이 있으면 버튼이 {gold}으로 바뀝니다.",
- "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "단계가 쉬울수록 처음부터 올바르게 놓인 자석이 많습니다."
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "단계가 쉬울수록 처음부터 올바르게 놓인 자석이 많습니다.",
+ "<b>Die 0 nutzen:</b> Steht bei Plus oder bei Minus eine 0, bleibt jedes Plättchen leer, das ganz in dieser Zeile oder Spalte liegt.": "<b>0 활용하기:</b> 플러스나 마이너스 중 하나가 0이면 그 줄에 통째로 놓인 타일은 모두 비어 있습니다.",
+ "<b>Volle Reihen:</b> Ergeben Plus und Minus zusammen die Zahl der Felder, bleibt dort nichts leer. Die Pole wechseln sich dann ab.": "<b>꽉 찬 줄:</b> 플러스와 마이너스를 더해 칸 수와 같으면 그 줄에는 빈칸이 없습니다. 이때 극은 번갈아 놓입니다.",
+ "<b>Nachbarn ansehen:</b> Neben einem Pluspol kann nur ein Minuspol liegen, oder das Feld bleibt leer. Umgekehrt genauso.": "<b>옆 칸 보기:</b> 플러스극 옆에는 마이너스극만 올 수 있고, 아니면 비어 있습니다. 반대도 마찬가지입니다."
 }

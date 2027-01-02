@@ -57,5 +57,8 @@
  "Andere Rechnung": "Autre calcul",
  "Andere Sicht": "Autre vue",
  "Anderes Ende": "Autre fin",
- "Immer zwei Zahlen mit {x}": "Toujours deux nombres avec {x}"
+ "Immer zwei Zahlen mit {x}": "Toujours deux nombres avec {x}",
+ "<b>Seltene Zahlen zuerst:</b> Gibt es nur eine 2 und eine 8, gehören sie sicher zusammen. Suche, was noch zwischen ihnen liegt.": "<b>D’abord les nombres rares :</b> S’il n’y a qu’un 2 et qu’un 8, ils vont sûrement ensemble. Cherche ce qui se trouve encore entre eux.",
+ "<b>Mögliche Partner zählen:</b> Kann eine Zahl nur mit einer einzigen anderen ein Paar bilden, ist das Paar sicher. Nur Zahlen in derselben Zeile oder Spalte kommen infrage.": "<b>Compter les partenaires :</b> Si un nombre ne peut former une paire qu’avec un seul autre, cette paire est sûre. Seuls les nombres de la même ligne ou colonne comptent.",
+ "<b>Sichere Paare gleich wegnehmen:</b> Das verstellt nie etwas, es macht immer nur neue Wege frei.": "<b>Retirer tout de suite les paires sûres :</b> Cela ne bloque jamais rien, cela ouvre seulement de nouveaux chemins."
 }

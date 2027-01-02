@@ -79,5 +79,7 @@
  "Andere Paare": "Otras parejas",
  "Berührende Zahlen ergeben zusammen <b>{n}</b>": "Los números que se tocan suman <b>{n}</b>",
  "Berührende Zahlen malgenommen ergeben <b>{n}</b>": "Los números que se tocan multiplicados dan <b>{n}</b>",
- "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "En azul <b class=\"bl\">13</b>, en el resto <b>10</b>"
+ "Blaue Stellen <b class=\"bl\">13</b>, alle anderen <b>10</b>": "En azul <b class=\"bl\">13</b>, en el resto <b>10</b>",
+ "<b>Nachbar für Nachbar:</b> Steht eine Kachel fest, kennst du die Zahl, die ihr gegenüberliegen muss. Hat der Nachbar sie nur einmal, steht auch er fest.": "<b>Vecina a vecina:</b> Cuando una ficha está decidida, sabes qué número debe tener enfrente. Si la vecina lo tiene una sola vez, también queda decidida.",
+ "<b>Stellungen ausschließen:</b> Jede Kachel hat nur vier Stellungen. Streiche in Gedanken alle, bei denen eine Seite zu keiner Zahl des Nachbarn passt.": "<b>Descarta posiciones:</b> Cada ficha tiene solo cuatro posiciones. Descarta mentalmente las que tienen un lado que no encaja con ningún número de la vecina."
 }

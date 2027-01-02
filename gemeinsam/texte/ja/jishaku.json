@@ -60,5 +60,8 @@
  "<b>Grauer Magnet:</b> Hier liegt ein Magnet, aber seine Richtung ist noch offen. Zum Lösen legst du sie mit Plus oder Minus fest.": "<b>灰色の磁石：</b>ここに磁石がありますが、向きはまだ決まっていません。解くには、プラスかマイナスで向きを決めます。",
  "<b>Punkt in der Mitte:</b> Dieser Magnet liegt von Anfang an richtig und lässt sich nicht ändern.": "<b>中央の点：</b>この磁石は最初から正しく置かれていて、変えられません。",
  "<b>Prüfen</b> umrahmt rot, was nicht stimmt, auch graue Magnete auf Plättchen, die leer bleiben. Die Taste wird {gold}, wenn alle Zahlen erreicht sind, aber noch etwas nicht passt.": "<b>チェック</b>は、間違っているところを赤い枠で示します。空のままのタイルに置いた灰色の磁石も示します。すべての数字がそろっていてもまだ合わないところがあると、キーが{gold}になります。",
- "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "レベルがやさしいほど、最初から正しく置かれている磁石が多くなります。"
+ "Je leichter die Stufe, desto mehr Magnete liegen schon von Anfang an richtig.": "レベルがやさしいほど、最初から正しく置かれている磁石が多くなります。",
+ "<b>Die 0 nutzen:</b> Steht bei Plus oder bei Minus eine 0, bleibt jedes Plättchen leer, das ganz in dieser Zeile oder Spalte liegt.": "<b>0を使う：</b>プラスかマイナスのどちらかが0なら、その行や列に全体が入っているタイルはすべて空です。",
+ "<b>Volle Reihen:</b> Ergeben Plus und Minus zusammen die Zahl der Felder, bleibt dort nichts leer. Die Pole wechseln sich dann ab.": "<b>いっぱいの列：</b>プラスとマイナスの合計がマスの数と同じなら、そこに空きはありません。極は交互に並びます。",
+ "<b>Nachbarn ansehen:</b> Neben einem Pluspol kann nur ein Minuspol liegen, oder das Feld bleibt leer. Umgekehrt genauso.": "<b>隣を見る：</b>プラス極の隣に来るのは、マイナス極か空きだけです。逆も同じです。"
 }

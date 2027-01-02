@@ -63,5 +63,8 @@
  "/18 fertige Zahlen": "/18 완성된 숫자",
  "Die Zeit läuft trotzdem.": "시간은 계속 흐릅니다.",
  "Mittel · 9×9 ·": "중형 · 9×9 ·",
- "Uhr anzeigen": "시계 표시"
+ "Uhr anzeigen": "시계 표시",
+ "<b>Volle Inseln zuerst:</b> Eine 8 hat in alle vier Richtungen doppelte Brücken. Genauso eine 6 mit drei Nachbarn und eine 4 mit zwei.": "<b>꽉 찬 섬부터:</b> 8은 네 방향 모두 두 겹 다리입니다. 이웃 섬이 셋인 6과 둘인 4도 마찬가지입니다.",
+ "<b>Fast volle Inseln:</b> Eine 7 mit vier Nachbarn hat in jede Richtung mindestens eine Brücke. Genauso eine 5 mit drei Nachbarn und eine 3 mit zwei.": "<b>거의 꽉 찬 섬:</b> 이웃 섬이 넷인 7은 모든 방향에 다리가 적어도 하나 있습니다. 이웃이 셋인 5와 둘인 3도 마찬가지입니다.",
+ "<b>Nichts abschneiden:</b> Verbinde zwei Einser nie miteinander und zwei Zweier nie doppelt. Sonst kommst du von dort nicht mehr weg.": "<b>고립시키지 않기:</b> 1끼리 잇거나 2끼리 두 겹으로 잇지 마세요. 거기서 더 나아갈 수 없게 됩니다."
 }

@@ -479,5 +479,8 @@
  "Garnrolle": "糸巻き",
  "Korb": "かご",
  "Bagel": "ベーグル",
- "Auto": "自動車"
+ "Auto": "自動車",
+ "<b>Große Blöcke zuerst:</b> In einer Reihe mit 10 Feldern deckt ein Block von 8 die 6 mittleren Felder immer ab, egal wo er liegt.": "<b>大きいかたまりから：</b>10マスの列で8のかたまりは、どこにあっても中央の6マスを必ず塗ります。",
+ "<b>Zusammenzählen:</b> Zähle alle Blöcke einer Reihe und je eine Lücke dazwischen zusammen. Kommt genau ihre Länge heraus, steht die ganze Reihe fest.": "<b>合計する：</b>1列のかたまりと、その間の空き1マスずつを足します。列の長さとちょうど同じなら、その列はすべて決まります。",
+ "<b>Vom Rand aus:</b> Ist das erste Feld einer Reihe ausgemalt, beginnt dort der erste Block. Ist ein Block fertig, kommt an beide Enden ein Kreuz.": "<b>端から：</b>列の最初のマスが塗られていれば、そこから最初のかたまりが始まります。かたまりが完成したら、両端に×を付けます。"
 }

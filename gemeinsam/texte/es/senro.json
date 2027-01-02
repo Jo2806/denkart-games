@@ -68,5 +68,8 @@
  "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.": "Donde hay un interrogante, el número no se conoce. Allí puede haber cualquier cantidad de vía, también ninguna.",
  "Mit Halt": "Con paradas",
  "Durchs Gelände": "Por el terreno",
- "Mehr Ziele": "Más destinos"
+ "Mehr Ziele": "Más destinos",
+ "<b>Leer oder voll:</b> Steht am Rand eine 0, bleibt die Reihe leer. Sind nur noch so viele Felder möglich, wie die Zahl verlangt, liegt auf allen Gleis.": "<b>Vacía o llena:</b> Si en el borde hay un 0, la línea queda vacía. Si solo son posibles tantas casillas como pide el número, en todas hay vía.",
+ "<b>Enden verfolgen:</b> Zeigt ein Stück Gleis auf ein leeres Feld, liegt dort auch Gleis. Am Rand und neben leeren Reihen bleibt dafür oft nur eine Form.": "<b>Sigue los extremos:</b> Si un trozo de vía apunta a una casilla vacía, ahí también hay vía. En el borde y junto a líneas vacías suele quedar una sola forma.",
+ "<b>Kein Kreis, kein früher Schluss:</b> Schließe nie einen Kreis. Verbinde A und B erst, wenn kein anderes Stück mehr übrig bleibt.": "<b>Ni círculos ni final antes de tiempo:</b> No cierres nunca un círculo. Une A y B solo cuando no sobre ningún otro trozo."
 }

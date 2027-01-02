@@ -52,7 +52,6 @@
  "Kurzer Weg, zwei Befehle mehr als nötig.": "短い手順。命令は必要な数より2つ多く使えます。",
  "Längerer Weg, ein Befehl mehr als nötig.": "長めの手順。命令は必要な数より1つ多く使えます。",
  "Langer Weg, und kein Befehl bleibt übrig.": "長い手順。余る命令はありません。",
- "Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "塗られたマスを数えます。ずらす、左右反転では数は変わりません。数を変えるには、反転、半分、プラス1が必要です。",
  "Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt.": "どのパズルも必ず解けます。答えがいくつもあることが多く、どれでも正解です。",
  "Bitmuster": "ビット模様",
  "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.": "命令の1つが消されていて使えません。それがあれば早いので、別の手順を見つける必要があります。",
@@ -79,5 +78,8 @@
  "entweder oder": "XOR",
  "erste Zeile umkehren": "最初の行を反転",
  "Zwischen": "中間",
- "Ziel##Muster": "目標"
+ "Ziel##Muster": "目標",
+ "<b>Volle Felder zählen:</b> Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "<b>塗られたマスを数える：</b>ずらす、左右反転では数は変わりません。数を変えるには、反転、半分、プラス1が必要です。",
+ "<b>Gruppen vergleichen:</b> Liegt eine Gruppe im Ziel genauso da, nur an anderer Stelle, reicht oft Schieben. Liegt sie seitenverkehrt, hilft Spiegeln.": "<b>まとまりを比べる：</b>目標で同じ形が別の場所にあるなら、ずらすだけで足りることがよくあります。左右が逆なら、左右反転が役に立ちます。",
+ "<b>Rückwärts denken:</b> Überlege, welches Muster einen Befehl vor dem Ziel stehen müsste. Dann ist der Rest des Weges kürzer.": "<b>後ろから考える：</b>目標の1つ前がどんな模様ならよいかを考えます。すると残りの道のりが短くなります。"
 }

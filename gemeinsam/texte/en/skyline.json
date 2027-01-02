@@ -107,5 +107,8 @@
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "Your city of {d}<br>Tap to close",
  "Antippen zeigt die fertige Stadt": "Tap to see the finished city",
  "Zahl antippen: Blick in die Straße": "Tap a number: look into the street",
- "Tippe auf die Stadt, um die Zahlen zu sehen.": "Tap the city to see the numbers."
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "Tap the city to see the numbers.",
+ "<b>1 und die größte Zahl:</b> Bei einer 1 steht das höchste Haus direkt am Rand. Ist die Zahl so groß wie das höchste Haus, steigen die Häuser der Reihe nach an.": "<b>1 and the largest number:</b> With a 1, the tallest building is right at the edge. If the number is as large as the tallest building, the buildings rise one by one.",
+ "<b>Hohe Häuser brauchen Abstand:</b> Bei einer 3 steht das höchste Haus frühestens im dritten Feld, bei einer 4 frühestens im vierten.": "<b>Tall buildings need distance:</b> With a 3, the tallest building is in the third cell at the earliest, with a 4 in the fourth.",
+ "<b>Das höchste Haus verfolgen:</b> Es steht in jeder Zeile und jeder Spalte genau einmal. Hast du es ein paarmal gefunden, bleiben für die übrigen oft nur einzelne Felder.": "<b>Track the tallest building:</b> It is in every row and every column exactly once. After finding it a few times, often only single cells are left for the others."
 }

@@ -54,5 +54,8 @@
  "Versionsverlauf": "Historial de versiones",
  "Ziffer lange drücken": "Mantén pulsada una cifra",
  "auch ohne Internet": "también sin internet",
- "Uhr anzeigen": "Mostrar el reloj"
+ "Uhr anzeigen": "Mostrar el reloj",
+ "<b>Volle Reihen zuerst:</b> Beginne mit Zeilen, Spalten und Boxen, in denen nur noch wenige Ziffern fehlen.": "<b>Primero las líneas llenas:</b> Empieza por filas, columnas y cajas en las que faltan pocas cifras.",
+ "<b>Ziffer für Ziffer:</b> Nimm eine Ziffer, die schon oft dasteht. Suche für jede Box, in der sie fehlt, die Felder, die noch möglich sind. Oft ist es nur eines.": "<b>Cifra a cifra:</b> Toma una cifra que ya aparezca muchas veces. En cada caja donde falte, busca las casillas aún posibles. A menudo es solo una.",
+ "<b>Paare finden:</b> Passen in zwei Felder einer Zeile, Spalte oder Box nur dieselben zwei Ziffern, scheiden sie in deren anderen Feldern aus.": "<b>Busca parejas:</b> Si en dos casillas de una fila, columna o caja solo caben las mismas dos cifras, quedan descartadas en sus demás casillas."
 }

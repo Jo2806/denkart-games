@@ -60,5 +60,8 @@
  "Tippst du noch einmal darauf, ist er wieder weg.": "Tap it again and it is gone.",
  "Wischst du zur Seite, bekommen alle freien Felder auf dem Weg ein Kreuz.": "If you swipe sideways, all free cells on the way get a cross.",
  "Wähle unten „Leer“, um dir Felder zu merken, in die nichts kommt.": "Choose “Empty” below to mark cells where nothing goes.",
- "Wähle unten, was du setzen möchtest.": "Choose below what you want to place."
+ "Wähle unten, was du setzen möchtest.": "Choose below what you want to place.",
+ "<b>Nichts schwebt frei:</b> Über einem Ballon ist immer der Rand, ein Balken oder ein anderer Ballon. Unter einem Stein ist der Boden, ein Balken oder ein anderer Stein.": "<b>Nothing floats freely:</b> Above a balloon there is always the edge, a beam or another balloon. Below a stone there is the floor, a beam or another stone.",
+ "<b>Die 0 nutzen:</b> Steht links eine 0, scheidet die Zeile für alle Ballons aus. Steht rechts eine 0, gilt das für die Steine.": "<b>Use the 0:</b> If there is a 0 on the left, no balloon can be in that row. If there is a 0 on the right, the same goes for stones.",
+ "<b>Kleine Räume zuerst:</b> In einem Raum mit zwei Feldern ist eines der Ballon und das andere der Stein. Auch bei drei Feldern bleibt oft nur wenig übrig.": "<b>Small rooms first:</b> In a room with two cells, one holds the balloon and the other the stone. With three cells, there is often little choice too."
 }

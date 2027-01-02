@@ -98,5 +98,8 @@
  "Anderes Ziel": "다른 목표",
  "Andere Befehle": "다른 명령",
  "Lücke": "빈 곳",
- "{f}, bei Hindernis {f2}": "{f}, 장애물이 있으면 {f2}"
+ "{f}, bei Hindernis {f2}": "{f}, 장애물이 있으면 {f2}",
+ "<b>Erst den Weg ansehen:</b> Fahre mit den Augen vom Start zur Fahne. Achte auf Stücke, die sich wiederholen, zum Beispiel Treppen.": "<b>먼저 길 보기:</b> 출발점에서 깃발까지 눈으로 따라가 보세요. 계단처럼 반복되는 부분을 찾으세요.",
+ "<b>Schritte aufteilen:</b> Sechsmal rechts und dreimal runter ist dreimal dasselbe: rechts, rechts, runter.": "<b>걸음 나누기:</b> 오른쪽 여섯 번과 아래 세 번은 ‘오른쪽, 오른쪽, 아래’를 세 번 반복하는 것과 같습니다.",
+ "<b>Ausprobieren und zusehen:</b> Lass das Programm laufen. Wo der Roboter falsch abbiegt oder anstößt, liegt meist der Fehler.": "<b>실행해 보고 살피기:</b> 프로그램을 돌려 보세요. 로봇이 잘못 꺾거나 부딪히는 곳에 대개 실수가 있습니다."
 }

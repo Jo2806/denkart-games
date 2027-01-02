@@ -68,5 +68,8 @@
  "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.": "Where there is a question mark, the number is unknown. There may be any amount of track there, even none.",
  "Mit Halt": "With stops",
  "Durchs Gelände": "Across the land",
- "Mehr Ziele": "More destinations"
+ "Mehr Ziele": "More destinations",
+ "<b>Leer oder voll:</b> Steht am Rand eine 0, bleibt die Reihe leer. Sind nur noch so viele Felder möglich, wie die Zahl verlangt, liegt auf allen Gleis.": "<b>Empty or full:</b> If there is a 0 at the edge, the line stays empty. If only as many cells are possible as the number asks for, they all hold track.",
+ "<b>Enden verfolgen:</b> Zeigt ein Stück Gleis auf ein leeres Feld, liegt dort auch Gleis. Am Rand und neben leeren Reihen bleibt dafür oft nur eine Form.": "<b>Follow the ends:</b> If a piece of track points to an empty cell, there is track there too. At the edge and next to empty lines, often only one shape is left.",
+ "<b>Kein Kreis, kein früher Schluss:</b> Schließe nie einen Kreis. Verbinde A und B erst, wenn kein anderes Stück mehr übrig bleibt.": "<b>No circle, no early finish:</b> Never close a circle. Connect A and B only when no other piece is left over."
 }

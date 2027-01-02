@@ -87,5 +87,9 @@
  "Spiel fortsetzen": "Reprendre la partie",
  "Strenger Modus · 5 Buchstaben": "Mode strict · 5 lettres",
  "noch 14 Wörter": "encore 14 mots",
- "noch 3 Wörter": "encore 3 mots"
+ "noch 3 Wörter": "encore 3 mots",
+ "<b>Mit häufigen Buchstaben beginnen:</b> E, N, R, S, T und A stecken in vielen Wörtern. Nimm zuerst ein Wort mit möglichst vielen davon, ohne doppelte Buchstaben.": "<b>Commencer par des lettres fréquentes :</b> E, A, R, I, S et T sont dans beaucoup de mots. Prends d’abord un mot qui en contient le plus possible, sans lettre en double.",
+ "<b>Neues ausprobieren:</b> Sind noch kaum Buchstaben bekannt, teste im zweiten Versuch lauter neue.": "<b>Essayer du nouveau :</b> Si tu ne connais encore presque aucune lettre, teste au deuxième essai uniquement des nouvelles.",
+ "<b>Platz wechseln:</b> Ein Buchstabe kommt vor, aber woanders? Setze ihn beim nächsten Versuch an einen neuen Platz, nie wieder an denselben.": "<b>Changer de place :</b> Une lettre est dans le mot, mais ailleurs ? Mets-la à une nouvelle place au prochain essai, jamais à la même.",
+ "<b>An die Endung denken:</b> Viele Hauptwörter enden auf E, EN, ER oder UNG. Und ein Buchstabe kann auch doppelt vorkommen.": "<b>Penser à la terminaison :</b> Beaucoup de mots finissent par E, EUR, ION ou AGE. Et une lettre peut aussi apparaître deux fois."
 }

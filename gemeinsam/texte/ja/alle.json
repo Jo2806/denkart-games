@@ -1482,5 +1482,7 @@
  "{n} eingeladen": {
   "other": "招待{n}人"
  },
- "eingeladen": "招待済み"
+ "eingeladen": "招待済み",
+ "Tipps zum Lösen": "解き方のコツ",
+ "Die Tipps gehen von den Grundregeln aus. In manchen Spielvarianten gilt etwas anderes.": "コツは基本ルールにもとづいています。一部のルールでは違うことがあります。"
 }

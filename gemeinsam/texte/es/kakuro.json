@@ -59,5 +59,8 @@
  "Du vergleichst die Kombinationen von Zeile und Spalte und machst dir Notizen.": "Comparas las combinaciones de fila y columna y tomas notas.",
  "Zusätzlich suchst du Paare und rechnest mit dem kleinsten und größten möglichen Rest.": "Además buscas parejas y calculas con el resto mínimo y máximo posible.",
  "Summen": "Kakuro",
- "Feld antippen: passende Kombinationen": "Tocar una casilla: combinaciones posibles"
+ "Feld antippen: passende Kombinationen": "Tocar una casilla: combinaciones posibles",
+ "<b>Eindeutige Summen:</b> In zwei Feldern ist 3 immer 1 + 2, 4 ist 1 + 3, 16 ist 7 + 9 und 17 ist 8 + 9. In drei Feldern ist 6 immer 1 + 2 + 3 und 24 ist 7 + 8 + 9.": "<b>Sumas únicas:</b> En dos casillas, 3 es siempre 1 + 2, 4 es 1 + 3, 16 es 7 + 9 y 17 es 8 + 9. En tres casillas, 6 es siempre 1 + 2 + 3 y 24 es 7 + 8 + 9.",
+ "<b>Kreuzungen ansehen:</b> In ein Feld passt nur, was in seiner Zeile und in seiner Spalte möglich ist. Oft bleibt genau eine Ziffer übrig.": "<b>Mira los cruces:</b> En una casilla solo cabe lo que es posible en su fila y en su columna. A menudo queda justo una cifra.",
+ "<b>Das letzte Feld ausrechnen:</b> Fehlt in einer Reihe nur noch ein Feld, zieh die anderen Ziffern von der Summe ab.": "<b>Calcula la última casilla:</b> Si en una línea solo falta una casilla, resta las demás cifras de la suma."
 }

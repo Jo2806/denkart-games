@@ -67,5 +67,8 @@
  "Ganz ohne Kreuzung geht dieses Rätsel nicht auf. Du bist fertig, wenn nur noch eine einzige übrig ist.": "이 퍼즐은 교차를 모두 없앨 수 없습니다. 하나만 남으면 완성입니다.",
  "Weniger Freiheit": "제한된 자유",
  "Andere Kabel": "다른 케이블",
- "Anderer Raum": "다른 공간"
+ "Anderer Raum": "다른 공간",
+ "<b>Die größten Störer zuerst:</b> Verschiebe zuerst den Ring, dessen Kabel am häufigsten andere kreuzen.": "<b>가장 방해되는 것부터:</b> 케이블이 다른 케이블과 가장 많이 교차하는 고리를 먼저 옮기세요.",
+ "<b>Innen und außen:</b> Ringe mit vielen Kabeln liegen meist gut in der Mitte. Ringe mit einem oder zwei Kabeln finden leicht am Rand Platz.": "<b>안쪽과 바깥쪽:</b> 케이블이 많은 고리는 대개 가운데가 좋습니다. 케이블이 하나나 둘인 고리는 가장자리에 쉽게 놓을 수 있습니다.",
+ "<b>Kurze Kabel:</b> Rücke Ringe, die verbunden sind, nah zusammen. Kurze Kabel kreuzen seltener.": "<b>짧은 케이블:</b> 연결된 고리끼리 가까이 두세요. 짧은 케이블은 덜 교차합니다."
 }

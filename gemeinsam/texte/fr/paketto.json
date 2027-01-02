@@ -52,5 +52,8 @@
  "Störungen": "Pannes",
  "Andere Pakete": "Autres paquets",
  "Andere Aufgabe": "Autre tâche",
- "{n} Linien": "{n} lignes"
+ "{n} Linien": "{n} lignes",
+ "<b>Von zwei Seiten:</b> Verfolge die Pakete von oben nach unten und die Ziele von unten nach oben. In der Mitte treffen sie sich.": "<b>Des deux côtés :</b> Suis les paquets de haut en bas et les destinations de bas en haut. Ils se rejoignent au milieu.",
+ "<b>Hinweise vergleichen:</b> Steht über und unter einer Weiche derselbe Buchstabe auf derselben Linie, ist sie gerade. Steht er danach auf der anderen Linie, ist sie gekreuzt.": "<b>Comparer les indices :</b> Si la même lettre est sur la même ligne au-dessus et au-dessous d’un aiguillage, il est droit. Si elle est ensuite sur l’autre ligne, il est croisé.",
+ "<b>Weite Wege zuerst:</b> Pakete, die weit zur Seite müssen, brauchen viele gekreuzte Weichen. Für sie gibt es oft nur wenige Wege.": "<b>D’abord les longs trajets :</b> Les paquets qui doivent aller loin sur le côté ont besoin de beaucoup d’aiguillages croisés. Il y a souvent peu de chemins pour eux."
 }

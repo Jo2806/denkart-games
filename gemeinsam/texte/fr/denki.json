@@ -63,5 +63,8 @@
  "Manche Bausteine sind leer. Tippe sie an und wähle UND oder ODER. Auch dafür gibt es nur eine Lösung.": "Certaines pièces sont vides. Touche-les et choisis ET ou OU. Là aussi, il n’y a qu’une solution.",
  "Genau ein Baustein ist defekt: Er gibt Strom, wo er keinen geben dürfte, oder umgekehrt. Finde ihn, stelle die Schalter dazu passend und tippe ihn an, bis er ein Ausrufezeichen bekommt.": "Une seule pièce est défectueuse : elle donne du courant là où elle ne devrait pas, ou l’inverse. Trouve-la, règle les interrupteurs en conséquence et touche-la jusqu’à ce qu’elle porte un point d’exclamation.",
  "Andere Bausteine": "Autres pièces",
- "NUR 1": "1 SEUL"
+ "NUR 1": "1 SEUL",
+ "<b>Oben anfangen:</b> Leuchtet eine Lampe über einem UND, führen beide Leitungen darunter Strom. Bleibt sie über einem ODER aus, führt keine Strom.": "<b>Commencer par le haut :</b> Si une lampe au-dessus d’un ET s’allume, les deux fils en dessous portent du courant. Si elle reste éteinte au-dessus d’un OU, aucun n’en porte.",
+ "<b>Die zweite Leitung:</b> Ein ODER gibt Strom, aber eine Leitung führt keinen? Dann führt die andere Strom. Ein UND bleibt aus, aber eine führt Strom? Dann führt die andere keinen.": "<b>Le deuxième fil :</b> Un OU donne du courant, mais un fil n’en porte pas ? Alors l’autre en porte. Un ET n’en donne pas, mais un fil en porte ? Alors l’autre n’en porte pas.",
+ "<b>Mehrfach prüfen:</b> Viele Schalter wirken auf mehrere Lampen. Weißt du, wie einer steht, folge seinen Leitungen nach oben zu allen Lampen.": "<b>Vérifier partout :</b> Beaucoup d’interrupteurs agissent sur plusieurs lampes. Quand tu sais comment l’un d’eux est réglé, suis ses fils vers le haut jusqu’à toutes les lampes."
 }

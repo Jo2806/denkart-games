@@ -54,5 +54,8 @@
  "Versionsverlauf": "버전 기록",
  "Ziffer lange drücken": "숫자를 길게 누르기",
  "auch ohne Internet": "인터넷 없이도",
- "Uhr anzeigen": "시계 표시"
+ "Uhr anzeigen": "시계 표시",
+ "<b>Volle Reihen zuerst:</b> Beginne mit Zeilen, Spalten und Boxen, in denen nur noch wenige Ziffern fehlen.": "<b>많이 찬 줄부터:</b> 숫자가 몇 개만 빠진 가로줄, 세로줄, 박스부터 시작하세요.",
+ "<b>Ziffer für Ziffer:</b> Nimm eine Ziffer, die schon oft dasteht. Suche für jede Box, in der sie fehlt, die Felder, die noch möglich sind. Oft ist es nur eines.": "<b>숫자 하나씩:</b> 이미 여러 번 나온 숫자를 고르세요. 그 숫자가 없는 박스마다 들어갈 수 있는 칸을 찾으세요. 하나뿐일 때가 많습니다.",
+ "<b>Paare finden:</b> Passen in zwei Felder einer Zeile, Spalte oder Box nur dieselben zwei Ziffern, scheiden sie in deren anderen Feldern aus.": "<b>짝 찾기:</b> 한 가로줄, 세로줄, 박스의 두 칸에 같은 두 숫자만 들어갈 수 있으면 나머지 칸에는 그 숫자가 들어갈 수 없습니다."
 }

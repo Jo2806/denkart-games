@@ -88,5 +88,7 @@
  "Bei den meisten Rohren musst du rechnen, oft über mehrere Gabeln hinweg.": "대부분의 관에서 여러 갈림길에 걸쳐 계산해야 합니다.",
  "Hier gibt es nur Gabeln mit zwei Wegen. Das Wasser wird also immer nur halbiert, und die Becken brauchen 1, 2, 4, 8 oder mehr Liter.": "여기에는 두 방향 갈림길만 있습니다. 물은 항상 반으로만 나뉘고, 수조에는 1, 2, 4, 8리터 또는 그 이상이 필요합니다.",
  "In manchen Rohren sitzt ein Wasserzähler. Seine Zahl sagt, wie viele Liter durch dieses Rohr fließen müssen. Stimmt die Menge, wird sie grün.": "일부 관에는 수량계가 있습니다. 숫자는 이 관을 몇 리터가 지나야 하는지 알려 줍니다. 양이 맞으면 초록색이 됩니다.",
- "Die Kacheln sind Sechsecke. Rohre können in sechs Richtungen zeigen, eng oder weit abbiegen oder geradeaus laufen. Auch hier teilt jede Gabel das Wasser in gleiche Teile.": "타일은 육각형입니다. 관은 여섯 방향을 향할 수 있고, 급하게 또는 완만하게 꺾이거나 곧게 갑니다. 여기서도 갈림길마다 물이 똑같이 나뉩니다."
+ "Die Kacheln sind Sechsecke. Rohre können in sechs Richtungen zeigen, eng oder weit abbiegen oder geradeaus laufen. Auch hier teilt jede Gabel das Wasser in gleiche Teile.": "타일은 육각형입니다. 관은 여섯 방향을 향할 수 있고, 급하게 또는 완만하게 꺾이거나 곧게 갑니다. 여기서도 갈림길마다 물이 똑같이 나뉩니다.",
+ "<b>Rückwärts rechnen:</b> Braucht ein Becken hinter einer Gabel ÷2 genau 3 Liter, müssen dort 6 ankommen. So gehst du Stück für Stück zur Quelle zurück.": "<b>거꾸로 계산하기:</b> ÷2 갈림길 뒤의 수조에 정확히 3리터가 필요하면 갈림길에는 6리터가 와야 합니다. 이렇게 한 단계씩 수원까지 거슬러 갑니다.",
+ "<b>Kein Kreis:</b> Würde ein Rohr zwei Stellen verbinden, die schon zusammenhängen, steht es falsch.": "<b>원 만들지 않기:</b> 이미 이어진 두 곳을 또 잇는 관은 방향이 잘못된 것입니다."
 }

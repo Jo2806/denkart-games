@@ -50,5 +50,8 @@
  "Das Spielfeld besteht aus Sechsecken. Auch hier sieht jede Galaxie genauso aus, wenn man sie auf den Kopf stellt.": "La grille est faite d’hexagones. Ici aussi, chaque galaxie reste identique quand on la retourne tête en bas.",
  "Hier wird nicht gedreht, sondern gespiegelt: Die blaue Linie im Stern ist der Spiegel. Auf beiden Seiten davon sieht die Galaxie gleich aus.": "Ici, on ne tourne pas, on reflète : la ligne bleue dans l’étoile est le miroir. Des deux côtés, la galaxie est identique.",
  "Im Weltall": "Dans l’espace",
- "Andere Formen": "Autres formes"
+ "Andere Formen": "Autres formes",
+ "<b>Direkt am Stern beginnen:</b> Liegt ein Stern auf einer Linie oder einer Ecke, gehören alle Felder, die er berührt, zu seiner Galaxie.": "<b>Commencer juste à l’étoile :</b> Si une étoile se trouve sur une ligne ou un coin, toutes les cases qu’elle touche font partie de sa galaxie.",
+ "<b>Gegenüber prüfen:</b> Liegt das Feld gegenüber vom Stern außerhalb oder gehört es schon zu einer anderen Galaxie, passt auch dieses Feld nicht.": "<b>Vérifier en face :</b> Si la case opposée par rapport à l’étoile est hors de la grille ou fait déjà partie d’une autre galaxie, cette case ne convient pas non plus.",
+ "<b>Vom Feld aus fragen:</b> Welche Sterne können dieses Feld überhaupt erreichen? In Ecken und am Rand ist es oft nur einer.": "<b>Partir de la case :</b> Quelles étoiles peuvent atteindre cette case ? Dans les coins et au bord, c’est souvent une seule."
 }

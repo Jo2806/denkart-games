@@ -106,5 +106,8 @@
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "{d}의 내 도시<br>탭하면 닫힘",
  "Antippen zeigt die fertige Stadt": "탭하면 완성된 도시가 보입니다",
  "Zahl antippen: Blick in die Straße": "숫자를 탭하면 길이 보입니다",
- "Tippe auf die Stadt, um die Zahlen zu sehen.": "도시를 탭하면 숫자가 보입니다."
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "도시를 탭하면 숫자가 보입니다.",
+ "<b>1 und die größte Zahl:</b> Bei einer 1 steht das höchste Haus direkt am Rand. Ist die Zahl so groß wie das höchste Haus, steigen die Häuser der Reihe nach an.": "<b>1과 가장 큰 숫자:</b> 1이면 가장 높은 건물이 바로 가장자리에 있습니다. 숫자가 가장 높은 건물의 층수와 같으면 건물이 차례로 높아집니다.",
+ "<b>Hohe Häuser brauchen Abstand:</b> Bei einer 3 steht das höchste Haus frühestens im dritten Feld, bei einer 4 frühestens im vierten.": "<b>높은 건물은 안쪽에:</b> 3이면 가장 높은 건물은 빨라야 세 번째 칸, 4면 빨라야 네 번째 칸에 있습니다.",
+ "<b>Das höchste Haus verfolgen:</b> Es steht in jeder Zeile und jeder Spalte genau einmal. Hast du es ein paarmal gefunden, bleiben für die übrigen oft nur einzelne Felder.": "<b>가장 높은 건물 쫓기:</b> 가로줄과 세로줄마다 정확히 하나씩 있습니다. 몇 개를 찾고 나면 나머지는 한 칸씩만 남을 때가 많습니다."
 }

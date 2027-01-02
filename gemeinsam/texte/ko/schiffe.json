@@ -260,5 +260,8 @@
  "{n} Schüsse, {q} % Treffer": {
   "other": "{n}발, 명중률 {q}%"
  },
- "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "‘?’가 있는 곳은 두 함대의 숫자가 모두 빠져 있습니다."
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "‘?’가 있는 곳은 두 함대의 숫자가 모두 빠져 있습니다.",
+ "<b>Wasser eintragen:</b> Hat eine Zeile oder Spalte schon alle Schiffsfelder oder eine 0, ist der Rest Wasser.": "<b>물 채우기:</b> 가로줄이나 세로줄에 배 칸이 이미 다 있거나 숫자가 0이면 나머지는 물입니다.",
+ "<b>Alle Plätze gebraucht:</b> Sind in einer Zeile oder Spalte nur noch so viele Felder frei, wie Schiffsfelder fehlen, gehören alle zu Schiffen.": "<b>모두 필요할 때:</b> 가로줄이나 세로줄에 남은 빈칸이 모자란 배 칸의 수와 같으면 모두 배입니다.",
+ "<b>Große Schiffe zuerst:</b> Für das längste Schiff gibt es nur wenige Plätze. Suche Zeilen und Spalten, deren Zahl dafür groß genug ist.": "<b>큰 배부터:</b> 가장 긴 배가 들어갈 곳은 몇 군데뿐입니다. 숫자가 충분히 큰 가로줄과 세로줄을 찾으세요."
 }

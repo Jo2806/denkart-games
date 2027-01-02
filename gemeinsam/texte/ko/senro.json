@@ -68,5 +68,8 @@
  "Wo ein Fragezeichen steht, ist die Zahl nicht bekannt. Dort darf beliebig viel Gleis liegen, auch gar keins.": "물음표가 있는 곳은 숫자를 모릅니다. 기찻길이 얼마든지 있을 수 있고 하나도 없을 수도 있습니다.",
  "Mit Halt": "정차 있음",
  "Durchs Gelände": "지형을 지나",
- "Mehr Ziele": "더 많은 목적지"
+ "Mehr Ziele": "더 많은 목적지",
+ "<b>Leer oder voll:</b> Steht am Rand eine 0, bleibt die Reihe leer. Sind nur noch so viele Felder möglich, wie die Zahl verlangt, liegt auf allen Gleis.": "<b>비었거나 꽉 찼거나:</b> 가장자리가 0이면 그 줄은 비어 있습니다. 가능한 칸이 숫자만큼만 남았으면 모든 칸에 기찻길이 있습니다.",
+ "<b>Enden verfolgen:</b> Zeigt ein Stück Gleis auf ein leeres Feld, liegt dort auch Gleis. Am Rand und neben leeren Reihen bleibt dafür oft nur eine Form.": "<b>끝 따라가기:</b> 기찻길 조각이 빈칸을 향하면 그 칸에도 기찻길이 있습니다. 가장자리나 빈 줄 옆에서는 모양이 하나만 남을 때가 많습니다.",
+ "<b>Kein Kreis, kein früher Schluss:</b> Schließe nie einen Kreis. Verbinde A und B erst, wenn kein anderes Stück mehr übrig bleibt.": "<b>원도, 이른 마무리도 금지:</b> 원을 만들지 마세요. 다른 조각이 남지 않을 때만 A와 B를 이으세요."
 }

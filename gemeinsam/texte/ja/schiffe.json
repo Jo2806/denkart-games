@@ -260,5 +260,8 @@
  "{n} Schüsse, {q} % Treffer": {
   "other": "{n}発、命中率{q}%"
  },
- "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "「?」のところは、両方の艦隊の数字がわかりません。"
+ "Wo „?“ steht, fehlen die Zahlen beider Flotten.": "「?」のところは、両方の艦隊の数字がわかりません。",
+ "<b>Wasser eintragen:</b> Hat eine Zeile oder Spalte schon alle Schiffsfelder oder eine 0, ist der Rest Wasser.": "<b>水を入れる：</b>行や列に船のマスがすべてそろったとき、または数字が0のとき、残りは水です。",
+ "<b>Alle Plätze gebraucht:</b> Sind in einer Zeile oder Spalte nur noch so viele Felder frei, wie Schiffsfelder fehlen, gehören alle zu Schiffen.": "<b>すべて必要なとき：</b>行や列の空きマスが、足りない船のマスと同じ数なら、すべて船です。",
+ "<b>Große Schiffe zuerst:</b> Für das längste Schiff gibt es nur wenige Plätze. Suche Zeilen und Spalten, deren Zahl dafür groß genug ist.": "<b>大きい船から：</b>いちばん長い船が入る場所は少ししかありません。数字が十分に大きい行や列を探しましょう。"
 }

@@ -81,5 +81,7 @@
  "{n} Felder": {
   "one": "{n} casilla",
   "other": "{n} casillas"
- }
+ },
+ "<b>Lange Autos im Blick:</b> Sie brauchen viele freie Felder am Stück. Überlege früh, wo sie hinkönnen, und mach dort Platz.": "<b>Atento a los coches largos:</b> Necesitan muchas casillas libres seguidas. Piensa pronto adónde pueden ir y haz sitio ahí.",
+ "<b>Ganz zur Seite:</b> Fahre Autos, die du nicht mehr brauchst, bis an den Rand. So bleiben die freien Felder in der Mitte zusammen.": "<b>Apártalos del todo:</b> Lleva hasta el borde los coches que ya no necesites. Así las casillas libres quedan juntas en el centro."
 }

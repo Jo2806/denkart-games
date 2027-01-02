@@ -67,5 +67,8 @@
  "Ganz ohne Kreuzung geht dieses Rätsel nicht auf. Du bist fertig, wenn nur noch eine einzige übrig ist.": "このパズルは、交差をゼロにはできません。残り1つになれば完成です。",
  "Weniger Freiheit": "制限あり",
  "Andere Kabel": "ちがうケーブル",
- "Anderer Raum": "ちがう空間"
+ "Anderer Raum": "ちがう空間",
+ "<b>Die größten Störer zuerst:</b> Verschiebe zuerst den Ring, dessen Kabel am häufigsten andere kreuzen.": "<b>いちばんじゃまなものから：</b>ケーブルがいちばん多く交差しているリングを先に動かします。",
+ "<b>Innen und außen:</b> Ringe mit vielen Kabeln liegen meist gut in der Mitte. Ringe mit einem oder zwei Kabeln finden leicht am Rand Platz.": "<b>内側と外側：</b>ケーブルの多いリングは、たいてい真ん中が向いています。1、2本だけのリングは端に置きやすいです。",
+ "<b>Kurze Kabel:</b> Rücke Ringe, die verbunden sind, nah zusammen. Kurze Kabel kreuzen seltener.": "<b>短いケーブル：</b>つながっているリングどうしを近づけます。短いケーブルは交差しにくくなります。"
 }

@@ -83,7 +83,6 @@
  "Wenige Zahlen je Ziel.": "Pocos números por objetivo.",
  "Mehr Zahlen je Ziel.": "Más números por objetivo.",
  "Viele Zahlen je Ziel oder größere Zielzahlen.": "Muchos números por objetivo u objetivos más grandes.",
- "Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "Piensa primero qué números corresponden a cada objetivo. Ayuda más que ir probando.",
  "Jedes Rätsel ist lösbar. Gibt es mehrere Wege, zählt jeder.": "Todos los puzles tienen solución. Si hay varios caminos, todos valen.",
  "Verschmelzen": "Fusión",
  "Eines der vier Rechenzeichen ist durchgestrichen und gesperrt. Du musst mit den drei anderen auskommen.": "Uno de los cuatro signos está tachado y bloqueado. Tienes que arreglarte con los otros tres.",
@@ -99,5 +98,8 @@
  "Andere Ziele": "Otros objetivos",
  "{x} Felder": "{x} casillas",
  "geteilt": "entre",
- "Alle Goldfelder gleich": "Todas las casillas doradas iguales"
+ "Alle Goldfelder gleich": "Todas las casillas doradas iguales",
+ "<b>Erst zuordnen:</b> Überlege zuerst, welche Zahlen zu welchem Ziel gehören. Das hilft mehr als Ausprobieren.": "<b>Primero reparte:</b> Piensa primero qué números corresponden a cada objetivo. Ayuda más que ir probando.",
+ "<b>Vom Ziel zurückrechnen:</b> Soll 24 herauskommen und liegt eine 6 bereit, fehlt dir eine 4 zum Malnehmen oder eine 18 zum Dazuzählen.": "<b>Calcula desde el objetivo:</b> Si tiene que salir 24 y tienes un 6, te falta un 4 para multiplicar o un 18 para sumar.",
+ "<b>Außen anfangen:</b> Schiebe Zahlen in Ecken und am Rand früh los. Später versperren ihnen Lücken leicht den Weg.": "<b>Empieza por fuera:</b> Mueve pronto los números de las esquinas y del borde. Más tarde, los huecos les cierran el paso con facilidad."
 }

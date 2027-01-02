@@ -1482,5 +1482,7 @@
  "{n} eingeladen": {
   "other": "{n}명 초대"
  },
- "eingeladen": "초대함"
+ "eingeladen": "초대함",
+ "Tipps zum Lösen": "풀이 팁",
+ "Die Tipps gehen von den Grundregeln aus. In manchen Spielvarianten gilt etwas anderes.": "이 팁은 기본 규칙을 바탕으로 합니다. 일부 변형에서는 다를 수 있습니다."
 }

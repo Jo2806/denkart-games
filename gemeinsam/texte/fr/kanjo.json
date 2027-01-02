@@ -90,5 +90,7 @@
   "other": "Toujours <b>{n}</b> cases entre deux ordinateurs"
  },
  "Jeder Ring zählt für sich: 1, 2, 3 …": "Chaque anneau compte pour lui : 1, 2, 3 …",
- "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Ordre 1, 2, 3 … dans le sens des flèches"
+ "Reihenfolge 1, 2, 3 … in Pfeilrichtung": "Ordre 1, 2, 3 … dans le sens des flèches",
+ "<b>Rand und Ecken:</b> In eine Ecke passt eine Kurve nur in einer Stellung. Eine gerade Leitung am Rand läuft immer am Rand entlang.": "<b>Bord et coins :</b> Dans un coin, une courbe ne va que dans une position. Un câble droit au bord longe toujours le bord.",
+ "<b>Den Zahlen folgen:</b> Verfolge die Leitung von einem Rechner zum nächsten. Folgt auf die 2 nicht die 1 oder die 3, steht unterwegs eine Doppelkachel falsch.": "<b>Suivre les nombres :</b> Suis le câble d’un ordinateur au suivant. Si après le 2 ne vient ni le 1 ni le 3, une tuile double est mal tournée en route."
 }

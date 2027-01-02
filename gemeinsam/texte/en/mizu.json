@@ -108,5 +108,8 @@
  },
  "Ziel {n} L": "Target {n} L",
  "Ziele": "Targets",
- "Ziel {n}": "Target {n}"
+ "Ziel {n}": "Target {n}",
+ "<b>Unterschiede nutzen:</b> Gießt du aus einem vollen 8-Liter-Krug einen leeren 5-Liter-Krug voll, bleiben 3 Liter übrig.": "<b>Use the differences:</b> If you fill an empty 5-liter jug from a full 8-liter jug, 3 liters are left.",
+ "<b>Vom Ende her denken:</b> Nach jedem Guss ist ein Krug leer oder einer voll. Überlege, wie dabei im anderen die Zielmenge entstehen kann.": "<b>Think from the end:</b> After every pour, one jug is empty or one is full. Work out how that can leave the target amount in the other one.",
+ "<b>Nicht im Kreis gießen:</b> Stehen in allen Krügen wieder dieselben Mengen wie vorhin, bringt dich dieser Weg nicht weiter. Nimm die Züge zurück.": "<b>Don’t pour in circles:</b> If all jugs hold the same amounts as before, this way leads nowhere. Take the moves back."
 }

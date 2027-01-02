@@ -106,5 +106,8 @@
  "Deine Stadt vom {d}<br>Antippen zum Schließen": "{d}のあなたの街<br>タップで閉じる",
  "Antippen zeigt die fertige Stadt": "タップすると完成した街を表示",
  "Zahl antippen: Blick in die Straße": "数字をタップ：通りをのぞく",
- "Tippe auf die Stadt, um die Zahlen zu sehen.": "街をタップすると数字が見えます。"
+ "Tippe auf die Stadt, um die Zahlen zu sehen.": "街をタップすると数字が見えます。",
+ "<b>1 und die größte Zahl:</b> Bei einer 1 steht das höchste Haus direkt am Rand. Ist die Zahl so groß wie das höchste Haus, steigen die Häuser der Reihe nach an.": "<b>1といちばん大きい数字：</b>1なら、いちばん高いビルがすぐ端にあります。数字がいちばん高いビルの階数と同じなら、ビルは順に高くなります。",
+ "<b>Hohe Häuser brauchen Abstand:</b> Bei einer 3 steht das höchste Haus frühestens im dritten Feld, bei einer 4 frühestens im vierten.": "<b>高いビルは奥に：</b>3なら、いちばん高いビルは早くても3マス目、4なら早くても4マス目です。",
+ "<b>Das höchste Haus verfolgen:</b> Es steht in jeder Zeile und jeder Spalte genau einmal. Hast du es ein paarmal gefunden, bleiben für die übrigen oft nur einzelne Felder.": "<b>いちばん高いビルを追う：</b>どの行とどの列にも1つずつあります。いくつか見つかると、残りの場所は1マスにしぼれることがよくあります。"
 }

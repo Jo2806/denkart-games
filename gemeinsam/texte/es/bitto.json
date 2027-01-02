@@ -53,7 +53,6 @@
  "Kurzer Weg, zwei Befehle mehr als nötig.": "Camino corto, dos comandos más de los necesarios.",
  "Längerer Weg, ein Befehl mehr als nötig.": "Camino más largo, un comando más de los necesarios.",
  "Langer Weg, und kein Befehl bleibt übrig.": "Camino largo, y no sobra ningún comando.",
- "Zähle die vollen Felder: Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "Cuenta las casillas llenas: desplazar y reflejar nunca cambian su número. Si tiene que cambiar, necesitas Invertir, Mitad o Más uno.",
  "Jedes Rätsel ist lösbar. Oft gibt es mehrere Lösungen, und jede zählt.": "Todos los puzles tienen solución. A menudo hay varias, y todas valen.",
  "Bitmuster": "Patrón de bits",
  "Einer der Befehle ist durchgestrichen und gesperrt. Mit ihm ginge es schneller, du musst also einen Umweg finden.": "Uno de los comandos está tachado y bloqueado. Con él sería más rápido, así que tienes que encontrar un rodeo.",
@@ -80,5 +79,8 @@
  "entweder oder": "o bien, o bien",
  "erste Zeile umkehren": "invertir la primera fila",
  "Zwischen": "A medias",
- "Ziel##Muster": "Meta"
+ "Ziel##Muster": "Meta",
+ "<b>Volle Felder zählen:</b> Schieben und Spiegeln ändern ihre Zahl nie. Muss sie sich ändern, brauchst du Umkehren, Hälfte oder Plus eins.": "<b>Cuenta las casillas llenas:</b> Desplazar y reflejar nunca cambian su número. Si tiene que cambiar, necesitas Invertir, Mitad o Más uno.",
+ "<b>Gruppen vergleichen:</b> Liegt eine Gruppe im Ziel genauso da, nur an anderer Stelle, reicht oft Schieben. Liegt sie seitenverkehrt, hilft Spiegeln.": "<b>Compara los grupos:</b> Si un grupo está igual en la meta, pero en otro sitio, suele bastar con desplazar. Si está al revés, ayuda reflejar.",
+ "<b>Rückwärts denken:</b> Überlege, welches Muster einen Befehl vor dem Ziel stehen müsste. Dann ist der Rest des Weges kürzer.": "<b>Piensa hacia atrás:</b> Averigua qué patrón tendría que haber un comando antes de la meta. Así el resto del camino es más corto."
 }

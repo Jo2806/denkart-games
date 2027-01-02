@@ -62,5 +62,8 @@
  "Der linke und der rechte Rand gehören zusammen, dort laufen die Striche weiter. Auch ein Ring ganz herum ist verboten. Die Zahlen am Rand stehen deshalb auf beiden Seiten.": "Los bordes izquierdo y derecho van unidos, y los trazos continúan allí. Tampoco se permite un anillo que dé toda la vuelta. Por eso los números del borde están en los dos lados.",
  "Die Kacheln sind Rauten, der Strich liegt längs oder quer. An manchen Ecken treffen sich sechs Rauten, an anderen nur drei.": "Las fichas son rombos y el trazo va a lo largo o a lo ancho. En algunas esquinas se juntan seis rombos, en otras solo tres.",
  "Lange Wege": "Caminos largos",
- "Besondere Kacheln": "Fichas especiales"
+ "Besondere Kacheln": "Fichas especiales",
+ "<b>Volle und leere Zahlen:</b> Bei 4 zeigen alle Striche ringsum zur Zahl, bei 0 keiner. Am Rand gilt das schon für die 2, in der Ecke für die 1.": "<b>Números llenos y vacíos:</b> Con un 4, todos los trazos de alrededor van hacia el número; con un 0, ninguno. En el borde eso ya vale para el 2, en la esquina para el 1.",
+ "<b>Fertige Zahlen:</b> Hat eine Zahl schon alle ihre Striche, laufen die übrigen Striche ringsum an ihr vorbei.": "<b>Números completos:</b> Cuando un número ya tiene todos sus trazos, los demás de alrededor pasan de largo.",
+ "<b>Ringe verhindern:</b> Fehlt zu einem geschlossenen Ring nur noch ein Strich, liegt er andersherum.": "<b>Evita los anillos:</b> Si para cerrar un anillo solo falta un trazo, va en el otro sentido."
 }

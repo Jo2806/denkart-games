@@ -10,7 +10,6 @@
  "Links steht, wie viele Steine in der Reihe liegen, rechts, wie viele Felder dort unter Wasser sind.": "왼쪽 숫자는 그 줄에 있는 돌 수, 오른쪽 숫자는 그 줄에서 물에 잠긴 칸 수입니다.",
  "Unten steht bei manchen Spalten, wie tief das Wasser dort ist. 0 heißt: Hier steht kein Wasser.": "일부 열 아래에는 그곳의 물 깊이가 적혀 있습니다. 0은 물이 없다는 뜻입니다.",
  "Steine liegen immer auf dem Boden oder auf einem anderen Stein.": "돌은 항상 바닥이나 다른 돌 위에 놓입니다.",
- "Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "한 줄의 돌과 물을 합치면 첫 번째 돌부터 마지막 돌까지의 거리가 됩니다. 여기서 시작하면 잘 풀릴 때가 많습니다.",
  "<b>Geschafft:</b> Alle Steine liegen richtig. Kreuze und Tropfen brauchst du dafür nicht.": "<b>완성:</b> 모든 돌이 맞는 자리에 있으면 완성입니다. × 표시와 물방울은 없어도 됩니다.",
  "Mauern setzt du nicht, sie stehen schon da. Steine stapelst du wie immer.": "벽은 처음부터 있으며 직접 놓지 않습니다. 돌은 평소처럼 쌓습니다.",
  "Ziehe in einer Spalte nach oben, und der Stapel wächst mit dem Finger. Oder tippe auf ein Feld, dann stapelst du bis dorthin.": "열에서 위로 끌면 돌 더미가 손가락을 따라 높아집니다. 칸을 탭하면 그곳까지 쌓입니다.",
@@ -59,5 +58,8 @@
  "Jeder See steht genau eine Reihe tiefer als sein Rand. Eine gestrichelte Linie zeigt, wie hoch das Wasser vorher stand. Eine Mulde, die nur ein Feld tief ist, bleibt trocken.": "모든 호수는 가장자리보다 정확히 한 줄 낮습니다. 점선은 물이 전에 있던 높이를 보여 줍니다. 깊이가 한 칸뿐인 웅덩이에는 물이 고이지 않습니다.",
  "Neue Hinweise": "새로운 단서",
  "Anderes Gelände": "다른 지형",
- "Anderes Wasser": "다른 물"
+ "Anderes Wasser": "다른 물",
+ "<b>Abstand nutzen:</b> Steine und Wasser einer Reihe ergeben zusammen den Abstand vom ersten bis zum letzten Stein. Damit gelingt oft der Anfang.": "<b>거리 활용하기:</b> 한 줄의 돌과 물을 합치면 첫 번째 돌부터 마지막 돌까지의 거리가 됩니다. 여기서 시작하면 잘 풀릴 때가 많습니다.",
+ "<b>Keine Lücken bei 0:</b> Steht rechts eine 0, liegen alle Steine dieser Reihe direkt nebeneinander.": "<b>0이면 틈이 없음:</b> 오른쪽이 0이면 그 줄의 돌은 모두 바로 붙어 있습니다.",
+ "<b>Nach unten und oben schließen:</b> Unter einem Stein liegen immer weitere bis zum Boden. Bleibt ein Feld ohne Stein, liegt auch darüber keiner.": "<b>아래와 위로 추리하기:</b> 돌 아래에는 바닥까지 항상 돌이 있습니다. 어떤 칸에 돌이 없으면 그 위에도 없습니다."
 }

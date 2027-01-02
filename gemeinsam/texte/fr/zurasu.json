@@ -196,5 +196,8 @@
  "Sonnenblumen": "Les Tournesols",
  "Adele Bloch-Bauer I": "Adele Bloch-Bauer I",
  "Zahlen am richtigen Platz werden golden, Bildteile bekommen dort einen goldenen Rand. Ausgeschaltet siehst du erst am Ende, was stimmt.": "Les nombres bien placés deviennent dorés, les morceaux d’image reçoivent un bord doré. Si c’est désactivé, tu ne vois qu’à la fin ce qui est juste.",
- "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Ce qui est déjà bien placé brille en doré : les nombres en entier, les morceaux d’image au bord."
+ "Was schon am richtigen Platz liegt, leuchtet golden: Zahlen ganz, Bildteile am Rand.": "Ce qui est déjà bien placé brille en doré : les nombres en entier, les morceaux d’image au bord.",
+ "<b>Zeile für Zeile:</b> Lege zuerst die oberste Zeile, dann die nächste. Was fertig ist, lässt du möglichst liegen.": "<b>Ligne par ligne :</b> Place d’abord la ligne du haut, puis la suivante. Ne touche plus à ce qui est terminé, si possible.",
+ "<b>Die letzten zwei einer Zeile:</b> Schiebe die vorletzte Kachel in die Ecke und die letzte direkt darunter. Dann rutschen beide nacheinander an ihren Platz.": "<b>Les deux dernières d’une ligne :</b> Glisse l’avant-dernière tuile dans le coin et la dernière juste en dessous. Ensuite, les deux prennent leur place l’une après l’autre.",
+ "<b>Der Schluss:</b> Die unteren zwei Zeilen löst du spaltenweise von links nach rechts.": "<b>La fin :</b> Résous les deux lignes du bas colonne par colonne, de gauche à droite."
 }

@@ -85,5 +85,9 @@
  "Spiel fortsetzen": "ゲームを続ける",
  "Strenger Modus · 5 Buchstaben": "ハードモード・5文字",
  "noch 14 Wörter": "残り14語",
- "noch 3 Wörter": "残り3語"
+ "noch 3 Wörter": "残り3語",
+ "<b>Mit häufigen Buchstaben beginnen:</b> E, N, R, S, T und A stecken in vielen Wörtern. Nimm zuerst ein Wort mit möglichst vielen davon, ohne doppelte Buchstaben.": "<b>よく使う文字で始める：</b>い、う、ん、し、か、くは多くのことばに入っています。まず、これらをできるだけ多く含み、同じ文字がないことばを選びます。",
+ "<b>Neues ausprobieren:</b> Sind noch kaum Buchstaben bekannt, teste im zweiten Versuch lauter neue.": "<b>新しい文字を試す：</b>まだほとんど文字がわからなければ、2回目は新しい文字だけを試します。",
+ "<b>Platz wechseln:</b> Ein Buchstabe kommt vor, aber woanders? Setze ihn beim nächsten Versuch an einen neuen Platz, nie wieder an denselben.": "<b>場所を変える：</b>文字は使われているのに場所が違うなら、次は別の場所に置きます。同じ場所には二度と置きません。",
+ "<b>An die Endung denken:</b> Viele Hauptwörter enden auf E, EN, ER oder UNG. Und ein Buchstabe kann auch doppelt vorkommen.": "<b>終わりの文字を考える：</b>「ん」「う」「い」で終わることばはたくさんあります。同じ文字が2回使われることもあります。"
 }
