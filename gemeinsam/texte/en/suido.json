@@ -84,7 +84,7 @@
  "Kommt Wasser an, zeigt die Gabel, wie viele Liter in jeden Arm fließen.": "When water arrives, the fork shows how many liters flow into each arm.",
  "<b>÷2, Gabel:</b> Das Wasser teilt sich in zwei gleiche Teile.": "<b>÷2, fork:</b> The water splits into two equal parts.",
  "<b>÷3, Kreuzung:</b> Das Wasser teilt sich in drei gleiche Teile.": "<b>÷3, crossing:</b> The water splits into three equal parts.",
- "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin.": "<b>Number in the fork:</b> This many liters flow into each arm. The small arrows show where to.",
+ "<b>Zahl in der Gabel:</b> So viele Liter fließen in jeden Arm. Die kleinen Pfeile zeigen, wohin. Die Regel steht klein daneben.": "<b>Number in the fork:</b> This many liters flow into each arm. The small arrows show where to. The rule stays beside it in small type.",
  "<b>×2, Pumpe:</b> Sie verdoppelt das Wasser.": "<b>×2, pump:</b> It doubles the water.",
  "Schon hier entscheiden die Zahlen, aber nur etwa bei jedem dritten Rohr. Den Rest verraten der Rand und die Nachbarn.": "The numbers decide even here, but only for about every third pipe. The edge and the neighbors give away the rest.",
  "Bei fast der Hälfte der Rohre musst du rechnen: Welche Menge kann hier überhaupt ankommen?": "For almost half of the pipes you have to calculate: what amount can arrive here at all?",
