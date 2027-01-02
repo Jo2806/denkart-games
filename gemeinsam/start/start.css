@@ -14,6 +14,8 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 #start::before{content:"";flex:1.8 0 calc(10px + var(--s-dn))}
 #start .stt{position:absolute;right:20px;top:14px;z-index:2;display:flex;border-radius:23px;background:var(--panel);border:1px solid var(--gold)}
 #start .stt button{width:var(--s-ib,44px);height:var(--s-ih,44px);display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;border-radius:22px;color:var(--gold)}#start .stt button:active{transform:scale(.92)}#start .stt svg{width:var(--s-ii,26px);height:var(--s-ii,26px)}
+/* Back to the start page (Jo, 2027-01-02): a round button at the top left, as high and as low as the bar on the right. start.js puts it in and keeps it clear of the title */
+#start .zb0{position:absolute;left:20px;top:14px;z-index:2;display:flex;align-items:center;justify-content:center;box-sizing:content-box;width:var(--s-ih,44px);height:var(--s-ih,44px);border-radius:50%;background:var(--panel);border:1px solid var(--gold);color:var(--gold);-webkit-tap-highlight-color:transparent}#start .zb0::before{content:"";position:absolute;inset:-5px}#start .zb0:active{transform:scale(.92)}#start .zb0 svg{width:11px;height:18px;margin-right:3px}
 #start h1{flex:1 0 auto;align-self:flex-start;margin:0;padding:14px 0 var(--s-tg);font-size:min(var(--s-tt),15.8vw);font-weight:700;line-height:1;letter-spacing:-.045em}
 #start h1 i{font-style:normal;color:var(--gold)}#start h1{width:max-content}#start h1 .l1{display:block;white-space:nowrap}
 /* nowrap: under a short name (Tō) the wordmark fits exactly, some Android browsers then broke it after the drawn o (Jo, 2026-12-27) */
@@ -69,20 +71,22 @@ html:not(.sr) #start{animation:s-rdy 1ms 2.5s both}@keyframes s-rdy{0%,99%{visib
 /* The gold button and the gap beside the fan both need their room on narrow phones */
 @media(max-width:400px){#start .chg,#start.f3 .chg{padding-left:10px;padding-right:6px;font-size:13px}}
 @media(max-width:389px) and (min-width:375px){#start{--s-gp:15px;--s-in:23px}#start .chg,#start.f3 .chg{padding-left:9px;padding-right:5px;gap:3px}#start #mdn{letter-spacing:-.03em}}
-@media(max-width:374px){#start{--s-in:4px;--s-fx:78px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start #md{gap:14px;padding-left:12px;padding-right:8px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
+@media(max-width:374px){#start{--s-in:4px;--s-fx:78px;padding-left:14px;padding-right:14px}#start .stt{right:14px}#start .zb0{left:14px}#start #md{gap:14px;padding-left:12px;padding-right:8px}#start .bbd{padding-left:14px;padding-right:14px}#start .len{font-size:14px}}
+/* On the narrowest phones the unfolded pointer to the help needs the place of the arrow for a few seconds */
+#start .zb0{transition:opacity .3s}@media(max-width:350px){#start:has(#hp0.hn-o) .zb0{opacity:0;pointer-events:none}}
 /* Hell and Kontrast */
 html.lt #start{--s-m:#d6b565;--s-mx:#2a2210;--s-fr:#b38a2c;--s-bx:#fff;--s-sub:#5e616a;--s-sd:#fff}
 html.lt #start .fan{--s-fl:#c9cad1}html.lt #start .sbx,html.lt #start .fcd{box-shadow:0 0 0 1px var(--s-fl),.03em 0 .1em rgba(20,22,30,.16)}html.lt #start .fcd>*,html.hc #start .fcd>*{filter:none}html.lt #start .len{box-shadow:none}
-html.lt #start .blk,html.lt #start .stt{box-shadow:0 1px 2px rgba(20,22,30,.06)}
+html.lt #start .blk,html.lt #start .stt,html.lt #start .zb0{box-shadow:0 1px 2px rgba(20,22,30,.06)}
 html.hc #start{--s-m:#ffd60a;--s-mx:#000;--s-fr:#000;--s-bx:#fff;--s-sub:#000;--s-sd:#fff;--s-cd:#fff;--s-ed:#000;--s-bo:2px;--s-rb:2px solid}
-html.hc #start .stt,html.hc #start .chg{border:2px solid #000}html.hc #start .sbx,html.hc #start .fcd{box-shadow:0 0 0 2px #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
+html.hc #start .stt,html.hc #start .zb0,html.hc #start .chg{border:2px solid #000}html.hc #start .sbx,html.hc #start .fcd{box-shadow:0 0 0 2px #000}html.hc #start .len{border:0;font-weight:500}html.hc #start .len.on{font-weight:700}html.hc #start .len::before{border-color:#000}html.hc #start .len::after{background:#000;opacity:1}
 html.hc #start #ct:not([hidden])+#go::before{border:2px solid #000}html.hc #start #two .main{border:0}
 html.hc #start #ct small,html.hc .len small{opacity:1}
 /* Tablet in landscape (Jo, 2026-12-30): title at the top left, below it the fan large and free, on the right the card and the buttons, the band across the
    full width. The fan stays inside #md, so a tap on it opens the list; it is only drawn on the left. Its size comes from the room beside the card and
    between title and band (cqw, cqh: the page can be zoomed, so vw and vh, the first line, are only for browsers without them) */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){
-#start{--s-in:0px;container-type:size;max-width:1280px;padding:88px 40px var(--s-end)}#start .stt{right:40px;top:20px}
+#start{--s-in:0px;container-type:size;max-width:1280px;padding:88px 40px var(--s-end)}#start .stt{right:40px;top:20px}#start .zb0{left:40px;top:20px}
 #start::before,#start #two{flex-grow:1}#start .blk,#start #two{box-sizing:border-box;width:clamp(440px,45%,520px);margin-left:auto}
 #start h1,#start.f1 h1,#start.f2 h1,#start.f3 h1,#start.f4 h1{position:absolute;left:40px;top:calc(16px + var(--s-dn));margin:0;padding:0;font-size:min(104px,9.4vw)}#start.f4 h1 .l2{display:flex}
 #start .fan{position:absolute;left:40px;top:calc(130px + var(--s-dn));bottom:calc(var(--bd-c) + var(--bd-n)*1.25 + var(--bd-m)*1.5 + 58px - var(--s-dn));margin:auto 0;font-size:min(320px,23vw,calc((100vh - 364px)/1.42));font-size:min(320px,calc((100cqw - clamp(440px,45cqw,520px) - 32px)/2),calc((100cqh - 224px)/1.42))}
